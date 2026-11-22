@@ -3412,7 +3412,7 @@ new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(!vis){if(!v.paused)v.p
 const id=a=>(a.href.match(/[?&]v=([\w-]{11})/)||[])[1];
 const probe=new Image();probe.referrerPolicy='no-referrer';
 probe.onload=()=>{if(probe.naturalWidth<200)return;C.forEach(a=>{const v=id(a);if(!v)return;const th=a.querySelector('.yt-th');
-  th.classList.add('live');th.style.backgroundImage='url(https://i.ytimg.com/vi/'+v+'/hqdefault.jpg)';
+  th.classList.add('live');const cs=a.querySelector('.yt-c span');if(cs)cs.textContent='الأستاذ عصام الشمري · اضغط وشغّله هنا';th.style.backgroundImage='url(https://i.ytimg.com/vi/'+v+'/hqdefault.jpg)';
   a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();if(th.querySelector('iframe'))return;
     const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v+'?autoplay=1&rel=0';f.title=a.querySelector('.yt-c b').textContent;
     f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.loading='lazy';th.classList.add('on');th.appendChild(f);});});};
