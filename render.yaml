@@ -1,0 +1,13 @@
+services:
+  - type: web
+    runtime: static
+    name: spaceeye
+    buildCommand: echo "static"
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /media/*
+        name: Cache-Control
+        value: public, max-age=604800
