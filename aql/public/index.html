@@ -2274,18 +2274,21 @@ const tvCode=(code,key)=>(code+'-'+key.match(/.{1,4}/g).join('-')).toUpperCase()
 /* commands carry an HMAC-SHA-256 made with the pairing key; the key itself never travels through the room */
 const HK={};async function ctlSig(key,str){if(!CRY)throw new Error('nocrypto');const k=HK[key]||(HK[key]=await crypto.subtle.importKey('raw',new TextEncoder().encode(key),{name:'HMAC',hash:'SHA-256'},false,['sign']));const b=await crypto.subtle.sign('HMAC',k,new TextEncoder().encode(str));return[...new Uint8Array(b)].slice(0,16).map(x=>x.toString(16).padStart(2,'0')).join('')}
 const ctlKid=key=>{let h=5381;for(const c of key)h=(h*33+c.charCodeAt(0))>>>0;return h.toString(36)};
-const cmdStr=c=>[c.n,c.a,c.ph||'',c.ri==null?'':c.ri,JSON.stringify(c.d||{})].join('|');
+const cmdStr=c=>[c.n,c.a,c.ph||'',c.ri==null?'':c.ri,JSON.stringify(c.d||{}),c.did||''].join('|');
+const mkDid=()=>{const r=new Uint32Array(2);crypto.getRandomValues(r);return r[0].toString(36)+r[1].toString(36)};
 
 /* ---------- TV side: accept signed commands from the paired controller, in order, once each ---------- */
 const CTL_OK=new Set(['cfg','live','go','pause','sh-start','sh-next','sh-endr2','sh-commit','sh-vq','sh-nnext','sh-rpg','sh-rx','sh-again','sh-mode','sh-preset','sh-r','again','lobby']);
 const CTL_FREE=new Set(['tname','mute','sh-lb','sh-pst']);
-async function ctlIntake(l){if(!S.disp)return;const c=l.find(p=>!p.me&&p.s&&p.s.role==='ctl'&&p.s.kid===ctlKid(S.disp.key)),on=!!c;if(on!==!!S.ctlOn){S.ctlOn=on;S.rph='';hostPub()}
-  if(!c||!CRY||S.cmdBusy)return;const q=(c.s.q||[]).slice().sort((a,b)=>a.n-b.n);S.cmdBusy=1;
-  try{if(S.cmdN==null){let mx=0;for(const cmd of q)if(await ctlSig(S.disp.key,cmdStr(cmd))===cmd.sig)mx=Math.max(mx,cmd.n);S.cmdN=mx;hostPub();return}
-    let done=false;for(const cmd of q){if(cmd.n<=S.cmdN)continue;if(await ctlSig(S.disp.key,cmdStr(cmd))!==cmd.sig)continue;S.cmdN=cmd.n;done=true;
-      const H=S.H;if(cmd.ph&&!CTL_FREE.has(cmd.a)&&(cmd.ph!==H.ph||cmd.ri!==H.ri)){S.cmdRej={n:cmd.n,why:'الشاشة انتقلت لمرحلة ثانية قبل ما يوصل الأمر. شوف الحالة وجرّب مرة ثانية'};continue}
-      try{ctlExec(cmd)}catch(e){console.warn(e);S.cmdRej={n:cmd.n,why:'ما انفذ الأمر على الشاشة'}}}
-    if(done)hostPub()}catch(e){console.warn(e)}finally{S.cmdBusy=0}}
+/* every controller device has its own id (did) and its own counter, so a second device, a new tab or lost storage never gets ignored */
+async function ctlIntake(l){if(!S.disp)return;const kid=ctlKid(S.disp.key),cs=l.filter(p=>!p.me&&p.s&&p.s.role==='ctl'&&p.s.kid===kid),on=cs.length>0;if(on!==!!S.ctlOn){S.ctlOn=on;S.rph='';hostPub()}
+  if(!cs.length||!CRY)return;if(S.cmdBusy){S.cmdAgain=l;return}S.cmdBusy=1;if(!S.cmdN||typeof S.cmdN!=='object')S.cmdN={};let done=false;
+  try{for(const c of cs){const did=c.s.did||'_',q=(c.s.q||[]).filter(x=>(x.did||'_')===did).sort((a,b)=>a.n-b.n);
+      if(S.cmdN[did]==null){let mx=0;for(const cmd of q)if(await ctlSig(S.disp.key,cmdStr(cmd))===cmd.sig)mx=Math.max(mx,cmd.n);S.cmdN[did]=mx;done=true;continue}
+      for(const cmd of q){if(cmd.n<=S.cmdN[did])continue;if(await ctlSig(S.disp.key,cmdStr(cmd))!==cmd.sig)continue;S.cmdN[did]=cmd.n;done=true;
+        const H=S.H;if(cmd.ph&&!CTL_FREE.has(cmd.a)&&(cmd.ph!==H.ph||cmd.ri!==H.ri)){S.cmdRej={did,n:cmd.n,why:'الشاشة انتقلت لمرحلة ثانية قبل ما يوصل الأمر. شوف الحالة وجرّب مرة ثانية'};continue}
+        try{ctlExec(cmd)}catch(e){console.warn(e);S.cmdRej={did,n:cmd.n,why:'ما انفذ الأمر على الشاشة'}}}}
+    if(done)hostPub()}catch(e){console.warn(e)}finally{S.cmdBusy=0;if(S.cmdAgain){const n=S.cmdAgain;S.cmdAgain=null;ctlIntake(n)}}}
 function ctlExec(c){const H=S.H,a=c.a,d=c.d||{};
   if(a==='tname'){S.tn[d.k==='p2'?'p2':'p1']=cleanName(d.v||'');hostSync();S.rph='';return hostRender()}
   if(a==='pause'&&d.to!=null&&(!!H.pause)===(d.to==='1'))return;
@@ -2300,7 +2303,7 @@ function ctlExec(c){const H=S.H,a=c.a,d=c.d||{};
   if(!CTL_OK.has(a))return;const b=document.createElement('button');b.hidden=true;b.dataset.act=a;for(const k in d)if(k!=='to')b.dataset[k]=d[k];(['again','lobby'].includes(a)?document.body:app).append(b);b.click();b.remove()}
 const shCanVoid=()=>{const H=S.H,t=H.ph==='tb'?'near':H.rounds[H.ri],R=H.R||{};return(H.ph==='play'&&((t==='cat'&&R.pick)||t==='near'||(t==='bet'&&R.st!=='w')))||(H.ph==='tb')};
 function cxBuild(){const H=S.H;let gd=null;if(H.mode==='show'&&H.ph==='end')try{gd=xGameData()}catch(e){}
-  return{ctl:!!S.ctlOn,ack:S.cmdN||0,rej:S.cmdRej||null,cry:CRY,kind:S.kind||'',cfgMode:S.cfgMode,cfgR:S.cfgR,cfg:S.cfg,tn:S.tn,rv:H.ph==='rev'?S.revCx||null:null,cv:H.mode==='show'&&!!H.rounds&&H.rounds.length&&['play','tb'].includes(H.ph)?shCanVoid():false,mute:MUTE,gd}}
+  return{ctl:!!S.ctlOn,ack:S.cmdN&&typeof S.cmdN==='object'?S.cmdN:{},rej:S.cmdRej||null,cry:CRY,kind:S.kind||'',cfgMode:S.cfgMode,cfgR:S.cfgR,cfg:S.cfg,tn:S.tn,rv:H.ph==='rev'?S.revCx||null:null,cv:H.mode==='show'&&!!H.rounds&&H.rounds.length&&['play','tb'].includes(H.ph)?shCanVoid():false,mute:MUTE,gd}}
 /* the TV needs one tap for sound and full screen (browser rule) */
 function dispTap(){if(document.querySelector('.tapo'))return;const o=document.createElement('div');o.className='tapo';o.innerHTML=`<div class="card"><div class="pmark">${SEM()}</div><h2>شاشة العرض جاهزة</h2><p class="muted">اضغط على الشاشة مرة وحدة حتى يشتغل الصوت والشاشة الكاملة</p></div>`;
   o.onclick=()=>{try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}SFX.tap();o.remove()};document.body.append(o)}
@@ -2308,12 +2311,14 @@ function dispStart(code,key){const sv=store.get('hsave',null);history.replaceSta
   hostStart(sv&&sv.code===code&&sv.disp&&sv.disp.key===key?sv:{code},{key});dispTap()}
 
 /* ---------- controller ---------- */
-function ctlNew(){const code=mkCode(),key=mkKey();store.set('ctl',{code,key,n:0,t:Date.now()});ctlStart(code,key)}
+function ctlNew(){const code=mkCode(),key=mkKey();store.set('ctl',{code,key,n:0,did:mkDid(),t:Date.now()});ctlStart(code,key)}
 async function ctlStart(code,key){stopAll();wake();history.replaceState(null,'','#ctl-'+code.toLowerCase()+'-'+key);const sv=store.get('ctl',null);
-  S={view:'ctl',code,key,kid:ctlKid(key),n:sv&&sv.code===code?sv.n||0:0,H:null,peers:[],pend:null,rk:''};store.set('ctl',{code,key,n:S.n,t:Date.now()});ctlRender();
-  T=await openT(code.toLowerCase());if(S.view!=='ctl')return;S.kind=T.kind;S.rk='';T.onPeers(l=>{if(S.view!=='ctl')return;S.peers=l;const h=l.find(p=>!p.me&&p.s&&p.s.role==='host'&&p.s.code===code);S.H=h?h.s:null;if(S.pend&&S.H&&S.H.cx&&S.H.cx.ack>=S.pend){const rj=S.H.cx.rej;if(rj&&rj.n===S.pend)toast('no',esc(rj.why));S.pend=null}ctlSched()});ctlPub();ctlRender()}
-function ctlPub(){T&&T.presence({role:'ctl',kid:S.kid,q:S.q||[]})}
-async function ctlSend(a,d={}){if(!S.H)return toast('no','شاشة العرض مو متصلة');if(!CRY)return toast('no','التحكم يحتاج رابط آمن (https)');const n=++S.n;store.set('ctl',{code:S.code,key:S.key,n,t:Date.now()});const cmd={n,a,d,ph:S.H.ph,ri:S.H.ri};cmd.sig=await ctlSig(S.key,cmdStr(cmd));S.pend=n;S.q=(S.q||[]).concat([cmd]).slice(-10);ctlPub();SFX.tap();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}ctlPatch(S.H,ctlPeers());
+  const same=sv&&sv.code===code&&sv.did;S={view:'ctl',code,key,kid:ctlKid(key),n:same?sv.n||0:0,did:same?sv.did:mkDid(),H:null,peers:[],pend:null,rk:''};store.set('ctl',{code,key,n:S.n,did:S.did,t:Date.now()});ctlRender();
+  T=await openT(code.toLowerCase());if(S.view!=='ctl')return;S.kind=T.kind;S.rk='';T.onPeers(l=>{if(S.view!=='ctl')return;S.peers=l;const h=l.find(p=>!p.me&&p.s&&p.s.role==='host'&&p.s.code===code);S.H=h?h.s:null;if(S.pend&&S.H&&S.H.cx&&ctlAck(S.H.cx)>=S.pend){const rj=S.H.cx.rej;if(rj&&rj.n===S.pend&&(!rj.did||rj.did===S.did))toast('no',esc(rj.why));S.pend=null;ctlSched()}ctlSched()});ctlPub();ctlRender()}
+const ctlAck=cx=>{const a=cx.ack;return a&&typeof a==='object'?a[S.did]||0:0};
+function ctlPub(bump){if(bump)S.pb=Date.now();T&&T.presence({role:'ctl',kid:S.kid,did:S.did,q:S.q||[],pb:S.pb||0})}
+async function ctlSend(a,d={}){if(!S.H)return toast('no','شاشة العرض مو متصلة');if(!CRY)return toast('no','التحكم يحتاج رابط آمن (https)');const n=S.n=Math.max(S.n+1,Date.now());store.set('ctl',{code:S.code,key:S.key,n,did:S.did,t:Date.now()});const cmd={n,a,d,ph:S.H.ph,ri:S.H.ri,did:S.did};cmd.sig=await ctlSig(S.key,cmdStr(cmd));S.pend=n;S.q=(S.q||[]).concat([cmd]).slice(-10);ctlPub();SFX.tap();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}ctlPatch(S.H,ctlPeers());
+  setTimeout(()=>{if(S.view==='ctl'&&S.pend===n)ctlPub(1)},1500);setTimeout(()=>{if(S.view==='ctl'&&S.pend===n)ctlPub(1)},3200);
   setTimeout(()=>{if(S.view==='ctl'&&S.pend===n){S.pend=null;ctlPatch(S.H,ctlPeers());toast('no','الشاشة ما ردّت، تأكد إنها مفتوحة ومتصلة')}},5000)}
 let crq=0;const ctlSched=()=>{if(!crq)crq=requestAnimationFrame(()=>{crq=0;ctlRender()})};
 const cBtn=(a,label,o={})=>`<button class="btn ${o.cls||''}" data-c="${a}" ${o.d?Object.entries(o.d).map(([k,v])=>`data-${k}="${esc(String(v))}"`).join(' '):''} ${o.dis?'disabled':''}>${o.ic?`<span class="ci">${o.ic}</span>`:''}<span>${label}</span></button>`;
