@@ -1256,16 +1256,27 @@ function bcT(code){let bc=null;try{bc=new BroadcastChannel('iq-'+code)}catch(e){
   return{kind:bc?'local':'none',presence:s=>{mine=s;send();fire()},onPeers:f=>{subs.add(f);setTimeout(()=>f(list()),0);return()=>subs.delete(f)},leave(){clearInterval(hb);bye();try{bc&&bc.close()}catch(e){}}}}
 /* public deploy (Render): a tiny WebSocket relay keeps everyone's presence in sync */
 function wsT(code){const url=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws?room=iq-'+encodeURIComponent(code);
-  const peers=new Map(),subs=new Set();let ws=null,myId='me',mine=null,closed=false,retry=0;
+  const peers=new Map(),subs=new Set();let ws=null,myId='me',mine=null,closed=false,retry=0,canPing=false,pingT=0,stT=0,hidAt=0;
   const list=()=>[{id:myId,me:true,s:mine},...[...peers].map(([k,s])=>({id:k,me:false,s}))],fire=()=>{const l=list();subs.forEach(f=>f(l))};
-  const flush=()=>{if(ws&&ws.readyState===1)try{ws.send(JSON.stringify({t:'p',s:mine}))}catch(e){}};
+  const send=o=>{if(ws&&ws.readyState===1)try{ws.send(JSON.stringify(o));return true}catch(e){}return false};
+  const flush=()=>send({t:'p',s:mine});
   let rt=0;const later=()=>{clearTimeout(rt);rt=setTimeout(conn,Math.min(8000,400*2**retry++))};
+  /* keep the last known peers for a short while during a reconnect, so screens do not flash "not connected" */
+  const stale=()=>{clearTimeout(stT);stT=setTimeout(()=>{if(!ws||ws.readyState!==1){peers.clear();fire()}},4000)};
   const conn=()=>{clearTimeout(rt);if(closed||(ws&&ws.readyState<2))return;let sock;try{sock=ws=new WebSocket(url)}catch(e){return later()}
-    sock.onmessage=e=>{if(sock!==ws)return;let m;try{m=JSON.parse(e.data)}catch(x){return}if(m.t==='hello'){myId=m.id;peers.clear();for(const q of m.peers||[])peers.set(q.id,q.s);retry=0;flush();fire();ready()}else if(m.t==='p'){peers.set(m.id,m.s);fire()}else if(m.t==='bye'){peers.delete(m.id);fire()}};
-    sock.onclose=()=>{if(closed||sock!==ws)return;peers.clear();fire();later()}};
+    sock.onmessage=e=>{if(sock!==ws)return;let m;try{m=JSON.parse(e.data)}catch(x){return}
+      if(m.t==='pong'){clearTimeout(pingT);pingT=0;return}
+      if(m.t==='hello'){clearTimeout(stT);clearTimeout(pingT);pingT=0;canPing=m.v>=2;myId=m.id;peers.clear();for(const q of m.peers||[])peers.set(q.id,q.s);retry=0;flush();fire();ready()}else if(m.t==='p'){peers.set(m.id,m.s);fire()}else if(m.t==='bye'){peers.delete(m.id);fire()}};
+    sock.onclose=()=>{if(closed||sock!==ws)return;clearTimeout(pingT);pingT=0;stale();later()}};
+  /* iOS/iPadOS can keep a socket "open" after sleep or an app switch although the server already dropped it:
+     ask the server, and open a fresh socket when it does not answer */
+  const kick=()=>{if(closed)return;clearTimeout(pingT);pingT=0;const old=ws;ws=null;try{old&&old.close()}catch(e){}retry=0;stale();conn()};
+  const check=(ms=2500)=>{if(closed)return;if(!ws||ws.readyState>1){retry=0;return conn()}if(ws.readyState!==1||!canPing||pingT)return;if(!send({t:'ping'}))return kick();pingT=setTimeout(()=>{pingT=0;kick()},ms)};
   let ready;const readyP=new Promise(r=>ready=r);setTimeout(()=>ready(),5000);
-  const vis=()=>{if(!document.hidden&&!closed&&(!ws||ws.readyState>1)){retry=0;conn()}};conn();document.addEventListener('visibilitychange',vis);
-  return readyP.then(()=>({kind:'room',presence:s=>{mine=s;flush();fire()},onPeers:f=>{subs.add(f);setTimeout(()=>f(list()),0);return()=>subs.delete(f)},leave(){closed=true;clearTimeout(rt);document.removeEventListener('visibilitychange',vis);try{ws&&ws.close()}catch(e){}}}))}
+  const vis=e=>{if(closed)return;if(document.hidden){hidAt=Date.now();return}hidAt=0;if(!ws||ws.readyState>1){retry=0;return conn()}check()};
+  const hb=setInterval(()=>{if(!document.hidden)check(4000)},20000);
+  conn();document.addEventListener('visibilitychange',vis);addEventListener('pageshow',vis);addEventListener('online',vis);addEventListener('focus',vis);
+  return readyP.then(()=>({kind:'room',check,presence:s=>{mine=s;flush();fire()},onPeers:f=>{subs.add(f);setTimeout(()=>f(list()),0);return()=>subs.delete(f)},leave(){closed=true;clearTimeout(rt);clearTimeout(pingT);clearTimeout(stT);clearInterval(hb);document.removeEventListener('visibilitychange',vis);removeEventListener('pageshow',vis);removeEventListener('online',vis);removeEventListener('focus',vis);try{ws&&ws.close()}catch(e){}}}))}
 async function openT(code){const room=await roomP;if(!room)return window.__WS?wsT(code):bcT(code);
   let R,lobby=false;try{R=await room.join('iq-'+code)}catch(e){R=room;lobby=true}
   const norm=()=>R.peers().map(p=>({id:p.peer,me:p.isMe&&p.sameTab,s:p.presence&&p.presence.s})).filter(x=>!lobby||x.me||(x.s&&x.s.code===code));
@@ -2320,8 +2331,8 @@ async function ctlStart(code,key){stopAll();wake();history.replaceState(null,'',
 const ctlAck=cx=>{const a=cx.ack;return a&&typeof a==='object'?a[S.did]||0:0};
 function ctlPub(bump){if(bump)S.pb=Date.now();T&&T.presence({role:'ctl',kid:S.kid,did:S.did,q:S.q||[],pb:S.pb||0})}
 async function ctlSend(a,d={}){if(!S.H)return toast('no','شاشة العرض مو متصلة');if(!CRY)return toast('no','التحكم يحتاج رابط آمن (https)');const n=S.n=Math.max(S.n+1,Date.now());store.set('ctl',{code:S.code,key:S.key,n,did:S.did,t:Date.now()});const cmd={n,a,d,ph:S.H.ph,ri:S.H.ri,did:S.did};cmd.sig=await ctlSig(S.key,cmdStr(cmd));S.pend=n;S.q=(S.q||[]).concat([cmd]).slice(-10);ctlPub();SFX.tap();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}ctlPatch(S.H,ctlPeers());
-  setTimeout(()=>{if(S.view==='ctl'&&S.pend===n)ctlPub(1)},1500);setTimeout(()=>{if(S.view==='ctl'&&S.pend===n)ctlPub(1)},3200);
-  setTimeout(()=>{if(S.view==='ctl'&&S.pend===n){S.pend=null;ctlPatch(S.H,ctlPeers());toast('no','الشاشة ما ردّت، تأكد إنها مفتوحة ومتصلة')}},5000)}
+  T&&T.check&&T.check(2000);setTimeout(()=>{if(S.view==='ctl'&&S.pend===n)ctlPub(1)},1500);setTimeout(()=>{if(S.view==='ctl'&&S.pend===n)ctlPub(1)},3200);
+  setTimeout(()=>{if(S.view==='ctl'&&S.pend===n){S.pend=null;ctlPatch(S.H,ctlPeers());toast('no','الشاشة ما ردّت، تأكد إنها مفتوحة ومتصلة')}},7000)}
 let crq=0;const ctlSched=()=>{if(!crq)crq=requestAnimationFrame(()=>{crq=0;ctlRender()})};
 const cBtn=(a,label,o={})=>`<button class="btn ${o.cls||''}" data-c="${a}" ${o.d?Object.entries(o.d).map(([k,v])=>`data-${k}="${esc(String(v))}"`).join(' '):''} ${o.dis?'disabled':''}>${o.ic?`<span class="ci">${o.ic}</span>`:''}<span>${label}</span></button>`;
 function ctlPeers(){const by={};for(const p of S.peers)if(p.s&&p.s.role==='player')by[p.id]=p.s;return by}

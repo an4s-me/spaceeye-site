@@ -40,11 +40,12 @@ wss.on('connection', (ws, req) => {
   const id = 'w' + Math.random().toString(36).slice(2, 10);
   peers.set(id, { ws, s: null });
   ws.isAlive = true;
-  ws.send(JSON.stringify({ t: 'hello', id, peers: [...peers].filter(([k]) => k !== id).map(([k, v]) => ({ id: k, s: v.s })) }));
+  ws.send(JSON.stringify({ t: 'hello', v: 2, id, peers: [...peers].filter(([k]) => k !== id).map(([k, v]) => ({ id: k, s: v.s })) }));
 
   ws.on('pong', () => { ws.isAlive = true; });
   ws.on('message', (data) => {
     let m; try { m = JSON.parse(data); } catch { return; }
+    if (m.t === 'ping') { try { ws.send('{"t":"pong"}'); } catch {} return; }
     if (m.t !== 'p') return;
     const me = peers.get(id); if (!me) return;
     me.s = m.s;
