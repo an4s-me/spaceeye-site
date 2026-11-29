@@ -1747,7 +1747,7 @@ const catCanPick=(k,c,l)=>{const R=S.H.R;return c>=0&&c<5&&l>=0&&l<3&&!R.used[c+
 const catKey=()=>{const p=S.H.R&&S.H.R.pick;return p?[p.c,p.l,p.qn,p.sk].join('-'):''};
 function catPick(k,c,l){const R=S.H.R;R.used[c+'-'+l]=k;R.cc[k][c]=(R.cc[k][c]||0)+1;if(l===2)R.hard[k]++;R.pick={c,l,qn:0,sk:0,rev:null};shStep(15);SFX.place();say(`${pName(k)} اختار ${SCATS[c].n} · ${LVN[l]}`);hostPub();S.rph='';hostRender()}
 function catMark(){const H=S.H,p=H.R.pick;if(!p||!H.qx)return;const L=H.qx['c'+p.c+'-'+p.l];if(L)markUsed('c'+SCATS[p.c].id+p.l,L[p.qn+p.sk])}
-function catAnswer(k,a){catMark();const H=S.H,R=H.R,p=R.pick,q=catQ(H.seed,p.c,p.l,p.qn+p.sk),ok=a===q.ans,P=CATP[p.l],d=ok?P:-P/2;R.pts[k]+=d;(S.catLog=S.catLog||[]).push({k,c:p.c,l:p.l,q:q.q,ca:q.opts[q.ans],a:q.opts[a],d,r:R.rep&&R.rep[k]?nmOf(R.rep[k]):'',rid:R.rep&&R.rep[k]?(S.pid||{})[R.rep[k]]||'':''});p.rev={a,ok,d};ok?SFX.ok():SFX.bad();say(ok?`${pName(k)} جاوب صح! +${d}`:`${pName(k)} غلط ${d}`);shStep(4);hostPub();shHud()}
+function catAnswer(k,a){catMark();const H=S.H,R=H.R,p=R.pick,q=catQ(H.seed,p.c,p.l,p.qn+p.sk),ok=a===q.ans,P=CATP[p.l],d=ok?P:-P/2;R.pts[k]+=d;(S.catLog=S.catLog||[]).push({k,c:p.c,l:p.l,q:q.q,ca:q.opts[q.ans],a:q.opts[a],d,r:R.rep&&R.rep[k]?nmOf(R.rep[k]):'',rid:R.rep&&R.rep[k]?pidOf(R.rep[k]):''});p.rev={a,ok,d};ok?SFX.ok():SFX.bad();say(ok?`${pName(k)} جاوب صح! +${d}`:`${pName(k)} غلط ${d}`);shStep(4);hostPub();shHud()}
 function catTimeout(){const H=S.H,R=H.R;
   if(!R.pick){let opts=[];for(let l=0;l<3&&!opts.length;l++)for(let c=0;c<5;c++)if(catCanPick(R.turn,c,l))opts.push([c,l]);if(!opts.length)return catNextTurn();const[c,l]=opts[Math.floor(Math.random()*opts.length)];say('انتهى وقت الاختيار، اخترنا خانة سهلة');return catPick(R.turn,c,l)}
   if(!R.pick.rev){catMark();R.pick.rev={a:null,ok:false,d:0};{const p=R.pick,q=catQ(H.seed,p.c,p.l,p.qn+p.sk);(S.catLog=S.catLog||[]).push({k:R.turn,c:p.c,l:p.l,q:q.q,ca:q.opts[q.ans],a:'انتهى الوقت',d:0,r:R.rep&&R.rep[R.turn]?nmOf(R.rep[R.turn]):''})}SFX.bad();say(`${pName(R.turn)} خلص وقته`);shStep(4);hostPub();shHud();return}
@@ -1772,7 +1772,7 @@ const nearIdx=()=>{const R=S.H.R;return(R.base||0)+R.qi+R.sk};
 function nearQ(seed,idx){const a=S.nall&&S.nall.s===seed&&S.nall.a.length?S.nall.a:(S.nall={s:seed,a:nearAll(seed)}).a;return a[idx%a.length]}
 function nearAnswer(k,v){const R=S.H.R;S.nans[k]=v;R.done[k]=1;SFX.place();if(present().every(x=>R.done[x]))return nearReveal();hostPub();shHud()}
 function nearReveal(){if(S.H.qx&&S.H.qx.near)markUsed('near',S.H.qx.near[nearIdx()%S.H.qx.near.length]);const H=S.H,R=H.R,q=nearQ(H.seed,nearIdx()),ds={};for(const k of present())if(S.nans[k]!=null)ds[k]=Math.round(Math.abs(S.nans[k]-q[1])*1e6)/1e6;
-  const ks=Object.keys(ds),best=ks.length?Math.min(...ks.map(k=>ds[k])):null,win=ks.filter(k=>ds[k]===best),res={q:nearIdx(),v:{...S.nans},win,ex:best===0,rp:Object.fromEntries(present().map(k=>[k,R.rep&&R.rep[k]?nmOf(R.rep[k]):''])),rpid:Object.fromEntries(present().map(k=>[k,R.rep&&R.rep[k]?(S.pid||{})[R.rep[k]]||'':'']))};
+  const ks=Object.keys(ds),best=ks.length?Math.min(...ks.map(k=>ds[k])):null,win=ks.filter(k=>ds[k]===best),res={q:nearIdx(),v:{...S.nans},win,ex:best===0,rp:Object.fromEntries(present().map(k=>[k,R.rep&&R.rep[k]?nmOf(R.rep[k]):''])),rpid:Object.fromEntries(present().map(k=>[k,R.rep&&R.rep[k]?pidOf(R.rep[k]):'']))};
   R.res.push(res);R.st='r';if(H.ph==='tb'){if(win.length===1)H.tbw=win[0]}else for(const k of win)R.pts[k]+=NEARP;
   win.length?SFX.ok():SFX.bad();say(win.length?(win.length>1?(H.ph==='tb'?'نفس القرب، سؤال حسم جديد':'الفريقين نفس القرب!'):`${pName(win[0])} الأقرب${res.ex?' — بالضبط!':''}`):'محد جاوب');shStep(7);hostPub();S.rph='';hostRender()}
 function nearTimeout(){const H=S.H,R=H.R;if(R.st==='a')return nearReveal();
@@ -2204,8 +2204,10 @@ function xGameData(){const H=S.H,pr=present(),w=winnerOf(H);return{code:S.code,d
 
 /* per-player indicators for the end of a group game */
 const raceFull=(t,q,v,p)=>t==='speed'?p>=20:t==='ord'?p>=40:t==='diff'?String((v||{}).f||'').split(',').filter(Boolean).length>=3:t==='iq'||t==='tf'?p>0:p>0;
-function xPlayers(){const H=S.H||S.host,P={},nameOf={},get=(k,id,n)=>{const key=k+'|'+(id||n);if(n)nameOf[key]=n;return P[key]||(P[key]={k,n,id,p:0,full:0,part:0,q:0,rd:{},ft:[],rep:0,repOk:0,repPts:0})};
-  for(const k of['p1','p2'])for(const id of(H.mem&&H.mem[k])||[])get(k,(S.pid||{})[id]||'',nmOf(id));
+/* a player's stable id: live presence first, then the last presence kept for a dropped member */
+const pidOf=id=>(S.pid||{})[id]||((S.memo||{})[id]||{}).pid||'';
+function xPlayers(){const H=S.H||S.host,P={},nameOf={},get=(k,id,n)=>{if(!id&&n){const hit=Object.keys(P).find(x=>P[x].k===k&&(nameOf[x]||P[x].n)===n);if(hit)return P[hit]}const key=k+'|'+(id||n);if(n)nameOf[key]=n;return P[key]||(P[key]={k,n,id,p:0,full:0,part:0,q:0,rd:{},ft:[],rep:0,repOk:0,repPts:0})};
+  for(const k of['p1','p2'])for(const id of(H.mem&&H.mem[k])||[])get(k,pidOf(id),nmOf(id));
   for(const r of S.arch||[]){for(const it of r.items||[]){if(it.by&&!it.void)for(const k in it.by)for(const m of it.by[k]){const o=get(k,m.id,m.n);o.q++;o.p+=m.p;if(m.f)o.full++;else if(m.p>0)o.part++;o.rd[r.n]=(o.rd[r.n]||0)+m.p}
       if(r.t==='cat'&&it.r&&!it.void){const o=get(it.team,it.rid,it.r);o.rep++;if(it.p>0)o.repOk++;o.repPts+=it.p||0;o.rd[r.n]=(o.rd[r.n]||0)+(it.p||0)}
       if(r.t==='near'&&it.rp)for(const k in it.rp)if(it.rp[k]){const o=get(k,(it.rpid||{})[k],it.rp[k]),w=(it.win||[]).includes(k);o.rep++;if(w){o.repOk++;o.repPts+=NEARP;o.rd[r.n]=(o.rd[r.n]||0)+NEARP}}}
