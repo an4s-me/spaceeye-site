@@ -1030,6 +1030,71 @@ html.disp .wrap.show.tv{height:calc(100vh / var(--tz,1));height:calc(100dvh / va
 html.disp .wrap.tv:not(.show){min-height:calc(100vh / var(--tz,1))}
 .phead .me>span{flex:0 1 auto;min-width:3.4em}
 .phead .me small{flex:0 4 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---- TV guide slides ---- */
+.guide.tv .gslides{margin-top:14px}
+.guide.tv .gtabs{display:flex;justify-content:center;gap:14px;margin:0 0 22px}
+.guide.tv .gtab{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;padding:12px 26px 12px 30px;border-radius:999px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);font-size:28px;color:var(--muted)}
+.guide.tv .gtab b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);font-size:24px}
+.guide.tv .gtab i{position:absolute;inset:auto 0 0 auto;height:4px;width:0;background:var(--cyan);transition:width .15s linear}
+.guide.tv .gtab.on{color:var(--ink);border-color:var(--cyan);background:rgba(0,217,255,.1)}
+.guide.tv .gtab.on b{background:var(--cyan);color:#06101c}
+.guide.tv .gtab.done b{background:rgba(0,217,255,.25);color:var(--ink)}
+.guide.tv .gsl{display:none;min-height:600px;align-items:center}
+.guide.tv .gslides[data-s="0"] .s0,.guide.tv .gslides[data-s="1"] .s1,.guide.tv .gslides[data-s="2"] .s2{display:grid;animation:gslIn .55s cubic-bezier(.2,.8,.3,1)}
+@keyframes gslIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.guide.tv .s0{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px}
+.guide.tv .s0 .gmode{zoom:1.45;margin:0}
+.guide.tv .s0 .gcols{margin:0}
+.guide.tv .s0 h3,.guide.tv .s2 h3{font-size:30px;margin:0 0 18px;color:var(--muted)}
+.guide.tv .s0 .gsteps li{font-size:36px;line-height:1.4;gap:20px;margin-bottom:22px;align-items:center}
+.guide.tv .s0 .gsteps li b{width:58px;height:58px;font-size:30px;flex:none}
+.guide.tv .s1{justify-items:center}
+.guide.tv .s1 .gdz{zoom:1.42}
+.guide.tv .s2 .gcols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;margin:0;width:100%}
+.guide.tv .s2 .gp{font-size:32px;padding:18px 26px;margin-bottom:14px}
+.guide.tv .s2 .gp b{font-size:46px}
+.guide.tv .s2 .grules li{font-size:32px;line-height:1.45;margin-bottom:18px}
+@media (prefers-reduced-motion:reduce){.guide.tv .gslides .gsl{animation:none!important}}
+
+/* representative of the round */
+.grepr{display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap;margin:16px 0 4px}
+.grepr .grp{display:flex;align-items:center;gap:14px;padding:10px 26px 10px 18px;border-radius:999px;border:2px solid #FFC53D;background:rgba(255,197,61,.08);position:relative}
+.grepr .grp small{display:block;color:var(--muted);font-size:20px}
+.grepr .grp b{display:block;font-size:34px;line-height:1.2}
+.grepr .gcr svg{width:44px;height:44px;display:block}
+.grepr>p{flex-basis:100%;text-align:center;margin:4px 0 0;color:var(--muted);font-size:22px}
+.grepr.ph{justify-content:flex-start;gap:12px;padding:12px 14px;border-radius:16px;border:1.5px solid rgba(255,197,61,.45);background:rgba(255,197,61,.06);margin:12px 0}
+.grepr.ph.me{border-color:#FFC53D;background:rgba(255,197,61,.14);box-shadow:0 0 0 3px rgba(255,197,61,.15)}
+.grepr.ph .gcr svg{width:34px;height:34px}
+.grepr.ph b{display:block;font-size:18px;line-height:1.35}
+.grepr.ph small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.mav .mavw{position:relative;display:inline-flex}
+.mav .mavw.rep>*{box-shadow:0 0 0 3px #FFC53D}
+.mav .mavw.rep::before{content:'';position:absolute;top:-17px;left:50%;width:24px;height:20px;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M3 18.5h18l-1.6-10-4.6 4.3L12 5l-2.8 7.8-4.6-4.3z' fill='%23FFC53D'/%3E%3C/svg%3E") center/contain no-repeat;z-index:2}
+.phead .crn{flex:none;display:inline-grid;place-items:center}
+.phead .crn svg{width:20px;height:20px}
+.guide.tv{width:1440px;max-width:100%}
+.guide.tv .gslides{width:100%}
+.guide.tv .s0 .gmode{zoom:1.25}
+.guide.tv .gsl{min-height:560px}
+/* slides share one grid cell, so the stage height (and TV zoom) stays the same on every slide */
+.guide.tv .gslides{display:grid;grid-template-areas:"tabs" "sl"}
+.guide.tv .gtabs{grid-area:tabs}
+.guide.tv .gsl{grid-area:sl;display:grid!important;visibility:hidden;opacity:0;min-height:0}
+.guide.tv .gslides[data-s="0"] .s0,.guide.tv .gslides[data-s="1"] .s1,.guide.tv .gslides[data-s="2"] .s2{visibility:visible;opacity:1}
+.guide.tv .gsl .gcols.one{grid-template-columns:minmax(0,1fr)}
+.guide.tv .s0 .gsteps li{font-size:34px}
+
+.guide.tv .gh{display:flex;align-items:center;gap:20px}
+.guide.tv .gh .grepr{order:3;margin:0 auto 0 0;flex-wrap:nowrap;gap:16px}
+.guide.tv .gh .grepr .grp{padding:8px 20px 8px 14px}
+.guide.tv .gh .grepr .grp b{font-size:30px}
+.guide.tv .gh .grepr .grp small{font-size:18px}
+.guide.tv .gtabs{margin:6px 0 16px}
+.guide.tv .s1 .gdz{zoom:1.3}
+.guide.tv .gh h1{font-size:58px}
+.grepr.ph{flex-wrap:nowrap}
 /* ---------- round demo (demo.js): who-plays strip · phone practice · TV walkthrough ---------- */
 .dm-i{width:1.1em;height:1.1em;flex:none;display:inline-block;vertical-align:-.18em}
 .dm-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -1975,8 +2040,8 @@ function guideHTML(t,H,tv){const g=GUIDE[t],rules=t==='bet'&&H&&H.rounds?[`أق�
   const how=`<div class="gcol"><h3>شلون تنلعب</h3><ol class="gsteps">${g.how.map((x,i)=>`<li style="--si:${i}"><b class="num">${i+1}</b><span>${esc(x)}</span></li>`).join('')}</ol></div>`,pr=`<div class="gcol"><h3>النقاط</h3><div class="gpts">${g.pts.map(([l,v,c],i)=>`<div class="gp ${c}" style="--si:${i}"><span>${esc(l)}</span><b class="num">${ltrV(v)}</b></div>`).join('')}</div></div>
     <div class="gcol"><h3>القواعد</h3><ul class="grules">${rules.map((x,i)=>`<li style="--si:${i}">${esc(x)}</li>`).join('')}</ul></div>`,cols=`<div class="gcols">${how}${pr}</div>`,
    mode=dm?`<div class="gmode">${dmModeHTML(t,tv)}</div>`:`<div class="gwho">${esc(g.who)}</div>`,demo=dm?`<div class="gdemo">${dmDemoHTML(t,tv)}</div>`:'';
-  return`<div class="guide ${tv?'tv':'ph'}"><div class="gh"><div class="rico">${ric(t,tv?50:36)}</div><div class="ght"><div class="glab">${rLabel(H.ri,H.rounds.length)}</div><h1>${RD[t].n}</h1><div class="gmeta"><span class="gchip">${RD[t].sub}</span><span class="gchip ${RD[t].penalty?'pen':'nop'}">${RD[t].penalty?'الغلط ينقص من النقاط':'بدون خصم'}</span></div></div></div>
-   ${tv&&dm?`<div class="gbody"><div class="gtext">${mode}<div class="gcols">${pr}</div></div><div class="gside">${demo}<div class="gcols one">${how}</div></div></div>`:mode+demo+cols}</div>`}
+  return`<div class="guide ${tv?'tv':'ph'}"><div class="gh"><div class="rico">${ric(t,tv?50:36)}</div>${tv?repBlock(t,H,1):''}<div class="ght"><div class="glab">${rLabel(H.ri,H.rounds.length)}</div><h1>${RD[t].n}</h1><div class="gmeta"><span class="gchip">${RD[t].sub}</span><span class="gchip ${RD[t].penalty?'pen':'nop'}">${RD[t].penalty?'الغلط ينقص من النقاط':'بدون خصم'}</span></div></div></div>
+   ${tv?'':repBlock(t,H,0)}${tv&&dm?`<div class="gslides" data-gt="${t}" data-s="${gslNow(t,H).s}"><div class="gtabs">${['شلون تنلعب','مثال','النقاط والقواعد'].map((x,i)=>`<div class="gtab" data-i="${i}"><b class="num">${i+1}</b><span>${x}</span><i></i></div>`).join('')}</div><div class="gsl s0">${mode}<div class="gcols one">${how}</div></div><div class="gsl s1"><div class="gdz">${demo}</div></div><div class="gsl s2"><div class="gcols">${pr}</div></div></div>`:mode+demo+cols}</div>`}
 function guideAck(){const H=S.H,key=H.ep+'|'+H.ri;for(const k of['p1','p2']){const el=document.getElementById('ga-'+k);if(!el)continue;if(!H.slots[k]){el.hidden=true;continue}const ms=teamMs(k),rd=ms.filter(m=>m.gotit===key),sig=ms.map(m=>m.id+(m.gotit===key?1:0)).join();if(el.dataset.s===sig)continue;el.dataset.s=sig;const all=ms.length&&rd.length===ms.length;el.classList.toggle('all',!!all);
   el.innerHTML=`<span class="gan ${k}c" title="${esc(pName(k))}">${emb(k,26)}</span><span class="avs">${ms.map(m=>`<span class="ra ${m.gotit===key?'y':'w'}" title="${esc(m.name)}">${avHTML((S.av||{})[m.id],m.name,k,44)}${m.gotit===key?'<b class="rk">✓</b>':''}</span>`).join('')}</span><span class="gcnt">${all?'الكل قرا ✓':`قرا <b class="num">${rd.length}</b> من <b class="num">${ms.length}</b>`}</span>`}}
 const catFresh=()=>{const k=S.H.ep+'|'+S.H.ri;if(S.catDeal===k)return false;S.catDeal=k;return true};
@@ -2066,6 +2131,9 @@ const tInit=n=>String(n||'').replace(/^الفريق\s*/,'').trim().slice(0,1)||'
 /* ---------- host engine ---------- */
 const present=()=>['p1','p2'].filter(k=>S.H.slots[k]);
 const conn=k=>S.H.mem[k].filter(id=>S.peers.some(p=>p.id===id));
+/* one representative per team for the whole round, a different member every round */
+const REPR=new Set(['cat','mem','near','bet']);
+function repFor(k){const H=S.H,r=H.nrep&&H.nrep[k];if(r&&conn(k).includes(r))return r;if(r&&H.R&&H.R.rep&&H.R.rep[k]&&conn(k).includes(H.R.rep[k]))return H.R.rep[k];const c=conn(k);return c[0]||r||nextRep(k)}
 function nextRep(k){const H=S.H;H.repc=H.repc||{p1:0,p2:0};return repOf(k,H.repc[k]++)}
 function repOf(k,i){const c=conn(k),m=c.length?c:S.H.mem[k];return m.length?m[((i%m.length)+m.length)%m.length]:null}
 const repOK=(k,id)=>{const R=S.H.R,r=R.rep&&R.rep[k];return!r||id===r||!conn(k).includes(r)};
@@ -2078,15 +2146,15 @@ function shGo(){const H=S.H;if(!H.slots.p1&&!H.slots.p2)return;S.arch=[];S.catLo
   H.tot={p1:0,p2:0};H.hist=[];H.ri=0;H.fin=null;H.pause=false;H.tbw=null;S.lastN={};S.hideOv=false;S.memo={};S.nall=null;
   store.set('qg',store.get('qg',0)+1);const qx={};H.rounds.forEach((t,ri)=>{if(t==='speed')qx['sp'+ri]=pickFresh('sp',SPEED.length,10);if(t==='tf')qx['tf'+ri]=pickFresh('tf',TFB.length,10);if(t==='ord')qx['or'+ri]=pickFresh('or',ORDB.length,5)});
   qx.near=pickFresh('near',NEARB.length,24,null,false);qx.bet=pickFresh('bet',BETB.length,4,null,false);if(H.rounds.includes('cat'))SCATS.forEach((c,ci)=>[0,1,2].forEach(l=>{qx['c'+ci+'-'+l]=pickFresh('c'+c.id+l,c.q[l].length,6,null,false)}));H.qx=qx;shIntro()}
-function shIntro(){const H=S.H;S.tk=[];H.ph='intro';H.lb=false;H.R={};H.left=0;H.dur=0;H.vd=[];S.rph='';S.endAt=Infinity;S.stepEnd=Infinity;S.sweep=1;shTickStart();hostPub();hostRender();SFX.join()}
+function shIntro(){const H=S.H;S.tk=[];{const t=H.rounds[H.ri];H.nrep={};if(REPR.has(t))for(const k of present())H.nrep[k]=nextRep(k)}H.ph='intro';H.lb=false;H.R={};H.left=0;H.dur=0;H.vd=[];S.rph='';S.endAt=Infinity;S.stepEnd=Infinity;S.sweep=1;shTickStart();hostPub();hostRender();SFX.join()}
 function shStart(){const H=S.H;if(H.ph!=='intro')return;H.pause=false;H.ph='cd';H.left=3;S.endAt=Date.now()+3000;S.rph='';hostPub();hostRender();SFX.cd()}
 function shPlay(){const H=S.H,t=H.rounds[H.ri],now=Date.now(),pr=present(),trail=pr.length>1&&H.tot.p2<H.tot.p1?'p2':pr[0];H.ph='play';S.rph='';S.prev={};S.pq={};H.vd=[];S.revSeen=0;
   if(RD[t].race){H.dur=RD[t].dur;H.left=H.dur;S.endAt=now+H.dur*1000;H.R={}}
-  if(t==='cat'){H.R={turn:trail,tn:{p1:0,p2:0},used:{},cc:{p1:{},p2:{}},hard:{p1:0,p2:0},pick:null,pts:{p1:0,p2:0},rep:{[trail]:nextRep(trail)}};shStep(12)}
-  if(t==='mem'){H.R={turn:trail,open:[],got:'0'.repeat(36),pts:{p1:0,p2:0},att:{p1:0,p2:0},last:null,rep:{[trail]:nextRep(trail)}};S.memLock=false;S.deck=memDeck(H.seed);shStep(10)}
-  if(t==='near'){H.R={base:0,qi:0,sk:0,st:'a',done:{},pts:{p1:0,p2:0},res:[],rep:{}};S.nans={};for(const k of pr)H.R.rep[k]=nextRep(k);shStep(15)}
+  if(t==='cat'){H.R={turn:trail,tn:{p1:0,p2:0},used:{},cc:{p1:{},p2:{}},hard:{p1:0,p2:0},pick:null,pts:{p1:0,p2:0},rep:{[trail]:repFor(trail)}};shStep(12)}
+  if(t==='mem'){H.R={turn:trail,open:[],got:'0'.repeat(36),pts:{p1:0,p2:0},att:{p1:0,p2:0},last:null,rep:{[trail]:repFor(trail)}};S.memLock=false;S.deck=memDeck(H.seed);shStep(10)}
+  if(t==='near'){H.R={base:0,qi:0,sk:0,st:'a',done:{},pts:{p1:0,p2:0},res:[],rep:{}};S.nans={};for(const k of pr)H.R.rep[k]=repFor(k);shStep(15)}
   if(t==='bet'){const cap={};for(const k of pr)cap[k]=betCap(H.tot[k]||0,H.rounds);H.R={st:'w',cap,wl:{},al:{},w:null,a:null,ok:null,pts:{p1:0,p2:0},v:0,rep:{}};S.bets={};S.bans={};S.bq=null;
-    for(const k of pr){H.R.rep[k]=nextRep(k);if(!cap[k]){S.bets[k]=0;H.R.wl[k]=1}}if(pr.every(k=>H.R.wl[k])){hostPub();return betQStage()}shStep(15)}
+    for(const k of pr){H.R.rep[k]=repFor(k);if(!cap[k]){S.bets[k]=0;H.R.wl[k]=1}}if(pr.every(k=>H.R.wl[k])){hostPub();return betQStage()}shStep(15)}
   hostPub();hostRender();SFX.go()}
 function shStep(sec){const H=S.H;H.dur=sec;H.left=sec;S.stepEnd=Date.now()+sec*1000}
 function shTickStart(){if(tick)clearInterval(tick);tick=setInterval(shTick,250)}
@@ -2125,7 +2193,7 @@ function catTimeout(){const H=S.H,R=H.R;
   R.pick.qn++;R.pick.rev=null;if(R.pick.qn<2){shStep(15);hostPub();S.rph='';hostRender();return}
   catNextTurn()}
 function catNextTurn(){const R=S.H.R;R.pick=null;R.tn[R.turn]++;const pr=present(),turns=RD.cat.turns;if(pr.every(x=>R.tn[x]>=turns))return shEndRound();
-  const live=x=>pr.includes(x)&&R.tn[x]<turns&&conn(x).length>0,o=OTH(R.turn);if(!live(o)&&!live(R.turn))return shEndRound();R.turn=live(o)?o:R.turn;R.rep={[R.turn]:nextRep(R.turn)};R.repWas={};shStep(12);hostPub();S.rph='';hostRender()}
+  const live=x=>pr.includes(x)&&R.tn[x]<turns&&conn(x).length>0,o=OTH(R.turn);if(!live(o)&&!live(R.turn))return shEndRound();R.turn=live(o)?o:R.turn;R.rep={[R.turn]:repFor(R.turn)};R.repWas={};shStep(12);hostPub();S.rph='';hostRender()}
 function catVoid(){const R=S.H.R,p=R.pick;if(!p||p.qn+p.sk+1>5)return;if(p.rev){R.pts[R.turn]-=p.rev.d;const lg=S.catLog||[],x=lg[lg.length-1];if(x&&x.k===R.turn&&x.c===p.c&&x.l===p.l)x.v=1}p.sk++;p.rev=null;say('المقدّم ألغى السؤال، هذا سؤال بديل');shStep(15);hostPub();S.rph='';hostRender()}
 /* memory: 6×6, 8 attempts per team, the turn always passes */
 function memFlip(k,i){const H=S.H,R=H.R;if(R.turn!==k||S.memLock||i<0||i>=36||R.got[i]!=='0'||R.open.includes(i)||R.open.length>=2)return;R.open.push(i);SFX.tap();
@@ -2135,7 +2203,7 @@ function memFlip(k,i){const H=S.H,R=H.R;if(R.turn!==k||S.memLock||i<0||i>=36||R.
   else{hostPub();shHud()}}
 function memPass(){const H=S.H,R=H.R,pr=present();if(!R.got.includes('0')||pr.every(k=>R.att[k]>=MEMA))return shEndRound();
   const o=OTH(R.turn),can=x=>pr.includes(x)&&R.att[x]<MEMA&&conn(x).length>0;if(can(o))R.turn=o;else if(!can(R.turn))return shEndRound();
-  R.rep={[R.turn]:nextRep(R.turn)};R.repWas={};shStep(10);hostPub();shHud()}
+  R.rep={[R.turn]:repFor(R.turn)};R.repWas={};shStep(10);hostPub();shHud()}
 function memSettle(){const H=S.H,R=H.R;if(H.ph!=='play'||H.rounds[H.ri]!=='mem'||!S.memLock)return;if(H.pause){S.memPend=true;return}S.memPend=false;R.open=[];S.memLock=false;memPass()}
 function memTimeout(){const R=S.H.R;if(S.memLock)return;R.open=[];R.att[R.turn]++;SFX.bad();say(`${pName(R.turn)} خلص وقته، المحاولة راحت`);memPass()}
 /* closest number (round + tiebreaker) */
@@ -2148,7 +2216,7 @@ function nearReveal(){if(S.H.qx&&S.H.qx.near)markUsed('near',S.H.qx.near[nearIdx
   win.length?SFX.ok():SFX.bad();say(win.length?(win.length>1?(H.ph==='tb'?'نفس القرب، سؤال حسم جديد':'الفريقين نفس القرب!'):`${pName(win[0])} الأقرب${res.ex?' — بالضبط!':''}`):'محد جاوب');shStep(7);hostPub();S.rph='';hostRender()}
 function nearTimeout(){const H=S.H,R=H.R;if(R.st==='a')return nearReveal();
   if(H.ph==='tb'){if(H.tbw)return shFinal()}else if(R.qi+1>=5)return shEndRound();
-  R.qi++;R.st='a';R.done={};S.nans={};for(const k of present())R.rep[k]=nextRep(k);shStep(15);hostPub();S.rph='';hostRender()}
+  R.qi++;R.st='a';R.done={};S.nans={};for(const k of present())R.rep[k]=H.ph==='tb'?nextRep(k):repFor(k);shStep(15);hostPub();S.rph='';hostRender()}
 function nearVoid(){const H=S.H,R=H.R;if(R.st==='r'){const last=R.res.pop();if(last&&H.ph!=='tb')for(const k of last.win)R.pts[k]-=NEARP;if(H.ph==='tb')H.tbw=null}
   R.sk++;R.st='a';R.done={};S.nans={};say('المقدّم ألغى السؤال، هذا سؤال بديل');shStep(15);hostPub();S.rph='';hostRender()}
 /* final wager */
@@ -2178,7 +2246,7 @@ const awardsOf=(H,k)=>H.hist.filter(h=>{const o=OTH(k);return h[k]>0&&(!H.slots[
 const visTot=(H,k)=>{const t=(H.tot||{})[k]||0,l=H.hist&&H.hist[H.hist.length-1];return(H.ph==='rend'&&!H.rsh)||(H.ph==='end'&&!H.wsh)?t-((l&&l[k])||0):t};
 const turnTeam=()=>{const H=S.H,t=H.rounds[H.ri],R=H.R||{};return H.ph==='play'&&(t==='cat'||t==='mem')?R.turn:null};
 function shScoreBar(){const H=S.H,t=H.ph==='tb'?'near':H.rounds[H.ri],R=H.R||{},timed=(H.ph==='play'||H.ph==='tb')&&H.dur&&!((t==='near'||t==='bet')&&R.st==='r'),cmp=['intro','cd','rev','rend','end','tb'].includes(H.ph)||(H.ph==='play'&&t!=='cat');
-  const side=k=>`<div class="tplate ${k} ${H.slots[k]?'':'off'}"><div class="tpi"><div class="tn">${emb(k,30)}<span>${esc(pName(k))}</span><span class="turnb" id="tb-${k}" hidden>دوره</span></div><div class="mav">${(H.mem[k]||[]).slice(0,6).map(id=>avHTML((S.av||{})[id],nmOf(id),k,44)).join('')}</div><div class="lr" id="lr-${k}" hidden></div></div><div class="scv num" id="ts-${k}" data-v="${visTot(H,k)}">${visTot(H,k)}</div></div>`;
+  const side=k=>`<div class="tplate ${k} ${H.slots[k]?'':'off'}"><div class="tpi"><div class="tn">${emb(k,30)}<span>${esc(pName(k))}</span><span class="turnb" id="tb-${k}" hidden>دوره</span></div><div class="mav">${(H.mem[k]||[]).slice(0,6).map(id=>`<span class="mavw${id===curRep(H,k)?' rep':''}">${avHTML((S.av||{})[id],nmOf(id),k,44)}</span>`).join('')}</div><div class="lr" id="lr-${k}" hidden></div></div><div class="scv num" id="ts-${k}" data-v="${visTot(H,k)}">${visTot(H,k)}</div></div>`;
   return`<div class="hud2 ${cmp?'cmp':''} ${cmp&&!timed?'nt':''}">${side('p1')}<div class="hmid"><div class="rlab">${H.ph==='tb'?'سؤال الحسم':rLabel(H.ri,H.rounds.length)}</div>${dial(timed?H.left:0,timed?H.dur:0,timed?'htm':'',timed?'':ric(t,46))}<div class="rname">${H.ph==='tb'?'الأقرب يفوز':RD[t].n}</div><div class="rpen ${RD[t].penalty&&H.ph!=='tb'?'pen':''}">${H.ph==='tb'?'تعادل بالنقاط':RD[t].penalty?'الغلط ينقص من النقاط':'بدون خصم'}${H.live?' · العرض المفتوح':''}</div></div>${side('p2')}</div>`}
 function shHostRender(){const H=S.H,t=H.ph==='tb'?'near':H.rounds[H.ri],R=H.R||{};
   const key=[H.ph,H.ri,H.pause?1:0,H.rsh?1:0,H.wsh?1:0,H.lb?1:0,H.pst?1:0,S.ctlOn?1:0,H.ph==='cd'?H.left:'',S.hideOv?1:0,
@@ -2392,7 +2460,7 @@ function shPlRender(){const H=S.host,L=S.L,k=S.slot,t=H.ph==='tb'?'near':H.round
       else body=`<div class="card qcard enter" style="text-align:center"><h2 class="${R.ok[k]?'okc':'noc'}">${R.ok[k]?'ربحتوا الرهان!':'خسرتوا الرهان'}</h2><div class="num" style="font:700 56px/1 var(--f-num);margin:12px 0">${sgn(R.ok[k]?R.w[k]:-R.w[k])}</div><p class="muted">الجواب: ${esc(q.opts[q.ans])}</p></div>`}}
   S.last=L.qi;
   const timer=(H.ph==='play'||H.ph==='tb')&&!(RD[t].race&&L.done)&&!(t==='bet'&&R.st==='r')&&H.dur?ring(left,H.dur||1,'sm','ptm'):'';
-  const head=`<div class="phead"><div class="r1"><div class="me">${avHTML(L.av,L.name,k||'',30)}<span>${esc(L.name)}</span>${k?`<small>${esc(pName2(k))}</small>`:''}</div><div style="display:flex;align-items:center;gap:10px">${timer}<span class="scv num" id="psc" data-v="${k?visTot(H,k):0}">${k?visTot(H,k):0}</span><button class="btn ghost icon" data-act="mute" aria-label="الصوت">${MUTE?I.mute:I.vol}</button><button class="btn ghost icon" data-act="leave" aria-label="مغادرة">${I.exit}</button></div></div>
+  const head=`<div class="phead"><div class="r1"><div class="me">${avHTML(L.av,L.name,k||'',30)}<span>${esc(L.name)}</span>${k&&curRep(H,k)===S.me?`<i class="crn" title="ممثل الفريق">${CROWN}</i>`:''}${k?`<small>${esc(pName2(k))}</small>`:''}</div><div style="display:flex;align-items:center;gap:10px">${timer}<span class="scv num" id="psc" data-v="${k?visTot(H,k):0}">${k?visTot(H,k):0}</span><button class="btn ghost icon" data-act="mute" aria-label="الصوت">${MUTE?I.mute:I.vol}</button><button class="btn ghost icon" data-act="leave" aria-label="مغادرة">${I.exit}</button></div></div>
     <div class="opp"><span class="pill" style="padding:3px 10px">${ric(t,14)} ${H.ph==='tb'?'سؤال الحسم':RD[t].n+` · <span class="num">${H.ri+1}/${H.rounds.length}</span>`}</span>${RD[t].race&&H.ph==='play'?'<span id="opp" style="display:contents"></span>':''}</div></div>`;
   const ro=roleOf(),rk=ro?ro.c+'|'+ro.t:'';document.documentElement.classList.toggle('myturn',!!ro&&ro.c==='go');document.documentElement.style.setProperty('--tc',k==='p2'?'#8C74FF':'#00D9FF');if(ro&&ro.c==='go'&&S.roleK!==rk)turnAlert(ro);S.roleK=rk;
   app.innerHTML=`<div class="wrap pp ${k||''}">${head}${ro?roleStrip(ro):''}${H.lb&&H.ph!=='play'?'<div class="lbban"><i>★</i>المتصدرين معروضين على الشاشة الكبيرة</div>':''}${body}</div>${bar}`;oppUpdate();
@@ -2466,7 +2534,7 @@ function roleOf(){const H=S.host,L=S.L,k=S.slot;if(!H||!k||(H.ph!=='play'&&H.ph!
   if(t==='cat'){if(R.pick&&R.pick.rev)return null;if(R.turn!==k)return{c:'wait',t:'دور '+pName2(R.turn),s:R.pick?'يجاوبون هسه · تابع الشاشة':'يختارون خانة · تابع الشاشة'};
     return rep?{c:'go',t:R.pick?'دورك! اختار الجواب وثبّته':'دورك! اختار خانة لفريقك',s:'انت الممثل · فريقك يقترح عليك والقرار إلك'}:{c:'team',t:'دور فريقك · '+rn+' يقرر',s:R.pick?'اضغط جواب حتى تقترحه عليه':'اضغط خانة حتى تقترحها عليه'}}
   if(t==='mem'){if(R.turn!==k)return{c:'wait',t:'دور '+pName2(R.turn),s:'احفظوا البطاقات اللي يقلبونها'};
-    return rep?{c:'go',t:'دورك! اقلب بطاقتين',s:'انت الممثل بهاي المحاولة · فريقك يساعدك بالتذكر'}:{c:'team',t:'دور فريقك · '+rn+' يقلب',s:'ساعده: گله وين البطاقة'}}
+    return rep?{c:'go',t:'دورك! اقلب بطاقتين',s:'انت ممثل فريقك بهاي الجولة · فريقك يساعدك بالتذكر'}:{c:'team',t:'دور فريقك · '+rn+' يقلب',s:'ساعده: گله وين البطاقة'}}
   if(t==='near'){if(R.st==='r')return null;if(R.done&&R.done[k])return{c:'done',t:'ثبّتوا الجواب ✓',s:'ننتظر الفريق الثاني'};
     return rep?{c:'go',t:'دورك! اكتب رقم الفريق وثبّته',s:'انت الممثل · الفريقين يجاوبون سوية'}:{c:'team',t:rn+' يثبّت رقم الفريق',s:'اكتب رقم واقترحه عليه'}}
   if(t==='bet'){if(R.st==='r')return null;const w=R.st==='w',dn=(w?R.wl:R.al)||{};if(dn[k])return{c:'done',t:w?'راهنتوا ✓':'جاوبتوا ✓',s:'ننتظر الفريق الثاني'};
@@ -2482,6 +2550,24 @@ function turnRib(){const H=S.H,el=document.getElementById('trib');if(!el)return;
   else{if(R.st==='r'){el.hidden=true;return}const pr=present().filter(x=>!(t==='near'?R.done:(R.st==='w'?R.wl:R.al)||{})[x]),rs=pr.map(x=>[x,R.rep&&R.rep[x]]).filter(x=>x[1]);
     html=`${rs.map(([x,r])=>A(r,x,42)).join('')}<b>${rs.length?rs.map(([x,r])=>`<span class="${x}c">${esc(nmOf(r))}</span>`).join(' و'):'الفريقين'}</b><span>${t==='bet'?(R.st==='w'?'يحدد رهان فريقه':'يثبّت جواب فريقه'):'يثبّت رقم فريقه'} · الباقين يقترحون</span>`}
   if(el.dataset.s===html){el.hidden=false;return}const turned=(el.dataset.k||'')!==k&&!!k&&!!el.dataset.s;el.dataset.s=html;el.dataset.k=k;el.className='trib '+(k||'all')+(turned?' flip':'');el.innerHTML=html;el.hidden=false}
+
+/* TV guide as three big slides that rotate by themselves: how to play → worked example → points and rules */
+const GSL={k:'',t0:0};
+function gslNow(t,H){const key=t+'|'+(H?H.ri:'')+'|'+(H?H.ep:'');if(GSL.k!==key){GSL.k=key;GSL.t0=Date.now()}
+  const d=typeof DM_TV!=='undefined'&&DM_TV[t]?DM_TV[t].steps.reduce((a,b)=>a+b[0],0)+800:10000,D=[8500,d,10000],T=D[0]+D[1]+D[2];let e=(Date.now()-GSL.t0)%T,s=0;while(s<2&&e>=D[s]){e-=D[s];s++}return{s,f:e/D[s]}}
+function guideCycle(){const g=document.querySelector('.gslides');if(!g||S.view!=='host'||!S.H)return;const t=g.dataset.gt,n=gslNow(t,S.H);
+  if(g.dataset.s!==String(n.s)){g.dataset.s=n.s;if(n.s===1&&typeof DM_T0!=='undefined')DM_T0[t]=Date.now()}
+  g.querySelectorAll('.gtab').forEach(x=>{const on=+x.dataset.i===n.s;x.classList.toggle('on',on);x.classList.toggle('done',+x.dataset.i<n.s);const i=x.querySelector('i');if(i)i.style.width=on?(n.f*100).toFixed(1)+'%':''})}
+setInterval(guideCycle,150);
+
+/* the round's representative, everywhere the same */
+const CROWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5h18l-1.6-10-4.6 4.3L12 5l-2.8 7.8-4.6-4.3z" fill="#FFC53D" stroke="#7a5200" stroke-width=".8" stroke-linejoin="round"/><rect x="3" y="19.6" width="18" height="2" rx="1" fill="#FFC53D"/></svg>';
+function curRep(H,k){if(!H||!k)return null;const t=H.ph==='tb'?'near':(H.rounds||[])[H.ri];if(H.ph==='tb'||((H.ph==='play')&&REPR.has(t)))return((H.R||{}).rep||{})[k]||null;if((H.ph==='intro'||H.ph==='cd')&&REPR.has(t))return(H.nrep||{})[k]||null;return null}
+function repBlock(t,H,tv){if(!REPR.has(t)||!H.nrep)return'';const ks=['p1','p2'].filter(k=>H.slots&&H.slots[k]&&H.nrep[k]);if(!ks.length)return'';
+  const nm=id=>S.view==='host'?nmOf(id):pName3(id);
+  if(tv)return`<div class="grepr">${ks.map(k=>{const id=H.nrep[k];return`<div class="grp ${k}"><span class="gcr">${CROWN}</span>${avHTML((S.av||{})[id],nm(id),k,64)}<div><small>ممثل ${esc(pName(k))}</small><b class="${k}c">${esc(nm(id))}</b></div></div>`}).join('')}</div>`;
+  const k=S.slot,id=k&&H.nrep[k];if(!id)return'';const me=id===S.me;
+  return`<div class="grepr ph ${me?'me':''}"><span class="gcr">${CROWN}</span><div>${me?`<b>انت ممثل فريقك بهاي الجولة</b><small>انت اللي تثبّت الأجوبة، وفريقك يقترح عليك من موبايلاتهم</small>`:`<b>ممثل فريقكم بهاي الجولة: <span class="${k}c">${esc(nm(id))}</span></b><small>اقترح عليه من موبايلك، وهو يثبّت الجواب</small>`}</div></div>`}
 /* ---------- round demo: "who plays" strip + interactive example (phone) / looped walkthrough (TV) ----------
    Public: dmModeHTML(t,tv) · dmDemoHTML(t,tv) · dmMount(root,t?,tv?) · dmReset(t?)
    Self-contained: local only, nothing is sent; state per round type survives re-renders (DM_ST). */
