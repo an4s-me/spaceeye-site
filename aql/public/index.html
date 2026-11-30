@@ -1095,6 +1095,25 @@ html.disp .wrap.tv:not(.show){min-height:calc(100vh / var(--tz,1))}
 .guide.tv .s1 .gdz{zoom:1.3}
 .guide.tv .gh h1{font-size:58px}
 .grepr.ph{flex-wrap:nowrap}
+
+html.tvs .wrap.show.tv{height:calc(100vh / var(--tz,1));height:calc(100dvh / var(--tz,1))}
+html.tvs .wrap.tv:not(.show){min-height:calc(100vh / var(--tz,1))}
+
+/* single-screen host: a start button nobody can miss */
+.gfoot .gskip{font-size:28px;padding:16px 44px;border-radius:999px;background:rgba(255,255,255,.1);color:var(--ink);border:2px solid rgba(255,255,255,.25)}
+.gfoot .gskip.ready{background:var(--cyan);color:#06101c;border-color:var(--cyan);box-shadow:0 0 0 0 rgba(0,217,255,.5);animation:gsPulse 1.6s ease-out infinite}
+@keyframes gsPulse{0%{box-shadow:0 0 0 0 rgba(0,217,255,.5)}70%{box-shadow:0 0 0 18px rgba(0,217,255,0)}100%{box-shadow:0 0 0 0 rgba(0,217,255,0)}}
+@media (prefers-reduced-motion:reduce){.gfoot .gskip.ready{animation:none}}
+
+/* host dock: always on screen, same proportion on every screen */
+#hdock{position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:16px;z-index:70;pointer-events:none}
+#hdock>.btn{pointer-events:auto;font-size:26px;padding:14px 44px;border-radius:999px;min-height:60px;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+html:not(.tvs) #hdock>.btn{font-size:clamp(17px,2.4vw,24px);padding:12px 32px;min-height:52px}
+html.hasdock .tvm{margin-bottom:92px}
+html.disp #hdock{display:none}
+#hdock .gskip{background:#1b2338;color:var(--ink);border:2px solid rgba(255,255,255,.3)}
+#hdock .gskip.ready{background:var(--cyan);color:#06101c;border-color:var(--cyan);animation:gsPulse 1.6s ease-out infinite}
+@media (prefers-reduced-motion:reduce){#hdock .gskip.ready{animation:none}}
 /* ---------- round demo (demo.js): who-plays strip · phone practice · TV walkthrough ---------- */
 .dm-i{width:1.1em;height:1.1em;flex:none;display:inline-block;vertical-align:-.18em}
 .dm-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -2042,7 +2061,7 @@ function guideHTML(t,H,tv){const g=GUIDE[t],rules=t==='bet'&&H&&H.rounds?[`أق�
    mode=dm?`<div class="gmode">${dmModeHTML(t,tv)}</div>`:`<div class="gwho">${esc(g.who)}</div>`,demo=dm?`<div class="gdemo">${dmDemoHTML(t,tv)}</div>`:'';
   return`<div class="guide ${tv?'tv':'ph'}"><div class="gh"><div class="rico">${ric(t,tv?50:36)}</div>${tv?repBlock(t,H,1):''}<div class="ght"><div class="glab">${rLabel(H.ri,H.rounds.length)}</div><h1>${RD[t].n}</h1><div class="gmeta"><span class="gchip">${RD[t].sub}</span><span class="gchip ${RD[t].penalty?'pen':'nop'}">${RD[t].penalty?'الغلط ينقص من النقاط':'بدون خصم'}</span></div></div></div>
    ${tv?'':repBlock(t,H,0)}${tv&&dm?`<div class="gslides" data-gt="${t}" data-s="${gslNow(t,H).s}"><div class="gtabs">${['شلون تنلعب','مثال','النقاط والقواعد'].map((x,i)=>`<div class="gtab" data-i="${i}"><b class="num">${i+1}</b><span>${x}</span><i></i></div>`).join('')}</div><div class="gsl s0">${mode}<div class="gcols one">${how}</div></div><div class="gsl s1"><div class="gdz">${demo}</div></div><div class="gsl s2"><div class="gcols">${pr}</div></div></div>`:mode+demo+cols}</div>`}
-function guideAck(){const H=S.H,key=H.ep+'|'+H.ri;for(const k of['p1','p2']){const el=document.getElementById('ga-'+k);if(!el)continue;if(!H.slots[k]){el.hidden=true;continue}const ms=teamMs(k),rd=ms.filter(m=>m.gotit===key),sig=ms.map(m=>m.id+(m.gotit===key?1:0)).join();if(el.dataset.s===sig)continue;el.dataset.s=sig;const all=ms.length&&rd.length===ms.length;el.classList.toggle('all',!!all);
+function guideAck(){const H=S.H,key=H.ep+'|'+H.ri;{const bt=document.getElementById('gstart');if(bt){const pr=['p1','p2'].filter(k=>H.slots[k]),ok=pr.length&&pr.every(k=>{const ms=teamMs(k);return ms.length&&ms.every(m=>m.gotit===key)});bt.classList.toggle('ready',!!ok);bt.textContent=ok?'الكل فهم، ابدأ الجولة':'ابدأ الجولة'}}for(const k of['p1','p2']){const el=document.getElementById('ga-'+k);if(!el)continue;if(!H.slots[k]){el.hidden=true;continue}const ms=teamMs(k),rd=ms.filter(m=>m.gotit===key),sig=ms.map(m=>m.id+(m.gotit===key?1:0)).join();if(el.dataset.s===sig)continue;el.dataset.s=sig;const all=ms.length&&rd.length===ms.length;el.classList.toggle('all',!!all);
   el.innerHTML=`<span class="gan ${k}c" title="${esc(pName(k))}">${emb(k,26)}</span><span class="avs">${ms.map(m=>`<span class="ra ${m.gotit===key?'y':'w'}" title="${esc(m.name)}">${avHTML((S.av||{})[m.id],m.name,k,44)}${m.gotit===key?'<b class="rk">✓</b>':''}</span>`).join('')}</span><span class="gcnt">${all?'الكل قرا ✓':`قرا <b class="num">${rd.length}</b> من <b class="num">${ms.length}</b>`}</span>`}}
 const catFresh=()=>{const k=S.H.ep+'|'+S.H.ri;if(S.catDeal===k)return false;S.catDeal=k;return true};
 
@@ -2256,7 +2275,7 @@ function shHostRender(){const H=S.H,t=H.ph==='tb'?'near':H.rounds[H.ri],R=H.R||{
   const canVoid=shCanVoid();
   const acts=`${soundBtn()}<button class="btn ghost icon" data-act="full" title="ملء الشاشة" aria-label="ملء الشاشة">${I.full}</button>${['play','intro','tb'].includes(H.ph)?`<button class="btn ghost icon" data-act="pause" title="${H.pause?'استئناف':'إيقاف مؤقت'}" aria-label="إيقاف مؤقت">${H.pause?I.play:I.pause}</button>`:''}${canVoid?`<button class="btn ghost sm" data-act="sh-void" title="سؤال فيه خطأ؟ بدّله بدون نقاط">سؤال معيب</button>`:''}${H.ph==='play'?`<button class="btn ghost icon" data-act="sh-endr" title="إنهاء الجولة" aria-label="إنهاء الجولة">${I.stop}</button>`:''}${H.ph==='end'?`<button class="btn sm" data-act="sh-again">مسابقة جديدة</button><button class="btn ghost sm" data-act="sh-report">الملخص</button><button class="btn ghost sm" data-act="lobby">الإعدادات</button>`:''}<button class="btn ghost icon" data-act="home" aria-label="خروج">${I.exit}</button>`;
   let main='';
-  if(H.ph==='intro')main=`<div class="card gcard plate">${guideHTML(t,H,1)}<div class="gfoot"><div class="gack">${['p1','p2'].map(k=>`<div class="ga ${k}" id="ga-${k}"></div>`).join('')}</div><button class="btn xl gskip" data-act="sh-start">تخطّي وابدأ الجولة</button></div></div>`;
+  if(H.ph==='intro')main=`<div class="card gcard plate">${guideHTML(t,H,1)}<div class="gfoot"><div class="gack">${['p1','p2'].map(k=>`<div class="ga ${k}" id="ga-${k}"></div>`).join('')}</div><button class="btn xl gskip" data-act="sh-start" id="gstart" data-dock>ابدأ الجولة</button></div></div>`;
   else if(H.ph==='cd')main='';
   else if(H.ph==='play'){if(RD[t].race)main=raceView(t);
     if(t==='cat')main=`<div id="catv" class="catstage"></div>`;
@@ -2274,7 +2293,7 @@ function shHostRender(){const H=S.H,t=H.ph==='tb'?'near':H.rounds[H.ri],R=H.R||{
   if(H.lb)shLeaders();
   if(H.pst&&H.ph==='end')shPlayersOv();
   if(H.ph==='rev')setTimeout(()=>document.querySelectorAll('.revt .rtot .num[data-to]').forEach(el=>countTo(el,+el.dataset.to)),S.revDelay||0);
-  if(H.ph==='intro'&&typeof dmMount==='function')dmMount(app);S.pq={};shHud();tvFit();if(S.disp&&H.ph==='rev'&&JSON.stringify(S.revCx)!==S.revCxPub){S.revCxPub=JSON.stringify(S.revCx);hostPub()}}
+  if(H.ph==='intro'&&typeof dmMount==='function')dmMount(app);hostDock();S.pq={};shHud();tvFit();if(S.disp&&H.ph==='rev'&&JSON.stringify(S.revCx)!==S.revCxPub){S.revCxPub=JSON.stringify(S.revCx);hostPub()}}
 function tvDelta(){const H=S.H,t=H.rounds[H.ri],R=H.R||{};S.tvp=S.tvp||{};for(const k of['p1','p2']){if(!H.slots[k])continue;const live=visTot(H,k)+(H.ph==='play'&&t&&!RD[t].race?((R.pts||{})[k]||0):0),pv=S.tvp[k];S.tvp[k]=live;if(pv==null||pv===live||RM)continue;
     if((H.ph==='rend'&&!H.rsh)||(H.ph==='end'&&!H.wsh))continue;const pl=document.querySelector('.tplate.'+k);if(!pl)continue;const d=live-pv,f=document.createElement('div');f.className='tvd '+(d>0?'up':'dn');f.textContent=(d>0?'+':'−')+Math.abs(d);pl.append(f);pl.classList.remove('hit','miss');void pl.offsetWidth;pl.classList.add(d>0?'hit':'miss');setTimeout(()=>f.remove(),1700)}}
 function shHud(){const H=S.H;if(H.mode!=='show'||S.view!=='host')return;const t=H.ph==='tb'?'near':H.rounds[H.ri],R=H.R||{},tt=turnTeam();tvDelta();turnRib();
@@ -2330,12 +2349,12 @@ function revView(){S.revSig=revSig();const H=S.H,t=H.rounds[H.ri],data=hostData(
   return`<div class="card revt"><div class="revh"><h2>كشف إجابات ${RD[t].n}</h2><span class="muted">إذا سؤال بيه خطأ، ألغيه وما ينحسب لأي فريق</span><div class="rpg"><button class="btn ghost" data-act="sh-rpg" data-d="-1" ${pg?'':'disabled'}>السابق</button><b>الصفحة <span class="num">${pg+1}</span> من <span class="num">${np}</span></b><button class="btn ${last?'ghost':''}" data-act="sh-rpg" data-d="1" ${last?'disabled':''}>التالي</button></div></div>
    <div class="rhead" style="--n:${pr.length}"><span></span>${pr.map(k=>`<b class="${k}c">${emb(k,22)} ${esc(pName(k))}</b>`).join('')}</div><div class="rbody" style="--n:${pr.length}">${rows}</div>
    ${S.disp?'':`<div class="rtot ${anim?'rin':''}" style="--i:${sl.length};--n:${pr.length}"><b>مجموع الجولة</b>${pr.map(k=>`<span class="num ${k}c" data-to="${teamRace(k)}" data-v="0">0</span>`).join('')}</div>`}
-   <div style="text-align:center;margin-top:16px">${last?'<button class="btn xl" data-act="sh-commit">اعتمد نتيجة الجولة</button>':'<button class="btn xl" data-act="sh-rpg" data-d="1">الأسئلة التالية</button>'}</div></div>`}
+   <div style="text-align:center;margin-top:16px">${last?'<button class="btn xl" data-act="sh-commit" data-dock>اعتمد نتيجة الجولة</button>':'<button class="btn xl" data-act="sh-rpg" data-d="1" data-dock>الأسئلة التالية</button>'}</div></div>`}
 function shBoard(){const H=S.H,pr=present();if((H.ph==='rend'&&!H.rsh)||(H.ph==='end'&&!H.wsh))return shHold();const mx2=Math.max(1,...H.hist.flatMap(h=>[Math.abs(h.p1),Math.abs(h.p2)]));
   return`<div class="card qcard enter scoreb"><h2>${H.ph==='end'?'النتيجة النهائية':'نتيجة الجولة '+(H.ri+1)}</h2>
    <table class="t2"><thead><tr><th>الجولة</th>${pr.map(k=>`<th class="${k}c">${emb(k,20)} ${esc(pName(k))}</th>`).join('')}</tr></thead><tbody>${H.hist.map((h,i)=>`<tr class="${i===H.hist.length-1?'last':''}"><td>${ric(h.t,20)} ${RD[h.t].n}</td>${pr.map(k=>`<td><div class="hb"><i class="${k}" style="width:${Math.max(2,Math.abs(h[k])/mx2*100)}%;${h[k]<0?'opacity:.45':''}"></i><span class="num">${h[k]>0?'+':''}${h[k]}</span></div></td>`).join('')}</tr>`).join('')}
    <tr class="tot"><td>المجموع</td>${pr.map(k=>`<td class="num ${k}c">${H.tot[k]}</td>`).join('')}</tr></tbody></table>${!S.disp&&H.ph==='rend'?`<div class="chips" style="justify-content:center;margin-top:10px"><button class="btn ghost" data-act="sh-lbt">${H.lb?'أخفِ المتصدرين':'المتصدرين'}</button></div>`:''}
-   ${H.ph==='rend'?`<div class="nextr"><span class="muted">الجولة الجاية</span><b>${RD[H.rounds[H.ri+1]].n}</b><button class="btn xl" data-act="sh-next">ابدأ ${RD[H.rounds[H.ri+1]].n}</button></div>`:''}</div>`}
+   ${H.ph==='rend'?`<div class="nextr"><span class="muted">الجولة الجاية</span><b>${RD[H.rounds[H.ri+1]].n}</b><button class="btn xl" data-act="sh-next" data-dock>ابدأ ${RD[H.rounds[H.ri+1]].n}</button></div>`:''}</div>`}
 
 /* host-paced reveals: the TV holds the result until the host presses «اعرض» on the controller */
 function shHold(){const H=S.H,end=H.ph==='end',t=H.rounds[H.ri];return`<div class="card hold enter"><div class="hring">${dial(0,0,'',end?I.crown:ric(t,64))}</div><div class="muted hl">${end?'انتهت المسابقة':'خلصت الجولة'}</div><h1>${end?'منو البطل؟':esc(RD[t].n)}</h1><p class="muted">${end?'المقدّم راح يعلن البطل بعد شوية':'النتيجة تنكشف بعد شوية'}</p><div class="hdots"><i></i><i></i><i></i></div></div>`}
@@ -2553,6 +2572,7 @@ function turnRib(){const H=S.H,el=document.getElementById('trib');if(!el)return;
 
 /* TV guide as three big slides that rotate by themselves: how to play → worked example → points and rules */
 const GSL={k:'',t0:0};
+function gslDur(t){return[8500,typeof DM_TV!=='undefined'&&DM_TV[t]?DM_TV[t].steps.reduce((a,b)=>a+b[0],0)+800:10000,10000]}
 function gslNow(t,H){const key=t+'|'+(H?H.ri:'')+'|'+(H?H.ep:'');if(GSL.k!==key){GSL.k=key;GSL.t0=Date.now()}
   const d=typeof DM_TV!=='undefined'&&DM_TV[t]?DM_TV[t].steps.reduce((a,b)=>a+b[0],0)+800:10000,D=[8500,d,10000],T=D[0]+D[1]+D[2];let e=(Date.now()-GSL.t0)%T,s=0;while(s<2&&e>=D[s]){e-=D[s];s++}return{s,f:e/D[s]}}
 function guideCycle(){const g=document.querySelector('.gslides');if(!g||S.view!=='host'||!S.H)return;const t=g.dataset.gt,n=gslNow(t,S.H);
@@ -2568,6 +2588,11 @@ function repBlock(t,H,tv){if(!REPR.has(t)||!H.nrep)return'';const ks=['p1','p2']
   if(tv)return`<div class="grepr">${ks.map(k=>{const id=H.nrep[k];return`<div class="grp ${k}"><span class="gcr">${CROWN}</span>${avHTML((S.av||{})[id],nm(id),k,64)}<div><small>ممثل ${esc(pName(k))}</small><b class="${k}c">${esc(nm(id))}</b></div></div>`}).join('')}</div>`;
   const k=S.slot,id=k&&H.nrep[k];if(!id)return'';const me=id===S.me;
   return`<div class="grepr ph ${me?'me':''}"><span class="gcr">${CROWN}</span><div>${me?`<b>انت ممثل فريقك بهاي الجولة</b><small>انت اللي تثبّت الأجوبة، وفريقك يقترح عليك من موبايلاتهم</small>`:`<b>ممثل فريقكم بهاي الجولة: <span class="${k}c">${esc(nm(id))}</span></b><small>اقترح عليه من موبايلك، وهو يثبّت الجواب</small>`}</div></div>`}
+
+/* the host's main button sits in a fixed dock at the bottom of the screen, outside the fitted stage, so no screen size can push it off */
+function hostDock(){let d=document.getElementById('hdock');const bs=S.view==='host'&&!S.disp?[...document.querySelectorAll('#app [data-dock]')]:[];
+  if(!bs.length){if(d)d.remove();document.documentElement.classList.remove('hasdock');return}
+  if(!d){d=document.createElement('div');d.id='hdock';document.body.append(d)}d.replaceChildren(...bs);document.documentElement.classList.add('hasdock')}
 /* ---------- round demo: "who plays" strip + interactive example (phone) / looped walkthrough (TV) ----------
    Public: dmModeHTML(t,tv) · dmDemoHTML(t,tv) · dmMount(root,t?,tv?) · dmReset(t?)
    Self-contained: local only, nothing is sent; state per round type survives re-renders (DM_ST). */
@@ -3319,7 +3344,7 @@ function qHTML(q,{sel=null,show=false,mine,mini=false,st=null,pk=null,inter=fals
   ${show?`<div class="why"><b>الحل:</b> ${esc(q.why)}</div>`:''}</div>`}
 
 /* ---------- home ---------- */
-function home(){document.body.style.zoom='';document.documentElement.style.removeProperty('--tz');document.documentElement.classList.remove('myturn');stopAll();S={view:'home'};document.documentElement.classList.remove('disp');MUTE=store.get('mute',false);{const tv=location.hash.match(/^#tv-([a-z0-9]{4})-([a-z0-9]{12})$/i);if(tv)return dispStart(tv[1].toUpperCase(),tv[2].toLowerCase());const ct=location.hash.match(/^#ctl-([a-z0-9]{4})-([a-z0-9]{12})$/i);if(ct)return ctlStart(ct[1].toUpperCase(),ct[2].toLowerCase())}const h=location.hash.match(/^#play-([a-z0-9]{4})$/i),code=h?h[1].toUpperCase():store.get('code','');
+function home(){{const d=document.getElementById('hdock');if(d)d.remove();document.documentElement.classList.remove('hasdock')}document.body.style.zoom='';document.documentElement.classList.remove('tvs');document.documentElement.style.removeProperty('--tz');document.documentElement.classList.remove('myturn');stopAll();S={view:'home'};document.documentElement.classList.remove('disp');MUTE=store.get('mute',false);{const tv=location.hash.match(/^#tv-([a-z0-9]{4})-([a-z0-9]{12})$/i);if(tv)return dispStart(tv[1].toUpperCase(),tv[2].toLowerCase());const ct=location.hash.match(/^#ctl-([a-z0-9]{4})-([a-z0-9]{12})$/i);if(ct)return ctlStart(ct[1].toUpperCase(),ct[2].toLowerCase())}const h=location.hash.match(/^#play-([a-z0-9]{4})$/i),code=h?h[1].toUpperCase():store.get('code','');
   if(h&&!NOJOIN){const last=tabS.get('last',null),auto=last&&last.code===code&&Date.now()-last.t<3*3600e3&&store.get('name','');app.innerHTML=`<div class="wrap">${topbar(soundBtn())}<div class="card qcard enter joinv plate"><h1 style="text-align:center;font-size:clamp(38px,9vw,56px);margin:4px 0 4px">عقل ضد عقل</h1><p class="muted" style="text-align:center;margin:0 0 14px">${auto?'نرجعك للغرفة':'انضم للغرفة'} <b class="mono">${esc(code)}</b></p>
     <label class="avpick" for="avf">${avHTML(store.get('avatar',''),store.get('name',''),'',96)}<span>${store.get('avatar','')?'غيّر صورتك':'أضف صورتك (اختياري)'}</span></label><input type="file" id="avf" accept="image/*" hidden>
     <input type="hidden" id="jc" value="${esc(code)}"><label class="f" for="jn">اسمك</label><input class="in" id="jn" maxlength="18" value="${esc(store.get('name',''))}" placeholder="مثلاً: يوسف" autofocus>
@@ -3446,7 +3471,7 @@ function strip(p,n,qi){const a=(p&&p.ans)||'';let s='';for(let i=0;i<n;i++)s+=`<
 const tieOf=fin=>!fin[1]||(fin[1].sc===fin[0].sc&&fin[1].ft===fin[0].ft);
 function serHTML(){const H=S.H,names=['p1','p2'].map(k=>S.P[k]&&S.P[k].name).filter(Boolean);if(names.length<2||!Object.keys(H.ser).length)return'';return`<div class="series pill"><span>سلسلة المواجهات</span><b class="p1c">${esc(names[0])} <span class="num">${H.ser[names[0]]||0}</span></b><span class="muted">–</span><b class="p2c"><span class="num">${H.ser[names[1]]||0}</span> ${esc(names[1])}</b></div>`}
 /* display TVs come in 720p, 1080p and 4K: lay the stage out at 1920×1080 and scale the whole page to the screen */
-function tvScale(){const on=S.view==='host'&&!!S.disp,z=on?Math.max(.5,Math.min(2.2,Math.min(innerWidth/1920,innerHeight/1080))):1,v=Math.round(z*1000)/1000;if(document.documentElement.style.getPropertyValue('--tz')===String(v))return;document.documentElement.style.setProperty('--tz',v);document.body.style.zoom=v===1?'':v}
+function tvScale(){const on=S.view==='host'&&(!!S.disp||(!!S.H&&S.H.mode==='show'&&innerWidth>=900)),z=on?Math.max(.5,Math.min(2.2,Math.min(innerWidth/1920,innerHeight/1080))):1,v=Math.round(z*1000)/1000;if(document.documentElement.style.getPropertyValue('--tz')===String(v))return;document.documentElement.style.setProperty('--tz',v);document.documentElement.classList.toggle('tvs',on);document.body.style.zoom=v===1?'':v}
 addEventListener('resize',()=>{tvScale();if(S.view==='host'&&typeof tvFitSoon==='function')tvFitSoon()});
 function hostRender(){if(S.view!=='host')return;tvScale();const H=S.H;if(H.ph==='lobby'&&S.code)store.set('hcfg',{code:S.code,cfgR:S.cfgR,tn:S.tn,cfgMode:S.cfgMode,live:!!H.live});
   if(H.mode==='show'&&H.ph!=='lobby')return shHostRender();
