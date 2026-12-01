@@ -1114,6 +1114,20 @@ html.disp #hdock{display:none}
 #hdock .gskip{background:#1b2338;color:var(--ink);border:2px solid rgba(255,255,255,.3)}
 #hdock .gskip.ready{background:var(--cyan);color:#06101c;border-color:var(--cyan);animation:gsPulse 1.6s ease-out infinite}
 @media (prefers-reduced-motion:reduce){#hdock .gskip.ready{animation:none}}
+
+/* round time */
+.gchip.gtime{display:inline-flex;align-items:center;gap:6px;border-color:rgba(255,197,61,.6);color:#FFC53D;background:rgba(255,197,61,.08)}
+.gchip.gtime svg{width:1.1em;height:1.1em}
+.gtimeb{display:flex;align-items:center;gap:12px;border:1.5px solid rgba(255,197,61,.5);background:rgba(255,197,61,.07);border-radius:16px;padding:12px 14px;margin:12px 0}
+.gtimeb i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#FFC53D;color:#1a1200}
+.gtimeb i svg{width:24px;height:24px}
+.gtimeb b{display:block;font-size:18px;color:#FFC53D}
+.gtimeb small{display:block;color:var(--muted);font-size:14px;margin-top:2px;line-height:1.5}
+.gtimeb.tv{margin:22px 0 0;padding:18px 22px;border-radius:22px;gap:18px}
+.gtimeb.tv i{width:64px;height:64px;border-radius:18px}
+.gtimeb.tv i svg{width:38px;height:38px}
+.gtimeb.tv b{font-size:38px}
+.gtimeb.tv small{font-size:24px}
 /* ---------- round demo (demo.js): who-plays strip · phone practice · TV walkthrough ---------- */
 .dm-i{width:1.1em;height:1.1em;flex:none;display:inline-block;vertical-align:-.18em}
 .dm-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -2026,7 +2040,7 @@ const RD={
  diff:{n:'صائد الاختلاف',sub:'3 لوحات بـ75 ثانية',dur:75,race:1,nq:3,max:180,penalty:1,rules:['بكل لوحة 3 اختلافات بين الصورتين','كل اختلاف تلقاه 20 نقطة','الضغطة الغلط تنقص 5']},
  near:{n:'منو الأقرب',sub:'5 أسئلة رقمية',max:200,penalty:0,rules:['ممثل الفريق يكتب رقم تقديري خلال 15 ثانية','الأقرب للجواب الصحيح ياخذ 40 نقطة','إذا تساوى القرب، الفريقين ياخذون']},
  mem:{n:'بطاقات الذاكرة',sub:'36 بطاقة و8 محاولات لكل فريق',max:200,penalty:0,rules:['بدوركم اقلبوا بطاقتين خلال 10 ثوانٍ','كل زوج متطابق 25 نقطة','الدور ينتقل بعد كل محاولة، حتى لو طابقت']},
- bet:{n:'الحسم بالرهان',sub:'سؤال واحد يقلب النتيجة',penalty:1,rules:['قائد الفريق يراهن قبل ما يطلع السؤال','الصح يربح الرهان والغلط يخسره','أقصى رهان 30٪ من رصيدك']}};
+ bet:{n:'الحسم بالرهان',sub:'سؤال واحد يقلب النتيجة',penalty:1,rules:['ممثل الفريق يراهن قبل ما يطلع السؤال','الصح يربح الرهان والغلط يخسره','أقصى رهان 30٪ من رصيدك']}};
 const RORDER=['speed','tf','cat','iq','ord','diff','near','mem','bet'];
 const PRESETS=[['quick','سريعة','حوالي 12 دقيقة',['speed','tf','near','bet']],['grand','الكبرى','حوالي 25 دقيقة',['speed','tf','cat','iq','mem','bet']],['ext','ممتدة','حوالي 40 دقيقة',RORDER.slice()]];
 const RIC={speed:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',tf:'<path d="M4 12l4 4 6-8M14 8l6 8M20 8l-6 8"/>',cat:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
@@ -2059,8 +2073,8 @@ function guideHTML(t,H,tv){const g=GUIDE[t],rules=t==='bet'&&H&&H.rounds?[`أق�
   const how=`<div class="gcol"><h3>شلون تنلعب</h3><ol class="gsteps">${g.how.map((x,i)=>`<li style="--si:${i}"><b class="num">${i+1}</b><span>${esc(x)}</span></li>`).join('')}</ol></div>`,pr=`<div class="gcol"><h3>النقاط</h3><div class="gpts">${g.pts.map(([l,v,c],i)=>`<div class="gp ${c}" style="--si:${i}"><span>${esc(l)}</span><b class="num">${ltrV(v)}</b></div>`).join('')}</div></div>
     <div class="gcol"><h3>القواعد</h3><ul class="grules">${rules.map((x,i)=>`<li style="--si:${i}">${esc(x)}</li>`).join('')}</ul></div>`,cols=`<div class="gcols">${how}${pr}</div>`,
    mode=dm?`<div class="gmode">${dmModeHTML(t,tv)}</div>`:`<div class="gwho">${esc(g.who)}</div>`,demo=dm?`<div class="gdemo">${dmDemoHTML(t,tv)}</div>`:'';
-  return`<div class="guide ${tv?'tv':'ph'}"><div class="gh"><div class="rico">${ric(t,tv?50:36)}</div>${tv?repBlock(t,H,1):''}<div class="ght"><div class="glab">${rLabel(H.ri,H.rounds.length)}</div><h1>${RD[t].n}</h1><div class="gmeta"><span class="gchip">${RD[t].sub}</span><span class="gchip ${RD[t].penalty?'pen':'nop'}">${RD[t].penalty?'الغلط ينقص من النقاط':'بدون خصم'}</span></div></div></div>
-   ${tv?'':repBlock(t,H,0)}${tv&&dm?`<div class="gslides" data-gt="${t}" data-s="${gslNow(t,H).s}"><div class="gtabs">${['شلون تنلعب','مثال','النقاط والقواعد'].map((x,i)=>`<div class="gtab" data-i="${i}"><b class="num">${i+1}</b><span>${x}</span><i></i></div>`).join('')}</div><div class="gsl s0">${mode}<div class="gcols one">${how}</div></div><div class="gsl s1"><div class="gdz">${demo}</div></div><div class="gsl s2"><div class="gcols">${pr}</div></div></div>`:mode+demo+cols}</div>`}
+  return`<div class="guide ${tv?'tv':'ph'}"><div class="gh"><div class="rico">${ric(t,tv?50:36)}</div>${tv?repBlock(t,H,1):''}<div class="ght"><div class="glab">${rLabel(H.ri,H.rounds.length)}</div><h1>${RD[t].n}</h1><div class="gmeta"><span class="gchip">${RD[t].sub}</span><span class="gchip gtime">${CLK}${TIMEI(t).c}</span><span class="gchip ${RD[t].penalty?'pen':'nop'}">${RD[t].penalty?'الغلط ينقص من النقاط':'بدون خصم'}</span></div></div></div>
+   ${tv?'':repBlock(t,H,0)+timeBlock(t,0)}${tv&&dm?`<div class="gslides" data-gt="${t}" data-s="${gslNow(t,H).s}"><div class="gtabs">${['شلون تنلعب','مثال','النقاط والقواعد'].map((x,i)=>`<div class="gtab" data-i="${i}"><b class="num">${i+1}</b><span>${x}</span><i></i></div>`).join('')}</div><div class="gsl s0"><div>${mode}${timeBlock(t,1)}</div><div class="gcols one">${how}</div></div><div class="gsl s1"><div class="gdz">${demo}</div></div><div class="gsl s2"><div class="gcols">${pr}</div></div></div>`:mode+demo+cols}</div>`}
 function guideAck(){const H=S.H,key=H.ep+'|'+H.ri;{const bt=document.getElementById('gstart');if(bt){const pr=['p1','p2'].filter(k=>H.slots[k]),ok=pr.length&&pr.every(k=>{const ms=teamMs(k);return ms.length&&ms.every(m=>m.gotit===key)});bt.classList.toggle('ready',!!ok);bt.textContent=ok?'الكل فهم، ابدأ الجولة':'ابدأ الجولة'}}for(const k of['p1','p2']){const el=document.getElementById('ga-'+k);if(!el)continue;if(!H.slots[k]){el.hidden=true;continue}const ms=teamMs(k),rd=ms.filter(m=>m.gotit===key),sig=ms.map(m=>m.id+(m.gotit===key?1:0)).join();if(el.dataset.s===sig)continue;el.dataset.s=sig;const all=ms.length&&rd.length===ms.length;el.classList.toggle('all',!!all);
   el.innerHTML=`<span class="gan ${k}c" title="${esc(pName(k))}">${emb(k,26)}</span><span class="avs">${ms.map(m=>`<span class="ra ${m.gotit===key?'y':'w'}" title="${esc(m.name)}">${avHTML((S.av||{})[m.id],m.name,k,44)}${m.gotit===key?'<b class="rk">✓</b>':''}</span>`).join('')}</span><span class="gcnt">${all?'الكل قرا ✓':`قرا <b class="num">${rd.length}</b> من <b class="num">${ms.length}</b>`}</span>`}}
 const catFresh=()=>{const k=S.H.ep+'|'+S.H.ri;if(S.catDeal===k)return false;S.catDeal=k;return true};
@@ -2593,6 +2607,21 @@ function repBlock(t,H,tv){if(!REPR.has(t)||!H.nrep)return'';const ks=['p1','p2']
 function hostDock(){let d=document.getElementById('hdock');const bs=S.view==='host'&&!S.disp?[...document.querySelectorAll('#app [data-dock]')]:[];
   if(!bs.length){if(d)d.remove();document.documentElement.classList.remove('hasdock');return}
   if(!d){d=document.createElement('div');d.id='hdock';document.body.append(d)}d.replaceChildren(...bs);document.documentElement.classList.add('hasdock')}
+
+/* how long, and for what: the whole round or each question */
+function TIMEI(t){const d=RD[t].dur,m=d>=120&&d%60===0?`${d/60} دقائق`:`${d} ثانية`;return({
+  speed:{c:`${m} للجولة كلها`,b:`${m} للجولة كلها`,s:`الوقت واحد لكل الأسئلة العشرة، مو لكل سؤال. جاوب بسرعة حتى تلحق أكثر أسئلة`},
+  tf:{c:`${m} للجولة كلها`,b:`${m} للجولة كلها`,s:`الوقت واحد لكل العبارات العشرة، مو لكل عبارة`},
+  iq:{c:`${m} للجولة كلها`,b:`${m} للجولة كلها`,s:`الوقت واحد للألغاز الستة، وتگدر تتنقل بيناتهن`},
+  ord:{c:`${m} للجولة كلها`,b:`${m} للجولة كلها`,s:`الوقت واحد للمجموعات الخمسة، مو لكل مجموعة`},
+  diff:{c:`${m} للجولة كلها`,b:`${m} للجولة كلها`,s:`الوقت واحد للوحات الثلاثة، مو لكل لوحة`},
+  cat:{c:'15 ثانية لكل سؤال',b:'15 ثانية لكل سؤال',s:'و12 ثانية لاختيار الخانة. كل خانة بيها سؤالين، وكل سؤال وقته لحاله'},
+  near:{c:'15 ثانية لكل سؤال',b:'15 ثانية لكل سؤال',s:'5 أسئلة، وكل سؤال وقته لحاله'},
+  mem:{c:'10 ثواني لكل محاولة',b:'10 ثواني لكل محاولة',s:'بكل محاولة تقلب بطاقتين، ولكل فريق 8 محاولات'},
+  bet:{c:'15 ثانية للرهان، 25 للسؤال',b:'15 ثانية للرهان، و25 ثانية للسؤال',s:'الرهان أول، وبعده يطلع السؤال بوقته الخاص'}})[t]}
+const timeBlock=(t,tv)=>{const x=TIMEI(t);return`<div class="gtimeb ${tv?'tv':'ph'}"><i>${CLK}</i><div><b>${x.b}</b><small>${x.s}</small></div></div>`};
+
+const CLK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg>';
 /* ---------- round demo: "who plays" strip + interactive example (phone) / looped walkthrough (TV) ----------
    Public: dmModeHTML(t,tv) · dmDemoHTML(t,tv) · dmMount(root,t?,tv?) · dmReset(t?)
    Self-contained: local only, nothing is sent; state per round type survives re-renders (DM_ST). */
