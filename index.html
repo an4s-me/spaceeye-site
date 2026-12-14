@@ -1235,6 +1235,16 @@ a.line:hover{background:rgba(242,245,250,.05)}
 @media (min-width:621px){.fb-tabs{max-width:1080px;margin-inline:auto}}
 @media (max-width:620px){.fb-cats{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut)}.fb-cats::-webkit-scrollbar{display:none}.fb-cat{flex:none}}
 
+/* English booklets open left-to-right: mirror the book, un-mirror the pages */
+.fb-ltr .fb-book{scale:-1 1}
+.fb-ltr .fb-face{transform:scaleX(-1);border-radius:1px 4px 4px 1px}
+.fb-ltr .fb-face.fb-back{transform:rotateY(180deg) scaleX(-1);border-radius:4px 1px 1px 4px}
+.fb-ltr .fb-face::after{background:linear-gradient(90deg,rgba(10,14,28,.3),rgba(10,14,28,0) 9%)}
+.fb-ltr .fb-face.fb-back::after{background:linear-gradient(270deg,rgba(10,14,28,.3),rgba(10,14,28,0) 9%)}
+.fb-ltr .fb-prev{right:auto;left:clamp(10px,2vw,26px)}
+.fb-ltr .fb-next{left:auto;right:clamp(10px,2vw,26px)}
+.fb-ltr .fb-nav .ic{scale:-1 1}
+
 /* ================= reels gallery: six live 9:16 reels ================= */
 .rv-defs{position:absolute;width:0;height:0;overflow:hidden}
 .rvx{padding-top:clamp(40px,7vw,88px)}
@@ -1553,6 +1563,56 @@ h1,h2,h3{text-wrap:balance}
 .im-e2-35{background-image:url(img/e2-35.webp)}
 .im-e2-76{background-image:url(img/e2-76.webp)}
 .im-e2-77{background-image:url(img/e2-77.webp)}
+.im-g1-1{background-image:url(img/g1-1.webp)}
+.im-g1-126{background-image:url(img/g1-126.webp)}
+.im-g1-14{background-image:url(img/g1-14.webp)}
+.im-g1-15{background-image:url(img/g1-15.webp)}
+.im-g1-2{background-image:url(img/g1-2.webp)}
+.im-g1-20{background-image:url(img/g1-20.webp)}
+.im-g1-21{background-image:url(img/g1-21.webp)}
+.im-g1-3{background-image:url(img/g1-3.webp)}
+.im-g1-4{background-image:url(img/g1-4.webp)}
+.im-g1-5{background-image:url(img/g1-5.webp)}
+.im-g2-1{background-image:url(img/g2-1.webp)}
+.im-g2-14{background-image:url(img/g2-14.webp)}
+.im-g2-15{background-image:url(img/g2-15.webp)}
+.im-g2-152{background-image:url(img/g2-152.webp)}
+.im-g2-2{background-image:url(img/g2-2.webp)}
+.im-g2-20{background-image:url(img/g2-20.webp)}
+.im-g2-21{background-image:url(img/g2-21.webp)}
+.im-g2-3{background-image:url(img/g2-3.webp)}
+.im-g2-4{background-image:url(img/g2-4.webp)}
+.im-g2-5{background-image:url(img/g2-5.webp)}
+.im-g3-1{background-image:url(img/g3-1.webp)}
+.im-g3-14{background-image:url(img/g3-14.webp)}
+.im-g3-15{background-image:url(img/g3-15.webp)}
+.im-g3-183{background-image:url(img/g3-183.webp)}
+.im-g3-2{background-image:url(img/g3-2.webp)}
+.im-g3-20{background-image:url(img/g3-20.webp)}
+.im-g3-21{background-image:url(img/g3-21.webp)}
+.im-g3-3{background-image:url(img/g3-3.webp)}
+.im-g3-4{background-image:url(img/g3-4.webp)}
+.im-g3-5{background-image:url(img/g3-5.webp)}
+.im-g4-1{background-image:url(img/g4-1.webp)}
+.im-g4-14{background-image:url(img/g4-14.webp)}
+.im-g4-15{background-image:url(img/g4-15.webp)}
+.im-g4-182{background-image:url(img/g4-182.webp)}
+.im-g4-2{background-image:url(img/g4-2.webp)}
+.im-g4-20{background-image:url(img/g4-20.webp)}
+.im-g4-21{background-image:url(img/g4-21.webp)}
+.im-g4-3{background-image:url(img/g4-3.webp)}
+.im-g4-4{background-image:url(img/g4-4.webp)}
+.im-g4-5{background-image:url(img/g4-5.webp)}
+.im-g5-1{background-image:url(img/g5-1.webp)}
+.im-g5-14{background-image:url(img/g5-14.webp)}
+.im-g5-15{background-image:url(img/g5-15.webp)}
+.im-g5-2{background-image:url(img/g5-2.webp)}
+.im-g5-20{background-image:url(img/g5-20.webp)}
+.im-g5-21{background-image:url(img/g5-21.webp)}
+.im-g5-3{background-image:url(img/g5-3.webp)}
+.im-g5-312{background-image:url(img/g5-312.webp)}
+.im-g5-4{background-image:url(img/g5-4.webp)}
+.im-g5-5{background-image:url(img/g5-5.webp)}
 .im-hm-1{background-image:url(img/hm-1.webp)}
 .im-hm-16{background-image:url(img/hm-16.webp)}
 .im-hm-17{background-image:url(img/hm-17.webp)}
@@ -1603,6 +1663,16 @@ h1,h2,h3{text-wrap:balance}
 .im-p1-3{background-image:url(img/p1-3.webp)}
 .im-p1-4{background-image:url(img/p1-4.webp)}
 .im-p1-5{background-image:url(img/p1-5.webp)}
+.im-p2-1{background-image:url(img/p2-1.webp)}
+.im-p2-14{background-image:url(img/p2-14.webp)}
+.im-p2-15{background-image:url(img/p2-15.webp)}
+.im-p2-158{background-image:url(img/p2-158.webp)}
+.im-p2-2{background-image:url(img/p2-2.webp)}
+.im-p2-20{background-image:url(img/p2-20.webp)}
+.im-p2-21{background-image:url(img/p2-21.webp)}
+.im-p2-3{background-image:url(img/p2-3.webp)}
+.im-p2-4{background-image:url(img/p2-4.webp)}
+.im-p2-5{background-image:url(img/p2-5.webp)}
 .im-p3-1{background-image:url(img/p3-1.webp)}
 .im-p3-16{background-image:url(img/p3-16.webp)}
 .im-p3-17{background-image:url(img/p3-17.webp)}
@@ -1615,6 +1685,26 @@ h1,h2,h3{text-wrap:balance}
 .im-p3-44{background-image:url(img/p3-44.webp)}
 .im-p3-45{background-image:url(img/p3-45.webp)}
 .im-p3-5{background-image:url(img/p3-5.webp)}
+.im-p4-1{background-image:url(img/p4-1.webp)}
+.im-p4-14{background-image:url(img/p4-14.webp)}
+.im-p4-15{background-image:url(img/p4-15.webp)}
+.im-p4-170{background-image:url(img/p4-170.webp)}
+.im-p4-2{background-image:url(img/p4-2.webp)}
+.im-p4-20{background-image:url(img/p4-20.webp)}
+.im-p4-21{background-image:url(img/p4-21.webp)}
+.im-p4-3{background-image:url(img/p4-3.webp)}
+.im-p4-4{background-image:url(img/p4-4.webp)}
+.im-p4-5{background-image:url(img/p4-5.webp)}
+.im-p5-1{background-image:url(img/p5-1.webp)}
+.im-p5-14{background-image:url(img/p5-14.webp)}
+.im-p5-15{background-image:url(img/p5-15.webp)}
+.im-p5-2{background-image:url(img/p5-2.webp)}
+.im-p5-20{background-image:url(img/p5-20.webp)}
+.im-p5-21{background-image:url(img/p5-21.webp)}
+.im-p5-280{background-image:url(img/p5-280.webp)}
+.im-p5-3{background-image:url(img/p5-3.webp)}
+.im-p5-4{background-image:url(img/p5-4.webp)}
+.im-p5-5{background-image:url(img/p5-5.webp)}
 .im-s-aql{background-image:url(img/s-aql.webp)}
 .im-s-astro{background-image:url(img/s-astro.webp)}
 .im-s-esam{background-image:url(img/s-esam.webp)}
@@ -1809,7 +1899,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
     <div class="sbar"><span><i></i>من شغلنا</span><span class="label">Work</span></div>
     <div class="head2"><h2 id="hw-t" class="h2">شغل حقيقي، تكدر تفتحه هسه</h2><p class="lead">ملازم تتصفّحها، ريلز تشتغل، ومواقع شغّالة. هذي عيّنة من اللي سلّمناه.</p></div>
     <ul class="wt-g">
-      <li><a class="wt" href="#booklets"><span class="wt-v wt-bk" aria-hidden="true"><i class="im im-p3-1"></i></span><span class="wt-t"><small>تصميم الملازم</small><b>ملازم تتصفّحها صفحة صفحة</b><span>12 ملزمة فيزياء وأحياء ورياضيات، بصفحاتها الحقيقية.</span><span class="wt-go">شوف الشغل<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></a></li>
+      <li><a class="wt" href="#booklets"><span class="wt-v wt-bk" aria-hidden="true"><i class="im im-p3-1"></i></span><span class="wt-t"><small>تصميم الملازم</small><b>ملازم تتصفّحها صفحة صفحة</b><span>20 ملزمة فيزياء (عربي وإنكليزي) وأحياء ورياضيات، بصفحاتها الحقيقية.</span><span class="wt-go">شوف الشغل<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></a></li>
       <li><a class="wt" href="#work"><span class="wt-v wt-rl" aria-hidden="true"><i class="im im-v-sajjad"></i></span><span class="wt-t"><small>المحتوى والريلز</small><b>ريل كرتوني للأستاذ سجاد</b><span>شخصية متحركة وموشن، ويّا مراجعات يوتيوب للأستاذ عصام.</span><span class="wt-go">شوف الشغل<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></a></li>
       <li><a class="wt" href="#sites"><span class="wt-v wt-st" aria-hidden="true"><i class="im im-s-aql"></i></span><span class="wt-t"><small>الحلول الرقمية</small><b>5 مواقع ومنصات شغّالة</b><span>ألعاب، موقع أستاذ، تطبيق دراسة، ومتجر.</span><span class="wt-go">شوف الشغل<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></a></li>
     </ul>
@@ -2246,22 +2336,30 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
   <div class="wrap">
     <h2 id="fb-t" class="sr">تصفّح ملازم حقيقية من تصميمنا</h2>
     <div class="fb" id="fb">
-      <div class="fb-cats" role="group" aria-label="المادة"><button class="fb-cat" type="button" data-c="all" aria-pressed="true">الكل<i>12</i></button><button class="fb-cat" type="button" data-c="phys" aria-pressed="false">فيزياء<i>5</i></button><button class="fb-cat" type="button" data-c="bio" aria-pressed="false">أحياء<i>4</i></button><button class="fb-cat" type="button" data-c="math" aria-pressed="false">رياضيات<i>3</i></button></div>
+      <div class="fb-cats" role="group" aria-label="المادة"><button class="fb-cat" type="button" data-c="all" aria-pressed="false">الكل<i>20</i></button><button class="fb-cat" type="button" data-c="phys" aria-pressed="true">فيزياء<i>8</i></button><button class="fb-cat" type="button" data-c="phen" aria-pressed="false">فيزياء إنكليزي<i>5</i></button><button class="fb-cat" type="button" data-c="bio" aria-pressed="false">أحياء<i>4</i></button><button class="fb-cat" type="button" data-c="math" aria-pressed="false">رياضيات<i>3</i></button></div>
       <div class="fb-tabs" role="group" aria-label="اختار الملزمة">
-        <button class="fb-tab" type="button" data-b="0" data-c="phys" aria-pressed="true"><span class="fb-tc im im-p3-1" aria-hidden="true"></span><span><b>مجلة الفيزياء</b><small>الثالث المتوسط · عصام الشمري</small></span></button>
-        <button class="fb-tab" type="button" data-b="1" data-c="phys" aria-pressed="false"><span class="fb-tc im im-a6-1" aria-hidden="true"></span><span><b>شرحيات الفيزياء · الجزء الأول</b><small>السادس الإعدادي · عصام الشمري</small></span></button>
-        <button class="fb-tab" type="button" data-b="2" data-c="phys" aria-pressed="false"><span class="fb-tc im im-e2-1" aria-hidden="true"></span><span><b>شرحيات الفيزياء · الجزء الثاني</b><small>السادس الإعدادي، المتميزين · عصام الشمري</small></span></button>
-        <button class="fb-tab" type="button" data-b="3" data-c="phys" aria-pressed="false"><span class="fb-tc im im-p1-1" aria-hidden="true"></span><span><b>مجلة الفيزياء</b><small>الأول المتوسط · عصام الشمري</small></span></button>
-        <button class="fb-tab" type="button" data-b="4" data-c="phys" aria-pressed="false"><span class="fb-tc im im-hs-1" aria-hidden="true"></span><span><b>الأطياف الذرية والليزر</b><small>الفصل الثامن · حسين الصالحي</small></span></button>
-        <button class="fb-tab" type="button" data-b="5" data-c="bio" aria-pressed="false"><span class="fb-tc im im-sr-1" aria-hidden="true"></span><span><b>سرّ الأحياء: الأنسجة</b><small>السادس الإعدادي · سراء الداودي</small></span></button>
-        <button class="fb-tab" type="button" data-b="6" data-c="bio" aria-pressed="false"><span class="fb-tc im im-dr-1" aria-hidden="true"></span><span><b>دفتر الرسومات: الأنسجة</b><small>السادس الإعدادي · سراء الداودي</small></span></button>
-        <button class="fb-tab" type="button" data-b="7" data-c="bio" aria-pressed="false"><span class="fb-tc im im-om-1" aria-hidden="true"></span><span><b>ملزمة الأحياء</b><small>التكوين الجنيني والوراثة · عمر مال الله</small></span></button>
-        <button class="fb-tab" type="button" data-b="8" data-c="bio" aria-pressed="false"><span class="fb-tc im im-hw-1" aria-hidden="true"></span><span><b>دفتر واجبات الوراثة</b><small>الفصل الخامس · عمر مال الله</small></span></button>
-        <button class="fb-tab" type="button" data-b="9" data-c="math" aria-pressed="false"><span class="fb-tc im im-mb-f" aria-hidden="true"></span><span><b>تطبيقات التفاضل</b><small>السادس العلمي · محمود البارودي</small></span></button>
-        <button class="fb-tab" type="button" data-b="10" data-c="math" aria-pressed="false"><span class="fb-tc im im-hm-1" aria-hidden="true"></span><span><b>القطوع المخروطية</b><small>السادس العلمي · همام الشمسي</small></span></button>
-        <button class="fb-tab" type="button" data-b="11" data-c="math" aria-pressed="false"><span class="fb-tc im im-de-1" aria-hidden="true"></span><span><b>المعادلات التفاضلية الاعتيادية</b><small>السادس العلمي · إيناس المولى</small></span></button>
+        <button class="fb-tab" type="button" data-b="0" data-c="phys" aria-pressed="true"><span class="fb-tc im im-p1-1" aria-hidden="true"></span><span><b>مجلة الفيزياء</b><small>الأول المتوسط · عصام الشمري</small></span></button>
+        <button class="fb-tab" type="button" data-b="1" data-c="phys" aria-pressed="false"><span class="fb-tc im im-p2-1" aria-hidden="true"></span><span><b>مجلة الفيزياء</b><small>الثاني المتوسط · عصام الشمري</small></span></button>
+        <button class="fb-tab" type="button" data-b="2" data-c="phys" aria-pressed="false"><span class="fb-tc im im-p3-1" aria-hidden="true"></span><span><b>مجلة الفيزياء</b><small>الثالث المتوسط · عصام الشمري</small></span></button>
+        <button class="fb-tab" type="button" data-b="3" data-c="phys" aria-pressed="false"><span class="fb-tc im im-p4-1" aria-hidden="true"></span><span><b>مجلة الفيزياء</b><small>الرابع العلمي · عصام الشمري</small></span></button>
+        <button class="fb-tab" type="button" data-b="4" data-c="phys" aria-pressed="false"><span class="fb-tc im im-p5-1" aria-hidden="true"></span><span><b>مجلة الفيزياء</b><small>الخامس الإعدادي، المنهج كاملًا · عصام الشمري</small></span></button>
+        <button class="fb-tab" type="button" data-b="5" data-c="phys" aria-pressed="false"><span class="fb-tc im im-a6-1" aria-hidden="true"></span><span><b>شرحيات الفيزياء · الجزء الأول</b><small>السادس الإعدادي · عصام الشمري</small></span></button>
+        <button class="fb-tab" type="button" data-b="6" data-c="phys" aria-pressed="false"><span class="fb-tc im im-e2-1" aria-hidden="true"></span><span><b>شرحيات الفيزياء · الجزء الثاني</b><small>السادس الإعدادي، المتميزين · عصام الشمري</small></span></button>
+        <button class="fb-tab" type="button" data-b="7" data-c="phys" aria-pressed="false"><span class="fb-tc im im-hs-1" aria-hidden="true"></span><span><b>الأطياف الذرية والليزر</b><small>الفصل الثامن · حسين الصالحي</small></span></button>
+        <button class="fb-tab" type="button" data-b="8" data-c="phen" aria-pressed="false" hidden><span class="fb-tc im im-g1-1" aria-hidden="true"></span><span><b dir="ltr">Physics Magazine</b><small>الأول المتوسط، المتميزين · عصام الشمري</small></span></button>
+        <button class="fb-tab" type="button" data-b="9" data-c="phen" aria-pressed="false" hidden><span class="fb-tc im im-g2-1" aria-hidden="true"></span><span><b dir="ltr">Physics Magazine</b><small>الثاني المتوسط، المتميزين · عصام الشمري</small></span></button>
+        <button class="fb-tab" type="button" data-b="10" data-c="phen" aria-pressed="false" hidden><span class="fb-tc im im-g3-1" aria-hidden="true"></span><span><b dir="ltr">Physics Magazine</b><small>الثالث المتوسط، المتميزين · عصام الشمري</small></span></button>
+        <button class="fb-tab" type="button" data-b="11" data-c="phen" aria-pressed="false" hidden><span class="fb-tc im im-g4-1" aria-hidden="true"></span><span><b dir="ltr">Physics Magazine</b><small>الرابع العلمي، المتميزين · عصام الشمري</small></span></button>
+        <button class="fb-tab" type="button" data-b="12" data-c="phen" aria-pressed="false" hidden><span class="fb-tc im im-g5-1" aria-hidden="true"></span><span><b dir="ltr">Physics Magazine</b><small>الخامس العلمي، المنهج كاملًا · عصام الشمري</small></span></button>
+        <button class="fb-tab" type="button" data-b="13" data-c="bio" aria-pressed="false" hidden><span class="fb-tc im im-sr-1" aria-hidden="true"></span><span><b>سرّ الأحياء: الأنسجة</b><small>السادس الإعدادي · سراء الداودي</small></span></button>
+        <button class="fb-tab" type="button" data-b="14" data-c="bio" aria-pressed="false" hidden><span class="fb-tc im im-dr-1" aria-hidden="true"></span><span><b>دفتر الرسومات: الأنسجة</b><small>السادس الإعدادي · سراء الداودي</small></span></button>
+        <button class="fb-tab" type="button" data-b="15" data-c="bio" aria-pressed="false" hidden><span class="fb-tc im im-om-1" aria-hidden="true"></span><span><b>ملزمة الأحياء</b><small>التكوين الجنيني والوراثة · عمر مال الله</small></span></button>
+        <button class="fb-tab" type="button" data-b="16" data-c="bio" aria-pressed="false" hidden><span class="fb-tc im im-hw-1" aria-hidden="true"></span><span><b>دفتر واجبات الوراثة</b><small>الفصل الخامس · عمر مال الله</small></span></button>
+        <button class="fb-tab" type="button" data-b="17" data-c="math" aria-pressed="false" hidden><span class="fb-tc im im-mb-f" aria-hidden="true"></span><span><b>تطبيقات التفاضل</b><small>السادس العلمي · محمود البارودي</small></span></button>
+        <button class="fb-tab" type="button" data-b="18" data-c="math" aria-pressed="false" hidden><span class="fb-tc im im-hm-1" aria-hidden="true"></span><span><b>القطوع المخروطية</b><small>السادس العلمي · همام الشمسي</small></span></button>
+        <button class="fb-tab" type="button" data-b="19" data-c="math" aria-pressed="false" hidden><span class="fb-tc im im-de-1" aria-hidden="true"></span><span><b>المعادلات التفاضلية الاعتيادية</b><small>السادس العلمي · إيناس المولى</small></span></button>
       </div>
-      <script type="application/json" id="fb-data">[{"p":["p3-1","p3-2","p3-3","p3-4","p3-5","p3-16","p3-17","p3-28","p3-29","p3-44","p3-45","p3-175"],"n":[1,2,3,4,5,16,17,28,29,44,45,175],"t":175},{"p":["a6-1","a6-2","a6-3","a6-45","a6-46","a6-147"],"n":[1,2,3,45,46,147],"t":147},{"p":["e2-1","e2-2","e2-3","e2-34","e2-35","e2-76","e2-77","e2-104","e2-105","e2-149","e2-150","e2-209"],"n":[1,2,3,34,35,76,77,104,105,149,150,209],"t":209},{"p":["p1-1","p1-2","p1-3","p1-4","p1-5","p1-134"],"n":[1,2,3,4,5,134],"t":134},{"p":["hs-1","hs-2","hs-3","hs-14","hs-15","hs-18","hs-19","hs-58"],"n":[1,2,3,14,15,18,19,58],"t":63},{"p":["sr-1","sr-2","sr-3","sr-4","sr-5","sr-10","sr-11","sr-20","sr-21","sr-42","sr-43","sr-75"],"n":[1,2,3,4,5,10,11,20,21,42,43,75],"t":75},{"p":["dr-1","dr-2","dr-3","dr-10","dr-11","dr-22","dr-23","dr-41"],"n":[1,2,3,10,11,22,23,41],"t":41},{"p":["om-1","om-2","om-3","om-4","om-5","om-14","om-15","om-48","om-49","om-82","om-83","om-162"],"n":[1,2,3,4,5,14,15,48,49,82,83,162],"t":162},{"p":["hw-1","hw-2","hw-3","hw-12","hw-13","hw-29"],"n":[1,2,3,12,13,29],"t":29},{"p":["mb-f","mb-2","mb-3","mb-18","mb-19","mb-78","mb-79","mb-100","mb-101","mb-b"],"n":[1,2,3,18,19,78,79,100,101,109],"t":109},{"p":["hm-1","hm-2","hm-3","hm-16","hm-17","hm-50","hm-51","hm-98"],"n":[1,2,3,16,17,50,51,98],"t":98},{"p":["de-1","de-2","de-3","de-14","de-15","de-20","de-21","de-34"],"n":[1,2,3,14,15,20,21,34],"t":34}]</script>
+      <script type="application/json" id="fb-data">[{"p":["p1-1","p1-2","p1-3","p1-4","p1-5","p1-134"],"n":[1,2,3,4,5,134],"t":134},{"p":["p2-1","p2-2","p2-3","p2-4","p2-5","p2-14","p2-15","p2-20","p2-21","p2-158"],"n":[1,2,3,4,5,14,15,20,21,158],"t":158},{"p":["p3-1","p3-2","p3-3","p3-4","p3-5","p3-16","p3-17","p3-28","p3-29","p3-44","p3-45","p3-175"],"n":[1,2,3,4,5,16,17,28,29,44,45,175],"t":175},{"p":["p4-1","p4-2","p4-3","p4-4","p4-5","p4-14","p4-15","p4-20","p4-21","p4-170"],"n":[1,2,3,4,5,14,15,20,21,170],"t":170},{"p":["p5-1","p5-2","p5-3","p5-4","p5-5","p5-14","p5-15","p5-20","p5-21","p5-280"],"n":[1,2,3,4,5,14,15,20,21,280],"t":280},{"p":["a6-1","a6-2","a6-3","a6-45","a6-46","a6-147"],"n":[1,2,3,45,46,147],"t":147},{"p":["e2-1","e2-2","e2-3","e2-34","e2-35","e2-76","e2-77","e2-104","e2-105","e2-149","e2-150","e2-209"],"n":[1,2,3,34,35,76,77,104,105,149,150,209],"t":209},{"p":["hs-1","hs-2","hs-3","hs-14","hs-15","hs-18","hs-19","hs-58"],"n":[1,2,3,14,15,18,19,58],"t":63},{"p":["g1-1","g1-2","g1-3","g1-4","g1-5","g1-14","g1-15","g1-20","g1-21","g1-126"],"n":[1,2,3,4,5,14,15,20,21,126],"t":126,"d":"ltr"},{"p":["g2-1","g2-2","g2-3","g2-4","g2-5","g2-14","g2-15","g2-20","g2-21","g2-152"],"n":[1,2,3,4,5,14,15,20,21,152],"t":152,"d":"ltr"},{"p":["g3-1","g3-2","g3-3","g3-4","g3-5","g3-14","g3-15","g3-20","g3-21","g3-183"],"n":[1,2,3,4,5,14,15,20,21,183],"t":183,"d":"ltr"},{"p":["g4-1","g4-2","g4-3","g4-4","g4-5","g4-14","g4-15","g4-20","g4-21","g4-182"],"n":[1,2,3,4,5,14,15,20,21,182],"t":182,"d":"ltr"},{"p":["g5-1","g5-2","g5-3","g5-4","g5-5","g5-14","g5-15","g5-20","g5-21","g5-312"],"n":[1,2,3,4,5,14,15,20,21,312],"t":312,"d":"ltr"},{"p":["sr-1","sr-2","sr-3","sr-4","sr-5","sr-10","sr-11","sr-20","sr-21","sr-42","sr-43","sr-75"],"n":[1,2,3,4,5,10,11,20,21,42,43,75],"t":75},{"p":["dr-1","dr-2","dr-3","dr-10","dr-11","dr-22","dr-23","dr-41"],"n":[1,2,3,10,11,22,23,41],"t":41},{"p":["om-1","om-2","om-3","om-4","om-5","om-14","om-15","om-48","om-49","om-82","om-83","om-162"],"n":[1,2,3,4,5,14,15,48,49,82,83,162],"t":162},{"p":["hw-1","hw-2","hw-3","hw-12","hw-13","hw-29"],"n":[1,2,3,12,13,29],"t":29},{"p":["mb-f","mb-2","mb-3","mb-18","mb-19","mb-78","mb-79","mb-100","mb-101","mb-b"],"n":[1,2,3,18,19,78,79,100,101,109],"t":109},{"p":["hm-1","hm-2","hm-3","hm-16","hm-17","hm-50","hm-51","hm-98"],"n":[1,2,3,16,17,50,51,98],"t":98},{"p":["de-1","de-2","de-3","de-14","de-15","de-20","de-21","de-34"],"n":[1,2,3,14,15,20,21,34],"t":34}]</script>
       <div class="fb-stage" tabindex="0" role="group" aria-roledescription="ملزمة تتصفّح" aria-label="الملزمة: اسحب الصفحة أو استعمل الأسهم" data-state="front">
         <div class="fb-book"></div>
         <span class="fb-sh" aria-hidden="true"></span>
@@ -2273,7 +2371,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
         <div class="fb-strip" role="group" aria-label="انتقل لصفحة"></div>
         <p class="fb-count" aria-live="polite"></p>
       </div>
-      <p class="note">صفحات حقيقية من 12 ملزمة صمّمناها وأخرجناها لمدرّسي الفيزياء والأحياء والرياضيات.</p>
+      <p class="note">صفحات حقيقية من 20 ملزمة صمّمناها وأخرجناها لمدرّسي الفيزياء والأحياء والرياضيات.</p>
     </div>
   </div>
 </section>
@@ -3465,7 +3563,7 @@ const FB=FBD?JSON.parse(FBD.textContent):[];
 const fbx=$('#fb');
 if(fbx){
   const book=$('.fb-book',fbx),stage=$('.fb-stage',fbx),strip=$('.fb-strip',fbx),cnt=$('.fb-count',fbx),tabs=$$('.fb-tab',fbx),prv=$('.fb-prev',fbx),nxt=$('.fb-next',fbx);
-  let B=0,cur=0,L=0,leaves=[],drag=null,peeked=false;
+  let B=0,cur=0,L=0,leaves=[],drag=null,peeked=false,LTR=false;
   const DUR=900;
   const tf=(i,a)=>'rotateY('+a.toFixed(2)+'deg) translateZ('+((L-i)*.7).toFixed(2)+'px)';
   const put=(i,a,ms,delay)=>{const lf=leaves[i];lf.style.transition=ms?'transform '+ms+'ms cubic-bezier(.45,.05,.2,1) '+(delay||0)+'ms':'none';lf.style.transform=tf(i,a);};
@@ -3492,6 +3590,7 @@ if(fbx){
   };
   const build=b=>{
     B=b;const P=FB[b].p;L=P.length/2;cur=0;leaves=[];book.innerHTML='';
+    LTR=FB[b].d==='ltr';stage.classList.toggle('fb-ltr',LTR);strip.dir=LTR?'ltr':'rtl';
     for(let i=0;i<L;i++){
       const lf=D.createElement('div');lf.className='fb-leaf';
       lf.innerHTML='<div class="fb-face im im-'+P[2*i]+'"></div><div class="fb-face fb-back im im-'+P[2*i+1]+'"></div>';
@@ -3512,7 +3611,7 @@ if(fbx){
   prv.addEventListener('click',()=>go(cur-1));
   nxt.addEventListener('click',()=>go(cur+1));
   stage.addEventListener('keydown',e=>{
-    const k={ArrowLeft:1,ArrowRight:-1}[e.key];
+    const k=(LTR?{ArrowLeft:-1,ArrowRight:1}:{ArrowLeft:1,ArrowRight:-1})[e.key];
     if(k){e.preventDefault();go(cur+k);}else if(e.key==='Home'){e.preventDefault();go(0);}else if(e.key==='End'){e.preventDefault();go(L);}
   });
   /* subject filter: show only that subject's booklets; open its first one if the open booklet is hidden */
@@ -3532,15 +3631,15 @@ if(fbx){
   /* drag a page like paper; a tap turns it */
   stage.addEventListener('pointerdown',e=>{
     if(e.button!==0||e.target.closest('.fb-nav'))return;
-    const r=book.getBoundingClientRect(),spine=r.right;
+    const r=book.getBoundingClientRect(),spine=LTR?r.left:r.right,ahead=LTR?e.clientX>spine:e.clientX<spine;
     let i=-1,mode=0;
-    if(e.clientX<spine&&cur<L){i=cur;mode=1;}else if(e.clientX>=spine&&cur>0){i=cur-1;mode=-1;}
+    if(ahead&&cur<L){i=cur;mode=1;}else if(!ahead&&cur>0){i=cur-1;mode=-1;}
     if(i<0)return;
     drag={i,mode,x0:e.clientX,pw:r.width,moved:false,a:mode>0?0:180,id:e.pointerId};
   });
   stage.addEventListener('pointermove',e=>{
     if(!drag||e.pointerId!==drag.id)return;
-    const dx=e.clientX-drag.x0;
+    const dx=(e.clientX-drag.x0)*(LTR?-1:1);
     if(!drag.moved){if(Math.abs(dx)<6)return;drag.moved=true;try{stage.setPointerCapture(e.pointerId);}catch(_){}leaves[drag.i].classList.add('moving');fbx.classList.add('touched');}
     const f=clamp(dx/(drag.pw*1.2),-1,1);
     drag.a=drag.mode>0?clamp(f*180,0,178):clamp(180+f*180,2,180);
