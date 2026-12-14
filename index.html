@@ -1527,6 +1527,8 @@ a.line:hover{background:rgba(242,245,250,.05)}
 .ft-col .ft-h{font-family:inherit;font-size:14px;font-weight:500;color:var(--slate);margin:0 0 14px;line-height:1.5}
 h1,h2,h3{text-wrap:balance}
 .skip:not(:focus){clip-path:inset(50%)}
+.ws-soon .ws-br{filter:saturate(.55) brightness(.8)}
+.ws-soon-b{display:inline-block;width:fit-content;font-size:12.5px;padding:4px 12px;border-radius:999px;border:1px solid var(--hair2);color:var(--slate);margin-top:4px}
 /* real work images, served as files from img/ (a hidden view does not download its images) */
 .im{background-color:#fff;background-size:cover;background-position:center;background-repeat:no-repeat}
 .im-a6-1{background-image:url(img/a6-1.webp)}
@@ -1911,7 +1913,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
     <div class="sbar"><span><i></i>منتجاتنا</span><span class="label">Products</span></div>
     <div class="head2"><h2 id="ps-t" class="h2">منتجات تنطلق من مدارنا</h2><p class="lead">هذي منتجات نبنيها ونشغّلها بنفسنا، مو خدمات. نفس الدقة اللي نشتغل بيها لعملائنا.</p></div>
     <ul class="pstrip">
-      <li><a class="ps" href="#products"><span class="st2 live">متاحة الآن</span><b>مكتبة استرو</b><span>مكتبة إلكترونية للطلاب: ملازم، كودات منصات، وقرطاسية.</span><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+      <li><a class="ps" href="#products"><span class="st2">قريبًا</span><b>مكتبة استرو</b><span>مكتبة إلكترونية للطلاب: ملازم، كودات منصات، وقرطاسية.</span><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
       <li><a class="ps" href="#products"><span class="st2 live">متاح الآن</span><b class="en">Kept</b><span>يحوّل الكورسات إلى مواعيد دراسة واضحة، ويذكّرك بيها.</span><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
       <li><a class="ps" href="#products"><span class="st2">للمدرّسين</span><b>تطبيق متابعة الطلاب</b><span>المدرّس يتابع طلابه بمكان واحد، باشتراك شهري.</span><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
     </ul>
@@ -2756,7 +2758,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
   <div class="wrap">
     <div class="rv-hd">
       <h2 id="ws-t" class="h2">مواقع ومنصات نفّذناها.</h2>
-      <p>شغّالة هسه وتكدر تفتحها وتجرّبها بنفسك: ألعاب، موقع أستاذ، تطبيق دراسة، ومتجر.</p>
+      <p>شغّالة هسه وتكدر تفتحها وتجرّبها بنفسك: ألعاب، موقع أستاذ، وتطبيق دراسة. والمتجر راجع قريبًا.</p>
     </div>
     <ul class="ws-g">
       <li class="ws">
@@ -2783,11 +2785,11 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
           <span class="ws-tx"><b class="en">Kept</b><span>يحوّل الكورسات إلى مواعيد دراسة واضحة: تضيف قائمة يوتيوب أو كورس، ويرتّبلك جدول ويذكّرك بيه.</span><span class="ws-c"><i>تطبيق ويب</i><i>جدولة</i><i>إشعارات</i></span><span class="ws-go">افتح الموقع<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span>
         </a>
       </li>
-      <li class="ws">
-        <a class="ws-a" href="https://astro-library.onrender.com" target="_blank" rel="noopener">
-          <span class="ws-br" aria-hidden="true"><span class="ws-bar"><i></i><i></i><i></i><bdi dir="ltr">astro-library.onrender.com</bdi></span><span class="ws-shot im im-s-astro"></span></span>
-          <span class="ws-tx"><b>مكتبة استرو</b><span>متجر ملازم وقرطاسية وحجز أساتذة، بالدفع عند الاستلام وتوصيل لكل المحافظات.</span><span class="ws-c"><i>متجر</i><i>طلبات</i><i>لوحة إدارة</i></span><span class="ws-go">افتح الموقع<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span>
-        </a>
+      <li class="ws ws-soon">
+        <div class="ws-a">
+          <span class="ws-br" aria-hidden="true"><span class="ws-bar"><i></i><i></i><i></i><bdi dir="ltr">astro-library</bdi></span><span class="ws-shot im im-s-astro"></span></span>
+          <span class="ws-tx"><b>مكتبة استرو</b><span>متجر ملازم وقرطاسية وحجز أساتذة، بالدفع عند الاستلام وتوصيل لكل المحافظات.</span><span class="ws-c"><i>متجر</i><i>طلبات</i><i>لوحة إدارة</i></span><span class="ws-soon-b">قريبًا</span></span>
+        </div>
       </li>
     </ul>
   </div>
@@ -2866,10 +2868,10 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
     <h2 class="sr">منتجاتنا</h2><div class="prods">
       <article class="pc">
         <svg class="emb" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="32" cy="32" rx="28" ry="9" fill="none" stroke="#00D9FF" stroke-width="1.5" transform="rotate(-18 32 32)"/><circle cx="57" cy="24" r="2.4" fill="#F2F5FA"/></svg>
-        <div class="top"><h3>مكتبة استرو</h3><span class="st2 live">متاحة الآن</span></div>
+        <div class="top"><h3>مكتبة استرو</h3><span class="st2">قريبًا</span></div>
         <p>مكتبة إلكترونية للطلاب: ملازم، كودات منصات، وقرطاسية.</p>
         <ul class="facts"><li>توصيل لكل المحافظات</li><li>الدفع عند الاستلام</li><li>كودات المنصات توصلك ويا الطلب</li></ul>
-        <div class="lk"><a class="btn btn-g btn-sm" href="https://astro-library.onrender.com" target="_blank" rel="noopener">زور المتجر</a><a class="tx" href="https://www.instagram.com/astrolibrary.iq/" target="_blank" rel="noopener">@astrolibrary.iq</a></div>
+        <div class="lk"><a class="tx" href="https://www.instagram.com/astrolibrary.iq/" target="_blank" rel="noopener">@astrolibrary.iq</a></div>
       </article>
       <article class="pc">
         <svg class="emb" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="14" width="44" height="40" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 25h44M22 9v9M42 9v9" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="18" y="31" width="10" height="7" rx="2" fill="#00D9FF"/><rect x="34" y="31" width="10" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="18" y="42" width="10" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
