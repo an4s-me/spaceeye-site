@@ -1222,6 +1222,18 @@ a.line:hover{background:rgba(242,245,250,.05)}
 /* old loop rules from the first version must not drive the reel any more */
 .rl-stage .scn{animation:none!important}
 .sk:not(.play) .lt.auto{animation-play-state:paused}
+/* flipbook subject filter */
+.fb-cats{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.fb-cat{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid var(--hair2);background:transparent;color:var(--slate);font:600 14px/1 var(--f-ar);cursor:pointer;transition:background-color .35s var(--ease),color .35s,border-color .35s}
+.fb-cat i{font-style:normal;font:500 11.5px/1 var(--f-mono);padding:3px 7px;border-radius:999px;background:rgba(242,245,250,.08);color:var(--slate)}
+.fb-cat:hover{color:var(--light);border-color:rgba(242,245,250,.3)}
+.fb-cat[aria-pressed="true"]{background:var(--light);color:var(--navy);border-color:var(--light)}
+.fb-cat[aria-pressed="true"] i{background:rgba(10,14,28,.12);color:var(--navy)}
+.fb-cat:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.fb-tab[hidden]{display:none}
+.fb>*{min-width:0}
+@media (min-width:621px){.fb-tabs{max-width:1080px;margin-inline:auto}}
+@media (max-width:620px){.fb-cats{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut)}.fb-cats::-webkit-scrollbar{display:none}.fb-cat{flex:none}}
 
 /* ================= reels gallery: six live 9:16 reels ================= */
 .rv-defs{position:absolute;width:0;height:0;overflow:hidden}
@@ -1513,6 +1525,78 @@ h1,h2,h3{text-wrap:balance}
 .im-a6-3{background-image:url(img/a6-3.webp)}
 .im-a6-45{background-image:url(img/a6-45.webp)}
 .im-a6-46{background-image:url(img/a6-46.webp)}
+.im-de-1{background-image:url(img/de-1.webp)}
+.im-de-14{background-image:url(img/de-14.webp)}
+.im-de-15{background-image:url(img/de-15.webp)}
+.im-de-2{background-image:url(img/de-2.webp)}
+.im-de-20{background-image:url(img/de-20.webp)}
+.im-de-21{background-image:url(img/de-21.webp)}
+.im-de-3{background-image:url(img/de-3.webp)}
+.im-de-34{background-image:url(img/de-34.webp)}
+.im-dr-1{background-image:url(img/dr-1.webp)}
+.im-dr-10{background-image:url(img/dr-10.webp)}
+.im-dr-11{background-image:url(img/dr-11.webp)}
+.im-dr-2{background-image:url(img/dr-2.webp)}
+.im-dr-22{background-image:url(img/dr-22.webp)}
+.im-dr-23{background-image:url(img/dr-23.webp)}
+.im-dr-3{background-image:url(img/dr-3.webp)}
+.im-dr-41{background-image:url(img/dr-41.webp)}
+.im-e2-1{background-image:url(img/e2-1.webp)}
+.im-e2-104{background-image:url(img/e2-104.webp)}
+.im-e2-105{background-image:url(img/e2-105.webp)}
+.im-e2-149{background-image:url(img/e2-149.webp)}
+.im-e2-150{background-image:url(img/e2-150.webp)}
+.im-e2-2{background-image:url(img/e2-2.webp)}
+.im-e2-209{background-image:url(img/e2-209.webp)}
+.im-e2-3{background-image:url(img/e2-3.webp)}
+.im-e2-34{background-image:url(img/e2-34.webp)}
+.im-e2-35{background-image:url(img/e2-35.webp)}
+.im-e2-76{background-image:url(img/e2-76.webp)}
+.im-e2-77{background-image:url(img/e2-77.webp)}
+.im-hm-1{background-image:url(img/hm-1.webp)}
+.im-hm-16{background-image:url(img/hm-16.webp)}
+.im-hm-17{background-image:url(img/hm-17.webp)}
+.im-hm-2{background-image:url(img/hm-2.webp)}
+.im-hm-3{background-image:url(img/hm-3.webp)}
+.im-hm-50{background-image:url(img/hm-50.webp)}
+.im-hm-51{background-image:url(img/hm-51.webp)}
+.im-hm-98{background-image:url(img/hm-98.webp)}
+.im-hs-1{background-image:url(img/hs-1.webp)}
+.im-hs-14{background-image:url(img/hs-14.webp)}
+.im-hs-15{background-image:url(img/hs-15.webp)}
+.im-hs-18{background-image:url(img/hs-18.webp)}
+.im-hs-19{background-image:url(img/hs-19.webp)}
+.im-hs-2{background-image:url(img/hs-2.webp)}
+.im-hs-3{background-image:url(img/hs-3.webp)}
+.im-hs-58{background-image:url(img/hs-58.webp)}
+.im-hw-1{background-image:url(img/hw-1.webp)}
+.im-hw-12{background-image:url(img/hw-12.webp)}
+.im-hw-13{background-image:url(img/hw-13.webp)}
+.im-hw-2{background-image:url(img/hw-2.webp)}
+.im-hw-29{background-image:url(img/hw-29.webp)}
+.im-hw-3{background-image:url(img/hw-3.webp)}
+.im-mb-100{background-image:url(img/mb-100.webp)}
+.im-mb-101{background-image:url(img/mb-101.webp)}
+.im-mb-18{background-image:url(img/mb-18.webp)}
+.im-mb-19{background-image:url(img/mb-19.webp)}
+.im-mb-2{background-image:url(img/mb-2.webp)}
+.im-mb-3{background-image:url(img/mb-3.webp)}
+.im-mb-78{background-image:url(img/mb-78.webp)}
+.im-mb-79{background-image:url(img/mb-79.webp)}
+.im-mb-b{background-image:url(img/mb-b.webp)}
+.im-mb-f{background-image:url(img/mb-f.webp)}
+.im-om-1{background-image:url(img/om-1.webp)}
+.im-om-14{background-image:url(img/om-14.webp)}
+.im-om-15{background-image:url(img/om-15.webp)}
+.im-om-162{background-image:url(img/om-162.webp)}
+.im-om-2{background-image:url(img/om-2.webp)}
+.im-om-3{background-image:url(img/om-3.webp)}
+.im-om-4{background-image:url(img/om-4.webp)}
+.im-om-48{background-image:url(img/om-48.webp)}
+.im-om-49{background-image:url(img/om-49.webp)}
+.im-om-5{background-image:url(img/om-5.webp)}
+.im-om-82{background-image:url(img/om-82.webp)}
+.im-om-83{background-image:url(img/om-83.webp)}
 .im-p1-1{background-image:url(img/p1-1.webp)}
 .im-p1-134{background-image:url(img/p1-134.webp)}
 .im-p1-2{background-image:url(img/p1-2.webp)}
@@ -1536,6 +1620,18 @@ h1,h2,h3{text-wrap:balance}
 .im-s-esam{background-image:url(img/s-esam.webp)}
 .im-s-kept{background-image:url(img/s-kept.webp)}
 .im-s-run{background-image:url(img/s-run.webp)}
+.im-sr-1{background-image:url(img/sr-1.webp)}
+.im-sr-10{background-image:url(img/sr-10.webp)}
+.im-sr-11{background-image:url(img/sr-11.webp)}
+.im-sr-2{background-image:url(img/sr-2.webp)}
+.im-sr-20{background-image:url(img/sr-20.webp)}
+.im-sr-21{background-image:url(img/sr-21.webp)}
+.im-sr-3{background-image:url(img/sr-3.webp)}
+.im-sr-4{background-image:url(img/sr-4.webp)}
+.im-sr-42{background-image:url(img/sr-42.webp)}
+.im-sr-43{background-image:url(img/sr-43.webp)}
+.im-sr-5{background-image:url(img/sr-5.webp)}
+.im-sr-75{background-image:url(img/sr-75.webp)}
 .im-v-sajjad{background-image:url(img/v-sajjad.webp)}
 
 </style>
@@ -1713,7 +1809,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
     <div class="sbar"><span><i></i>من شغلنا</span><span class="label">Work</span></div>
     <div class="head2"><h2 id="hw-t" class="h2">شغل حقيقي، تكدر تفتحه هسه</h2><p class="lead">ملازم تتصفّحها، ريلز تشتغل، ومواقع شغّالة. هذي عيّنة من اللي سلّمناه.</p></div>
     <ul class="wt-g">
-      <li><a class="wt" href="#booklets"><span class="wt-v wt-bk" aria-hidden="true"><i class="im im-p3-1"></i></span><span class="wt-t"><small>تصميم الملازم</small><b>ملازم تتصفّحها صفحة صفحة</b><span>3 ملازم فيزياء للأستاذ عصام الشمري، بصفحاتها الحقيقية.</span><span class="wt-go">شوف الشغل<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></a></li>
+      <li><a class="wt" href="#booklets"><span class="wt-v wt-bk" aria-hidden="true"><i class="im im-p3-1"></i></span><span class="wt-t"><small>تصميم الملازم</small><b>ملازم تتصفّحها صفحة صفحة</b><span>12 ملزمة فيزياء وأحياء ورياضيات، بصفحاتها الحقيقية.</span><span class="wt-go">شوف الشغل<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></a></li>
       <li><a class="wt" href="#work"><span class="wt-v wt-rl" aria-hidden="true"><i class="im im-v-sajjad"></i></span><span class="wt-t"><small>المحتوى والريلز</small><b>ريل كرتوني للأستاذ سجاد</b><span>شخصية متحركة وموشن، ويّا مراجعات يوتيوب للأستاذ عصام.</span><span class="wt-go">شوف الشغل<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></a></li>
       <li><a class="wt" href="#sites"><span class="wt-v wt-st" aria-hidden="true"><i class="im im-s-aql"></i></span><span class="wt-t"><small>الحلول الرقمية</small><b>5 مواقع ومنصات شغّالة</b><span>ألعاب، موقع أستاذ، تطبيق دراسة، ومتجر.</span><span class="wt-go">شوف الشغل<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></a></li>
     </ul>
@@ -2150,11 +2246,22 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
   <div class="wrap">
     <h2 id="fb-t" class="sr">تصفّح ملازم حقيقية من تصميمنا</h2>
     <div class="fb" id="fb">
+      <div class="fb-cats" role="group" aria-label="المادة"><button class="fb-cat" type="button" data-c="all" aria-pressed="true">الكل<i>12</i></button><button class="fb-cat" type="button" data-c="phys" aria-pressed="false">فيزياء<i>5</i></button><button class="fb-cat" type="button" data-c="bio" aria-pressed="false">أحياء<i>4</i></button><button class="fb-cat" type="button" data-c="math" aria-pressed="false">رياضيات<i>3</i></button></div>
       <div class="fb-tabs" role="group" aria-label="اختار الملزمة">
-        <button class="fb-tab" type="button" data-b="0" aria-pressed="true"><span class="fb-tc im im-p3-1" aria-hidden="true"></span><span><b>مجلة الفيزياء</b><small>الثالث المتوسط · 175 صفحة</small></span></button>
-        <button class="fb-tab" type="button" data-b="1" aria-pressed="false"><span class="fb-tc im im-a6-1" aria-hidden="true"></span><span><b>شرحيات الفيزياء</b><small>السادس الإعدادي · 147 صفحة</small></span></button>
-        <button class="fb-tab" type="button" data-b="2" aria-pressed="false"><span class="fb-tc im im-p1-1" aria-hidden="true"></span><span><b>مجلة الفيزياء</b><small>الأول المتوسط · 134 صفحة</small></span></button>
+        <button class="fb-tab" type="button" data-b="0" data-c="phys" aria-pressed="true"><span class="fb-tc im im-p3-1" aria-hidden="true"></span><span><b>مجلة الفيزياء</b><small>الثالث المتوسط · عصام الشمري</small></span></button>
+        <button class="fb-tab" type="button" data-b="1" data-c="phys" aria-pressed="false"><span class="fb-tc im im-a6-1" aria-hidden="true"></span><span><b>شرحيات الفيزياء · الجزء الأول</b><small>السادس الإعدادي · عصام الشمري</small></span></button>
+        <button class="fb-tab" type="button" data-b="2" data-c="phys" aria-pressed="false"><span class="fb-tc im im-e2-1" aria-hidden="true"></span><span><b>شرحيات الفيزياء · الجزء الثاني</b><small>السادس الإعدادي، المتميزين · عصام الشمري</small></span></button>
+        <button class="fb-tab" type="button" data-b="3" data-c="phys" aria-pressed="false"><span class="fb-tc im im-p1-1" aria-hidden="true"></span><span><b>مجلة الفيزياء</b><small>الأول المتوسط · عصام الشمري</small></span></button>
+        <button class="fb-tab" type="button" data-b="4" data-c="phys" aria-pressed="false"><span class="fb-tc im im-hs-1" aria-hidden="true"></span><span><b>الأطياف الذرية والليزر</b><small>الفصل الثامن · حسين الصالحي</small></span></button>
+        <button class="fb-tab" type="button" data-b="5" data-c="bio" aria-pressed="false"><span class="fb-tc im im-sr-1" aria-hidden="true"></span><span><b>سرّ الأحياء: الأنسجة</b><small>السادس الإعدادي · سراء الداودي</small></span></button>
+        <button class="fb-tab" type="button" data-b="6" data-c="bio" aria-pressed="false"><span class="fb-tc im im-dr-1" aria-hidden="true"></span><span><b>دفتر الرسومات: الأنسجة</b><small>السادس الإعدادي · سراء الداودي</small></span></button>
+        <button class="fb-tab" type="button" data-b="7" data-c="bio" aria-pressed="false"><span class="fb-tc im im-om-1" aria-hidden="true"></span><span><b>ملزمة الأحياء</b><small>التكوين الجنيني والوراثة · عمر مال الله</small></span></button>
+        <button class="fb-tab" type="button" data-b="8" data-c="bio" aria-pressed="false"><span class="fb-tc im im-hw-1" aria-hidden="true"></span><span><b>دفتر واجبات الوراثة</b><small>الفصل الخامس · عمر مال الله</small></span></button>
+        <button class="fb-tab" type="button" data-b="9" data-c="math" aria-pressed="false"><span class="fb-tc im im-mb-f" aria-hidden="true"></span><span><b>تطبيقات التفاضل</b><small>السادس العلمي · محمود البارودي</small></span></button>
+        <button class="fb-tab" type="button" data-b="10" data-c="math" aria-pressed="false"><span class="fb-tc im im-hm-1" aria-hidden="true"></span><span><b>القطوع المخروطية</b><small>السادس العلمي · همام الشمسي</small></span></button>
+        <button class="fb-tab" type="button" data-b="11" data-c="math" aria-pressed="false"><span class="fb-tc im im-de-1" aria-hidden="true"></span><span><b>المعادلات التفاضلية الاعتيادية</b><small>السادس العلمي · إيناس المولى</small></span></button>
       </div>
+      <script type="application/json" id="fb-data">[{"p":["p3-1","p3-2","p3-3","p3-4","p3-5","p3-16","p3-17","p3-28","p3-29","p3-44","p3-45","p3-175"],"n":[1,2,3,4,5,16,17,28,29,44,45,175],"t":175},{"p":["a6-1","a6-2","a6-3","a6-45","a6-46","a6-147"],"n":[1,2,3,45,46,147],"t":147},{"p":["e2-1","e2-2","e2-3","e2-34","e2-35","e2-76","e2-77","e2-104","e2-105","e2-149","e2-150","e2-209"],"n":[1,2,3,34,35,76,77,104,105,149,150,209],"t":209},{"p":["p1-1","p1-2","p1-3","p1-4","p1-5","p1-134"],"n":[1,2,3,4,5,134],"t":134},{"p":["hs-1","hs-2","hs-3","hs-14","hs-15","hs-18","hs-19","hs-58"],"n":[1,2,3,14,15,18,19,58],"t":63},{"p":["sr-1","sr-2","sr-3","sr-4","sr-5","sr-10","sr-11","sr-20","sr-21","sr-42","sr-43","sr-75"],"n":[1,2,3,4,5,10,11,20,21,42,43,75],"t":75},{"p":["dr-1","dr-2","dr-3","dr-10","dr-11","dr-22","dr-23","dr-41"],"n":[1,2,3,10,11,22,23,41],"t":41},{"p":["om-1","om-2","om-3","om-4","om-5","om-14","om-15","om-48","om-49","om-82","om-83","om-162"],"n":[1,2,3,4,5,14,15,48,49,82,83,162],"t":162},{"p":["hw-1","hw-2","hw-3","hw-12","hw-13","hw-29"],"n":[1,2,3,12,13,29],"t":29},{"p":["mb-f","mb-2","mb-3","mb-18","mb-19","mb-78","mb-79","mb-100","mb-101","mb-b"],"n":[1,2,3,18,19,78,79,100,101,109],"t":109},{"p":["hm-1","hm-2","hm-3","hm-16","hm-17","hm-50","hm-51","hm-98"],"n":[1,2,3,16,17,50,51,98],"t":98},{"p":["de-1","de-2","de-3","de-14","de-15","de-20","de-21","de-34"],"n":[1,2,3,14,15,20,21,34],"t":34}]</script>
       <div class="fb-stage" tabindex="0" role="group" aria-roledescription="ملزمة تتصفّح" aria-label="الملزمة: اسحب الصفحة أو استعمل الأسهم" data-state="front">
         <div class="fb-book"></div>
         <span class="fb-sh" aria-hidden="true"></span>
@@ -2166,7 +2273,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
         <div class="fb-strip" role="group" aria-label="انتقل لصفحة"></div>
         <p class="fb-count" aria-live="polite"></p>
       </div>
-      <p class="note">صفحات حقيقية من ملازم صمّمناها وأخرجناها للأستاذ عصام الشمري.</p>
+      <p class="note">صفحات حقيقية من 12 ملزمة صمّمناها وأخرجناها لمدرّسي الفيزياء والأحياء والرياضيات.</p>
     </div>
   </div>
 </section>
@@ -3353,10 +3460,8 @@ swap(parse(location.hash.slice(1)).r,null,true);
 mqRM.addEventListener&&mqRM.addEventListener('change',e=>{RM=e.matches;if(RM){R.classList.add('awake');words.forEach(w=>w.classList.add('lit'));setLens(1);}});
 
 /* ================= FLIPBOOK: real SPACE EYE booklets you can page through ================= */
-const FB=[
- {p:['p3-1','p3-2','p3-3','p3-4','p3-5','p3-16','p3-17','p3-28','p3-29','p3-44','p3-45','p3-175'],n:[1,2,3,4,5,16,17,28,29,44,45,175],t:175},
- {p:['a6-1','a6-2','a6-3','a6-45','a6-46','a6-147'],n:[1,2,3,45,46,147],t:147},
- {p:['p1-1','p1-2','p1-3','p1-4','p1-5','p1-134'],n:[1,2,3,4,5,134],t:134}];
+const FBD=document.getElementById('fb-data');
+const FB=FBD?JSON.parse(FBD.textContent):[];
 const fbx=$('#fb');
 if(fbx){
   const book=$('.fb-book',fbx),stage=$('.fb-stage',fbx),strip=$('.fb-strip',fbx),cnt=$('.fb-count',fbx),tabs=$$('.fb-tab',fbx),prv=$('.fb-prev',fbx),nxt=$('.fb-next',fbx);
@@ -3410,6 +3515,15 @@ if(fbx){
     const k={ArrowLeft:1,ArrowRight:-1}[e.key];
     if(k){e.preventDefault();go(cur+k);}else if(e.key==='Home'){e.preventDefault();go(0);}else if(e.key==='End'){e.preventDefault();go(L);}
   });
+  /* subject filter: show only that subject's booklets; open its first one if the open booklet is hidden */
+  const cats=$$('.fb-cat',fbx),tabRow=$('.fb-tabs',fbx);
+  cats.forEach(c=>c.addEventListener('click',()=>{
+    const k=c.dataset.c;let first=null;
+    cats.forEach(x=>x.setAttribute('aria-pressed',String(x===c)));
+    tabs.forEach(t=>{const on=k==='all'||t.dataset.c===k;t.hidden=!on;if(on&&!first)first=t;});
+    if(tabs[B].hidden&&first)first.click();
+    if(tabRow.scrollTo)tabRow.scrollTo({left:0,behavior:'auto'});
+  }));
   tabs.forEach(t=>t.addEventListener('click',()=>{
     const b=+t.dataset.b;if(b===B)return;
     stage.classList.add('swap');
@@ -3550,11 +3664,7 @@ probe.onload=()=>{if(probe.naturalWidth<200)return;C.forEach(a=>{const v=id(a);i
     f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.loading='lazy';th.classList.add('on');th.appendChild(f);});});};
 probe.src='https://i.ytimg.com/vi/'+id(C[0])+'/hqdefault.jpg';
 })();
-/* flipbook pages are files now: fetch every book's pages once the flipbook comes near the screen */
-(()=>{const fb=document.getElementById('fb');if(!fb||typeof FB==='undefined')return;
-let done=false;new IntersectionObserver((es,o)=>{if(done||!es[0].isIntersecting)return;done=true;o.disconnect();
-  FB.forEach(b=>b.p.forEach(n=>{const i=new Image();i.decoding='async';i.src='img/'+n+'.webp';}));},{rootMargin:'600px'}).observe(fb);
-})();
+
 
 }
 
