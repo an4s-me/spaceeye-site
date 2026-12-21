@@ -174,9 +174,9 @@ a.line:hover{background:rgba(242,245,250,.05)}
 .idx .s{display:grid;gap:2px}
 .idx .s span:last-child{color:var(--slate);font-size:15.5px;line-height:1.7}
 .idx .arw{width:46px;height:46px;border-radius:50%;border:1px solid var(--hair2);display:grid;place-items:center;transition:background-color .5s var(--ease),border-color .5s,color .5s,transform .8s var(--ease)}
-.idx a:hover .t,.idx a:focus-visible .t{transform:translateX(-16px)}
+.idx a:hover .t,.idx a:focus-visible .t{transform:translateX(calc(var(--fw,-1)*16px))}
 .idx a:hover .n,.idx a:focus-visible .n{color:var(--cyan)}
-.idx a:hover .arw,.idx a:focus-visible .arw{background:var(--cyan);border-color:var(--cyan);color:var(--navy);transform:rotate(-45deg)}
+.idx a:hover .arw,.idx a:focus-visible .arw{background:var(--cyan);border-color:var(--cyan);color:var(--navy);transform:rotate(var(--tilt,45deg))}
 .idx a:focus-visible{outline-offset:-2px}
 .pv{position:fixed;z-index:40;left:0;top:0;width:clamp(220px,19vw,290px);aspect-ratio:4/3;border-radius:22px;overflow:hidden;pointer-events:none;background:var(--surface);border:1px solid rgba(242,245,250,.12);box-shadow:0 40px 80px -30px rgba(0,0,0,.85);opacity:0;scale:.9;transform:translate3d(var(--x,-999px),var(--y,-999px),0) translate(-50%,-50%) rotate(var(--r,0deg));transition:opacity .45s var(--ease),scale .6s var(--ease)}
 .pv.on{opacity:1;scale:1}
@@ -790,7 +790,7 @@ a.line:hover{background:rgba(242,245,250,.05)}
 .b-lg .bt b{font-size:clamp(23px,2.1vw,32px)}
 .bt .s{color:var(--slate);font-size:15px;line-height:1.75;max-width:40ch}
 .bx .arw{position:absolute;top:14px;inset-inline-end:14px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(10,14,28,.55);border:1px solid var(--hair2);color:var(--light);transition:background-color .5s var(--ease),color .5s,border-color .5s,transform .8s var(--ease)}
-.bx:hover .arw,.bx:focus-visible .arw{background:var(--cyan);border-color:var(--cyan);color:var(--navy);transform:rotate(-45deg)}
+.bx:hover .arw,.bx:focus-visible .arw{background:var(--cyan);border-color:var(--cyan);color:var(--navy);transform:rotate(var(--tilt,45deg))}
 .b-light .bx{background:var(--light);color:var(--navy);border-color:transparent}
 .b-light .bv{background:#E6EAF1}
 .b-light .bt .n{color:var(--navy)}
@@ -833,7 +833,7 @@ a.line:hover{background:rgba(242,245,250,.05)}
 .ps .st2{font-size:12.5px;padding:3px 12px;border-radius:999px;border:1px solid var(--hair2);color:var(--slate)}
 .ps .st2.live{border-color:rgba(0,217,255,.5);color:var(--cyan)}
 .ps .arw{position:absolute;top:24px;inset-inline-end:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--hair2);transition:background-color .5s var(--ease),color .5s,border-color .5s,transform .8s var(--ease)}
-.ps:hover .arw,.ps:focus-visible .arw{background:var(--cyan);border-color:var(--cyan);color:var(--navy);transform:rotate(-45deg)}
+.ps:hover .arw,.ps:focus-visible .arw{background:var(--cyan);border-color:var(--cyan);color:var(--navy);transform:rotate(var(--tilt,45deg))}
 
 /* ============ SERVICE PAGES: next service ============ */
 .nx{border-top:1px solid var(--hair)}
@@ -845,7 +845,7 @@ a.line:hover{background:rgba(242,245,250,.05)}
 .nx-next .arw{position:absolute;inset-inline-end:0;bottom:clamp(8px,1.4vw,22px);width:62px;height:62px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--hair2);transition:background-color .5s var(--ease),color .5s,border-color .5s,transform .8s var(--ease)}
 .nx-next .arw .ic{width:24px;height:24px}
 .nx-next:hover b{color:var(--cyan)}
-.nx-next:hover .arw,.nx-next:focus-visible .arw{background:var(--cyan);border-color:var(--cyan);color:var(--navy);transform:rotate(-45deg)}
+.nx-next:hover .arw,.nx-next:focus-visible .arw{background:var(--cyan);border-color:var(--cyan);color:var(--navy);transform:rotate(var(--tilt,45deg))}
 .nx-side{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-bottom:12px}
 .nx-prev{font-size:15px;color:var(--slate);text-decoration:none;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
 .nx-prev .mono{font-size:12px}
@@ -862,7 +862,7 @@ a.line:hover{background:rgba(242,245,250,.05)}
 .bridge b{display:block;margin-top:4px;font:600 clamp(20px,2vw,28px)/1.45 var(--f-disp)}
 .bridge .arw{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--hair2);transition:background-color .5s var(--ease),color .5s,border-color .5s,transform .8s var(--ease)}
 .bridge:hover{border-color:rgba(0,217,255,.5)}
-.bridge:hover .arw{background:var(--cyan);border-color:var(--cyan);color:var(--navy);transform:rotate(-45deg)}
+.bridge:hover .arw{background:var(--cyan);border-color:var(--cyan);color:var(--navy);transform:rotate(var(--tilt,45deg))}
 
 /* ============ CONTACT: two kinds of message ============ */
 .brief{margin-top:0}
@@ -1487,7 +1487,7 @@ a.line:hover{background:rgba(242,245,250,.05)}
 .ws-c i{font-style:normal;font-size:12.5px;padding:3px 11px;border-radius:999px;border:1px solid var(--hair2);color:var(--slate)}
 .ws-go{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-weight:600;font-size:14.5px;margin-top:4px}
 .ws-go .ic{width:16px;height:16px;transition:transform .4s var(--ease)}
-.ws-a:hover .ws-go .ic{transform:translateX(-4px)}
+.ws-a:hover .ws-go .ic{transform:translateX(calc(var(--fw,-1)*4px))}
 @media (max-width:720px){.ws-g{grid-template-columns:minmax(0,1fr)}}
 .ws-tx>b.en{text-align:right}
 @media (min-width:721px){
@@ -1519,7 +1519,7 @@ a.line:hover{background:rgba(242,245,250,.05)}
 .wt-t>span:not([class]){color:var(--slate);font-size:14.5px;line-height:1.8}
 .wt-go{display:inline-flex;align-items:center;gap:8px;margin-top:4px;color:var(--light);font-weight:600;font-size:14px}
 .wt-go .ic,.wt-go svg{width:16px;height:16px;transition:transform .4s var(--ease)}
-.wt:hover .wt-go svg{transform:translateX(-4px)}
+.wt:hover .wt-go svg{transform:translateX(calc(var(--fw,-1)*4px))}
 @media (max-width:900px){.wt-g{grid-template-columns:minmax(0,1fr)}.wt-g.wt-2{grid-template-columns:minmax(0,1fr)}.wt{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:none}.wt-v{aspect-ratio:auto;min-height:170px}}
 @media (max-width:520px){.wt{grid-template-columns:minmax(0,1fr)}.wt-v{aspect-ratio:16/10;min-height:0}}
 .rv-go{padding-top:clamp(24px,4vw,48px)}
@@ -1739,6 +1739,195 @@ h1,h2,h3{text-wrap:balance}
 .im-v-sajjad-bts{background-image:url(../img/v-sajjad-bts.webp)}
 .im-v-sajjad{background-image:url(../img/v-sajjad.webp)}
 
+/* ============================================================
+   HOME SCENES 2026-12-22: lens, shutters, dome, launch line
+   ============================================================ */
+.lmp{position:absolute;display:block;left:14%;top:12%;width:26%;aspect-ratio:1.35;border-radius:9%;rotate:-14deg;background:linear-gradient(160deg,#fff,#DCE6F4);box-shadow:0 0 70px 18px rgba(214,232,255,.42)}
+.bot{position:absolute;display:block;left:50%;bottom:13%;width:17%;height:56%;translate:-50% 0;border-radius:22% 22% 10% 10%/9% 9% 4% 4%;background:linear-gradient(90deg,#8FA2C4 0,#2A3654 16%,#141C31 52%,#0E1526 82%,#00D9FF 99%);box-shadow:0 22px 34px -12px #000c}
+.bot::before{content:"";position:absolute;left:28%;right:28%;top:-13%;height:14%;border-radius:18% 18% 0 0;background:linear-gradient(90deg,#8FA2C4,#1B2540 35%,#0E1526)}
+
+/* ---- 1. lens: static by default (no JS, reduced motion), pinned when it can move ---- */
+.lens{position:relative;background:var(--navy)}
+.ln-pin{position:relative;overflow:hidden;isolation:isolate;padding-block:clamp(76px,9vw,128px)}
+.ln-sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.ln-copy{position:relative;z-index:2}
+.ln-t{max-width:min(620px,48vw);display:grid;gap:.2em}
+.ln-s{font:600 clamp(28px,3.4vw,48px)/1.55 var(--f-disp);text-wrap:balance}
+.ln-s p{font:inherit}
+.ln-s a:not(.tlink){text-decoration:none}
+.ln-end{display:grid;justify-items:start;gap:26px}
+.ln-end .tlink{font:500 17px/1.8 var(--f-ar)}
+.ln-scope{--d:min(74svh,44vw,720px);position:absolute;z-index:1;width:var(--d);height:var(--d);top:50%;inset-inline-end:max(5vw,calc((100vw - 1320px)/2));translate:0 -50%;color:var(--light)}
+.ln-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ln-rot{transform-box:view-box;transform-origin:50% 50%;transform:rotate(calc(var(--p,1)*300deg))}
+.ln-cross{transform-box:view-box;transform-origin:50% 50%;transform:scale(calc(1 + var(--cx,0)*.3));opacity:calc(1 - var(--fin,0))}
+.ln-glass{position:absolute;inset:6%;border-radius:50%;overflow:hidden;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(242,245,250,.1),inset 0 30px 80px -30px rgba(0,217,255,.28),inset 0 -40px 90px -40px rgba(123,97,255,.3)}
+.ln-glow{position:absolute;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0,#7FEBFF 7%,rgba(0,217,255,.55) 18%,rgba(0,217,255,.12) 44%,transparent 68%);transform:scale(var(--gs,0));opacity:var(--go,0)}
+.ln-ob{position:absolute;left:50%;top:50%;translate:-50% -50%;overflow:hidden;contain:strict;opacity:0;box-shadow:0 40px 80px -30px #000}
+.fce{position:absolute;inset:0;opacity:0}
+.f-wire svg{width:100%;height:100%}
+.f-wire path{fill:none;stroke:var(--cyan);stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--wd,1))}
+.f-wire path+path{stroke-opacity:.35}
+.f-id{background:var(--light);color:var(--navy);display:grid;place-items:center}
+.f-id svg{width:46%}
+.f-ph,.ln-fin .a3{background:radial-gradient(120% 90% at 26% 10%,#33426A 0,#141C31 50%,#0A0E1C)}
+.ln-lock{position:absolute;left:50%;top:50%;overflow:visible;fill:none;stroke:var(--cyan);translate:-50% -50%;opacity:0}
+.ln-lock path{stroke-width:2;vector-effect:non-scaling-stroke}
+.ln-fin{position:absolute;inset:0;opacity:1}
+.ln-fin i{--r:calc(var(--d)*.292);position:absolute;left:50%;top:50%;width:calc(var(--d)*var(--w));height:calc(var(--d)*var(--h));margin:calc(var(--d)*var(--h)/-2) 0 0 calc(var(--d)*var(--w)/-2);border-radius:calc(var(--d)*.016);overflow:hidden;box-shadow:0 18px 40px -14px #000;transform:rotate(var(--an)) translateY(calc(var(--r)*-1*var(--fo,1))) rotate(calc(var(--an)*-1)) scale(calc(.2 + .8*var(--fo,1)))}
+.ln-fin .a0{--an:0deg;--w:.17;--h:.17;background:var(--light);color:var(--navy);display:grid;place-items:center}
+.ln-fin .a0 svg{width:48%}
+.ln-fin .a1{--an:72deg;--w:.15;--h:.212}.ln-fin .a2{--an:144deg;--w:.128;--h:.227}.ln-fin .a3{--an:216deg;--w:.2;--h:.15}.ln-fin .a4{--an:288deg;--w:.22;--h:.138}
+.ln-fin b{position:absolute;left:50%;top:50%;width:21%;translate:-50% -50%;color:var(--light);transform:scale(calc(.5 + .5*var(--fo,1)))}
+.ln-fin b svg{width:100%;overflow:visible}
+@supports (rotate:1deg){.lens.live .ln-fin{animation:lnspin 90s linear infinite paused}.lens.live.seen .ln-fin{animation-play-state:running}.lens.live .ln-fin i{animation:lnun 90s linear infinite paused}.lens.live .ln-fin b{animation:lnun 90s linear infinite paused}.lens.live.seen :is(.ln-fin i,.ln-fin b){animation-play-state:running}}
+@keyframes lnspin{to{rotate:360deg}}
+@keyframes lnun{to{rotate:-360deg}}
+.lens.live{height:620svh}
+.lens.live .ln-pin{position:sticky;top:0;height:100svh;padding:0;display:grid;align-items:center}
+.lens.live .ln-t{display:block;position:relative;height:min(64svh,560px)}
+.lens.live .ln-s{position:absolute;inset-inline:0;top:50%;font-size:clamp(34px,5vw,76px);line-height:1.42;opacity:0;visibility:hidden;transform:translateY(calc(-50% + 46px));transition:opacity .45s,transform .9s var(--ease),visibility 0s .45s}
+.lens.live .ln-s.past{transform:translateY(calc(-50% - 46px))}
+.lens.live .ln-s.on{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .6s .1s,transform .9s var(--ease) .06s,visibility 0s}
+.lens.live .ln-list{font-size:clamp(30px,4.3vw,66px)}
+.lens.live .ln-k{display:block;font:500 clamp(18px,1.6vw,23px)/2 var(--f-ar);color:var(--slate)}
+.lens.live .ln-list a{display:block;width:fit-content;color:rgba(154,163,184,.6);transition:color .5s,transform .8s var(--ease)}
+.lens.live .ln-list a.hit{color:var(--light);transform:translateX(-18px)}
+[dir=ltr] .lens.live .ln-list a.hit{transform:translateX(18px)}
+.lens.live .ln-list a:is(:hover,:focus-visible){color:var(--cyan)}
+
+/* ---- 2. shutters ---- */
+.shut{position:relative;padding-block:clamp(80px,10vw,150px) clamp(60px,7vw,100px)}
+.sh{--gap:10px;--shut:clamp(76px,7.6vw,104px);display:flex;gap:var(--gap);height:clamp(480px,70svh,660px)}
+.sl{position:relative;flex:1 1 0;min-width:var(--shut);transition:flex-grow .9s var(--ease)}
+.sl.on{flex-grow:7}
+.sl>a{position:absolute;inset:0;overflow:hidden;border-radius:18px;color:var(--light);text-decoration:none;background:#0E1424;isolation:isolate}
+.sl>a:focus-visible{outline-offset:4px}
+.sl-v{position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:var(--open,640px);translate:-50% 0;display:grid;place-items:center;padding-bottom:128px;transition:opacity .7s,scale 1.1s var(--ease)}
+.sl:not(.on) .sl-v{opacity:.34;scale:1.06}
+.sl>a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 42%,rgba(10,14,28,.86) 82%);transition:opacity .6s}
+.sl-k{position:absolute;bottom:26px;left:50%;writing-mode:vertical-rl;translate:-50% 0;white-space:nowrap;font:600 clamp(20px,1.7vw,25px)/1.5 var(--f-disp);transition:opacity .35s .25s}
+[dir=ltr] .sl-k{rotate:180deg}
+.sl.on .sl-k{opacity:0;transition-delay:0s}
+.sl-b{position:absolute;inset-inline-start:30px;bottom:26px;width:calc(var(--open,640px) - 120px);display:grid;gap:4px;opacity:0;transform:translateY(20px);transition:opacity .25s,transform .25s}
+.sl.on .sl-b{opacity:1;transform:none;transition:opacity .6s .34s,transform .9s var(--ease) .3s}
+.sl-b b{font:700 clamp(28px,2.9vw,42px)/1.4 var(--f-disp)}
+.sl-b .s{color:#C3CADA;font-size:16.5px;line-height:1.75}
+.sl-b .bt-c{margin-top:10px}
+.sl .arw{position:absolute;bottom:28px;inset-inline-end:26px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--cyan);color:var(--navy);opacity:0;scale:.6;transition:opacity .25s,scale .5s var(--ease)}
+.sl.on .arw{opacity:1;scale:1;transition-delay:.4s}
+.s-identity>a{background:#E6EAF1;color:var(--navy)}
+.s-identity>a::after{background:linear-gradient(180deg,transparent 46%,rgba(230,234,241,.94) 82%)}
+.s-identity .sl-b .s{color:var(--l-mute)}
+.s-identity .bt-c i{border-color:rgba(10,14,28,.2);color:var(--navy)}
+.sid{position:relative;display:grid;justify-items:center;gap:34px}
+.sid .orbx{position:absolute;width:560px;max-width:none;left:50%;top:50%;translate:-50% -50%;color:rgba(10,14,28,.09)}
+.sid .lk{position:relative;width:330px;color:var(--navy)}
+.sid .chips{position:relative}.sid .chips i{width:38px}
+.sl.on .chips i{animation:pop .9s var(--ease) both;animation-delay:calc(.3s + var(--n)*70ms)}
+@keyframes pop{from{translate:0 26px;opacity:0}}
+.s-booklets>a{background:radial-gradient(90% 70% at 50% 30%,#24345C,#0F1628 78%)}
+.fan{position:relative;display:block;width:210px;aspect-ratio:.707}
+.fan i{position:absolute;inset:0;border-radius:4px;box-shadow:0 24px 44px -16px #000d;transform-origin:50% 150%;transform:rotate(0);transition:transform 1.1s var(--ease)}
+.sl.on .fan i{transform:rotate(calc((var(--k) - 2)*13deg));transition-delay:.18s}
+.fan i:nth-child(3){z-index:3}.fan i:is(:nth-child(2),:nth-child(4)){z-index:2}
+.s-reels>a{background:radial-gradient(80% 60% at 50% 34%,#3A2C6E,#120F26 80%)}
+.duo{position:relative;display:block;width:330px;height:360px}
+.duo i{position:absolute;top:0;left:50%;width:196px;aspect-ratio:9/16;border-radius:20px;box-shadow:0 0 0 5px #05070E,0 0 0 6px rgba(242,245,250,.2),0 30px 60px -20px #000;transform:translateX(-50%);transition:transform 1.1s var(--ease)}
+.sl.on .duo i{transform:translateX(calc(-50% + 96px)) rotate(5deg)}
+.sl.on .duo i+i{transform:translateX(calc(-50% - 96px)) translateY(18px) rotate(-5deg)}
+.s-editing>a{background:linear-gradient(180deg,#141C31,#0C1120)}
+.cutr{position:relative;display:block;width:78%;height:230px}
+.cutr i{position:absolute;left:calc(var(--s)*1%);width:calc(var(--w)*1% - 5px);height:60px;top:0;border-radius:9px;background:var(--c,#27345A);transition:transform 1s var(--ease)}
+.cutr i:nth-child(n+4){top:72px}.cutr i.wv{top:150px;height:66px;background:repeating-linear-gradient(90deg,#56648A 0 3px,transparent 3px 9px);-webkit-mask:radial-gradient(60px 33px at 60px 50%,#000 96%,transparent) 0 0/120px 100%;mask:radial-gradient(60px 33px at 60px 50%,#000 96%,transparent) 0 0/120px 100%;border-radius:0}
+.cutr b{position:absolute;top:-24px;bottom:-14px;left:0;width:2px;background:var(--light)}
+.cutr b::before{content:"";position:absolute;top:-2px;left:-7px;width:16px;height:14px;background:var(--light);clip-path:polygon(0 0,100% 0,100% 50%,50% 100%,0 50%)}
+.sl.on .cutr b{animation:scrub 5s cubic-bezier(.45,0,.55,1) infinite alternate}
+@keyframes scrub{to{left:100%}}
+.s-photo>a{background:radial-gradient(110% 80% at 26% 12%,#3B4C78 0,#17203A 44%,#0A0E1C)}
+.shoot{position:absolute;inset:0 0 118px}
+.shoot .lmp{width:150px;left:18%;top:10%;transition:left 1.6s var(--ease),rotate 1.6s var(--ease)}
+.shoot .bot{width:104px;height:270px;bottom:6%}
+.sl.on .shoot .lmp{animation:lampy 7s ease-in-out infinite alternate}
+@keyframes lampy{to{left:60%;rotate:16deg}}
+.s-digital>a{background:radial-gradient(90% 70% at 50% 28%,#0E4B63,#0A1626 78%)}
+.wins{position:relative;display:block;width:430px;aspect-ratio:1.6}
+.wins i{position:absolute;inset:0;border-radius:12px;box-shadow:0 26px 50px -18px #000;transition:transform 1.1s var(--ease)}
+.sl.on .wins i:nth-child(1){transform:translate(-64px,-62px) scale(.84)}
+.sl.on .wins i:nth-child(2){transform:translate(64px,-30px) scale(.9)}
+.sl.on .wins i:nth-child(3){transform:translate(-14px,40px)}
+
+/* ---- 3. dome ---- */
+.dome{position:relative;overflow:hidden;padding-block:clamp(70px,8vw,120px) clamp(56px,7vw,100px);background:linear-gradient(180deg,var(--navy),#070A15 22%,#070A15 70%,var(--navy))}
+.dm-h{display:grid;justify-items:center;text-align:center;gap:14px;position:relative;z-index:2}
+.dm-v{position:relative;height:clamp(500px,74svh,760px);margin-top:clamp(10px,2vw,28px);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.dm-v.drag{cursor:grabbing}
+.dm-v::before,.dm-v::after{content:"";position:absolute;z-index:3;top:0;bottom:0;width:13%;pointer-events:none}
+.dm-v::before{left:0;background:linear-gradient(90deg,#070A15,transparent)}
+.dm-v::after{right:0;background:linear-gradient(270deg,#070A15,transparent)}
+.dm-s{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.dt{--w:212px;--h:300px;position:absolute;left:calc(var(--w)/-2);top:calc(var(--h)/-2);width:var(--w);height:var(--h);border-radius:6px;background-color:#1A2338;transform:rotateY(calc(var(--a)*-1deg)) translateZ(-1100px) translateY(calc(var(--y)*163px));backface-visibility:hidden;outline:1px solid rgba(242,245,250,.1);transition:outline-color .4s,filter .5s;filter:brightness(.62);-webkit-user-drag:none}
+.dt.dt-r{--w:352px;--h:626px;border-radius:26px}
+.dt.dt-s{--w:480px;--h:300px;border-radius:12px}
+.dt.dt-m{display:grid;place-content:center;justify-items:center;text-decoration:none;color:var(--light);background:radial-gradient(70% 90% at 50% 20%,#3A2C6E,#120F26)}
+.dt.dt-m b{font:700 56px/1.4 var(--f-disp)}.dt.dt-m em{font:600 28px/1.6 var(--f-disp);color:var(--cyan);font-style:normal}
+.dt.near{filter:none;outline-color:rgba(242,245,250,.3)}
+.dt.at{filter:none;outline:3px solid var(--cyan)}
+.dm-cap{display:grid;justify-items:center;gap:2px;min-height:74px;margin-top:18px;padding-inline:var(--gut);text-align:center}
+.dm-cap b{font:600 clamp(21px,2vw,28px)/1.5 var(--f-disp)}
+.dm-cap span{color:var(--slate);font-size:15.5px}
+.dm-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,44px);margin-top:clamp(20px,3vw,40px);border-top:1px solid var(--hair2)}
+.dc{position:relative;display:grid;gap:4px;align-content:start;height:100%;padding:22px 0 8px;color:var(--light);text-decoration:none}
+.dc::before{content:"";position:absolute;top:-1px;inset-inline:0;height:2px;background:var(--cyan);transform:scaleX(0);transform-origin:right;transition:transform .8s var(--ease)}
+[dir=ltr] .dc::before{transform-origin:left}
+.dc.cur::before{transform:scaleX(1)}
+.dc small{color:var(--cyan);font-size:14px}
+.dc b{font:600 clamp(19px,1.6vw,24px)/1.5 var(--f-disp);transition:color .4s}
+.dc:hover b{color:var(--cyan)}
+.dc span{color:var(--slate);font-size:15.5px;line-height:1.75}
+
+/* ---- 4. launch line ---- */
+.lch{position:relative;z-index:2;display:flex;gap:8px;width:min(100%,560px);margin-top:clamp(34px,4.4vw,60px);padding:7px;border:1px solid var(--hair2);border-radius:999px;background:rgba(18,26,46,.72);transition:border-color .4s}
+.lch:focus-within{border-color:var(--cyan)}
+.lch input{flex:1;min-width:0;padding:0 20px;border:0;background:none;outline:none;font-size:18px}
+.lch input::placeholder{color:#8E98AF;opacity:1}
+.lch.nudge{animation:nudge .5s}
+@keyframes nudge{25%{translate:-7px 0}60%{translate:6px 0}}
+.fcta-a{margin-top:18px}
+.idea{position:absolute;left:0;top:0;z-index:5;padding:9px 20px;border-radius:999px;background:var(--cyan);color:var(--navy);font:600 17px/1.5 var(--f-ar);white-space:nowrap;max-width:min(70vw,420px);overflow:hidden;text-overflow:ellipsis;pointer-events:none;box-shadow:0 0 50px -4px rgba(0,217,255,.8)}
+.idea.far{z-index:-1}
+
+@media (max-width:900px){
+  .lens:not(.live) .ln-scope{position:relative;top:auto;inset:auto;translate:none;margin:0 auto 40px;--d:min(82vw,420px)}
+  .ln-t{max-width:none}
+  .lens.live{height:560svh}
+  .lens.live .ln-pin{align-items:end}
+  .ln-scope{--d:min(84vw,46svh);top:calc(76px + 23svh);inset-inline:0;margin-inline:auto}
+  .lens.live .ln-t{height:39svh;margin-bottom:2svh}
+  .lens.live .ln-s{font-size:clamp(28px,8.4vw,48px)}
+  .lens.live .ln-list{font-size:clamp(23px,6.5vw,38px);line-height:1.5}
+  .lens.live .ln-k{font-size:16px}
+  .sh{flex-direction:column;height:auto;--shut:78px}
+  .sl{flex:none;height:78px;transition:height .8s var(--ease)}
+  .sl.on{height:470px}
+  .sl-v{padding-bottom:150px;width:100%}
+  .sl-k{writing-mode:horizontal-tb;rotate:none!important;left:auto;inset-inline-start:22px;translate:none;bottom:20px}
+  .sl-b{width:auto;inset-inline:22px;bottom:22px;padding-inline-end:62px}
+  .sl .arw{inset-inline-end:20px;bottom:24px}
+  .sid .lk{width:240px}.sid .orbx{width:380px}
+  .fan{width:150px}.duo{scale:.74}.wins{width:min(62vw,300px)}.cutr{height:200px}
+  .shoot .bot{width:78px;height:200px}.shoot .lmp{width:110px}
+  .dm-c{grid-template-columns:minmax(0,1fr)}
+  .dc{padding:18px 0 20px;border-bottom:1px solid var(--hair)}
+  .dm-v{height:clamp(420px,62svh,600px)}
+  .lch{border-radius:26px;flex-wrap:wrap}
+  .lch input{flex:1 1 100%;min-height:50px}
+  .lch .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){
+  .sl,.sl *,.dt,.lch{animation:none!important;transition:none!important}
+}
+
 </style>
 <script>
 (function(){var r=document.documentElement;r.classList.add('js');
@@ -1763,7 +1952,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
 <meta property="og:image:alt" content="SPACE EYE logo: an eye with orbits, and Vision Beyond Orbit">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "SPACE EYE", "url": "https://spaceeye.onrender.com/en/", "logo": "https://spaceeye.onrender.com/apple-touch-icon.png", "slogan": "Vision Beyond Orbit", "telephone": "+9647705343096", "areaServed": "IQ", "address": {"@type": "PostalAddress", "addressLocality": "Baghdad", "addressCountry": "IQ"}, "sameAs": ["https://www.instagram.com/space.e.g/"]}</script>
-<style>:root{--f-disp:"Space Grotesk","Segoe UI",system-ui,sans-serif}html[lang=en] body{letter-spacing:0}.get li small{flex-shrink:0}.tag{white-space:normal;text-align:start}</style><style>.lang-sw{display:inline-grid;place-items:center;min-width:42px;height:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(242,245,250,.18);color:var(--light);text-decoration:none;font:600 14px/1 var(--f-la);transition:border-color .3s,background-color .3s}.lang-sw:hover{border-color:var(--cyan);background:rgba(0,217,255,.08)}.lang-sw:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.lang-sw[lang=ar]{font:600 15px/1 var(--f-ar)}</style><link rel="alternate" hreflang="ar" href="https://spaceeye.onrender.com/"><link rel="alternate" hreflang="en" href="https://spaceeye.onrender.com/en/"><link rel="alternate" hreflang="x-default" href="https://spaceeye.onrender.com/"></head>
+<style>:root{--f-disp:"Space Grotesk","Segoe UI",system-ui,sans-serif}html[lang=en]{--tilt:-45deg;--fw:1}html[lang=en] body{letter-spacing:0}.get li small{flex-shrink:0}.tag{white-space:normal;text-align:start}</style><style>.lang-sw{display:inline-grid;place-items:center;min-width:42px;height:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(242,245,250,.18);color:var(--light);text-decoration:none;font:600 14px/1 var(--f-la);transition:border-color .3s,background-color .3s}.lang-sw:hover{border-color:var(--cyan);background:rgba(0,217,255,.08)}.lang-sw:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.lang-sw[lang=ar]{font:600 15px/1 var(--f-ar)}</style><link rel="alternate" hreflang="ar" href="https://spaceeye.onrender.com/"><link rel="alternate" hreflang="en" href="https://spaceeye.onrender.com/en/"><link rel="alternate" hreflang="x-default" href="https://spaceeye.onrender.com/"></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -1812,7 +2001,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
         <span><b>Call</b><bdi>+964 770 534 3096</bdi></span>
         <span class="two"><a class="mini" href="tel:+9647705343096">Call</a><button class="mini" type="button" data-copy="+964 770 534 3096">Copy</button></span>
       </div>
-      <a class="cc-brief" href="#brief"><span>Write a structured project request</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+      <a class="cc-brief" href="#brief"><span>Write a structured project request</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </header>
@@ -1869,56 +2058,106 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
   </div>
 </section>
 
-<section class="band" id="about" aria-labelledby="about-t">
-  <div class="wrap">
-    <div class="sbar"><span><i></i><span id="about-t">Who we are</span></span><span class="label">About</span></div>
-    <div class="about-grid">
-      <p class="manifesto">We work like an observatory. We look at your idea from afar, bring it closer, and lock it in before we draw a single line. Then we turn it into an identity, a booklet, a reel, a photo or a digital product, all speaking the same language.</p>
-      <figure class="dial" aria-hidden="true">
-        <svg viewBox="0 0 200 200">
-          <g fill="none" stroke="currentColor">
-            <circle cx="100" cy="100" r="97" stroke-opacity=".16"/>
-            <g class="rot"><circle cx="100" cy="100" r="86" stroke-opacity=".45" stroke-width="5" stroke-dasharray=".8 5.2"/><circle cx="100" cy="14" r="2.2" fill="#00D9FF" stroke="none"/></g>
-            <g class="zoom"><circle cx="100" cy="100" r="64" stroke-opacity=".3"/><circle cx="100" cy="100" r="42" stroke-opacity=".22" stroke-dasharray="2 4"/><path d="M100 24v34M100 142v34M24 100h34M142 100h34" stroke-opacity=".45"/></g>
-            <circle class="lock" cx="100" cy="100" r="17" stroke="#00D9FF" stroke-width="1.5"/>
-          </g>
-          <circle cx="100" cy="100" r="3" fill="#00D9FF"/>
-        </svg>
-      </figure>
+<section class="lens" id="about" aria-labelledby="about-t">
+  <div class="ln-pin">
+    <canvas class="ln-sky" aria-hidden="true"></canvas>
+    <div class="ln-scope" aria-hidden="true">
+      <svg class="ln-ring" viewBox="0 0 400 400"><g fill="none" stroke="currentColor">
+        <circle cx="200" cy="200" r="197" stroke-opacity=".14"/>
+        <g class="ln-rot"><circle cx="200" cy="200" r="186" stroke-opacity=".5" stroke-width="9" stroke-dasharray="1.2 8.54"/><circle cx="200" cy="14" r="3.4" fill="#00D9FF" stroke="none"/></g>
+        <circle cx="200" cy="200" r="176" stroke-opacity=".34"/>
+        <g class="ln-cross" stroke-opacity=".55"><path d="M200 30v58M200 312v58M30 200h58M312 200h58"/></g>
+      </g></svg>
+      <div class="ln-glass"><span class="ln-glow"></span><div class="ln-ob"><span class="fce f-wire"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M0 0H100V100H0Z"/><path pathLength="1" d="M0 0L100 100M100 0L0 100"/></svg></span><span class="fce f-id"><svg viewBox="0 0 41.52 49.6"><use href="#se-lock-v"/></svg></span><span class="fce f-bk im im-p3-1"></span><span class="fce f-rl im im-v-sajjad"></span><span class="fce f-ph"><i class="lmp"></i><i class="bot"></i></span><span class="fce f-dg im im-s-lab"></span></div></div>
+      <div class="ln-fin"><i class="a0"><svg viewBox="0 0 41.52 49.6"><use href="#se-lock-v"/></svg></i><i class="a1 im im-p3-1"></i><i class="a2 im im-v-sajjad"></i><i class="a3"><u class="lmp"></u><u class="bot"></u></i><i class="a4 im im-s-lab"></i><b><svg viewBox="0 0 41.52 40"><use href="#se-icon"/></svg></b></div>
+      <svg class="ln-lock" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 14V0H14M86 0H100V14M100 86V100H86M14 100H0V86"/></svg>
     </div>
-    <p class="more"><a class="tlink" href="#studio">Meet the studio<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></p>
+    <div class="wrap ln-copy">
+      <h2 class="sr" id="about-t">Who we are</h2>
+      <div class="ln-t">
+        <p class="ln-s">We work like an observatory.</p>
+        <p class="ln-s">We look at your idea from afar,</p>
+        <p class="ln-s">bring it closer,</p>
+        <p class="ln-s">and lock it in before we draw a single line.</p>
+        <p class="ln-s ln-list"><span class="ln-k">Then we turn it into</span> <a href="#identity">an identity,</a> <a href="#booklets">a booklet,</a> <a href="#reels">a reel,</a> <a href="#photo">a photo</a> <a href="#digital">or a digital product,</a></p>
+        <div class="ln-s ln-end"><p>all speaking the same language.</p><a class="tlink" href="#studio">Meet the studio<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="band" id="offer" aria-labelledby="of-t">
+<section class="shut" id="offer" aria-labelledby="of-t">
   <div class="wrap">
-    <div class="sbar"><span><i></i>Services</span><span class="label">Services</span></div>
     <div class="head2">
       <h2 id="of-t" class="h2">From identity to digital product, in one place</h2>
       <p class="lead">Every service gets the same precision: a clear idea, careful execution, and files delivered ready to use. You can order a single service, and it shows its strength even more when it works with the others under one identity.</p>
     </div>
-    <ul class="bento">
-      <li class="b-lg b-light"><a class="bx" href="#identity"><span class="bv v-identity" aria-hidden="true"><svg class="lk" viewBox="0 0 141.66 40"><use href="#se-lock-h"/></svg><span class="chips"><i style="--c:#0A0E1C;--n:0"></i><i style="--c:#121A2E;--n:1"></i><i style="--c:#F2F5FA;--n:2"></i><i style="--c:#00D9FF;--n:3"></i><i style="--c:#9AA3B8;--n:4"></i><i style="--c:#7B61FF;--n:5"></i></span></span><span class="bt"><span class="n">01</span><b>Visual Identity</b><span class="s">A complete identity from idea to application, in one guide.</span><span class="bt-c"><i>Brand guide</i><i>6 logo versions</i><i>Ready templates</i></span></span><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
-      <li class="b-lg"><a class="bx" href="#booklets"><span class="bv v-booklets" aria-hidden="true"><span class="mbook"><span class="mpage im im-p3-2"></span><span class="mcov im im-p3-1"></span></span></span><span class="bt"><span class="n">02</span><b>Booklet Design</b><span class="s">Well-organized booklets that make studying easier, ready for print.</span><span class="bt-c"><i>Cover</i><i>Interior layout</i><i>Print file</i></span></span><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
-      <li class=""><a class="bx" href="#reels"><span class="bv v-reels" aria-hidden="true"><span class="mreel"><span class="mbar"><i></i></span><span class="k">Before design</span><b>3 questions before you design your logo</b></span></span><span class="bt"><span class="n">03</span><b>Content &amp; Reels</b><span class="s">Idea, script and filming, with reels ready to post.</span><span class="bt-c"><i>Script</i><i>Filming</i><i>Ready reels</i></span></span><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
-      <li class=""><a class="bx" href="#editing"><span class="bv v-editing" aria-hidden="true"><span class="med"><i style="--w:72%"></i><i style="--w:44%;--c:#00D9FF"></i><i style="--w:88%"></i><i style="--w:30%;--c:#7B61FF"></i></span></span><span class="bt"><span class="n">04</span><b>Editing &amp; Motion</b><span class="s">Rhythmic editing, motion graphics and animated characters.</span><span class="bt-c"><i>Editing</i><i>Motion</i><i>Cartoon</i></span></span><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
-      <li class=""><a class="bx" href="#photo"><span class="bv v-photo" aria-hidden="true"><span class="msoft"></span><span class="mbot"></span></span><span class="bt"><span class="n">05</span><b>Product Photography</b><span class="s">Considered lighting and one consistent style for all your photos.</span><span class="bt-c"><i>Lighting</i><i>Retouching</i><i>Store photos</i></span></span><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
-      <li class=""><a class="bx" href="#digital"><span class="bv v-digital" aria-hidden="true"><span class="mapp"><i style="--v:86%"></i><i style="--v:64%"></i><i style="--v:92%"></i><i style="--v:48%"></i></span></span><span class="bt"><span class="n">06</span><b>Digital Solutions</b><span class="s">Websites, apps and platforms, with our development partner.</span><span class="bt-c"><i>Websites</i><i>Apps</i><i>Subscriptions</i></span></span><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+    <ul class="sh">
+      <li class="sl s-identity"><a href="#identity"><span class="sl-v" aria-hidden="true"><span class="sid"><svg class="orbx" viewBox="-23 -21 46 42"><use href="#atom"/></svg><svg class="lk" viewBox="0 0 141.66 40"><use href="#se-lock-h"/></svg><span class="chips"><i style="--c:#0A0E1C;--n:0"></i><i style="--c:#121A2E;--n:1"></i><i style="--c:#F2F5FA;--n:2"></i><i style="--c:#00D9FF;--n:3"></i><i style="--c:#9AA3B8;--n:4"></i><i style="--c:#7B61FF;--n:5"></i></span></span></span><span class="sl-k" aria-hidden="true">Visual Identity</span><span class="sl-b"><b>Visual Identity</b><span class="s">A complete identity from idea to application, in one guide.</span><span class="bt-c"><i>Brand guide</i><i>6 logo versions</i><i>Ready templates</i></span></span><span class="arw" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      <li class="sl s-booklets on"><a href="#booklets"><span class="sl-v" aria-hidden="true"><span class="fan"><i class="im im-sr-1" style="--k:0"></i><i class="im im-mb-f" style="--k:1"></i><i class="im im-p3-1" style="--k:2"></i><i class="im im-g4-1" style="--k:3"></i><i class="im im-hm-1" style="--k:4"></i></span></span><span class="sl-k" aria-hidden="true">Booklet Design</span><span class="sl-b"><b>Booklet Design</b><span class="s">Well-organized booklets that make studying easier, ready for print.</span><span class="bt-c"><i>Cover</i><i>Interior layout</i><i>Print file</i></span></span><span class="arw" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      <li class="sl s-reels"><a href="#reels"><span class="sl-v" aria-hidden="true"><span class="duo"><i class="im im-v-sajjad"></i><i class="im im-v-sajjad-bts"></i></span></span><span class="sl-k" aria-hidden="true">Content &amp; Reels</span><span class="sl-b"><b>Content &amp; Reels</b><span class="s">Idea, script and filming, with reels ready to post.</span><span class="bt-c"><i>Script</i><i>Filming</i><i>Ready reels</i></span></span><span class="arw" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      <li class="sl s-editing"><a href="#editing"><span class="sl-v" aria-hidden="true"><span class="cutr"><i style="--s:0;--w:34"></i><i style="--s:36;--w:22;--c:#00D9FF"></i><i style="--s:60;--w:40"></i><i style="--s:8;--w:46"></i><i style="--s:56;--w:18;--c:#7B61FF"></i><i style="--s:76;--w:20"></i><i class="wv" style="--s:0;--w:100"></i><b></b></span></span><span class="sl-k" aria-hidden="true">Editing &amp; Motion</span><span class="sl-b"><b>Editing &amp; Motion</b><span class="s">Rhythmic editing, motion graphics and animated characters.</span><span class="bt-c"><i>Editing</i><i>Motion</i><i>Cartoon</i></span></span><span class="arw" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      <li class="sl s-photo"><a href="#photo"><span class="sl-v" aria-hidden="true"><span class="shoot"><i class="lmp"></i><i class="bot"></i></span></span><span class="sl-k" aria-hidden="true">Product Photography</span><span class="sl-b"><b>Product Photography</b><span class="s">Considered lighting and one consistent style for all your photos.</span><span class="bt-c"><i>Lighting</i><i>Retouching</i><i>Store photos</i></span></span><span class="arw" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      <li class="sl s-digital"><a href="#digital"><span class="sl-v" aria-hidden="true"><span class="wins"><i class="im im-s-qexam"></i><i class="im im-s-run"></i><i class="im im-s-lab"></i></span></span><span class="sl-k" aria-hidden="true">Digital Solutions</span><span class="sl-b"><b>Digital Solutions</b><span class="s">Websites, apps and platforms, with our development partner.</span><span class="bt-c"><i>Websites</i><i>Apps</i><i>Subscriptions</i></span></span><span class="arw" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
     </ul>
-    <p class="more"><a class="tlink" href="#process">How we work, from first message to delivery<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></p>
+    <p class="more"><a class="tlink" href="#process">How we work, from first message to delivery<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
   </div>
 </section>
 
-<section class="band" aria-labelledby="hw-t">
-  <div class="wrap">
-    <div class="sbar"><span><i></i>Our work</span><span class="label">Work</span></div>
-    <div class="head2"><h2 id="hw-t" class="h2">Real work you can open right now</h2><p class="lead">Booklets you can flip through, reels that play, and live websites. A sample of what we have delivered.</p></div>
-    <ul class="wt-g">
-      <li><a class="wt" href="#booklets"><span class="wt-v wt-bk" aria-hidden="true"><i class="im im-p3-1"></i></span><span class="wt-t"><small>Booklet Design</small><b>Booklets you can flip page by page</b><span>20 physics (Arabic and English), biology and math booklets, with their real pages.</span><span class="wt-go">See the work<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></a></li>
-      <li><a class="wt" href="#work"><span class="wt-v wt-rl" aria-hidden="true"><i class="im im-v-sajjad"></i></span><span class="wt-t"><small>Content &amp; Reels</small><b>A cartoon reel for Mr. Sajjad</b><span>An animated character and motion, plus YouTube reviews for Mr. Esam.</span><span class="wt-go">See the work<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></a></li>
-      <li><a class="wt" href="#sites"><span class="wt-v wt-st" aria-hidden="true"><i class="im im-s-aql"></i></span><span class="wt-t"><small>Digital Solutions</small><b>5 live websites and platforms</b><span>Games, a teacher website, a study app, and a store.</span><span class="wt-go">See the work<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></a></li>
-    </ul>
-  </div>
+<section class="dome" aria-labelledby="hw-t">
+  <div class="wrap dm-h"><h2 id="hw-t" class="h2">Real work you can open right now</h2><p class="lead">Booklets you can flip through, reels that play, and live websites. A sample of what we have delivered.</p></div>
+  <div class="dm-v" aria-hidden="true"><div class="dm-s" data-start="201.7">
+<a class="dt im im-p1-1" href="#booklets" data-b="0" data-t="Physics Magazine" data-s="1st Intermediate (Grade 7) · Esam Al-Shammari" style="--a:6.20;--y:-1" tabindex="-1"></a>
+<a class="dt im im-p2-1" href="#booklets" data-b="1" data-t="Physics Magazine" data-s="2nd Intermediate (Grade 8) · Esam Al-Shammari" style="--a:6.20;--y:1" tabindex="-1"></a>
+<a class="dt im im-p3-5" href="#booklets" data-b="2" data-t="Physics Magazine" data-s="3rd Intermediate (Grade 9) · Esam Al-Shammari" style="--a:18.60;--y:-1" tabindex="-1"></a>
+<a class="dt im im-p3-1" href="#booklets" data-b="2" data-t="Physics Magazine" data-s="3rd Intermediate (Grade 9) · Esam Al-Shammari" style="--a:18.60;--y:1" tabindex="-1"></a>
+<a class="dt im im-a6-3" href="#booklets" data-b="5" data-t="Physics Explained · Part 1" data-s="6th Preparatory (Grade 12) · Esam Al-Shammari" style="--a:30.99;--y:-1" tabindex="-1"></a>
+<a class="dt im im-p4-1" href="#booklets" data-b="3" data-t="Physics Magazine" data-s="4th Scientific (Grade 10) · Esam Al-Shammari" style="--a:30.99;--y:1" tabindex="-1"></a>
+<a class="dt im im-p5-1" href="#booklets" data-b="4" data-t="Physics Magazine" data-s="5th Preparatory (Grade 11), full syllabus · Esam Al-Shammari" style="--a:43.39;--y:-1" tabindex="-1"></a>
+<a class="dt im im-sr-5" href="#booklets" data-b="13" data-t="The Secret of Biology: Tissues" data-s="6th Preparatory (Grade 12) · Saraa Al-Dawoodi" style="--a:43.39;--y:1" tabindex="-1"></a>
+<a class="dt im im-a6-1" href="#booklets" data-b="5" data-t="Physics Explained · Part 1" data-s="6th Preparatory (Grade 12) · Esam Al-Shammari" style="--a:55.79;--y:-1" tabindex="-1"></a>
+<a class="dt im im-mb-19" href="#booklets" data-b="17" data-t="Applications of Differentiation" data-s="6th Scientific (Grade 12) · Mahmoud Al-Baroudi" style="--a:55.79;--y:1" tabindex="-1"></a>
+<a class="dt im im-e2-1" href="#booklets" data-b="6" data-t="Physics Explained · Part 2" data-s="6th Preparatory (Grade 12), gifted track · Esam Al-Shammari" style="--a:68.18;--y:-1" tabindex="-1"></a>
+<a class="dt im im-hs-1" href="#booklets" data-b="7" data-t="Atomic Spectra and Lasers" data-s="Chapter 8 · Hussein Al-Salihi" style="--a:68.18;--y:1" tabindex="-1"></a>
+<a class="dt im im-g2-5" href="#booklets" data-b="9" data-t="Physics Magazine" data-s="2nd Intermediate (Grade 8), gifted track · Esam Al-Shammari" style="--a:80.58;--y:-1" tabindex="-1"></a>
+<a class="dt im im-g1-1" href="#booklets" data-b="8" data-t="Physics Magazine" data-s="1st Intermediate (Grade 7), gifted track · Esam Al-Shammari" style="--a:80.58;--y:1" tabindex="-1"></a>
+<a class="dt im im-om-5" href="#booklets" data-b="15" data-t="Biology Booklet" data-s="Embryonic Development and Genetics · Omar Malallah" style="--a:92.98;--y:-1" tabindex="-1"></a>
+<a class="dt im im-g2-1" href="#booklets" data-b="9" data-t="Physics Magazine" data-s="2nd Intermediate (Grade 8), gifted track · Esam Al-Shammari" style="--a:92.98;--y:1" tabindex="-1"></a>
+<a class="dt im im-g3-1" href="#booklets" data-b="10" data-t="Physics Magazine" data-s="3rd Intermediate (Grade 9), gifted track · Esam Al-Shammari" style="--a:105.37;--y:-1" tabindex="-1"></a>
+<a class="dt im im-p5-5" href="#booklets" data-b="4" data-t="Physics Magazine" data-s="5th Preparatory (Grade 11), full syllabus · Esam Al-Shammari" style="--a:105.37;--y:1" tabindex="-1"></a>
+<a class="dt im im-g4-1" href="#booklets" data-b="11" data-t="Physics Magazine" data-s="4th Scientific (Grade 10), gifted track · Esam Al-Shammari" style="--a:117.77;--y:-1" tabindex="-1"></a>
+<a class="dt im im-dr-11" href="#booklets" data-b="14" data-t="Drawing Notebook: Tissues" data-s="6th Preparatory (Grade 12) · Saraa Al-Dawoodi" style="--a:117.77;--y:1" tabindex="-1"></a>
+<a class="dt im im-g5-1" href="#booklets" data-b="12" data-t="Physics Magazine" data-s="5th Scientific (Grade 11), full syllabus · Esam Al-Shammari" style="--a:130.17;--y:-1" tabindex="-1"></a>
+<a class="dt im im-sr-1" href="#booklets" data-b="13" data-t="The Secret of Biology: Tissues" data-s="6th Preparatory (Grade 12) · Saraa Al-Dawoodi" style="--a:130.17;--y:1" tabindex="-1"></a>
+<a class="dt im im-g4-5" href="#booklets" data-b="11" data-t="Physics Magazine" data-s="4th Scientific (Grade 10), gifted track · Esam Al-Shammari" style="--a:142.56;--y:-1" tabindex="-1"></a>
+<a class="dt im im-dr-1" href="#booklets" data-b="14" data-t="Drawing Notebook: Tissues" data-s="6th Preparatory (Grade 12) · Saraa Al-Dawoodi" style="--a:142.56;--y:1" tabindex="-1"></a>
+<a class="dt im im-hm-17" href="#booklets" data-b="18" data-t="Conic Sections" data-s="6th Scientific (Grade 12) · Humam Al-Shamsi" style="--a:154.96;--y:-1" tabindex="-1"></a>
+<a class="dt im im-om-1" href="#booklets" data-b="15" data-t="Biology Booklet" data-s="Embryonic Development and Genetics · Omar Malallah" style="--a:154.96;--y:1" tabindex="-1"></a>
+<a class="dt im im-hw-1" href="#booklets" data-b="16" data-t="Genetics Homework Notebook" data-s="Chapter 5 · Omar Malallah" style="--a:167.36;--y:-1" tabindex="-1"></a>
+<a class="dt im im-p1-3" href="#booklets" data-b="0" data-t="Physics Magazine" data-s="1st Intermediate (Grade 7) · Esam Al-Shammari" style="--a:167.36;--y:1" tabindex="-1"></a>
+<a class="dt im im-mb-f" href="#booklets" data-b="17" data-t="Applications of Differentiation" data-s="6th Scientific (Grade 12) · Mahmoud Al-Baroudi" style="--a:179.75;--y:-1" tabindex="-1"></a>
+<a class="dt im im-e2-35" href="#booklets" data-b="6" data-t="Physics Explained · Part 2" data-s="6th Preparatory (Grade 12), gifted track · Esam Al-Shammari" style="--a:179.75;--y:1" tabindex="-1"></a>
+<a class="dt im im-hm-1" href="#booklets" data-b="18" data-t="Conic Sections" data-s="6th Scientific (Grade 12) · Humam Al-Shamsi" style="--a:192.15;--y:-1" tabindex="-1"></a>
+<a class="dt im im-de-1" href="#booklets" data-b="19" data-t="Ordinary Differential Equations" data-s="6th Scientific (Grade 12) · Enas Al-Mawla" style="--a:192.15;--y:1" tabindex="-1"></a>
+<a class="dt im im-g5-5" href="#booklets" data-b="12" data-t="Physics Magazine" data-s="5th Scientific (Grade 11), full syllabus · Esam Al-Shammari" style="--a:204.55;--y:-1" tabindex="-1"></a>
+<a class="dt im im-de-15" href="#booklets" data-b="19" data-t="Ordinary Differential Equations" data-s="6th Scientific (Grade 12) · Enas Al-Mawla" style="--a:204.55;--y:1" tabindex="-1"></a>
+<a class="dt dt-r im im-v-sajjad" href="#work" data-t="What is its plural?" data-s="Mr. Sajjad · cartoon character and motion · 81 seconds" style="--a:220.59;--y:0" tabindex="-1"></a>
+<a class="dt dt-r im im-v-sajjad-bts" href="#work" data-t="Behind the scenes of “As You Like It”" data-s="Mr. Sajjad Al-Obaidi · motion and cartoon characters · 48 seconds" style="--a:240.28;--y:0" tabindex="-1"></a>
+<a class="dt dt-s dt-m" href="#motion" data-t="Six reels in six styles" data-s="Motion samples" style="--a:263.30;--y:-1" tabindex="-1"><b>Six reels</b><em>Six styles</em></a>
+<a class="dt dt-s im im-s-aql" href="#sites" data-t="Aql Ded Aql (Mind vs. Mind)" data-s="aql-iq.onrender.com" style="--a:263.30;--y:1" tabindex="-1"></a>
+<a class="dt dt-s im im-s-run" href="#sites" data-t="Esam Run" data-s="esam-run.onrender.com" style="--a:289.66;--y:-1" tabindex="-1"></a>
+<a class="dt dt-s im im-s-esam" href="#sites" data-t="Mr. Esam Al-Shammari&#x27;s website" data-s="esam-alshammari.onrender.com" style="--a:289.66;--y:1" tabindex="-1"></a>
+<a class="dt dt-s im im-s-kept" href="#sites" data-t="Kept" data-s="kept-b2tk.onrender.com" style="--a:316.01;--y:-1" tabindex="-1"></a>
+<a class="dt dt-s im im-s-lab" href="#sites" data-t="The Physics Phenomenon interactive 3D lab" data-s="esam-lab.onrender.com" style="--a:316.01;--y:1" tabindex="-1"></a>
+<a class="dt dt-s im im-s-qexam" href="#sites" data-t="Q EXAM" data-s="exam-builder-0i6k.onrender.com" style="--a:342.37;--y:-1" tabindex="-1"></a>
+<a class="dt dt-s im im-s-astro" href="#sites" data-t="Astro Library" data-s="Coming soon" style="--a:342.37;--y:1" tabindex="-1"></a>
+  </div><span class="dm-x"></span></div>
+  <p class="dm-cap" aria-hidden="true"><b></b><span></span></p>
+  <div class="wrap"><ul class="dm-c">
+    <li><a class="dc" href="#booklets" data-go="105.4"><small>Booklet Design</small><b>Booklets you can flip page by page</b><span>20 physics (Arabic and English), biology and math booklets, with their real pages.</span></a></li>
+    <li><a class="dc" href="#work" data-go="230.4"><small>Content &amp; Reels</small><b>A cartoon reel for Mr. Sajjad</b><span>An animated character and motion, plus YouTube reviews for Mr. Esam.</span></a></li>
+    <li><a class="dc" href="#sites" data-go="302.8"><small>Digital Solutions</small><b>6 live websites and platforms</b><span>Games, an interactive lab, a teacher website, an exam platform, and a study app.</span></a></li>
+  </ul></div>
 </section>
 
 <section class="band band-tight" aria-labelledby="ps-t">
@@ -1926,9 +2165,9 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
     <div class="sbar"><span><i></i>Our products</span><span class="label">Products</span></div>
     <div class="head2"><h2 id="ps-t" class="h2">Products launched from our orbit</h2><p class="lead">These are products we build and run ourselves, not services, with the same precision we bring to our clients.</p></div>
     <ul class="pstrip">
-      <li><a class="ps" href="#products"><span class="st2">Coming soon</span><b>Astro Library</b><span>An online store for students: booklets, platform codes and stationery.</span><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
-      <li><a class="ps" href="#products"><span class="st2 live">Available now</span><b class="en">Kept</b><span>Turns courses into clear study sessions, and reminds you of them.</span><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
-      <li><a class="ps" href="#products"><span class="st2">For teachers</span><b>Student tracking app</b><span>Teachers follow their students in one place, with a monthly subscription.</span><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+      <li><a class="ps" href="#products"><span class="st2">Coming soon</span><b>Astro Library</b><span>An online store for students: booklets, platform codes and stationery.</span><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      <li><a class="ps" href="#products"><span class="st2 live">Available now</span><b class="en">Kept</b><span>Turns courses into clear study sessions, and reminds you of them.</span><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      <li><a class="ps" href="#products"><span class="st2">For teachers</span><b>Student tracking app</b><span>Teachers follow their students in one place, with a monthly subscription.</span><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
     </ul>
   </div>
 </section>
@@ -1957,7 +2196,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
             <h2 id="sk-t0" class="sk-t">Visual Identity</h2>
             <p class="sk-p">A clear idea, a complete visual system, and files you can use from day one.</p>
             <ul class="sk-chips"><li>Brand strategy</li><li>A logo system with 6 versions</li><li>Colors and typefaces</li><li>Social media and print templates</li><li>PDF brand guide</li></ul>
-            <div class="sk-a"><a class="btn btn-p" href="#identity">See the service<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a class="btn btn-g" href="#brief" data-svc="Visual Identity">Order it</a></div>
+            <div class="sk-a"><a class="btn btn-p" href="#identity">See the service<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-g" href="#brief" data-svc="Visual Identity">Order it</a></div>
           </div>
           <div class="sk-vis" aria-hidden="true" inert><div class="sc-id"><svg class="sc-lk" viewBox="0 0 141.66 40"><use href="#se-lock-h"/></svg><div class="sc-g6"><i style="--n:0;background:#0A0E1C;color:#F2F5FA"><svg viewBox="0 0 41.52 40"><use href="#se-icon"/></svg></i><i style="--n:1;background:#121A2E;color:#F2F5FA"><svg viewBox="0 0 41.52 40"><use href="#se-icon"/></svg></i><i style="--n:2;background:#FFFFFF;color:#0A0E1C"><svg viewBox="0 0 41.52 40"><use href="#se-icon"/></svg></i><i style="--n:3;background:#00D9FF;color:#0A0E1C"><svg viewBox="0 0 41.52 40"><use href="#se-icon"/></svg></i><i style="--n:4;background:#DCE1E9;color:#0A0E1C"><svg viewBox="0 0 41.52 40"><use href="#se-icon"/></svg></i><i style="--n:5;background:#0A0E1C;color:#00D9FF"><svg viewBox="0 0 41.52 40"><use href="#se-icon"/></svg></i></div><span class="chips"><i style="--c:#0A0E1C;--n:0"></i><i style="--c:#121A2E;--n:1"></i><i style="--c:#F2F5FA;--n:2"></i><i style="--c:#00D9FF;--n:3"></i><i style="--c:#9AA3B8;--n:4"></i><i style="--c:#7B61FF;--n:5"></i></span></div></div>
         </article>
@@ -1969,7 +2208,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
             <h2 id="sk-t1" class="sk-t">Booklet Design</h2>
             <p class="sk-p">Well-organized booklets that make studying easier, from the cover to the last equation, with a print-ready file.</p>
             <ul class="sk-chips"><li>Cover design</li><li>Interior layout</li><li>Equations, tables and diagrams</li><li>Print-ready file</li></ul>
-            <div class="sk-a"><a class="btn btn-p" href="#booklets">See the service<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a class="btn btn-g" href="#brief" data-svc="Booklet Design">Order it</a></div>
+            <div class="sk-a"><a class="btn btn-p" href="#booklets">See the service<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-g" href="#brief" data-svc="Booklet Design">Order it</a></div>
           </div>
           <div class="sk-vis" aria-hidden="true" inert><div class="fan-st sc-fan"><i class="im im-p3-17" style="--k:2"></i><i class="im im-p3-4" style="--k:1"></i><i class="im im-p3-1" style="--k:0"></i></div></div>
         </article>
@@ -1981,7 +2220,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
             <h2 id="sk-t2" class="sk-t">Content &amp; Reels</h2>
             <p class="sk-p">Idea, script and filming, with reels and stories ready to post in your brand identity.</p>
             <ul class="sk-chips"><li>Idea and script</li><li>Filming</li><li>Reels and stories</li><li>Covers in the same identity</li></ul>
-            <div class="sk-a"><a class="btn btn-p" href="#reels">See the service<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a class="btn btn-g" href="#brief" data-svc="Content &amp; Reels">Order it</a></div>
+            <div class="sk-a"><a class="btn btn-p" href="#reels">See the service<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-g" href="#brief" data-svc="Content &amp; Reels">Order it</a></div>
           </div>
           <div class="sk-vis" aria-hidden="true" inert><div class="rl-stage" data-s="0">
           <div class="phone" ><div class="scr">
@@ -2001,7 +2240,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
             <h2 id="sk-t3" class="sk-t">Editing &amp; Motion</h2>
             <p class="sk-p">Rhythmic editing that holds the viewer, motion graphics, and animated cartoon characters.</p>
             <ul class="sk-chips"><li>Video and reel editing</li><li>Titles and motion</li><li>Cartoon characters</li><li>A version for every platform</li></ul>
-            <div class="sk-a"><a class="btn btn-p" href="#editing">See the service<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a class="btn btn-g" href="#brief" data-svc="Editing &amp; Motion">Order it</a></div>
+            <div class="sk-a"><a class="btn btn-p" href="#editing">See the service<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-g" href="#brief" data-svc="Editing &amp; Motion">Order it</a></div>
           </div>
           <div class="sk-vis" aria-hidden="true" inert><div class="mx" aria-hidden="true">
           <div class="mx-mon">
@@ -2036,7 +2275,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
             <h2 id="sk-t4" class="sk-t">Product Photography</h2>
             <p class="sk-p">Considered lighting that separates your product from the background, and one consistent style for all your photos.</p>
             <ul class="sk-chips"><li>Product shoot</li><li>Soft light and rim light</li><li>Retouching and grading</li><li>Photos for your store and social media</li></ul>
-            <div class="sk-a"><a class="btn btn-p" href="#photo">See the service<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a class="btn btn-g" href="#brief" data-svc="Product Photography">Order it</a></div>
+            <div class="sk-a"><a class="btn btn-p" href="#photo">See the service<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-g" href="#brief" data-svc="Product Photography">Order it</a></div>
           </div>
           <div class="sk-vis" aria-hidden="true" inert><div class="lt auto"><span class="softbox"></span><span class="rim"></span><span class="floor"></span><span class="cast"></span><div class="bottle"><span class="cap"></span><span class="neck"></span><span class="body"><span class="tag2"><i></i></span></span></div><div class="vf" aria-hidden="true"><i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i><span class="af"></span><span class="vf-r">f/8 · 1/125 · ISO 100</span><span class="vf-raw">RAW</span></div></div></div>
         </article>
@@ -2048,7 +2287,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
             <h2 id="sk-t5" class="sk-t">Digital Solutions</h2>
             <p class="sk-p">Websites, apps and subscription platforms, with our development partner, built with the same precision as the identity.</p>
             <ul class="sk-chips"><li>Interface design</li><li>Website or app development</li><li>Monthly subscription platforms</li><li>Online stores</li></ul>
-            <div class="sk-a"><a class="btn btn-p" href="#digital">See the service<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a class="btn btn-g" href="#brief" data-svc="Website or App">Order it</a></div>
+            <div class="sk-a"><a class="btn btn-p" href="#digital">See the service<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-g" href="#brief" data-svc="Website or App">Order it</a></div>
           </div>
           <div class="sk-vis" aria-hidden="true" inert><div class="app">
           <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Student tracking</span></div>
@@ -2328,7 +2567,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
 </section>
 <nav class="nx" aria-label="Browse the services">
   <div class="wrap nx-in">
-    <a class="nx-next" href="#booklets"><span class="k">Next service <span class="mono">02</span></span><b>Booklet Design</b><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+    <a class="nx-next" href="#booklets"><span class="k">Next service <span class="mono">02</span></span><b>Booklet Design</b><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     <div class="nx-side"><a class="nx-prev" href="#digital"><span class="mono">06</span> Digital Solutions</a><a class="nx-prev" href="#services">All services</a></div>
   </div>
 </nav>
@@ -2403,7 +2642,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
 </section>
 <nav class="nx" aria-label="Browse the services">
   <div class="wrap nx-in">
-    <a class="nx-next" href="#reels"><span class="k">Next service <span class="mono">03</span></span><b>Content &amp; Reels</b><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+    <a class="nx-next" href="#reels"><span class="k">Next service <span class="mono">03</span></span><b>Content &amp; Reels</b><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     <div class="nx-side"><a class="nx-prev" href="#identity"><span class="mono">01</span> Visual Identity</a><a class="nx-prev" href="#services">All services</a></div>
   </div>
 </nav>
@@ -2614,7 +2853,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
 </section>
 <nav class="nx" aria-label="Browse the services">
   <div class="wrap nx-in">
-    <a class="nx-next" href="#editing"><span class="k">Next service <span class="mono">04</span></span><b>Editing &amp; Motion</b><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+    <a class="nx-next" href="#editing"><span class="k">Next service <span class="mono">04</span></span><b>Editing &amp; Motion</b><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     <div class="nx-side"><a class="nx-prev" href="#booklets"><span class="mono">02</span> Booklet Design</a><a class="nx-prev" href="#services">All services</a></div>
   </div>
 </nav>
@@ -2674,10 +2913,10 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
     </article>
   </div>
 </section>
-<section class="svc-body rv-go" aria-label="Our work"><div class="wrap"><ul class="wt-g wt-2"><li><a class="wt" href="#work"><span class="wt-v wt-rl" aria-hidden="true"><i class="im im-v-sajjad"></i></span><span class="wt-t"><small>Our work</small><b>A cartoon reel for Mr. Sajjad</b><span>An animated character and motion, plus YouTube reviews for Mr. Esam.</span><span class="wt-go">See the work<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></a></li><li><a class="wt" href="#motion"><span class="wt-v wt-mo" aria-hidden="true"><b>Six reels</b><em>Six styles</em></span><span class="wt-t"><small>Motion samples</small><b>Six reels in six styles</b><span>Chalk, notebook, kinetic type, orbit, paper cutouts, and blueprint.</span><span class="wt-go">See the work<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></a></li></ul></div></section>
+<section class="svc-body rv-go" aria-label="Our work"><div class="wrap"><ul class="wt-g wt-2"><li><a class="wt" href="#work"><span class="wt-v wt-rl" aria-hidden="true"><i class="im im-v-sajjad"></i></span><span class="wt-t"><small>Our work</small><b>A cartoon reel for Mr. Sajjad</b><span>An animated character and motion, plus YouTube reviews for Mr. Esam.</span><span class="wt-go">See the work<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></li><li><a class="wt" href="#motion"><span class="wt-v wt-mo" aria-hidden="true"><b>Six reels</b><em>Six styles</em></span><span class="wt-t"><small>Motion samples</small><b>Six reels in six styles</b><span>Chalk, notebook, kinetic type, orbit, paper cutouts, and blueprint.</span><span class="wt-go">See the work<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></li></ul></div></section>
 <nav class="nx" aria-label="Browse the services">
   <div class="wrap nx-in">
-    <a class="nx-next" href="#photo"><span class="k">Next service <span class="mono">05</span></span><b>Product Photography</b><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+    <a class="nx-next" href="#photo"><span class="k">Next service <span class="mono">05</span></span><b>Product Photography</b><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     <div class="nx-side"><a class="nx-prev" href="#reels"><span class="mono">03</span> Content &amp; Reels</a><a class="nx-prev" href="#services">All services</a></div>
   </div>
 </nav>
@@ -2724,7 +2963,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
 </section>
 <nav class="nx" aria-label="Browse the services">
   <div class="wrap nx-in">
-    <a class="nx-next" href="#digital"><span class="k">Next service <span class="mono">06</span></span><b>Digital Solutions</b><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+    <a class="nx-next" href="#digital"><span class="k">Next service <span class="mono">06</span></span><b>Digital Solutions</b><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     <div class="nx-side"><a class="nx-prev" href="#editing"><span class="mono">04</span> Editing &amp; Motion</a><a class="nx-prev" href="#services">All services</a></div>
   </div>
 </nav>
@@ -2793,37 +3032,37 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
       <li class="ws">
         <a class="ws-a" href="https://aql-iq.onrender.com" target="_blank" rel="noopener">
           <span class="ws-br" aria-hidden="true"><span class="ws-bar"><i></i><i></i><i></i><bdi dir="ltr">aql-iq.onrender.com</bdi></span><span class="ws-shot im im-s-aql"></span></span>
-          <span class="ws-tx"><b>Aql Ded Aql (Mind vs. Mind)</b><span>An IQ and quiz game: a solo test, and team face-offs on a big screen run by the host from their phone.</span><span class="ws-c"><i>Web game</i><i>Live rooms</i><i>Display screen</i></span><span class="ws-go">Open the site<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span>
+          <span class="ws-tx"><b>Aql Ded Aql (Mind vs. Mind)</b><span>An IQ and quiz game: a solo test, and team face-offs on a big screen run by the host from their phone.</span><span class="ws-c"><i>Web game</i><i>Live rooms</i><i>Display screen</i></span><span class="ws-go">Open the site<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a>
       </li>
       <li class="ws">
         <a class="ws-a" href="https://esam-run.onrender.com" target="_blank" rel="noopener">
           <span class="ws-br" aria-hidden="true"><span class="ws-bar"><i></i><i></i><i></i><bdi dir="ltr">esam-run.onrender.com</bdi></span><span class="ws-shot im im-s-run"></span></span>
-          <span class="ws-tx"><b class="en">Esam Run</b><span>A 3D running game through the streets of Baghdad, where 6th preparatory (Grade 12) students review Mr. Esam Al-Shammari's physics.</span><span class="ws-c"><i>3D game</i><i>Mobile and desktop</i><i>Leaderboard</i></span><span class="ws-go">Open the site<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span>
+          <span class="ws-tx"><b class="en">Esam Run</b><span>A 3D running game through the streets of Baghdad, where 6th preparatory (Grade 12) students review Mr. Esam Al-Shammari's physics.</span><span class="ws-c"><i>3D game</i><i>Mobile and desktop</i><i>Leaderboard</i></span><span class="ws-go">Open the site<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a>
       </li>
       <li class="ws">
         <a class="ws-a" href="https://esam-alshammari.onrender.com" target="_blank" rel="noopener">
           <span class="ws-br" aria-hidden="true"><span class="ws-bar"><i></i><i></i><i></i><bdi dir="ltr">esam-alshammari.onrender.com</bdi></span><span class="ws-shot im im-s-esam"></span></span>
-          <span class="ws-tx"><b>Mr. Esam Al-Shammari's website</b><span>The “Physics Phenomenon” website: top students, results, lessons and booklets, with a content editing panel.</span><span class="ws-c"><i>Profile website</i><i>Editing panel</i></span><span class="ws-go">Open the site<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span>
+          <span class="ws-tx"><b>Mr. Esam Al-Shammari's website</b><span>The “Physics Phenomenon” website: top students, results, lessons and booklets, with a content editing panel.</span><span class="ws-c"><i>Profile website</i><i>Editing panel</i></span><span class="ws-go">Open the site<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a>
       </li>
       <li class="ws">
         <a class="ws-a" href="https://kept-b2tk.onrender.com" target="_blank" rel="noopener">
           <span class="ws-br" aria-hidden="true"><span class="ws-bar"><i></i><i></i><i></i><bdi dir="ltr">kept-b2tk.onrender.com</bdi></span><span class="ws-shot im im-s-kept"></span></span>
-          <span class="ws-tx"><b class="en">Kept</b><span>Turns courses into clear study sessions: add a YouTube playlist or a course, and it builds a schedule and reminds you of it.</span><span class="ws-c"><i>Web app</i><i>Scheduling</i><i>Notifications</i></span><span class="ws-go">Open the site<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span>
+          <span class="ws-tx"><b class="en">Kept</b><span>Turns courses into clear study sessions: add a YouTube playlist or a course, and it builds a schedule and reminds you of it.</span><span class="ws-c"><i>Web app</i><i>Scheduling</i><i>Notifications</i></span><span class="ws-go">Open the site<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a>
       </li>
       <li class="ws">
         <a class="ws-a" href="https://esam-lab.onrender.com/" target="_blank" rel="noopener">
           <span class="ws-br" aria-hidden="true"><span class="ws-bar"><i></i><i></i><i></i><bdi dir="ltr">esam-lab.onrender.com</bdi></span><span class="ws-shot im im-s-lab"></span></span>
-          <span class="ws-tx"><b>The Physics Phenomenon interactive 3D lab</b><span>For Mr. Esam Al-Shammari: students assemble the experiment by hand, connect its wires, and change one variable to see the law at work. 41 experiments organized by the chapters of 6th preparatory (Grade 12) physics.</span><span class="ws-c"><i>3D bench</i><i>Interactive experiments</i><i>Grade 12 physics</i></span><span class="ws-go">Open the site<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span>
+          <span class="ws-tx"><b>The Physics Phenomenon interactive 3D lab</b><span>For Mr. Esam Al-Shammari: students assemble the experiment by hand, connect its wires, and change one variable to see the law at work. 41 experiments organized by the chapters of 6th preparatory (Grade 12) physics.</span><span class="ws-c"><i>3D bench</i><i>Interactive experiments</i><i>Grade 12 physics</i></span><span class="ws-go">Open the site<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a>
       </li>
       <li class="ws">
         <a class="ws-a" href="https://exam-builder-0i6k.onrender.com/" target="_blank" rel="noopener">
           <span class="ws-br" aria-hidden="true"><span class="ws-bar"><i></i><i></i><i></i><bdi dir="ltr">exam-builder-0i6k.onrender.com</bdi></span><span class="ws-shot im im-s-qexam"></span></span>
-          <span class="ws-tx"><b class="en">Q EXAM</b><span>A platform for generating and managing exams: teachers upload their booklet once and generate balanced exam versions with answer keys, ready to print.</span><span class="ws-c"><i>Web platform</i><i>Multiple versions</i><i>Answer key</i></span><span class="ws-go">Open the site<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span>
+          <span class="ws-tx"><b class="en">Q EXAM</b><span>A platform for generating and managing exams: teachers upload their booklet once and generate balanced exam versions with answer keys, ready to print.</span><span class="ws-c"><i>Web platform</i><i>Multiple versions</i><i>Answer key</i></span><span class="ws-go">Open the site<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a>
       </li>
       <li class="ws ws-soon">
@@ -2837,7 +3076,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
 </section>
 <nav class="nx" aria-label="Browse the services">
   <div class="wrap nx-in">
-    <a class="nx-next" href="#identity"><span class="k">Next service <span class="mono">01</span></span><b>Visual Identity</b><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+    <a class="nx-next" href="#identity"><span class="k">Next service <span class="mono">01</span></span><b>Visual Identity</b><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     <div class="nx-side"><a class="nx-prev" href="#photo"><span class="mono">05</span> Product Photography</a><a class="nx-prev" href="#services">All services</a></div>
   </div>
 </nav>
@@ -2930,7 +3169,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
         <div class="lk"><a class="btn btn-g btn-sm" href="#brief" data-q="I would like to know the subscription details for the student tracking app.">Ask about the subscription</a></div>
       </article>
     </div>
-    <a class="bridge" href="#digital"><span><span class="k">Want a digital product for your brand or your students?</span><b>See the Digital Solutions service</b></span><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+    <a class="bridge" href="#digital"><span><span class="k">Want a digital product for your brand or your students?</span><b>See the Digital Solutions service</b></span><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </div>
 </section>
 </div>
@@ -3032,13 +3271,13 @@ I need: …</pre>
   <section class="fcta" aria-labelledby="fcta-t">
     <svg class="ft-orbit" viewBox="-23 -21 46 42" aria-hidden="true"><use href="#atom"/></svg>
     <div class="wrap">
-      <p class="label">Next orbit</p>
       <div class="orbit-h">
         <svg class="ob ob-back" aria-hidden="true"><path/><circle class="ob-sat" r="4.5"/></svg>
         <h2 id="fcta-t" class="fcta-h">Ready to launch your idea into orbit?</h2>
         <svg class="ob ob-front" aria-hidden="true"><path/><circle class="ob-sat" r="4.5"/></svg>
       </div>
-      <div class="fcta-a"><a class="btn btn-p mag" href="#contact">Start your project</a><a class="btn btn-g" href="https://wa.me/9647705343096" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.6 7.6L3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 20.5 11.6z"/></svg>WhatsApp us</a></div>
+      <form class="lch" autocomplete="off"><label class="sr" for="lch-i">Your idea in a few words</label><input id="lch-i" maxlength="60" placeholder="Your idea in a few words"><button class="btn btn-p" type="submit">Launch it into orbit</button></form>
+      <div class="fcta-a"><a class="btn btn-g" href="#contact">Start your project</a><a class="btn btn-g" href="https://wa.me/9647705343096" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.6 7.6L3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 20.5 11.6z"/></svg>WhatsApp us</a></div>
     </div>
   </section>
   <div class="wrap">
@@ -3809,6 +4048,173 @@ probe.onload=()=>{if(probe.naturalWidth<200)return;C.forEach(a=>{const v=id(a);i
 probe.src='https://i.ytimg.com/vi/'+id(C[0])+'/hqdefault.jpg';
 })();
 
+
+/* ================= HOME 1: the lens. Scroll is the focus wheel ================= */
+const lens=$('.lens');
+if(lens&&!RM){
+  lens.classList.add('live');
+  const pin=$('.ln-pin',lens),cv=$('.ln-sky',lens),cx=cv.getContext('2d'),scope=$('.ln-scope',lens),ob=$('.ln-ob',lens),lock=$('.ln-lock',lens),fin=$('.ln-fin',lens);
+  const wire=$('.f-wire',ob),fc=['.f-id','.f-bk','.f-rl','.f-ph','.f-dg'].map(s=>$(s,ob)),sn=$$('.ln-s',lens),opts=$$('.ln-list a',lens);
+  /* width, height, corner of each made thing, as a share of the lens */
+  const SH=[[.5,.5,.03],[.392,.555,.008],[.335,.596,.036],[.54,.42,.016],[.66,.4125,.02]],WR=[.34,.34,.004];
+  const CUT=[0,.1,.22,.33,.46,.86,1.01];
+  const st=[],r0=rng(4177);for(let i=0;i<900;i++)st.push([r0()*2-1,r0()*2-1,r0(),r0()]);
+  let W=0,H=0,dp=1,sc=null,p=0,t=0,vis=false,run=false;
+  const seg=(a,b,x)=>clamp((x-a)/(b-a),0,1),eo=x=>1-Math.pow(1-x,3);
+  function size(){
+    W=pin.clientWidth;H=pin.clientHeight;dp=Math.min(devicePixelRatio||1,1.5);cv.width=W*dp;cv.height=H*dp;
+    const a=pin.getBoundingClientRect(),b=scope.getBoundingClientRect();sc={x:b.left-a.left+b.width/2,y:b.top-a.top+b.height/2,r:b.width/2};
+  }
+  function stars(cam,k,gain,stretch,dot=.8){
+    const F=Math.max(W,H)*.62*k;
+    for(const s of st){
+      let z=(s[2]-cam)%1;if(z<0)z+=1;z=z*1.5+.05;
+      const x=s[0]*F/z*.5,y=s[1]*F/z*.5;if(Math.abs(x)>W||Math.abs(y)>W)continue;
+      const a=clamp((1.55-z)*1.1,0,1)*(.25+s[3]*.75)*gain,q=(.5+s[3]*1.1)/Math.max(z,.3)*dot;
+      cx.globalAlpha=Math.min(1,a);cx.fillStyle=cx.strokeStyle=s[3]>.9?'#00D9FF':'#F2F5FA';
+      if(stretch>.01){const g=1+stretch*.22/z;cx.lineWidth=Math.min(2.4,q);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x*g,y*g);cx.stroke();}
+      else{const d=Math.min(3,q);cx.fillRect(x-d/2,y-d/2,d,d);}
+    }
+  }
+  function draw(now){
+    const cam=eIO(seg(.08,.46,p))*1.6+now*.0000035,rush=Math.sin(Math.PI*seg(.2,.38,p));
+    cx.setTransform(dp,0,0,dp,0,0);cx.globalAlpha=1;cx.clearRect(0,0,W,H);
+    cx.save();cx.translate(sc.x,sc.y);stars(cam,1,.6,rush);
+    cx.globalAlpha=1;cx.beginPath();cx.arc(0,0,sc.r*.88,0,7);cx.clip();cx.fillStyle='#050812';cx.fill();
+    stars(cam+.37,.82,1.5,rush*1.6,1.5);cx.restore();
+  }
+  function pose(){
+    let k=0;while(k<5&&p>=CUT[k+1])k++;
+    sn.forEach((s,i)=>{s.classList.toggle('on',i===k);s.classList.toggle('past',i<k);});
+    const seen=seg(.1,.2,p),near=eIO(seg(.2,.35,p)),lk=eo(seg(.34,.42,p)),made=seg(.45,.5,p),end=eIO(seg(.85,.95,p));
+    const S=lens.style;S.setProperty('--p',p.toFixed(4));S.setProperty('--cx',(1-lk).toFixed(3));S.setProperty('--fin',end.toFixed(3));
+    S.setProperty('--gs',(.17*seen+near*.95-lk*.35).toFixed(3));S.setProperty('--go',(seen*(1-made)*(1-lk*.55)).toFixed(3));
+    S.setProperty('--wd',lk.toFixed(3));S.setProperty('--fo',end.toFixed(3));fin.style.opacity=end.toFixed(3);
+    /* one object that changes form: wire, identity, booklet, reel, photo, digital */
+    const f=clamp((p-.455)/.4*5,0,4.999),i=Math.floor(f),fr=f-i,D2=sc.r*2;
+    let a=p<.455?WR:SH[i],b=a,m=0;
+    if(p<.455){b=SH[0];m=0;}else if(i===0&&fr<.3){a=WR;b=SH[0];m=eIO(fr/.3);}else if(fr<.3){a=SH[i-1];b=SH[i];m=eIO(fr/.3);}
+    const w=lerp(a[0],b[0],m)*D2,h=lerp(a[1],b[1],m)*D2,rr=lerp(a[2],b[2],m)*D2;
+    ob.style.width=lock.style.width=w.toFixed(1)+'px';ob.style.height=lock.style.height=h.toFixed(1)+'px';ob.style.borderRadius=rr.toFixed(1)+'px';
+    ob.style.opacity=(p<.34?0:1-end).toFixed(3);ob.style.transform='scale('+(1-end*.5).toFixed(3)+')';
+    const on=p<.455?-1:(fr<.3&&m<.5?i-1:i);
+    wire.style.opacity=on<0?1:0;fc.forEach((x,j)=>{x.style.opacity=j===on?1:0;});
+    const bump=p<.455?0:Math.sin(Math.PI*m)*.05;
+    lock.style.opacity=(lk*(1-end)).toFixed(3);lock.style.transform='scale('+(1.5-lk*.41+bump).toFixed(3)+')';
+    opts.forEach((o,j)=>o.classList.toggle('hit',k===4&&j===Math.max(0,on)));
+  }
+  function frame(now){
+    if(!vis){run=false;return;}
+    const r=lens.getBoundingClientRect();t=clamp(-r.top/(r.height-H),0,1);
+    p=Math.abs(t-p)<.0004?t:lerp(p,t,.16);pose();draw(now);requestAnimationFrame(frame);
+  }
+  new IntersectionObserver(([e])=>{
+    vis=e.isIntersecting;lens.classList.toggle('seen',vis);
+    if(vis&&!run){run=true;size();const r=lens.getBoundingClientRect();p=clamp(-r.top/(r.height-H),0,1);requestAnimationFrame(frame);}
+  }).observe(lens);
+  addEventListener('resize',()=>{if(vis)size();});
+}
+
+fontsReady.then(()=>setTimeout(()=>movePill(curLink),60));
+
+/* ================= HOME 2: shutters. Hover or focus opens a slat; on touch the first tap opens, the second enters ================= */
+const sh=$('.sh');
+if(sh){
+  const sls=$$('.sl',sh);let touch=false;
+  const col=()=>getComputedStyle(sh).flexDirection==='column';
+  const fit=()=>{if(!sh.offsetWidth||col()){sh.style.removeProperty('--open');return;}const c=sls.find(s=>!s.classList.contains('on')),min=parseFloat(getComputedStyle(c).minWidth);const n=(sh.offsetWidth-50)/12;sh.style.setProperty('--open',(sh.offsetWidth-50-5*Math.max(min,n)).toFixed(0)+'px');};
+  const open=s=>sls.forEach(x=>x.classList.toggle('on',x===s));
+  sls.forEach(s=>{
+    const a=$('a',s);
+    a.addEventListener('pointerdown',e=>{touch=e.pointerType!=='mouse';});
+    s.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!col())open(s);});
+    a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))open(s);});
+    a.addEventListener('click',e=>{if((touch||col())&&!s.classList.contains('on')){e.preventDefault();open(s);}});
+  });
+  new ResizeObserver(fit).observe(sh);
+}
+
+/* ================= HOME 3: the dome. The visitor stands at its centre and turns it ================= */
+const dome=$('.dome');
+if(dome){
+  const box=$('.dm-v',dome),stg=$('.dm-s',dome),tl=$$('.dt',stg),cap=$('.dm-cap b',dome),sub=$('.dm-cap span',dome),dc=$$('.dc',dome);
+  const an=tl.map(x=>parseFloat(x.style.getPropertyValue('--a')));
+  let ph=+stg.dataset.start,v=0,goal=null,P=900,vis=false,run=false,dg=null,at=-1,hov=-1,ty=0,tY=0,idle=0;
+  const wrap=d=>((d%360)+540)%360-180;
+  const size=()=>{P=box.clientHeight*1.2;box.style.perspective=P+'px';};
+  function show(){
+    let best=-1,bd=1e9;const lim=Math.atan(box.clientWidth/2/P)/DEG+22;
+    tl.forEach((x,i)=>{
+      const d=Math.abs(wrap(an[i]-ph));x.style.visibility=d<lim?'visible':'hidden';x.classList.toggle('near',d<17);
+      if(d<bd-.01){bd=d;best=i;}
+    });
+    const k=hov>=0?hov:best;
+    if(k!==at){if(tl[at])tl[at].classList.remove('at');at=k;tl[k].classList.add('at');cap.textContent=tl[k].dataset.t;sub.textContent=tl[k].dataset.s;
+      const h=tl[k].getAttribute('href');dc.forEach(c=>c.classList.toggle('cur',c.getAttribute('href')===(h==='#motion'?'#work':h)));}
+    stg.style.transform='translateZ('+P.toFixed(0)+'px) rotateX('+ty.toFixed(2)+'deg) rotateY('+ph.toFixed(3)+'deg)';
+  }
+  function frame(now){
+    if(!vis){run=false;return;}
+    if(!dg){
+      if(goal!==null){const d=wrap(goal-ph);v=d*.07;if(Math.abs(d)<.05){goal=null;v=0;idle=now+2600;}}
+      else{const drift=RM||hov>=0||now<idle?0:.045;v=lerp(v,drift,.045);}
+      ph+=v;
+    }
+    ty=lerp(ty,RM?0:tY,.06);show();requestAnimationFrame(frame);
+  }
+  new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&!run){run=true;size();requestAnimationFrame(frame);}}).observe(dome);
+  addEventListener('resize',()=>{if(vis)size();});
+  const perPx=()=>1/P/DEG;
+  box.addEventListener('pointerdown',e=>{if(e.button)return;dg={x:e.clientX,x0:e.clientX,id:e.pointerId,m:false,t:e.timeStamp};goal=null;v=0;});
+  box.addEventListener('pointermove',e=>{
+    if(e.pointerType==='mouse'){const r=box.getBoundingClientRect();tY=((e.clientY-r.top)/r.height-.5)*-5;}
+    if(!dg||e.pointerId!==dg.id)return;
+    if(!dg.m){if(Math.abs(e.clientX-dg.x0)<6)return;dg.m=true;box.classList.add('drag');try{box.setPointerCapture(e.pointerId);}catch(_){}}
+    const d=-(e.clientX-dg.x)*perPx()*1.15;dg.x=e.clientX;ph+=d;v=lerp(v,d,.5);
+  });
+  const up=e=>{if(!dg||e.pointerId!==dg.id)return;const m=dg.m;dg=null;box.classList.remove('drag');idle=e.timeStamp+2200;if(m){box._k=true;setTimeout(()=>{box._k=false;},60);}};
+  box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+  box.addEventListener('dragstart',e=>e.preventDefault());
+  box.addEventListener('pointerleave',()=>{tY=0;hov=-1;});
+  tl.forEach((x,i)=>{
+    x.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!dg)hov=i;});
+    x.addEventListener('pointerleave',()=>{if(hov===i)hov=-1;});
+  });
+  /* a drag must not open a work; a click on a cover opens that very booklet */
+  box.addEventListener('click',e=>{
+    if(box._k){e.preventDefault();e.stopPropagation();return;}
+    const x=e.target.closest('.dt[data-b]'),tab=x&&$('.fb-tab[data-b="'+x.dataset.b+'"]');
+    if(tab){const c=$('.fb-cat[data-c="'+tab.dataset.c+'"]');c&&c.click();tab.click();}
+  },true);
+  dc.forEach(c=>{const f=()=>{goal=+c.dataset.go;hov=-1;};c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')f();});c.addEventListener('focus',f);});
+}
+
+/* ================= FOOTER: the typed idea circles the title, then lands in the brief ================= */
+const lch=$('.lch');
+if(lch){
+  const inp=$('input',lch),host=$('.orbit-h');let going=false;
+  const land=txt=>{
+    const go=()=>{const f=$('#f-desc'),m=$('input[name=mode][value=project]');if(m&&!m.checked){m.checked=true;m.dispatchEvent(new Event('change',{bubbles:true}));}if(f){f.value=txt;f.dispatchEvent(new Event('input',{bubbles:true}));}};
+    go();byLink=true;location.hash='brief';inp.value='';going=false;
+  };
+  lch.addEventListener('submit',e=>{
+    e.preventDefault();const txt=inp.value.trim();if(going)return;
+    if(!txt){inp.focus();lch.classList.remove('nudge');void lch.offsetWidth;lch.classList.add('nudge');return;}
+    if(RM||!host){land(txt);return;}
+    going=true;const chip=D.createElement('span');chip.className='idea';chip.textContent=txt;host.appendChild(chip);
+    const hb=host.getBoundingClientRect(),ib=inp.getBoundingClientRect(),sv=$('.ob-front',host).getBoundingClientRect(),ox=sv.left-hb.left,oy=sv.top-hb.top;
+    const pf=$('.ob-front path',host),pb=$('.ob-back path',host),lf=pf.getTotalLength(),lb=pb.getTotalLength();
+    const w=chip.offsetWidth,h=chip.offsetHeight,sx=ib.left-hb.left+ib.width/2,sy=ib.top-hb.top+ib.height/2;inp.blur();
+    /* the front arc is entered at its lowest point, straight above the field */
+    const at=u=>{u=(u+.25)%1;const q=u<.5?pf.getPointAtLength(lf*u*2):pb.getPointAtLength(lb*(u-.5)*2);return[q.x+ox,q.y+oy,u>=.5];};
+    tween(2300,q=>{
+      const inn=eIO(clamp(q/.26,0,1)),u=q<.2?0:Math.pow((q-.2)/.8,1.25),o=at(u),x=clamp(lerp(sx,o[0],inn),w/2+8-hb.left,D.documentElement.clientWidth-w/2-8-hb.left),y=lerp(sy,o[1],inn),dep=o[2]?.72:1;
+      chip.classList.toggle('far',o[2]&&q>.3);
+      chip.style.opacity=q>.92?(1-(q-.92)/.08).toFixed(2):(o[2]?.75:1);
+      chip.style.transform='translate('+(x-w/2).toFixed(1)+'px,'+(y-h/2).toFixed(1)+'px) scale('+dep+')';
+    },()=>{chip.remove();land(txt);});
+  });
+}
 
 }
 
