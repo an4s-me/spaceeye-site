@@ -1529,6 +1529,16 @@ h1,h2,h3{text-wrap:balance}
 .skip:not(:focus){clip-path:inset(50%)}
 .ws-soon .ws-br{filter:saturate(.55) brightness(.8)}
 .ws-soon-b{display:inline-block;width:fit-content;font-size:12.5px;padding:4px 12px;border-radius:999px;border:1px solid var(--hair2);color:var(--slate);margin-top:4px}
+/* BTS reel details (second row of #work) */
+.wk-bts{align-self:center;display:grid;gap:14px;max-width:46ch}
+.wk-k{font:500 13px/1 var(--f-la);letter-spacing:.08em;color:var(--cyan)}
+.wk-bts h3{font:700 clamp(22px,2.4vw,30px)/1.4 var(--f-disp);margin:0}
+.wk-bts p{margin:0;color:var(--slate);line-height:1.85}
+.wk-st{list-style:none;margin:4px 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.wk-st li{display:grid;gap:4px;min-width:92px;padding:12px 16px;border:1px solid var(--hair2);border-radius:16px}
+.wk-st b{font:700 22px/1 var(--f-mono);color:var(--light)}
+.wk-st span{font-size:13px;color:var(--slate)}
+.wk-bts .btn{justify-self:start}
 /* real work images, served as files from img/ (a hidden view does not download its images) */
 .im{background-color:#fff;background-size:cover;background-position:center;background-repeat:no-repeat}
 .im-a6-1{background-image:url(../img/a6-1.webp)}
@@ -1711,6 +1721,8 @@ h1,h2,h3{text-wrap:balance}
 .im-s-astro{background-image:url(../img/s-astro.webp)}
 .im-s-esam{background-image:url(../img/s-esam.webp)}
 .im-s-kept{background-image:url(../img/s-kept.webp)}
+.im-s-lab{background-image:url(../img/s-lab.webp)}
+.im-s-qexam{background-image:url(../img/s-qexam.webp)}
 .im-s-run{background-image:url(../img/s-run.webp)}
 .im-sr-1{background-image:url(../img/sr-1.webp)}
 .im-sr-10{background-image:url(../img/sr-10.webp)}
@@ -1724,6 +1736,7 @@ h1,h2,h3{text-wrap:balance}
 .im-sr-43{background-image:url(../img/sr-43.webp)}
 .im-sr-5{background-image:url(../img/sr-5.webp)}
 .im-sr-75{background-image:url(../img/sr-75.webp)}
+.im-v-sajjad-bts{background-image:url(../img/v-sajjad-bts.webp)}
 .im-v-sajjad{background-image:url(../img/v-sajjad.webp)}
 
 </style>
@@ -2462,6 +2475,22 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
           <span class="yt-c"><b>Chapter 1 problems review</b><span>Mr. Esam Al-Shammari · opens on YouTube</span></span>
         </a></li>
       </ul>
+      <figure class="wk-v">
+        <div class="vp" data-state="idle" data-auto="0">
+          <video src="../media/sajjad-bts-v4.mp4" poster="../img/v-sajjad-bts.webp" muted playsinline preload="none" aria-label="Behind the scenes of producing Mr. Sajjad Al-Obaidi&#x27;s play"></video>
+          <i class="rv-bar" aria-hidden="true"><i></i></i>
+          <button class="vp-tg" type="button" aria-label="Play the reel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span class="vp-pz" aria-hidden="true"><i></i><i></i></span></button>
+          <button class="vp-snd" type="button" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+        </div>
+        <figcaption class="rv-c"><b>Behind the scenes of “As You Like It”</b><span>Mr. Sajjad Al-Obaidi · motion and cartoon characters · 48 seconds</span></figcaption>
+      </figure>
+      <div class="wk-bts">
+        <span class="wk-k">Behind the scenes</span>
+        <h3>“As You Like It” with Mr. Sajjad Al-Obaidi</h3>
+        <p>A reel showing behind the scenes of SPACE EYE's production of the play.</p>
+        <ul class="wk-st"><li><b>30</b><span>layers</span></li><li><b>364</b><span>drawings</span></li><li><b>16,663</b><span>frames</span></li></ul>
+        <a class="btn btn-g btn-sm" href="https://www.instagram.com/reel/DhGT1nXgI5V/" target="_blank" rel="noopener">Watch the reel on Instagram</a>
+      </div>
     </div>
   </div>
 </section>
@@ -2783,6 +2812,18 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
         <a class="ws-a" href="https://kept-b2tk.onrender.com" target="_blank" rel="noopener">
           <span class="ws-br" aria-hidden="true"><span class="ws-bar"><i></i><i></i><i></i><bdi dir="ltr">kept-b2tk.onrender.com</bdi></span><span class="ws-shot im im-s-kept"></span></span>
           <span class="ws-tx"><b class="en">Kept</b><span>Turns courses into clear study sessions: add a YouTube playlist or a course, and it builds a schedule and reminds you of it.</span><span class="ws-c"><i>Web app</i><i>Scheduling</i><i>Notifications</i></span><span class="ws-go">Open the site<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span>
+        </a>
+      </li>
+      <li class="ws">
+        <a class="ws-a" href="https://esam-lab.onrender.com/" target="_blank" rel="noopener">
+          <span class="ws-br" aria-hidden="true"><span class="ws-bar"><i></i><i></i><i></i><bdi dir="ltr">esam-lab.onrender.com</bdi></span><span class="ws-shot im im-s-lab"></span></span>
+          <span class="ws-tx"><b>The Physics Phenomenon interactive 3D lab</b><span>For Mr. Esam Al-Shammari: students assemble the experiment by hand, connect its wires, and change one variable to see the law at work. 41 experiments organized by the chapters of 6th preparatory (Grade 12) physics.</span><span class="ws-c"><i>3D bench</i><i>Interactive experiments</i><i>Grade 12 physics</i></span><span class="ws-go">Open the site<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span>
+        </a>
+      </li>
+      <li class="ws">
+        <a class="ws-a" href="https://exam-builder-0i6k.onrender.com/" target="_blank" rel="noopener">
+          <span class="ws-br" aria-hidden="true"><span class="ws-bar"><i></i><i></i><i></i><bdi dir="ltr">exam-builder-0i6k.onrender.com</bdi></span><span class="ws-shot im im-s-qexam"></span></span>
+          <span class="ws-tx"><b class="en">Q EXAM</b><span>A platform for generating and managing exams: teachers upload their booklet once and generate balanced exam versions with answer keys, ready to print.</span><span class="ws-c"><i>Web platform</i><i>Multiple versions</i><i>Answer key</i></span><span class="ws-go">Open the site<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span>
         </a>
       </li>
       <li class="ws ws-soon">
@@ -3743,17 +3784,19 @@ R.forEach(r=>{io.observe(r.ph);paint(r);r.ph.addEventListener('click',()=>{r.pz=
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick();});
 })();
 /* real work: Sajjad reel player (muted autoplay while visible, tap to pause, sound toggle) */
-(()=>{const vp=document.querySelector('.vp');if(!vp)return;
+document.querySelectorAll('.vp').forEach(vp=>{
+const auto=vp.dataset.auto!=='0';
 const v=vp.querySelector('video'),tg=vp.querySelector('.vp-tg'),snd=vp.querySelector('.vp-snd'),bar=vp.querySelector('.rv-bar i');
 let user=null,vis=false;
 const st=()=>{vp.dataset.state=v.paused?(v.currentTime>0?'pause':'idle'):'play';tg.setAttribute('aria-label',v.paused?'Play the reel':'Pause the reel');};
 const go=()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{});};
 v.addEventListener('play',st);v.addEventListener('pause',st);
 v.addEventListener('timeupdate',()=>{if(v.duration)bar.style.transform='scaleX('+(v.currentTime/v.duration).toFixed(4)+')';});
+v.addEventListener('play',()=>document.querySelectorAll('.vp video').forEach(o=>{if(o!==v&&!o.paused)o.pause();}));
 tg.addEventListener('click',()=>{if(v.paused){user='play';v.preload='auto';go();}else{user='pause';v.pause();}});
 snd.addEventListener('click',()=>{v.muted=!v.muted;snd.setAttribute('aria-pressed',String(!v.muted));snd.setAttribute('aria-label',v.muted?'Turn sound on':'Mute');if(!v.muted&&v.paused){user='play';go();}});
-new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(!vis){if(!v.paused)v.pause();}else if(!RM&&user!=='pause'){v.preload='auto';go();}},{threshold:.5}).observe(vp);
-})();
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(!vis){if(!v.paused)v.pause();}else if(auto&&!RM&&user!=='pause'){v.preload='auto';go();}},{threshold:.5}).observe(vp);
+});
 /* YouTube cards: where the host allows YouTube (Render, own domain), show the real thumbnail and play inline; inside a sandboxed preview they stay links */
 (()=>{const C=[...document.querySelectorAll('.yt')];if(!C.length)return;
 const id=a=>(a.href.match(/[?&]v=([\w-]{11})/)||[])[1];
