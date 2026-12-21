@@ -1539,6 +1539,28 @@ h1,h2,h3{text-wrap:balance}
 .wk-st b{font:700 22px/1 var(--f-mono);color:var(--light)}
 .wk-st span{font-size:13px;color:var(--slate)}
 .wk-bts .btn{justify-self:start}
+
+/* narrated lessons (third row of #work): one wide, two tall */
+.wx-g{list-style:none;margin:clamp(48px,7vw,96px) 0 0;padding:clamp(40px,5vw,72px) 0 0;border-top:1px solid var(--hair2);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(24px,4vw,56px)}
+.wx{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(18px,2.4vw,34px);align-items:center}
+.wx-w{grid-column:1/-1;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+.wx-t{display:grid;gap:12px}
+.wx-t h3{font:700 clamp(21px,2.1vw,30px)/1.45 var(--f-disp);margin:0;text-wrap:balance}
+.wx-t p{margin:0;color:var(--slate);line-height:1.85;max-width:44ch}
+.vp-n,.vp-n video{background:#0A0E1C}
+.vp-n video{object-fit:contain}
+.wx-w .vp{aspect-ratio:16/9}
+.wx-w .vp-tg>svg{width:11cqi;height:11cqi;padding:2.9cqi 2.5cqi 2.9cqi 3.3cqi}
+.vp-tg[hidden]{display:none}
+.vp-d{position:absolute;inset-inline-end:14px;bottom:14px;padding:5px 11px;border-radius:999px;background:rgba(10,14,28,.82);color:#fff;font:500 13px/1.3 var(--f-mono)}
+.vp-n video:focus-visible{outline:2px solid var(--cyan);outline-offset:-3px}
+@media (max-width:1080px){.wx:not(.wx-w){grid-template-columns:minmax(0,1fr);align-content:start}.wx:not(.wx-w) .vp{max-width:320px;width:100%}}
+@media (max-width:760px){.wx-w{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){.wx-g{grid-template-columns:minmax(0,1fr)}.wx:not(.wx-w) .vp{max-width:300px;margin-inline:auto}}
+/* the play mark sits in the corner so the title and faces on the cover stay readable */
+.vp-n .vp-tg{place-items:end start;padding:14px;direction:ltr}
+.vp-n .vp-d{inset-inline-end:14px}
+.wx-t .btn{justify-self:start;margin-top:4px}
 /* real work images, served as files from img/ (a hidden view does not download its images) */
 .im{background-color:#fff;background-size:cover;background-position:center;background-repeat:no-repeat}
 .im-a6-1{background-image:url(img/a6-1.webp)}
@@ -1625,6 +1647,9 @@ h1,h2,h3{text-wrap:balance}
 .im-g5-312{background-image:url(img/g5-312.webp)}
 .im-g5-4{background-image:url(img/g5-4.webp)}
 .im-g5-5{background-image:url(img/g5-5.webp)}
+.im-ge-1{background-image:url(img/ge-1.webp)}
+.im-ge-5{background-image:url(img/ge-5.webp)}
+.im-ge-6{background-image:url(img/ge-6.webp)}
 .im-hm-1{background-image:url(img/hm-1.webp)}
 .im-hm-16{background-image:url(img/hm-16.webp)}
 .im-hm-17{background-image:url(img/hm-17.webp)}
@@ -1657,6 +1682,9 @@ h1,h2,h3{text-wrap:balance}
 .im-mb-79{background-image:url(img/mb-79.webp)}
 .im-mb-b{background-image:url(img/mb-b.webp)}
 .im-mb-f{background-image:url(img/mb-f.webp)}
+.im-oc-1{background-image:url(img/oc-1.webp)}
+.im-oc-5{background-image:url(img/oc-5.webp)}
+.im-oc-6{background-image:url(img/oc-6.webp)}
 .im-om-1{background-image:url(img/om-1.webp)}
 .im-om-14{background-image:url(img/om-14.webp)}
 .im-om-15{background-image:url(img/om-15.webp)}
@@ -1669,6 +1697,12 @@ h1,h2,h3{text-wrap:balance}
 .im-om-5{background-image:url(img/om-5.webp)}
 .im-om-82{background-image:url(img/om-82.webp)}
 .im-om-83{background-image:url(img/om-83.webp)}
+.im-or-1{background-image:url(img/or-1.webp)}
+.im-or-5{background-image:url(img/or-5.webp)}
+.im-or-6{background-image:url(img/or-6.webp)}
+.im-ot-1{background-image:url(img/ot-1.webp)}
+.im-ot-5{background-image:url(img/ot-5.webp)}
+.im-ot-6{background-image:url(img/ot-6.webp)}
 .im-p1-1{background-image:url(img/p1-1.webp)}
 .im-p1-134{background-image:url(img/p1-134.webp)}
 .im-p1-2{background-image:url(img/p1-2.webp)}
@@ -1736,6 +1770,9 @@ h1,h2,h3{text-wrap:balance}
 .im-sr-43{background-image:url(img/sr-43.webp)}
 .im-sr-5{background-image:url(img/sr-5.webp)}
 .im-sr-75{background-image:url(img/sr-75.webp)}
+.im-v-aqeel{background-image:url(img/v-aqeel.webp)}
+.im-v-fizo{background-image:url(img/v-fizo.webp)}
+.im-v-humam{background-image:url(img/v-humam.webp)}
 .im-v-sajjad-bts{background-image:url(img/v-sajjad-bts.webp)}
 .im-v-sajjad{background-image:url(img/v-sajjad.webp)}
 
@@ -1866,8 +1903,9 @@ h1,h2,h3{text-wrap:balance}
 .dm-v::before{left:0;background:linear-gradient(90deg,#070A15,transparent)}
 .dm-v::after{right:0;background:linear-gradient(270deg,#070A15,transparent)}
 .dm-s{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
-.dt{--w:212px;--h:300px;position:absolute;left:calc(var(--w)/-2);top:calc(var(--h)/-2);width:var(--w);height:var(--h);border-radius:6px;background-color:#1A2338;transform:rotateY(calc(var(--a)*-1deg)) translateZ(-1100px) translateY(calc(var(--y)*163px));backface-visibility:hidden;outline:1px solid rgba(242,245,250,.1);transition:outline-color .4s,filter .5s;filter:brightness(.62);-webkit-user-drag:none}
+.dt{--w:212px;--h:300px;position:absolute;left:calc(var(--w)/-2);top:calc(var(--h)/-2);width:var(--w);height:var(--h);border-radius:6px;background-color:#1A2338;transform:rotateY(calc(var(--a)*-1deg)) translateZ(-1425px) translateY(calc(var(--y)*163px));backface-visibility:hidden;outline:1px solid rgba(242,245,250,.1);transition:outline-color .4s,filter .5s;filter:brightness(.62);-webkit-user-drag:none}
 .dt.dt-r{--w:352px;--h:626px;border-radius:26px}
+.dt.dt-w{--w:800px;--h:450px;border-radius:18px}
 .dt.dt-s{--w:480px;--h:300px;border-radius:12px}
 .dt.dt-m{display:grid;place-content:center;justify-items:center;text-decoration:none;color:var(--light);background:radial-gradient(70% 90% at 50% 20%,#3A2C6E,#120F26)}
 .dt.dt-m b{font:700 56px/1.4 var(--f-disp)}.dt.dt-m em{font:600 28px/1.6 var(--f-disp);color:var(--cyan);font-style:normal}
@@ -2106,57 +2144,64 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
 
 <section class="dome" aria-labelledby="hw-t">
   <div class="wrap dm-h"><h2 id="hw-t" class="h2">شغل حقيقي، تكدر تفتحه هسه</h2><p class="lead">ملازم تتصفّحها، ريلز تشتغل، ومواقع شغّالة. هذي عيّنة من اللي سلّمناه.</p></div>
-  <div class="dm-v" aria-hidden="true"><div class="dm-s" data-start="201.7">
-<a class="dt im im-p1-1" href="#booklets" data-b="0" data-t="مجلة الفيزياء" data-s="الأول المتوسط · عصام الشمري" style="--a:6.20;--y:-1" tabindex="-1"></a>
-<a class="dt im im-p2-1" href="#booklets" data-b="1" data-t="مجلة الفيزياء" data-s="الثاني المتوسط · عصام الشمري" style="--a:6.20;--y:1" tabindex="-1"></a>
-<a class="dt im im-p3-5" href="#booklets" data-b="2" data-t="مجلة الفيزياء" data-s="الثالث المتوسط · عصام الشمري" style="--a:18.60;--y:-1" tabindex="-1"></a>
-<a class="dt im im-p3-1" href="#booklets" data-b="2" data-t="مجلة الفيزياء" data-s="الثالث المتوسط · عصام الشمري" style="--a:18.60;--y:1" tabindex="-1"></a>
-<a class="dt im im-a6-3" href="#booklets" data-b="5" data-t="شرحيات الفيزياء · الجزء الأول" data-s="السادس الإعدادي · عصام الشمري" style="--a:30.99;--y:-1" tabindex="-1"></a>
-<a class="dt im im-p4-1" href="#booklets" data-b="3" data-t="مجلة الفيزياء" data-s="الرابع العلمي · عصام الشمري" style="--a:30.99;--y:1" tabindex="-1"></a>
-<a class="dt im im-p5-1" href="#booklets" data-b="4" data-t="مجلة الفيزياء" data-s="الخامس الإعدادي، المنهج كاملًا · عصام الشمري" style="--a:43.39;--y:-1" tabindex="-1"></a>
-<a class="dt im im-sr-5" href="#booklets" data-b="13" data-t="سرّ الأحياء: الأنسجة" data-s="السادس الإعدادي · سراء الداودي" style="--a:43.39;--y:1" tabindex="-1"></a>
-<a class="dt im im-a6-1" href="#booklets" data-b="5" data-t="شرحيات الفيزياء · الجزء الأول" data-s="السادس الإعدادي · عصام الشمري" style="--a:55.79;--y:-1" tabindex="-1"></a>
-<a class="dt im im-mb-19" href="#booklets" data-b="17" data-t="تطبيقات التفاضل" data-s="السادس العلمي · محمود البارودي" style="--a:55.79;--y:1" tabindex="-1"></a>
-<a class="dt im im-e2-1" href="#booklets" data-b="6" data-t="شرحيات الفيزياء · الجزء الثاني" data-s="السادس الإعدادي، المتميزين · عصام الشمري" style="--a:68.18;--y:-1" tabindex="-1"></a>
-<a class="dt im im-hs-1" href="#booklets" data-b="7" data-t="الأطياف الذرية والليزر" data-s="الفصل الثامن · حسين الصالحي" style="--a:68.18;--y:1" tabindex="-1"></a>
-<a class="dt im im-g2-5" href="#booklets" data-b="9" data-t="Physics Magazine" data-s="الثاني المتوسط، المتميزين · عصام الشمري" style="--a:80.58;--y:-1" tabindex="-1"></a>
-<a class="dt im im-g1-1" href="#booklets" data-b="8" data-t="Physics Magazine" data-s="الأول المتوسط، المتميزين · عصام الشمري" style="--a:80.58;--y:1" tabindex="-1"></a>
-<a class="dt im im-om-5" href="#booklets" data-b="15" data-t="ملزمة الأحياء" data-s="التكوين الجنيني والوراثة · عمر مال الله" style="--a:92.98;--y:-1" tabindex="-1"></a>
-<a class="dt im im-g2-1" href="#booklets" data-b="9" data-t="Physics Magazine" data-s="الثاني المتوسط، المتميزين · عصام الشمري" style="--a:92.98;--y:1" tabindex="-1"></a>
-<a class="dt im im-g3-1" href="#booklets" data-b="10" data-t="Physics Magazine" data-s="الثالث المتوسط، المتميزين · عصام الشمري" style="--a:105.37;--y:-1" tabindex="-1"></a>
-<a class="dt im im-p5-5" href="#booklets" data-b="4" data-t="مجلة الفيزياء" data-s="الخامس الإعدادي، المنهج كاملًا · عصام الشمري" style="--a:105.37;--y:1" tabindex="-1"></a>
-<a class="dt im im-g4-1" href="#booklets" data-b="11" data-t="Physics Magazine" data-s="الرابع العلمي، المتميزين · عصام الشمري" style="--a:117.77;--y:-1" tabindex="-1"></a>
-<a class="dt im im-dr-11" href="#booklets" data-b="14" data-t="دفتر الرسومات: الأنسجة" data-s="السادس الإعدادي · سراء الداودي" style="--a:117.77;--y:1" tabindex="-1"></a>
-<a class="dt im im-g5-1" href="#booklets" data-b="12" data-t="Physics Magazine" data-s="الخامس العلمي، المنهج كاملًا · عصام الشمري" style="--a:130.17;--y:-1" tabindex="-1"></a>
-<a class="dt im im-sr-1" href="#booklets" data-b="13" data-t="سرّ الأحياء: الأنسجة" data-s="السادس الإعدادي · سراء الداودي" style="--a:130.17;--y:1" tabindex="-1"></a>
-<a class="dt im im-g4-5" href="#booklets" data-b="11" data-t="Physics Magazine" data-s="الرابع العلمي، المتميزين · عصام الشمري" style="--a:142.56;--y:-1" tabindex="-1"></a>
-<a class="dt im im-dr-1" href="#booklets" data-b="14" data-t="دفتر الرسومات: الأنسجة" data-s="السادس الإعدادي · سراء الداودي" style="--a:142.56;--y:1" tabindex="-1"></a>
-<a class="dt im im-hm-17" href="#booklets" data-b="18" data-t="القطوع المخروطية" data-s="السادس العلمي · همام الشمسي" style="--a:154.96;--y:-1" tabindex="-1"></a>
-<a class="dt im im-om-1" href="#booklets" data-b="15" data-t="ملزمة الأحياء" data-s="التكوين الجنيني والوراثة · عمر مال الله" style="--a:154.96;--y:1" tabindex="-1"></a>
-<a class="dt im im-hw-1" href="#booklets" data-b="16" data-t="دفتر واجبات الوراثة" data-s="الفصل الخامس · عمر مال الله" style="--a:167.36;--y:-1" tabindex="-1"></a>
-<a class="dt im im-p1-3" href="#booklets" data-b="0" data-t="مجلة الفيزياء" data-s="الأول المتوسط · عصام الشمري" style="--a:167.36;--y:1" tabindex="-1"></a>
-<a class="dt im im-mb-f" href="#booklets" data-b="17" data-t="تطبيقات التفاضل" data-s="السادس العلمي · محمود البارودي" style="--a:179.75;--y:-1" tabindex="-1"></a>
-<a class="dt im im-e2-35" href="#booklets" data-b="6" data-t="شرحيات الفيزياء · الجزء الثاني" data-s="السادس الإعدادي، المتميزين · عصام الشمري" style="--a:179.75;--y:1" tabindex="-1"></a>
-<a class="dt im im-hm-1" href="#booklets" data-b="18" data-t="القطوع المخروطية" data-s="السادس العلمي · همام الشمسي" style="--a:192.15;--y:-1" tabindex="-1"></a>
-<a class="dt im im-de-1" href="#booklets" data-b="19" data-t="المعادلات التفاضلية الاعتيادية" data-s="السادس العلمي · إيناس المولى" style="--a:192.15;--y:1" tabindex="-1"></a>
-<a class="dt im im-g5-5" href="#booklets" data-b="12" data-t="Physics Magazine" data-s="الخامس العلمي، المنهج كاملًا · عصام الشمري" style="--a:204.55;--y:-1" tabindex="-1"></a>
-<a class="dt im im-de-15" href="#booklets" data-b="19" data-t="المعادلات التفاضلية الاعتيادية" data-s="السادس العلمي · إيناس المولى" style="--a:204.55;--y:1" tabindex="-1"></a>
-<a class="dt dt-r im im-v-sajjad" href="#work" data-t="جمعها شنو؟" data-s="الأستاذ سجاد · شخصية كرتونية وموشن · 81 ثانية" style="--a:220.59;--y:0" tabindex="-1"></a>
-<a class="dt dt-r im im-v-sajjad-bts" href="#work" data-t="خلف كواليس ⁦«As You Like It»⁩" data-s="الأستاذ سجاد العبيدي · موشن وشخصيات كرتونية · 48 ثانية" style="--a:240.28;--y:0" tabindex="-1"></a>
-<a class="dt dt-s dt-m" href="#motion" data-t="ست ريلز بست ستايلات" data-s="نماذج حركة" style="--a:263.30;--y:-1" tabindex="-1"><b>ست ريلز</b><em>ست ستايلات</em></a>
-<a class="dt dt-s im im-s-aql" href="#sites" data-t="عقل ضد عقل" data-s="aql-iq.onrender.com" style="--a:263.30;--y:1" tabindex="-1"></a>
-<a class="dt dt-s im im-s-run" href="#sites" data-t="Esam Run" data-s="esam-run.onrender.com" style="--a:289.66;--y:-1" tabindex="-1"></a>
-<a class="dt dt-s im im-s-esam" href="#sites" data-t="موقع الأستاذ عصام الشمري" data-s="esam-alshammari.onrender.com" style="--a:289.66;--y:1" tabindex="-1"></a>
-<a class="dt dt-s im im-s-kept" href="#sites" data-t="Kept" data-s="kept-b2tk.onrender.com" style="--a:316.01;--y:-1" tabindex="-1"></a>
-<a class="dt dt-s im im-s-lab" href="#sites" data-t="مختبر ظاهرة الفيزياء التفاعلي ثلاثي الأبعاد" data-s="esam-lab.onrender.com" style="--a:316.01;--y:1" tabindex="-1"></a>
-<a class="dt dt-s im im-s-qexam" href="#sites" data-t="Q EXAM" data-s="exam-builder-0i6k.onrender.com" style="--a:342.37;--y:-1" tabindex="-1"></a>
-<a class="dt dt-s im im-s-astro" href="#sites" data-t="مكتبة استرو" data-s="قريبًا" style="--a:342.37;--y:1" tabindex="-1"></a>
+  <div class="dm-v" aria-hidden="true"><div class="dm-s" data-start="172.8">
+<a class="dt im im-p1-1" href="#booklets" data-b="0" data-t="مجلة الفيزياء" data-s="الأول المتوسط · عصام الشمري" style="--a:4.78;--y:-1" tabindex="-1"></a>
+<a class="dt im im-p2-1" href="#booklets" data-b="1" data-t="مجلة الفيزياء" data-s="الثاني المتوسط · عصام الشمري" style="--a:4.78;--y:1" tabindex="-1"></a>
+<a class="dt im im-p3-5" href="#booklets" data-b="2" data-t="مجلة الفيزياء" data-s="الثالث المتوسط · عصام الشمري" style="--a:14.35;--y:-1" tabindex="-1"></a>
+<a class="dt im im-p3-1" href="#booklets" data-b="2" data-t="مجلة الفيزياء" data-s="الثالث المتوسط · عصام الشمري" style="--a:14.35;--y:1" tabindex="-1"></a>
+<a class="dt im im-a6-3" href="#booklets" data-b="5" data-t="شرحيات الفيزياء · الجزء الأول" data-s="السادس الإعدادي · عصام الشمري" style="--a:23.92;--y:-1" tabindex="-1"></a>
+<a class="dt im im-p4-1" href="#booklets" data-b="3" data-t="مجلة الفيزياء" data-s="الرابع العلمي · عصام الشمري" style="--a:23.92;--y:1" tabindex="-1"></a>
+<a class="dt im im-p5-1" href="#booklets" data-b="4" data-t="مجلة الفيزياء" data-s="الخامس الإعدادي، المنهج كاملًا · عصام الشمري" style="--a:33.49;--y:-1" tabindex="-1"></a>
+<a class="dt im im-sr-5" href="#booklets" data-b="13" data-t="سرّ الأحياء: الأنسجة" data-s="السادس الإعدادي · سراء الداودي" style="--a:33.49;--y:1" tabindex="-1"></a>
+<a class="dt im im-a6-1" href="#booklets" data-b="5" data-t="شرحيات الفيزياء · الجزء الأول" data-s="السادس الإعدادي · عصام الشمري" style="--a:43.06;--y:-1" tabindex="-1"></a>
+<a class="dt im im-mb-19" href="#booklets" data-b="20" data-t="تطبيقات التفاضل" data-s="السادس العلمي · محمود البارودي" style="--a:43.06;--y:1" tabindex="-1"></a>
+<a class="dt im im-e2-1" href="#booklets" data-b="6" data-t="شرحيات الفيزياء · الجزء الثاني" data-s="السادس الإعدادي، المتميزين · عصام الشمري" style="--a:52.63;--y:-1" tabindex="-1"></a>
+<a class="dt im im-hs-1" href="#booklets" data-b="7" data-t="الأطياف الذرية والليزر" data-s="الفصل الثامن · حسين الصالحي" style="--a:52.63;--y:1" tabindex="-1"></a>
+<a class="dt im im-g2-5" href="#booklets" data-b="9" data-t="Physics Magazine" data-s="الثاني المتوسط، المتميزين · عصام الشمري" style="--a:62.20;--y:-1" tabindex="-1"></a>
+<a class="dt im im-g1-1" href="#booklets" data-b="8" data-t="Physics Magazine" data-s="الأول المتوسط، المتميزين · عصام الشمري" style="--a:62.20;--y:1" tabindex="-1"></a>
+<a class="dt im im-om-5" href="#booklets" data-b="15" data-t="ملزمة الأحياء" data-s="التكوين الجنيني والوراثة · عمر مال الله" style="--a:71.77;--y:-1" tabindex="-1"></a>
+<a class="dt im im-g2-1" href="#booklets" data-b="9" data-t="Physics Magazine" data-s="الثاني المتوسط، المتميزين · عصام الشمري" style="--a:71.77;--y:1" tabindex="-1"></a>
+<a class="dt im im-g3-1" href="#booklets" data-b="10" data-t="Physics Magazine" data-s="الثالث المتوسط، المتميزين · عصام الشمري" style="--a:81.34;--y:-1" tabindex="-1"></a>
+<a class="dt im im-p5-5" href="#booklets" data-b="4" data-t="مجلة الفيزياء" data-s="الخامس الإعدادي، المنهج كاملًا · عصام الشمري" style="--a:81.34;--y:1" tabindex="-1"></a>
+<a class="dt im im-g4-1" href="#booklets" data-b="11" data-t="Physics Magazine" data-s="الرابع العلمي، المتميزين · عصام الشمري" style="--a:90.91;--y:-1" tabindex="-1"></a>
+<a class="dt im im-dr-11" href="#booklets" data-b="14" data-t="دفتر الرسومات: الأنسجة" data-s="السادس الإعدادي · سراء الداودي" style="--a:90.91;--y:1" tabindex="-1"></a>
+<a class="dt im im-g5-1" href="#booklets" data-b="12" data-t="Physics Magazine" data-s="الخامس العلمي، المنهج كاملًا · عصام الشمري" style="--a:100.48;--y:-1" tabindex="-1"></a>
+<a class="dt im im-sr-1" href="#booklets" data-b="13" data-t="سرّ الأحياء: الأنسجة" data-s="السادس الإعدادي · سراء الداودي" style="--a:100.48;--y:1" tabindex="-1"></a>
+<a class="dt im im-g4-5" href="#booklets" data-b="11" data-t="Physics Magazine" data-s="الرابع العلمي، المتميزين · عصام الشمري" style="--a:110.05;--y:-1" tabindex="-1"></a>
+<a class="dt im im-dr-1" href="#booklets" data-b="14" data-t="دفتر الرسومات: الأنسجة" data-s="السادس الإعدادي · سراء الداودي" style="--a:110.05;--y:1" tabindex="-1"></a>
+<a class="dt im im-hm-17" href="#booklets" data-b="21" data-t="القطوع المخروطية" data-s="السادس العلمي · همام الشمسي" style="--a:119.62;--y:-1" tabindex="-1"></a>
+<a class="dt im im-om-1" href="#booklets" data-b="15" data-t="ملزمة الأحياء" data-s="التكوين الجنيني والوراثة · عمر مال الله" style="--a:119.62;--y:1" tabindex="-1"></a>
+<a class="dt im im-hw-1" href="#booklets" data-b="16" data-t="دفتر واجبات الوراثة" data-s="الفصل الخامس · عمر مال الله" style="--a:129.19;--y:-1" tabindex="-1"></a>
+<a class="dt im im-p1-3" href="#booklets" data-b="0" data-t="مجلة الفيزياء" data-s="الأول المتوسط · عصام الشمري" style="--a:129.19;--y:1" tabindex="-1"></a>
+<a class="dt im im-oc-1" href="#booklets" data-b="17" data-t="ملزمة الأحياء: الخلية" data-s="الفصل الأول · عمر مال الله · عيّنة تصميم" style="--a:138.76;--y:-1" tabindex="-1"></a>
+<a class="dt im im-e2-35" href="#booklets" data-b="6" data-t="شرحيات الفيزياء · الجزء الثاني" data-s="السادس الإعدادي، المتميزين · عصام الشمري" style="--a:138.76;--y:1" tabindex="-1"></a>
+<a class="dt im im-ot-1" href="#booklets" data-b="18" data-t="ملزمة الأحياء: الأنسجة" data-s="الفصل الثاني · عمر مال الله · عيّنة تصميم" style="--a:148.33;--y:-1" tabindex="-1"></a>
+<a class="dt im im-or-1" href="#booklets" data-b="19" data-t="ملزمة الأحياء: التكاثر" data-s="الفصل الثالث · عمر مال الله" style="--a:148.33;--y:1" tabindex="-1"></a>
+<a class="dt im im-g5-5" href="#booklets" data-b="12" data-t="Physics Magazine" data-s="الخامس العلمي، المنهج كاملًا · عصام الشمري" style="--a:157.90;--y:-1" tabindex="-1"></a>
+<a class="dt im im-mb-f" href="#booklets" data-b="20" data-t="تطبيقات التفاضل" data-s="السادس العلمي · محمود البارودي" style="--a:157.90;--y:1" tabindex="-1"></a>
+<a class="dt im im-de-15" href="#booklets" data-b="22" data-t="المعادلات التفاضلية الاعتيادية" data-s="السادس العلمي · إيناس المولى" style="--a:167.46;--y:-1" tabindex="-1"></a>
+<a class="dt im im-hm-1" href="#booklets" data-b="21" data-t="القطوع المخروطية" data-s="السادس العلمي · همام الشمسي" style="--a:167.46;--y:1" tabindex="-1"></a>
+<a class="dt im im-de-1" href="#booklets" data-b="22" data-t="المعادلات التفاضلية الاعتيادية" data-s="السادس العلمي · إيناس المولى" style="--a:177.03;--y:-1" tabindex="-1"></a>
+<a class="dt im im-ge-1" href="#booklets" data-b="23" data-t="اللغة الألمانية A1.1" data-s="المستوى الأول · زينب علي" style="--a:177.03;--y:1" tabindex="-1"></a>
+<a class="dt dt-r im im-v-sajjad" href="#work" data-t="جمعها شنو؟" data-s="الأستاذ سجاد · شخصية كرتونية وموشن · 81 ثانية" style="--a:189.42;--y:0" tabindex="-1"></a>
+<a class="dt dt-r im im-v-sajjad-bts" href="#work" data-t="خلف كواليس ⁦«As You Like It»⁩" data-s="الأستاذ سجاد العبيدي · موشن وشخصيات كرتونية · 48 ثانية" style="--a:204.62;--y:0" tabindex="-1"></a>
+<a class="dt dt-r im im-v-humam" href="#work" data-t="الدرج ينزلق، وراسه شگد سرعته؟" data-s="الأستاذ همام · رياضيات · 4:06" style="--a:219.81;--y:0" tabindex="-1"></a>
+<a class="dt dt-r im im-v-aqeel" href="#work" data-t="«العرّاب»: التحذير والإغراء" data-s="الأستاذ عقيل الزبيدي · اللغة العربية · 2:15" style="--a:235.01;--y:0" tabindex="-1"></a>
+<a class="dt dt-w im im-v-fizo" href="#work" data-t="«فيزو» يشرح الامتصاص الانتقائي" data-s="شخصية كرتونية · فيزياء · 2:02" style="--a:259.22;--y:0" tabindex="-1"></a>
+<a class="dt dt-s dt-m" href="#motion" data-t="ست ريلز بست ستايلات" data-s="نماذج حركة" style="--a:286.00;--y:-1" tabindex="-1"><b>ست ريلز</b><em>ست ستايلات</em></a>
+<a class="dt dt-s im im-s-aql" href="#sites" data-t="عقل ضد عقل" data-s="aql-iq.onrender.com" style="--a:286.00;--y:1" tabindex="-1"></a>
+<a class="dt dt-s im im-s-run" href="#sites" data-t="Esam Run" data-s="esam-run.onrender.com" style="--a:306.34;--y:-1" tabindex="-1"></a>
+<a class="dt dt-s im im-s-esam" href="#sites" data-t="موقع الأستاذ عصام الشمري" data-s="esam-alshammari.onrender.com" style="--a:306.34;--y:1" tabindex="-1"></a>
+<a class="dt dt-s im im-s-kept" href="#sites" data-t="Kept" data-s="kept-b2tk.onrender.com" style="--a:326.69;--y:-1" tabindex="-1"></a>
+<a class="dt dt-s im im-s-lab" href="#sites" data-t="مختبر ظاهرة الفيزياء التفاعلي ثلاثي الأبعاد" data-s="esam-lab.onrender.com" style="--a:326.69;--y:1" tabindex="-1"></a>
+<a class="dt dt-s im im-s-qexam" href="#sites" data-t="Q EXAM" data-s="exam-builder-0i6k.onrender.com" style="--a:347.03;--y:-1" tabindex="-1"></a>
+<a class="dt dt-s im im-s-astro" href="#sites" data-t="مكتبة استرو" data-s="قريبًا" style="--a:347.03;--y:1" tabindex="-1"></a>
   </div><span class="dm-x"></span></div>
   <p class="dm-cap" aria-hidden="true"><b></b><span></span></p>
   <div class="wrap"><ul class="dm-c">
-    <li><a class="dc" href="#booklets" data-go="105.4"><small>تصميم الملازم</small><b>ملازم تتصفّحها صفحة صفحة</b><span>20 ملزمة فيزياء (عربي وإنكليزي) وأحياء ورياضيات، بصفحاتها الحقيقية.</span></a></li>
-    <li><a class="dc" href="#work" data-go="230.4"><small>المحتوى والريلز</small><b>ريل كرتوني للأستاذ سجاد</b><span>شخصية متحركة وموشن، ويّا مراجعات يوتيوب للأستاذ عصام.</span></a></li>
-    <li><a class="dc" href="#sites" data-go="302.8"><small>الحلول الرقمية</small><b>6 مواقع ومنصات شغّالة</b><span>ألعاب، مختبر تفاعلي، موقع أستاذ، منصة امتحانات، وتطبيق دراسة.</span></a></li>
+    <li><a class="dc" href="#booklets" data-go="90.9"><small>تصميم الملازم</small><b>ملازم تتصفّحها صفحة صفحة</b><span>24 ملزمة فيزياء (عربي وإنكليزي) وأحياء ورياضيات وألماني، بصفحاتها الحقيقية.</span></a></li>
+    <li><a class="dc" href="#work" data-go="228.8"><small>المحتوى والريلز</small><b>ريلز وشروحات كرتونية</b><span>شخصيات متحركة: سجاد وهمام وعقيل وفيزو، ويّا مراجعات يوتيوب للأستاذ عصام.</span></a></li>
+    <li><a class="dc" href="#sites" data-go="316.5"><small>الحلول الرقمية</small><b>6 مواقع ومنصات شغّالة</b><span>ألعاب، مختبر تفاعلي، موقع أستاذ، منصة امتحانات، وتطبيق دراسة.</span></a></li>
   </ul></div>
 </section>
 
@@ -2590,7 +2635,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
   <div class="wrap">
     <h2 id="fb-t" class="sr">تصفّح ملازم حقيقية من تصميمنا</h2>
     <div class="fb" id="fb">
-      <div class="fb-cats" role="group" aria-label="المادة"><button class="fb-cat" type="button" data-c="all" aria-pressed="false">الكل<i>20</i></button><button class="fb-cat" type="button" data-c="phys" aria-pressed="true">فيزياء<i>8</i></button><button class="fb-cat" type="button" data-c="phen" aria-pressed="false">فيزياء إنكليزي<i>5</i></button><button class="fb-cat" type="button" data-c="bio" aria-pressed="false">أحياء<i>4</i></button><button class="fb-cat" type="button" data-c="math" aria-pressed="false">رياضيات<i>3</i></button></div>
+      <div class="fb-cats" role="group" aria-label="المادة"><button class="fb-cat" type="button" data-c="all" aria-pressed="false">الكل<i>24</i></button><button class="fb-cat" type="button" data-c="phys" aria-pressed="true">فيزياء<i>8</i></button><button class="fb-cat" type="button" data-c="phen" aria-pressed="false">فيزياء إنكليزي<i>5</i></button><button class="fb-cat" type="button" data-c="bio" aria-pressed="false">أحياء<i>7</i></button><button class="fb-cat" type="button" data-c="math" aria-pressed="false">رياضيات<i>3</i></button><button class="fb-cat" type="button" data-c="ger" aria-pressed="false">ألماني<i>1</i></button></div>
       <div class="fb-tabs" role="group" aria-label="اختار الملزمة">
         <button class="fb-tab" type="button" data-b="0" data-c="phys" aria-pressed="true"><span class="fb-tc im im-p1-1" aria-hidden="true"></span><span><b>مجلة الفيزياء</b><small>الأول المتوسط · عصام الشمري</small></span></button>
         <button class="fb-tab" type="button" data-b="1" data-c="phys" aria-pressed="false"><span class="fb-tc im im-p2-1" aria-hidden="true"></span><span><b>مجلة الفيزياء</b><small>الثاني المتوسط · عصام الشمري</small></span></button>
@@ -2609,11 +2654,15 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
         <button class="fb-tab" type="button" data-b="14" data-c="bio" aria-pressed="false" hidden><span class="fb-tc im im-dr-1" aria-hidden="true"></span><span><b>دفتر الرسومات: الأنسجة</b><small>السادس الإعدادي · سراء الداودي</small></span></button>
         <button class="fb-tab" type="button" data-b="15" data-c="bio" aria-pressed="false" hidden><span class="fb-tc im im-om-1" aria-hidden="true"></span><span><b>ملزمة الأحياء</b><small>التكوين الجنيني والوراثة · عمر مال الله</small></span></button>
         <button class="fb-tab" type="button" data-b="16" data-c="bio" aria-pressed="false" hidden><span class="fb-tc im im-hw-1" aria-hidden="true"></span><span><b>دفتر واجبات الوراثة</b><small>الفصل الخامس · عمر مال الله</small></span></button>
-        <button class="fb-tab" type="button" data-b="17" data-c="math" aria-pressed="false" hidden><span class="fb-tc im im-mb-f" aria-hidden="true"></span><span><b>تطبيقات التفاضل</b><small>السادس العلمي · محمود البارودي</small></span></button>
-        <button class="fb-tab" type="button" data-b="18" data-c="math" aria-pressed="false" hidden><span class="fb-tc im im-hm-1" aria-hidden="true"></span><span><b>القطوع المخروطية</b><small>السادس العلمي · همام الشمسي</small></span></button>
-        <button class="fb-tab" type="button" data-b="19" data-c="math" aria-pressed="false" hidden><span class="fb-tc im im-de-1" aria-hidden="true"></span><span><b>المعادلات التفاضلية الاعتيادية</b><small>السادس العلمي · إيناس المولى</small></span></button>
+        <button class="fb-tab" type="button" data-b="17" data-c="bio" aria-pressed="false" hidden><span class="fb-tc im im-oc-1" aria-hidden="true"></span><span><b>ملزمة الأحياء: الخلية</b><small>الفصل الأول · عمر مال الله · عيّنة تصميم</small></span></button>
+        <button class="fb-tab" type="button" data-b="18" data-c="bio" aria-pressed="false" hidden><span class="fb-tc im im-ot-1" aria-hidden="true"></span><span><b>ملزمة الأحياء: الأنسجة</b><small>الفصل الثاني · عمر مال الله · عيّنة تصميم</small></span></button>
+        <button class="fb-tab" type="button" data-b="19" data-c="bio" aria-pressed="false" hidden><span class="fb-tc im im-or-1" aria-hidden="true"></span><span><b>ملزمة الأحياء: التكاثر</b><small>الفصل الثالث · عمر مال الله</small></span></button>
+        <button class="fb-tab" type="button" data-b="20" data-c="math" aria-pressed="false" hidden><span class="fb-tc im im-mb-f" aria-hidden="true"></span><span><b>تطبيقات التفاضل</b><small>السادس العلمي · محمود البارودي</small></span></button>
+        <button class="fb-tab" type="button" data-b="21" data-c="math" aria-pressed="false" hidden><span class="fb-tc im im-hm-1" aria-hidden="true"></span><span><b>القطوع المخروطية</b><small>السادس العلمي · همام الشمسي</small></span></button>
+        <button class="fb-tab" type="button" data-b="22" data-c="math" aria-pressed="false" hidden><span class="fb-tc im im-de-1" aria-hidden="true"></span><span><b>المعادلات التفاضلية الاعتيادية</b><small>السادس العلمي · إيناس المولى</small></span></button>
+        <button class="fb-tab" type="button" data-b="23" data-c="ger" aria-pressed="false" hidden><span class="fb-tc im im-ge-1" aria-hidden="true"></span><span><b>اللغة الألمانية A1.1</b><small>المستوى الأول · زينب علي</small></span></button>
       </div>
-      <script type="application/json" id="fb-data">[{"p":["p1-1","p1-2","p1-3","p1-4","p1-5","p1-134"],"n":[1,2,3,4,5,134],"t":134},{"p":["p2-1","p2-2","p2-3","p2-4","p2-5","p2-14","p2-15","p2-20","p2-21","p2-158"],"n":[1,2,3,4,5,14,15,20,21,158],"t":158},{"p":["p3-1","p3-2","p3-3","p3-4","p3-5","p3-16","p3-17","p3-28","p3-29","p3-44","p3-45","p3-175"],"n":[1,2,3,4,5,16,17,28,29,44,45,175],"t":175},{"p":["p4-1","p4-2","p4-3","p4-4","p4-5","p4-14","p4-15","p4-20","p4-21","p4-170"],"n":[1,2,3,4,5,14,15,20,21,170],"t":170},{"p":["p5-1","p5-2","p5-3","p5-4","p5-5","p5-14","p5-15","p5-20","p5-21","p5-280"],"n":[1,2,3,4,5,14,15,20,21,280],"t":280},{"p":["a6-1","a6-2","a6-3","a6-45","a6-46","a6-147"],"n":[1,2,3,45,46,147],"t":147},{"p":["e2-1","e2-2","e2-3","e2-34","e2-35","e2-76","e2-77","e2-104","e2-105","e2-149","e2-150","e2-209"],"n":[1,2,3,34,35,76,77,104,105,149,150,209],"t":209},{"p":["hs-1","hs-2","hs-3","hs-14","hs-15","hs-18","hs-19","hs-58"],"n":[1,2,3,14,15,18,19,58],"t":63},{"p":["g1-1","g1-2","g1-3","g1-4","g1-5","g1-14","g1-15","g1-20","g1-21","g1-126"],"n":[1,2,3,4,5,14,15,20,21,126],"t":126,"d":"ltr"},{"p":["g2-1","g2-2","g2-3","g2-4","g2-5","g2-14","g2-15","g2-20","g2-21","g2-152"],"n":[1,2,3,4,5,14,15,20,21,152],"t":152,"d":"ltr"},{"p":["g3-1","g3-2","g3-3","g3-4","g3-5","g3-14","g3-15","g3-20","g3-21","g3-183"],"n":[1,2,3,4,5,14,15,20,21,183],"t":183,"d":"ltr"},{"p":["g4-1","g4-2","g4-3","g4-4","g4-5","g4-14","g4-15","g4-20","g4-21","g4-182"],"n":[1,2,3,4,5,14,15,20,21,182],"t":182,"d":"ltr"},{"p":["g5-1","g5-2","g5-3","g5-4","g5-5","g5-14","g5-15","g5-20","g5-21","g5-312"],"n":[1,2,3,4,5,14,15,20,21,312],"t":312,"d":"ltr"},{"p":["sr-1","sr-2","sr-3","sr-4","sr-5","sr-10","sr-11","sr-20","sr-21","sr-42","sr-43","sr-75"],"n":[1,2,3,4,5,10,11,20,21,42,43,75],"t":75},{"p":["dr-1","dr-2","dr-3","dr-10","dr-11","dr-22","dr-23","dr-41"],"n":[1,2,3,10,11,22,23,41],"t":41},{"p":["om-1","om-2","om-3","om-4","om-5","om-14","om-15","om-48","om-49","om-82","om-83","om-162"],"n":[1,2,3,4,5,14,15,48,49,82,83,162],"t":162},{"p":["hw-1","hw-2","hw-3","hw-12","hw-13","hw-29"],"n":[1,2,3,12,13,29],"t":29},{"p":["mb-f","mb-2","mb-3","mb-18","mb-19","mb-78","mb-79","mb-100","mb-101","mb-b"],"n":[1,2,3,18,19,78,79,100,101,109],"t":109},{"p":["hm-1","hm-2","hm-3","hm-16","hm-17","hm-50","hm-51","hm-98"],"n":[1,2,3,16,17,50,51,98],"t":98},{"p":["de-1","de-2","de-3","de-14","de-15","de-20","de-21","de-34"],"n":[1,2,3,14,15,20,21,34],"t":34}]</script>
+      <script type="application/json" id="fb-data">[{"p":["p1-1","p1-2","p1-3","p1-4","p1-5","p1-134"],"n":[1,2,3,4,5,134],"t":134},{"p":["p2-1","p2-2","p2-3","p2-4","p2-5","p2-14","p2-15","p2-20","p2-21","p2-158"],"n":[1,2,3,4,5,14,15,20,21,158],"t":158},{"p":["p3-1","p3-2","p3-3","p3-4","p3-5","p3-16","p3-17","p3-28","p3-29","p3-44","p3-45","p3-175"],"n":[1,2,3,4,5,16,17,28,29,44,45,175],"t":175},{"p":["p4-1","p4-2","p4-3","p4-4","p4-5","p4-14","p4-15","p4-20","p4-21","p4-170"],"n":[1,2,3,4,5,14,15,20,21,170],"t":170},{"p":["p5-1","p5-2","p5-3","p5-4","p5-5","p5-14","p5-15","p5-20","p5-21","p5-280"],"n":[1,2,3,4,5,14,15,20,21,280],"t":280},{"p":["a6-1","a6-2","a6-3","a6-45","a6-46","a6-147"],"n":[1,2,3,45,46,147],"t":147},{"p":["e2-1","e2-2","e2-3","e2-34","e2-35","e2-76","e2-77","e2-104","e2-105","e2-149","e2-150","e2-209"],"n":[1,2,3,34,35,76,77,104,105,149,150,209],"t":209},{"p":["hs-1","hs-2","hs-3","hs-14","hs-15","hs-18","hs-19","hs-58"],"n":[1,2,3,14,15,18,19,58],"t":63},{"p":["g1-1","g1-2","g1-3","g1-4","g1-5","g1-14","g1-15","g1-20","g1-21","g1-126"],"n":[1,2,3,4,5,14,15,20,21,126],"t":126,"d":"ltr"},{"p":["g2-1","g2-2","g2-3","g2-4","g2-5","g2-14","g2-15","g2-20","g2-21","g2-152"],"n":[1,2,3,4,5,14,15,20,21,152],"t":152,"d":"ltr"},{"p":["g3-1","g3-2","g3-3","g3-4","g3-5","g3-14","g3-15","g3-20","g3-21","g3-183"],"n":[1,2,3,4,5,14,15,20,21,183],"t":183,"d":"ltr"},{"p":["g4-1","g4-2","g4-3","g4-4","g4-5","g4-14","g4-15","g4-20","g4-21","g4-182"],"n":[1,2,3,4,5,14,15,20,21,182],"t":182,"d":"ltr"},{"p":["g5-1","g5-2","g5-3","g5-4","g5-5","g5-14","g5-15","g5-20","g5-21","g5-312"],"n":[1,2,3,4,5,14,15,20,21,312],"t":312,"d":"ltr"},{"p":["sr-1","sr-2","sr-3","sr-4","sr-5","sr-10","sr-11","sr-20","sr-21","sr-42","sr-43","sr-75"],"n":[1,2,3,4,5,10,11,20,21,42,43,75],"t":75},{"p":["dr-1","dr-2","dr-3","dr-10","dr-11","dr-22","dr-23","dr-41"],"n":[1,2,3,10,11,22,23,41],"t":41},{"p":["om-1","om-2","om-3","om-4","om-5","om-14","om-15","om-48","om-49","om-82","om-83","om-162"],"n":[1,2,3,4,5,14,15,48,49,82,83,162],"t":162},{"p":["hw-1","hw-2","hw-3","hw-12","hw-13","hw-29"],"n":[1,2,3,12,13,29],"t":29},{"p":["oc-1","oc-5","oc-6"],"n":[1,5,6],"s":2},{"p":["ot-1","ot-5","ot-6"],"n":[1,5,6],"s":2},{"p":["or-1","or-5","or-6"],"n":[1,5,6],"t":91,"s":1},{"p":["mb-f","mb-2","mb-3","mb-18","mb-19","mb-78","mb-79","mb-100","mb-101","mb-b"],"n":[1,2,3,18,19,78,79,100,101,109],"t":109},{"p":["hm-1","hm-2","hm-3","hm-16","hm-17","hm-50","hm-51","hm-98"],"n":[1,2,3,16,17,50,51,98],"t":98},{"p":["de-1","de-2","de-3","de-14","de-15","de-20","de-21","de-34"],"n":[1,2,3,14,15,20,21,34],"t":34},{"p":["ge-1","ge-5","ge-6"],"n":[1,5,6],"t":95,"s":1}]</script>
       <div class="fb-stage" tabindex="0" role="group" aria-roledescription="ملزمة تتصفّح" aria-label="الملزمة: اسحب الصفحة أو استعمل الأسهم" data-state="front">
         <div class="fb-book"></div>
         <span class="fb-sh" aria-hidden="true"></span>
@@ -2625,7 +2674,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
         <div class="fb-strip" role="group" aria-label="انتقل لصفحة"></div>
         <p class="fb-count" aria-live="polite"></p>
       </div>
-      <p class="note">صفحات حقيقية من 20 ملزمة صمّمناها وأخرجناها لمدرّسي الفيزياء والأحياء والرياضيات.</p>
+      <p class="note">صفحات حقيقية من 24 ملزمة صمّمناها وأخرجناها لمدرّسي الفيزياء والأحياء والرياضيات والألماني.</p>
     </div>
   </div>
 </section>
@@ -2692,7 +2741,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
   <div class="wrap">
     <div class="rv-hd">
       <h2 id="wk-t" class="h2">من شغلنا الحقيقي.</h2>
-      <p>ريل كرتوني للأستاذ سجاد بشخصيته المتحركة، ومراجعات الأستاذ عصام الشمري المنشورة على يوتيوب.</p>
+      <p>ريلز وشروحات كرتونية بالإنكليزي والفيزياء والرياضيات والعربي، ومراجعات الأستاذ عصام الشمري المنشورة على يوتيوب.</p>
     </div>
     <div class="wk-g">
       <figure class="wk-v">
@@ -2731,6 +2780,41 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
         <a class="btn btn-g btn-sm" href="https://www.instagram.com/reel/DhGT1nXgI5V/" target="_blank" rel="noopener">شوف الريل على إنستغرام</a>
       </div>
     </div>
+    <ul class="wx-g" aria-label="شروحات كرتونية بالصوت">
+        <li class="wx wx-w">
+          <div class="vp vp-n" data-state="idle">
+            <video src="media/fizo-selective-absorption.mp4" poster="img/v-fizo.webp" playsinline preload="none" aria-label="فيزو: الامتصاص الانتقائي"></video>
+            <button class="vp-tg" type="button" aria-label="شغّل الفيديو بالصوت: فيزو: الامتصاص الانتقائي، 2:02"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span class="vp-d" dir="ltr">2:02</span></button>
+          </div>
+          <div class="wx-t">
+            <span class="wk-k">فيزياء</span>
+            <h3>«فيزو» يشرح الامتصاص الانتقائي</h3>
+            <p>شخصية كرتونية تشرح شلون يصير الضوء مستقطب، من بلورة التورمالين لألواح البولارويد.</p><a class="btn btn-g btn-sm" href="https://www.instagram.com/reel/DgnxsToIEJ1/" target="_blank" rel="noopener">فيديو ثاني لفيزو على إنستغرام</a>
+          </div>
+        </li>
+        <li class="wx">
+          <div class="vp vp-n" data-state="idle">
+            <video src="media/humam-ladder.mp4" poster="img/v-humam.webp" playsinline preload="none" aria-label="الأستاذ همام: مسألة الدرج"></video>
+            <button class="vp-tg" type="button" aria-label="شغّل الفيديو بالصوت: الأستاذ همام: مسألة الدرج، 4:06"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span class="vp-d" dir="ltr">4:06</span></button>
+          </div>
+          <div class="wx-t">
+            <span class="wk-k">رياضيات</span>
+            <h3>الدرج ينزلق، وراسه شگد سرعته؟</h3>
+            <p>مسألة على المعدّلات المرتبطة بالزمن: تبدي بموقف كرتوني للأستاذ همام، وتنحل خطوة بخطوة.</p>
+          </div>
+        </li>
+        <li class="wx">
+          <div class="vp vp-n" data-state="idle">
+            <video src="media/aqeel-godfather.mp4" poster="img/v-aqeel.webp" playsinline preload="none" aria-label="الأستاذ عقيل الزبيدي: التحذير والإغراء"></video>
+            <button class="vp-tg" type="button" aria-label="شغّل الفيديو بالصوت: الأستاذ عقيل الزبيدي: التحذير والإغراء، 2:15"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span class="vp-d" dir="ltr">2:15</span></button>
+          </div>
+          <div class="wx-t">
+            <span class="wk-k">اللغة العربية</span>
+            <h3>«العرّاب»: التحذير والإغراء</h3>
+            <p>الأستاذ عقيل الزبيدي يشرح الأسلوبين من مكتب العرّاب، ويختم بسؤال وزاري.</p>
+          </div>
+        </li>
+    </ul>
   </div>
 </section>
 <section class="svc-body rvx" id="motion" aria-labelledby="rv-t">
@@ -2913,7 +2997,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
     </article>
   </div>
 </section>
-<section class="svc-body rv-go" aria-label="من شغلنا"><div class="wrap"><ul class="wt-g wt-2"><li><a class="wt" href="#work"><span class="wt-v wt-rl" aria-hidden="true"><i class="im im-v-sajjad"></i></span><span class="wt-t"><small>من شغلنا</small><b>ريل كرتوني للأستاذ سجاد</b><span>شخصية متحركة وموشن، ويّا مراجعات يوتيوب للأستاذ عصام.</span><span class="wt-go">شوف الشغل<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></a></li><li><a class="wt" href="#motion"><span class="wt-v wt-mo" aria-hidden="true"><b>ست ريلز</b><em>ست ستايلات</em></span><span class="wt-t"><small>نماذج حركة</small><b>ست ريلز بست ستايلات</b><span>طباشير، دفتر، كلمات متحركة، مدار، قصاصات ورق، ومخطط هندسي.</span><span class="wt-go">شوف الشغل<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></a></li></ul></div></section>
+<section class="svc-body rv-go" aria-label="من شغلنا"><div class="wrap"><ul class="wt-g wt-2"><li><a class="wt" href="#work"><span class="wt-v wt-rl" aria-hidden="true"><i class="im im-v-sajjad"></i></span><span class="wt-t"><small>من شغلنا</small><b>ريلز وشروحات كرتونية</b><span>شخصيات متحركة: سجاد وهمام وعقيل وفيزو، ويّا مراجعات يوتيوب للأستاذ عصام.</span><span class="wt-go">شوف الشغل<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></a></li><li><a class="wt" href="#motion"><span class="wt-v wt-mo" aria-hidden="true"><b>ست ريلز</b><em>ست ستايلات</em></span><span class="wt-t"><small>نماذج حركة</small><b>ست ريلز بست ستايلات</b><span>طباشير، دفتر، كلمات متحركة، مدار، قصاصات ورق، ومخطط هندسي.</span><span class="wt-go">شوف الشغل<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></a></li></ul></div></section>
 <nav class="nx" aria-label="التنقّل بين الخدمات">
   <div class="wrap nx-in">
     <a class="nx-next" href="#photo"><span class="k">الخدمة الجاية <span class="mono">05</span></span><b>تصوير المنتجات</b><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
@@ -3845,7 +3929,7 @@ const FB=FBD?JSON.parse(FBD.textContent):[];
 const fbx=$('#fb');
 if(fbx){
   const book=$('.fb-book',fbx),stage=$('.fb-stage',fbx),strip=$('.fb-strip',fbx),cnt=$('.fb-count',fbx),tabs=$$('.fb-tab',fbx),prv=$('.fb-prev',fbx),nxt=$('.fb-next',fbx);
-  let B=0,cur=0,L=0,leaves=[],drag=null,peeked=false,LTR=false;
+  let B=0,cur=0,L=0,M=0,leaves=[],drag=null,peeked=false,LTR=false;
   const DUR=900;
   const tf=(i,a)=>'rotateY('+a.toFixed(2)+'deg) translateZ('+((L-i)*.7).toFixed(2)+'px)';
   const put=(i,a,ms,delay)=>{const lf=leaves[i];lf.style.transition=ms?'transform '+ms+'ms cubic-bezier(.45,.05,.2,1) '+(delay||0)+'ms':'none';lf.style.transform=tf(i,a);};
@@ -3854,13 +3938,14 @@ if(fbx){
   const ui=()=>{
     const ths=$$('.fb-th',strip),b=FB[B];
     ths.forEach((t,k)=>t.setAttribute('aria-current',String(k===cur)));
-    cnt.innerHTML=cur===0?'الغلاف':cur===L?'الغلاف الخلفي':'صفحة <bdi dir="ltr">'+b.n[2*cur-1]+'–'+b.n[2*cur]+'</bdi> من <bdi dir="ltr">'+b.t+'</bdi>';
-    prv.disabled=cur===0;nxt.disabled=cur===L;
+    const tag=b.s?' · '+(b.s===2?'عيّنة تصميم':'عيّنة من الملزمة'):'';
+    cnt.innerHTML=b.s?(cur===0?'الغلاف':'صفحة <bdi dir="ltr">'+b.n[1]+'–'+b.n[2]+(b.t?'</bdi> من <bdi dir="ltr">'+b.t:'')+'</bdi>')+tag:cur===0?'الغلاف':cur===L?'الغلاف الخلفي':'صفحة <bdi dir="ltr">'+b.n[2*cur-1]+'–'+b.n[2*cur]+'</bdi> من <bdi dir="ltr">'+b.t+'</bdi>';
+    prv.disabled=cur===0;nxt.disabled=cur===M;
     const th=ths[cur];
     if(th){const sr=strip.getBoundingClientRect(),tr=th.getBoundingClientRect();const dx=tr.left-sr.left-(sr.width-tr.width)/2;if(Math.abs(dx)>4)strip.scrollBy({left:dx,behavior:RM?'auto':'smooth'});}
   };
   const go=(n,stag)=>{
-    n=clamp(n,0,L);
+    n=clamp(n,0,M);
     if(n===cur){for(let i=0;i<L;i++)put(i,i<cur?180:0,500);return;}
     const from=cur,fw=n>from;cur=n;
     for(let i=0;i<L;i++){
@@ -3871,7 +3956,7 @@ if(fbx){
     shift();ui();fbx.classList.add('touched');
   };
   const build=b=>{
-    B=b;const P=FB[b].p;L=P.length/2;cur=0;leaves=[];book.innerHTML='';
+    B=b;const P=FB[b].p;L=Math.ceil(P.length/2);M=FB[b].s?L-1:L;cur=0;leaves=[];book.innerHTML='';
     LTR=FB[b].d==='ltr';stage.classList.toggle('fb-ltr',LTR);strip.dir=LTR?'ltr':'rtl';
     for(let i=0;i<L;i++){
       const lf=D.createElement('div');lf.className='fb-leaf';
@@ -3879,7 +3964,7 @@ if(fbx){
       book.appendChild(lf);leaves.push(lf);put(i,0,0);
     }
     strip.innerHTML='';
-    for(let k=0;k<=L;k++){
+    for(let k=0;k<=M;k++){
       const t=D.createElement('button');t.type='button';t.className='fb-th';
       const pics=k===0?[P[0]]:k===L?[P[2*L-1]]:[P[2*k-1],P[2*k]];
       t.innerHTML=pics.map(c=>'<i class="im im-'+c+'" aria-hidden="true"></i>').join('');
@@ -3915,7 +4000,7 @@ if(fbx){
     if(e.button!==0||e.target.closest('.fb-nav'))return;
     const r=book.getBoundingClientRect(),spine=LTR?r.left:r.right,ahead=LTR?e.clientX>spine:e.clientX<spine;
     let i=-1,mode=0;
-    if(ahead&&cur<L){i=cur;mode=1;}else if(!ahead&&cur>0){i=cur-1;mode=-1;}
+    if(ahead&&cur<M){i=cur;mode=1;}else if(!ahead&&cur>0){i=cur-1;mode=-1;}
     if(i<0)return;
     drag={i,mode,x0:e.clientX,pw:r.width,moved:false,a:mode>0?0:180,id:e.pointerId};
   });
@@ -4023,7 +4108,7 @@ R.forEach(r=>{io.observe(r.ph);paint(r);r.ph.addEventListener('click',()=>{r.pz=
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick();});
 })();
 /* real work: Sajjad reel player (muted autoplay while visible, tap to pause, sound toggle) */
-document.querySelectorAll('.vp').forEach(vp=>{
+document.querySelectorAll('.vp:not(.vp-n)').forEach(vp=>{
 const auto=vp.dataset.auto!=='0';
 const v=vp.querySelector('video'),tg=vp.querySelector('.vp-tg'),snd=vp.querySelector('.vp-snd'),bar=vp.querySelector('.rv-bar i');
 let user=null,vis=false;
@@ -4035,6 +4120,13 @@ v.addEventListener('play',()=>document.querySelectorAll('.vp video').forEach(o=>
 tg.addEventListener('click',()=>{if(v.paused){user='play';v.preload='auto';go();}else{user='pause';v.pause();}});
 snd.addEventListener('click',()=>{v.muted=!v.muted;snd.setAttribute('aria-pressed',String(!v.muted));snd.setAttribute('aria-label',v.muted?'شغّل الصوت':'اكتم الصوت');if(!v.muted&&v.paused){user='play';go();}});
 new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(!vis){if(!v.paused)v.pause();}else if(auto&&!RM&&user!=='pause'){v.preload='auto';go();}},{threshold:.5}).observe(vp);
+});
+/* narrated lessons: nothing loads or plays until tapped; the tap starts them with sound and hands over to the browser's own controls */
+document.querySelectorAll('.vp-n').forEach(vp=>{
+const v=vp.querySelector('video'),tg=vp.querySelector('.vp-tg');
+tg.addEventListener('click',()=>{v.controls=true;v.muted=false;vp.dataset.state='play';tg.hidden=true;v.focus({preventScroll:true});const p=v.play();if(p&&p.catch)p.catch(()=>{});});
+v.addEventListener('play',()=>document.querySelectorAll('.vp video').forEach(o=>{if(o!==v&&!o.paused)o.pause();}));
+new IntersectionObserver(([e])=>{if(!e.isIntersecting&&!v.paused&&document.fullscreenElement!==v&&!v.webkitDisplayingFullscreen&&document.pictureInPictureElement!==v)v.pause();},{threshold:.1}).observe(vp);
 });
 /* YouTube cards: where the host allows YouTube (Render, own domain), show the real thumbnail and play inline; inside a sandboxed preview they stay links */
 (()=>{const C=[...document.querySelectorAll('.yt')];if(!C.length)return;
@@ -4141,7 +4233,7 @@ if(dome){
   const an=tl.map(x=>parseFloat(x.style.getPropertyValue('--a')));
   let ph=+stg.dataset.start,v=0,goal=null,P=900,vis=false,run=false,dg=null,at=-1,hov=-1,ty=0,tY=0,idle=0;
   const wrap=d=>((d%360)+540)%360-180;
-  const size=()=>{P=box.clientHeight*1.2;box.style.perspective=P+'px';};
+  const size=()=>{P=box.clientHeight*1.2*1425/1100;box.style.perspective=P+'px';};
   function show(){
     let best=-1,bd=1e9;const lim=Math.atan(box.clientWidth/2/P)/DEG+22;
     tl.forEach((x,i)=>{
