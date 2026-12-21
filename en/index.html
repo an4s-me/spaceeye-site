@@ -1983,7 +1983,7 @@ setTimeout(function(){r.classList.add('awake')},4400);setTimeout(function(){r.cl
       <a href="#studio" data-nav="studio">Studio</a>
     </nav>
     <div class="acts">
-      <a class="lang-sw" href="../" hreflang="ar" lang="ar" aria-label="النسخة العربية">عربي</a><button class="btn btn-p btn-sm cc-btn" id="cc-btn" type="button" aria-expanded="false" aria-controls="cc"><span class="dot" aria-hidden="true"></span><span class="txt">Contact us</span><svg class="ic chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4 20.5z"/></svg><span class="sr">Ways to reach us</span></button>
+      <a class="lang-sw" href="../" hreflang="ar" lang="ar">عربي</a><button class="btn btn-p btn-sm cc-btn" id="cc-btn" type="button" aria-expanded="false" aria-controls="cc"><span class="dot" aria-hidden="true"></span><span class="txt">Contact us</span><svg class="ic chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4 20.5z"/></svg><span class="sr">Ways to reach us</span></button>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menu"><span></span><span></span></button>
     </div>
     <div class="cc" id="cc" role="dialog" aria-label="Direct contact options">
@@ -4058,7 +4058,7 @@ if(lens&&!RM){
   /* width, height, corner of each made thing, as a share of the lens */
   const SH=[[.5,.5,.03],[.392,.555,.008],[.335,.596,.036],[.54,.42,.016],[.66,.4125,.02]],WR=[.34,.34,.004];
   const CUT=[0,.1,.22,.33,.46,.86,1.01];
-  const st=[],r0=rng(4177);for(let i=0;i<900;i++)st.push([r0()*2-1,r0()*2-1,r0(),r0()]);
+  const st=[],r0=rng(4177);for(let i=0;i<(innerWidth<900?480:900);i++)st.push([r0()*2-1,r0()*2-1,r0(),r0()]);
   let W=0,H=0,dp=1,sc=null,p=0,t=0,vis=false,run=false;
   const seg=(a,b,x)=>clamp((x-a)/(b-a),0,1),eo=x=>1-Math.pow(1-x,3);
   function size(){
