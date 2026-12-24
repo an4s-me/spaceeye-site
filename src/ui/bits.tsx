@@ -7,6 +7,7 @@ import { DYES, type Dye } from '../../shared/ids'
 import { DEFAULT_MAN, DEFAULT_TREE, type Man } from '../../shared/scene'
 
 const P: Record<string, string> = {
+  add: 'M9.500 11a3.300 3.300 0 1 0 0-.01M3.500 19.500q.5-5 6-5t6 5M18.500 7.500v7M15 11h7', chat: 'M5 19.500l1.200-3.600A8 8 0 1 1 9 18.300zM9 10.500q1 3.500 5 4.500l1-1.300',
   photo: 'M4 7.500h3.500l1.500-2.500h6l1.500 2.500H20v11.500H4zM12 10a3.200 3.200 0 1 0 .01 0',
   home: 'M4 11.5L12 5l8 6.5M6.5 10v9h11v-9M10 19v-5h4v5', undo: 'M8 6L4 10l4 4M4.5 10H14a5 5 0 0 1 0 10h-3', redo: 'M16 6l4 4-4 4M19.5 10H10a5 5 0 0 0 0 10h3', trash: 'M5 7h14M9.5 7V4.5h5V7M7 7l1 13h8l1-13M10.5 10.5v6M13.5 10.5v6', copy: 'M8.5 8.5h11v11h-11zM5 15.5v-11h11', flip: 'M12 4v16M9 8l-5 8h5zM15 8l5 8h-5z', up: 'M12 20V5M6 11l6-6 6 6', down: 'M12 4v15M6 13l6 6 6-6',
   plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', rot: 'M19 12a7 7 0 1 1-2.2-5.1M19.5 4v4.5H15', share: 'M12 15V4M8 7.5L12 4l4 3.5M6 11v8.5h12V11', save: 'M12 4v11M7.5 11l4.5 4.5L16.5 11M5 19.5h14', link: 'M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1', close: 'M6 6l12 12M18 6L6 18', check: 'M5 12.500l4.500 4.500L19 7.500', pen: 'M5 19l1-4L16 5l3 3L9 18z', out: 'M14 5H6v14h8M11 12h9M17 9l3 3-3 3'
@@ -31,7 +32,7 @@ export const TreeArt = memo(({ part, id, c }: { part: string; id: string; c: str
   return [tree({ ...bare, [part]: id, shape: 'plump' }), '-230 -520 460 360']
 })} />)
 export const ManArt = memo(({ m, vb = '-400 -800 800 830' }: { m: Man; vb?: string }) => <Img src={uri('m:' + JSON.stringify(m) + vb, () => [man({ ...m }), vb])} />)
-export const HeadArt = memo(({ m, tall }: { m: Man; tall?: boolean }) => <ManArt m={{ ...DEFAULT_MAN, ...m, adj: {}, w: 1, h: 1, outfit: 'none', feet: 'none', body: 'tiny', arms: 'relax', hold: 'none', extra: 'none' }} vb={tall ? "-350 -860 700 700" : "-290 -740 580 580"} />)
+export const HeadArt = memo(({ m, tall }: { m: Man; tall?: boolean }) => <ManArt m={{ ...DEFAULT_MAN, ...m, a: 0, adj: {}, w: 1, h: 1, outfit: 'none', feet: 'none', body: 'tiny', arms: 'relax', hold: 'none', extra: 'none' }} vb={tall ? "-350 -860 700 700" : "-290 -740 580 580"} />)
 
 export const YARN = (c: string) => DYES[c as Dye]
 export const Dyes = ({ v, on, label, name }: { v: string; on: (c: string) => void; label: string; name: (k: string) => string }) => (

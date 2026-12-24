@@ -10,18 +10,19 @@ export const SQUARE = { x: -200, y: 236, w: 1480, h: 1480 }
 /** Instagram covers roughly these bands with its own UI. */
 export const SAFE = { top: 250, bottom: 320, side: 64 }
 
-export const LIMITS = { greet: 44, name: 22, cap: 70, items: 60, roomItems: 90, member: 16, photos: 10 }
+export const LIMITS = { greet: 44, name: 22, cap: 70, items: 120, roomItems: 140, member: 16, photos: 10 }
 
-export type Item = { id: string; k: string; x: number; y: number; s: number; r: number; f: boolean; c?: string; /** hung on the tree: moves with it and sits behind the snowman */ t?: boolean; /** person's own picture, kept on their device only */ img?: string; fr?: string }
+export type Item = { id: string; k: string; x: number; y: number; s: number; r: number; f: boolean; c?: string; /** hung on the tree: moves with it and sits behind the snowman */ t?: boolean; /** person's own picture, kept on their device only */ img?: string; fr?: string; /** pinned on the snowman: turns and moves with him */ m?: boolean; /** where it sits round the tree or the snowman, degrees from the front */ a?: number }
 export type Man = {
   body: string; eyes: string; mouth: string; nose: string; cheeks: string; hat: string; hatC: string; ears: string
   scarf: string; scarfC: string; glasses: string; arms: string; hands: string; buttons: string; extra: string; hold: string
   accent: string; outfit: string; outfitC: string; feet: string; x: number; y: number; s: number
   /** build: width and height of the body */ w: number; h: number
   /** per-piece [dx, dy, scale, degrees] in the piece's own space */ adj: Partial<Record<I.Adj, [number, number, number, number]>>
+  /** which way he faces, degrees */ a: number
 }
 export type Tree = {
-  shape: string; snow: number; density: number; lights: string; garland: string; garC: string; topper: string; stand: string; x: number; y: number; s: number
+  shape: string; snow: number; density: number; lights: string; garland: string; garC: string; topper: string; stand: string; x: number; y: number; s: number; a: number
 }
 export type Txt = { greet: string; name: string; cap: string; font: string; color: string; size: number; align: string; x: number; y: number }
 export type Mode = 'man' | 'tree' | 'both'
@@ -45,11 +46,13 @@ export const cleanText = (v: unknown, max: number, trim = true) => {
 export const DEFAULT_MAN: Man = {
   body: 'round', eyes: 'spark', mouth: 'curve', nose: 'carrot', cheeks: 'rosy', hat: 'beanie', hatC: 'cran', ears: 'none',
   scarf: 'stripe', scarfC: 'cran', glasses: 'none', arms: 'wave', hands: 'twig', buttons: 'coal', extra: 'none', hold: 'none',
-  accent: 'gold', outfit: 'none', outfitC: 'pine', feet: 'none', x: 0.5, y: 0.775, s: 1, w: 1, h: 1, adj: {}
+  accent: 'gold', outfit: 'none', outfitC: 'pine', feet: 'none', x: 0.5, y: 0.775, s: 1, w: 1, h: 1, adj: {}, a: 0
 }
 export const DEFAULT_TREE: Tree = {
-  shape: 'classic', snow: 2, density: 1, lights: 'warm', garland: 'ribbon', garC: 'cran', topper: 'star', stand: 'bucket', x: 0.5, y: 0.802, s: 0.98
+  shape: 'classic', snow: 2, density: 1, lights: 'warm', garland: 'ribbon', garC: 'cran', topper: 'star', stand: 'bucket', x: 0.5, y: 0.802, s: 0.98, a: 0
 }
+/** Where the shared tree stands in a room, in the middle of everyone. */
+export const ROOM_TREE = { x: 0.5, y: 0.678, s: 0.74 }
 export const DEFAULT_TEXT: Txt = { greet: '', name: '', cap: '', font: 'marhey', color: 'cream', size: 1, align: 'center', x: 0.5, y: 0.165 }
 
 const cleanAdj = (v: unknown): Man['adj'] => {
@@ -67,7 +70,7 @@ export const cleanMan = (v: unknown, d: Man = DEFAULT_MAN): Man => {
     hands: pick(m.hands, I.HANDS, d.hands), buttons: pick(m.buttons, I.BUTTONS, d.buttons), extra: pick(m.extra, I.EXTRAS, d.extra),
     hold: pick(m.hold, I.HOLDABLE, d.hold), accent: pick(m.accent, I.DYE_IDS, d.accent),
     outfit: pick(m.outfit, I.OUTFITS, d.outfit), outfitC: pick(m.outfitC, I.DYE_IDS, d.outfitC), feet: pick(m.feet, I.FEET, d.feet),
-    x: num(m.x, 0.1, 0.9, d.x), y: num(m.y, 0.5, 0.92, d.y), s: num(m.s, 0.35, 1.4, d.s), w: num(m.w, 0.82, 1.22, d.w), h: num(m.h, 0.82, 1.22, d.h), adj: m.adj === undefined ? d.adj : cleanAdj(m.adj)
+    x: num(m.x, 0.1, 0.9, d.x), y: num(m.y, 0.5, 0.92, d.y), s: num(m.s, 0.35, 1.4, d.s), w: num(m.w, 0.82, 1.22, d.w), h: num(m.h, 0.82, 1.22, d.h), adj: m.adj === undefined ? d.adj : cleanAdj(m.adj), a: num(m.a, -180, 180, d.a)
   }
 }
 export const cleanTree = (v: unknown, d: Tree = DEFAULT_TREE): Tree => {
@@ -76,7 +79,7 @@ export const cleanTree = (v: unknown, d: Tree = DEFAULT_TREE): Tree => {
     shape: pick(t.shape, I.TREES, d.shape), snow: Math.round(num(t.snow, 0, 3, d.snow)), density: Math.round(num(t.density, 0, 2, d.density)),
     lights: pick(t.lights, I.LIGHTS, d.lights), garland: pick(t.garland, I.GARLANDS, d.garland), garC: pick(t.garC, I.DYE_IDS, d.garC),
     topper: pick(t.topper, I.TOPPERS, d.topper), stand: pick(t.stand, I.STANDS, d.stand),
-    x: num(t.x, 0.1, 0.9, d.x), y: num(t.y, 0.6, 0.95, d.y), s: num(t.s, 0.35, 1.2, d.s)
+    x: num(t.x, 0.1, 0.9, d.x), y: num(t.y, 0.6, 0.95, d.y), s: num(t.s, 0.35, 1.2, d.s), a: num(t.a, -180, 180, d.a)
   }
 }
 /** `photos` is only true for local drafts: rooms never accept pictures. */
@@ -86,9 +89,11 @@ export const cleanItem = (v: unknown, photos = false): Item | null => {
   const pic = photos && i.k === 'photo' && typeof i.img === 'string' && /^[\w-]{4,24}$/.test(i.img)
   if (typeof i.k !== 'string' || !(pic || (I.ITEMS as readonly string[]).includes(i.k))) return null
   const it: Item = {
-    id: i.id, k: i.k, x: num(i.x, -0.05, 1.05, 0.5), y: num(i.y, 0.02, 0.98, 0.5), s: num(i.s, 0.25, 3, 1), r: num(i.r, -180, 180, 0), f: i.f === true
+    id: i.id, k: i.k, x: num(i.x, -0.05, 1.05, 0.5), y: num(i.y, 0.02, 0.98, 0.5), s: num(i.s, 0.12, 3, 1), r: num(i.r, -180, 180, 0), f: i.f === true
   }
   if (i.t === true) it.t = true
+  else if (i.m === true) it.m = true
+  if ((it.t || it.m) && typeof i.a === 'number' && Number.isFinite(i.a)) it.a = num(i.a, -180, 180, 0)
   if (pic) { it.img = i.img as string; it.fr = pick(i.fr, I.FRAMES, 'ball') }
   if (typeof i.c === 'string' && (I.DYE_IDS as string[]).includes(i.c)) it.c = i.c
   return it

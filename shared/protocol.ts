@@ -1,8 +1,7 @@
 import type { Item, Man, Tree } from './scene'
-export type RoomMode = 'men' | 'tree'
 export type Member = { id: string; name: string; online: boolean; inCard: boolean; man: Man; manRev: number }
 export type RoomItem = Item & { rev: number; by: string }
-export type RoomState = { code: string; mode: RoomMode; bg: string; greet: number; revealed: boolean; hostId: string; rev: number; members: Member[]; tree: Tree; items: RoomItem[] }
+export type RoomState = { code: string; bg: string; greet: number; hostId: string; rev: number; members: Member[]; tree: Tree; items: RoomItem[] }
 export type Op =
   | { id: string; t: 'add'; item: Item }
   | { id: string; t: 'set'; item: string; rev: number; p: Partial<Item> }

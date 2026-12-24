@@ -1,6 +1,7 @@
-import { cleanScene, DEFAULT_TEXT, DEFAULT_TREE, type Item, type Man, type Mode, type Scene, type Tree } from '../shared/scene'
+import { cleanScene, DEFAULT_TEXT, DEFAULT_TREE, LIMITS, type Item, type Man, type Mode, type Scene, type Tree } from '../shared/scene'
 import { rnd } from './art/paint'
-import { follow, slotPts } from './art/scene'
+import { angleOf, follow, ring } from './art/scene'
+import { wrapDeg } from './art/spin'
 import { BG_INK } from './art/sky'
 import type { Key } from './i18n'
 
@@ -32,15 +33,15 @@ export const trim = (tree: Tree, kit: [string, string?][], seed: number, fill = 
     if (!bag.length) { bag = kit.map((_, i) => i); for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1));[bag[i], bag[j]] = [bag[j], bag[i]] } if (bag[bag.length - 1] === last) bag.reverse() }
     return kit[(last = bag.pop()!)]
   }
-  slotPts(tree).forEach(([x, y]) => {
+  ring(tree).forEach(({ a, x, y }) => {
     if (r() > fill) return
     const [k, c] = deal()
-    out.push({ ...it(k, x, y, (0.66 + r() * 0.14) * (tree.s / 0.98), Math.round((r() - 0.5) * 14) || 0, c), t: true })
+    out.push({ ...it(k, x, y, (0.66 + r() * 0.14) * (tree.s / 0.98), Math.round((r() - 0.5) * 14) || 0, c), t: true, a })
   })
   return out
 }
 /** Dress the whole tree from one personality shelf, keeping the person's own pictures and whatever stands under the tree. */
-export const dressAs = (s: Scene, shelf: readonly string[], seed: number): Scene => ({ ...s, items: [...trim(s.tree, shelf.map(k => [k]), seed, 0.86).filter(n => !s.items.some(i => i.k === 'photo' && i.t && Math.hypot(i.x - n.x, (i.y - n.y) * 1.78) < 0.05)), ...s.items.filter(i => !i.t || i.k === 'photo')] })
+export const dressAs = (s: Scene, shelf: readonly string[], seed: number): Scene => ({ ...s, items: [...trim(s.tree, shelf.map(k => [k]), seed, 0.86).filter(n => !s.items.some(i => i.k === 'photo' && i.t && Math.hypot(i.x - n.x, (i.y - n.y) * 1.78) < 0.05 && Math.abs(wrapDeg(angleOf(i, s) - n.a!)) < 90)), ...s.items.filter(i => !i.t || i.k === 'photo')].slice(-LIMITS.items) })
 export const KITS: Record<string, { kit: [string, string?][]; tree: Partial<Tree>; bg: string; under: Item[] | (() => Item[]) }> = {
   baghdad: { kit: [['fanoos', 'cran'], ['dates'], ['pome'], ['klecha'], ['ball', 'gold'], ['dove'], ['fanoos', 'pine']], tree: { shape: 'classic', snow: 2, lights: 'warm', garland: 'beads', garC: 'cran', topper: 'star', stand: 'copper' }, bg: 'shan', under: () => [it('samovar', 0.2, 0.795, 1), it('gift', 0.79, 0.8, 1, 0, 'cran')] },
   classic: { kit: [['ball', 'cran'], ['ballstripe', 'gold'], ['bell'], ['cane'], ['ball', 'gold'], ['bowtie', 'cran'], ['holly']], tree: { shape: 'classic', snow: 1, lights: 'warm', garland: 'ribbon', garC: 'cran', topper: 'star', stand: 'skirt' }, bg: 'room', under: () => [it('giftstack', 0.21, 0.8, 1), it('bear', 0.8, 0.805, 0.95)] },
@@ -57,7 +58,7 @@ export const TREE_MOODS: { id: string; label: Key; make: () => Scene }[] = (['ba
 /** Your snowman beside your tree: both keep everything they are wearing. */
 export const combine = (m: Scene, t: Scene, bg = m.bg): Scene => {
   const tree: Tree = { ...t.tree, x: 0.69, y: 0.8, s: 0.78 }, big = m.man.body === 'tall' ? 0.72 : m.man.body === 'classic' ? 0.76 : 0.72
-  const hung = follow(t.items.filter(i => i.t), t.tree, tree), under = t.items.filter(i => !i.t && i.x > t.tree.x).slice(0, 1).map(i => ({ ...i, x: 0.9, y: 0.825, s: i.s * 0.72 }))
+  const hung = follow(t.items.filter(i => i.t), t.tree, tree), own = m.items.filter(i => i.m), under = t.items.filter(i => !i.t && i.x > t.tree.x).slice(0, 1).map(i => ({ ...i, x: 0.9, y: 0.825, s: i.s * 0.72 }))
   const s = cleanScene({ v: 1, mode: 'both', bg, snow: m.snow, credit: m.credit, man: { ...m.man, x: 0.275, y: 0.8, s: big }, tree, items: [...hung, ...under].map(i => ({ ...i, id: newId() })), text: { ...DEFAULT_TEXT, greet: m.text.greet, name: m.text.name, cap: m.text.cap, font: m.text.font, y: 0.15 } }, 'both')
   return { ...s, text: { ...s.text, color: BG_INK[bg].ink } }
 }

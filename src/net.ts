@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Socket } from 'socket.io-client'
 import { DEFAULT_TEXT, type Item, type Man, type Scene } from '../shared/scene'
-import type { Ack, Entry, Op, RoomItem, RoomMode, RoomState } from '../shared/protocol'
+import type { Ack, Entry, Op, RoomItem, RoomState } from '../shared/protocol'
 import { ls, shift, type Ctl } from './store'
+import { crewSpots, followMan, pinsIn, pinsOut, standAt, type Pal } from './art/scene'
 import { newId } from './presets'
 
 export const ROOMS_URL: string = import.meta.env.VITE_ROOMS_URL || ''
@@ -12,7 +13,7 @@ type Seat = { id: string; key: string; name: string }
 const seatKey = (c: string) => `thaljati:seat:${c}`
 export const savedSeat = (c: string): Seat | null => { try { return JSON.parse(ls.get(seatKey(c)) ?? 'null') } catch { return null } }
 export type Status = 'idle' | 'joining' | 'in' | 'lost' | 'ended'
-export type Cursor = { x: number; y: number; t: number }
+export type Cursor = { x: number; y: number; a?: number; t: number }
 export type Float = { n: number; id: string; k: string }
 
 export const useRoom = (say: (k: string, extra?: string) => void) => {
@@ -46,7 +47,7 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
       put(s2 => ({ ...s2, hostId: m.hostId, members: m.members })); setCursors(c => Object.fromEntries(Object.entries(c).filter(([k]) => m.members.some(x => x.id === k && x.online))))
     })
     s.on('man', (m: { id: string; man: Man; manRev: number }) => put(q => ({ ...q, members: q.members.map(x => (x.id === m.id && m.manRev > x.manRev ? { ...x, man: m.man, manRev: m.manRev } : x)) })))
-    s.on('room', (p: Partial<RoomState>) => { if (p.revealed && !St.current?.revealed) Say.current('revealed'); put(q => ({ ...q, ...p })) })
+    s.on('room', (p: Partial<RoomState>) => { put(q => ({ ...q, ...p })) })
     s.on('ev', (e: { t: string; rev: number; item?: RoomItem; id?: string; ids?: string[]; tree?: RoomState['tree'] }) => {
       const q = St.current; if (!q) return
       if (e.rev !== q.rev + 1) return void sync()
@@ -60,7 +61,7 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
         return n
       })
     })
-    s.on('cur', (c: { id: string; x: number; y: number }) => setCursors(q => ({ ...q, [c.id]: { x: c.x, y: c.y, t: Date.now() } })))
+    s.on('cur', (c: { id: string; x: number; y: number; a?: number }) => setCursors(q => ({ ...q, [c.id]: { x: c.x, y: c.y, a: c.a, t: Date.now() } })))
     s.on('react', (r: { id: string; k: string }) => { const n = Date.now() + Math.random(); setFloats(f => [...f.slice(-10), { n, ...r }]); setTimeout(() => setFloats(f => f.filter(x => x.n !== n)), 2600) })
     s.on('ended', () => stop('ended', 'ended'))
     s.on('replaced', () => { seat.current = null; stop('ended', 'room_not_found') })
@@ -109,46 +110,68 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
   const rawSet = (id: string, p: Partial<Item>) => { setOvr(o => ({ ...o, [id]: { ...o[id], ...p } })); next.current.set(id, { ...next.current.get(id), ...p }); pump(id) }
   const lastSend = useRef(0)
 
-  const scene = useMemo<Scene | null>(() => state && { v: 1, mode: 'tree', bg: state.bg, snow: 'light', credit: true, man: {} as Man, tree: state.tree, text: DEFAULT_TEXT, items: state.items.map(i => (ovr[i.id] ? { ...i, ...ovr[i.id] } : i)) }, [state, ovr])
-  const live = status === 'in'
-  const treeCtl: Ctl | null = scene && {
-    scene, canUndo: undoN > 0, canRedo: false,
-    patch: f => {
-      if (!live) return; const n = f(scene), was = scene.tree, d = Object.fromEntries(Object.entries(n.tree).filter(([k, v]) => (was as unknown as Record<string, unknown>)[k] !== v))
-      if (!Object.keys(d).length) return
-      const back = Object.fromEntries(Object.keys(d).map(k => [k, (was as unknown as Record<string, unknown>)[k]])), go = (p: object) => { put(s => ({ ...s, tree: { ...s.tree, ...p } })); send({ id: newId(), t: 'tree', p }, a => bump(a, s => s)) }
-      go(d); pushUndo(() => go(back))
-    },
-    add: i => { if (!live) return ''; const id = newId(); rawAdd({ ...i, id }); pushUndo(() => rawDel(id)); return id },
-    move: (id, p, final) => {
-      if (!live) return; const it = scene.items.find(i => i.id === id); if (!it) return
-      start.current[id] ??= { id, k: it.k, x: it.x, y: it.y, s: it.s, r: it.r, f: it.f, c: it.c }
-      const t = Date.now()
-      if (final || t - lastSend.current > 110) { lastSend.current = t; rawSet(id, p) } else { setOvr(o => ({ ...o, [id]: { ...o[id], ...p } })) }
-      if (final) { const a = start.current[id]; delete start.current[id]; pushUndo(() => rawSet(id, { x: a.x, y: a.y, s: a.s, r: a.r, f: a.f, ...(a.c ? { c: a.c } : {}) })) }
-    },
-    remove: id => { if (!live) return; const i = scene.items.find(x => x.id === id); if (!i) return; rawDel(id); pushUndo(() => rawAdd({ id: newId(), k: i.k, x: i.x, y: i.y, s: i.s, r: i.r, f: i.f, ...(i.c ? { c: i.c } : {}) })) },
-    order: (id, d) => { if (!live) return; put(s => ({ ...s, items: shift(s.items, id, d) as RoomItem[] })); send({ id: newId(), t: 'order', item: id, d }, a => bump(a, s => s)) },
-    undo: () => { const f = undo.current.pop(); setUndoN(undo.current.length); f?.() }
-  }
-
-  const mt = useRef(0), mp = useRef<Man | null>(null)
+  const mt = useRef(0), mp = useRef<Man | null>(null), mk = useRef({ k: '', t: 0 })
   const sendMan = (m: Man) => {
     put(s => ({ ...s, members: s.members.map(x => (x.id === You.current ? { ...x, man: m } : x)) })); mp.current = m
     if (!mt.current) mt.current = window.setTimeout(() => { mt.current = 0; if (mp.current) sock.current?.emit('man', mp.current) }, 220)
   }
+  // Everyone stands in the same scene. `pals` are the snowmen on their spots; `scene` is that place seen from my seat, with my own snowman and pins in hand.
+  const view = useMemo(() => {
+    if (!state) return null
+    const spots = crewSpots(state.members.length), items = state.items.map(i => (ovr[i.id] ? { ...i, ...ovr[i.id] } : i))
+    const pals: Pal[] = state.members.map((m, n) => { const man = standAt(m.man, spots[n] ?? spots[0]); return { id: m.id, name: m.name, online: m.online, man, pins: pinsOut(items.filter(i => i.m && i.by === m.id), man) } })
+    const me = pals.find(p => p.id === you) ?? pals[0]
+    const scene: Scene = { v: 1, mode: 'both', bg: state.bg, snow: 'light', credit: true, man: me.man, tree: state.tree, text: DEFAULT_TEXT, items: [...items.filter(i => !i.m), ...me.pins] }
+    return { pals, me, scene }
+  }, [state, ovr, you])
+  const scene = view?.scene, live = status === 'in'
+  /** What is stored for a decoration: pins on me go back to the neutral pose, everything else as is. */
+  const keep = (i: Item): Item => (i.m ? pinsIn([i], view!.me.man)[0] : i)
+  const mineRaw = () => St.current?.members.find(m => m.id === You.current)?.man
+  const roomCtl: Ctl | null = scene ? {
+    scene, canUndo: undoN > 0, canRedo: false,
+    patch: (f, key) => {
+      if (!live) return; const n = f(scene)
+      if (n.man !== scene.man) {
+        const was = mineRaw()!, now: Man = { ...n.man, x: was.x, y: was.y, s: was.s }, t = Date.now(), join = !!key && mk.current.k === key && t - mk.current.t < 900
+        const old = St.current!.items.filter(i => i.m && i.by === You.current), H = { x: 0.5, y: 0.775, s: 1 }
+        mk.current = { k: key ?? '', t }; sendMan(now)
+        followMan(old, { ...was, ...H }, { ...now, ...H }).forEach((i, q) => { if (i !== old[q]) rawSet(i.id, { x: i.x, y: i.y, a: i.a }) })
+        if (!join) pushUndo(() => { sendMan(was); old.forEach(i => St.current?.items.some(x => x.id === i.id) && rawSet(i.id, { x: i.x, y: i.y, a: i.a })) })
+      }
+      if (n.tree === scene.tree) return
+      const was = scene.tree, d = Object.fromEntries(Object.entries(n.tree).filter(([k, v]) => k !== 'a' && (was as unknown as Record<string, unknown>)[k] !== v))
+      if (!Object.keys(d).length) return
+      const back = Object.fromEntries(Object.keys(d).map(k => [k, (was as unknown as Record<string, unknown>)[k]])), go = (p: object) => { put(s => ({ ...s, tree: { ...s.tree, ...p } })); send({ id: newId(), t: 'tree', p }, a => bump(a, s => s)) }
+      go(d); pushUndo(() => go(back))
+    },
+    add: i => { if (!live) return ''; const id = newId(); rawAdd(keep({ ...i, id })); pushUndo(() => rawDel(id)); return id },
+    move: (id, p, final) => {
+      if (!live) return; const it = scene.items.find(i => i.id === id); if (!it) return
+      start.current[id] ??= keep(it)
+      const n = keep({ ...it, ...p }), q: Partial<Item> = { x: n.x, y: n.y, s: n.s, r: n.r, f: n.f, t: !!n.t, m: !!n.m, ...(n.a === undefined ? {} : { a: n.a }), ...(n.c ? { c: n.c } : {}) }
+      const t = Date.now()
+      if (final || t - lastSend.current > 110) { lastSend.current = t; rawSet(id, q) } else setOvr(o => ({ ...o, [id]: { ...o[id], ...q } }))
+      if (final) { const a = start.current[id]; delete start.current[id]; pushUndo(() => rawSet(id, { x: a.x, y: a.y, s: a.s, r: a.r, f: a.f, t: !!a.t, m: !!a.m, ...(a.a === undefined ? {} : { a: a.a }), ...(a.c ? { c: a.c } : {}) })) }
+    },
+    remove: id => { if (!live) return; const i = scene.items.find(x => x.id === id); if (!i) return; const k = keep(i); rawDel(id); pushUndo(() => { const { id: _, ...r } = k as RoomItem; rawAdd({ id: newId(), k: r.k, x: r.x, y: r.y, s: r.s, r: r.r, f: r.f, ...(r.t ? { t: true, a: r.a } : r.m ? { m: true, a: r.a } : {}), ...(r.c ? { c: r.c } : {}) }) }) },
+    order: (id, d) => { if (!live) return; put(s => ({ ...s, items: shift(s.items, id, d) as RoomItem[] })); send({ id: newId(), t: 'order', item: id, d }, a => bump(a, s => s)) },
+    undo: () => { mk.current.k = ''; const f = undo.current.pop(); setUndoN(undo.current.length); f?.() }
+  } : null
+
   const curT = useRef(0)
   useEffect(() => { const t = setInterval(() => setCursors(c => { const n = Object.fromEntries(Object.entries(c).filter(([, v]) => Date.now() - v.t < 6000)); return Object.keys(n).length === Object.keys(c).length ? c : n }), 2000); return () => { clearInterval(t); sock.current?.disconnect(); sock.current = null } }, [])
   return {
-    status, err, state, you, slow, cursors, floats, treeCtl, sendMan, setErr,
-    create: (name: string, mode: RoomMode, man: Man) => enter('create', { name, mode, man }, name),
+    status, err, state, you, slow, cursors, floats, roomCtl, pals: view?.pals ?? [], setErr,
+    create: (name: string, man: Man) => enter('create', { name, man }, name),
     join: (code: string, name: string, man: Man) => enter('join', { code, name, man }, name),
     resume: (code: string) => { const s = savedSeat(code); return s ? enter('rejoin', { code, id: s.id, key: s.key }, s.name) : Promise.resolve(null) },
+    rename: (n: string) => { const name = n.trim(); if (!name) return; ls.set('thaljati:name', name); if (seat.current) { seat.current.name = name; ls.set(seatKey(seat.current.code), JSON.stringify({ id: seat.current.id, key: seat.current.key, name })) } put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, name } : m)) })); sock.current?.emit('name', name) },
     leave: () => { const s = sock.current; if (s?.connected) s.emit('leave', () => stop('idle')); setTimeout(() => stop('idle'), 400) },
     end: () => sock.current?.emit('end', () => undefined),
     consent: (v: boolean) => { put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, inCard: v } : m)) })); sock.current?.emit('consent', v) },
-    host: (p: Partial<Pick<RoomState, 'mode' | 'bg' | 'greet' | 'revealed'>>) => new Promise<Ack>(ok => sock.current?.emit('host', p, ok)),
-    cursor: (x: number, y: number) => { const t = Date.now(); if (t - curT.current < 70) return; curT.current = t; sock.current?.volatile.emit('cur', { x, y }) },
+    host: (p: Partial<Pick<RoomState, 'bg' | 'greet'>>) => new Promise<Ack>(ok => sock.current?.emit('host', p, ok)),
+    cursor: (x: number, y: number, a?: number) => { const t = Date.now(); if (t - curT.current < 70) return; curT.current = t; sock.current?.volatile.emit('cur', { x, y, a }) },
     react: (k: string) => sock.current?.emit('react', k)
   }
 }

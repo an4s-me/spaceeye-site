@@ -54,16 +54,17 @@ io.on('connection', s => {
   }
   const quit = () => { const x = seat(); if (!room || !x) return; const r = room; void s.leave(r.code); rooms.leave(r, x); room = null; if (rooms.rooms.has(r.code)) io.to(r.code).emit('members', { hostId: r.hostId, members: rooms.view(r).members, left: x.name }) }
 
-  s.on('create', (p, c) => { const cb = fn(c), q = ob(p); if (!limits(s).make.take()) return cb({ ok: false, err: 'rate' }); enter(rooms.create(q.name, q.mode, q.man, s.id), cb) })
+  s.on('create', (p, c) => { const cb = fn(c), q = ob(p); if (!limits(s).make.take()) return cb({ ok: false, err: 'rate' }); enter(rooms.create(q.name, q.man, s.id), cb) })
   s.on('join', (p, c) => { const cb = fn(c), q = ob(p); if (!limits(s).join.take()) return cb({ ok: false, err: 'rate' }); enter(rooms.join(normCode(String(q.code ?? '')), q.name, q.man, s.id), cb) })
   s.on('rejoin', (p, c) => { const cb = fn(c), q = ob(p); if (!limits(s).join.take(0.3)) return cb({ ok: false, err: 'rate' }); enter(rooms.rejoin(normCode(String(q.code ?? '')), q.id, q.key, s.id), cb) })
   s.on('sync', c => { const cb = fn(c); if (!seat()) return cb({ ok: false, err: 'seat' }); cb({ ok: true, state: rooms.view(room!) }) })
   s.on('man', (m, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take()) return cb({ ok: false, err: 'rate' }); const r = rooms.setMan(room!, x, m); s.to(room!.code).emit('man', r); cb({ ok: true }) })
+  s.on('name', (v, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take()) return cb({ ok: false, err: 'rate' }); const a = rooms.rename(room!, x, v); if (a.ok) members(); cb(a) })
   s.on('consent', (v, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take()) return cb({ ok: false, err: 'rate' }); rooms.consent(room!, x, v); members(); cb({ ok: true }) })
-  s.on('host', (p, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take()) return cb({ ok: false, err: 'rate' }); const a = rooms.hostSet(room!, x, ob(p)); if (a.ok) { const { mode, bg, greet, revealed } = room!; io.to(room!.code).emit('room', { mode, bg, greet, revealed }) } cb(a) })
+  s.on('host', (p, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take()) return cb({ ok: false, err: 'rate' }); const a = rooms.hostSet(room!, x, ob(p)); if (a.ok) { const { bg, greet } = room!; io.to(room!.code).emit('room', { bg, greet }) } cb(a) })
   s.on('op', (o, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take()) return cb({ ok: false, err: 'rate' }); const { ack, ev } = rooms.op(room!, x, o); cb(ack); if (ev) s.to(room!.code).emit('ev', ev) })
   // Presence is ephemeral: never stored, dropped when the line is busy
-  s.on('cur', p => { const x = seat(); if (!x || !cur.take()) return; const q = ob(p), a = Number(q.x), b = Number(q.y); if (a >= -0.3 && a <= 1.3 && b >= 0 && b <= 1) s.to(room!.code).volatile.emit('cur', { id: me, x: a, y: b }) })
+  s.on('cur', p => { const x = seat(); if (!x || !cur.take()) return; const q = ob(p), a = Number(q.x), b = Number(q.y); if (a >= -0.3 && a <= 1.3 && b >= 0 && b <= 1) s.to(room!.code).volatile.emit('cur', { id: me, x: a, y: b, ...(typeof q.a === 'number' && Math.abs(q.a) <= 180 ? { a: q.a } : {}) }) })
   s.on('react', k => { const x = seat(); if (!x || !fun.take() || !(REACTIONS as readonly unknown[]).includes(k)) return; io.to(room!.code).emit('react', { id: me, k }) })
   s.on('leave', c => { quit(); fn(c)({ ok: true }) })
   s.on('end', c => { const cb = fn(c), x = seat(); if (!x || !room || x.id !== room.hostId) return cb({ ok: false, err: 'host_only' }); const code = room.code; cb({ ok: true }); io.to(code).emit('ended'); rooms.rooms.delete(code); io.in(code).socketsLeave(code) })

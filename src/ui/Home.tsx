@@ -3,6 +3,7 @@ import { H, W, type Scene } from '../../shared/scene'
 import { man } from '../art/man'
 import { tree, twinkles } from '../art/tree'
 import { item, base } from '../art/items'
+import { layers } from '../art/scene'
 import { asset } from '../export'
 import { T, type Lang } from '../i18n'
 import { fit } from './Stage'
@@ -18,7 +19,7 @@ export const Home = ({ lang, man: sm, tree: st, go, setLang }: Props) => {
   const A = { x: mid - span * (wide ? 0.25 : 0.225), s: wide ? 0.6 : Math.min(0.58, span / 1480) }, B = { x: mid + span * (wide ? 0.25 : 0.24), s: wide ? 0.6 : Math.min(0.6, span / 1420) }
   const art = useMemo(() => ({ m: man({ ...sm.man, x: 0, y: 0, s: 1 }, { anim: true }), t: tree(st.tree), w: twinkles(st.tree) }), [sm.man, st.tree])
   // Ornaments in the saved draft hang on the landing tree too, so returning players see their own work
-  const orn = useMemo(() => st.items.filter(i => i.t).map(i => `<g transform="translate(${(((i.x - st.tree.x) * W) / st.tree.s).toFixed(1)} ${(((i.y - st.tree.y) * H) / st.tree.s).toFixed(1)}) rotate(${i.r}) scale(${((i.f ? -1 : 1) * i.s * base(i.k)) / st.tree.s} ${(i.s * base(i.k)) / st.tree.s})">${item(i.k, 1, i.c)}</g>`).join(''), [st.items, st.tree.x, st.tree.y, st.tree.s])
+  const orn = useMemo(() => layers(st).treeFront.map(i => `<g transform="translate(${(((i.x - st.tree.x) * W) / st.tree.s).toFixed(1)} ${(((i.y - st.tree.y) * H) / st.tree.s).toFixed(1)}) rotate(${i.r}) scale(${((i.f ? -1 : 1) * i.s * base(i.k)) / st.tree.s} ${(i.s * base(i.k)) / st.tree.s})">${item(i.k, 1, i.c)}</g>`).join(''), [st])
   const px = (x: number) => x * cam.z + cam.tx, py = (y: number) => y * cam.z + cam.ty
   const door = (e: React.MouseEvent, h: string) => { puff(e.clientX || px(mid), e.clientY || py(feet), 26); go(h) }
   return (
