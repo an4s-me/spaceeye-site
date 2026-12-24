@@ -1,7 +1,8 @@
 import type { Scene, Item, Man, Tree } from '../../shared/scene'
 import { W, H, BLEED, SQUARE } from '../../shared/scene'
 import { DEFS, G } from './paint'
-import { bodyOf, girth, man } from './man'
+import { FIR_DEFS } from './firs'
+import { bodyOf, girth, man, manBox } from './man'
 import { edge, slots, TK, tree, treeRing } from './tree'
 import { angleAt, depthOf, reach, wrapDeg } from './spin'
 import { snowfall } from './sky'
@@ -94,9 +95,11 @@ export const layers = (s: Scene) => {
 // ---------- the whole room in one place ----------
 /** Where each of up to six snowmen stands round the shared tree (feet x, feet y, scale). */
 const CREW: [number, number, number][][] = [
-  [[262, 1490, 0.72]], [[232, 1480, 0.66], [848, 1488, 0.66]], [[208, 1410, 0.58], [872, 1410, 0.58], [540, 1640, 0.58]], [[190, 1370, 0.53], [890, 1370, 0.53], [352, 1640, 0.55], [728, 1640, 0.55]],
-  [[172, 1360, 0.48], [908, 1360, 0.48], [196, 1650, 0.48], [540, 1660, 0.5], [884, 1650, 0.48]], [[160, 1370, 0.44], [920, 1370, 0.44], [146, 1650, 0.41], [408, 1662, 0.42], [672, 1662, 0.42], [934, 1650, 0.41]]
+  [[262, 1490, 0.72]], [[232, 1480, 0.66], [848, 1488, 0.66]], [[208, 1380, 0.58], [872, 1380, 0.58], [540, 1596, 0.58]], [[190, 1332, 0.53], [890, 1332, 0.53], [352, 1596, 0.55], [728, 1596, 0.55]],
+  [[172, 1318, 0.48], [908, 1318, 0.48], [196, 1594, 0.48], [540, 1602, 0.5], [884, 1594, 0.48]], [[160, 1322, 0.44], [920, 1322, 0.44], [146, 1594, 0.41], [408, 1604, 0.42], [672, 1604, 0.42], [934, 1594, 0.41]]
 ]
+/** Where a name goes: under the feet, or over the hat for the back row so it never lands on someone's face. */
+export const nameAt = (m: Man, n: number): [number, number, boolean] => { const up = n > 2 && m.y * H < 1500; return [m.x * W, m.y * H + (up ? (manBox(m).top - 46) * m.s : 48), up] }
 export const crewSpots = (n: number) => CREW[Math.min(6, Math.max(1, n)) - 1]
 /** Pins on a snowman are stored for this pose, so they stay put when people come and go and everyone shuffles along. */
 const HOME_POSE = { x: 0.5, y: 0.775, s: 1 }
@@ -113,8 +116,10 @@ export const crewLayers = (tree: Tree, items: Item[], pals: Pal[], bg: string): 
   return all
 }
 
+/** Shared paint, plus the fir sprites only for art that uses them. */
+export const defsFor = (art: string) => DEFS + (art.includes('#fir_') ? FIR_DEFS : '')
 export const wrapSvg = (art: string, shape: 'story' | 'square', px = W) => {
   const v = shape === 'story' ? { x: 0, y: 0, w: W, h: H } : SQUARE
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${Math.round((px * v.h) / v.w)}" viewBox="${v.x} ${v.y} ${v.w} ${v.h}"><defs>${DEFS}</defs>${art}</svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${Math.round((px * v.h) / v.w)}" viewBox="${v.x} ${v.y} ${v.w} ${v.h}"><defs>${defsFor(art)}</defs>${art}</svg>`
 }
 export { BLEED }

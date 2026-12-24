@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { DEFS } from './art/paint'
+import { FIR_DEFS } from './art/firs'
 import { sceneLayers } from './art/scene'
 import type { Card } from './export'
 import { T, type Lang } from './i18n'
@@ -35,7 +36,7 @@ export const App = () => {
   const card = useMemo<Card | null>(() => (exp && scene ? { bg: scene.bg, art: sceneLayers(scene), text: layout(scene.text, scene.bg)?.lines ?? [], credit: scene.credit } : null), [exp, scene])
   const switcher = <div className="switch" role="group">{(['man', 'tree', 'both'] as const).map(m => { const l = t(m === 'man' ? 'toMan' : m === 'tree' ? 'toTree' : 'toBoth'); return <button key={m} aria-pressed={mode === m} aria-label={l} title={l} onClick={() => mode !== m && go(m)}><ItemArt k={m === 'man' ? 'minisnow' : m === 'tree' ? 'pinelet' : 'duo'} /></button> })}</div>
   return <>
-    <svg width="0" height="0" className="defs" aria-hidden="true"><defs dangerouslySetInnerHTML={{ __html: DEFS }} /></svg>
+    <svg width="0" height="0" className="defs" aria-hidden="true"><defs dangerouslySetInnerHTML={{ __html: DEFS + FIR_DEFS }} /></svg>
     {page === 'home' ? <Home lang={lang} man={ctl('man').scene} tree={ctl('tree').scene} go={go} setLang={flipLang} />
       : page === 'room' ? <Suspense fallback={<main className="lobby"><p className="note">{t('joining')}</p></main>}><Room code={hash.startsWith('room-') ? hash.slice(5) : ''} lang={lang} solo={ctl('man').scene.man} go={go} toast={toast} /></Suspense>
       : <Studio key={mode} mode={mode} ctl={ctl(mode)} lang={lang} toast={toast} bring={mode === 'both' ? () => { ctl('both').patch(() => combine(ctl('man').scene, ctl('tree').scene)) } : undefined} top={<><button className="rb" aria-label={t('home')} title={t('home')} onClick={() => go('')}><Ico n="home" /></button>{switcher}<button className="rb lg" onClick={flipLang} aria-label={t('lang')}>{lang === 'ar' ? 'EN' : 'ع'}</button><button className="felt go" onClick={() => setExp(true)}>{t('done')}</button></>} />}

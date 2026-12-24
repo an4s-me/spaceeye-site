@@ -10,9 +10,25 @@ export const ROOMS_URL: string = import.meta.env.VITE_ROOMS_URL || ''
 /** Free hosting naps when idle; a silent ping from the room screen starts the server before it is needed. */
 export const wake = () => { void fetch(`${ROOMS_URL}/healthz`, { cache: 'no-store' }).catch(() => undefined) }
 type Seat = { id: string; key: string; name: string }
-const seatKey = (c: string) => `thaljati:seat:${c}`
-export const savedSeat = (c: string): Seat | null => { try { return JSON.parse(ls.get(seatKey(c)) ?? 'null') } catch { return null } }
-export type Status = 'idle' | 'joining' | 'in' | 'lost' | 'ended'
+const seatKey = (c: string) => `thaljati:seat:${c}`, sealKey = (c: string) => `thaljati:seal:${c}`
+const ss = { get: (k: string) => { try { return sessionStorage.getItem(k) } catch { return null } }, set: (k: string, v: string) => { try { sessionStorage.setItem(k, v) } catch { /* private mode */ } }, del: (k: string) => { try { sessionStorage.removeItem(k) } catch { /* ignore */ } } }
+const read = (v: string | null): Seat | null => { try { return JSON.parse(v ?? 'null') } catch { return null } }
+/** A seat belongs to a browser tab, so opening the invite in a second tab is a second person, never a hijack of the first. */
+export const tabSeat = (c: string) => read(ss.get(seatKey(c)))
+/** The last seat this browser had in the room, offered (not assumed) when a new tab opens it. */
+export const oldSeat = (c: string) => read(ls.get(seatKey(c)))
+const keepSeat = (c: string, s: Seat) => { ss.set(seatKey(c), JSON.stringify(s)); ls.set(seatKey(c), JSON.stringify(s)) }
+const dropSeat = (c: string, id?: string) => { if (!id || tabSeat(c)?.id === id) ss.del(seatKey(c)); if (!id || oldSeat(c)?.id === id) ls.del(seatKey(c)) }
+// A browser lock says whether another open tab is sitting on a seat right now (a duplicated tab copies sessionStorage, but not the lock)
+let letGo: (() => void) | null = null, held = ''
+export const claim = async (id: string): Promise<boolean> => {
+  if (held === id) return true
+  if (!navigator.locks) { held = id; return true }
+  return new Promise(ok => { void navigator.locks.request(`thaljati-seat-${id}`, { ifAvailable: true }, l => { if (!l) { ok(false); return }; letGo?.(); held = id; ok(true); return new Promise<void>(r => { letGo = r }) }) })
+}
+export const seatBusy = async (id: string) => { try { return !!(await navigator.locks.query()).held?.some(l => l.name === `thaljati-seat-${id}`) } catch { return false } }
+const release = () => { letGo?.(); letGo = null; held = '' }
+export type Status = 'idle' | 'joining' | 'in' | 'lost' | 'ended' | 'elsewhere'
 export type Cursor = { x: number; y: number; a?: number; t: number }
 export type Float = { n: number; id: string; k: string }
 
@@ -25,8 +41,8 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
   const put = useCallback((f: (s: RoomState) => RoomState) => { if (!St.current) return; St.current = f(St.current); setState(St.current) }, [])
   const set = (s: RoomState) => { St.current = s; setState(s) }
 
-  const stop = useCallback((why: Status, e = '') => { const c = seat.current?.code; if (c) ls.del(seatKey(c)); seat.current = null; sock.current?.disconnect(); sock.current = null; setStatus(why); setErr(e); setCursors({}); if (why === 'idle') { St.current = null; setState(null) } }, [])
-  const entered = (r: Extract<Entry, { ok: true }>, name: string) => { seat.current = { id: r.you, key: r.key, name, code: r.state.code }; ls.set(seatKey(r.state.code), JSON.stringify({ id: r.you, key: r.key, name })); You.current = r.you; setYou(r.you); set(r.state); setOvr({}); setStatus('in'); setErr(''); setSlow(false) }
+  const stop = useCallback((why: Status, e = '') => { const c = seat.current?.code; if (c) { dropSeat(c, seat.current!.id); ls.del(sealKey(c)) } release(); seat.current = null; sock.current?.disconnect(); sock.current = null; setStatus(why); setErr(e); setCursors({}); if (why === 'idle') { St.current = null; setState(null) } }, [])
+  const entered = (r: Extract<Entry, { ok: true }>, name: string) => { seat.current = { id: r.you, key: r.key, name, code: r.state.code }; keepSeat(r.state.code, { id: r.you, key: r.key, name }); void claim(r.you); You.current = r.you; setYou(r.you); set(r.state); setOvr({}); setStatus('in'); setErr(''); setSlow(false) }
   const sync = () => sock.current?.emit('sync', (r: { ok: boolean; state?: RoomState }) => { if (r.ok && r.state) set(r.state) })
 
   const open = async () => {
@@ -36,7 +52,7 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
     sock.current = s
     s.on('connect', () => {
       const q = seat.current; if (!q) return
-      s.emit('rejoin', { code: q.code, id: q.id, key: q.key }, (r: Entry) => { if (r.ok) { entered(r, q.name); Say.current('back2') } else if (r.err === 'rate') setTimeout(() => s.disconnect().connect(), 3000); else stop('ended', r.err === 'seat' ? 'room_not_found' : r.err) })
+      s.emit('rejoin', { code: q.code, id: q.id, key: q.key, seal: ls.get(sealKey(q.code)) ?? undefined }, (r: Entry) => { if (r.ok) { entered(r, q.name); Say.current('back2') } else if (r.err === 'rate') setTimeout(() => s.disconnect().connect(), 3000); else stop('ended', r.err === 'seat' ? 'room_not_found' : r.err) })
     })
     s.on('disconnect', why => { if (seat.current && why !== 'io client disconnect') { setStatus('lost'); setCursors({}); if (why === 'io server disconnect') stop('ended', 'room_not_found') } })
     s.on('members', (m: { hostId: string; members: RoomState['members']; left?: string }) => {
@@ -64,7 +80,9 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
     s.on('cur', (c: { id: string; x: number; y: number; a?: number }) => setCursors(q => ({ ...q, [c.id]: { x: c.x, y: c.y, a: c.a, t: Date.now() } })))
     s.on('react', (r: { id: string; k: string }) => { const n = Date.now() + Math.random(); setFloats(f => [...f.slice(-10), { n, ...r }]); setTimeout(() => setFloats(f => f.filter(x => x.n !== n)), 2600) })
     s.on('ended', () => stop('ended', 'ended'))
-    s.on('replaced', () => { seat.current = null; stop('ended', 'room_not_found') })
+    // Someone opened this very seat in another tab. Nothing is lost: step aside and offer to take it back.
+    s.on('replaced', () => { seat.current = null; release(); sock.current = null; s.disconnect(); setStatus('elsewhere'); setCursors({}) })
+    s.on('seal', (t: string) => { const c = seat.current?.code; if (c && typeof t === 'string') ls.set(sealKey(c), t) })
     return s
   }
   const enter = async (ev: 'create' | 'join' | 'rejoin', body: Record<string, unknown>, name: string) => {
@@ -74,7 +92,7 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
       const s = await open()
       if (!s.connected) await new Promise<void>((ok, no) => { const k = setTimeout(() => { s.off('connect', f); no(new Error('net')) }, 75000), f = () => { clearTimeout(k); ok() }; s.once('connect', f) })
       const r = await s.timeout(12000).emitWithAck(ev, body) as Entry
-      if (r.ok) entered(r, name); else { if (ev === 'rejoin') ls.del(seatKey(String(body.code))); setStatus('idle'); setErr(r.err === 'name' ? 'name' : r.err) }
+      if (r.ok) entered(r, name); else { if (ev === 'rejoin') dropSeat(String(body.code), String(body.id)); setStatus('idle'); setErr(r.err === 'name' ? 'name' : r.err) }
       return r.ok ? r.state.code : null
     } catch { sock.current?.disconnect(); sock.current = null; setStatus('idle'); setErr('net'); return null } finally { clearTimeout(t); setSlow(false) }
   }
@@ -165,8 +183,8 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
     status, err, state, you, slow, cursors, floats, roomCtl, pals: view?.pals ?? [], setErr,
     create: (name: string, man: Man) => enter('create', { name, man }, name),
     join: (code: string, name: string, man: Man) => enter('join', { code, name, man }, name),
-    resume: (code: string) => { const s = savedSeat(code); return s ? enter('rejoin', { code, id: s.id, key: s.key }, s.name) : Promise.resolve(null) },
-    rename: (n: string) => { const name = n.trim(); if (!name) return; ls.set('thaljati:name', name); if (seat.current) { seat.current.name = name; ls.set(seatKey(seat.current.code), JSON.stringify({ id: seat.current.id, key: seat.current.key, name })) } put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, name } : m)) })); sock.current?.emit('name', name) },
+    resume: (code: string, s = tabSeat(code)) => (s ? enter('rejoin', { code, id: s.id, key: s.key, seal: ls.get(sealKey(code)) ?? undefined }, s.name) : Promise.resolve(null)),
+    rename: (n: string) => { const name = n.trim(); if (!name) return; ls.set('thaljati:name', name); if (seat.current) { seat.current.name = name; keepSeat(seat.current.code, { id: seat.current.id, key: seat.current.key, name }) } put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, name } : m)) })); sock.current?.emit('name', name) },
     leave: () => { const s = sock.current; if (s?.connected) s.emit('leave', () => stop('idle')); setTimeout(() => stop('idle'), 400) },
     end: () => sock.current?.emit('end', () => undefined),
     consent: (v: boolean) => { put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, inCard: v } : m)) })); sock.current?.emit('consent', v) },

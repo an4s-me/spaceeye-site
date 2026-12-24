@@ -2,6 +2,7 @@ import type { Tree } from '../../shared/scene'
 import { DYES, type Dye } from '../../shared/ids'
 import { P, C, R, D, L, O, E, G, at, sm, rnd, rr, brush, specks, snowcap, starPath, heartPath, glow, dk, lt, mix, WOOD, GOLD, CRAN, PINE, CREAM, SNOW, type Pt } from './paint'
 import { item } from './items'
+import { foliage } from './foliage'
 import { angleAt, depthOf, reach, wrapDeg } from './spin'
 
 type Shape = { h: number; w: number; n: number; prof: (t: number) => number; lean: (t: number) => number; tips: number; lift: number }
@@ -31,50 +32,6 @@ export const slots = (shape: string): Pt[] => {
     }
   }
   return [...front, ...rest]
-}
-
-const tier = (S: Shape, shape: string, i: number, d: Tree) => {
-  const t0 = Math.max(0, (i - 0.35 - d.density * 0.12) / S.n), t1 = (i + 1) / S.n
-  const a = edge(shape, t0, d.a || 0), b = edge(shape, t1, d.a || 0), r = rnd(i * 31 + shape.length * 7 + d.density)
-  const turn = d.a || 0, tw = i === 0 ? 6 : a.hw * 0.34, tips = Math.max(2, Math.round((S.tips + d.density) * (0.45 + 0.6 * t1)))
-  const drop = 26 + 24 * t1, left: Pt[] = [[a.cx - tw, a.y]], L1: Pt[] = []
-  const y1 = b.y + 14
-  left.push([b.cx - b.hw * 0.52, a.y + (y1 - a.y) * 0.56])
-  // Bough tips sit at fixed angles round the trunk; whichever face us draw the lower edge
-  const N = tips * 2, J = Array.from({ length: N * 2 }, (_, j) => ({ j, d: r(), w: 0.85 + r() * 0.3, f: wrapDeg(-90 + (j * 180) / N + turn) }))
-  const low = (f: number, dy: number): Pt => { const q = reach(f, TK), m = Math.min(1, (90 - Math.abs(f)) / 20); return [b.cx + q * b.hw, y1 + (1 - q * q) * 34 * (0.4 + t1 * 0.8) - Math.abs(q) ** 3 * S.lift * b.hw * 0.55 + drop * (0.15 + (dy - 0.15) * m)] }
-  const seen = J.filter(p => Math.abs(p.f) < 87).sort((p, q) => p.f - q.f)
-  L1.push(low(-90, 0.15), ...seen.map(p => low(p.f, p.j % 2 ? -(0.12 + p.d * 0.22) : 0.55 + p.d * 0.5)), low(90, 0.15))
-  const right: Pt[] = [[b.cx + b.hw * 0.52, a.y + (y1 - a.y) * 0.56], [a.cx + tw, a.y]]
-  const path = sm([...left, ...L1, ...right], true, 0.13)
-  const base = mix('#1D524A', '#3C8570', 1 - t1 * 0.85)
-  // needles follow the fall of the bough
-  const need = (seed: number, col: string, n: number, w: number, op: number, y0 = 0, yr = 1) => {
-    const q = rnd(seed + i * 17)
-    let s = ''
-    for (let k = 0; k < n * 2; k++) {
-      const f = wrapDeg(q() * 360 + turn), u = reach(f, TK), v = y0 + q() * yr, x = a.cx + (b.cx - a.cx) * v + u * (tw + (b.hw - tw) * v) * 0.97, y = a.y + (y1 + 38 - a.y) * v
-      const ang = Math.PI / 2 - u * 0.95 + (q() - 0.5) * 0.5, l = 15 + q() * 17
-      if (Math.abs(f) > 90) continue
-      s += `M${x.toFixed(0)} ${y.toFixed(0)}l${(Math.cos(ang) * l).toFixed(0)} ${(Math.sin(ang) * l).toFixed(0)}`
-    }
-    return L(s, col, w, op)
-  }
-  const m = Math.round((34 + d.density * 22) * (0.4 + t1))
-  let g = P(path, base, { sh: 13, hi: 0, dark: '#0F3540', so: 0.6, in: need(3, dk(base, 0.4), m, 5, 0.5, 0, 0.55) + need(9, lt(base, 0.18), m, 4, 0.55, 0.25, 0.8) + need(5, lt(base, 0.36), Math.round(m * 0.55), 3, 0.5, 0.5, 0.55) })
-  // snow sits on the bough tips and shoulders
-  if (d.snow > 0) {
-    J.forEach(p => {
-      if (p.j % 2 || Math.abs(p.f) > 100 || (d.snow === 1 && (p.j / 2 + i) % 2)) return
-      const k = Math.min(1, (104 - Math.abs(p.f)) / 20), q = reach(p.f, TK), w = (22 + 15 * t1) * (d.snow === 3 ? 1.5 : 1.08) * p.w, at0 = low(Math.max(-90, Math.min(90, p.f)), 0.55 + p.d * 0.5)
-      g += G(snowcap(-w, 6, w, 6, 11 + d.snow * 5, p.j / 2 + i * 5, 0.42), at(at0[0] - q * w * 0.66, at0[1] - 30 - t1 * 6, k, q * 27))
-    })
-    if (d.snow >= 2 && i > 0) {
-      const c = d.snow === 3 ? 3 : 2
-      for (let j = 0; j < c * 2; j++) { const f = wrapDeg(angleAt(((((j % c) + 0.5) / c) * 2 - 1) * 0.72, TK) + (j >= c ? 180 : 0) + (r() - 0.5) * 22 + turn), v = 0.42 + r() * 0.2; if (Math.abs(f) > 84) continue; const q = reach(f, TK) * 0.86, k = Math.min(1, (90 - Math.abs(f)) / 24), x = a.cx + (b.cx - a.cx) * v + q * (tw + (b.hw - tw) * v), y = a.y + (y1 - a.y) * v, w = 17 + 16 * t1 + d.snow * 3; g += G(snowcap(-w, 4, w, 4, 9 + d.snow * 3, j * 3 + i, 0.4), at(x, y, k, q * 24)) }
-    }
-  }
-  return g
 }
 
 /** One long coil from tip to skirt, used by garlands and string lights. `s` runs in degrees along it. */
@@ -144,8 +101,7 @@ const stand = (k: string, c: string, turn = 0) => {
 export const tree = (t: Tree) => {
   const S = SHAPE[t.shape] ?? SHAPE.classic, c = DYES[t.garC as Dye] ?? CRAN
   let s = `<ellipse cx="0" cy="4" rx="${S.w * 0.95}" ry="36" fill="url(#gs)"/>` + R(-26, -TRUNK - 60, 52, 150, 6, WOOD, { sh: 10, hi: 4, in: L('M-10 -190V0M8 -190V0', dk(WOOD, 0.4), 4, 0.5) }) + stand(t.stand, c, t.a || 0)
-  let b = ''
-  for (let i = S.n - 1; i >= 0; i--) b += tier(S, t.shape, i, t)
+  const b = foliage(t)
   const [tx, ty] = tip(t.shape, t.a || 0), z = depthOf(t.a || 0), thin = t.topper === 'snowy' ? 1 : t.topper === 'robin' ? 0.6 : 0.34, sq = Math.abs(z) < 0.999 ? ` scale(${((z < 0 ? -1 : 1) * Math.max(thin, Math.abs(z))).toFixed(3)} 1)` : ''
   s += b + lights(t.lights, t) + garland(t.garland, c, t) + G(topper(t.topper), at(tx, ty + 6, 1, t.shape === 'whimsy' ? 16 * z : 0) + sq)
   return s

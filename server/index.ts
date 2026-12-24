@@ -11,7 +11,7 @@ import { normCode } from '../shared/protocol'
 const PORT = Number(process.env.PORT ?? 8787), DIST = resolve(process.env.DIST_DIR ?? 'dist')
 const ORIGINS = (process.env.ALLOWED_ORIGINS ?? '').split(',').map(s => s.trim()).filter(Boolean)
 const ms = (k: string, d: number) => (Number(process.env[k]) > 0 ? Number(process.env[k]) * 1000 : d)
-const rooms = new Rooms({ ...CONF, idleMs: ms('ROOM_IDLE_S', CONF.idleMs), hostMs: ms('HOST_AWAY_S', CONF.hostMs), graceMs: ms('MEMBER_AWAY_S', CONF.graceMs) })
+const rooms = new Rooms({ ...CONF, idleMs: ms('ROOM_IDLE_S', CONF.idleMs), hostMs: ms('HOST_AWAY_S', CONF.hostMs), graceMs: ms('MEMBER_AWAY_S', CONF.graceMs) }, undefined, process.env.ROOM_SECRET || undefined)
 const FAST = process.env.TEST_FAST === '1'
 
 const app = express()
@@ -29,7 +29,7 @@ if (existsSync(DIST)) {
 app.use((_q, r) => { r.status(404).type('text').send('Not found') })
 
 const http = createServer(app)
-const io = new Server(http, { cors: ORIGINS.length ? { origin: ORIGINS } : undefined, maxHttpBufferSize: 20_000, pingInterval: 15_000, pingTimeout: 12_000, serveClient: false,
+const io = new Server(http, { cors: ORIGINS.length ? { origin: ORIGINS } : undefined, maxHttpBufferSize: 90_000, pingInterval: 15_000, pingTimeout: 12_000, serveClient: false,
   allowRequest: (q, cb) => { const o = q.headers.origin; let same = !o; try { same = same || new URL(o!).host === q.headers.host } catch { /* malformed origin */ } cb(null, same || ORIGINS.includes(o!)) } })
 
 const byIp = new Map<string, { make: Bucket; join: Bucket }>()
@@ -56,7 +56,8 @@ io.on('connection', s => {
 
   s.on('create', (p, c) => { const cb = fn(c), q = ob(p); if (!limits(s).make.take()) return cb({ ok: false, err: 'rate' }); enter(rooms.create(q.name, q.man, s.id), cb) })
   s.on('join', (p, c) => { const cb = fn(c), q = ob(p); if (!limits(s).join.take()) return cb({ ok: false, err: 'rate' }); enter(rooms.join(normCode(String(q.code ?? '')), q.name, q.man, s.id), cb) })
-  s.on('rejoin', (p, c) => { const cb = fn(c), q = ob(p); if (!limits(s).join.take(0.3)) return cb({ ok: false, err: 'rate' }); enter(rooms.rejoin(normCode(String(q.code ?? '')), q.id, q.key, s.id), cb) })
+  // The same seat opened twice: the newer socket gets it, the older one is told and nothing is deleted
+  s.on('rejoin', (p, c) => { const cb = fn(c), q = ob(p); if (!limits(s).join.take(0.3)) return cb({ ok: false, err: 'rate' }); if (q.seal && !rooms.find(normCode(String(q.code ?? '')))) rooms.revive(q.seal); enter(rooms.rejoin(normCode(String(q.code ?? '')), q.id, q.key, s.id), cb) })
   s.on('sync', c => { const cb = fn(c); if (!seat()) return cb({ ok: false, err: 'seat' }); cb({ ok: true, state: rooms.view(room!) }) })
   s.on('man', (m, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take()) return cb({ ok: false, err: 'rate' }); const r = rooms.setMan(room!, x, m); s.to(room!.code).emit('man', r); cb({ ok: true }) })
   s.on('name', (v, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take()) return cb({ ok: false, err: 'rate' }); const a = rooms.rename(room!, x, v); if (a.ok) members(); cb(a) })
@@ -73,6 +74,7 @@ io.on('connection', s => {
 setInterval(() => {
   const { dead, changed } = rooms.sweep()
   dead.forEach(r => { io.to(r.code).emit('ended', 'expired'); io.in(r.code).socketsLeave(r.code) })
+  for (const r of rooms.rooms.values()) if (r.touched > r.sealed && Date.now() - r.sealed > (FAST ? 900 : 9000) && r.seats.some(x => x.online)) io.to(r.code).emit('seal', rooms.seal(r))
   changed.forEach(r => io.to(r.code).emit('members', { hostId: r.hostId, members: rooms.view(r).members }))
   if (byIp.size > 5000) for (const [k, b] of byIp) if (b.make.full && b.join.full) byIp.delete(k)
 }, FAST ? 500 : 5000).unref()

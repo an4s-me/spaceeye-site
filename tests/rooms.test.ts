@@ -14,14 +14,14 @@ import { DEFAULT_MAN, DEFAULT_TREE } from '../shared/scene'
 
 const setup = (conf = {}) => {
   let t = 1e6; const R = new Rooms({ ...CONF, ...conf }, () => t)
-  const a = R.create('يوسف', 'tree', {}, 's1'); if (!a.ok) throw new Error()
+  const a = R.create('يوسف', {}, 's1'); if (!a.ok) throw new Error()
   const b = R.join(a.room.code, 'سارة', {}, 's2'); if (!b.ok) throw new Error()
   return { R, a, b, room: a.room, tick: (ms: number) => { t += ms } }
 }
 const orn = (id: string, x = 0.5) => ({ id, k: 'ball', x, y: 0.5, s: 1, r: 0, f: false })
 
 describe('rooms', () => {
-  it('codes are 8 unambiguous characters and never repeat', () => { const R = new Rooms(), s = new Set<string>(); for (let i = 0; i < 800; i++) { const r = R.create('a', 'men', {}, 's' + i); if (r.ok) { expect(r.room.code).toMatch(/^[2-9A-HJKMNP-Z]{8}$/); s.add(r.room.code) } } expect(s.size).toBe(800) })
+  it('codes are 8 unambiguous characters and never repeat', () => { const R = new Rooms(), s = new Set<string>(); for (let i = 0; i < 800; i++) { const r = R.create('a', {}, 's' + i); if (r.ok) { expect(r.room.code).toMatch(/^[2-9A-HJKMNP-Z]{8}$/); s.add(r.room.code) } } expect(s.size).toBe(800) })
   it('two people adding at once keep both ornaments', () => { const { R, a, b, room } = setup(); R.op(room, a.seat, { id: 'op-a1', t: 'add', item: orn('i1') }); R.op(room, b.seat, { id: 'op-b1', t: 'add', item: orn('i2') }); expect(room.items.map(i => i.id)).toEqual(['i1', 'i2']); expect(room.items[1].by).toBe(b.seat.id) })
   it('a resent operation is applied once', () => { const { R, a, room } = setup(); const o = { id: 'op-dup', t: 'add', item: orn('i1') }; const x = R.op(room, a.seat, o), y = R.op(room, a.seat, o); expect(y.ack).toBe(x.ack); expect(y.ev).toBeUndefined(); expect(room.items).toHaveLength(1); expect(room.rev).toBe(1) })
   it('the second of two simultaneous moves is refused with the current item', () => {
@@ -32,13 +32,21 @@ describe('rooms', () => {
   })
   it('moves cannot change owner, id or kind, and are clamped', () => { const { R, a, b, room } = setup(); R.op(room, a.seat, { id: 'op-1a', t: 'add', item: orn('i1') }); R.op(room, b.seat, { id: 'op-1b', t: 'set', item: 'i1', rev: 1, p: { x: 99, s: 50, k: 'bear', by: 'me', id: 'zz' } }); expect(room.items[0]).toMatchObject({ id: 'i1', k: 'ball', by: a.seat.id, x: 1.05, s: 3 }) })
   it('rejects unknown art, bad ops and overfull trees', () => { const { R, a, room } = setup(); expect(R.op(room, a.seat, { id: 'op-x1', t: 'add', item: { ...orn('q'), k: '<script>' } }).ack.ok).toBe(false); expect(R.op(room, a.seat, null).ack.ok).toBe(false); expect(R.op(room, a.seat, { id: 'op-x2', t: 'nuke' }).ack.ok).toBe(false); for (let i = 0; i < LIMITS.roomItems; i++) R.op(room, a.seat, { id: 'op-f' + i, t: 'add', item: orn('f' + i) }); expect(R.op(room, a.seat, { id: 'op-last', t: 'add', item: orn('zz') }).ack).toMatchObject({ err: 'limit' }) })
-  it('only the host changes room settings or reveals; card needs consent', () => { const { R, a, b, room } = setup(); expect(R.hostSet(room, b.seat, { mode: 'men' })).toMatchObject({ err: 'host_only' }); R.hostSet(room, a.seat, { mode: 'men' }); expect(R.hostSet(room, a.seat, { revealed: true })).toMatchObject({ err: 'nobody' }); R.consent(room, b.seat, true); expect(R.hostSet(room, a.seat, { revealed: true }).ok).toBe(true) })
+  it('only the host changes room settings', () => { const { R, a, b, room } = setup(); expect(R.hostSet(room, b.seat, { bg: 'night' })).toMatchObject({ err: 'host_only' }); expect(R.hostSet(room, a.seat, { bg: 'night', greet: 2 }).ok).toBe(true); expect(room).toMatchObject({ bg: 'night', greet: 2 }) })
+  it('taking a seat again never touches the other seats or the room', () => { const { R, a, b, room } = setup(); const x = R.rejoin(room.code, a.seat.id, a.key, 's7'); expect(x.ok && x.old).toBe('s1'); expect(R.drop(room, a.seat, 's1')).toBe(false); expect(a.seat.online).toBe(true); expect(room.seats).toEqual([a.seat, b.seat]); expect(R.find(room.code)).toBe(room); expect(room.hostId).toBe(a.seat.id) })
+  it('same name twice stays readable', () => { const { R, room } = setup(); const c = R.join(room.code, 'سارة', {}, 's3'); expect(c.ok && c.seat.name).toBe('سارة 2') })
+  it('pins on a snowman belong to his owner and leave with him', () => { const { R, a, b, room } = setup(); R.op(room, b.seat, { id: 'op-p1', t: 'add', item: { ...orn('p1'), m: true, a: 20 } }); R.op(room, a.seat, { id: 'op-t1', t: 'add', item: { ...orn('t1'), t: true, a: 170 } }); expect(R.op(room, a.seat, { id: 'op-p2', t: 'set', item: 'p1', rev: 1, p: { x: 0.1 } }).ack.ok).toBe(false); expect(R.op(room, a.seat, { id: 'op-p3', t: 'del', item: 'p1' }).ack.ok).toBe(false); R.leave(room, b.seat); expect(room.items.map(i => i.id)).toEqual(['t1']) })
+  it('a sealed room comes back after a restart, a forged one does not', () => {
+    const A = new Rooms(CONF, undefined, 'secret-1'), h = A.create('يوسف', {}, 's1'); if (!h.ok) throw 0; A.op(h.room, h.seat, { id: 'op-s1', t: 'add', item: orn('i1') }); const token = A.seal(h.room); expect(token).not.toContain(h.key)
+    const B = new Rooms(CONF, undefined, 'secret-1'), r = B.revive(token); expect('code' in r && r.code).toBe(h.room.code); expect(B.rejoin(h.room.code, h.seat.id, h.key, 's2').ok).toBe(true); expect(B.find(h.room.code)!.items).toHaveLength(1)
+    expect(B.revive(token)).toBe(B.find(h.room.code)); const C = new Rooms(CONF, undefined, 'secret-2'); expect(C.revive(token)).toMatchObject({ ok: false }); expect(C.revive('x.y')).toMatchObject({ ok: false }); expect(C.revive({})).toMatchObject({ ok: false })
+  })
   it('rejoin needs the secret key', () => { const { R, a, room } = setup(); expect(R.rejoin(room.code, a.seat.id, 'guess', 's9')).toMatchObject({ err: 'seat' }); expect(R.rejoin(room.code, a.seat.id, a.key, 's9').ok).toBe(true) })
   it('keys and socket ids never reach other members', () => { const { R, a, room } = setup(); const j = JSON.stringify(R.view(room)); expect(j).not.toContain(a.key); expect(j).not.toContain('"sid"'); expect(j).not.toContain('"key"') })
   it('seventh person is refused', () => { const { R, room } = setup(); for (let i = 0; i < 4; i++) expect(R.join(room.code, 'n' + i, {}, 'q' + i).ok).toBe(true); expect(R.join(room.code, 'x', {}, 'q9')).toMatchObject({ err: 'room_full' }) })
   it('host leaves or vanishes: the role moves on', () => { const { R, a, b, room, tick } = setup(); R.drop(room, a.seat, 's1'); tick(5000); R.sweep(); expect(room.hostId).toBe(a.seat.id); tick(CONF.hostMs); R.sweep(); expect(room.hostId).toBe(b.seat.id); const s = setup(); s.R.leave(s.room, s.a.seat); expect(s.room.hostId).toBe(s.b.seat.id) })
   it('rooms expire when idle and when old', () => { const { R, room, tick } = setup(); tick(CONF.idleMs + 1); expect(R.join(room.code, 'x', {}, 'z')).toMatchObject({ err: 'room_not_found' }); const s = setup({ idleMs: 1e12 }); s.tick(CONF.maxMs + 1); expect(s.R.sweep().dead).toHaveLength(1) })
-  it('rooms do not leak into each other', () => { const { R, a, room } = setup(); const o = R.create('x', 'tree', {}, 'o1'); if (!o.ok) throw 0; R.op(room, a.seat, { id: 'op-1a', t: 'add', item: orn('i1') }); expect(o.room.items).toHaveLength(0) })
+  it('rooms do not leak into each other', () => { const { R, a, room } = setup(); const o = R.create('x', {}, 'o1'); if (!o.ok) throw 0; R.op(room, a.seat, { id: 'op-1a', t: 'add', item: orn('i1') }); expect(o.room.items).toHaveLength(0) })
 })
 describe('scene safety', () => {
   it('strips bidi overrides and trims by character', () => { expect(cleanText('a\u202eb\u0000c', 9)).toBe('a b c'); expect([...cleanText('ك'.repeat(90), 44)]).toHaveLength(44) })

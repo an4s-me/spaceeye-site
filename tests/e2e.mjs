@@ -1,4 +1,4 @@
-// Release checks in a real Chrome. Usage: node tests/e2e.mjs [url] [solo|rooms|all]
+// Solo release checks in a real Chrome. Usage: node tests/e2e.mjs [url]. Rooms: tests/rooms-e2e.mjs
 import { chromium } from 'playwright-core'
 import { mkdirSync, writeFileSync } from 'fs'
 const url = process.argv[2] ?? 'http://localhost:8787/', part = process.argv[3] ?? 'all', OUT = process.env.OUT ?? '/tmp/qa'
@@ -141,41 +141,6 @@ if (part !== 'rooms') {
   { const p = await open(390, 844, { reducedMotion: 'reduce' }); await p.goto(url + '#man'); await p.waitForSelector('.studio'); await W(p, 400); ok('reduced motion stops animation', (await p.evaluate(() => document.getAnimations().filter(a => a.playState === 'running').length)) === 0); await p.context().close() }
 }
 
-if (part !== 'solo') {
-  const enter = async (p, name, hash) => { await p.goto(url + (hash ?? '#room')); await p.waitForSelector('.card input'); await p.fill('.card input', name) }
-  const make = async (p, name, tree) => { await enter(p, name); if (tree) await p.click('.modes button:nth-child(2)'); await p.click('.card .felt.big'); await p.waitForSelector('.crowd', { timeout: 60000 }); return p.evaluate(() => location.hash) }
-  const join = async (p, name, h) => { await enter(p, name, h); await p.click('.card .felt.big'); await p.waitForSelector('.crowd', { timeout: 60000 }) }
-  const orns = p => p.$$eval('.orn', a => a.map(e => e.dataset.id + e.style.transform).sort().join('|')), same = async (n, ...P) => { let v; for (let i = 0; i < 30; i++) { v = await Promise.all(P.map(orns)); if (v.every(x => x === v[0])) return ok(n, true); await W(P[0], 100) } ok(n, false, v.map(x => x.split('|').length).join('/')) }
-  const A = await open(390, 844), B = await open(430, 932)
-  // seed a solo draft and prove the room never touches it
-  await A.goto(url + '#tree'); await A.waitForSelector('.studio'); await A.click('[data-t=orn]'); await A.click('[data-k=dove]'); await W(A, 300); const solo = JSON.stringify(await draft(A, 'tree'))
-  const h = await make(A, 'يوسف', true); await audit(A, 'room host'); await join(B, 'Sara', h); await W(A, 400); ok('both present', (await A.$$('.crowd span')).length === 2 && (await B.$$('.crowd span')).length === 2)
-  await Promise.all([A.click('.tile[data-k=ball]'), B.click('.tile[data-k=bell]')]); await Promise.all([A.click('.tile[data-k=star]'), B.click('.tile[data-k=cane]')]); await W(A, 500); ok('simultaneous adds all survive', (await A.$$('.orn')).length === 4, (await A.$$('.orn')).length); await same('trees match', A, B)
-  // both grab the same ornament
-  const id = await A.$eval('.orn', e => e.dataset.id), drag = async (p, dx, dy) => { const q = await p.locator(`[data-id="${id}"]`).boundingBox(), x = q.x + q.width / 2, y = q.y + q.height / 2; await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.move(x + dx, y + dy, { steps: 6 }); await p.mouse.up() }
-  await Promise.all([drag(A, -50, 40), drag(B, 60, 50)]); await W(A, 900); await same('collision settles to one truth', A, B); ok('nothing lost in collision', (await A.$$('.orn')).length === 4)
-  await B.mouse.move(200, 300); await B.mouse.move(210, 310); await W(A, 300); ok('live cursor with name', (await A.textContent('.cursor b').catch(() => '')) === 'Sara'); await B.click('.reacts button'); await W(A, 200); ok('reaction arrives', (await A.$$('.floats span')).length === 1)
-  await A.locator(`[data-id="${id}"]`).focus(); await A.keyboard.press('Enter'); await W(A, 200); ok('ownership tag', (await A.textContent('.tag').catch(() => '')).includes('علّگها'))
-  await B.click('.float button'); await W(A, 500); await same('undo of my own step syncs', A, B); ok('non-host has no reveal', !(await B.$('.bar .go')))
-  // drop the line, change things, come back
-  const n0 = (await A.$$('.orn')).length; await B.context().setOffline(true); await B.evaluate(() => dispatchEvent(new Event('offline'))); await A.click('.tile[data-k=heart]'); await W(A, 300); ok('host keeps playing', (await A.$$('.orn')).length === n0 + 1); await B.waitForSelector('.lost:not(.calm)', { timeout: 40000 }).then(() => ok('offline is shown', true), () => ok('offline is shown', false)); await B.context().setOffline(false); await B.waitForFunction(() => !document.querySelector('.lost:not(.calm)'), null, { timeout: 40000 }); await W(B, 600); await same('reconnect catches up', A, B)
-  await B.reload(); await B.waitForSelector('.crowd', { timeout: 20000 }); await W(B, 500); ok('refresh rejoins the same seat', (await A.$$('.crowd span')).length === 2); await same('snapshot after refresh', A, B)
-  const C = await open(390, 844); await join(C, 'علي', h); await W(C, 300); await same('late joiner sees everything', A, C)
-  // consent + reveal
-  await A.click('.bar .go'); await A.waitForSelector('.result', { timeout: 20000 }); await B.waitForSelector('.result', { timeout: 20000 }); ok('tree card opens for everyone', true); await A.keyboard.press('Escape'); await B.keyboard.press('Escape'); await W(A, 400)
-  ok('no photos in rooms', !(await A.$('.tile.mine'))); await A.click('.crowd'); await audit(A, 'people sheet'); await A.click('.hostbox .seg button:nth-child(1)'); await A.click('.sheet .x'); await B.waitForSelector('.studio.man'); ok('host switches game for all', true)
-  await A.click('.bar .go'); await W(A, 400); ok('no reveal without consent', !(await A.$('.result')) && (await A.textContent('.toast')).includes('يوافق'))
-  await B.click('[data-k=crown]'); await C.click('[data-k=pot]'); await A.click('.consent'); await B.click('.consent'); await W(A, 500); await A.click('.crowd'); ok('live previews', (await A.$$('.people li')).length === 3); ok('consent visible', (await A.$$eval('.people small', a => a.filter(x => x.textContent.includes('بالبطاقة')).length)) === 2); await A.click('.sheet .x')
-  ok('old card closed on switch', !(await C.$('.sheet.export'))); await A.click('.bar .go'); await C.waitForSelector('.result', { timeout: 20000 }); await A.waitForSelector('.result'); const g = await grab(A), q = png(g.buf); ok('group story 1080×1920', q.w === 1080 && q.h === 1920); writeFileSync(`${OUT}/group.png`, g.buf); await A.keyboard.press('Escape'); await B.keyboard.press('Escape'); await C.keyboard.press('Escape'); await W(A, 300); ok('card can be reopened by anyone', (await C.textContent('.bar .go')).includes('شوف'))
-  // host leaves → handoff; other rooms isolated; bad codes
-  const D = await open(390, 844), h2 = await make(D, 'غريب', true); ok('rooms are separate', h2 !== h && (await D.$$('.crowd span')).length === 1)
-  await A.click('.bar .rb'); await A.click('.sheet .felt'); await A.waitForSelector('.home'); await W(B, 500); ok('host handoff', !!(await B.$('.bar .go')) || !!(await C.$('.bar .go'))); ok('solo draft untouched by rooms', JSON.stringify(await draft(A, 'tree')) === solo)
-  await enter(D, 'غريب', '#room-ZZZZ2222').catch(() => undefined); const X = await open(390, 844); await enter(X, 'س', '#room-ZZZZ2222'); await X.click('.card .felt.big'); await X.waitForSelector('.err'); ok('invalid code explained', (await X.textContent('.err')).includes('ماكو غرفة')); await audit(X, 'invalid code'); await X.screenshot({ path: `${OUT}/invalid.png` })
-  await B.click('.crowd'); if (await B.$('.link.hot')) { await B.click('.link.hot'); await B.click('.sheet.small .felt'); await C.waitForSelector('.err', { timeout: 5000 }); ok('closing the room tells everyone', (await C.textContent('.err')).includes('سدّها')) } else ok('second member became host', false)
-  // raw protocol abuse
-  const { io } = await import('socket.io-client'), s = io(new URL(url).origin, { transports: ['websocket'], extraHeaders: { origin: new URL(url).origin } }); const em = (e, ...a) => s.timeout(4000).emitWithAck(e, ...a).catch(() => 'timeout')
-  ok('stranger cannot edit', (await em('op', { id: 'abcd', t: 'add', item: { id: 'a', k: 'ball' } })).err === 'seat'); ok('stranger cannot read', (await em('sync')).err === 'seat'); ok('stranger cannot end', (await em('end')).err === 'host_only'); ok('stolen seat id refused', (await em('rejoin', { code: h2.slice(6), id: 'x', key: 'y' })).ok === false); let lim = 0; for (let i = 0; i < 90; i++) { const r = await em('sync'); if (r.ok) lim = 1 } ok('garbage never crashes', lim === 0 && (await em('create', null)).err === 'name'); s.disconnect()
-}
 await b.close()
 ok('no console or page errors', !errs.length, [...new Set(errs)].slice(0, 4).join(' | '))
 console.log(`\n${pass} passed, ${bad.length} failed`); bad.forEach(x => console.log(' ✗', x)); process.exit(bad.length ? 1 : 0)

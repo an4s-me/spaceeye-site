@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BGS, REACTIONS } from '../../shared/ids'
-import { DEFAULT_TEXT, LIMITS, W, H, type Man } from '../../shared/scene'
+import { cleanMan, DEFAULT_MAN, DEFAULT_TEXT, LIMITS, W, H, type Man } from '../../shared/scene'
+import { MOODS } from '../presets'
 import { CODE_RE, normCode } from '../../shared/protocol'
 import { asset, copy, type Card } from '../export'
-import { crewLayers, pin, see } from '../art/scene'
+import { crewLayers, nameAt, pin, see } from '../art/scene'
 import { GREET, nm, T, type Key, type Lang } from '../i18n'
 import { layout, dirOf, type Placed } from '../text'
 import qrcode from 'qrcode-generator'
-import { savedSeat, useRoom, wake, type RoomApi } from '../net'
+import { claim, oldSeat, seatBusy, tabSeat, useRoom, wake, type RoomApi } from '../net'
 import { ls } from '../store'
 import { Studio } from './Studio'
 import { ExportSheet } from './ExportSheet'
@@ -20,17 +21,30 @@ const HUES = ['#C93F42', '#2A6B5C', '#D9723B', '#2B4A6F', '#7C3F63', '#8A5A3C']
 
 /** Nobody has to type anything to get in: a friendly stand-in name until they pick their own. */
 const NICK = { ar: ['ندفة', 'ثلّوج', 'بردان', 'دفيان', 'گطنة', 'شتوي', 'جليدة', 'رايقة'], en: ['Flurry', 'Frosty', 'Mitten', 'Cocoa', 'Icicle', 'Pinecone', 'Chilly', 'Snowdrop'] }
-export const Room = ({ code, lang, solo, go, toast }: Props) => {
+export const Room = ({ code, lang, solo: mine0, go, toast }: Props) => {
+  // Someone who never opened the studio still arrives dressed, so a room is never six copies of one snowman
+  const solo = useMemo(() => (JSON.stringify({ ...mine0, x: 0, y: 0, s: 0 }) === JSON.stringify({ ...DEFAULT_MAN, x: 0, y: 0, s: 0 }) ? cleanMan({ ...MOODS[Math.floor(Math.random() * MOODS.length)].make().man, a: 0 }) : mine0), [mine0])
   const t = T(lang)
   const say = useCallback((k: string, x?: string) => { const s = T(lang)(k as Key); toast(x ? `${x} ${s}` : s) }, [lang, toast])
   const r = useRoom(say), [typed, setTyped] = useState(''), tried = useRef(''), C = normCode(typed), invited = normCode(code)
   const me = () => (ls.get('thaljati:name') ?? '').trim() || NICK[lang][Math.floor(Math.random() * NICK[lang].length)]
   useEffect(() => { wake() }, [])
-  // An invite link goes straight in: back to your own seat if you had one, otherwise a new one
-  const enter = () => { tried.current = code; void (async () => { if (savedSeat(code) && await r.resume(code)) return; await r.join(invited, me(), solo) })() }
+  const [was, setWas] = useState<ReturnType<typeof oldSeat>>(null)
+  const fresh = () => { setWas(null); void r.join(invited, me(), solo) }
+  /** An invite link goes straight in. A refresh keeps this tab's own seat; a second tab is a new guest; a closed tab is offered its old place. */
+  const enter = () => { tried.current = code; void (async () => {
+    const mine = tabSeat(code)
+    if (mine && await claim(mine.id)) { if (await r.resume(code, mine)) return; if (tabSeat(code)) return } // still ours, only the network failed
+    const old = oldSeat(code)
+    if (old && old.id !== mine?.id && !(await seatBusy(old.id))) return setWas(old)
+    fresh()
+  })() }
+  const back = async () => { const s = was!; setWas(null); if (!(await claim(s.id)) || !(await r.resume(code, s))) fresh() }
   useEffect(() => { if (code && tried.current !== code && r.status === 'idle') enter() }, [code])
   useEffect(() => { if (r.state && r.status === 'in' && code !== r.state.code) { tried.current = r.state.code; go('room-' + r.state.code) } }, [r.state?.code, r.status])
   if (r.state && (r.status === 'in' || r.status === 'lost')) return <Live r={r} lang={lang} toast={toast} go={go} />
+  if (r.status === 'elsewhere') return <main className="lobby"><img className="back" src={asset('bg/night.webp')} alt="" /><div className="card"><button className="rb x" aria-label={t('home')} onClick={() => go('')}><Ico n="home" /></button><h1>{t('elseT')}</h1><p>{t('elseB')}</p><button className="felt big" onClick={async () => { const s = oldSeat(code); if (s && await r.resume(code, s)) return }}>{t('takeBack')}</button><button className="felt quiet" onClick={fresh}>{t('asGuest')}</button></div></main>
+  if (was) return <main className="lobby"><img className="back" src={asset('bg/night.webp')} alt="" /><div className="card"><button className="rb x" aria-label={t('home')} onClick={() => go('')}><Ico n="home" /></button><h1>{t('wasT')}</h1><p>{t('wasB')}</p><button className="felt big" onClick={back}><bdi>{t('backAs')} «{was.name}»</bdi></button><button className="felt quiet" onClick={fresh}>{t('asGuest')}</button></div></main>
   const busy = r.status === 'joining'
   const err = r.status === 'ended' ? (r.err === 'ended' ? 'e_ended' : 'e_room_not_found') : r.err ? (['room_not_found', 'room_full', 'rate', 'net', 'code'].includes(r.err) ? 'e_' + r.err : r.err === 'seat' ? 'e_room_not_found' : 'e_net') : ''
   const again = !!code && !busy && r.status === 'idle' && ['net', 'rate', 'room_full'].includes(r.err)
@@ -65,7 +79,7 @@ const Live = ({ r, lang, toast, go }: { r: RoomApi; lang: Lang; toast: (s: strin
   const card = useMemo<Card | null>(() => {
     if (sheet !== 'card') return null
     const pals = r.pals.filter(p => s.members.find(m => m.id === p.id)?.inCard)
-    const tag = (p: (typeof pals)[number]): Placed => ({ text: p.name, x: p.man.x * W, y: p.man.y * H + 52, size: 34, font: 'Marhey', weight: 700, color: '#183E3B', halo: '#FFFFFF', align: 'center', dir: dirOf(p.name) })
+    const tag = (p: (typeof pals)[number]): Placed => ({ text: p.name, x: nameAt(p.man, r.pals.length)[0], y: nameAt(p.man, r.pals.length)[1], size: pals.length > 4 ? 28 : 34, font: 'Marhey', weight: 700, color: '#183E3B', halo: '#FFFFFF', align: 'center', dir: dirOf(p.name) })
     return { bg: s.bg, credit: true, art: crewLayers({ ...s.tree, a: turn }, scene.items, pals, s.bg), text: [...(layout({ ...DEFAULT_TEXT, greet, y: 0.15, color: BG_INK[s.bg].ink }, s.bg)?.lines ?? []), ...pals.map(tag)] }
   }, [sheet, r.pals, scene.items, s.tree, s.bg, greet, turn])
 
@@ -75,7 +89,7 @@ const Live = ({ r, lang, toast, go }: { r: RoomApi; lang: Lang; toast: (s: strin
   const rename = (n: string) => { r.rename(n); setAsked(true) }
   const top = <>
     <button className="rb" aria-label={t('leave')} title={t('leave')} onClick={() => setSheet('leave')}><Ico n="out" /></button>
-    <button className="crowd" onClick={() => setGather(n => n + 1)} aria-label={`${t('all')} ${s.members.length}`}>{s.members.map(m => <span key={m.id} className={m.online ? '' : 'off'} style={{ borderColor: hue(m.id) }}><HeadArt m={m.man} /></span>)}</button>
+    <button className="crowd" onClick={() => setGather(n => n + 1)} aria-label={`${t('all')} ${s.members.length}`}>{s.members.map(m => <span key={m.id} className={m.online ? '' : 'off'} style={{ borderColor: hue(m.id) }}><HeadArt tall m={m.man} /></span>)}</button>
     <button className="rb inv" aria-label={t('inviteF')} title={t('inviteF')} onClick={() => setSheet('invite')}><Ico n="add" /></button>
     <button className="felt go" onClick={() => setSheet('card')}>{t('done')}</button>
   </>
@@ -85,7 +99,8 @@ const Live = ({ r, lang, toast, go }: { r: RoomApi; lang: Lang; toast: (s: strin
       : !asked ? <form className="lost calm who" onSubmit={e => { e.preventDefault(); const v = new FormData(e.currentTarget).get('n') as string; if (v.trim()) r.rename(v); setAsked(true) }}><input name="n" dir="auto" aria-label={t('yourName')} placeholder={t('whoAreYou')} maxLength={LIMITS.member} autoComplete="nickname" enterKeyHint="done" /><button aria-label={t('okName')}><Ico n="check" /></button></form> : null}
   </>
   const crewPanel = <div className="gang">
-    <div className="mates">{s.members.map(m => <span key={m.id} className={m.online ? '' : 'off'}><HeadArt m={m.man} /><b dir="auto" style={{ color: hue(m.id) }}>{m.name}</b><small>{m.id === r.you ? t('you') : m.online ? (m.id === s.hostId ? t('host') : '') : t('away')}</small></span>)}
+    <b className="count" role="status">{t('online')} {s.members.filter(m => m.online).length} / 6</b>
+    <div className="mates">{s.members.map(m => <span key={m.id} className={m.online ? '' : 'off'}><HeadArt tall m={m.man} /><b dir="auto" style={{ color: hue(m.id) }}>{m.name}</b><small>{m.id === r.you ? t('you') : m.online ? (m.id === s.hostId ? t('host') : '') : t('away')}</small></span>)}
       {s.members.length < 6 ? <button className="addmate" onClick={() => setSheet('invite')}><Ico n="add" /><b>{t('inviteF')}</b></button> : null}</div>
     <div className="reacts" role="group" aria-label={t('react')}>{REACTIONS.map(k => <button key={k} data-r={k} aria-label={nm(lang, k)} onClick={() => r.react(k)}><ItemArt k={k} /></button>)}</div>
     <button className={'consent' + (me.inCard ? ' on' : '')} aria-pressed={me.inCard} onClick={() => r.consent(!me.inCard)}><i>{me.inCard ? <Ico n="check" /> : null}</i>{t('incard')}</button>
@@ -104,7 +119,7 @@ const Live = ({ r, lang, toast, go }: { r: RoomApi; lang: Lang; toast: (s: strin
       <div className="ways"><a className="felt big" href={`https://wa.me/?text=${encodeURIComponent(t('inviteMsg') + '\n' + url)}`} target="_blank" rel="noopener noreferrer"><Ico n="chat" />{t('viaWa')}</a>
         {canShare ? <button className="felt gold" onClick={send}><Ico n="share" />{t('viaApps')}</button> : null}<button className="felt quiet" onClick={copyIt}><Ico n="link" />{t('copyLink')}</button></div>
       <div className="near"><Qr url={url} label={t('scan')} /><p>{t('scan')}<b className="codeline" dir="ltr">{s.code}</b></p></div>
-      <div className="came" role="status">{others.length ? others.map(m => <span key={m.id}><HeadArt m={m.man} /><b dir="auto">{m.name}</b></span>) : <p>{t('nobodyYet')}</p>}</div>
+      <div className="came" role="status">{others.length ? others.map(m => <span key={m.id}><HeadArt tall m={m.man} /><b dir="auto">{m.name}</b></span>) : <p>{t('nobodyYet')}</p>}</div>
       <button className="link" onClick={() => setSheet('')}>{t(others.length ? 'letsGo' : 'startAlone')}</button></Sheet> : null}
     {card ? <ExportSheet card={card} lang={lang} title={t('r_all')} toast={toast} onClose={() => setSheet('')} /> : null}
     {sheet === 'leave' ? <Sheet label={t('leaveQ')} onClose={() => setSheet('')} cls="small"><h2>{t('leaveQ')}</h2><p>{t('leaveB')}</p><div className="row"><button className="felt" onClick={() => { r.leave(); go('') }}>{t('leave')}</button><button className="felt quiet" onClick={() => setSheet('')}>{t('cancel')}</button></div></Sheet> : null}

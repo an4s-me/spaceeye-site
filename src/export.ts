@@ -12,9 +12,12 @@ const credit = (c: CanvasRenderingContext2D, dark: boolean) => {
   const w = c.measureText('SPACE EYE').width, x = -(w + 46) / 2
   c.beginPath(); c.ellipse(x + 14, 0, 15, 8, -0.5, 0, 7); c.stroke(); c.beginPath(); c.arc(x + 14, 0, 4.6, 0, 7); c.fill(); if (!dark) { c.save(); c.globalAlpha = 0.9; c.strokeStyle = '#7A1F28'; c.lineWidth = 9; c.lineJoin = 'round'; c.strokeText('SPACE EYE', x + 42, 1); c.restore() } c.fillText('SPACE EYE', x + 42, 1); c.restore()
 }
+/** Safari can paint an SVG before the pictures inside it are ready, so it gets one throwaway pass first. */
+const SAFARI = typeof navigator !== 'undefined' && /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent)
+const settle = async (im: HTMLImageElement) => { if (!SAFARI) return im; const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d')!; for (let i = 0; i < 3; i++) { x.drawImage(im, 0, 0, 32, 32); await new Promise(r => setTimeout(r, 60)) } return im }
 /** Paints the card from scene data only; nothing from the editor DOM can leak into it. */
 export const renderCard = async (card: Card, shape: ShapeK): Promise<Blob> => {
-  const urls: string[] = [], svg = (a: string) => { const u = URL.createObjectURL(new Blob([wrapSvg(a, shape, W)], { type: 'image/svg+xml' })); urls.push(u); return load(u) }
+  const urls: string[] = [], svg = (a: string) => { const u = URL.createObjectURL(new Blob([wrapSvg(a, shape, W)], { type: 'image/svg+xml' })); urls.push(u); return load(u).then(im => (a.includes('#fir_') ? settle(im) : im)) }
   try {
     const layers = typeof card.art === 'string' ? [card.art] : card.art
     const [bg] = await Promise.all([load(asset(`bg/${card.bg}.webp`)), loadFonts([...new Set(['Marhey', ...card.text.map(t => t.font)])])])

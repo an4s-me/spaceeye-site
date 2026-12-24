@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef, type ReactNode } from 'react'
-import { DEFS } from '../art/paint'
+import { defsFor } from '../art/scene'
 import { item, defaultDye } from '../art/items'
 import { partThumb, man } from '../art/man'
 import { tree, topper } from '../art/tree'
@@ -18,7 +18,7 @@ export const Ico = ({ n }: { n: string }) => <svg className="ico" viewBox="0 0 2
 const cache = new Map<string, string>()
 const uri = (key: string, make: () => [string, string]) => {
   let u = cache.get(key)
-  if (!u) { const [a, vb] = make(); u = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}"><defs>${DEFS}</defs>${a}</svg>`); if (cache.size > 900) cache.clear(); cache.set(key, u) }
+  if (!u) { const [a, vb] = make(); u = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}"><defs>${defsFor(a)}</defs>${a}</svg>`); if (cache.size > 900) cache.clear(); cache.set(key, u) }
   return u
 }
 const Img = ({ src, cls = '' }: { src: string; cls?: string }) => <img src={src} alt="" draggable={false} className={'art ' + cls} />

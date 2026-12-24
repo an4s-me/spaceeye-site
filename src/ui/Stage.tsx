@@ -4,7 +4,7 @@ import type { Adj } from '../../shared/ids'
 import { man, manBox, partFrame } from '../art/man'
 import { edge, SHAPE, tree, twinkles } from '../art/tree'
 import { base } from '../art/items'
-import { itemBody, layers, onTree, see, slotPts, treeAt } from '../art/scene'
+import { itemBody, layers, nameAt, onTree, see, slotPts, treeAt } from '../art/scene'
 import { depthOf } from '../art/spin'
 import type { Pal } from '../art/scene'
 import { asset } from '../export'
@@ -44,12 +44,12 @@ const Orn = memo(({ i, sel, name, tag, onDown, onKey, still }: { i: Item; sel: b
 })
 
 /** A friend's snowman, live. Drawn once per change of outfit, then only moved. */
-const Friend = memo(({ p, hue, away }: { p: Pal; hue: string; away: string }) => {
+const Friend = memo(({ p, hue, away, n, dim }: { p: Pal; hue: string; away: string; n: number; dim?: boolean }) => {
   const key = JSON.stringify({ ...p.man, x: 0, y: 0, s: 1 }), art = useMemo(() => man({ ...p.man, x: 0, y: 0, s: 1 }, { anim: true }), [key])
   const L = useMemo(() => layers({ mode: 'man', man: p.man, items: p.pins } as Scene), [p.man, p.pins]), orn = (i: Item) => <Orn key={i.id} still i={i} sel={false} name="" onDown={() => undefined} onKey={() => undefined} />
-  return <div className={'pal' + (p.online ? '' : ' off')} data-pal={p.id}>{L.manBack.map(orn)}<div className="subject" role="img" aria-label={p.name} style={{ transform: `translate(${p.man.x * W}px,${p.man.y * H}px) scale(${p.man.s})` }}><Raw html={art} cls="squish" /></div>{L.manFront.map(orn)}<NameTag p={p} hue={hue} note={p.online ? '' : away} /></div>
+  return <div className={'pal' + (p.online ? '' : ' off') + (dim ? ' dim' : '')} data-pal={p.id}>{L.manBack.map(orn)}<div className="subject" role="img" aria-label={p.name} style={{ transform: `translate(${p.man.x * W}px,${p.man.y * H}px) scale(${p.man.s})` }}><Raw html={art} cls="squish" /></div>{L.manFront.map(orn)}<NameTag p={p} hue={hue} n={n} note={p.online ? '' : away} /></div>
 })
-const NameTag = ({ p, hue, note }: { p: Pal; hue: string; note?: string }) => <b className="nametag" dir="auto" style={{ transform: `translate(${p.man.x * W}px,${p.man.y * H + 26}px) translateX(-50%)`, color: hue }}>{p.name}{note ? <small> {note}</small> : null}</b>
+const NameTag = ({ p, hue, n, note }: { p: Pal; hue: string; n: number; note?: string }) => { const [x, y, up] = nameAt(p.man, n); return <b className="nametag" dir="auto" style={{ transform: `translate(${x}px,${y - 24}px) translate(-50%,${up ? '-50%' : '0'})`, color: hue }}>{p.name}{note ? <small> {note}</small> : null}</b> }
 
 export type StageApi = { toScene: (x: number, y: number) => [number, number]; inside: (x: number, y: number) => boolean }
 type Props = {
@@ -189,6 +189,7 @@ export const Stage = (p: Props) => {
       }
     }
   }
+  const crewN = p.crew?.pals.length ?? 0, mine = !!p.crew && focus !== 'crew' && !TREE_FOCUS.has(focus)
   const busy = drag !== null || g.current?.moved
   const gs = cur ? Math.max(cur.s * base(cur.k) * 92, cur.s * base(cur.k) * 50 + 34 / cam.z) : 0, ga = cur ? ((cur.r + 45) * Math.PI) / 180 : 0
   const orn = (still: boolean) => (i: Item) => <Orn still={still} key={i.id} i={i} sel={i.id === sel} name={p.nameOf(i.k)} tag={p.tagOf?.(i.id)} onDown={onItemDown} onKey={onKeyItem} />
@@ -201,12 +202,12 @@ export const Stage = (p: Props) => {
         {L.treeBack.map(orn(true))}
         {hasTree ? <div className="subject" role="img" aria-label={p.nameOf('classic')} style={{ transform: `translate(${scene.tree.x * W}px,${scene.tree.y * H}px) scale(${scene.tree.s})` }}><Raw html={treeArt} cls="squish" key={squishT} /><Raw html={sparkle} /></div> : null}
         {L.treeFront.map(orn(false))}
-        {p.crew?.pals.filter(q => q.id !== p.crew!.me && q.man.y <= scene.man.y).map(q => <Friend key={q.id} p={q} hue={p.crew!.hue(q.id)} away={p.crew!.away} />)}
+        {p.crew?.pals.filter(q => q.id !== p.crew!.me && q.man.y <= scene.man.y).map(q => <Friend key={q.id} p={q} n={crewN} hue={p.crew!.hue(q.id)} away={p.crew!.away} />)}
         {L.manBack.map(orn(true))}
         {hasMan ? <div className="subject" role="img" aria-label={p.subjectLabel} style={{ transform: `translate(${scene.man.x * W}px,${scene.man.y * H}px) scale(${scene.man.s})` }}><Raw html={manArt} cls="squish" key={squish} /></div> : null}
         {L.manFront.map(orn(false))}
-        {p.crew ? p.crew.pals.filter(q => q.id === p.crew!.me).map(q => <NameTag key={q.id} p={q} hue={p.crew!.hue(q.id)} />) : null}
-        {p.crew?.pals.filter(q => q.id !== p.crew!.me && q.man.y > scene.man.y).map(q => <Friend key={q.id} p={q} hue={p.crew!.hue(q.id)} away={p.crew!.away} />)}
+        {p.crew ? p.crew.pals.filter(q => q.id === p.crew!.me).map(q => <NameTag key={q.id} p={q} n={crewN} hue={p.crew!.hue(q.id)} />) : null}
+        {p.crew?.pals.filter(q => q.id !== p.crew!.me && q.man.y > scene.man.y).map(q => <Friend key={q.id} p={q} n={crewN} dim={mine} hue={p.crew!.hue(q.id)} away={p.crew!.away} />)}
         {p.showSlots && drag ? <svg className="txt" viewBox={`0 0 ${W} ${H}`} width={W} height={H}>{slotPts(scene.tree).map(([x, y], i) => <circle key={i} className="slot" cx={x * W} cy={y * H} r="13" />)}</svg> : null}
         {L.free.map(orn(false))}
         {block && r.frame ? <div className={focus === 'text' && p.onText ? 'grab' : ''}><TextLayer lines={block.lines} z={cam.z} /></div> : null}
