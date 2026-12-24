@@ -1,0 +1,44 @@
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { H, W, type Scene } from '../../shared/scene'
+import { man } from '../art/man'
+import { tree, twinkles } from '../art/tree'
+import { item, base } from '../art/items'
+import { asset } from '../export'
+import { T, type Lang } from '../i18n'
+import { fit } from './Stage'
+import { Snow, puff } from './Snow'
+
+type Props = { lang: Lang; man: Scene; tree: Scene; go: (h: string) => void; setLang: () => void }
+/** The town is the menu: the snowman, the tree and the street sign are the three doors. */
+export const Home = ({ lang, man: sm, tree: st, go, setLang }: Props) => {
+  const t = T(lang), box = useRef<HTMLDivElement>(null), [vp, setVp] = useState<[number, number]>([390, 780])
+  useLayoutEffect(() => { const el = box.current!, f = () => setVp([el.clientWidth, el.clientHeight]); f(); const r = new ResizeObserver(f); r.observe(el); return () => r.disconnect() }, [])
+  const wide = vp[0] / vp[1] > 0.95, cam = fit(wide ? { x: -190, y: 640, w: 1460, h: 1060 } : { x: 40, y: 430, w: 1000, h: 1420 }, vp[0], vp[1])
+  const [vx0, vx1] = [-cam.tx / cam.z, (vp[0] - cam.tx) / cam.z], mid = (vx0 + vx1) / 2, span = Math.min(vx1 - vx0, 1500), low = vp[1] < 640, feet = Math.min(1580, (vp[1] - (wide ? 168 : low ? 186 : 206) - cam.ty) / cam.z)
+  const A = { x: mid - span * (wide ? 0.25 : 0.225), s: wide ? 0.6 : Math.min(0.58, span / 1480) }, B = { x: mid + span * (wide ? 0.25 : 0.24), s: wide ? 0.6 : Math.min(0.6, span / 1420) }
+  const art = useMemo(() => ({ m: man({ ...sm.man, x: 0, y: 0, s: 1 }, { anim: true }), t: tree(st.tree), w: twinkles(st.tree) }), [sm.man, st.tree])
+  // Ornaments in the saved draft hang on the landing tree too, so returning players see their own work
+  const orn = useMemo(() => st.items.filter(i => i.t).map(i => `<g transform="translate(${(((i.x - st.tree.x) * W) / st.tree.s).toFixed(1)} ${(((i.y - st.tree.y) * H) / st.tree.s).toFixed(1)}) rotate(${i.r}) scale(${((i.f ? -1 : 1) * i.s * base(i.k)) / st.tree.s} ${(i.s * base(i.k)) / st.tree.s})">${item(i.k, 1, i.c)}</g>`).join(''), [st.items, st.tree.x, st.tree.y, st.tree.s])
+  const px = (x: number) => x * cam.z + cam.tx, py = (y: number) => y * cam.z + cam.ty
+  const door = (e: React.MouseEvent, h: string) => { puff(e.clientX || px(mid), e.clientY || py(feet), 26); go(h) }
+  return (
+    <main className={'home' + (wide ? ' wide' : '')} ref={box}>
+      <div className="world still" style={{ width: 1080, height: 1920, transform: `translate(${cam.tx}px,${cam.ty}px) scale(${cam.z})` }} aria-hidden="true">
+        <img className="bg" src={asset('bg/shan.webp')} alt="" fetchPriority="high" />
+      </div>
+      <Snow amount="light" ledge={0} />
+      <button className="lang" onClick={setLang} lang={lang === 'ar' ? 'en' : 'ar'}>{t('lang')}</button>
+      <div className="plate"><h1>{t('title')}</h1><p>{t('sub')}</p></div>
+      <button className="door man" style={{ left: px(A.x) - 560 * A.s * cam.z / 2, top: py(feet) - 740 * A.s * cam.z, width: 560 * A.s * cam.z, height: 740 * A.s * cam.z + 66 }} onClick={e => door(e, 'man')}>
+        <svg className="fig" width="2" height="2" aria-hidden="true"><g transform={`scale(${A.s * cam.z})`} dangerouslySetInnerHTML={{ __html: art.m }} /></svg>
+        <span className="board">{t('goMan')}</span>
+      </button>
+      <button className="door tree" style={{ left: px(B.x) - 560 * B.s * cam.z / 2, top: py(feet) - 940 * B.s * cam.z, width: 560 * B.s * cam.z, height: 940 * B.s * cam.z + 66 }} onClick={e => door(e, 'tree')}>
+        <svg className="fig" width="2" height="2" aria-hidden="true"><g transform={`scale(${B.s * cam.z})`} dangerouslySetInnerHTML={{ __html: art.t + orn + art.w }} /></svg>
+        <span className="board">{t('goTree')}</span>
+      </button>
+      <div className="more"><button className="felt big gold" onClick={e => door(e, 'both')}>{t('goBoth')}</button><button className="felt big" onClick={e => door(e, 'room')}>{t('goRoom')}</button></div>
+      <small className="by">SPACE EYE</small>
+    </main>
+  )
+}

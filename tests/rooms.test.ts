@@ -1,0 +1,71 @@
+import { describe, expect, it } from 'vitest'
+import { CONF, Rooms } from '../server/rooms'
+import { cleanItem, cleanScene, cleanText, LIMITS } from '../shared/scene'
+import * as I from '../shared/ids'
+import { item, ITEM_KEYS } from '../src/art/items'
+import { man, partThumb } from '../src/art/man'
+import { slots, topper, tree } from '../src/art/tree'
+import { BG } from '../src/art/bg'
+import { BOTH_MOODS, combine, dressAs, MOODS, starter, surprise, TREE_MOODS } from '../src/presets'
+import { follow, onTree, slotPts } from '../src/art/scene'
+import { partFrame } from '../src/art/man'
+import { frameArt } from '../src/art/photo'
+import { DEFAULT_MAN, DEFAULT_TREE } from '../shared/scene'
+
+const setup = (conf = {}) => {
+  let t = 1e6; const R = new Rooms({ ...CONF, ...conf }, () => t)
+  const a = R.create('يوسف', 'tree', {}, 's1'); if (!a.ok) throw new Error()
+  const b = R.join(a.room.code, 'سارة', {}, 's2'); if (!b.ok) throw new Error()
+  return { R, a, b, room: a.room, tick: (ms: number) => { t += ms } }
+}
+const orn = (id: string, x = 0.5) => ({ id, k: 'ball', x, y: 0.5, s: 1, r: 0, f: false })
+
+describe('rooms', () => {
+  it('codes are 8 unambiguous characters and never repeat', () => { const R = new Rooms(), s = new Set<string>(); for (let i = 0; i < 800; i++) { const r = R.create('a', 'men', {}, 's' + i); if (r.ok) { expect(r.room.code).toMatch(/^[2-9A-HJKMNP-Z]{8}$/); s.add(r.room.code) } } expect(s.size).toBe(800) })
+  it('two people adding at once keep both ornaments', () => { const { R, a, b, room } = setup(); R.op(room, a.seat, { id: 'op-a1', t: 'add', item: orn('i1') }); R.op(room, b.seat, { id: 'op-b1', t: 'add', item: orn('i2') }); expect(room.items.map(i => i.id)).toEqual(['i1', 'i2']); expect(room.items[1].by).toBe(b.seat.id) })
+  it('a resent operation is applied once', () => { const { R, a, room } = setup(); const o = { id: 'op-dup', t: 'add', item: orn('i1') }; const x = R.op(room, a.seat, o), y = R.op(room, a.seat, o); expect(y.ack).toBe(x.ack); expect(y.ev).toBeUndefined(); expect(room.items).toHaveLength(1); expect(room.rev).toBe(1) })
+  it('the second of two simultaneous moves is refused with the current item', () => {
+    const { R, a, b, room } = setup(); R.op(room, a.seat, { id: 'op-1a', t: 'add', item: orn('i1') }); R.op(room, a.seat, { id: 'op-2a', t: 'add', item: orn('i2', 0.2) })
+    expect(R.op(room, a.seat, { id: 'op-3a', t: 'set', item: 'i1', rev: 1, p: { x: 0.3 } }).ack.ok).toBe(true)
+    const c = R.op(room, b.seat, { id: 'op-3b', t: 'set', item: 'i1', rev: 1, p: { x: 0.9 } }).ack
+    expect(c).toMatchObject({ ok: false, err: 'conflict', item: { x: 0.3, rev: 2 } }); expect(room.items[1].x).toBe(0.2)
+  })
+  it('moves cannot change owner, id or kind, and are clamped', () => { const { R, a, b, room } = setup(); R.op(room, a.seat, { id: 'op-1a', t: 'add', item: orn('i1') }); R.op(room, b.seat, { id: 'op-1b', t: 'set', item: 'i1', rev: 1, p: { x: 99, s: 50, k: 'bear', by: 'me', id: 'zz' } }); expect(room.items[0]).toMatchObject({ id: 'i1', k: 'ball', by: a.seat.id, x: 1.05, s: 3 }) })
+  it('rejects unknown art, bad ops and overfull trees', () => { const { R, a, room } = setup(); expect(R.op(room, a.seat, { id: 'op-x1', t: 'add', item: { ...orn('q'), k: '<script>' } }).ack.ok).toBe(false); expect(R.op(room, a.seat, null).ack.ok).toBe(false); expect(R.op(room, a.seat, { id: 'op-x2', t: 'nuke' }).ack.ok).toBe(false); for (let i = 0; i < LIMITS.roomItems; i++) R.op(room, a.seat, { id: 'op-f' + i, t: 'add', item: orn('f' + i) }); expect(R.op(room, a.seat, { id: 'op-last', t: 'add', item: orn('zz') }).ack).toMatchObject({ err: 'limit' }) })
+  it('only the host changes room settings or reveals; card needs consent', () => { const { R, a, b, room } = setup(); expect(R.hostSet(room, b.seat, { mode: 'men' })).toMatchObject({ err: 'host_only' }); R.hostSet(room, a.seat, { mode: 'men' }); expect(R.hostSet(room, a.seat, { revealed: true })).toMatchObject({ err: 'nobody' }); R.consent(room, b.seat, true); expect(R.hostSet(room, a.seat, { revealed: true }).ok).toBe(true) })
+  it('rejoin needs the secret key', () => { const { R, a, room } = setup(); expect(R.rejoin(room.code, a.seat.id, 'guess', 's9')).toMatchObject({ err: 'seat' }); expect(R.rejoin(room.code, a.seat.id, a.key, 's9').ok).toBe(true) })
+  it('keys and socket ids never reach other members', () => { const { R, a, room } = setup(); const j = JSON.stringify(R.view(room)); expect(j).not.toContain(a.key); expect(j).not.toContain('"sid"'); expect(j).not.toContain('"key"') })
+  it('seventh person is refused', () => { const { R, room } = setup(); for (let i = 0; i < 4; i++) expect(R.join(room.code, 'n' + i, {}, 'q' + i).ok).toBe(true); expect(R.join(room.code, 'x', {}, 'q9')).toMatchObject({ err: 'room_full' }) })
+  it('host leaves or vanishes: the role moves on', () => { const { R, a, b, room, tick } = setup(); R.drop(room, a.seat, 's1'); tick(5000); R.sweep(); expect(room.hostId).toBe(a.seat.id); tick(CONF.hostMs); R.sweep(); expect(room.hostId).toBe(b.seat.id); const s = setup(); s.R.leave(s.room, s.a.seat); expect(s.room.hostId).toBe(s.b.seat.id) })
+  it('rooms expire when idle and when old', () => { const { R, room, tick } = setup(); tick(CONF.idleMs + 1); expect(R.join(room.code, 'x', {}, 'z')).toMatchObject({ err: 'room_not_found' }); const s = setup({ idleMs: 1e12 }); s.tick(CONF.maxMs + 1); expect(s.R.sweep().dead).toHaveLength(1) })
+  it('rooms do not leak into each other', () => { const { R, a, room } = setup(); const o = R.create('x', 'tree', {}, 'o1'); if (!o.ok) throw 0; R.op(room, a.seat, { id: 'op-1a', t: 'add', item: orn('i1') }); expect(o.room.items).toHaveLength(0) })
+})
+describe('scene safety', () => {
+  it('strips bidi overrides and trims by character', () => { expect(cleanText('a\u202eb\u0000c', 9)).toBe('a b c'); expect([...cleanText('ك'.repeat(90), 44)]).toHaveLength(44) })
+  it('repairs corrupt or hostile drafts', () => { const s = cleanScene({ man: { hat: 'x" onload="', s: 1e9 }, items: [{ id: '../', k: 'ball' }, orn('ok'), orn('ok')], text: 5, bg: 'nope' }, 'man'); expect(s.man.hat).toBe('beanie'); expect(s.man.s).toBe(1.4); expect(s.items).toHaveLength(1); expect(s.bg).toBe('shan') })
+  it('drops NaN geometry', () => expect(cleanItem({ ...orn('a'), x: NaN })!.x).toBe(0.5))
+})
+describe('catalogue', () => {
+  const good = (s: string) => { expect(s.length).toBeGreaterThan(60); expect(s).not.toMatch(/NaN|undefined|Infinity/) }
+  it('every item id is drawn', () => { expect(new Set(ITEM_KEYS)).toEqual(new Set(I.ITEMS)); I.ITEMS.forEach(k => good(item(k))) })
+  it('every wearable draws on every body', () => { const P: [string, readonly string[]][] = [['eyes', I.EYES], ['mouth', I.MOUTHS], ['nose', I.NOSES], ['cheeks', I.CHEEKS], ['hat', I.HATS], ['ears', I.EARS], ['scarf', I.SCARVES], ['glasses', I.GLASSES], ['arms', I.ARMS], ['hands', I.HANDS], ['buttons', I.BUTTONS], ['extra', I.EXTRAS], ['outfit', I.OUTFITS], ['feet', I.FEET], ['hold', I.HOLDABLE]]; for (const body of I.BODIES) for (const [k, l] of P) for (const id of l) good(man({ ...DEFAULT_MAN, body, [k]: id })); for (const [k, l] of P) if (k !== 'hold') for (const id of l) if (id !== 'none') good(partThumb(k, id, DEFAULT_MAN)[0]) })
+  it('every tree option draws and has snap points', () => { for (const shape of I.TREES) { expect(slots(shape).length).toBeGreaterThan(9); for (const lights of I.LIGHTS) for (const garland of I.GARLANDS) good(tree({ ...DEFAULT_TREE, shape, lights, garland })); for (const stand of I.STANDS) for (const snow of [0, 1, 2, 3]) for (const density of [0, 1, 2]) good(tree({ ...DEFAULT_TREE, shape, stand, snow, density })) } I.TOPPERS.filter(x => x !== 'none').forEach(k => good(topper(k))) })
+  it('backdrops draw', () => I.BGS.forEach(k => good(BG[k]())))
+  it('meets the promised counts', () => { const wear = [I.BODIES, I.EYES, I.MOUTHS, I.NOSES, I.CHEEKS, I.HATS, I.EARS, I.SCARVES, I.GLASSES, I.ARMS, I.HANDS, I.BUTTONS, I.EXTRAS, I.OUTFITS, I.FEET, I.HOLDABLE].reduce((a, l) => a + l.filter(x => x !== 'none').length, 0); expect(wear).toBeGreaterThanOrEqual(45); expect(I.ORNAMENTS.length + I.PROPS.length).toBeGreaterThanOrEqual(35); expect(MOODS.length).toBeGreaterThanOrEqual(6); console.log('wearables', wear, 'ornaments', I.ORNAMENTS.length, 'props', I.PROPS.length) })
+  it('surprise is seeded, valid and varied', () => { const S = new Set<string>(); for (let i = 1; i < 120; i++) for (const m of ['man', 'tree', 'both'] as const) { const a = surprise(m, i); expect(cleanScene(a, m).man).toEqual(a.man); const strip = (s: typeof a) => JSON.stringify({ ...s, items: s.items.map(({ id: _, ...r }) => r) }); expect(strip(surprise(m, i))).toBe(strip(a)); S.add(strip(a)) } expect(S.size).toBeGreaterThan(330) })
+  it('presets survive validation unchanged', () => [...MOODS, ...TREE_MOODS, ...BOTH_MOODS].forEach(p => { const s = p.make(); expect(cleanScene(JSON.parse(JSON.stringify(s)), s.mode)).toEqual(s) }))
+  it('every shelf holds real items, and every name is translated', async () => { const { NAME } = await import('../src/i18n'); for (const l of Object.values(I.SETS)) { expect(l.length).toBeGreaterThan(5); l.forEach(k => expect(I.ITEMS as readonly string[]).toContain(k)) } for (const l of [I.ITEMS, I.OUTFITS, I.FEET, I.HATS, I.GLASSES, I.EARS, I.EXTRAS, I.BGS, I.TOPPERS, I.STANDS, I.LIGHTS, I.GARLANDS]) l.forEach(k => expect(NAME[k], k).toBeTruthy()) })
+  it('frames for pictures are plain geometry', () => I.FRAMES.forEach(f => { const a = frameArt(f, 'pine'); good(a.clip.padEnd(61)); expect(a.box.every(Number.isFinite)).toBe(true) }))
+})
+describe('both together', () => {
+  const m = starter('man', 'هلا'), t = starter('tree')
+  it('keeps the outfit, the tree and every hung ornament', () => { const b = combine(m, t); expect(b.man.hat).toBe(m.man.hat); expect(b.tree.garland).toBe(t.tree.garland); expect(b.items.filter(i => i.t)).toHaveLength(t.items.filter(i => i.t).length); expect(b.text.greet).toBe('هلا'); b.items.filter(i => i.t).forEach(i => expect(onTree(b.tree, i.x, i.y)).toBe(true)) })
+  it('moving and scaling the tree is reversible for its ornaments', () => { const a = t.tree, z = { ...a, x: 0.3, y: 0.7, s: 0.5 }; follow(follow(t.items, a, z), z, a).forEach((i, n) => { expect(i.x).toBeCloseTo(t.items[n].x, 6); expect(i.s).toBeCloseTo(t.items[n].s, 6) }) })
+  it('dressing by personality keeps own pictures', () => { const s = { ...t, items: [...t.items, { id: 'pic1', k: 'photo', x: 0.5, y: 0.5, s: 1, r: 0, f: false, t: true, img: 'abcd1234', fr: 'ball' }] }; const d = dressAs(s, I.SETS.gamer, 4); expect(d.items.some(i => i.id === 'pic1')).toBe(true); expect(d.items.filter(i => i.t && i.k !== 'photo').every(i => I.SETS.gamer.includes(i.k))).toBe(true); expect(d.items.filter(i => i.t).length).toBeGreaterThan(9) })
+  it('snap points sit on the boughs', () => I.TREES.forEach(shape => slotPts({ ...DEFAULT_TREE, shape }).forEach(([x, y]) => expect(onTree({ ...DEFAULT_TREE, shape }, x, y)).toBe(true))))
+})
+describe('fitting worn pieces', () => {
+  it('handles follow the piece and stay finite on every build', () => { for (const body of I.BODIES) for (const k of I.ADJ) { const a = partFrame({ ...DEFAULT_MAN, body, hold: 'book' }, k, 1080, 1920), b = partFrame({ ...DEFAULT_MAN, body, hold: 'book', adj: { [k]: [20, 0, 1.5, 0] } }, k, 1080, 1920); expect(b.x).toBeGreaterThan(a.x); expect(b.r).toBeCloseTo(a.r * 1.5, 4) } })
+  it('fit values are clamped', () => { const s = cleanScene({ man: { adj: { hat: [999, 0, 99, 9999], nope: [1, 1, 1, 1], eyes: ['x', 0, 1, 0] } } }, 'man'); expect(s.man.adj).toEqual({ hat: [90, 0, 1.9, 180] }) })
+  it('rooms refuse pictures', () => { expect(cleanItem({ id: 'a', k: 'photo', img: 'abcd1234', x: 0.5, y: 0.5, s: 1, r: 0, f: false })).toBeNull(); expect(cleanItem({ id: 'a', k: 'photo', img: '../../x', x: 0.5, y: 0.5, s: 1, r: 0, f: false }, true)).toBeNull() })
+})

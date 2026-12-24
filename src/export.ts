@@ -1,0 +1,48 @@
+import { H, SQUARE, W } from '../shared/scene'
+import { wrapSvg, type Layer } from './art/scene'
+import { drawText, loadFonts, type Placed } from './text'
+
+export type Card = { bg: string; art: string | Layer[]; text: Placed[]; credit: boolean }
+export type ShapeK = 'story' | 'square'
+export const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`
+const load = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().then(() => ok(i), () => ok(i)) : ok(i)); i.onerror = () => no(new Error('image')); i.src = src })
+const credit = (c: CanvasRenderingContext2D, dark: boolean) => {
+  c.save(); c.translate(W / 2, 1684); c.globalAlpha = 0.85; c.strokeStyle = c.fillStyle = dark ? '#2F6470' : '#FFF7E8'; c.lineWidth = 2.8
+  c.font = '700 29px Marhey'; c.textBaseline = 'middle'; c.direction = 'ltr'; c.textAlign = 'left'
+  const w = c.measureText('SPACE EYE').width, x = -(w + 46) / 2
+  c.beginPath(); c.ellipse(x + 14, 0, 15, 8, -0.5, 0, 7); c.stroke(); c.beginPath(); c.arc(x + 14, 0, 4.6, 0, 7); c.fill(); if (!dark) { c.save(); c.globalAlpha = 0.9; c.strokeStyle = '#7A1F28'; c.lineWidth = 9; c.lineJoin = 'round'; c.strokeText('SPACE EYE', x + 42, 1); c.restore() } c.fillText('SPACE EYE', x + 42, 1); c.restore()
+}
+/** Paints the card from scene data only; nothing from the editor DOM can leak into it. */
+export const renderCard = async (card: Card, shape: ShapeK): Promise<Blob> => {
+  const urls: string[] = [], svg = (a: string) => { const u = URL.createObjectURL(new Blob([wrapSvg(a, shape, W)], { type: 'image/svg+xml' })); urls.push(u); return load(u) }
+  try {
+    const layers = typeof card.art === 'string' ? [card.art] : card.art
+    const [bg] = await Promise.all([load(asset(`bg/${card.bg}.webp`)), loadFonts([...new Set(['Marhey', ...card.text.map(t => t.font)])])])
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = shape === 'story' ? H : W
+    const c = cv.getContext('2d')!, v = shape === 'story' ? { x: 0, y: 0, w: W, h: H } : SQUARE, k = W / v.w
+    c.imageSmoothingQuality = 'high'
+    c.drawImage(bg, -v.x * k - 260 * k, -v.y * k, 1600 * k, H * k)
+    // One layer at a time keeps memory low on phones
+    for (const l of layers) {
+      if (typeof l === 'string') { if (l) c.drawImage(await svg(l), 0, 0, cv.width, cv.height); continue }
+      const im = await load(l.src), [x, y, w, h] = l.box, q = Math.min(im.naturalWidth / w, im.naturalHeight / h)
+      c.save(); c.setTransform(k, 0, 0, k, -v.x * k, -v.y * k); c.translate(l.x, l.y); c.rotate((l.r * Math.PI) / 180); c.scale(l.sx, l.sy); c.clip(new Path2D(l.clip))
+      c.drawImage(im, (im.naturalWidth - w * q) / 2, (im.naturalHeight - h * q) / 2, w * q, h * q, x, y, w, h); c.restore()
+    }
+    c.setTransform(k, 0, 0, k, -v.x * k, -v.y * k)
+    card.text.forEach(t => drawText(c, t))
+    if (card.credit) credit(c, card.bg !== 'room')
+    c.setTransform(1, 0, 0, 1, 0, 0)
+    return await new Promise((ok, no) => cv.toBlob(b => (b ? ok(b) : no(new Error('blob'))), 'image/png'))
+  } finally { urls.forEach(u => URL.revokeObjectURL(u)) }
+}
+export const toFile = (b: Blob, shape: ShapeK) => new File([b], `thaljati-${shape}.png`, { type: 'image/png' })
+export const canShareFile = (f: File) => { try { return typeof navigator.share === 'function' && !!navigator.canShare?.({ files: [f] }) } catch { return false } }
+/** Must be called directly from a tap with an already painted file. */
+export const shareFile = async (f: File): Promise<'ok' | 'cancel' | 'fail'> => {
+  try { await navigator.share({ files: [f] }); return 'ok' } catch (e) { return (e as Error).name === 'AbortError' ? 'cancel' : 'fail' }
+}
+export const saveFile = (f: File) => { const u = URL.createObjectURL(f), a = document.createElement('a'); a.href = u; a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000) }
+/** Instagram, Facebook, TikTok and similar in-app browsers block file downloads, so long-press is the honest route there. */
+export const inApp = () => /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Snapchat|Line\//i.test(navigator.userAgent)
+export const copy = async (s: string) => { try { await navigator.clipboard.writeText(s); return true } catch { const t = document.createElement('textarea'); t.value = s; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.append(t); t.select(); const ok = document.execCommand('copy'); t.remove(); return ok } }
