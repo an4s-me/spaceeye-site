@@ -36,7 +36,7 @@ export const Room = ({ code, lang, solo, go, toast }: Props) => {
         {err ? <p className="err" role="alert">{t(err as Key)}</p> : null}
         {inviteOnly && r.status !== 'ended' && r.err !== 'room_not_found' ? <><p className="codeline" dir="ltr">{normCode(code)}</p><button className="felt big" disabled={busy} onClick={() => start(() => r.join(normCode(code), name.trim(), solo))}>{busy ? t('joining') : t('join')}</button></> : <>
           <div className="modes" role="radiogroup" aria-label={t('swapMode')}>
-            <button role="radio" aria-checked={mode === 'men'} onClick={() => setMode('men')}><span className="pair"><HeadArt m={{ ...solo, hat: 'sidara' }} /><HeadArt m={{ ...solo, hat: 'party', hatC: 'gold', eyes: 'happy' }} /></span><b>{t('r_men')}</b><small>{t('r_menS')}</small></button>
+            <button role="radio" aria-checked={mode === 'men'} onClick={() => setMode('men')}><span className="pair"><HeadArt tall m={{ ...solo, hat: 'sidara' }} /><HeadArt tall m={{ ...solo, hat: 'party', hatC: 'gold', eyes: 'happy' }} /></span><b>{t('r_men')}</b><small>{t('r_menS')}</small></button>
             <button role="radio" aria-checked={mode === 'tree'} onClick={() => setMode('tree')}><span className="pair"><ItemArt k="pinelet" /><ItemArt k="fanoos" /></span><b>{t('r_tree')}</b><small>{t('r_treeS')}</small></button>
           </div>
           <button className="felt big" disabled={busy} onClick={() => start(() => r.create(name.trim(), mode, solo))}>{busy ? t('joining') : t('create')}</button>

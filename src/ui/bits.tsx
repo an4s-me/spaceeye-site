@@ -31,7 +31,7 @@ export const TreeArt = memo(({ part, id, c }: { part: string; id: string; c: str
   return [tree({ ...bare, [part]: id, shape: 'plump' }), '-230 -520 460 360']
 })} />)
 export const ManArt = memo(({ m, vb = '-400 -800 800 830' }: { m: Man; vb?: string }) => <Img src={uri('m:' + JSON.stringify(m) + vb, () => [man({ ...m }), vb])} />)
-export const HeadArt = memo(({ m }: { m: Man }) => <ManArt m={{ ...DEFAULT_MAN, ...m, adj: {}, w: 1, h: 1, outfit: 'none', feet: 'none', body: 'tiny', arms: 'relax', hold: 'none', extra: 'none' }} vb="-290 -740 580 580" />)
+export const HeadArt = memo(({ m, tall }: { m: Man; tall?: boolean }) => <ManArt m={{ ...DEFAULT_MAN, ...m, adj: {}, w: 1, h: 1, outfit: 'none', feet: 'none', body: 'tiny', arms: 'relax', hold: 'none', extra: 'none' }} vb={tall ? "-350 -860 700 700" : "-290 -740 580 580"} />)
 
 export const YARN = (c: string) => DYES[c as Dye]
 export const Dyes = ({ v, on, label, name }: { v: string; on: (c: string) => void; label: string; name: (k: string) => string }) => (
