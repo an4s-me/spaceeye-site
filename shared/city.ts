@@ -16,7 +16,7 @@ export const WALLS: Wall[] = [
     { t: 'c', k: 'fort', x: 1385, y: 1065, r: 60 }, { t: 'c', k: 'fort', x: 1385, y: 1450, r: 60 }, { t: 'c', k: 'gift', x: 1130, y: 1250, r: 46 },
     // the shanasheel quarter: two houses with an alley between, a street behind them, a small house on the corner
     { t: 'r', k: 'house', x: 560, y: 640, w: 360, h: 230 }, { t: 'r', k: 'house', x: 1070, y: 640, w: 360, h: 230 }, { t: 'r', k: 'house', x: 815, y: 1010, w: 270, h: 170 },
-    { t: 'c', k: 'lamp', x: 1300, y: 860, r: 17 }, { t: 'c', k: 'lamp', x: 1330, y: 1690, r: 17 }, { t: 'c', k: 'lamp', x: 815, y: 800, r: 17 }, { t: 'c', k: 'lamp', x: 400, y: 1650, r: 17 },
+    { t: 'c', k: 'lamp', x: 1300, y: 860, r: 17 }, { t: 'c', k: 'lamp', x: 1330, y: 1690, r: 17 }, { t: 'c', k: 'lamp', x: 640, y: 776, r: 17 }, { t: 'c', k: 'lamp', x: 400, y: 1650, r: 17 },
     { t: 'c', k: 'mound', x: 1470, y: 430, r: 52 }, { t: 'c', k: 'mound', x: 250, y: 1050, r: 50 }, { t: 'c', k: 'fort', x: 930, y: 1590, r: 56 }
   ]),
   { t: 'r', k: 'stall', x: 1700, y: 640, w: 230, h: 100 },

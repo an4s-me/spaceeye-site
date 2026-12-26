@@ -32,7 +32,7 @@ const garment = (id: string, dye: string, accent: string, f: Fit, v: V) => {
   const F = (a: string) => plate(v, a, rx * 0.9), Bk = (a: string) => rear(v, a, rx * 0.9), Fn = (a: string) => plate(v, a, f.neck.w * 0.95), ring = (deg: number, draw: (u: number) => string) => { const q = wrapDeg(deg + v.a); return Math.abs(q) > 88 ? '' : draw(Math.sin((q * Math.PI) / 180)) }
   const zip = L(`M${X(0.02)} ${Y(-1.05)}Q${X(0.05)} ${Y(0)} ${X(0.02)} ${Y(1.05)}`, dk(c, 0.5), 7 * k + 2) + L(`M${X(0.02)} ${Y(-1.05)}Q${X(0.05)} ${Y(0)} ${X(0.02)} ${Y(1.05)}`, '#E3EEF4', 2.6, 0.9, ' stroke-dasharray="4 4"')
   const collar = (col: string, t = 30) => P(sm([[-f.neck.w * 1.04, f.neck.y - 14], [0, f.neck.y + 24], [f.neck.w * 1.04, f.neck.y - 14], [f.neck.w * 1.02, f.neck.y + t - 6], [0, f.neck.y + t + 34], [-f.neck.w * 1.02, f.neck.y + t - 6]], true, 0.16), col, { sh: 6, hi: 4 })
-  const star = (u: number, v: number, r: number, col: string) => P(starPath(r, 0.42, 6, X(u), Y(v)), col, { sh: 3, hi: 2 })
+  const star = (u: number, v: number, r: number, col: string) => P(starPath(r, 0.42, 5, X(u), Y(v)), col, { sh: 3, hi: 2 })
   switch (id) {
     case 'hoodie': return {
       back: P(sm([[-f.neck.w * 1.34, f.neck.y + 30], [-f.neck.w * 1.42, f.neck.y - 46], [-f.neck.w * 0.7, f.neck.y - 96], [0, f.neck.y - 104], [f.neck.w * 0.7, f.neck.y - 96], [f.neck.w * 1.42, f.neck.y - 46], [f.neck.w * 1.34, f.neck.y + 30]], true, 0.18), dk(c, 0.18), { sh: 10, hi: 6 }),
@@ -91,4 +91,4 @@ export const feet = (id: string, c: string, a: string, b: Ball, v: V = V0) => {
   const one = (q: number) => { const g = Math.sin(((q * 52 + v.a) * Math.PI) / 180) / Math.sin((52 * Math.PI) / 180), k = v.a ? Math.sign(g || 1) * Math.max(0.55, Math.min(1, Math.abs(g))) : q, z = -q * v.s; return { z, art: G(shoe(id, c, a), `translate(${(b[0] + (v.a ? b[2] * (0.37 * q * v.c + 0.2 * v.s) : q * b[2] * 0.37)).toFixed(1)} ${(b[1] + b[3] + 4 + 6 * z).toFixed(1)}) scale(${(k * s).toFixed(3)} ${s})`) } }
   return E(b[0], b[1] + b[3] - 2, b[2] * 0.7, 16, '#5F9DC1', 0.3) + [one(-1), one(1)].sort((p, q) => p.z - q.z).map(o => o.art).join('')
 }
-export const chain = (w: number, y: number) => { const d = `M${-w * 0.86} ${y - 6}Q0 ${y + w * 1.15} ${w * 0.86} ${y - 6}`; return L(d, '#8A5A1E', 13, 0.5) + L(d, GOLD, 11, 1, ' stroke-dasharray="1 12.500"') + L(d, '#FFE9A8', 5, 0.9, ' stroke-dasharray="1 12.500"') + P(starPath(25, 0.44, 6, 0, y + w * 0.62), GOLD, { sh: 5, hi: 3, dark: '#A9582A' }) + O(0, y + w * 0.62, 6, CRAN) }
+export const chain = (w: number, y: number) => { const d = `M${-w * 0.86} ${y - 6}Q0 ${y + w * 1.15} ${w * 0.86} ${y - 6}`; return L(d, '#8A5A1E', 13, 0.5) + L(d, GOLD, 11, 1, ' stroke-dasharray="1 12.500"') + L(d, '#FFE9A8', 5, 0.9, ' stroke-dasharray="1 12.500"') + P(starPath(25, 0.44, 5, 0, y + w * 0.62), GOLD, { sh: 5, hi: 3, dark: '#A9582A' }) + O(0, y + w * 0.62, 6, CRAN) }

@@ -6,8 +6,8 @@ import type { Item, Man } from './scene'
 import { blocks, CITY, icy, PLAZA, settle, spawnsFor } from './city'
 
 export const RULES = {
-  energy: 100, snow: 10, ice: 25, cooldown: 0.55, round: 90, countdown: 3.2,
-  speed: 330, body: 44, ball: 15, snowV: 700, iceV: 860, reach: 640,
+  energy: 100, snow: 10, ice: 25, cooldown: 0.55, round: 90, countdown: 3.2, patience: 9,
+  speed: 330, body: 44, ball: 15, snowV: 700, iceV: 860, reach: 560,
   iceMax: 2, iceField: 4, iceEvery: [5, 9] as const, pick: 62, push: 150, stun: 0.16, guard: 0.35,
   /** movement stops if a phone goes quiet, so a stuck key never walks forever */ quiet: 0.6,
   /** a fighter who lost the line is taken out of the round after this long */ away: 12, koPts: 15
@@ -45,8 +45,8 @@ const r1 = (v: number) => Math.round(v * 10) / 10
 
 export class War {
   f: Fighter[]; balls: Ball[] = []; picks: Pick[] = []; phase: Phase = 'count'; t = 0; result: Result | null = null
-  private n = 1; private nextIce = 4; private ev: WarEvent[] = []; private outs = 0
-  constructor(public id: string, public looks: Look[], private rnd: () => number = Math.random) {
+  private n = 1; private nextIce = 4; private ev: WarEvent[] = []; private shown = new Set<string>(); private held = 0; private outs = 0
+  constructor(public id: string, public looks: Look[], private rnd: () => number = Math.random, /** a walk through the town alone: no clock, no result */ private stroll = false) {
     // everyone starts exactly the same distance from the tree, facing it; who gets which doorstep is drawn by lot
     const S = spawnsFor(looks.length), lot = S.map((_, i) => i).sort(() => this.rnd() - 0.5)
     this.f = looks.map((l, i) => { const p = S[lot[i]] ?? S[0]; return { x: p.x, y: p.y, vx: 0, vy: 0, id: l.id, face: (Math.atan2(PLAZA.y - p.y, PLAZA.x - p.x) / D + 360) % 360, hp: RULES.energy, ice: 0, cd: 0, pts: 0, hits: 0, kos: 0, out: '', place: 0, outAt: 0, stun: 0, guard: 0, move: { x: 0, y: 0 }, seq: 0, heard: 0, aim: null, online: true, awayFor: 0 } })
@@ -59,13 +59,16 @@ export class War {
   /** Asks for a throw. The server alone decides if the hand is ready; an early tap is kept for a moment, never doubled. */
   throwAt(id: string, a: unknown) { const f = this.get(id), v = Number(a); if (!f || f.out || this.phase !== 'play' || !Number.isFinite(v)) return; if (f.cd <= 0.15) f.aim = ((v % 360) + 360) % 360 }
   online(id: string, v: boolean) { const f = this.get(id); if (f) { f.online = v; f.awayFor = 0; if (!v) f.move = { x: 0, y: 0 } } }
+  /** This player's screen shows the town. The clock starts when all of them do, or after a short patience for a slow phone. */
+  here(id: string) { this.shown.add(id) }
   /** Someone walks out of the match (or the room): others play on. */
   quit(id: string) { const f = this.get(id); if (f && !f.out && this.phase !== 'done') { this.out(f, 'left', null); this.ev.push({ e: 'left', id }); this.judge() } }
 
   step(dt: number) {
     if (this.phase === 'done') return
+    if (this.phase === 'count' && !this.stroll && this.held < RULES.patience && this.standing().some(f => f.online && !this.shown.has(f.id))) { this.held += dt; return }
     this.t += dt
-    if (this.phase === 'count') { if (this.t < RULES.countdown) return; this.phase = 'play'; this.ev.push({ e: 'go' }) }
+    if (this.phase === 'count') { if (this.t < (this.stroll ? 0.3 : RULES.countdown)) return; this.phase = 'play'; this.ev.push({ e: 'go' }) }
     const R = RULES
     for (const f of this.f) {
       if (f.out) continue
@@ -117,7 +120,7 @@ export class War {
   private out(f: Fighter, why: 'ko' | 'left', by: string | null) { f.out = why; f.outAt = this.t; f.move = { x: 0, y: 0 }; f.vx = f.vy = 0; this.outs++; if (why === 'ko') this.ev.push({ e: 'out', id: f.id, by }) }
   /** Ends the round once, with one result for everybody. */
   private judge() {
-    if (this.phase === 'done') return
+    if (this.phase === 'done' || this.stroll) return
     const up = this.standing(), time = this.phase === 'play' && this.t >= RULES.countdown + RULES.round
     if (up.length > 1 && !time) return
     let win: Fighter[]

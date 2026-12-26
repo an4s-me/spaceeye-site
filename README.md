@@ -9,7 +9,9 @@ npm ci
 npm run build && npm start      # http://localhost:8787 (site + rooms, one service)
 npm run dev                     # Vite on :5173, run `npm run dev:server` beside it for rooms
 npm test                        # unit: schema, rooms authority, catalogue, geometry
-node tests/e2e.mjs http://localhost:8787/ all   # Playwright on real Chrome; start the server with TEST_FAST=1
+node tests/e2e.mjs                              # solo, in a real Chrome; needs a server on :8787 with TEST_FAST=1 (ONLY=1,2,3,3b,3c,4,5 runs parts)
+node tests/rooms-e2e.mjs                        # rooms with up to six real browser contexts, reconnects, a server kill
+node tests/war-e2e.mjs                          # a six-player round over slow lines, one line cut and restored
 node tools/bake.mjs             # repaint backdrops after editing src/art/bg.ts
 node tools/brand.mjs            # og.jpg and icons
 ```
@@ -18,19 +20,26 @@ node tools/brand.mjs            # og.jpg and icons
 
 | Part | Where |
 | --- | --- |
-| Catalogue ids, scene schema, validation (shared by browser and server) | `shared/` |
-| Painter and all art (original SVG, code-drawn) | `src/art/` |
-| Scene → layers, PNG card, share | `src/art/scene.ts`, `src/export.ts`, `src/text.ts` |
-| Studio, stage, crop, size slider | `src/ui/` |
+| Catalogue ids, scene schema, protocol (shared by browser and server) | `shared/` |
+| 2D art: tree, ornaments, backdrops, flat snowman | `src/art/` (fir boughs painted with ChatGPT, cut by `tools/fir`) |
+| 3D snowman (three.js, separate chunk) | `src/three/` |
+| Scene to layers, PNG card, share | `src/art/scene.ts`, `src/export.ts`, `src/text.ts` |
+| Studio, stage, layers, photo cut-out, rooms | `src/ui/`, `src/cut.ts` |
 | Rooms client / authority | `src/net.ts` / `server/rooms.ts` |
+| Snow war: rules, town map / renderer, screen, sounds | `shared/war.ts`, `shared/city.ts` / `src/war/` |
 
-- **Renderer: SVG + Canvas, not Konva.** Layers are DOM elements moved with CSS transforms (compositor only), and the PNG is painted from the same scene JSON. No canvas library ships to the phone.
+- **One scene, two renderers.** The stage is DOM and SVG moved with CSS transforms; the snowman is a real 3D model drawn by one shared WebGL context and copied into the scene and the card. Without WebGL the flat drawing takes over everywhere except the town.
+- **Depth.** Pinned things carry an angle on the tree or the body; that decides front or back. The order in `scene.items` only sorts neighbours on the same side, and that is what the layer list changes.
 - **Words** are painted by one function in the preview and the PNG, so Arabic shaping, bidi and line breaks cannot differ.
-- **Photos** stay in `localStorage`. They are never sent anywhere, and rooms reject them.
+- **Photos** stay in `localStorage` and are never sent; rooms reject them. Cut-out runs on the device: a flood fill for plain backdrops, MediaPipe Selfie Segmentation (`public/seg`, Apache-2.0, loaded only when asked) for people.
 
 ## Rooms
 
-Private, 2–6 people, 8-character code from a 31-letter alphabet, joins rate-limited per IP. Each member holds a 144-bit seat key. The server validates every value against the shared schema, keeps per-item revisions (a stale move is refused and the client snaps to the current state) and answers repeated operation ids without applying them twice. Host role moves on after 20 s away. Rooms live **in memory**: 2 idle hours, 8 hours at most, and a server restart ends them.
+Private, 2–6 people, 8-character code from a 31-letter alphabet, joins rate-limited per IP. A seat belongs to a browser tab and is held by a 144-bit key the server stores hashed. Every value is validated against the shared schema; a stale move is refused; repeated operation ids are not applied twice. The host role moves on after 20 s away. Rooms live in memory (2 idle hours, 8 at most); members keep a copy sealed with `ROOM_SECRET`, so a restarted server gets the room back from whoever reconnects first. Photos and a running round are not part of that copy.
+
+## Snow war
+
+The server runs the only match (30 steps a second). Phones send wishes: a direction and throw angles. Positions, hits, pickups and the result come back in small pictures (about 15 a second). Your own snowman moves at once with the same `walk` function and is corrected softly; the others are shown 110 ms late and interpolated. The clock starts when every screen has drawn the town, or after 9 s. There are no computer players. `shared/city.ts` is both the collision map and the plan the town is drawn from.
 
 ## Environment
 
@@ -39,6 +48,7 @@ Private, 2–6 people, 8-character code from a 31-letter alphabet, joins rate-li
 | `VITE_ROOMS_URL` | build | Rooms origin; empty = same origin |
 | `VITE_SITE_URL` | build | Absolute URL for the share image |
 | `ALLOWED_ORIGINS` | server | Comma-separated site origins allowed to open sockets |
+| `ROOM_SECRET` | server | Signs the sealed room copies; without it a restart ends the rooms |
 | `PORT`, `DIST_DIR`, `ROOM_IDLE_S`, `HOST_AWAY_S`, `MEMBER_AWAY_S` | server | Optional |
 
 Health: `GET /healthz`. Fonts: Marhey, Rakkas, Aref Ruqaa, Lalezar, Lemonada (SIL OFL, self-hosted via Fontsource).

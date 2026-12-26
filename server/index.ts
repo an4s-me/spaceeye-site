@@ -41,7 +41,7 @@ const ob = (v: unknown) => (v && typeof v === 'object' ? (v as Record<string, un
 
 io.on('connection', s => {
   let room: Room | null = null, me = ''
-  const ops = new Bucket(40, 14), cur = new Bucket(30, 22), fun = new Bucket(6, 1.2)
+  const ops = new Bucket(40, 14), cur = new Bucket(30, 22), pad = new Bucket(60, 45), fun = new Bucket(6, 1.2)
   /** Every action re-checks that this socket still owns a seat in a live room. */
   const seat = () => { if (!room || rooms.find(room.code) !== room) return null; return room.seats.find(x => x.id === me && x.sid === s.id) ?? null }
   const members = () => { if (room) io.to(room.code).emit('members', { hostId: room.hostId, members: rooms.view(room).members }) }
@@ -67,10 +67,32 @@ io.on('connection', s => {
   // Presence is ephemeral: never stored, dropped when the line is busy
   s.on('cur', p => { const x = seat(); if (!x || !cur.take()) return; const q = ob(p), a = Number(q.x), b = Number(q.y); if (a >= -0.3 && a <= 1.3 && b >= 0 && b <= 1) s.to(room!.code).volatile.emit('cur', { id: me, x: a, y: b, ...(typeof q.a === 'number' && Math.abs(q.a) <= 180 ? { a: q.a } : {}) }) })
   s.on('react', k => { const x = seat(); if (!x || !fun.take() || !(REACTIONS as readonly unknown[]).includes(k)) return; io.to(room!.code).emit('react', { id: me, k }) })
+  // The snow war. Players only send wishes (which way, where to throw); positions, hits, pickups and the result are worked out here.
+  s.on('ready', (v, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take()) return cb({ ok: false, err: 'rate' }); rooms.ready(room!, x, v); members(); cb({ ok: true }) })
+  s.on('war:start', c => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take(4)) return cb({ ok: false, err: 'rate' }); const a = rooms.startWar(room!, x); if (a.ok) { io.to(room!.code).emit('war', room!.war!.info()); members(); play(room!) } cb(a) })
+  s.on('war:in', (n, a, b) => { const x = seat(); if (x && pad.take()) room!.war?.steer(x.id, n, a, b) })
+  s.on('war:throw', a => { const x = seat(); if (x && pad.take()) room!.war?.throwAt(x.id, a) })
+  s.on('war:here', () => { const x = seat(); if (x) room!.war?.here(x.id) })
+  s.on('war:quit', () => { const x = seat(); if (x) room!.war?.quit(x.id) })
+  s.on('t', c => { if (pad.take()) fn(c)(1) })
   s.on('leave', c => { quit(); fn(c)({ ok: true }) })
   s.on('end', c => { const cb = fn(c), x = seat(); if (!x || !room || x.id !== room.hostId) return cb({ ok: false, err: 'host_only' }); const code = room.code; cb({ ok: true }); io.to(code).emit('ended'); rooms.rooms.delete(code); io.in(code).socketsLeave(code) })
   s.on('disconnect', () => { const x = seat(); if (x && room && rooms.drop(room, x, s.id)) members() })
 })
+/** Runs one match: thirty steps and fifteen to thirty pictures a second, then the one result everybody gets. */
+const playing = new Set<string>()
+const play = (r: Room) => {
+  const w = r.war!; if (playing.has(w.id)) return; playing.add(w.id); let last = performance.now(), n = 0
+  const tick = setInterval(() => {
+    const t = performance.now(), dt = Math.min(0.25, (t - last) / 1000); last = t
+    if (r.war !== w || rooms.rooms.get(r.code) !== r) { clearInterval(tick); playing.delete(w.id); return }
+    for (let q = dt; q > 0.0005; q -= 1 / 30) w.step(Math.min(q, 1 / 30))
+    if (w.phase === 'done') { io.to(r.code).emit('war:snap', w.snap()); io.to(r.code).emit('war', w.info()); clearInterval(tick); playing.delete(w.id); return }
+    if (n++ % 2) return
+    // a picture may be dropped on a busy line; one that carries events may not
+    const p = w.snap(); if (p.e.length) io.to(r.code).emit('war:snap', p); else io.to(r.code).volatile.emit('war:snap', p)
+  }, 1000 / 40)
+}
 setInterval(() => {
   const { dead, changed } = rooms.sweep()
   dead.forEach(r => { io.to(r.code).emit('ended', 'expired'); io.in(r.code).socketsLeave(r.code) })

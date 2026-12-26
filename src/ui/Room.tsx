@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BGS, REACTIONS } from '../../shared/ids'
 import { cleanMan, DEFAULT_MAN, DEFAULT_TEXT, LIMITS, W, H, type Man } from '../../shared/scene'
 import { MOODS } from '../presets'
 import { CODE_RE, normCode } from '../../shared/protocol'
-import { asset, copy, type Card } from '../export'
-import { crewLayers, nameAt, pin, plateW, see } from '../art/scene'
+import { asset, copy, paintTree, type Card } from '../export'
+import { crewLayers, crewStand, pinsOut, sceneLayers, standAt, nameAt, pin, plateW, see } from '../art/scene'
 import { wrapDeg } from '../art/spin'
 import { GREET, nm, T, type Key, type Lang } from '../i18n'
 import { layout, dirOf, fitLine, type Placed } from '../text'
@@ -71,13 +71,29 @@ const Qr = ({ url, label }: { url: string; label: string }) => {
 }
 const NameBox = ({ now, on, t }: { now: string; on: (n: string) => void; t: (k: Key) => string }) => { const [v, setV] = useState(ls.get('thaljati:name') ? now : ''); return <form className="namebox" onSubmit={e => { e.preventDefault(); on(v); (document.activeElement as HTMLElement | null)?.blur() }}><label className="fld"><span>{t('yourName')}</span><input dir="auto" value={v} placeholder={now} maxLength={LIMITS.member} autoComplete="nickname" enterKeyHint="done" onChange={e => setV(e.target.value)} onBlur={() => v.trim() && v.trim() !== now && on(v)} /></label></form> }
 
+const War = lazy(() => import('../war/War').then(m => ({ default: m.War }))), Stroll = lazy(() => import('../war/Stroll'))
 const Live = ({ r, lang, toast, go }: { r: RoomApi; lang: Lang; toast: (s: string) => void; go: (h: string) => void }) => {
   const t = T(lang), s = r.state!, me = s.members.find(m => m.id === r.you) ?? s.members[0], host = s.hostId === r.you, others = s.members.filter(m => m.id !== r.you), scene = r.roomCtl!.scene, lost = r.status === 'lost'
-  const [turn, setTurn] = useState(0), [asked, setAsked] = useState(() => !!ls.get('thaljati:name')), [sheet, setSheet] = useState<'' | 'invite' | 'card' | 'leave' | 'end' | 'members'>(host && s.members.length === 1 ? 'invite' : '')
-  const [asIs, setAsIs] = useState(false), [faces, setFaces] = useState<Record<string, number>>({}), linkBox = useRef<HTMLInputElement>(null)
+  const [turn, setTurn] = useState(0), [asked, setAsked] = useState(() => !!ls.get('thaljati:name')), [sheet, setSheet] = useState<'' | 'invite' | 'card' | 'leave' | 'end' | 'members' | 'war' | 'wincard'>(host && s.members.length === 1 ? 'invite' : '')
+  const [asIs, setAsIs] = useState(false), [faces, setFaces] = useState<Record<string, number>>({}), linkBox = useRef<HTMLInputElement>(null), [watching, setWatching] = useState(false), [stroll, setStroll] = useState(false), war = r.war, fighter = !!war?.looks.some(l => l.id === r.you), [quitId, setQuitId] = useState(''), inWar = !!war && (war.phase === 'done' ? fighter || watching : (fighter && quitId !== war.id) || watching)
+  useEffect(() => { if (sheet === 'war' || me.ready) { void import('../war/War'); void import('../war/world') } }, [sheet, me.ready])
+  const readyN = s.members.filter(m => m.ready && m.online).length
+  useEffect(() => { if (war && war.phase !== 'done' && fighter) setSheet('') }, [war?.id])
   const nameOf = (id: string) => (id === r.you ? t('you') : s.members.find(m => m.id === id)?.name ?? ''), hue = (id: string) => HUES[Math.max(0, s.members.findIndex(m => m.id === id)) % 6]
   const greet = s.greet >= 0 ? GREET[s.greet][lang === 'ar' ? 0 : 1] : '', here = { mode: 'tree' as const, man: me.man, tree: { ...s.tree, a: turn } }
   const inShot = r.pals.filter(p => s.members.find(m => m.id === p.id)?.inCard)
+  const artOf = useRef({ tree: s.tree, items: scene.items }); artOf.current = { tree: s.tree, items: scene.items }
+  /** The middle of the town is this room's own tree, as it looks right now. */
+  const townTree = useCallback(async () => { const { tree, items } = artOf.current; return paintTree(sceneLayers({ v: 1, bg: 'shan', snow: 'none', credit: false, text: DEFAULT_TEXT, mode: 'tree', man: DEFAULT_MAN, tree: { ...tree, a: 0 }, items: items.filter(i => i.t) }), tree) }, [])
+  // The round's own photo: the winner in front with the crown, everyone as he was when the round began
+  const winCard = useMemo<Card | null>(() => {
+    if (sheet !== 'wincard' || !war?.result) return null
+    const rows = war.result.rows.filter(q => war.looks.some(l => l.id === q.id)), n = rows.length, order = [[0], [0, 1], [2, 0, 1], [2, 3, 0, 1], [3, 2, 4, 0, 1], [3, 4, 2, 5, 0, 1]][n - 1], men: Man[] = []; rows.forEach((q, i) => { men[order[i]] = war.looks.find(l => l.id === q.id)!.man })
+    const spots = crewStand(men), plates: string[] = [], tags: Placed[] = [], pals = rows.map((q, i) => { const l = war.looks.find(z => z.id === q.id)!, man = standAt({ ...l.man, a: 0 }, spots[order[i]]); return { id: q.id, name: q.name, man, pins: pinsOut(l.pins, man), online: true } })
+    pals.forEach((p, i) => { const q = rows[i], [x, y] = nameAt(p.man), first = q.place === 1, f = fitLine(p.name, 36, plateW(n) - 44), pt = `${q.pts} ${t('pts')}`, w = Math.max(f.w, 150) + 44; plates.push(`<g transform="translate(${x} ${y})"><rect x="${-w / 2}" y="-27" width="${w}" height="94" rx="28" fill="#1B3355" opacity=".18"/><rect x="${-w / 2}" y="-31" width="${w}" height="94" rx="28" fill="${first ? '#FFE9B8' : '#fff'}" stroke="${first ? '#E2A53A' : hue(p.id)}" stroke-width="5"/>${first ? '<path d="M-34-40h68l8-46-26 18-16-30-16 30-26-18z" fill="#F0B94A" stroke="#B97A1C" stroke-width="4" stroke-linejoin="round"/>' : ''}</g>`); tags.push({ text: f.text, x, y: y + 8, size: f.size, font: 'Marhey', weight: 700, color: '#183E3B', halo: first ? '#FFE9B8' : '#FFFFFF', align: 'center', dir: dirOf(f.text) }, { text: pt, x, y: y + 47, size: 28, font: 'Marhey', weight: 700, color: '#8A2530', halo: first ? '#FFE9B8' : '#FFFFFF', align: 'center', dir: dirOf(pt) }) })
+    const title = war.result.draw ? t('drawIs') : `${t('winIs')}: ${rows[0].name}`
+    return { bg: 'night', credit: true, cy: 1716, art: [...crewLayers({ ...s.tree, a: 0 }, scene.items, pals, 'night'), plates.join('')], text: [...(layout({ ...DEFAULT_TEXT, greet: title, y: 0.098, color: BG_INK.night.ink }, 'night')?.lines ?? []), ...tags] }
+  }, [sheet, war])
   // One picture of the place, with a pose of its own: turning people for the photo never touches their designs
   const card = useMemo<Card | null>(() => {
     if (sheet !== 'card') return null
@@ -97,7 +113,7 @@ const Live = ({ r, lang, toast, go }: { r: RoomApi; lang: Lang; toast: (s: strin
     <button className={'state' + (lost ? ' lost2' : '')} onClick={() => setSheet('members')} aria-label={`${t('members')}: ${on} / 6`}><i aria-hidden="true" /><b dir="ltr">{s.members.length}/6</b><span>{lost ? t('reconn') : on === s.members.length ? t('onLine') : `${s.members.length - on} ${t('st_off')}`}</span><Ico n="gear" /></button>
     <button className="felt gold inv" aria-label={t('inviteF')} onClick={() => setSheet('invite')}><Ico n="add" /><span>{t('invShort')}</span></button>
   </>
-  const strip = <div className="seats" role="list" aria-label={t('members')}>{s.members.map(m => <button key={m.id} role="listitem" data-seat={m.id} className={(m.online ? '' : 'off') + (m.id === r.you ? ' me' : '')} style={{ ['--hue' as string]: hue(m.id) }} onClick={() => setSheet('members')} aria-label={`${m.name}: ${m.id === s.hostId ? t('host') + ', ' : ''}${t(m.online ? 'st_on' : 'st_off')}`}><span className="face"><HeadArt tall m={m.man} />{m.id === s.hostId ? <u className="crown"><Ico n="crown" /></u> : null}<i className="dot" /></span><b dir="auto">{m.name}</b></button>)}
+  const strip = <div className="seats" role="list" aria-label={t('members')}>{s.members.map(m => <button key={m.id} role="listitem" data-seat={m.id} className={(m.online ? '' : 'off') + (m.id === r.you ? ' me' : '')} style={{ ['--hue' as string]: hue(m.id) }} onClick={() => setSheet('members')} aria-label={`${m.name}: ${m.id === s.hostId ? t('host') + ', ' : ''}${t(m.online ? 'st_on' : 'st_off')}`}><span className="face"><HeadArt tall m={m.man} />{m.id === s.hostId ? <u className="crown"><Ico n="crown" /></u> : null}{m.ready ? <u className="rdy"><Ico n="snowball" /></u> : null}<i className="dot" /></span><b dir="auto">{m.name}</b></button>)}
     {Array.from({ length: 6 - s.members.length }, (_, i) => <button key={'e' + i} role="listitem" className="open" aria-label={t('openSeat')} onClick={() => setSheet('invite')}><span className="face"><Ico n="add" /></span><b>{i ? ' ' : t('invShort')}</b></button>)}</div>
   const side = <>
     <div className="floats" aria-hidden="true">{r.floats.map(f => <span key={f.n} style={{ insetInlineEnd: 14 + (Math.floor(f.n * 1000) % 60) }}><ItemArt k={f.k} /><b style={{ background: hue(f.id) }}>{nameOf(f.id)}</b></span>)}</div>
@@ -105,12 +121,21 @@ const Live = ({ r, lang, toast, go }: { r: RoomApi; lang: Lang; toast: (s: strin
   </>
   const crewPanel = <div className="gather">
     {others.length > 0 && !asked ? <form className="who" onSubmit={e => { e.preventDefault(); const v = new FormData(e.currentTarget).get('n') as string; if (v.trim()) r.rename(v); setAsked(true) }}><input name="n" dir="auto" aria-label={t('yourName')} placeholder={t('whoAreYou')} maxLength={LIMITS.member} autoComplete="nickname" enterKeyHint="done" /><button aria-label={t('okName')}><Ico n="check" /></button></form> : null}
-    <div className="acts2"><button className="felt big gold" data-a="photo" onClick={() => { setFaces({}); setSheet('card') }}><Ico n="camera" />{t('shot')}</button></div>
+    <div className="acts2"><button className="felt big gold" data-a="photo" onClick={() => { setFaces({}); setSheet('card') }}><Ico n="camera" />{t('shot')}</button><button className="felt big" data-a="war" onClick={() => (war && war.phase !== 'done' ? setWatching(true) : setSheet('war'))}><Ico n="snowball" />{war && war.phase !== 'done' ? t('warWatch') : t('war')}{!war || war.phase === 'done' ? readyN ? <i className="cnt" dir="ltr">{readyN}</i> : null : null}</button></div>
     <div className="reacts" role="group" aria-label={t('react')}>{REACTIONS.map(k => <button key={k} data-r={k} aria-label={nm(lang, k)} onClick={() => r.react(k)}><ItemArt k={k} /></button>)}</div>
   </div>
   const cursors = Object.entries(r.cursors).map(([id, c0]) => { const c = c0.a === undefined ? { ...c0, z: 1 } : see({ id, k: '', x: c0.x, y: c0.y, a: c0.a, t: true, s: 1, r: 0, f: false }, here); return c.z < 0 ? null : <div key={id} className="cursor" style={{ transform: `translate(${c.x * W}px,${c.y * H}px)`, color: hue(id) }} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3l15 8-6.500 1.800L9.500 19z" fill="currentColor" stroke="#fff" strokeWidth="1.600" /></svg><b>{nameOf(id)}</b></div> })
   const pose = <div className="pose"><div className="seg" role="group" aria-label={t('camLab')}><button data-cam="all" aria-pressed={!asIs} onClick={() => { setAsIs(false); setFaces({}) }}>{t('camAll')}</button><button data-cam="as" aria-pressed={asIs} onClick={() => { setAsIs(true); setFaces({}) }}>{t('camAs')}</button></div>
     <div className="turns" role="group" aria-label={t('camTurn')}>{inShot.map(p => { const a = faces[p.id] ?? (asIs ? p.man.a : 0); return <button key={p.id} data-turn={p.id} aria-label={`${p.name} ${Math.round(a)}°`} style={{ ['--hue' as string]: hue(p.id) }} onClick={() => setFaces({ ...faces, [p.id]: wrapDeg(Math.round(a / 45) * 45 + 45) })}><HeadArt tall m={p.man} /><i style={{ transform: `rotate(${-a}deg)` }} /></button> })}</div><small>{t('camTurn')}</small></div>
+  const start = async () => { const a = await r.startWar(); if (!a.ok) toast(t(`e_${a.err}` as Key) ?? a.err) }
+  const lobby = (after?: boolean) => <><ul className="crew3">{s.members.map(m => <li key={m.id} className={(m.ready ? 'yes' : '') + (m.online ? '' : ' off')} style={{ ['--hue' as string]: hue(m.id) }}><span className="face"><HeadArt tall m={m.man} /></span><b dir="auto">{m.name}</b><small>{t(!m.online ? 'st_off' : m.ready ? 'st_ready' : 'warNot')}</small></li>)}</ul>
+    <button className={'felt big' + (me.ready ? ' quiet' : ' gold')} data-a="ready" aria-pressed={!!me.ready} onClick={() => r.ready(!me.ready)}><Ico n={me.ready ? 'check' : 'snowball'} />{t(me.ready ? 'warUnready' : after ? 'again' : 'warReady')}</button>
+    {host ? <button className="felt big" data-a="start" disabled={readyN < 2} onClick={() => void start()}>{t('warGo')}{readyN ? <i className="cnt" dir="ltr">{readyN}</i> : null}</button> : null}<p className="hint">{t(readyN < 2 ? 'warNeed' : host ? 'warB' : 'warHost')}</p></>
+  const res = war?.phase === 'done' ? war.result : null
+  const result = res ? <section className="podium" role="dialog" aria-label={t('war')}><h2>{res.draw ? t('drawIs') : <>{t('winIs')}<b dir="auto">{res.rows[0].name}</b></>}</h2><ol>{res.rows.map(q => { const l = war!.looks.find(z => z.id === q.id)!; return <li key={q.id} className={q.place === 1 ? 'first' : ''} style={{ ['--hue' as string]: hue(q.id) }}><i dir="ltr">{q.place}</i><span className="face"><HeadArt tall m={l.man} />{q.place === 1 ? <u className="crown"><Ico n="crown" /></u> : null}</span><b dir="auto">{q.name}</b><small>{q.hits} {t('hitsN')}</small><strong>{q.pts} {t('pts')}</strong></li> })}</ol>
+    <div className="row"><button className="felt gold" data-a="wincard" onClick={() => setSheet('wincard')}><Ico n="camera" />{t('winCard')}</button><button className="felt quiet" data-a="decorate" onClick={() => { r.ready(false); setWatching(false); r.closeWar() }}>{t('decorate')}</button></div>{lobby(true)}</section> : null
+  if (stroll) return <Suspense fallback={null}><Stroll look={{ id: r.you, name: me.name, man: { ...me.man, a: 0 }, pins: r.pals.find(p => p.id === r.you) ? s.items.filter(i => i.m && i.by === r.you && !i.h) : [] }} hue={hue} tree={townTree} t={t} onLeave={() => setStroll(false)} /></Suspense>
+  if (inWar) return <><Suspense fallback={<main className="war"><p className="big" role="status">{t('cityLoad')}</p></main>}><War key={war!.id} info={war!} you={r.you} line={r.line} hue={hue} tree={townTree} t={t} lost={lost} result={result} onLeave={() => { if (fighter && war!.phase !== 'done') { r.line.quit(); setQuitId(war!.id) } setWatching(false); if (war!.phase === 'done') r.closeWar() }} /></Suspense>{winCard ? <ExportSheet card={winCard} lang={lang} title={t('winCard')} toast={toast} onClose={() => setSheet('')} /> : null}</>
   return <>
     <Studio mode="both" ctl={r.roomCtl!} lang={lang} startTab="crew" top={top} strip2={strip} side={side} toast={toast} shared crewPanel={crewPanel} crew={{ pals: r.pals, me: r.you, hue, away: t('st_off') }}
       tagOf={id => { const i = s.items.find(x => x.id === id); return i && !i.m ? `${t('by')} ${nameOf(i.by) || '…'}` : undefined }} onTurn={setTurn} onPointer={(x, y) => { const q = pin(here, x, y); r.cursor(q.x, q.y, q.t ? q.a : undefined) }}>{cursors}</Studio>
@@ -131,6 +156,7 @@ const Live = ({ r, lang, toast, go }: { r: RoomApi; lang: Lang; toast: (s: strin
         <h3>{t('cardGreet')}</h3><div className="ready">{GREET.map((g, i) => <button key={i} aria-pressed={s.greet === i} onClick={() => r.host({ greet: s.greet === i ? -1 : i })}>{g[lang === 'ar' ? 0 : 1]}</button>)}</div>
         <button className="link hot" onClick={() => setSheet('end')}>{t('end')}</button></div> : null}
       <p className="hint">{t('ttl')}</p></Sheet> : null}
+    {sheet === 'war' ? <Sheet label={t('war')} onClose={() => setSheet('')} cls="lobbyw"><button className="rb x" aria-label={t('close')} onClick={() => setSheet('')}><Ico n="close" /></button><h2>{t('war')}</h2><p className="hint">{t('warB')}</p>{lobby()}<button className="link" data-a="stroll" onClick={() => { setSheet(''); setStroll(true) }}>{t('warWalk')}</button></Sheet> : null}
     {card ? <ExportSheet card={card} lang={lang} title={t('r_all')} toast={toast} extra={pose} onClose={() => setSheet('')} /> : null}
     {sheet === 'leave' ? <Sheet label={t('leaveQ')} onClose={() => setSheet('')} cls="small"><h2>{t('leaveQ')}</h2><p>{t('leaveB')}</p><div className="row"><button className="felt" onClick={() => { r.leave(); go('') }}>{t('leave')}</button><button className="felt quiet" onClick={() => setSheet('')}>{t('cancel')}</button></div></Sheet> : null}
     {sheet === 'end' ? <Sheet label={t('endQ')} onClose={() => setSheet('')} cls="small"><h2>{t('endQ')}</h2><p>{t('endB')}</p><div className="row"><button className="felt" onClick={() => r.end()}>{t('end')}</button><button className="felt quiet" onClick={() => setSheet('')}>{t('cancel')}</button></div></Sheet> : null}

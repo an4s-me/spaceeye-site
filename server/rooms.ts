@@ -2,6 +2,7 @@ import { createHash, createHmac, randomBytes, randomInt, timingSafeEqual } from 
 import { BGS } from '../shared/ids'
 import { cleanItem, cleanMan, cleanText, cleanTree, DEFAULT_MAN, DEFAULT_TREE, LIMITS, type Man } from '../shared/scene'
 import { ROOM_TREE } from '../shared/scene'
+import { War, type Look } from '../shared/war'
 import type { Ack, Member, Op, RoomItem, RoomState } from '../shared/protocol'
 
 const ABC = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'
@@ -12,7 +13,7 @@ export const CONF: Conf = { idleMs: 2 * 3600e3, maxMs: 8 * 3600e3, graceMs: 45 *
 const hash = (k: string) => createHash('sha256').update(k).digest()
 /** One person in one browser tab. The id is public, the key is known only to that tab, and neither has anything to do with the room code. */
 type Seat = Member & { key: Buffer; sid: string | null; offAt: number; seen: Map<string, Ack> }
-export type Room = { code: string; bg: string; greet: number; hostId: string; rev: number; tree: RoomState['tree']; items: RoomItem[]; seats: Seat[]; born: number; touched: number; sealed: number }
+export type Room = { code: string; bg: string; greet: number; hostId: string; rev: number; tree: RoomState['tree']; items: RoomItem[]; seats: Seat[]; born: number; touched: number; sealed: number; war: War | null }
 export type Fail = { ok: false; err: string }
 const no = (err: string): Fail => ({ ok: false, err })
 
@@ -32,7 +33,7 @@ export class Rooms {
   create(name: unknown, man: unknown, sid: string) {
     if (this.rooms.size >= this.conf.maxRooms) return no('rate')
     const s = this.seat(null, name, man, sid); if (!s) return no('name')
-    const t = this.now(), r: Room = { code: this.code(), bg: 'shan', greet: 7, hostId: s.seat.id, rev: 0, tree: { ...DEFAULT_TREE, ...ROOM_TREE }, items: [], seats: [s.seat], born: t, touched: t, sealed: 0 }
+    const t = this.now(), r: Room = { code: this.code(), bg: 'shan', greet: 7, hostId: s.seat.id, rev: 0, tree: { ...DEFAULT_TREE, ...ROOM_TREE }, items: [], seats: [s.seat], born: t, touched: t, sealed: 0, war: null }
     this.rooms.set(r.code, r)
     return { ok: true as const, room: r, seat: s.seat, key: s.key }
   }
@@ -47,7 +48,7 @@ export class Rooms {
     const r = this.find(code); if (!r) return no('room_not_found')
     const s = r.seats.find(x => x.id === id), k = hash(typeof key === 'string' ? key : '')
     if (!s || !timingSafeEqual(k, s.key)) return no('seat')
-    const old = s.sid; s.sid = sid; s.online = true; s.offAt = 0; this.touch(r)
+    const old = s.sid; s.sid = sid; s.online = true; s.offAt = 0; r.war?.online(s.id, true); this.touch(r)
     return { ok: true as const, room: r, seat: s, key: key as string, old: old === sid ? null : old }
   }
   find(code: unknown) { const r = typeof code === 'string' ? this.rooms.get(code) : undefined; if (r && this.expired(r)) { this.rooms.delete(r.code); return undefined } return r }
@@ -56,8 +57,8 @@ export class Rooms {
 
   /** A snowman takes his pins with him. The revision bump makes everyone fetch a fresh copy. */
   private strip(r: Room) { const n = r.items.length; r.items = r.items.filter(i => !i.m || r.seats.some(x => x.id === i.by)); if (r.items.length !== n) r.rev++ }
-  leave(r: Room, s: Seat) { r.seats = r.seats.filter(x => x !== s); this.strip(r); this.touch(r); return s.id === r.hostId ? this.handoff(r) : null }
-  drop(r: Room, s: Seat, sid: string) { if (s.sid !== sid) return false; s.sid = null; s.online = false; s.offAt = this.now(); return true }
+  leave(r: Room, s: Seat) { r.war?.quit(s.id); r.seats = r.seats.filter(x => x !== s); this.strip(r); this.touch(r); return s.id === r.hostId ? this.handoff(r) : null }
+  drop(r: Room, s: Seat, sid: string) { if (s.sid !== sid) return false; s.sid = null; s.online = false; s.offAt = this.now(); r.war?.online(s.id, false); return true }
   handoff(r: Room) { const n = r.seats.find(x => x.online && x.id !== r.hostId) ?? (r.seats.some(x => x.id === r.hostId) ? null : r.seats[0]); if (n) r.hostId = n.id; return n ? n.id : null }
   /** Periodic housekeeping: expiry, absent members, host handoff. Returns what changed. */
   sweep() {
@@ -81,14 +82,24 @@ export class Rooms {
   revive(token: unknown): Room | Fail {
     const [b, sig, more] = typeof token === 'string' ? token.split('.') : [], want = b ? this.sign(b) : ''
     if (!b || !sig || more !== undefined || sig.length !== want.length || !timingSafeEqual(Buffer.from(sig), Buffer.from(want))) return no('bad')
-    const o = JSON.parse(Buffer.from(b, 'base64url').toString()) as Omit<Room, 'seats' | 'touched' | 'sealed'> & { seats: (Member & { key: string })[] }, t = this.now()
+    const o = JSON.parse(Buffer.from(b, 'base64url').toString()) as Omit<Room, 'seats' | 'touched' | 'sealed' | 'war'> & { seats: (Member & { key: string })[] }, t = this.now()
     const live = this.find(o.code); if (live) return live
     if (t - o.born > this.conf.maxMs || this.rooms.size >= this.conf.maxRooms) return no('room_not_found')
     const dy = ROOM_TREE.y - o.tree.y; if (dy) { o.tree = { ...o.tree, ...ROOM_TREE }; o.items = o.items.map(i => (i.t ? { ...i, y: i.y + dy } : i)) }
-    const r: Room = { ...o, touched: t, sealed: t, seats: o.seats.map(s => ({ ...s, key: Buffer.from(s.key, 'base64url'), online: false, sid: null, offAt: t, seen: new Map() })) }
+    const r: Room = { ...o, war: null, touched: t, sealed: t, seats: o.seats.map(s => ({ ...s, key: Buffer.from(s.key, 'base64url'), online: false, sid: null, offAt: t, seen: new Map() })) }
     this.rooms.set(r.code, r); return r
   }
   setMan(r: Room, s: Seat, man: unknown) { s.man = cleanMan(man, s.man); s.manRev++; this.touch(r); return { id: s.id, man: s.man, manRev: s.manRev } }
+  // ---------- snow war ----------
+  ready(r: Room, s: Seat, v: unknown) { s.ready = v === true; this.touch(r) }
+  /** Host only, two or more ready people who are really here. Everyone fights as the snowman he dressed, pins and all. */
+  startWar(r: Room, s: Seat): Ack {
+    if (s.id !== r.hostId) return no('host_only')
+    if (r.war && r.war.phase !== 'done') return no('war_on')
+    const go = r.seats.filter(x => x.ready && x.online); if (go.length < 2) return no('war_two')
+    const looks: Look[] = go.map(x => ({ id: x.id, name: x.name, man: { ...x.man, a: 0 }, pins: r.items.filter(i => i.m && i.by === x.id && !i.h).map(({ rev: _r, by: _b, ...i }) => i) }))
+    r.war = new War(randomBytes(5).toString('base64url'), looks); r.seats.forEach(x => { x.ready = false }); this.touch(r); return { ok: true }
+  }
   rename(r: Room, s: Seat, v: unknown): Ack { const n = cleanText(v, LIMITS.member); if (!n) return no('name'); s.name = this.freeName(r, n, s.id); this.touch(r); return { ok: true } }
   consent(r: Room, s: Seat, v: unknown) { s.inCard = v === true; this.touch(r) }
   hostSet(r: Room, s: Seat, p: Record<string, unknown>): Ack {
@@ -132,7 +143,7 @@ export class Rooms {
   }
   /** What members may see. Seat keys and socket ids never leave the server. */
   view(r: Room): RoomState {
-    return { code: r.code, bg: r.bg, greet: r.greet, hostId: r.hostId, rev: r.rev, tree: r.tree, items: r.items, members: r.seats.map(({ id, name, online, inCard, man, manRev }) => ({ id, name, online, inCard, man, manRev })) }
+    return { code: r.code, bg: r.bg, greet: r.greet, hostId: r.hostId, rev: r.rev, tree: r.tree, items: r.items, members: r.seats.map(({ id, name, online, inCard, man, manRev, ready }) => ({ id, name, online, inCard, man, manRev, ready: !!ready })), war: r.war && r.war.phase !== 'done' ? r.war.info() : null }
   }
 }
 /** Token bucket. */

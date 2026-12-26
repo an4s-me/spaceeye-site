@@ -19,7 +19,8 @@ const LIFT = 0.1
 export type Seen = Item & { z: number }
 const treeSpot = (t: Tree, a: number, ly: number) => { const R = treeRing(t.shape, ly, t.a), f = a + t.a; return { x: t.x + ((R.cx + R.r * reach(f, TK)) * t.s) / W, y: t.y + ((ly + LIFT * R.r * (depthOf(f) - 1)) * t.s) / H, z: depthOf(f) } }
 const manSpot = (m: Man, a: number, ly: number) => { const B = bodyOf(m), k = B.k * m.s, g = girth(B, ly), f = a + m.a; return { x: m.x + ((g.x + g.r * 0.97 * reach(f)) * k) / W, y: m.y + (ly * k) / H, z: depthOf(f) } }
-const treeLy = (t: Tree, y: number) => ((y - t.y) * H) / t.s, manLy = (m: Man, y: number) => ((y - m.y) * H) / (bodyOf(m).k * m.s)
+const treeLy = (t: Tree, y: number) => ((y - t.y) * H) / t.s
+export const manLy = (m: Man, y: number) => ((y - m.y) * H) / (bodyOf(m).k * m.s)
 /** Angle of a pinned item, worked out from its place when an older draft has none. */
 export const angleOf = (i: Item, s: Pick<Scene, 'tree' | 'man'>) => {
   if (i.a !== undefined) return i.a
@@ -113,7 +114,7 @@ export const crewRect = (t: Tree, men: Man[]) => {
   return { x: l - 12, y: u - 16, w: r - l + 24, h: d - u + 28 }
 }
 /** Pins on a snowman are stored for this pose, so they stay put when people come and go and everyone shuffles along. */
-const HOME_POSE = { x: 0.5, y: 0.775, s: 1 }
+export const HOME_POSE = { x: 0.5, y: 0.775, s: 1 }
 export const standAt = (m: Man, [x, y, s]: [number, number, number]): Man => ({ ...m, x: x / W, y: y / H, s })
 export const pinsOut = (items: Item[], at: Man) => followMan(items, { ...at, ...HOME_POSE }, at)
 export const pinsIn = (items: Item[], at: Man) => followMan(items, at, { ...at, ...HOME_POSE })

@@ -59,3 +59,8 @@ export const saveFile = (f: File) => { const u = URL.createObjectURL(f), a = doc
 /** Instagram, Facebook, TikTok and similar in-app browsers block file downloads, so long-press is the honest route there. */
 export const inApp = () => /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Snapchat|Line\//i.test(navigator.userAgent)
 export const copy = async (s: string) => { try { await navigator.clipboard.writeText(s); return true } catch { const t = document.createElement('textarea'); t.value = s; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.append(t); t.select(); const ok = document.execCommand('copy'); t.remove(); return ok } }
+/** The room's own tree with everything hung on it, cut out for the middle of the town. */
+export const paintTree = async (art: Layer[], t: { x: number; y: number; s: number }, px = 620): Promise<{ c: HTMLCanvasElement; w: number; h: number; foot: number } | null> => {
+  const bw = 700 * t.s, up = 1040 * t.s, dn = 40 * t.s, x0 = t.x * W - bw / 2, y0 = t.y * H - up, k = px / bw, c = document.createElement('canvas'); c.width = px; c.height = Math.round((up + dn) * k); const g = c.getContext('2d')!
+  try { for (const l of art) { if (typeof l !== 'string' || !l) continue; const u = URL.createObjectURL(new Blob([wrapSvg(l, 'story', W)], { type: 'image/svg+xml' })); try { const im = await load(u); if (l.includes('#fir_')) await settle(im); g.drawImage(im, -x0 * k, -y0 * k, W * k, H * k) } finally { URL.revokeObjectURL(u) } } return { c, w: bw, h: up + dn, foot: dn / (up + dn) } } catch { return null }
+}

@@ -172,7 +172,7 @@ const hats = (k: string, c: string, a: string, v: V = V0): [string, string] => {
       // the peak is a half disc in plan, so it swings round like a real one
       const f = 34 + v.a, r = (b: number, d: number, up = 0): Pt => [d * Math.sin(((b + f) * Math.PI) / 180), -64 - up + 0.27 * d * Math.cos(((b + f) * Math.PI) / 180)], B = [-78, -52, -26, 0, 26, 52, 78], z = Math.cos((f * Math.PI) / 180)
       const peak = P(sm([...B.map(b => r(b, 100 + 62 * Math.cos((b * Math.PI) / 180) ** 0.6)), ...[70, 35, 0, -35, -70].map(b => r(b, 66, 16))], true, 0.17), lt(c, 0.08), { sh: 7, hi: 4, in: L(sm(B.map(b => r(b, 92 + 56 * Math.cos((b * Math.PI) / 180) ** 0.6)), false), CREAM, 2.6, 0.6, ' stroke-dasharray="7 6"') })
-      const dome = P('M-92 -56Q-98 -160 0 -166Q98 -160 92 -56Q0 -88 -92 -56Z', c, { sh: 13, hi: 5, in: L('M0 -166Q-6 -120 -2 -72M-10 -164Q-62 -130 -66 -62M10 -164Q62 -130 66 -62', dk(c, 0.35), 4, 0.5) + L('M-6 -164Q-16 -120 -12 -74', CREAM, 2.4, 0.5, ' stroke-dasharray="6 5"') }) + C(0, -167, 9, 6, dk(c, 0.2), { sh: 2, hi: 1 }) + mark(v, P(starPath(24, 0.42, 6, 4, -112), a, { sh: 4, hi: 3 }), 4, 94)
+      const dome = P('M-92 -56Q-98 -160 0 -166Q98 -160 92 -56Q0 -88 -92 -56Z', c, { sh: 13, hi: 5, in: L('M0 -166Q-6 -120 -2 -72M-10 -164Q-62 -130 -66 -62M10 -164Q62 -130 66 -62', dk(c, 0.35), 4, 0.5) + L('M-6 -164Q-16 -120 -12 -74', CREAM, 2.4, 0.5, ' stroke-dasharray="6 5"') }) + C(0, -167, 9, 6, dk(c, 0.2), { sh: 2, hi: 1 }) + mark(v, P(starPath(24, 0.42, 5, 4, -112), a, { sh: 4, hi: 3 }), 4, 94)
       return z < -0.12 ? [peak, dome] : ['', peak + dome]
     }
     case 'bunny': return one([-1, 1].map(q => G(P('M-20 0Q-32 -60 -16 -104Q0 -128 16 -104Q32 -60 20 0Z', c, { sh: 8, hi: 5, in: v.c < 0 ? '' : P('M-9 -8Q-16 -56 -7 -88Q0 -102 7 -88Q16 -56 9 -8Z', '#F6B8B3', { sh: 4, hi: 2 }) }), `translate(${q * 48 * v.c} -146) rotate(${q * 15 * v.c}) scale(${Math.max(0.6, Math.abs(v.c))} 1)`)).join('') + P('M-98 -52Q-102 -166 0 -170Q102 -166 98 -52Q0 -86 -98 -52Z', c, { sh: 13, hi: 6, in: brush(5, -90, -160, 170, 100, lt(c, 0.5), 30, 13, 3.4, 0.4, 1.1) }) + fluff(-106, 106, -58, 32, 25, 5, lt(c, 0.6)))
@@ -251,7 +251,7 @@ const twig = (x0: number, y0: number, x1: number, y1: number, bend: number) => {
   return L(d, '#5C3A2B', 16) + L(fg + side, '#5C3A2B', 9) + G(L(d, '#9A6A4B', 6, 0.9) + L(fg, '#9A6A4B', 3, 0.8), 'translate(-2.4 -3)')
 }
 const mitten = (x: number, y: number, ang: number, c: string, flip: boolean) => G(
-  P(sm([[-20, 2], [-24, -30], [-12, -56], [12, -58], [25, -32], [20, 2]]), c, { sh: 6, hi: 4, in: D(starPath(11, 0.45, 6, 0, -30), CREAM, 0.95) }) +
+  P(sm([[-20, 2], [-24, -30], [-12, -56], [12, -58], [25, -32], [20, 2]]), c, { sh: 6, hi: 4, in: D(starPath(11, 0.45, 5, 0, -30), CREAM, 0.95) }) +
   P(sm([[16, -8], [34, -30], [44, -22], [34, 0], [18, 8]]), c, { sh: 4, hi: 3 }) + fluff(-26, 26, 6, 19, 0, 2), `${at(x, y, 1.12, ang)}${flip ? ' scale(-1 1)' : ''}`)
 
 export type Hand = { p: Pt; bend: number; ang: number; front?: boolean }

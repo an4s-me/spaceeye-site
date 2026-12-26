@@ -1,0 +1,19 @@
+// Plays the round to the end with real touches (A) and real keys (B). Positions are only read, never set.
+import { A, B, b, errs, log, OUT } from './war2.mjs'
+const at = p => p.evaluate(() => { const w = window.__war; return { me: w.world.at(), h: w.hud(), all: w.world.spots().f } }), W = ms => new Promise(r => setTimeout(r, ms))
+const cdp = await A.context().newCDPSession(A), touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts })
+// A walks with the left thumb
+const J = { x: 90, y: 660 }; let down = false; const stick = async (dx, dy) => { const l = Math.hypot(dx, dy) || 1, q = { x: J.x + (dx / l) * 55, y: J.y + (dy / l) * 55, id: 1 }; if (!down) { await touch('touchStart', [{ ...J, id: 1 }]); down = true } await touch('touchMove', [q]) }, lift = async () => { if (down) await touch('touchEnd', []); down = false }
+const held = new Set(), hold = async set => { for (const k of held) if (!set.includes(k)) { await B.keyboard.up(k); held.delete(k) } for (const k of set) if (!held.has(k)) { await B.keyboard.down(k); held.add(k) } }
+const goal = { a: null, b: null }; const s0 = await at(A); const west = s0.me.x < 1700; goal.a = west ? [[1250, 1340], [1560, 1400]] : [[2150, 1340], [1840, 1400]]; goal.b = west ? [[2150, 1340], [1840, 1400]] : [[1250, 1340], [1560, 1400]]
+let ia = 0, ib = 0, shot = 0; const t0 = Date.now()
+while (Date.now() - t0 < 60000 && (ia < 2 || ib < 2)) { const [a, q] = await Promise.all([at(A), at(B)]); if (a.me && ia < 2) { const [x, y] = goal.a[ia]; if (Math.hypot(x - a.me.x, y - a.me.y) < 60) ia++; else await stick(x - a.me.x, y - a.me.y); if (ia === 2) await lift() } if (q.me && ib < 2) { const [x, y] = goal.b[ib], dx = x - q.me.x, dy = y - q.me.y; if (Math.hypot(dx, dy) < 60) ib++; else await hold([...(Math.abs(dx) > 35 ? [dx > 0 ? 'KeyD' : 'KeyA'] : []), ...(Math.abs(dy) > 35 ? [dy > 0 ? 'KeyS' : 'KeyW'] : [])]); if (ib === 2) await hold([]) } if (process.env.TRACE) log(ia, ib, JSON.stringify(a.me && [a.me.x|0, a.me.y|0]), JSON.stringify(q.me && [q.me.x|0, q.me.y|0])); if (!shot && ia === 1) { shot = 1; await A.screenshot({ path: `${OUT}/w-a1.png` }) } await W(60) }
+await lift(); await hold([]); log('met', JSON.stringify((await at(A)).me), JSON.stringify((await at(B)).me)); const gap = async () => { const [a, q] = await Promise.all([at(A), at(B)]); const f = (l, id) => l.find(z => z.id === id); return a.all.map(z => { const o = f(q.all, z.id); return o ? Math.round(Math.hypot(o.x - z.x, o.y - z.y)) : null }) }; await W(500); log('same places on both screens, gap', await gap())
+await A.screenshot({ path: `${OUT}/w-a2.png` })
+// A taps throw with the right thumb, B answers with space
+const T = await A.locator('.toss').boundingBox(), P = { x: T.x + 40, y: T.y + 40, id: 7 }; let n = 0
+while (Date.now() - t0 < 140000) { const h = (await at(A)).h; if (h.phase === 'done') break; await touch('touchStart', [P]); await W(60); if (n === 1) await A.screenshot({ path: `${OUT}/w-a3.png` }); if (n === 2) await B.screenshot({ path: `${OUT}/w-b3.png` }); await touch('touchEnd', []); if (n % 2) await B.keyboard.press('Space'); n++; await W(480) }
+await A.waitForSelector('.podium', { timeout: 20000 }); await W(900); await A.screenshot({ path: `${OUT}/w-end-a.png` }); await B.screenshot({ path: `${OUT}/w-end-b.png` })
+const rows = p => p.$$eval('.podium ol li', l => l.map(e => e.innerText.replace(/\n/g, ' '))); const [ra, rb] = [await rows(A), await rows(B)]; log('result A', ra); log('same on B', JSON.stringify(ra) === JSON.stringify(rb))
+await A.click('[data-a=wincard]'); await A.waitForSelector('.print[data-ready=true]', { timeout: 60000 }); await W(800); await A.screenshot({ path: `${OUT}/w-card.png` }); await A.keyboard.press('Escape'); await W(300)
+await A.click('[data-a=decorate]'); await A.waitForSelector('.gather'); log('back to decorating'); log('errs', errs); await b.close()

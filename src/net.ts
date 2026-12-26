@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Socket } from 'socket.io-client'
 import { DEFAULT_TEXT, type Item, type Man, type Scene } from '../shared/scene'
+import type { Snap, WarInfo } from '../shared/war'
 import type { Ack, Entry, Op, RoomItem, RoomState } from '../shared/protocol'
 import { ls, shift, type Ctl } from './store'
 import { crewStand, followMan, pinsIn, pinsOut, standAt, type Pal } from './art/scene'
@@ -32,17 +33,20 @@ export type Status = 'idle' | 'joining' | 'in' | 'lost' | 'ended' | 'elsewhere'
 export type Cursor = { x: number; y: number; a?: number; t: number }
 export type Float = { n: number; id: string; k: string }
 
+/** What the battle view needs from the line. */
+export type WarLine = { onSnap: (f: ((s: Snap) => void) | null) => void; steer: (n: number, x: number, y: number) => void; toss: (a: number) => void; quit: () => void; /** the town is drawn on this screen */ here: () => void; ping: () => number }
+
 export const useRoom = (say: (k: string, extra?: string) => void) => {
   const [status, setStatus] = useState<Status>('idle'), [err, setErr] = useState(''), [state, setState] = useState<RoomState | null>(null), [you, setYou] = useState(''), [slow, setSlow] = useState(false)
-  const [cursors, setCursors] = useState<Record<string, Cursor>>({}), [floats, setFloats] = useState<Float[]>([]), [undoN, setUndoN] = useState(0), [ovr, setOvr] = useState<Record<string, Partial<Item>>>({})
-  const sock = useRef<Socket | null>(null), seat = useRef<(Seat & { code: string }) | null>(null), St = useRef(state), You = useRef(''), Say = useRef(say)
-  Say.current = say
+  const [cursors, setCursors] = useState<Record<string, Cursor>>({}), [floats, setFloats] = useState<Float[]>([]), [undoN, setUndoN] = useState(0), [war, setWar] = useState<WarInfo | null>(null), snapTo = useRef<((s: Snap) => void) | null>(null), rtt = useRef(80), [ovr, setOvr] = useState<Record<string, Partial<Item>>>({})
+  const sock = useRef<Socket | null>(null), seat = useRef<(Seat & { code: string }) | null>(null), St = useRef(state), WarNow = useRef<WarInfo | null>(null), You = useRef(''), Say = useRef(say)
+  Say.current = say; WarNow.current = war
   // The ref is the truth and React follows it: several server events can land inside one render
   const put = useCallback((f: (s: RoomState) => RoomState) => { if (!St.current) return; St.current = f(St.current); setState(St.current) }, [])
   const set = (s: RoomState) => { St.current = s; setState(s) }
 
   const stop = useCallback((why: Status, e = '') => { const c = seat.current?.code; if (c) { dropSeat(c, seat.current!.id); ls.del(sealKey(c)) } release(); seat.current = null; sock.current?.disconnect(); sock.current = null; setStatus(why); setErr(e); setCursors({}); if (why === 'idle') { St.current = null; setState(null) } }, [])
-  const entered = (r: Extract<Entry, { ok: true }>, name: string) => { seat.current = { id: r.you, key: r.key, name, code: r.state.code }; keepSeat(r.state.code, { id: r.you, key: r.key, name }); void claim(r.you); You.current = r.you; setYou(r.you); set(r.state); setOvr({}); setStatus('in'); setErr(''); setSlow(false) }
+  const entered = (r: Extract<Entry, { ok: true }>, name: string) => { seat.current = { id: r.you, key: r.key, name, code: r.state.code }; keepSeat(r.state.code, { id: r.you, key: r.key, name }); void claim(r.you); You.current = r.you; setYou(r.you); set(r.state); setWar(q => r.state.war ?? (q?.phase === 'done' ? q : null)); if (r.state.war === null && WarNow.current && WarNow.current.phase !== 'done') Say.current('warLost'); setOvr({}); setStatus('in'); setErr(''); setSlow(false) }
   const sync = () => sock.current?.emit('sync', (r: { ok: boolean; state?: RoomState }) => { if (r.ok && r.state) set(r.state) })
 
   const open = async () => {
@@ -80,6 +84,8 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
     })
     s.on('cur', (c: { id: string; x: number; y: number; a?: number }) => setCursors(q => ({ ...q, [c.id]: { x: c.x, y: c.y, a: c.a, t: Date.now() } })))
     s.on('react', (r: { id: string; k: string }) => { const n = Date.now() + Math.random(); setFloats(f => [...f.slice(-10), { n, ...r }]); setTimeout(() => setFloats(f => f.filter(x => x.n !== n)), 2600) })
+    s.on('war', (w: WarInfo) => { setWar(w); if (w.phase !== 'done' && !w.looks.some(l => l.id === You.current)) Say.current('warOn') })
+    s.on('war:snap', (q: Snap) => snapTo.current?.(q))
     s.on('ended', () => stop('ended', 'ended'))
     // Someone opened this very seat in another tab. Nothing is lost: step aside and offer to take it back.
     s.on('replaced', () => { seat.current = null; release(); sock.current = null; s.disconnect(); setStatus('elsewhere'); setCursors({}) })
@@ -179,6 +185,9 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
   } : null
 
   const curT = useRef(0)
+  /** One steady object, so the battle view is never rebuilt by a render. */
+  const line = useMemo<WarLine>(() => ({ onSnap: f => { snapTo.current = f }, steer: (n, x, y) => sock.current?.volatile.emit('war:in', n, x, y), toss: a => sock.current?.emit('war:throw', Math.round(a * 10) / 10), quit: () => sock.current?.emit('war:quit'), here: () => sock.current?.emit('war:here'), ping: () => rtt.current }), [])
+  useEffect(() => { if (!war || war.phase === 'done') return; const f = () => { const t = performance.now(); sock.current?.volatile.emit('t', () => { rtt.current += (Math.min(900, performance.now() - t) - rtt.current) * 0.4 }) }; f(); const i = setInterval(f, 1000); return () => clearInterval(i) }, [war?.id, war?.phase])
   useEffect(() => { const t = setInterval(() => setCursors(c => { const n = Object.fromEntries(Object.entries(c).filter(([, v]) => Date.now() - v.t < 6000)); return Object.keys(n).length === Object.keys(c).length ? c : n }), 2000); return () => { clearInterval(t); sock.current?.disconnect(); sock.current = null } }, [])
   return {
     status, err, state, you, slow, cursors, floats, roomCtl, pals: view?.pals ?? [], setErr,
@@ -191,6 +200,9 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
     consent: (v: boolean) => { put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, inCard: v } : m)) })); sock.current?.emit('consent', v) },
     host: (p: Partial<Pick<RoomState, 'bg' | 'greet'>>) => new Promise<Ack>(ok => sock.current?.emit('host', p, ok)),
     cursor: (x: number, y: number, a?: number) => { const t = Date.now(); if (t - curT.current < 70) return; curT.current = t; sock.current?.volatile.emit('cur', { x, y, a }) },
+    war, line, closeWar: () => setWar(null),
+    ready: (v: boolean) => { put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, ready: v } : m)) })); sock.current?.emit('ready', v) },
+    startWar: () => new Promise<Ack>(ok => sock.current?.emit('war:start', ok)),
     react: (k: string) => sock.current?.emit('react', k)
   }
 }
