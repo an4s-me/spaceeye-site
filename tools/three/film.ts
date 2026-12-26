@@ -13,7 +13,7 @@ const HUES = ['#E5484D', '#2F9BFF', '#35B36A', '#F2A33A', '#9B6BEB', '#F06CA8']
 w.film = async (W: number, H: number, n: number, tier: 0 | 1 | 2, stroll = false) => {
   const cv = document.createElement('canvas'); document.body.style.margin = '0'; document.body.append(cv); const men = MOODS.map(m => m.make().man), looks = Array.from({ length: n }, (_, i) => ({ id: 'p' + i, name: 'P' + i, man: { ...DEFAULT_MAN, ...men[(i * 3 + 1) % men.length], a: 0 }, pins: [] })), hue = (id: string) => HUES[+id.slice(1)]
   let sd = 7; const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647 }; const m = new War(stroll ? 'stroll' : 'film', looks, rnd, stroll), sc = TREE_MOODS[0].make(), tree = { ...sc.tree, a: 0 }, art = await paintTree(sceneLayers({ ...sc, snow: 'none', credit: false, text: DEFAULT_TEXT, mode: 'tree', tree }), tree), kit = await loadKit(tier === 0)
-  const world = new World(cv, m.info(), 'p0', hue, kit, art, () => 30, () => undefined, false, tier); world.size(W, H); looks.forEach(l => (m as unknown as { here?: (id: string) => void }).here?.(l.id)); w.__film = { world, m }
+  const world = new World(cv, m.info(), 'p0', hue, kit, art, () => 30, () => undefined, false, tier); world.size(W, H); looks.forEach(l => (m as unknown as { here?: (id: string) => void }).here?.(l.id)); w.__film = { world, m }; if (w.AT) { const [x, y] = w.AT as number[]; m.f[0].x = x; m.f[0].y = y }
   let t = 0, acc = 0, seq = 1; const goals = new Map<string, { x: number; y: number }>(), at = new Map<string, number>()
   if (w.END) setTimeout(() => undefined, 0)
   w.step = (dt: number, script?: Record<string, [number, number] | [number, number][]>) => { now += dt * 1000; t += dt; acc += dt; while (acc >= 1 / 30) { acc -= 1 / 30

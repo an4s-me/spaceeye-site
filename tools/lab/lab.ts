@@ -5,6 +5,7 @@ import { MOODS, TREE_MOODS } from '../../src/presets'
 import { sceneLayers } from '../../src/art/scene'
 import { paintTree } from '../../src/export'
 import { loadKit, World } from '../../src/war/world'
+import { play, unlock } from '../../src/war/sound'
 /**
  * One version of the town behind a small handle, so a page can hold two and swap them at the same spot. For review only, never part of the game:
  * in `bench` five scripted snowmen walk about so that everybody measures the same scene.
@@ -17,6 +18,6 @@ type Sim = ReturnType<typeof sim>
 let art: Awaited<ReturnType<typeof paintTree>> | undefined
 const make = async (cv: HTMLCanvasElement, s: Sim, tier: 0 | 1 | 2) => {
   if (art === undefined) { const sc = TREE_MOODS[0].make(), tree = { ...sc.tree, a: 0 }; art = await paintTree(sceneLayers({ ...sc, snow: 'none', credit: false, text: DEFAULT_TEXT, mode: 'tree', tree }), tree) }
-  const kit = await loadKit(tier === 0), info = { id: 'stroll', phase: 'play' as const, looks: s.looks, result: null }, w = new World(cv, info, 'p0', hue, kit, art, () => 25, () => undefined, false, tier); w.tale = 1; Object.assign(w, { dusk: 9 }); return w
+  const kit = await loadKit(tier === 0), info = { id: 'stroll', phase: 'play' as const, looks: s.looks, result: null }, w = new World(cv, info, 'p0', hue, kit, art, () => 25, play, false, tier); w.tale = 1; Object.assign(w, { dusk: 9 }); return w
 }
-;(window as unknown as Record<string, unknown>)[LAB] = { sim, make }
+;(window as unknown as Record<string, unknown>)[LAB] = { sim, make, unlock }

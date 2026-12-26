@@ -108,7 +108,7 @@ n = normalize(vec3(g.x, 1., g.y)); b = texture2D(warm, m).rgb; b *= b*2.;
 #endif
  float ml = max(0., dot(n, MOONV))/MOONV.y, sh = moonSeen(vP);
 vec3 pale = a + vec3(.08,.11,.19)*powder; a = mix(a, max(a, vec3(.085,.135,.30)+vec3(.12,.17,.30)*reach), powder*.75); b *= 1.+powder*ice*.8; ice *= 1.-powder; rough = mix(rough, .95, powder);
-a *= mix(1., clamp(ml, .25, 2.), .35+.65*reach); a *= mix(1., .24, (1.-sh)*reach); b *= mix(1., .74, 1.-sh); a *= mix(vec3(1.), vec3(.50,.58,.76), sunk); b *= 1.-.34*sunk;
+a *= mix(1., clamp(ml, .25, 2.), .35+.65*reach); a *= mix(1., .24, (1.-sh)*reach); b *= mix(1., .74, 1.-sh); a *= mix(vec3(1.), vec3(.52,.61,.82), sunk); b *= 1.-.30*sunk;
 vec3 c = a*1.10*(1.-.42*min(1.,b.r*1.6*on)) + b*1.62*on; vec2 e = max(-u, u-1.); float far = smoothstep(0., .06, max(e.x, e.y)), nv = max(0., dot(n, v));
 #ifdef FX_THIN
 c += vec3(.010,.030,.066)*(1.-ice)*(1.-reach*.7)*(1.-sunk*.5);
