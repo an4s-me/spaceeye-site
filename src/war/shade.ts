@@ -99,7 +99,7 @@ void main(){ vec2 u = (vP.xz-uBox.xy)/uBox.zw, m = clamp(u, vec2(.004), vec2(.99
 g += ((texture2D(uGrain, vP.xz/171.).xy-.5)*.62 + (texture2D(uGrain, vP.zx/47.+.37).xy-.5)*.55)*near*(1.-ice*.86)*(.45+.55*rough);
 #endif
 #ifdef FX_TRACKS
-{ vec2 t = vP.xz/vec2(3400.,2600.); if (t.x > 0. && t.y > 0. && t.x < 1. && t.y < 1.) { vec2 e = vec2(2.4/3400., 2.4/2600.); vec2 k = texture2D(uTrk, t).rg, kx = texture2D(uTrk, t+vec2(e.x,0.)).rg, kz = texture2D(uTrk, t+vec2(0.,e.y)).rg; sunk = k.r*(1.-ice); powder = k.g; g += (vec2(kx.r-k.r, kz.r-k.r)*-5.6*(1.-ice) + vec2(kx.g-k.g, kz.g-k.g)*2.4)*-1.; } }
+{ vec2 t = vP.xz/vec2(3400.,2600.); if (t.x > 0. && t.y > 0. && t.x < 1. && t.y < 1.) { vec2 e = vec2(4./3400., 4./2600.); vec2 k = texture2D(uTrk, t).rg, kx = texture2D(uTrk, t+vec2(e.x,0.)).rg, kz = texture2D(uTrk, t+vec2(0.,e.y)).rg; sunk = k.r*(1.-ice); powder = k.g; g += (vec2(kx.r-k.r, kz.r-k.r)*-5.2*(1.-ice) + vec2(kx.g-k.g, kz.g-k.g)*2.4)*-1.; } }
 #endif
 n = normalize(vec3(g.x, 1., g.y)); b = texture2D(warm, m).rgb; b *= b*2.;
 #ifdef FX_GRAIN
@@ -107,8 +107,8 @@ n = normalize(vec3(g.x, 1., g.y)); b = texture2D(warm, m).rgb; b *= b*2.;
 { vec2 q = 90./uBox.zw; float w0 = dot(texture2D(warm, m, 3.5).rgb, vec3(.34)); vec2 w = vec2(dot(texture2D(warm, m+vec2(q.x,0.), 3.5).rgb, vec3(.34)), dot(texture2D(warm, m+vec2(0.,q.y), 3.5).rgb, vec3(.34))) - w0; b *= clamp(1.+dot(n.xz, w)*3.2/max(w0,.12), .72, 1.34); }
 #endif
  float ml = max(0., dot(n, MOONV))/MOONV.y, sh = moonSeen(vP);
-vec3 pale = a + vec3(.05,.08,.15)*powder; a = mix(a, max(a, vec3(.085,.135,.30)+vec3(.12,.17,.30)*reach), powder*.75); b *= 1.+powder*ice*.8; ice *= 1.-powder; rough = mix(rough, .95, powder);
-a *= mix(1., clamp(ml, .25, 2.), .35+.65*reach); a *= mix(1., .24, (1.-sh)*reach); b *= mix(1., .74, 1.-sh); a *= 1.-.30*sunk; b *= 1.-.16*sunk;
+vec3 pale = a + vec3(.08,.11,.19)*powder; a = mix(a, max(a, vec3(.085,.135,.30)+vec3(.12,.17,.30)*reach), powder*.75); b *= 1.+powder*ice*.8; ice *= 1.-powder; rough = mix(rough, .95, powder);
+a *= mix(1., clamp(ml, .25, 2.), .35+.65*reach); a *= mix(1., .24, (1.-sh)*reach); b *= mix(1., .74, 1.-sh); a *= mix(vec3(1.), vec3(.50,.58,.76), sunk); b *= 1.-.34*sunk;
 vec3 c = a*1.10*(1.-.42*min(1.,b.r*1.6*on)) + b*1.62*on; vec2 e = max(-u, u-1.); float far = smoothstep(0., .06, max(e.x, e.y)), nv = max(0., dot(n, v));
 #ifdef FX_THIN
 c += vec3(.010,.030,.066)*(1.-ice)*(1.-reach*.7)*(1.-sunk*.5);
