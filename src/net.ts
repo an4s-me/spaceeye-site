@@ -39,15 +39,15 @@ export type WarLine = { onSnap: (f: ((s: Snap) => void) | null) => void; steer: 
 export const useRoom = (say: (k: string, extra?: string) => void) => {
   const [status, setStatus] = useState<Status>('idle'), [err, setErr] = useState(''), [state, setState] = useState<RoomState | null>(null), [you, setYou] = useState(''), [slow, setSlow] = useState(false)
   const [cursors, setCursors] = useState<Record<string, Cursor>>({}), [floats, setFloats] = useState<Float[]>([]), [undoN, setUndoN] = useState(0), [war, setWar] = useState<WarInfo | null>(null), snapTo = useRef<((s: Snap) => void) | null>(null), rtt = useRef(80), [ovr, setOvr] = useState<Record<string, Partial<Item>>>({})
-  const sock = useRef<Socket | null>(null), seat = useRef<(Seat & { code: string }) | null>(null), St = useRef(state), WarNow = useRef<WarInfo | null>(null), You = useRef(''), Say = useRef(say)
+  const sock = useRef<Socket | null>(null), seat = useRef<(Seat & { code: string }) | null>(null), St = useRef(state), WarNow = useRef<WarInfo | null>(null), You = useRef(''), Say = useRef(say), seated = useRef(false), resend = useRef(() => {}), forget = useRef(() => {})
   Say.current = say; WarNow.current = war
   // The ref is the truth and React follows it: several server events can land inside one render
   const put = useCallback((f: (s: RoomState) => RoomState) => { if (!St.current) return; St.current = f(St.current); setState(St.current) }, [])
   const set = (s: RoomState) => { St.current = s; setState(s) }
 
-  const stop = useCallback((why: Status, e = '') => { const c = seat.current?.code; if (c) { dropSeat(c, seat.current!.id); ls.del(sealKey(c)) } release(); seat.current = null; sock.current?.disconnect(); sock.current = null; setStatus(why); setErr(e); setCursors({}); if (why === 'idle') { St.current = null; setState(null) } }, [])
-  const entered = (r: Extract<Entry, { ok: true }>, name: string) => { seat.current = { id: r.you, key: r.key, name, code: r.state.code }; keepSeat(r.state.code, { id: r.you, key: r.key, name }); void claim(r.you); You.current = r.you; setYou(r.you); set(r.state); setWar(q => r.state.war ?? (q?.phase === 'done' ? q : null)); if (r.state.war === null && WarNow.current && WarNow.current.phase !== 'done') Say.current('warLost'); setOvr({}); setStatus('in'); setErr(''); setSlow(false) }
-  const sync = () => sock.current?.emit('sync', (r: { ok: boolean; state?: RoomState }) => { if (r.ok && r.state) set(r.state) })
+  const stop = useCallback((why: Status, e = '') => { const c = seat.current?.code; if (c) { dropSeat(c, seat.current!.id); ls.del(sealKey(c)) } release(); seat.current = null; seated.current = false; forget.current(); sock.current?.disconnect(); sock.current = null; setStatus(why); setErr(e); setCursors({}); if (why === 'idle') { St.current = null; setState(null) } }, [])
+  const entered = (r: Extract<Entry, { ok: true }>, name: string) => { seat.current = { id: r.you, key: r.key, name, code: r.state.code }; keepSeat(r.state.code, { id: r.you, key: r.key, name }); void claim(r.you); You.current = r.you; setYou(r.you); set(r.state); setWar(q => r.state.war ?? (q?.phase === 'done' ? q : null)); if (r.state.war === null && WarNow.current && WarNow.current.phase !== 'done') Say.current('warLost'); setOvr({}); setStatus('in'); setErr(''); setSlow(false); seated.current = true; resend.current() }
+  const syncT = useRef(0), sync = () => sock.current?.emit('sync', (r: { ok: boolean; err?: string; state?: RoomState }) => { if (r.ok && r.state) set(r.state); else if (r.err === 'rate' && !syncT.current) syncT.current = window.setTimeout(() => { syncT.current = 0; sync() }, 900) })
 
   const open = async () => {
     if (sock.current) return sock.current
@@ -58,7 +58,7 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
       const q = seat.current; if (!q) return
       s.emit('rejoin', { code: q.code, id: q.id, key: q.key, seal: ls.get(sealKey(q.code)) ?? undefined }, (r: Entry) => { if (r.ok) { entered(r, q.name); Say.current('back2') } else if (r.err === 'rate') setTimeout(() => s.disconnect().connect(), 3000); else stop('ended', r.err === 'seat' ? 'room_not_found' : r.err) })
     })
-    s.on('disconnect', why => { if (seat.current && why !== 'io client disconnect') { setStatus('lost'); setCursors({}); if (why === 'io server disconnect') stop('ended', 'room_not_found') } })
+    s.on('disconnect', why => { seated.current = false; if (seat.current && why !== 'io client disconnect') { setStatus('lost'); setCursors({}); if (why === 'io server disconnect') stop('ended', 'room_not_found') } })
     s.on('members', (m: { hostId: string; members: RoomState['members']; left?: string }) => {
       const p = St.current; if (!p) return
       m.members.forEach(x => { if (x.id !== You.current && !p.members.some(y => y.id === x.id)) Say.current('joined', x.name) })
@@ -87,8 +87,9 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
     s.on('war', (w: WarInfo) => { setWar(w); if (w.phase !== 'done' && !w.looks.some(l => l.id === You.current)) Say.current('warOn') })
     s.on('war:snap', (q: Snap) => snapTo.current?.(q))
     s.on('ended', () => stop('ended', 'ended'))
+    s.on('lostwar', () => { setWar(null); Say.current('warLost') })
     // Someone opened this very seat in another tab. Nothing is lost: step aside and offer to take it back.
-    s.on('replaced', () => { seat.current = null; release(); sock.current = null; s.disconnect(); setStatus('elsewhere'); setCursors({}) })
+    s.on('replaced', () => { seat.current = null; seated.current = false; forget.current(); release(); sock.current = null; s.disconnect(); setStatus('elsewhere'); setCursors({}) })
     s.on('seal', (t: string) => { const c = seat.current?.code; if (c && typeof t === 'string') ls.set(sealKey(c), t) })
     return s
   }
@@ -105,14 +106,20 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
   }
 
   // ---------- tree edits: optimistic, one request in flight per item, safe to resend ----------
-  const waiting = useRef(new Map<string, Op>()), fly = useRef(new Set<string>()), next = useRef(new Map<string, Partial<Item>>()), undo = useRef<(() => void)[]>([])
-  const send = (op: Op, done: (a: Ack) => void, tries = 0) => {
-    waiting.current.set(op.id, op); const s = sock.current; if (!s) return
-    s.timeout(6000).emit('op', op, (e: Error | null, a: Ack) => {
-      if (e || (!a.ok && (a.err === 'rate' || a.err === 'seat'))) { if (tries < 4 && waiting.current.has(op.id)) setTimeout(() => send(op, done, tries + 1), 700 + tries * 900); return }
-      waiting.current.delete(op.id); done(a)
+  type Wait = { op: Op; done: (a: Ack) => void; tries: number; out: boolean }
+  const waiting = useRef(new Map<string, Wait>()), fly = useRef(new Set<string>()), next = useRef(new Map<string, Partial<Item>>()), undo = useRef<(() => void)[]>([])
+  /** Sent only from a seat. No answer, or a line that dropped, means it is sent again under the same id; the server applies an id once. */
+  const fire = (id: string) => {
+    const w = waiting.current.get(id), s = sock.current; if (!w || w.out || !s?.connected || !seated.current) return; w.out = true
+    s.timeout(6000).emit('op', w.op, (e: Error | null, a: Ack) => {
+      w.out = false; if (waiting.current.get(id) !== w) return
+      if (e || (!a.ok && (a.err === 'rate' || a.err === 'seat'))) { setTimeout(() => fire(id), Math.min(5000, 500 + w.tries++ * 700)); return }
+      waiting.current.delete(id); w.done(a)
     })
   }
+  const send = (op: Op, done: (a: Ack) => void) => { waiting.current.set(op.id, { op, done, tries: 0, out: false }); fire(op.id) }
+  resend.current = () => { for (const w of waiting.current.values()) w.out = false; for (const id of [...waiting.current.keys()]) fire(id); for (const id of [...next.current.keys()]) pump(id) }
+  forget.current = () => { waiting.current.clear(); fly.current.clear(); next.current.clear(); undo.current = []; setUndoN(0) }
   const bump = (a: Ack, f: (s: RoomState) => RoomState) => put(s => { const n = f(s); return a.ok && a.rev ? { ...n, rev: Math.max(s.rev, a.rev) } : n })
   const drop = (id: string) => setOvr(o => { const { [id]: _, ...r } = o; return r })
   const pump = (id: string) => {
