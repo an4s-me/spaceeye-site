@@ -6,7 +6,7 @@ import type { Item, Man } from './scene'
 import { blocks, CITY, icy, PLAZA, settle, spawnsFor } from './city'
 
 export const RULES = {
-  energy: 100, snow: 10, ice: 25, cooldown: 0.55, round: 90, countdown: 3.2, patience: 9,
+  energy: 100, snow: 10, ice: 25, cooldown: 0.55, round: 90, countdown: 5.4, patience: 9,
   speed: 330, body: 44, ball: 15, snowV: 700, iceV: 860, reach: 560,
   iceMax: 2, iceField: 4, iceEvery: [5, 9] as const, pick: 62, push: 150, stun: 0.16, guard: 0.35,
   /** movement stops if a phone goes quiet, so a stuck key never walks forever */ quiet: 0.6,

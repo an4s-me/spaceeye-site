@@ -6,18 +6,20 @@ export const CITY = { w: 3400, h: 2600, x0: 70, x1: 3330, y0: 250, y1: 2520 }
 export const PLAZA = { x: 1700, y: 1250, r: 470 }
 type At = { x: number; y: number }
 /** `low` things stop feet but let snowballs over. */
-export type Wall = ({ t: 'c'; r: number } | { t: 'r'; w: number; h: number }) & At & { low?: boolean; k: 'tree' | 'fort' | 'house' | 'stall' | 'gift' | 'lamp' | 'palm' | 'mound' | 'fountain' | 'stream' | 'rail' }
+export type Wall = ({ t: 'c'; r: number } | { t: 'r'; w: number; h: number }) & At & { low?: boolean; k: 'tree' | 'fort' | 'house' | 'stall' | 'gift' | 'lamp' | 'palm' | 'mound' | 'fountain' | 'stream' | 'rail' | 'cart' | 'fire' | 'sled' }
 const M = CITY.w, both = (l: Wall[]): Wall[] => l.flatMap(o => [o, { ...o, x: M - o.x }])
 export const STREAM = { y: 1860, h: 140 }, BRIDGE = { x: 1700, w: 230 }, FORDS = [650, M - 650], FORD_W = 270
 const streamParts = (): Wall[] => { const holes = [[FORDS[0] - FORD_W / 2, FORDS[0] + FORD_W / 2], [BRIDGE.x - BRIDGE.w / 2, BRIDGE.x + BRIDGE.w / 2], [FORDS[1] - FORD_W / 2, FORDS[1] + FORD_W / 2]], out: Wall[] = []; let a = 0; for (const [l, r] of [...holes, [M, M]]) { out.push({ t: 'r', k: 'stream', low: true, x: (a + l) / 2, y: STREAM.y, w: l - a, h: STREAM.h }); a = r } return out }
 export const WALLS: Wall[] = [
-  { t: 'c', k: 'tree', x: PLAZA.x, y: PLAZA.y, r: 96 },
+  { t: 'c', k: 'tree', x: PLAZA.x, y: PLAZA.y, r: 126 },
   ...both([
     { t: 'c', k: 'fort', x: 1385, y: 1065, r: 60 }, { t: 'c', k: 'fort', x: 1385, y: 1450, r: 60 }, { t: 'c', k: 'gift', x: 1130, y: 1250, r: 46 },
     // the shanasheel quarter: two houses with an alley between, a street behind them, a small house on the corner
     { t: 'r', k: 'house', x: 560, y: 640, w: 360, h: 230 }, { t: 'r', k: 'house', x: 1070, y: 640, w: 360, h: 230 }, { t: 'r', k: 'house', x: 815, y: 1010, w: 270, h: 170 },
     { t: 'c', k: 'lamp', x: 1300, y: 860, r: 17 }, { t: 'c', k: 'lamp', x: 1330, y: 1690, r: 17 }, { t: 'c', k: 'lamp', x: 640, y: 776, r: 17 }, { t: 'c', k: 'lamp', x: 400, y: 1650, r: 17 },
-    { t: 'c', k: 'mound', x: 1470, y: 430, r: 52 }, { t: 'c', k: 'mound', x: 250, y: 1050, r: 50 }, { t: 'c', k: 'fort', x: 930, y: 1590, r: 56 }
+    { t: 'c', k: 'mound', x: 1470, y: 430, r: 52 }, { t: 'c', k: 'mound', x: 250, y: 1050, r: 50 }, { t: 'c', k: 'fort', x: 930, y: 1590, r: 56 },
+    // small warm things to hide behind on the way: turnip and chickpea carts, coal braziers, sleds
+    { t: 'c', k: 'cart', x: 1010, y: 1405, r: 48 }, { t: 'c', k: 'fire', x: 470, y: 1190, r: 26, low: true }, { t: 'c', k: 'fire', x: 1190, y: 1600, r: 26, low: true }, { t: 'c', k: 'sled', x: 235, y: 1480, r: 38, low: true }, { t: 'c', k: 'fire', x: 1180, y: 2205, r: 26, low: true }
   ]),
   { t: 'r', k: 'stall', x: 1700, y: 640, w: 230, h: 100 },
   ...streamParts(),

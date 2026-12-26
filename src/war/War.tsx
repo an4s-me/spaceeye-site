@@ -6,7 +6,7 @@ import { ls } from '../store'
 import type { Key } from '../i18n'
 import { HeadArt, Ico } from '../ui/bits'
 import type { Hud, Tag, TreeArt, World as WorldT } from './world'
-import { muted, play, setMuted, unlock } from './sound'
+import { hush, muted, play, setMuted, tune, unlock } from './sound'
 
 type Props = { info: WarInfo; you: string; line: WarLine; hue: (id: string) => string; tree: () => Promise<TreeArt | null>; t: (k: Key) => string; stroll?: boolean; lost?: boolean; result?: React.ReactNode; onLeave: () => void }
 const CODES: Record<string, [number, number]> = { KeyW: [0, -1], ArrowUp: [0, -1], KeyS: [0, 1], ArrowDown: [0, 1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] }
@@ -15,7 +15,7 @@ const tierOf = (): 0 | 1 | 2 => { const q = /[?&]tier=([012])/.exec(location.sea
 /** The match on this screen: the town, the thumbs, and what must be read at a glance. */
 export const War = ({ info, you, line, hue, tree, t, stroll, lost, result, onLeave }: Props) => {
   const box = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), W = useRef<WorldT | null>(null), [state, setState] = useState<'load' | 'on' | 'no'>('load'), [hud, setHud] = useState<Hud | null>(null), [quiet, setQuiet] = useState(muted), [map, setMap] = useState(() => ls.get('thaljati:map') !== '0'), [place, setPlace] = useState(''), [pops, setPops] = useState<{ n: number; x: number; y: number; d: number; mine: boolean }[]>([]), [watch, setWatch] = useState(''), [askOut, setAskOut] = useState(false), [taught, setTaught] = useState(false)
-  const tags = useRef(new Map<string, HTMLDivElement>()), bars = useRef(new Map<string, HTMLElement>()), mini = useRef<HTMLCanvasElement>(null), stick = useRef<HTMLDivElement>(null), btn = useRef<HTMLButtonElement>(null), H = useRef<Hud | null>(null)
+  const tags = useRef(new Map<string, HTMLDivElement>()), bars = useRef(new Map<string, HTMLElement>()), mini = useRef<HTMLCanvasElement>(null), stick = useRef<HTMLDivElement>(null), btn = useRef<HTMLButtonElement>(null), H = useRef<Hud | null>(null), filming = useRef(true), [film, setFilm] = useState(true)
   const keys = useRef(new Set<string>()), joy = useRef<{ id: number; x: number; y: number; dx: number; dy: number } | null>(null), fire = useRef<{ id: number; x: number; y: number; a: number | null; t: number; key?: boolean } | null>(null), seq = useRef(1), sent = useRef({ x: 0, y: 0, t: 0, zero: 0 })
   const fighter = info.looks.some(l => l.id === you), mine = hud?.rows.find(r => r.id === you), playing = fighter && !mine?.out && info.phase !== 'done', calm = useMemo(() => matchMedia('(prefers-reduced-motion: reduce)').matches, []), nameOf = (id: string) => info.looks.find(l => l.id === id)?.name ?? ''
   const Playing = useRef(playing); Playing.current = playing
@@ -28,8 +28,8 @@ export const War = ({ info, you, line, hue, tree, t, stroll, lost, result, onLea
     const size = () => { const b = box.current; if (b && world) world.size(b.clientWidth, b.clientHeight) }
     void (async () => {
       try {
-        const [{ World }, art] = await Promise.all([import('./world'), tree()]); if (!on) return
-        world = new World(cv.current!, info, you, hue, art, line.ping, play, calm, tierOf()); W.current = world; size(); early.forEach(s => world!.snap(s)); early.length = 0
+        const tier = tierOf(), [[{ World }, kit], art] = await Promise.all([import('./world').then(async m => [m, await m.loadKit(tier === 0)] as const), tree()]); if (!on) return
+        world = new World(cv.current!, info, you, hue, kit, art, line.ping, play, calm, tier); W.current = world; tune(true); size(); early.forEach(s => world!.snap(s)); early.length = 0
         world.onHit = e => { if (!e.d || (e.by !== you && e.to !== you)) return; const p = tagAt.get(e.to); if (!p) return; const q = { n: Date.now() + Math.random(), x: p.x, y: p.y - 30, d: e.d, mine: e.to === you }; setPops(l => [...l.slice(-5), q]); setTimeout(() => on && setPops(l => l.filter(z => z.n !== q.n)), 800) }
         setState('on'); line.here(); (window as unknown as { __war?: object }).__war = { world, hud: () => H.current }
       } catch { if (on) setState('no') }
@@ -41,8 +41,8 @@ export const War = ({ info, you, line, hue, tree, t, stroll, lost, result, onLea
       let x = 0, y = 0; if (Playing.current) { if (joy.current) { const l = Math.hypot(joy.current.dx, joy.current.dy), k = Math.min(1, l / 46); if (l > 7) { x = (joy.current.dx / l) * k; y = (joy.current.dy / l) * k } } for (const c of keys.current) { const d = CODES[c]; if (d) { x += d[0]; y += d[1] } } const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l } }
       world.steer(x, y); const s = sent.current, moved = Math.abs(s.x - x) + Math.abs(s.y - y) > 0.06, still = !x && !y; if (Playing.current && ((moved && now - s.t > 40) || (!still && now - s.t > 150) || (still && s.zero < 3 && now - s.t > 60))) { line.steer(++seq.current, x, y); sent.current = { x, y, t: now, zero: still ? s.zero + 1 : 0 } }
       const f = fire.current; if (f && (f.key || f.a === null) && now - f.t > 170) throwNow(null)
-      const r = world.frame(ms); for (const q of r.tags) { tagAt.set(q.id, q); const el = tags.current.get(q.id); if (!el) continue; el.style.transform = `translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`; const k = q.edge === null ? 'here' : q.id === you ? 'gone' : 'far'; if (el.dataset.k !== k) el.dataset.k = k; if (q.edge !== null) el.style.setProperty('--a', `${q.edge}deg`) }
-      if (r.hud) { const was = H.current; H.current = r.hud; if (was?.phase === 'count' && Math.ceil(was.left) !== Math.ceil(r.hud.left) && r.hud.phase === 'count') play('beep'); if (r.hud.phase === 'play' && was && Math.ceil(was.left) !== Math.ceil(r.hud.left) && r.hud.left <= 5 && !stroll) play('beep'); btn.current?.style.setProperty('--cd', String(r.hud.cd)); for (const q of r.hud.rows) bars.current.get(q.id)?.style.setProperty('--hp', String(q.hp / RULES.energy)); if (now - hudAt > 120 || was?.phase !== r.hud.phase) { hudAt = now; setHud(r.hud); drawMini(); const p = world.at(world.watch || you); if (p) setPlace(placeOf(p.x, p.y)) } }
+      const r = world.frame(ms), dark = world.tale < 0.86; if (dark !== filming.current) { filming.current = dark; setFilm(dark) } for (const q of r.tags) { tagAt.set(q.id, q); const el = tags.current.get(q.id); if (!el) continue; el.style.transform = `translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`; const k = q.edge === null ? 'here' : q.id === you ? 'gone' : 'far'; if (el.dataset.k !== k) el.dataset.k = k; if (q.edge !== null) el.style.setProperty('--a', `${q.edge}deg`) }
+      if (r.hud) { const was = H.current; H.current = r.hud; if (was?.phase === 'count' && Math.ceil(was.left) !== Math.ceil(r.hud.left) && r.hud.left <= 3 && r.hud.phase === 'count') play('beep'); tune(true, r.hud.phase === 'play' && r.hud.left < 22 && !stroll ? 1 : 0); if (r.hud.phase === 'play' && was && Math.ceil(was.left) !== Math.ceil(r.hud.left) && r.hud.left <= 5 && !stroll) play('beep'); btn.current?.style.setProperty('--cd', String(r.hud.cd)); for (const q of r.hud.rows) bars.current.get(q.id)?.style.setProperty('--hp', String(q.hp / RULES.energy)); if (now - hudAt > 120 || was?.phase !== r.hud.phase) { hudAt = now; setHud(r.hud); drawMini(); const p = world.at(world.watch || you); if (p) setPlace(placeOf(p.x, p.y)) } }
       // a phone that cannot keep up gets fewer pixels, never fewer rules
       slow += (ms - slow) * 0.05; if (++n > 90 && slow > 30) { world.lower(); n = 0 }
     }
@@ -55,10 +55,11 @@ export const War = ({ info, you, line, hue, tree, t, stroll, lost, result, onLea
     const kd = (e: KeyboardEvent) => { if (e.target instanceof HTMLInputElement) return; if (CODES[e.code]) { keys.current.add(e.code); e.preventDefault() } if (e.code === 'Space') { e.preventDefault(); if (!e.repeat && !fire.current) { throwNow(null); fire.current = { id: -1, x: 0, y: 0, a: null, t: performance.now(), key: true } } } unlock() }
     const ku = (e: KeyboardEvent) => { keys.current.delete(e.code); if (e.code === 'Space' && fire.current?.key) fire.current = null }, hide = () => { if (document.hidden) letGo() }
     addEventListener('keydown', kd); addEventListener('keyup', ku); addEventListener('blur', letGo); document.addEventListener('visibilitychange', hide)
-    return () => { on = false; cancelAnimationFrame(raf); ro.disconnect(); line.onSnap(null); world?.free(); W.current = null; removeEventListener('keydown', kd); removeEventListener('keyup', ku); removeEventListener('blur', letGo); document.removeEventListener('visibilitychange', hide) }
+    return () => { on = false; cancelAnimationFrame(raf); ro.disconnect(); line.onSnap(null); hush(); world?.free(); W.current = null; removeEventListener('keydown', kd); removeEventListener('keyup', ku); removeEventListener('blur', letGo); document.removeEventListener('visibilitychange', hide) }
   }, [info.id])
   useEffect(() => { const w = W.current; if (!w) return; const up = info.looks.filter(l => !hud?.rows.find(r => r.id === l.id)?.out); w.watch = playing ? '' : watch && up.some(l => l.id === watch) ? watch : up[0]?.id ?? '' }, [playing, watch, hud, state])
   useEffect(() => { if (!playing) letGo() }, [playing])
+  useEffect(() => { W.current?.setCrown(info.result?.winner ?? null) }, [info.result, state])
   useEffect(() => { if (info.phase === 'done' && info.result) play(info.result.winner === you ? 'win' : 'end') }, [info.phase])
 
   // left half of the glass moves, wherever the thumb lands
@@ -71,7 +72,7 @@ export const War = ({ info, you, line, hue, tree, t, stroll, lost, result, onLea
   const fu = (e: React.PointerEvent) => { const f = fire.current; if (!f || f.id !== e.pointerId) return; fire.current = null; W.current?.aim(null); if (f.a !== null && e.type === 'pointerup') throwNow(f.a) }
   const next = (d: number) => { const up = info.looks.filter(l => !hud?.rows.find(r => r.id === l.id)?.out), i = up.findIndex(l => l.id === (hud?.follow ?? watch)); if (up.length) setWatch(up[(i + d + up.length) % up.length].id) }
   const s = hud ? Math.ceil(hud.left) : RULES.round
-  return <main className={'war' + (playing ? ' live' : '')} ref={box} data-phase={hud?.phase ?? 'load'} onContextMenu={e => e.preventDefault()}>
+  return <main className={'war' + (playing ? ' live' : '') + (stroll ? ' walk' : '') + (film ? ' film' : '')} ref={box} data-phase={hud?.phase ?? 'load'} onContextMenu={e => e.preventDefault()}>
     <canvas ref={cv} aria-label={t('city')} role="img" />
     <div className="glass" onPointerDown={jd} onPointerMove={jm} onPointerUp={ju} onPointerCancel={ju} onLostPointerCapture={ju} />
     <div className="tags" aria-hidden="true">{state === 'on' ? info.looks.map(l => { const r = hud?.rows.find(q => q.id === l.id); return <div key={l.id} className={(l.id === you ? 'me' : '') + (r?.out ? ' out' : '')} ref={e => { if (e) tags.current.set(l.id, e); else tags.current.delete(l.id) }} style={{ ['--hue' as string]: hue(l.id) }}><i className="ptr" /><b dir="auto">{l.name}</b>{r?.out || stroll ? null : <u ref={e => { if (e) bars.current.set(l.id, e); else bars.current.delete(l.id) }} />}</div> }) : null}{pops.map(p => <em key={p.n} className={p.mine ? 'ow' : ''} style={{ left: p.x, top: p.y }} dir="ltr">{p.mine ? `−${p.d}` : `+${p.d}`}</em>)}</div>
@@ -82,8 +83,9 @@ export const War = ({ info, you, line, hue, tree, t, stroll, lost, result, onLea
     {map ? <canvas ref={mini} className="minimap" width={204} height={156} aria-hidden="true" /> : null}
     <div className="stick" ref={stick} aria-hidden="true"><i /></div>
     {playing && state === 'on' ? <div className="hand"><button ref={btn} className="toss" aria-label={t('toss')} data-ice={mine && mine.ice > 0 ? '' : undefined} onPointerDown={fd} onPointerMove={fm} onPointerUp={fu} onPointerCancel={fu}><span /></button>{mine && mine.ice ? <b dir="ltr">{t('iceN')} ×{mine.ice}</b> : null}</div> : null}
+    {state === 'on' && (hud === null || hud.phase === 'count' || stroll) && !calm ? <div className="opening" aria-hidden="true"><b>{t('city')}</b><small>{t('cityNight')}</small></div> : null}
     {state === 'load' ? <p className="big" role="status">{t('cityLoad')}</p> : null}{state === 'no' ? <div className="big no" role="alert"><p>{t('no3d')}</p><button className="felt" onClick={onLeave}>{t('back1')}</button></div> : null}
-    {state === 'on' && hud?.phase === 'count' && !stroll ? hud.left > RULES.countdown - 0.05 ? <p className="big" role="status">{t('waitAll')}</p> : <p className="count" key={s} aria-live="assertive" dir="ltr">{s}</p> : null}
+    {state === 'on' && hud?.phase === 'count' && !stroll ? hud.left > RULES.countdown - 0.05 ? <p className="big wait" role="status">{t('waitAll')}</p> : s > 3 ? null : <p className="count" key={s} aria-live="assertive" dir="ltr">{s}</p> : null}
     {state === 'on' && !taught && playing && (hud?.phase === 'count' || stroll) ? <p className="teach"><span className="touch">{t('howTouch')}</span><span className="keys">{t('howKeys')}</span></p> : null}
     {state === 'on' && !playing && info.phase !== 'done' ? <div className="follow" dir="rtl"><button className="rb" aria-label={t('prevP')} onClick={() => next(-1)}><Ico n="chright" /></button><p>{mine?.out ? <small>{t('youOut')}</small> : <small>{t('watching')}</small>}<b dir="auto">{nameOf(hud?.follow ?? '')}</b></p><button className="rb" aria-label={t('nextP')} onClick={() => next(1)}><Ico n="chleft" /></button></div> : null}
     {lost ? <p className="lost" role="alert">{t('offline')}</p> : null}

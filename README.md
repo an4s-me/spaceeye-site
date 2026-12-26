@@ -39,7 +39,9 @@ Private, 2–6 people, 8-character code from a 31-letter alphabet, joins rate-li
 
 ## Snow war
 
-The server runs the only match (30 steps a second). Phones send wishes: a direction and throw angles. Positions, hits, pickups and the result come back in small pictures (about 15 a second). Your own snowman moves at once with the same `walk` function and is corrected softly; the others are shown 110 ms late and interpolated. The clock starts when every screen has drawn the town, or after 9 s. There are no computer players. `shared/city.ts` is both the collision map and the plan the town is drawn from.
+The server runs the only match (30 steps a second). Phones send wishes: a direction and throw angles. Positions, hits, pickups and the result come back in small pictures (about 15 a second). Your own snowman moves at once with the same `walk` function and is corrected softly; the others are shown 110 ms late and interpolated. The clock starts when every screen has drawn the town, or after 9 s; the camera opens on the sleeping city and comes down to each player meanwhile. There are no computer players. `shared/city.ts` is both the collision map and the plan the town is drawn from.
+
+**How the town is lit.** `src/war/plan.ts` places every house, stall, palm and lamp. `node tools/town/bake.mjs` builds the same town, traces moonlight, sky and 378 lamps with a small ray tracer (`tools/town/rt.c`) and writes `public/town`: two pictures for the ground, and one light value per vertex for everything standing on it. **Run it after any change to `plan.ts`, `model.ts` or `city.ts`** (about a minute; needs gcc and Pillow). If the file no longer matches the model, the town falls back to a plainer light by itself. On screen there are no live lights or shadow maps. `src/war/life.ts` holds what moves without touching the match: snow, footprints, pigeons, paper lanterns, fireworks. `node tools/three/film.mjs` films a scripted round for looking at the pictures; only that tool moves snowmen by itself.
 
 ## Environment
 
