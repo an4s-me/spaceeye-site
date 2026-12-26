@@ -32,7 +32,7 @@ export const War = ({ info, you, line, hue, tree, t, stroll, lost, result, onLea
         world = new World(cv.current!, info, you, hue, kit, art, line.ping, play, calm, tier); W.current = world; tune(true); size(); early.forEach(s => world!.snap(s)); early.length = 0
         world.onHit = e => { if (!e.d || (e.by !== you && e.to !== you)) return; const p = tagAt.get(e.to); if (!p) return; const q = { n: Date.now() + Math.random(), x: p.x, y: p.y - 30, d: e.d, mine: e.to === you }; setPops(l => [...l.slice(-5), q]); setTimeout(() => on && setPops(l => l.filter(z => z.n !== q.n)), 800) }
         setState('on'); line.here(); (window as unknown as { __war?: object }).__war = { world, hud: () => H.current }
-      } catch { if (on) setState('no') }
+      } catch { if (on) { setState('no'); setFilm(false) } }
     })()
     const tagAt = new Map<string, Tag>(), ro = new ResizeObserver(size); if (box.current) ro.observe(box.current)
     const loop = (now: number) => {

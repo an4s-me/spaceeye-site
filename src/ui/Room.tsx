@@ -13,7 +13,7 @@ import { claim, oldSeat, seatBusy, tabSeat, useRoom, wake, type RoomApi } from '
 import { ls } from '../store'
 import { Studio } from './Studio'
 import { ExportSheet } from './ExportSheet'
-import { HeadArt, Ico, ItemArt, Sheet } from './bits'
+import { canTown, HeadArt, Ico, ItemArt, Sheet } from './bits'
 import { BG_INK } from '../art/sky'
 
 type Props = { code: string; lang: Lang; solo: Man; go: (h: string) => void; toast: (s: string) => void }
@@ -129,7 +129,7 @@ const Live = ({ r, lang, toast, go }: { r: RoomApi; lang: Lang; toast: (s: strin
     <div className="turns" role="group" aria-label={t('camTurn')}>{inShot.map(p => { const a = faces[p.id] ?? (asIs ? p.man.a : 0); return <button key={p.id} data-turn={p.id} aria-label={`${p.name} ${Math.round(a)}°`} style={{ ['--hue' as string]: hue(p.id) }} onClick={() => setFaces({ ...faces, [p.id]: wrapDeg(Math.round(a / 45) * 45 + 45) })}><HeadArt tall m={p.man} /><i style={{ transform: `rotate(${-a}deg)` }} /></button> })}</div><small>{t('camTurn')}</small></div>
   const start = async () => { const a = await r.startWar(); if (!a.ok) toast(t(`e_${a.err}` as Key) ?? a.err) }
   const lobby = (after?: boolean) => <><ul className="crew3">{s.members.map(m => <li key={m.id} className={(m.ready ? 'yes' : '') + (m.online ? '' : ' off')} style={{ ['--hue' as string]: hue(m.id) }}><span className="face"><HeadArt tall m={m.man} /></span><b dir="auto">{m.name}</b><small>{t(!m.online ? 'st_off' : m.ready ? 'st_ready' : 'warNot')}</small></li>)}</ul>
-    <button className={'felt big' + (me.ready ? ' quiet' : ' gold')} data-a="ready" aria-pressed={!!me.ready} onClick={() => r.ready(!me.ready)}><Ico n={me.ready ? 'check' : 'snowball'} />{t(me.ready ? 'warUnready' : after ? 'again' : 'warReady')}</button>
+    {canTown() ? <button className={'felt big' + (me.ready ? ' quiet' : ' gold')} data-a="ready" aria-pressed={!!me.ready} onClick={() => r.ready(!me.ready)}><Ico n={me.ready ? 'check' : 'snowball'} />{t(me.ready ? 'warUnready' : after ? 'again' : 'warReady')}</button> : <p className="hint" data-a="no3d">{t('no3d')}</p>}
     {host ? <button className="felt big" data-a="start" disabled={readyN < 2} onClick={() => void start()}>{t('warGo')}{readyN ? <i className="cnt" dir="ltr">{readyN}</i> : null}</button> : null}<p className="hint">{t(readyN < 2 ? 'warNeed' : host ? 'warB' : 'warHost')}</p></>
   const res = war?.phase === 'done' ? war.result : null
   const result = res ? <section className="podium" role="dialog" aria-label={t('war')}><h2>{res.draw ? t('drawIs') : <>{t('winIs')}<b dir="auto">{res.rows[0].name}</b></>}</h2><ol>{res.rows.map(q => { const l = war!.looks.find(z => z.id === q.id)!; return <li key={q.id} className={q.place === 1 ? 'first' : ''} style={{ ['--hue' as string]: hue(q.id) }}><i dir="ltr">{q.place}</i><span className="face"><HeadArt tall m={l.man} />{q.place === 1 ? <u className="crown"><Ico n="crown" /></u> : null}</span><b dir="auto">{q.name}</b><small>{q.hits} {t('hitsN')}</small><strong>{q.pts} {t('pts')}</strong></li> })}</ol>
@@ -156,7 +156,7 @@ const Live = ({ r, lang, toast, go }: { r: RoomApi; lang: Lang; toast: (s: strin
         <h3>{t('cardGreet')}</h3><div className="ready">{GREET.map((g, i) => <button key={i} aria-pressed={s.greet === i} onClick={() => r.host({ greet: s.greet === i ? -1 : i })}>{g[lang === 'ar' ? 0 : 1]}</button>)}</div>
         <button className="link hot" onClick={() => setSheet('end')}>{t('end')}</button></div> : null}
       <p className="hint">{t('ttl')}</p></Sheet> : null}
-    {sheet === 'war' ? <Sheet label={t('war')} onClose={() => setSheet('')} cls="lobbyw"><button className="rb x" aria-label={t('close')} onClick={() => setSheet('')}><Ico n="close" /></button><h2>{t('war')}</h2><p className="hint">{t('warB')}</p>{lobby()}<button className="link" data-a="stroll" onClick={() => { setSheet(''); setStroll(true) }}>{t('warWalk')}</button></Sheet> : null}
+    {sheet === 'war' ? <Sheet label={t('war')} onClose={() => setSheet('')} cls="lobbyw"><button className="rb x" aria-label={t('close')} onClick={() => setSheet('')}><Ico n="close" /></button><h2>{t('war')}</h2><p className="hint">{t('warB')}</p>{lobby()}{canTown() ? <button className="link" data-a="stroll" onClick={() => { setSheet(''); setStroll(true) }}>{t('warWalk')}</button> : null}</Sheet> : null}
     {card ? <ExportSheet card={card} lang={lang} title={t('r_all')} toast={toast} extra={pose} onClose={() => setSheet('')} /> : null}
     {sheet === 'leave' ? <Sheet label={t('leaveQ')} onClose={() => setSheet('')} cls="small"><h2>{t('leaveQ')}</h2><p>{t('leaveB')}</p><div className="row"><button className="felt" onClick={() => { r.leave(); go('') }}>{t('leave')}</button><button className="felt quiet" onClick={() => setSheet('')}>{t('cancel')}</button></div></Sheet> : null}
     {sheet === 'end' ? <Sheet label={t('endQ')} onClose={() => setSheet('')} cls="small"><h2>{t('endQ')}</h2><p>{t('endB')}</p><div className="row"><button className="felt" onClick={() => r.end()}>{t('end')}</button><button className="felt quiet" onClick={() => setSheet('')}>{t('cancel')}</button></div></Sheet> : null}

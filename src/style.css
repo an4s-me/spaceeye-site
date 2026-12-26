@@ -277,6 +277,6 @@ details { width: 100%; max-width: 420px; text-align: start } summary { min-heigh
 @media (max-height: 499px) { .opening { top: 12% } .opening b { font-size: 54px } }
 @media (prefers-reduced-motion: reduce) { .podium { animation: none } }
 @media (min-aspect-ratio: 11/10) { .war > .podium { inset: 0 5% 0 auto; margin: auto 0; height: fit-content } }
-.war[data-phase=done] :is(.clock, .minimap, .score, .tags u) { display: none }
+.war[data-phase=done] :is(.minimap, .score, .tags u) { display: none } .war[data-phase=done] .clock { visibility: hidden }
 @media (min-aspect-ratio: 11/10) { .opening { inset-inline: auto; right: 6%; left: auto; top: 15%; justify-items: center } .opening b { font-size: clamp(44px, 6.6vw, 104px) } }
 .war.walk .clock b { font-size: clamp(17px, 5.2vw, 26px); white-space: nowrap }

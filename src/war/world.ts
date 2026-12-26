@@ -151,7 +151,7 @@ export class World {
       const push = 1 + 0.32 * (1 - ease(this.finale)), a = this.calm ? 0 : Math.sin(this.bow * 0.3) * 0.24, tall = asp < 1.1, D = push * (tall ? 690 * Math.max(1, 0.62 / asp) : 640), side = tall ? 0 : D * t * asp * 0.36; this.bang -= real
       if (this.bang < 0 && !this.calm) { this.bang = 0.28 + Math.random() * 0.5; this.life.firework(STAGE.x + (Math.random() * 2 - 1) * 620 * Math.max(0.6, asp), 330 + Math.random() * 330, STAGE.y - 820 - Math.random() * 320, Math.random(), 0.9 + Math.random() * 0.5); this.sound('bang', 0.5 + Math.random() * 0.4) }
       // on wide screens the result card takes the right side, so everyone stands to the left
-      this.pos.set(STAGE.x + Math.sin(a) * D, 118, STAGE.y + Math.cos(a) * D); this.eye.set(STAGE.x + Math.cos(a) * side, tall ? 118 - D * 0.1 : 112, STAGE.y - Math.sin(a) * side); far = 6800; near = 2400
+      this.pos.set(STAGE.x + Math.sin(a) * D, 118, STAGE.y + Math.cos(a) * D); this.eye.set(STAGE.x + Math.cos(a) * side, tall ? 118 - D * 0.19 : 112, STAGE.y - Math.sin(a) * side); far = 6800; near = 2400
     }
     this.life.storm.value += ((last?.p === 'play' && last.left < 25 && this.info.id !== 'stroll' ? Math.min(1, (25 - last.left) / 12) : 0) - this.life.storm.value) * Math.min(1, dt * 0.8)
     this.shake = Math.max(0, this.shake - dt * 3.4); const sh = this.shake * this.shake * 26, sx = Math.sin(this.clock * 71) * sh, sy = Math.sin(this.clock * 83 + 2) * sh

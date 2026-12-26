@@ -71,3 +71,7 @@ export const Sheet = ({ children, onClose, label, cls = '' }: { children: ReactN
   }, [])
   return <div className="veil" onPointerDown={e => { if (e.target === e.currentTarget) onClose?.() }}><div ref={r} className={'sheet ' + cls} role="dialog" aria-modal="true" aria-label={label} tabIndex={-1}>{children}</div></div>
 }
+
+let gl: boolean | undefined
+/** Can this browser open the town at all? Asked once, and the test context is given back at once. */
+export const canTown = () => { if (gl === undefined) try { const c = document.createElement('canvas').getContext('webgl2'); gl = !!c; c?.getExtension('WEBGL_lose_context')?.loseContext() } catch { gl = false } return gl }
