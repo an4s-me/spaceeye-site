@@ -43,6 +43,14 @@ The server runs the only match (30 steps a second). Phones send wishes: a direct
 
 **How the town is lit.** `src/war/plan.ts` places every house, stall, palm and lamp. `node tools/town/bake.mjs` builds the same town, traces moonlight, sky and 378 lamps with a small ray tracer (`tools/town/rt.c`) and writes `public/town`: two pictures for the ground, and one light value per vertex for everything standing on it. **Run it after any change to `plan.ts`, `model.ts` or `city.ts`** (about a minute; needs gcc and Pillow). If the file no longer matches the model, the town falls back to a plainer light by itself. On screen there are no live lights or shadow maps. `src/war/life.ts` holds what moves without touching the match: snow, footprints, pigeons, paper lanterns, fireworks. `node tools/three/film.mjs` films a scripted round for looking at the pictures; only that tool moves snowmen by itself.
 
+**How much is drawn.** `src/war/quality.ts`: Auto, Low, Medium, High (saved on the device; Auto steps down by itself when frames come late). `?tier=0|1|2` forces a level, `?fx=-relief,-env` or `?fx=+shadow` switches single effects. None of it touches the match. `public/town/surf.webp` (snow height, roughness, moon reach) is written by the same bake.
+
+**What walking leaves.** `World.wake` lays a groove as wide as the snowman's base, powder from the back edge, a fan on a sharp turn or stop and scratches on ice. `src/war/snow.ts` keeps the groove in one picture of the town for about 25 seconds; Low uses flat marks. It is drawn on each phone from positions it already has, nothing is sent.
+
+**Sounds.** `public/town/sfx.mp3` holds every recorded sound (ElevenLabs Sound Effects v3, Starter plan); `CUTS` in `src/war/sound.ts` says where each one starts. Without the file the synthesised sounds play.
+
+**Looking at it.** `node tools/three/look.mjs <outdir> <tier>` renders six fixed views for before/after; `film.mjs` takes `AT`, `SCRIPT`, `STROLL`, `VIDEO`, `FX`.
+
 ## Environment
 
 | Variable | Used by | Meaning |
