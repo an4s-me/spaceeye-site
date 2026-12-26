@@ -48,7 +48,7 @@ export class War {
   private n = 1; private nextIce = 4; private ev: WarEvent[] = []; private shown = new Set<string>(); private held = 0; private outs = 0
   constructor(public id: string, public looks: Look[], private rnd: () => number = Math.random, /** a walk through the town alone: no clock, no result */ private stroll = false) {
     // everyone starts exactly the same distance from the tree, facing it; who gets which doorstep is drawn by lot
-    const S = spawnsFor(looks.length), lot = S.map((_, i) => i).sort(() => this.rnd() - 0.5)
+    const S = spawnsFor(looks.length), lot = S.map((_, i) => i); for (let i = lot.length - 1; i > 0; i--) { const j = Math.floor(this.rnd() * (i + 1)); [lot[i], lot[j]] = [lot[j], lot[i]] }
     this.f = looks.map((l, i) => { const p = S[lot[i]] ?? S[0]; return { x: p.x, y: p.y, vx: 0, vy: 0, id: l.id, face: (Math.atan2(PLAZA.y - p.y, PLAZA.x - p.x) / D + 360) % 360, hp: RULES.energy, ice: 0, cd: 0, pts: 0, hits: 0, kos: 0, out: '', place: 0, outAt: 0, stun: 0, guard: 0, move: { x: 0, y: 0 }, seq: 0, heard: 0, aim: null, online: true, awayFor: 0 } })
   }
   get left() { return this.phase === 'count' ? RULES.round : Math.max(0, RULES.countdown + RULES.round - this.t) }
@@ -92,7 +92,8 @@ export class War {
       const n = Math.max(1, Math.ceil((Math.hypot(b.vx, b.vy) * dt) / 18))
       for (let i = 0; i < n; i++) {
         b.x += (b.vx * dt) / n; b.y += (b.vy * dt) / n
-        const hit = up.find(f => !f.out && f.id !== b.by && Math.hypot(f.x - b.x, f.y - b.y) < R.body + R.ball)
+        // of two people standing close together the nearer one is hit, not whoever sits first in the list
+        let hit: Fighter | null = null, gap = R.body + R.ball; for (const f of up) if (!f.out && f.id !== b.by) { const g = Math.hypot(f.x - b.x, f.y - b.y); if (g < gap) { gap = g; hit = f } }
         if (hit) { this.hurt(hit, b); return false }
         if (blocks(b.x, b.y, R.ball * 0.4)) { this.ev.push({ e: 'splat', x: r1(b.x), y: r1(b.y), ice: b.ice }); return false }
       }
