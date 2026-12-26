@@ -69,7 +69,7 @@ int main(int c, char **a) {
   for (int j = 0; j < h; j++) for (int i = 0; i < w; i++) { u32 s = (j * w + i) * 2654435761u + 99; if (!s) s = 1; for (int k = 0; k < 4; k++) rnd(&s); G[j * w + i] = light(V(x0 + (i * 2 + 1) * sx, .6f, z0 + (j * 2 + 1) * sz), V(0, 1, 0), 24, 2, &s); }
   fprintf(stderr, "ground lit\n");
   // the ground under a house is never seen, but it must not leak a black edge or show when the house steps aside
-  { u8 *bd = malloc(w * h); for (int i = 0; i < w * h; i++) { bd[i] = G[i].bad > .2f || G[i].sky < .055f; G[i].bad = 0; } Lit *G0 = malloc(sizeof(Lit) * w * h); memcpy(G0, G, sizeof(Lit) * w * h);
+  { u8 *bd = malloc(w * h); for (int i = 0; i < w * h; i++) { bd[i] = G[i].bad > .2f || G[i].sky < .055f || !mk[((size_t)(i / w) * 2 * W + (i % w) * 2) * 4 + 3]; G[i].bad = 0; } Lit *G0 = malloc(sizeof(Lit) * w * h); memcpy(G0, G, sizeof(Lit) * w * h);
     #pragma omp parallel for schedule(dynamic, 8)
     for (int j = 0; j < h; j++) for (int i = 0; i < w; i++) { if (!bd[j * w + i]) continue; Lit o; memset(&o, 0, sizeof o); float t = 0; for (int k = 0; k < 16; k++) { float a = k * .3926991f, cx = cosf(a), cy = sinf(a); for (int r = 1; r < 260; r += 1 + r / 24) { int u = i + cx * r, v = j + cy * r; if (u < 0 || v < 0 || u >= w || v >= h) break; if (bd[v * w + u]) continue; Lit *q = &G0[v * w + u]; float W1 = 1.f / (r * r); t += W1; o.sky += q->sky * W1; o.moon += q->moon * W1; for (int e = 0; e < 3; e++) o.w[e] += q->w[e] * W1; o.dir = add(o.dir, mul(q->dir, W1)); break; } } if (t > 0) { o.sky *= .75f / t; o.moon /= t; for (int e = 0; e < 3; e++) o.w[e] /= t; o.dir = mul(o.dir, 1 / t); o.bad = 1; G[j * w + i] = o; } else G[j * w + i].bad = 1; } free(bd); free(G0); }
   // take the grain out of the soft parts

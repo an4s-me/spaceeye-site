@@ -23,7 +23,7 @@ export const War = ({ info, you, line, hue, tree, t, stroll, lost, result, onLea
   const throwNow = (a: number | null) => { const w = W.current; if (!w || !Playing.current || !w.ready || H.current?.phase !== 'play') return false; const q = a ?? w.target(); w.threw(q); line.toss(q); btn.current?.animate([{ transform: 'scale(.88)' }, { transform: 'scale(1)' }], { duration: 160 }); return true }
 
   useEffect(() => {
-    let on = true, raf = 0, world: WorldT | null = null, last = performance.now(), hudAt = 0, slow = 0, n = 0; const early: Snap[] = []
+    let on = true, raf = 0, world: WorldT | null = null, last = performance.now(), hudAt = 0, slow = 0, n = 0, before = 0, capped = false; const early: Snap[] = []
     line.onSnap(s => { if (world) world.snap(s); else { early.push(s); if (early.length > 30) early.shift() } })
     const size = () => { const b = box.current; if (b && world) world.size(b.clientWidth, b.clientHeight) }
     void (async () => {
@@ -43,8 +43,8 @@ export const War = ({ info, you, line, hue, tree, t, stroll, lost, result, onLea
       const f = fire.current; if (f && (f.key || f.a === null) && now - f.t > 170) throwNow(null)
       const r = world.frame(ms), dark = world.tale < 0.86; if (dark !== filming.current) { filming.current = dark; setFilm(dark) } for (const q of r.tags) { tagAt.set(q.id, q); const el = tags.current.get(q.id); if (!el) continue; el.style.transform = `translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`; const k = q.edge === null ? 'here' : q.id === you ? 'gone' : 'far'; if (el.dataset.k !== k) el.dataset.k = k; if (q.edge !== null) el.style.setProperty('--a', `${q.edge}deg`) }
       if (r.hud) { const was = H.current; H.current = r.hud; if (was?.phase === 'count' && Math.ceil(was.left) !== Math.ceil(r.hud.left) && r.hud.left <= 3 && r.hud.phase === 'count') play('beep'); tune(true, r.hud.phase === 'play' && r.hud.left < 22 && !stroll ? 1 : 0); if (r.hud.phase === 'play' && was && Math.ceil(was.left) !== Math.ceil(r.hud.left) && r.hud.left <= 5 && !stroll) play('beep'); btn.current?.style.setProperty('--cd', String(r.hud.cd)); for (const q of r.hud.rows) bars.current.get(q.id)?.style.setProperty('--hp', String(q.hp / RULES.energy)); if (now - hudAt > 120 || was?.phase !== r.hud.phase) { hudAt = now; setHud(r.hud); drawMini(); const p = world.at(world.watch || you); if (p) setPlace(placeOf(p.x, p.y)) } }
-      // a phone that cannot keep up gets fewer pixels, never fewer rules
-      slow += (ms - slow) * 0.05; if (++n > 90 && slow > 30) { world.lower(); n = 0 }
+      // a phone that cannot keep up gets fewer pixels, never fewer rules; if fewer pixels change nothing (a browser held at 30, a phone saving power) it gets them back
+      slow += (Math.min(ms, 200) - slow) * 0.05; if (++n > 90 && slow > 30 && !capped) { if (before && slow > before * 0.9) { world.sharp(true); capped = true } else { before = slow; world.sharp(false) } n = 0 }
     }
     raf = requestAnimationFrame(loop)
     const drawMini = () => {

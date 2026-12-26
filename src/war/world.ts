@@ -31,12 +31,12 @@ export class World {
   private snaps: Snap[] = []; private off = 0; private seen = 0; private queue: { at: number; e: WarEvent }[] = []
   private me: Body | null = null; private err = { x: 0, y: 0 }; private hist: { at: number; m: { x: number; y: number }; dt: number }[] = []; private acc = 0; private stun = false
   private move = { x: 0, y: 0 }; private aimA: number | null = null; private cdAt = 0
-  private look = new T.Vector3(1700, 0, 1300); private shake = 0; private w = 1; private h = 1; private dist = 1400; private clock = 0; private slow = 0; private pr: number
+  private look = new T.Vector3(1700, 0, 1300); private shake = 0; private w = 1; private h = 1; private dist = 1400; private clock = 0; private slow = 0; private pr: number; private pr0: number
   private balls: T.InstancedMesh; private ices: T.InstancedMesh; private bits: { p: T.Vector3; v: T.Vector3; life: number; s: number; ice: boolean }[] = []; private bitM: T.InstancedMesh; private bitI: T.InstancedMesh; private ballAt = new Map<number, number>(); private chunks: T.InstancedMesh; private halo: T.InstancedMesh; private arrow: T.Mesh; private beams: T.InstancedMesh; private o = new T.Object3D()
   /** 0 → 1: from the dark city to the player's own shoulder. */ tale = 1; private dusk = 0; private mark0 = -1; private finale = 0; private bow = 0; private staged = false; private bang = 0; private crowned = ''
   watch = ''; dead = false; private canvas: HTMLCanvasElement
   constructor(canvas: HTMLCanvasElement, private info: WarInfo, private you: string, hue: (id: string) => string, private kit: Kit, treeArt: TreeArt | null, private rtt: () => number, private sound: Sound, private calm: boolean, private tier: 0 | 1 | 2) {
-    this.canvas = canvas; this.r = new T.WebGLRenderer({ canvas, antialias: tier > 0, powerPreference: 'high-performance' }); this.r.toneMapping = T.NoToneMapping; this.pr = Math.min(devicePixelRatio || 1, [1, 1.6, 2][tier])
+    this.canvas = canvas; this.r = new T.WebGLRenderer({ canvas, antialias: tier > 0, powerPreference: 'high-performance' }); this.r.toneMapping = T.NoToneMapping; this.pr = Math.min(devicePixelRatio || 1, [1, 1.6, 2][tier]); this.pr0 = this.pr
     this.r.setClearColor('#182C5E'); this.town = buildTown(kit, treeArt, tier, TILT); this.s.add(this.town.root); const air = this.town.air; this.life = new Life(this.town, air, tier, calm); this.s.add(this.life.root); this.life.onWings = (x, y) => this.sound('wings', this.near(x, y))
     const M = figMat(air, false); M.uniforms.uWarm.value = 0.25; const inst = (g: T.BufferGeometry, m: T.Material, n: number) => { const q = new T.InstancedMesh(g, m, n); q.count = 0; q.frustumCulled = false; this.s.add(q); return q }, snow = '#F4F8FF', frost = '#5CC8FF'
     this.balls = inst(dyed(new T.IcosahedronGeometry(1, 2), snow, 0.16), M, 48); this.ices = inst(dyed(new T.IcosahedronGeometry(1, 0), frost, 0.7), M, 48); this.bitM = inst(dyed(new T.IcosahedronGeometry(1, 0), snow, 0.1), M, 160); this.bitI = inst(dyed(new T.OctahedronGeometry(1, 0), frost, 0.7), M, 80)
@@ -186,7 +186,8 @@ export class World {
   /** For the little map: everyone and every piece of ice, in town units. */
   spots() { const last = this.snaps[this.snaps.length - 1]; return { f: [...this.figs.values()].filter(f => !f.out && f.y > -999).map(f => ({ id: f.id, x: f.x, y: f.y })), k: last?.k ?? [] } }
   stats() { return { calls: this.r.info.render.calls, tris: this.r.info.render.triangles, me: this.me && { x: this.me.x, y: this.me.y, ex: this.err.x, ey: this.err.y }, snaps: this.snaps.length, age: performance.now() - this.seen } }
-  lower() { if (this.pr > 0.8) { this.pr = Math.max(0.8, this.pr * 0.8); this.size(this.w, this.h) } }
+  /** Fewer pixels, or all of them again. */
+  sharp(full: boolean) { this.pr = full ? this.pr0 : Math.max(0.75, this.pr * 0.78); this.size(this.w, this.h) }
   free() { this.dead = true; this.canvas.removeEventListener('webglcontextlost', this.lost); this.life.free(); for (const f of this.figs.values()) { f.lit.free(); ((f.shadow.material as T.MeshBasicMaterial).map)?.dispose(); for (const q of [f.shadow, f.blob, f.ring]) { q.geometry.dispose(); (q.material as T.Material).dispose() } f.rig.own(); f.pins.forEach(p => { p.geometry.dispose(); (p.material as T.Material).dispose() }) } this.town.free(); for (const m of [this.balls, this.ices, this.bitM, this.bitI, this.chunks, this.halo, this.beams, this.arrow]) { m.geometry.dispose(); (m.material as T.Material).dispose() } this.r.dispose(); this.r.forceContextLoss() }
 }
 
