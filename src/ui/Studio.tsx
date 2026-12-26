@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import * as I from '../../shared/ids'
-import { cleanScene, LIMITS, W, H, type Item, type Man, type Scene, type Tree } from '../../shared/scene'
+import { cleanScene, LIMITS, W, H, type Item, type Man, type Nudge, type Scene, type Tree } from '../../shared/scene'
 import { DYEABLE } from '../art/items'
 import { angleOf, follow, followMan, pin, ring, see } from '../art/scene'
 import { depthOf, wrapDeg } from '../art/spin'
-import { bodySpots } from '../art/man'
+import { ballsOf, bodySpots } from '../art/man'
+import { freeBuild } from '../three/move'
 import { BG_INK } from '../art/sky'
 import { asset } from '../export'
 import { GREET, nm, T, type Key, type Lang } from '../i18n'
@@ -12,6 +13,7 @@ import { keepPhoto, loadPicture } from '../photos'
 import { dressAs, fromQuiz, newId, moodsFor, quizFor, starter, surprise, type Mode } from '../presets'
 import type { Ctl } from '../store'
 import { Crop } from './Crop'
+import { hop, Layers } from './Layers'
 import { Sizer } from './Sizer'
 import { Spin, type SpinApi } from './Spin'
 import { Dyes, HeadArt, Ico, ItemArt, ManArt, PartArt, Sheet, TreeArt } from './bits'
@@ -22,17 +24,20 @@ type Tab = string
 export const MAN_TABS: Tab[] = ['mood', 'body', 'outfit', 'pins', 'hat', 'eyes', 'mouth', 'nose', 'glasses', 'scarf', 'arms', 'hold', 'feet', 'extra', 'props', 'bg', 'text']
 export const TREE_TABS: Tab[] = ['mood', 'shape', 'orn', 'garland', 'lights', 'topper', 'stand', 'tprops', 'bg', 'text']
 /** In a room the wardrobe sits beside a view of everyone; the backdrop and greeting belong to the host. */
-const ROOM_MAN: Tab[] = ['crew', ...MAN_TABS.filter(k => !['mood', 'props', 'bg', 'text'].includes(k))], ROOM_TREE_TABS: Tab[] = ['crew', ...TREE_TABS.filter(k => !['mood', 'bg', 'text'].includes(k))]
+const ROOM_MAN: Tab[] = [...MAN_TABS.filter(k => !['mood', 'props', 'bg', 'text'].includes(k))], ROOM_TREE_TABS: Tab[] = [...TREE_TABS.filter(k => !['mood', 'bg', 'text'].includes(k))]
 const PART: Record<string, readonly string[]> = { body: I.BODIES, eyes: I.EYES, mouth: I.MOUTHS, nose: I.NOSES, hat: I.HATS, scarf: I.SCARVES, glasses: I.GLASSES, arms: I.ARMS, buttons: I.BUTTONS, extra: I.EXTRAS, ears: I.EARS, outfit: I.OUTFITS, feet: I.FEET, cheeks: I.CHEEKS, hands: I.HANDS, shape: I.TREES, garland: I.GARLANDS, lights: I.LIGHTS, topper: I.TOPPERS, stand: I.STANDS }
+/** The piece each drawer works on, and the drawer each piece belongs to. */
+const HAND: Record<Tab, I.Adj> = { eyes: 'eyes', mouth: 'mouth', nose: 'nose', hat: 'hat', glasses: 'glasses', hold: 'hold', scarf: 'scarf', feet: 'feet', extra: 'extra' }
+const HOME: Record<I.Adj, Tab> = { eyes: 'eyes', eyeL: 'eyes', eyeR: 'eyes', mouth: 'mouth', nose: 'nose', cheeks: 'body', glasses: 'glasses', hat: 'hat', ears: 'hat', scarf: 'scarf', armL: 'arms', armR: 'arms', hold: 'hold', buttons: 'extra', extra: 'extra', feet: 'feet' }
 const PROPS_MAN = [...I.PROPS, 'skateboard', 'boba', 'disco', 'polaroid', 'butterfly', 'football', 'balloon', 'coffee', 'laptop', 'camera', 'flowers', 'oud', 'broom', 'cane', 'jingles', 'star', 'flake', 'holly', 'heart', 'candle'] as string[]
 const PROPS_TREE = [...I.PROPS, 'skateboard', 'oud', 'football', 'drum', 'horse', 'laptop', 'flowers', 'balloon', 'coffee', 'istikan'] as string[]
 const GROUND = new Set<string>(I.PROPS)
 
 type Props = {
   mode: Mode; ctl: Ctl; lang: Lang; top: ReactNode; side?: ReactNode; startTab?: Tab; toast: (s: string) => void
-  bring?: () => void; tagOf?: (id: string) => string | undefined; onPointer?: (x: number, y: number) => void; children?: ReactNode; shared?: boolean; /** where a shared tree is looked at from: private to this viewer */ onTurn?: (a: number) => void; crew?: Parameters<typeof Stage>[0]['crew']; crewPanel?: ReactNode; /** bump to bring everyone back into view */ gather?: number
+  bring?: () => void; tagOf?: (id: string) => string | undefined; onPointer?: (x: number, y: number) => void; children?: ReactNode; shared?: boolean; /** where a shared tree is looked at from: private to this viewer */ onTurn?: (a: number) => void; crew?: Parameters<typeof Stage>[0]['crew']; crewPanel?: ReactNode; /** the row of members under the bar */ strip2?: ReactNode; /** bump to bring everyone back into view */ gather?: number
 }
-export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tagOf, onPointer, children, shared, onTurn, crew, crewPanel, gather }: Props) => {
+export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tagOf, onPointer, children, shared, onTurn, crew, crewPanel, strip2, gather }: Props) => {
   const [half, setHalf] = useState<'man' | 'tree'>(mode === 'tree' ? 'tree' : 'man'), tabs = shared ? (half === 'man' ? ROOM_MAN : ROOM_TREE_TABS) : half === 'man' ? MAN_TABS : TREE_TABS
   const t = T(lang), n = useCallback((k: string) => nm(lang, k), [lang])
   // Turning is shown live and stored once, when the wheel comes to rest. In a room everyone walks round the shared tree on their own.
@@ -47,21 +52,28 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
   const [tab, setTab] = useState<Tab>(startTab ?? tabs[0]), [sel, setSel] = useState<string | null>(null), [ask, setAsk] = useState<'reset' | 'quiz' | null>(null), [ans, setAns] = useState<string[]>([])
   const api = useRef<StageApi | null>(null), ghost = useRef<HTMLDivElement>(null), [gk, setGk] = useState<string | null>(null), strip = useRef<HTMLDivElement>(null), grid = useRef<HTMLDivElement>(null)
   const S = useRef(ctl); S.current = ctl
-  const [shelf, setShelf] = useState(''), file = useRef<HTMLInputElement>(null), [pic, setPic] = useState<{ im: HTMLImageElement; alpha: boolean; swap: string | null } | null>(null), swap = useRef<string | null>(null)
+  const [lay, setLay] = useState(false), [near, setNear] = useState(false), [fold, setFold] = useState(false), [shelf, setShelf] = useState(''), file = useRef<HTMLInputElement>(null), [pic, setPic] = useState<{ im: HTMLImageElement; alpha: boolean; swap: string | null } | null>(null), swap = useRef<string | null>(null)
   const cur0 = scene.items.find(i => i.id === sel), cur = cur0 ? see(cur0, scene) : undefined
   /** Positions come from the picture as it looks now; what is stored is the spot on the tree or the snowman. */
-  const put = (id: string, p: Partial<Item>, final: boolean) => { const i = S.current.scene.items.find(q => q.id === id); if (!i) return; if (p.x === undefined && p.y === undefined) return S.current.move(id, p, final); const now = see(i, Live.current); S.current.move(id, { ...p, ...pin(Live.current, p.x ?? now.x, p.y ?? now.y, GROUND.has(i.k)) }, final) }
+  const put = (id: string, p: Partial<Item>, final: boolean) => { const i = S.current.scene.items.find(q => q.id === id); if (!i) return; if (p.x === undefined && p.y === undefined) return S.current.move(id, p, final); const now = see(i, Live.current); S.current.move(id, { ...p, ...pin(Live.current, p.x ?? now.x, p.y ?? now.y, GROUND.has(i.k) || !!i.u) }, final) }
   const face = (h: 'man' | 'tree', k?: Tab) => { setHalf(h); setSel(null); const list = shared ? (h === 'man' ? ROOM_MAN : ROOM_TREE_TABS) : h === 'man' ? MAN_TABS : TREE_TABS; if (k) setTab(k); else if (!list.includes(tab)) setTab(h === 'man' ? 'outfit' : 'orn') }
-  const part = half === 'man' && (I.ADJ as readonly string[]).includes(tab) && !(tab === 'hold' && scene.man.hold === 'none') && !(tab === 'glasses' && scene.man.glasses === 'none') && !(tab === 'hat' && scene.man.hat === 'none') ? (tab as I.Adj) : null
+  // Whatever is in hand: each drawer starts with its own piece, and touching any piece on him picks that one up
+  const [grab, setGrab] = useState<{ tab: Tab; k: I.Adj | `ball${number}` } | null>(null), worn = (k: I.Adj) => { const m = scene.man; return k === 'hold' ? m.hold !== 'none' : k === 'glasses' ? m.glasses !== 'none' : k === 'hat' ? m.hat !== 'none' : k === 'ears' ? m.ears !== 'none' : k === 'scarf' ? m.scarf !== 'none' : k === 'feet' ? m.feet !== 'none' : k === 'extra' ? m.extra !== 'none' : k === 'cheeks' ? m.cheeks !== 'none' : k === 'buttons' ? m.buttons !== 'none' && m.outfit === 'none' : true }
+  const held = half !== 'man' ? null : grab?.tab === tab ? grab.k : (HAND[tab] ?? null), ball = held?.startsWith('ball') ? Math.min(+held.slice(4), ballsOf(scene.man).length - 1) : null, part = held && ball === null && worn(held as I.Adj) ? (held as I.Adj) : null
   useEffect(() => { if (sel && !cur) setSel(null) }, [sel, cur])
+  const all = !!shared && tab === 'crew', look = (v: 'crew' | 'man' | 'tree') => { setLay(false); setGrab(null); setSel(null); setFold(false); if (v === 'crew') setTab('crew'); else { setHalf(v); setTab(v === 'man' ? 'outfit' : 'orn') } }
   const go = (k: Tab, e?: React.MouseEvent) => { if (!(tabs.includes(k) || mode === 'both')) return; setTab(k); if (e) puff(e.clientX, (e.currentTarget as HTMLElement).getBoundingClientRect().top - 8, 8) }
   useEffect(() => { strip.current?.querySelector<HTMLElement>('[aria-selected=true]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); if (grid.current) grid.current.scrollLeft = 0; grid.current?.querySelector<HTMLElement>('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' }) }, [tab])
 
   useEffect(() => { if (gather) { setSel(null); setTab('crew') } }, [gather])
-  // The face tabs work on the face: bring it round if it is looking away
-  useEffect(() => { if (['eyes', 'mouth', 'nose', 'glasses'].includes(tab) && who === 'man' && depthOf(Live.current.man.a) < 0.75) wheel.current?.to(0) }, [tab, who])
   const patchMan = (p: Partial<Man>, key?: string) => ctl.patch(s => { const man = { ...s.man, ...p }; return { ...s, man, items: shared ? s.items : followMan(s.items, s.man, man) } }, key)
-  const setAdj = (k: I.Adj, v: [number, number, number, number], key = 'adj' + k) => ctl.patch(s => { const { [k]: _, ...rest } = s.man.adj; return { ...s, man: { ...s.man, adj: v[0] || v[1] || v[2] !== 1 || v[3] ? { ...rest, [k]: v } : rest } } }, key)
+  const setAdj = (k: I.Adj, v: Nudge, key = 'adj' + k) => ctl.patch(s => { const { [k]: _, ...rest } = s.man.adj; return { ...s, man: { ...s.man, adj: v[0] || v[1] || v[2] !== 1 || v[3] || v[4] ? { ...rest, [k]: v } : rest } } }, key)
+  const take = (k: I.Adj | `ball${number}` | null) => { if (!k) return setGrab(null); const to = k.startsWith('ball') ? 'body' : HOME[k as I.Adj]; setSel(null); if (half !== 'man') setHalf('man'); setTab(to); setGrab({ tab: to, k }) }
+  // ---- building him from any number of balls ----
+  const N = ballsOf(scene.man).length, near2 = (v: number) => Math.round(v * 100) / 100
+  const shape = (f: (b: { balls: number[]; tall: number[]; hd: number }) => { balls: number[]; tall: number[]; hd: number }, key?: string) => { const b = freeBuild(S.current.scene.man), n = f({ balls: [...b.balls], tall: [...b.tall], hd: b.hd }); patchMan({ balls: n.balls.map(near2), tall: n.tall.map(near2), hd: near2(n.hd) }, key) }
+  const count = (n: number) => { n = Math.min(5, Math.max(1, n)); shape(b => { while (b.balls.length > n) { b.balls.shift(); b.tall.shift() } while (b.balls.length < n) { b.balls.unshift(Math.min(1.35, b.balls[0] * 1.2)); b.tall.unshift(1) } const big = Math.max(...b.balls); return big > 1.36 ? { ...b, balls: b.balls.map(v => (v * 1.3) / big) } : b }); setGrab({ tab: 'body', k: 'ball0' }) }
+  const ballSize = useRef<{ balls: number[]; hd: number }>({ balls: [], hd: 1 })
   const patchTree = (p: Partial<Tree>, key?: string) => ctl.patch(s => {
     const next = { ...s.tree, ...p }
     if (!p.shape || p.shape === s.tree.shape) return { ...s, tree: next, items: shared ? s.items : follow(s.items, s.tree, next) }
@@ -127,6 +139,12 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
     window.addEventListener('pointermove', mv, { passive: false }); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', cx)
   }
 
+  /** A copy lands right beside the first one and stays on the same surface: the tree, his body, or loose. */
+  const copyIt = () => {
+    if (!cur0) return; const { id: _, ...r } = cur0, L = Live.current, down = Math.min(0.96, r.y + 0.012)
+    const at: Partial<Item> = r.t || r.m ? { a: wrapDeg(angleOf(cur0, L) + (r.t ? 16 : 22) * Math.min(1.6, Math.max(0.7, r.s))), y: down } : { x: Math.min(1, r.x + 0.06), y: Math.min(0.96, r.y + 0.025) }, id = ctl.add({ ...r, ...at })
+    if (id === null) toast(t('e_limit')); else if (id) setSel(id)
+  }
   const nudge = (p: Partial<Item>) => cur && put(cur.id, p, true)
   const onKeyItem = (e: React.KeyboardEvent, id: string) => {
     const i0 = S.current.scene.items.find(q => q.id === id); if (!i0) return
@@ -148,13 +166,22 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
 
   let head: ReactNode = null, body: ReactNode = null, flow = 'grid'
   switch (tab) {
-    case 'crew': flow = 'crewbox'; body = crewPanel; break
     case 'mood':
       flow = 'moods'
       head = <div className="acts"><button className="felt gold" onClick={() => wear(surprise(mode, Math.floor(Math.random() * 1e9)))}>{t('surprise')}</button><button className="felt" onClick={() => { setAns([]); setAsk('quiz') }}>{t('quiz')}</button>{bring ? <button className="felt quiet" onClick={bring}>{t('bring')}</button> : null}<button className="felt quiet" onClick={() => setAsk('reset')}>{t('reset')}</button></div>
       body = moodsFor(mode).map(m => { const f = MOOD_ART(mode, m.id, m.make); return <button key={m.id} className="mood" data-k={m.id} onClick={() => wear(m.make())}><span className="pic" style={{ backgroundImage: `url(${asset(`bg/${f.bg}-t.webp`)})` }}>{mode === 'tree' ? <TreeArt part="shape" id={f.tree.shape} c={f.tree.garC} /> : <ManArt m={{ ...f.man, x: 0.5, y: 0.5, s: 1 }} vb={mode === 'both' ? '-300 -780 820 810' : '-360 -770 720 800'} />}{mode === 'both' ? <span className="mini"><TreeArt part="shape" id={f.tree.shape} c={f.tree.garC} /></span> : null}</span><b>{t(m.label)}</b></button> })
       break
-    case 'body': { const st = (k: 'w' | 'h', l: Key) => <Step t={t} label={t(l)} a="smaller" b="bigger" dn={() => patchMan({ [k]: Math.max(0.82, +(scene.man[k] - 0.05).toFixed(2)) }, 'b' + k)} up={() => patchMan({ [k]: Math.min(1.22, +(scene.man[k] + 0.05).toFixed(2)) }, 'b' + k)} v={Math.round(scene.man[k] * 100) + '%'} />; head = <>{st('w', 'wide')}{st('h', 'high')}</>; body = <>{parts('body')}<hr />{parts('cheeks')}</>; break }
+    case 'body': {
+      flow = 'build'; const B = freeBuild(scene.man), i = ball ?? B.balls.length - 1, top = ball === null, rng = (l: Key, v: number, lo: number, hi: number, on: (v: number) => void) => <label className="rng"><span>{t(l)}</span><input type="range" min={lo} max={hi} step="0.01" value={v} onChange={e => on(+e.target.value)} /><output>{Math.round(v * 100)}%</output></label>
+      head = <Step t={t} label={t('balls')} a="less" b="more" dn={() => count(N - 1)} up={() => count(N + 1)} v={N + 1} />
+      body = <>
+        <div className="pile" role="group" aria-label={t('balls')}><button aria-pressed={top} aria-label={t('headBall')} onClick={() => setGrab(null)} style={{ width: 24 + 30 * B.hd, height: 24 + 28 * B.hd }}><i /></button>{B.balls.map((v, q) => q).reverse().map(q => <button key={q} aria-pressed={ball === q} aria-label={`${t('ballN')} ${q + 1}`} onClick={() => take(`ball${q}`)} style={{ width: 20 + 44 * B.balls[q], height: 18 + 36 * B.balls[q] * B.tall[q] }} />)}</div>
+        <div className="rngs">{top ? rng('headBall', B.hd, 0.6, 1.6, v => shape(b => ({ ...b, hd: v }), 'hd')) : <>{rng('wide', B.balls[i], 0.35, 1.5, v => shape(b => { b.balls[i] = v; return b }, 'bw' + i))}{rng('high', B.tall[i], 0.6, 1.5, v => shape(b => { b.tall[i] = v; return b }, 'bt' + i))}</>}
+          <div className="tint"><span>{t('snowCol')}</span><Dyes v={scene.man.snowC} on={c => patchMan({ snowC: c })} label={t('snowCol')} name={n} own={t('natural')} /></div></div>
+        <div className="rowt"><b>{t('readyBuild')}</b><div>{PART.body.map(id => <Tile l={lang} key={id} id={id} on={!scene.man.balls.length && scene.man.body === id} act={() => patchMan({ body: id, balls: [], tall: [], hd: 1, w: 1, h: 1 })}><PartArt part="body" id={id} m={scene.man} /></Tile>)}</div></div>
+        <div className="rowt"><b>{t('t_cheeks')}</b><div>{parts('cheeks')}</div></div></>
+      break
+    }
     case 'outfit': head = dye('outfitC'); body = parts('outfit'); break
     case 'feet': head = dye('accent'); body = parts('feet'); break
     case 'hat': head = dye('hatC'); body = <>{parts('hat')}<hr />{PART.ears.filter(e => e !== 'none').map(id => <Tile l={lang} key={id} id={id} on={scene.man.ears === id} act={() => patchMan({ ears: scene.man.ears === id ? 'none' : id })}><PartArt part="ears" id={id} m={scene.man} /></Tile>)}</>; break
@@ -163,7 +190,8 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
     case 'arms': head = scene.man.hands === 'mitten' ? dye('scarfC') : null; body = <>{parts('arms')}<hr />{parts('hands')}</>; break
     case 'hold': body = I.HOLDABLE.map(id => <Tile l={lang} key={id} id={id} on={scene.man.hold === id} act={() => patchMan({ hold: id })}>{id === 'none' ? <None /> : <ItemArt k={id} />}</Tile>); break
     case 'extra': head = dye('accent'); body = <>{parts('extra')}<hr />{parts('buttons').slice(1)}</>; break
-    case 'eyes': case 'mouth': case 'nose': case 'topper': body = parts(tab); break
+    case 'eyes': case 'nose': { const k = tab === 'eyes' ? 'eyeC' : 'noseC'; head = <Dyes v={scene.man[k]} on={c => patchMan({ [k]: c })} label={t('color')} name={n} own={t('natural')} />; body = parts(tab); break }
+    case 'mouth': case 'topper': body = parts(tab); break
     case 'shape': head = <><Step t={t} label={t('snowOn')} a="less" b="more" dn={() => patchTree({ snow: Math.max(0, scene.tree.snow - 1) })} up={() => patchTree({ snow: Math.min(3, scene.tree.snow + 1) })} v={dots(scene.tree.snow, 3)} /><Step t={t} label={t('dense')} a="less" b="more" dn={() => patchTree({ density: Math.max(0, scene.tree.density - 1) })} up={() => patchTree({ density: Math.min(2, scene.tree.density + 1) })} v={dots(scene.tree.density + 1, 3)} /></>; body = parts('shape'); break
     case 'garland': case 'stand': head = dye('garC'); body = parts(tab); break
     case 'lights': body = parts('lights'); break
@@ -176,7 +204,9 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
     case 'bg': head = <div className="seg" role="group" aria-label={t('fall')}><span>{t('fall')}</span>{I.SNOWS.map(k => <button key={k} aria-pressed={scene.snow === k} onClick={() => ctl.patch(s => ({ ...s, snow: k }))}>{t(`f_${k}` as Key)}</button>)}</div>; body = I.BGS.map(k => <Tile l={lang} key={k} id={k} wide on={scene.bg === k} act={() => setBg(k)}><img className="art photo" src={asset(`bg/${k}-t.webp`)} alt="" draggable={false} /><em>{n(k)}</em></Tile>); break
     case 'text': flow = 'words'; body = <Words {...{ scene, patchText, t, n, lang }} />; break
   }
-  if (part && scene.man.adj[part]) head = <>{head}<button className="link" onClick={() => setAdj(part, [0, 0, 1, 0], '')}>{t('unadj')}</button></>
+  // The piece in hand: what it is, which one of a pair, and a way home
+  const kin: I.Adj[] = tab === 'eyes' ? ['eyes', 'eyeL', 'eyeR'] : tab === 'arms' ? ['armL', 'armR'] : tab === 'hat' && scene.man.ears !== 'none' ? ['hat', 'ears'] : tab === 'extra' && worn('buttons') ? ['extra', 'buttons'] : []
+  if (half === 'man' && (part || kin.length)) head = <>{kin.length ? <div className="seg kin" role="group" aria-label={t('whichOne')}>{kin.filter(worn).map(k => <button key={k} data-g={k} aria-pressed={part === k} onClick={() => take(k)}>{t(`p_${k}` as Key)}</button>)}</div> : null}{part && scene.man.adj[part] ? <button className="link unadj" onClick={() => setAdj(part, [0, 0, 1, 0, 0], '')}>{t('unadj')}</button> : null}{head}</>
   // A selected decoration takes over the drawer header, so its tools are always under the thumb
   if (cur && tab !== 'text') head = <div className="tools" role="toolbar" aria-label={n(cur.k)}>
     <button className="rb hot" aria-label={t('del')} title={t('del')} onClick={() => { ctl.remove(cur.id); setSel(null) }}><Ico n="trash" /></button>
@@ -184,45 +214,57 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
     <button className="rb" aria-label={t('bigger')} title={t('bigger')} onClick={() => nudge({ s: Math.min(3, cur.s * 1.15) })}><Ico n="plus" /></button>
     <button className="rb" aria-label={t('rot')} title={t('rot')} onClick={() => nudge({ r: ((cur.r + 15 + 180) % 360) - 180 })}><Ico n="rot" /></button>
     <button className="rb" aria-label={t('flip')} title={t('flip')} onClick={() => nudge({ f: !cur.f })}><Ico n="flip" /></button>
-    <button className="rb" aria-label={t('front')} title={t('front')} onClick={() => ctl.order(cur.id, 1)}><Ico n="up" /></button>
-    <button className="rb" aria-label={t('back')} title={t('back')} onClick={() => ctl.order(cur.id, -1)}><Ico n="down" /></button>
-    <button className="rb" aria-label={t('dup')} title={t('dup')} onClick={() => { const { id: _, z: _z, t: _t, m: _m, a: _a, ...r } = cur, P0 = pin(scene, Math.min(1, r.x + 0.06), Math.min(0.96, r.y + 0.025), GROUND.has(cur.k)); const id = ctl.add({ ...r, x: P0.x, y: P0.y, ...(P0.t ? { t: true, a: P0.a } : P0.m ? { m: true, a: P0.a } : {}) }); if (id === null) toast(t('e_limit')); else if (id) setSel(id) }}><Ico n="copy" /></button>
+    <button className="rb" aria-label={t('dup')} title={t('dup')} onClick={copyIt}><Ico n="copy" /></button>
+    <button className="lb" data-a="front" disabled={!hop(cur.id, 1, false, scene)} onClick={() => ctl.order(cur.id, hop(cur.id, 1, false, scene))}><Ico n="up" />{t('front')}</button>
+    <button className="lb" data-a="back" disabled={!hop(cur.id, -1, false, scene)} onClick={() => ctl.order(cur.id, hop(cur.id, -1, false, scene))}><Ico n="down" />{t('back')}</button>
+    {GROUND.has(cur.k) ? null : <button className="lb" data-a="stick" aria-pressed={!cur.u} title={t('sticky')} onClick={() => { const { x, y } = cur; if (cur.u) S.current.move(cur.id, { u: false, bk: false, ...pin(Live.current, x, y) }, true); else S.current.move(cur.id, { u: true, t: undefined, m: undefined, a: undefined, x, y }, true) }}><Ico n="magnet" />{t(cur.u ? 'freeIt' : 'sticky')}</button>}
     {cur.k === 'photo' ? <><button className="rb" aria-label={t('swapPic')} title={t('swapPic')} onClick={() => askPic(cur.id)}><Ico n="photo" /></button><div className="seg" role="group" aria-label={t('frame')}>{I.FRAMES.map(f => <button key={f} aria-pressed={cur.fr === f} onClick={() => nudge({ fr: f })}>{t(`fr_${f}` as Key)}</button>)}</div></> : null}
     {DYEABLE.has(cur.k) || (cur.k === 'photo' && cur.fr !== 'none') ? <Dyes v={cur.c ?? ''} on={c => nudge({ c })} label={t('color')} name={n} /> : null}
   </div>
 
   const Q = quizFor(mode)[ans.length]
+  const pieces = half === 'man' || mode === 'both' ? (['hat', 'glasses', 'nose', 'eyes', 'cheeks', 'mouth', 'ears', 'scarf', 'extra', 'buttons', 'armL', 'armR', 'hold', 'feet'] as I.Adj[]).filter(worn).map(k => ({ k, on: !scene.man.off.includes(k), art: k === 'hold' ? <ItemArt k={scene.man.hold} /> : k === 'armL' || k === 'armR' ? <PartArt part="arms" id={scene.man.arms} m={scene.man} /> : <PartArt part={k} id={(scene.man as unknown as Record<string, string>)[k]} m={scene.man} /> })) : []
   // One slider for whatever is in hand: a decoration, a worn piece, the snowman, the tree or the words
   const words = tab === 'text' && !!(scene.text.greet || scene.text.name || scene.text.cap)
   const size: { k: string; v: number; lo: number; hi: number; set: (v: number) => void } | null = cur && tab !== 'text' && tab !== 'bg' ? { k: n(cur.k), v: cur.s, lo: 0.25, hi: 3, set: v => ctl.move(cur.id, { s: v }, false) }
     : words ? { k: t('t_text'), v: scene.text.size, lo: 0.7, hi: 1.5, set: v => patchText({ size: v }, 'ts') } : tab === 'text' || tab === 'bg' ? null
-    : part ? { k: t(`t_${part}` as Key), v: scene.man.adj[part]?.[2] ?? 1, lo: 0.5, hi: 1.9, set: v => { const a = scene.man.adj[part] ?? [0, 0, 1, 0]; setAdj(part, [a[0], a[1], Math.abs(v - 1) < 0.02 ? 1 : v, a[3]]) } }
+    : part ? { k: t(`p_${part}` as Key), v: scene.man.adj[part]?.[2] ?? 1, lo: 0.3, hi: 3, set: v => { const a = scene.man.adj[part] ?? [0, 0, 1, 0, 0]; setAdj(part, [a[0], a[1], Math.abs(v - 1) < 0.02 ? 1 : near2(v), a[3], a[4]]) } }
     : shared ? null : half === 'man' ? { k: t('sideMan'), v: scene.man.s, lo: 0.4, hi: 1.35, set: v => patchMan({ s: v }, 'sz') } : { k: t('sideTree'), v: scene.tree.s, lo: 0.4, hi: 1.12, set: v => patchTree({ s: v }, 'tz') }
+  // One steady camera: the whole figure, the whole tree, or both. It only moves in close when asked to.
+  const wholeOf = shared ? (half === 'man' ? 'me' : 'orn') : mode === 'both' ? 'both' : mode === 'tree' ? (tab === 'tprops' ? 'tprops' : 'orn') : tab === 'props' ? 'props' : 'me'
+  const framed = tab === 'text' || tab === 'bg', focus = framed ? tab : all ? 'crew' : near ? (cur ? (cur.m ? 'pins' : cur.t ? 'orn' : mode === 'both' ? 'both' : 'props') : tab) : wholeOf
+  const pad = all ? { t: 8, r: 6, b: 26, l: 6 } : { t: mode === 'both' && !shared ? 60 : 8, r: 12, b: 70, l: 12 }
   const size0 = useRef(1), Size = useRef(size); Size.current = size
   const endSize = () => { if (cur) ctl.move(cur.id, { s: S.current.scene.items.find(i => i.id === cur.id)?.s ?? cur.s }, true) }
   return (
-    <main className={'studio ' + mode} data-tab={tab}>
-      <header className="bar">{top}</header>
+    <main className={'studio ' + mode + (shared ? ' shared' : '') + (fold && !lay ? ' folded' : '')} data-tab={tab}>
+      <header className="bar">{top}{all ? strip2 : null}</header>
       <section className="view">
-        <Stage scene={scene} focus={cur && shared ? (cur.m ? 'pins' : cur.t ? 'orn' : 'crew') : cur && tab !== 'text' && tab !== 'bg' ? (mode === 'both' ? 'both' : mode === 'man' ? (cur.m ? 'pins' : 'props') : tab === 'tprops' ? 'tprops' : 'orn') : tab} sel={tab === 'text' || tab === 'bg' ? null : sel} setSel={setSel} api={api} ledge={18}
+        <Stage scene={scene} focus={focus} pad={pad} sel={tab === 'text' || tab === 'bg' ? null : sel} setSel={setSel} api={api} ledge={18}
           onItem={put} crew={crew} spinning={!!spin} onSpin={(dx, ph) => wheel.current?.drag(dx, ph)}
           onSubject={mode !== 'tree' && !shared ? (x, y) => patchMan({ x, y }, 'pos') : undefined} onTreeMove={mode !== 'man' && !shared ? (x, y) => patchTree({ x, y }, 'tpos') : undefined} onText={tabs.includes('text') ? (x, y) => patchText({ x, y }, 'txt') : undefined}
-          onPart={p => (mode === 'both' ? face('man', p) : go(p))} onSide={mode === 'both' ? h => { if (h !== half) face(h) } : undefined} part={part} onAdj={(k, v) => setAdj(k, v)} onSize={(k, st) => { const z = Size.current; if (!z) return; if (st) size0.current = z.v; else z.set(Math.min(z.hi, Math.max(z.lo, size0.current * k))) }}
+          onPart={p => { setGrab(null); if (mode === 'both') face('man', p); else go(p) }} onSide={mode === 'both' ? h => { if (h !== half) face(h) } : undefined} part={part} onGrab={take} ball={ball} onBall={(i, k, st) => { if (st) ballSize.current = freeBuild(S.current.scene.man); else shape(b => { b.balls[i] = Math.min(1.5, Math.max(0.35, (ballSize.current.balls[i] ?? 1) * k)); return b }, 'bs' + i) }} onAdj={(k, v) => setAdj(k, v)} onSize={(k, st) => { const z = Size.current; if (!z) return; if (st) size0.current = z.v; else z.set(Math.min(z.hi, Math.max(z.lo, size0.current * k))) }}
           onKeyItem={onKeyItem} nameOf={n} tagOf={tagOf} onPointer={onPointer} showSlots={mode !== 'man' && !!cur && !GROUND.has(cur.k)} subjectLabel={t('sideMan')}>{children}</Stage>
-        {tab === 'text' || tab === 'bg' ? null : <Spin a={who === 'man' ? manA : treeA} on={turn} label={`${t('spin')}: ${t(who === 'man' ? 'sideMan' : 'sideTree')}`} left={t('spinL')} right={t('spinR')} hint={t('spinHint')} api={wheel} />}
-        {size ? <Sizer label={`${t('size')}: ${size.k}`} v={size.v} lo={size.lo} hi={size.hi} on={size.set} end={endSize} /> : null}
-        {mode === 'both' ? <div className="sides" role="group"><button aria-pressed={half === 'man'} aria-label={t('sideMan')} title={t('sideMan')} onClick={() => face('man')}><ItemArt k="minisnow" /></button><button aria-pressed={half === 'tree'} aria-label={t('sideTree')} title={t('sideTree')} onClick={() => face('tree')}><ItemArt k="pinelet" /></button></div> : null}
-        <div className="float"><button className="rb" aria-label={t('undo')} title={t('undo')} disabled={!ctl.canUndo} onClick={ctl.undo}><Ico n="undo" /></button>{ctl.redo ? <button className="rb" aria-label={t('redo')} title={t('redo')} disabled={!ctl.canRedo} onClick={ctl.redo}><Ico n="redo" /></button> : null}</div>
+        {framed || all ? null : <Spin a={who === 'man' ? manA : treeA} on={turn} label={`${t('spin')}: ${t(who === 'man' ? 'sideMan' : 'sideTree')}`} left={t('spinL')} right={t('spinR')} hint={t('spinHint')} api={wheel} />}
+        {size && !all ? <Sizer label={`${t('size')}: ${size.k}`} v={size.v} lo={size.lo} hi={size.hi} on={size.set} end={endSize} /> : null}
+        {mode === 'both' && !shared ? <div className="sides" role="group"><button aria-pressed={half === 'man'} aria-label={t('sideMan')} title={t('sideMan')} onClick={() => face('man')}><ItemArt k="minisnow" /></button><button aria-pressed={half === 'tree'} aria-label={t('sideTree')} title={t('sideTree')} onClick={() => face('tree')}><ItemArt k="pinelet" /></button></div> : null}
+        {all ? null : <div className="float">{framed ? null : <button className="rb" data-a="near" aria-pressed={near} aria-label={t(near ? 'whole' : 'closer')} title={t(near ? 'whole' : 'closer')} onClick={() => setNear(!near)}><Ico n={near ? 'whole' : 'zoom'} /></button>}<button className="rb" data-a="layers" aria-pressed={lay} aria-label={t('layers')} title={t('layers')} onClick={() => { setFold(false); setLay(!lay) }}><Ico n="layers" /></button><button className="rb" data-a="undo" aria-label={t('undo')} title={t('undo')} disabled={!ctl.canUndo} onClick={ctl.undo}><Ico n="undo" /></button>{ctl.redo ? <button className="rb" data-a="redo" aria-label={t('redo')} title={t('redo')} disabled={!ctl.canRedo} onClick={ctl.redo}><Ico n="redo" /></button> : null}</div>}
         {side}
       </section>
       <section className="drawer">
+        {shared ? <div className="looks" role="group" aria-label={t('looks')}>{([['crew', 'lookAll', 'crowd'], ['man', 'lookMe', ''], ['tree', 'lookTree', '']] as const).map(([k, l, i]) => <button key={k} data-look={k} aria-pressed={k === 'crew' ? all : !all && half === k} onClick={() => look(k)}>{i ? <Ico n={i} /> : <ItemArt k={k === 'man' ? 'minisnow' : 'pinelet'} />}<b>{t(l)}</b></button>)}</div> : null}
+        {all ? crewPanel : <>
+        <button className="fold" aria-expanded={!fold} aria-label={t(fold ? 'unfold' : 'fold')} title={t(fold ? 'unfold' : 'fold')} onClick={() => { setLay(false); setFold(!fold) }}><Ico n={fold ? 'chup' : 'chdown'} /></button>
         <div className="tabs" role="tablist" ref={strip} onKeyDown={e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const i = tabs.indexOf(tab) + (lang === 'ar' ? -d : d); const k = tabs[(i + tabs.length) % tabs.length]; setTab(k); setTimeout(() => strip.current?.querySelector<HTMLElement>('[aria-selected=true]')?.focus()) }}>
-          {tabs.map(k => <button key={k} role="tab" id={'tab-' + k} aria-controls="panel" aria-selected={tab === k} tabIndex={tab === k ? 0 : -1} data-t={k} onClick={e => { setSel(null); go(k, e) }}><span className="ti"><TabArt k={k} half={half} scene={scene} /></span><b>{t((k === 'mood' ? 't_mood' : `t_${k}`) as Key)}</b></button>)}
+          {tabs.map(k => <button key={k} role="tab" id={'tab-' + k} aria-controls="panel" aria-selected={tab === k} tabIndex={tab === k ? 0 : -1} data-t={k} onClick={e => { setSel(null); setGrab(null); setFold(false); setLay(false); go(k, e) }}><span className="ti"><TabArt k={k} half={half} scene={scene} /></span><b>{t((k === 'mood' ? 't_mood' : `t_${k}`) as Key)}</b></button>)}
         </div>
+        {lay ? <Layers scene={scene} sel={sel} piece={part} pieces={pieces} t={t} name={n} text={[scene.text.greet, scene.text.name, scene.text.cap].filter(Boolean).join(' ')} onText={() => { setLay(false); setTab('text') }} close={() => setLay(false)}
+          pick={i => { if (mode === 'both' || shared) setHalf(i.t ? 'tree' : i.m ? 'man' : half); setGrab(null); setSel(sel === i.id ? null : i.id); if (i.z < 0.2 && i.a !== undefined) setTimeout(() => wheel.current?.to(wrapDeg(-i.a!)), 0) }} pickPiece={k => take(k as I.Adj)} set={(id, p) => ctl.move(id, p, true)} order={(id, d) => ctl.order(id, d)}
+          togglePiece={k => patchMan({ off: scene.man.off.includes(k) ? scene.man.off.filter(q => q !== k) : [...scene.man.off, k] })} depth={(k, d) => { const a = scene.man.adj[k as I.Adj] ?? [0, 0, 1, 0, 0]; setAdj(k as I.Adj, [a[0], a[1], a[2], a[3], Math.max(-12, Math.min(60, a[4] + d))]) }} /> : null}
         <div id="panel" role="tabpanel" aria-labelledby={'tab-' + tab} className={'panel ' + flow}>
           {head ? <div className="head">{head}</div> : null}
           <div className="opts" ref={grid}>{body}</div>
-        </div>
+        </div></>}
       </section>
       <input ref={file} type="file" accept="image/*" hidden data-photo onChange={e => gotPic(e.target.files?.[0])} />
       {pic ? <Crop pic={pic.im} alpha={pic.alpha} t={t} onDone={hangPic} onClose={() => setPic(null)} /> : null}

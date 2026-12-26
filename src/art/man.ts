@@ -6,7 +6,7 @@ import { chain, feet, outfit, sleeve } from './outfit'
 import { knob, mark, plate, rear, V0, view, type V } from './spin'
 
 type Ball = [number, number, number, number]
-type Body = { balls: Ball[]; head: Ball; tilt: number; neck: { y: number; w: number }; sh: { y: number; w: number }; btn: Pt[]; chest: { x: number; y: number; w: number }; k: number; wear: number[]; hem: number[] }
+export type Body = { balls: Ball[]; head: Ball; tilt: number; neck: { y: number; w: number }; sh: { y: number; w: number }; btn: Pt[]; chest: { x: number; y: number; w: number }; k: number; wear: number[]; hem: number[] }
 
 /** Anchor sheet. Ground is y=0, up is negative. Head parts are drawn in a 112-unit head space and scaled by head width. */
 export const BODY: Record<string, Body> = {
@@ -17,8 +17,18 @@ export const BODY: Record<string, Body> = {
 }
 
 /** The chosen build stretched to the wearer's own width and height. The head keeps its size and rides on the neck. */
+/** Any number of balls, any sizes: anchors for clothes, arms, scarf and face are worked out from the pile itself. */
+const pile = (sizes: number[], hd: number, tall: number[]): Body => {
+  const balls: Ball[] = []; let y = 0
+  sizes.forEach((s, i) => { const rx = 190 * s, ry = rx * (sizes.length === 1 ? 0.88 : 0.82) * (tall[i] ?? 1), p = balls[i - 1]; y = p ? p[1] - p[3] * 0.7 - ry * 0.68 : -ry * 0.94; balls.push([i ? (i % 2 ? 3 : -3) : 0, y, rx, ry]) })
+  const n = balls.length, T = balls[n - 1], hr = 138 * hd, hy = T[1] - T[3] * 0.72 - hr * 0.92 * 0.74, ny = T[1] - T[3] * 0.8, on = (b: Ball, u: number): Pt => [b[0] + 4, b[1] + b[3] * u]
+  const btn = n === 1 ? [on(T, -0.4), on(T, -0.1), on(T, 0.2)] : [on(T, -0.25), on(T, 0.2), ...balls.slice(0, n - 1).reverse().map(b => on(b, -0.2))].slice(0, 5)
+  return { balls, head: [0, hy, hr, hr * 0.92], tilt: -3, neck: { y: ny, w: Math.min(hr * 0.93, T[2] * 0.8) }, sh: { y: T[1] - T[3] * 0.32, w: T[2] * 0.9 }, btn, chest: { x: 0, y: T[1], w: T[2] * 0.94 }, k: Math.min(1.35, Math.max(0.5, 690 / (-hy + hr * 0.92))), wear: n === 1 ? [0] : balls.map((_, i) => i).slice(1), hem: n === 1 ? [0.55] : balls.slice(1).map((_, i) => (i ? 0.97 : 0.78)) }
+}
+/** Sizes of a ready-made build, so opening the ball controls never makes him jump. */
+export const ballsOf = (m: Man): number[] => (m.balls.length ? m.balls : (BODY[m.body] ?? BODY.round).balls.map(b => Math.round((b[2] / 190) * 100) / 100))
 export const bodyOf = (m: Man): Body => {
-  const B = BODY[m.body] ?? BODY.round, w = m.w, h = m.h
+  const B = m.balls.length ? pile(m.balls, m.hd, m.tall) : BODY[m.body] ?? BODY.round, w = m.w, h = m.h
   if (w === 1 && h === 1) return B
   const ny = B.neck.y * h
   return { ...B, balls: B.balls.map(([x, y, rx, ry]) => [x * w, y * h, rx * w, ry * h] as Ball), head: [B.head[0], ny + (B.head[1] - B.neck.y), B.head[2], B.head[3]], neck: { y: ny, w: B.neck.w * (0.5 + w / 2) }, sh: { y: B.sh.y * h, w: B.sh.w * w }, btn: B.btn.map(([x, y]) => [x, y * h] as Pt), chest: { x: B.chest.x, y: B.chest.y * h, w: B.chest.w * w } }
@@ -230,7 +240,7 @@ const buttons = (k: string, pts: Pt[], s: number, a: string, v: V = V0, R0: (y: 
   return mark(v, G(g, at(x, y, s)), x, R0(y))
 }).join('')
 
-const elbow = (x0: number, y0: number, x1: number, y1: number, bend: number): Pt => { const dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy) || 1; return [(x0 + x1) / 2 - (dy / l) * bend, (y0 + y1) / 2 + (dx / l) * bend] }
+export const elbow = (x0: number, y0: number, x1: number, y1: number, bend: number): Pt => { const dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy) || 1; return [(x0 + x1) / 2 - (dy / l) * bend, (y0 + y1) / 2 + (dx / l) * bend] }
 const twig = (x0: number, y0: number, x1: number, y1: number, bend: number) => {
   const dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy) || 1, [cx, cy] = elbow(x0, y0, x1, y1, bend)
   const a = Math.atan2(y1 - cy, x1 - cx), fx = (q: number, r: number) => `M${x1.toFixed(1)} ${y1.toFixed(1)}l${(Math.cos(a + q) * r).toFixed(1)} ${(Math.sin(a + q) * r).toFixed(1)}`
@@ -244,8 +254,8 @@ const mitten = (x: number, y: number, ang: number, c: string, flip: boolean) => 
   P(sm([[-20, 2], [-24, -30], [-12, -56], [12, -58], [25, -32], [20, 2]]), c, { sh: 6, hi: 4, in: D(starPath(11, 0.45, 6, 0, -30), CREAM, 0.95) }) +
   P(sm([[16, -8], [34, -30], [44, -22], [34, 0], [18, 8]]), c, { sh: 4, hi: 3 }) + fluff(-26, 26, 6, 19, 0, 2), `${at(x, y, 1.12, ang)}${flip ? ' scale(-1 1)' : ''}`)
 
-type Hand = { p: Pt; bend: number; ang: number; front?: boolean }
-const handsOf = (m: Man, B: Body): [Hand, Hand] => {
+export type Hand = { p: Pt; bend: number; ang: number; front?: boolean }
+export const handsOf = (m: Man, B: Body): [Hand, Hand] => {
   const sw = B.sh.w, sy = B.sh.y
   const up = (q: number): Hand => ({ p: [q * (sw + 92), sy - 128], bend: q * 26, ang: q * 24 }), down = (q: number): Hand => ({ p: [q * (sw + 86), sy + 46], bend: q * -22, ang: q * 108 }), shrug = (q: number): Hand => ({ p: [q * (sw + 104), sy - 34], bend: q * -40, ang: q * 52 })
   switch (m.arms) {
@@ -257,16 +267,17 @@ const handsOf = (m: Man, B: Body): [Hand, Hand] => {
   }
 }
 /** Pivot and grab circle of each adjustable piece, in head space (112 units = half a head). */
-const HEADP: Record<Exclude<Adj, 'hold'>, { px: number; py: number; cx: number; cy: number; r: number }> = { eyes: { px: 0, py: -14, cx: 0, cy: -14, r: 66 }, mouth: { px: 0, py: 46, cx: 0, cy: 46, r: 46 }, nose: { px: 6, py: 12, cx: 30, cy: 14, r: 52 }, glasses: { px: 0, py: -13, cx: 0, cy: -13, r: 92 }, hat: { px: 0, py: -62, cx: 0, cy: -118, r: 104 } }
-const adjusted = (m: Man, part: Adj, art: string, px: number, py: number, v: V = V0) => { const a = m.adj[part]; return a ? G(art, `translate(${px + a[0] * v.c} ${py + a[1]}) rotate(${a[3]}) scale(${a[2]}) translate(${-px} ${-py})`) : art }
+type Face2 = 'eyes' | 'mouth' | 'nose' | 'glasses' | 'hat'
+export const HEADP: Record<Face2, { px: number; py: number; cx: number; cy: number; r: number }> = { eyes: { px: 0, py: -14, cx: 0, cy: -14, r: 66 }, mouth: { px: 0, py: 46, cx: 0, cy: 46, r: 46 }, nose: { px: 6, py: 12, cx: 30, cy: 14, r: 52 }, glasses: { px: 0, py: -13, cx: 0, cy: -13, r: 92 }, hat: { px: 0, py: -62, cx: 0, cy: -118, r: 104 } }
+const adjusted = (m: Man, part: Adj, art: string, px: number, py: number, v: V = V0) => { const a = m.adj[part]; return a ? G(art, `translate(${px + (part === 'hold' ? a[0] : part === 'hat' ? a[0] * 0.9 : 104 * Math.sin((a[0] * Math.PI) / 180)) * v.c} ${py + a[1]}) rotate(${a[3]}) scale(${a[2]}) translate(${-px} ${-py})`) : art }
 /** Arms spread sideways at rest; a little reach forward keeps them readable in profile. */
 const swing = (h: Hand, x0: number, v: V): Hand => (v.a ? { ...h, p: [h.p[0] * v.c + (h.front ? Math.abs(x0) * 1.02 : 46) * v.s, h.p[1]], bend: h.bend * v.c, ang: h.ang * (0.35 * Math.sign(v.c || 1) + 0.65 * v.c) } : h)
-const holdSpot = (m: Man, B: Body, v = view(m.a)): Pt => (m.arms === 'hug' ? [B.sh.w * 1.02 * v.s, B.sh.y + 78] : swing(handsOf(m, B)[0], B.sh.w, v).p)
+export const holdSpot = (m: Man, B: Body, v = view(m.a)): Pt => (m.arms === 'hug' ? [B.sh.w * 1.02 * v.s, B.sh.y + 78] : swing(handsOf(m, B)[0], B.sh.w, v).p)
 /** Half-width of the body at a height, following whichever ball is widest there. */
 export const girth = (B: Body, y: number) => { let r = 0, x = 0; for (const b of [...B.balls, B.head]) { const t = (y - b[1]) / b[3]; if (Math.abs(t) < 1) { const w = b[2] * Math.sqrt(1 - t * t); if (w > r) { r = w; x = b[0] } } } return { r, x } }
 /** Where an adjustable piece sits in the scene, and how scene pixels map back to its own units. */
-export const partFrame = (m: Man, part: Adj, W: number, H: number) => {
-  const B = bodyOf(m), a = m.adj[part] ?? [0, 0, 1, 0], S = B.k * m.s, ox = m.x * W, oy = m.y * H
+export const partFrame = (m: Man, part0: Adj, W: number, H: number) => {
+  const part = (part0 === 'hold' || part0 in HEADP ? part0 : 'eyes') as Face2 | 'hold', B = bodyOf(m), a = m.adj[part] ?? [0, 0, 1, 0, 0], S = B.k * m.s, ox = m.x * W, oy = m.y * H
   if (part === 'hold') { const [x, y] = holdSpot(m, B); return { x: ox + (x + a[0]) * S, y: oy + (y + a[1] - 10) * S, r: 78 * a[2] * S, unit: S, tilt: 0, a } }
   const V1 = view(m.a), q = { ...HEADP[part], px: HEADP[part].px * V1.c + (part === 'hat' ? 0 : 100 * V1.s), cx: HEADP[part].cx * V1.c + (part === 'hat' ? 0 : 100 * V1.s) }, u = B.head[2] / 112, t = (B.tilt * V1.c * Math.PI) / 180, rot = (a[3] * Math.PI) / 180, vx = (q.cx - q.px) * a[2], vy = (q.cy - q.py) * a[2], lx = q.px + a[0] + vx * Math.cos(rot) - vy * Math.sin(rot), ly = q.py + a[1] + vx * Math.sin(rot) + vy * Math.cos(rot)
   return { x: ox + (B.head[0] + (lx * Math.cos(t) - ly * Math.sin(t)) * u) * S, y: oy + (B.head[1] + (lx * Math.sin(t) + ly * Math.cos(t)) * u) * S, r: q.r * a[2] * u * S, unit: u * S, tilt: B.tilt * V1.c, a }
@@ -329,7 +340,7 @@ export const man = (m: Man, o: { anim?: boolean } = {}) => {
   if (m.extra === 'chain') s += plate(v, chain(B.neck.w, B.neck.y + 18), B.neck.w * 0.9) + rear(v, L(`M${-B.neck.w * 0.9} ${B.neck.y + 6}Q0 ${B.neck.y + 58} ${B.neck.w * 0.9} ${B.neck.y + 6}`, GOLD, 11, 1, ' stroke-dasharray="1 12.500"'), B.neck.w * 0.3)
   // head casts a soft shadow on the ball below
   s += ao(4, B.neck.y + 20, B.neck.w * 1.25, 46, 0.95)
-  const [erB, erF] = earParts(m.ears, a, m.hat, v), [htB, htF] = hats(m.hat, c, a, v), hp = (k: Exclude<Adj, 'hold'>, art: string) => (art ? adjusted(m, k, art, HEADP[k].px * v.c + (k === 'hat' ? 0 : 100 * v.s), HEADP[k].py, v) : '')
+  const [erB, erF] = earParts(m.ears, a, m.hat, v), [htB, htF] = hats(m.hat, c, a, v), hp = (k: Face2, art: string) => (art ? adjusted(m, k, art, HEADP[k].px * v.c + (k === 'hat' ? 0 : 100 * v.s), HEADP[k].py, v) : '')
   const hr = 112 * (B.head[3] / hrx), fid = uid(), flat = (art: string) => (v.a && art ? `<clipPath id="${fid}"><path d="${circ(0, 0, 112, hr, 11, 0.007)}"/></clipPath><g clip-path="url(#${fid})">${art}</g>` : art), bare = m.hat === 'none' || m.hat === 'bow'
   // glasses go under the carrot so big noses sit over the bridge
   const nos = noseAt(m.nose, v), face = flat(cheeks(m.cheeks, v) + hp('eyes', eyes(m.eyes, v)) + hp('mouth', plate(v, mouth(m.mouth), 100)))

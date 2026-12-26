@@ -6,7 +6,7 @@ export type Op =
   | { id: string; t: 'add'; item: Item }
   | { id: string; t: 'set'; item: string; rev: number; p: Partial<Item> }
   | { id: string; t: 'del'; item: string }
-  | { id: string; t: 'order'; item: string; d: 1 | -1 }
+  | { id: string; t: 'order'; item: string; /** places forward (+) or back (-) */ d: number }
   | { id: string; t: 'tree'; p: Partial<Tree> }
 export type Ack = { ok: true; rev?: number; item?: RoomItem } | { ok: false; err: string; item?: RoomItem | null }
 export type Entry = { ok: true; you: string; key: string; state: RoomState } | { ok: false; err: string }

@@ -12,14 +12,24 @@ export const SAFE = { top: 250, bottom: 320, side: 64 }
 
 export const LIMITS = { greet: 44, name: 22, cap: 70, items: 120, roomItems: 140, member: 16, photos: 10 }
 
-export type Item = { id: string; k: string; x: number; y: number; s: number; r: number; f: boolean; c?: string; /** hung on the tree: moves with it and sits behind the snowman */ t?: boolean; /** person's own picture, kept on their device only */ img?: string; fr?: string; /** pinned on the snowman: turns and moves with him */ m?: boolean; /** where it sits round the tree or the snowman, degrees from the front */ a?: number }
+export type Item = { id: string; k: string; x: number; y: number; s: number; r: number; f: boolean; c?: string; /** hung on the tree: moves with it and sits behind the snowman */ t?: boolean; /** person's own picture, kept on their device only */ img?: string; fr?: string; /** pinned on the snowman: turns and moves with him */ m?: boolean; /** where it sits round the tree or the snowman, degrees from the front */ a?: number; /** kept but not drawn */ h?: boolean; /** let go of by hand: never sticks to a surface again until asked */ u?: boolean; /** loose and behind the figures */ bk?: boolean }
+/**
+ * How far a piece was moved from its own place: [round, up/down, size, turn, lean].
+ * `round` is degrees round the head or body, so a piece can go anywhere, the back included. `lean` is only used by hats, ear pieces and held things.
+ */
+export type Nudge = [number, number, number, number, number]
 export type Man = {
   body: string; eyes: string; mouth: string; nose: string; cheeks: string; hat: string; hatC: string; ears: string
   scarf: string; scarfC: string; glasses: string; arms: string; hands: string; buttons: string; extra: string; hold: string
   accent: string; outfit: string; outfitC: string; feet: string; x: number; y: number; s: number
   /** build: width and height of the body */ w: number; h: number
-  /** per-piece [dx, dy, scale, degrees] in the piece's own space */ adj: Partial<Record<I.Adj, [number, number, number, number]>>
+  /** per-piece [dx, dy, scale, degrees] in the piece's own space */ adj: Partial<Record<I.Adj, Nudge>>
+  /** colours of the snow, the nose and the eyes; empty is the natural one */ snowC: string; noseC: string; eyeC: string
+  /** pieces switched off in the layer list; what was chosen is remembered */ off: string[]
   /** which way he faces, degrees */ a: number
+  /** hand-made build: body balls from the ground up (1 = 190 units); empty means the ready-made `body` */ balls: number[]
+  /** height of each hand-made ball, 1 = natural */ tall: number[]
+  /** head size when hand-made */ hd: number
 }
 export type Tree = {
   shape: string; snow: number; density: number; lights: string; garland: string; garC: string; topper: string; stand: string; x: number; y: number; s: number; a: number
@@ -46,18 +56,18 @@ export const cleanText = (v: unknown, max: number, trim = true) => {
 export const DEFAULT_MAN: Man = {
   body: 'round', eyes: 'spark', mouth: 'curve', nose: 'carrot', cheeks: 'rosy', hat: 'beanie', hatC: 'cran', ears: 'none',
   scarf: 'stripe', scarfC: 'cran', glasses: 'none', arms: 'wave', hands: 'twig', buttons: 'coal', extra: 'none', hold: 'none',
-  accent: 'gold', outfit: 'none', outfitC: 'pine', feet: 'none', x: 0.5, y: 0.775, s: 1, w: 1, h: 1, adj: {}, a: 0
+  accent: 'gold', outfit: 'none', outfitC: 'pine', feet: 'none', x: 0.5, y: 0.775, s: 1, w: 1, h: 1, adj: {}, a: 0, balls: [], tall: [], hd: 1, snowC: '', noseC: '', eyeC: '', off: []
 }
 export const DEFAULT_TREE: Tree = {
   shape: 'classic', snow: 2, density: 1, lights: 'warm', garland: 'ribbon', garC: 'cran', topper: 'star', stand: 'bucket', x: 0.5, y: 0.802, s: 0.98, a: 0
 }
 /** Where the shared tree stands in a room, in the middle of everyone. */
-export const ROOM_TREE = { x: 0.5, y: 0.678, s: 0.74 }
+export const ROOM_TREE = { x: 0.5, y: 0.645, s: 0.74 }
 export const DEFAULT_TEXT: Txt = { greet: '', name: '', cap: '', font: 'marhey', color: 'cream', size: 1, align: 'center', x: 0.5, y: 0.165 }
 
 const cleanAdj = (v: unknown): Man['adj'] => {
   const a = obj(v), out: Man['adj'] = {}
-  for (const k of I.ADJ) { const q = a[k]; if (Array.isArray(q)) { const e: [number, number, number, number] = [num(q[0], -90, 90, 0), num(q[1], -90, 90, 0), num(q[2], 0.5, 1.9, 1), num(q[3], -180, 180, 0)]; if (e[0] || e[1] || e[2] !== 1 || e[3]) out[k] = e } }
+  for (const k of I.ADJ) { const q = a[k]; if (Array.isArray(q)) { const e: Nudge = [num(q[0], -180, 180, 0), num(q[1], -170, 170, 0), num(q[2], 0.3, 3, 1), num(q[3], -180, 180, 0), num(q[4], -180, 180, 0)]; if (e[0] || e[1] || e[2] !== 1 || e[3] || e[4]) out[k] = e } }
   return out
 }
 export const cleanMan = (v: unknown, d: Man = DEFAULT_MAN): Man => {
@@ -70,7 +80,9 @@ export const cleanMan = (v: unknown, d: Man = DEFAULT_MAN): Man => {
     hands: pick(m.hands, I.HANDS, d.hands), buttons: pick(m.buttons, I.BUTTONS, d.buttons), extra: pick(m.extra, I.EXTRAS, d.extra),
     hold: pick(m.hold, I.HOLDABLE, d.hold), accent: pick(m.accent, I.DYE_IDS, d.accent),
     outfit: pick(m.outfit, I.OUTFITS, d.outfit), outfitC: pick(m.outfitC, I.DYE_IDS, d.outfitC), feet: pick(m.feet, I.FEET, d.feet),
-    x: num(m.x, 0.1, 0.9, d.x), y: num(m.y, 0.5, 0.92, d.y), s: num(m.s, 0.35, 1.4, d.s), w: num(m.w, 0.82, 1.22, d.w), h: num(m.h, 0.82, 1.22, d.h), adj: m.adj === undefined ? d.adj : cleanAdj(m.adj), a: num(m.a, -180, 180, d.a)
+    x: num(m.x, 0.1, 0.9, d.x), y: num(m.y, 0.5, 0.92, d.y), s: num(m.s, 0.35, 1.4, d.s), w: num(m.w, 0.82, 1.22, d.w), h: num(m.h, 0.82, 1.22, d.h), adj: m.adj === undefined ? d.adj : cleanAdj(m.adj), a: num(m.a, -180, 180, d.a),
+    balls: Array.isArray(m.balls) ? m.balls.slice(0, 5).map(v => num(v, 0.35, 1.5, 1)) : d.balls, tall: Array.isArray(m.tall) ? m.tall.slice(0, 5).map(v => num(v, 0.6, 1.5, 1)) : d.tall, hd: num(m.hd, 0.6, 1.6, d.hd),
+    snowC: pick(m.snowC, ['', ...I.DYE_IDS], d.snowC), noseC: pick(m.noseC, ['', ...I.DYE_IDS], d.noseC), eyeC: pick(m.eyeC, ['', ...I.DYE_IDS], d.eyeC), off: Array.isArray(m.off) ? I.ADJ.filter(k => (m.off as unknown[]).includes(k)) : d.off
   }
 }
 export const cleanTree = (v: unknown, d: Tree = DEFAULT_TREE): Tree => {
@@ -94,6 +106,9 @@ export const cleanItem = (v: unknown, photos = false): Item | null => {
   if (i.t === true) it.t = true
   else if (i.m === true) it.m = true
   if ((it.t || it.m) && typeof i.a === 'number' && Number.isFinite(i.a)) it.a = num(i.a, -180, 180, 0)
+  if (i.h === true) it.h = true
+  if (i.u === true && !it.t && !it.m) it.u = true
+  if (i.bk === true && !it.t && !it.m) it.bk = true
   if (pic) { it.img = i.img as string; it.fr = pick(i.fr, I.FRAMES, 'ball') }
   if (typeof i.c === 'string' && (I.DYE_IDS as string[]).includes(i.c)) it.c = i.c
   return it

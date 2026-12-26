@@ -3,7 +3,7 @@ import { W, H, BLEED, SQUARE } from '../../shared/scene'
 import { DEFS, G } from './paint'
 import { FIR_DEFS } from './firs'
 import { bodyOf, girth, man, manBox } from './man'
-import { edge, slots, TK, tree, treeRing } from './tree'
+import { edge, SHAPE, slots, TK, tree, treeRing } from './tree'
 import { angleAt, depthOf, reach, wrapDeg } from './spin'
 import { snowfall } from './sky'
 import { item, base, shade } from './items'
@@ -58,7 +58,7 @@ export const onTree = (t: Tree, x: number, y: number) => { const lo = edge(t.sha
 export const follow = (items: Item[], a: Tree, b: Tree) => (a.x === b.x && a.y === b.y && a.s === b.s ? items : items.map(i => (i.t ? { ...i, x: b.x + ((i.x - a.x) * b.s) / a.s, y: b.y + ((i.y - a.y) * b.s) / a.s, s: Math.min(3, Math.max(0.25, (i.s * b.s) / a.s)) } : i)))
 /** The same for pins on the snowman, also when his build changes. */
 export const followMan = (items: Item[], a: Man, b: Man) => {
-  if (a.x === b.x && a.y === b.y && a.s === b.s && a.body === b.body && a.w === b.w && a.h === b.h) return items
+  if (a.x === b.x && a.y === b.y && a.s === b.s && a.body === b.body && a.w === b.w && a.h === b.h && a.hd === b.hd && a.balls.join() === b.balls.join()) return items
   const top = (m: Man) => { const B = bodyOf(m); return B.head[1] - B.head[3] }, k = top(b) / top(a), Z = b.s / a.s
   return items.map(i => { if (!i.m) return i; const an = angleOf(i, { man: a, tree: {} as Tree }), ly = manLy(a, i.y) * k, o = manSpot({ ...b, a: 0 }, an, ly); return { ...i, a: an, x: o.x, y: o.y, s: Math.min(4, Math.max(0.08, i.s * Z)) } })
 }
@@ -72,7 +72,9 @@ export const treeTransform = (t: Tree) => `translate(${(t.x * W).toFixed(1)} ${(
 export const sceneArt = (s: Scene) => sceneLayers(s).map(l => (typeof l === 'string' ? l : '')).join('')
 /** A picture to be drawn directly on the export canvas. Some browsers skip bitmaps nested inside an SVG image, so they never go through one. */
 export type Pic = { src: string; clip: string; box: [number, number, number, number]; x: number; y: number; r: number; sx: number; sy: number }
-export type Layer = string | Pic
+/** The snowman is a solid, not a drawing: whoever paints the card asks for his picture at the size it needs. */
+export type Figure = { man: Man }
+export type Layer = string | Pic | Figure
 export const sceneLayers = (s: Scene): Layer[] => {
   const out: Layer[] = [''], put = (a: string) => { const n = out.length - 1; if (typeof out[n] === 'string') out[n] += a; else out.push(a) }
   const hang = (i: Item) => {
@@ -81,26 +83,35 @@ export const sceneLayers = (s: Scene): Layer[] => {
     put(G(shade(i.k) + f.back, t)); if (src) out.push({ src, clip: f.clip, box: f.box, x: i.x * W, y: i.y * H, r: i.r, sx: i.f ? -k : k, sy: k }); put(G(f.front, t))
   }
   const L = layers(s)
-  put(snowfall(s.snow, true, s.bg)); L.treeBack.forEach(hang); if (s.mode !== 'man') put(G(tree(s.tree), treeTransform(s.tree))); L.treeFront.forEach(hang)
-  L.manBack.forEach(hang); if (s.mode !== 'tree') put(G(man(s.man), manTransform(s.man))); L.manFront.forEach(hang)
+  put(snowfall(s.snow, true, s.bg)); L.behind.forEach(hang); L.treeBack.forEach(hang); if (s.mode !== 'man') put(G(tree(s.tree), treeTransform(s.tree))); L.treeFront.forEach(hang)
+  L.manBack.forEach(hang); if (s.mode !== 'tree') out.push({ man: s.man }); L.manFront.forEach(hang)
   L.free.forEach(hang); put(snowfall(s.snow, false, s.bg))
   return out
 }
 /** Decorations sorted by what they hang behind or in front of, from where we are standing. The far side is left out once the body covers it. */
 export const layers = (s: Scene) => {
-  const all = s.items.map(i => see(i, s)), T = all.filter(i => i.t && s.mode !== 'man'), M = all.filter(i => i.m && !i.t && s.mode !== 'tree'), hid = -0.42
-  return { treeBack: T.filter(i => i.z < 0 && i.z > hid), treeFront: T.filter(i => i.z >= 0), manBack: M.filter(i => i.z < 0 && i.z > hid), manFront: M.filter(i => i.z >= 0), free: all.filter(i => !((i.t && s.mode !== 'man') || (i.m && s.mode !== 'tree'))) }
+  const all = s.items.filter(i => !i.h).map(i => see(i, s)), T = all.filter(i => i.t && s.mode !== 'man'), M = all.filter(i => i.m && !i.t && s.mode !== 'tree'), hid = -0.42
+  return { treeBack: T.filter(i => i.z < 0 && i.z > hid), treeFront: T.filter(i => i.z >= 0), manBack: M.filter(i => i.z < 0 && i.z > hid), manFront: M.filter(i => i.z >= 0), ...((loose: Seen[]) => ({ behind: loose.filter(i => i.bk), free: loose.filter(i => !i.bk) }))(all.filter(i => !((i.t && s.mode !== 'man') || (i.m && s.mode !== 'tree')))) }
 }
 
 // ---------- the whole room in one place ----------
-/** Where each of up to six snowmen stands round the shared tree (feet x, feet y, scale). */
-const CREW: [number, number, number][][] = [
-  [[262, 1490, 0.72]], [[232, 1480, 0.66], [848, 1488, 0.66]], [[208, 1380, 0.58], [872, 1380, 0.58], [540, 1596, 0.58]], [[190, 1332, 0.53], [890, 1332, 0.53], [352, 1596, 0.55], [728, 1596, 0.55]],
-  [[172, 1318, 0.48], [908, 1318, 0.48], [196, 1594, 0.48], [540, 1602, 0.5], [884, 1594, 0.48]], [[160, 1322, 0.44], [920, 1322, 0.44], [146, 1594, 0.41], [408, 1604, 0.42], [672, 1604, 0.42], [934, 1594, 0.41]]
+/** Places round the shared tree for one to six people: feet x, feet y, and the room each may fill (width, height). Nobody covers a face or a name. */
+const CREW: [number, number, number, number][][] = [
+  [[196, 1470, 400, 600]], [[218, 1450, 420, 560], [862, 1450, 420, 560]], [[172, 1230, 324, 440], [908, 1230, 324, 440], [540, 1560, 460, 380]], [[160, 1180, 304, 420], [920, 1180, 304, 420], [318, 1575, 430, 322], [762, 1575, 430, 322]],
+  [[150, 1150, 290, 420], [930, 1150, 290, 420], [190, 1555, 352, 335], [540, 1575, 340, 350], [890, 1555, 352, 335]], [[150, 1140, 290, 420], [930, 1140, 290, 420], [142, 1545, 268, 335], [407, 1565, 262, 355], [673, 1565, 262, 355], [938, 1545, 268, 335]]
 ]
-/** Where a name goes: under the feet, or over the hat for the back row so it never lands on someone's face. */
-export const nameAt = (m: Man, n: number): [number, number, boolean] => { const up = n > 2 && m.y * H < 1500; return [m.x * W, m.y * H + (up ? (manBox(m).top - 46) * m.s : 48), up] }
-export const crewSpots = (n: number) => CREW[Math.min(6, Math.max(1, n)) - 1]
+/** Everyone is scaled to fit his own place, so a tower of six balls and a wide little one both stand clear of their neighbours. */
+export const crewStand = (men: Man[]): [number, number, number][] => { const P = CREW[Math.min(6, Math.max(1, men.length)) - 1]; return men.map((m, i) => { const [x, y, w, h] = P[i] ?? P[0], b = manBox(m); return [x, y, Math.min(0.72, h / -b.top, (w * 1.12) / (b.w * 2))] }) }
+/** How wide a name card may be at this place. */
+export const plateW = (n: number) => { const P = CREW[Math.min(6, Math.max(1, n)) - 1]; return Math.min(...P.map(p => p[2])) - 14 }
+/** The name card stands in the snow at his feet. */
+export const nameAt = (m: Man): [number, number] => [m.x * W, m.y * H + 34]
+/** The smallest frame that holds the whole tree, everyone and their names. */
+export const crewRect = (t: Tree, men: Man[]) => {
+  const T = treeAt(t); let l = T.x - 330 * T.s, r = T.x + 330 * T.s, u = T.y - ((SHAPE[t.shape]?.h ?? 930) + 95) * T.s, d = T.y + 60
+  for (const m of men) { const b = manBox(m), x = m.x * W, y = m.y * H, w = Math.max(b.w * m.s, 118); l = Math.min(l, x - w); r = Math.max(r, x + w); u = Math.min(u, y + b.top * m.s); d = Math.max(d, y + 74) }
+  return { x: l - 12, y: u - 16, w: r - l + 24, h: d - u + 28 }
+}
 /** Pins on a snowman are stored for this pose, so they stay put when people come and go and everyone shuffles along. */
 const HOME_POSE = { x: 0.5, y: 0.775, s: 1 }
 export const standAt = (m: Man, [x, y, s]: [number, number, number]): Man => ({ ...m, x: x / W, y: y / H, s })
@@ -110,9 +121,9 @@ export type Pal = { id: string; name: string; man: Man; pins: Item[]; online: bo
 /** Card art for a room: one tree, everyone round it, back row first. `pals` are already standing on their spots. */
 export const crewLayers = (tree: Tree, items: Item[], pals: Pal[], bg: string): Layer[] => {
   const base0 = { v: 1, bg, snow: 'none', credit: true, text: {} } as unknown as Scene, all: Layer[] = [snowfall('light', true, bg)]
-  all.push(...sceneLayers({ ...base0, mode: 'tree', tree, items: items.filter(i => i.t) }))
+  all.push(...sceneLayers({ ...base0, mode: 'tree', tree, items: items.filter(i => i.t || i.bk) }))
   for (const p of [...pals].sort((a, b) => a.man.y - b.man.y)) all.push(...sceneLayers({ ...base0, mode: 'man', man: p.man, items: p.pins }))
-  all.push(items.filter(i => !i.t && !i.m).map(itemArt).join('') + snowfall('light', false, bg))
+  all.push(items.filter(i => !i.t && !i.m && !i.bk && !i.h).map(itemArt).join('') + snowfall('light', false, bg))
   return all
 }
 

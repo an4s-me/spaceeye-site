@@ -19,7 +19,8 @@ export type Ctl = {
   add: (i: Omit<Item, 'id'>) => string | null
   move: (id: string, p: Partial<Item>, final: boolean) => void
   remove: (id: string) => void
-  order: (id: string, d: 1 | -1) => void
+  /** moves an item this many places towards the front (+) or the back (-) */
+  order: (id: string, d: number) => void
   undo: () => void
   redo?: () => void
   canUndo: boolean
@@ -27,10 +28,10 @@ export type Ctl = {
 }
 type Hist = { past: Scene[]; now: Scene; next: Scene[] }
 
-export const shift = (items: Item[], id: string, d: 1 | -1) => {
-  const i = items.findIndex(x => x.id === id), j = i + d
-  if (i < 0 || j < 0 || j >= items.length) return items
-  const a = [...items];[a[i], a[j]] = [a[j], a[i]]
+export const shift = (items: Item[], id: string, d: number) => {
+  const i = items.findIndex(x => x.id === id), j = Math.max(0, Math.min(items.length - 1, i + d))
+  if (i < 0 || j === i) return items
+  const a = [...items], [m] = a.splice(i, 1); a.splice(j, 0, m)
   return a
 }
 
@@ -76,5 +77,8 @@ export const useDrafts = (lang: Lang) => {
   const translate = (to: Lang) => (['man', 'tree', 'both'] as const).forEach(m => setH(H => { const s = H[m].now, i = GREET.findIndex(g => g.includes(s.text.greet)); if (i < 0) return H; const now = { ...s, text: { ...s.text, greet: GREET[i][to === 'ar' ? 0 : 1] } }; save(m, now); return { ...H, [m]: { ...H[m], now } } }))
   /** The first visit to «both» brings the person's own snowman and tree together; later it keeps its own draft. */
   const pair = () => { if (!ls.get(KEY('both'))) setH(H => ({ ...H, both: { past: [], now: combine(H.man.now, H.tree.now), next: [] } })) }
-  return { ctl, translate, pair }
+  /** Solo designs changed since they were last brought (or declined) in «both»? Only their looks count, not the angle they were left at. */
+  const sig = () => { const f = (s: Scene) => JSON.stringify([{ ...s.man, a: 0 }, { ...s.tree, a: 0 }, s.items.map(i => ({ ...i, id: '' }))]), k = f(h.man.now) + f(h.tree.now); let n = 5381; for (let i = 0; i < k.length; i++) n = ((n * 33) ^ k.charCodeAt(i)) >>> 0; return String(n) }
+  const seen = () => ls.set('thaljati:both-seen', sig()), stale = () => { const s = ls.get('thaljati:both-seen'); return s !== null && s !== sig() }
+  return { ctl, translate, pair, seen, stale }
 }

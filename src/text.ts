@@ -51,6 +51,13 @@ export const layout = (t: Txt, bg: string): Block | null => {
   })
   return { lines, x: mx - w / 2, y: y0, w, h }
 }
+/** Shrinks a line a little, then shortens it, so a name of any length and script stays on its card. */
+export const fitLine = (s: string, size: number, max: number, least = 0.78): { text: string; size: number; w: number } => {
+  const f = (z: number) => `700 ${z}px "Marhey"`; let z = size, w = measure(s, f(z)); while (w > max && z > size * least) { z -= 1; w = measure(s, f(z)) }
+  if (w <= max) return { text: s, size: z, w }
+  const g = typeof Intl !== 'undefined' && 'Segmenter' in Intl ? [...new Intl.Segmenter().segment(s)].map(q => q.segment) : [...s]; let n = g.length; while (n > 1 && measure(g.slice(0, n).join('').trim() + '…', f(z)) > max) n--
+  const text = g.slice(0, n).join('').trim() + '…'; return { text, size: z, w: measure(text, f(z)) }
+}
 export const loadFonts = (names: string[]) => Promise.all(names.flatMap(n => { const F = Object.values(FONT).find(f => f.css === n)!; return ['ثلجتي', 'Snow 27'].map(s => document.fonts.load(`${F.w} 40px "${n}"`, s)) }))
 export const drawText = (c: CanvasRenderingContext2D, p: Placed) => {
   c.save(); c.font = `${p.weight} ${p.size}px "${p.font}"`; c.direction = p.dir; c.textAlign = p.align; c.textBaseline = 'alphabetic'; c.lineJoin = 'round'

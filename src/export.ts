@@ -1,13 +1,15 @@
 import { H, SQUARE, W } from '../shared/scene'
-import { wrapSvg, type Layer } from './art/scene'
+import { manTransform, wrapSvg, type Layer } from './art/scene'
+import { bodyOf, man } from './art/man'
+import { three } from './three/load'
 import { drawText, loadFonts, type Placed } from './text'
 
-export type Card = { bg: string; art: string | Layer[]; text: Placed[]; credit: boolean }
+export type Card = { bg: string; art: string | Layer[]; text: Placed[]; credit: boolean; /** where the signature goes, when not in the usual place */ cy?: number }
 export type ShapeK = 'story' | 'square'
 export const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`
 const load = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().then(() => ok(i), () => ok(i)) : ok(i)); i.onerror = () => no(new Error('image')); i.src = src })
-const credit = (c: CanvasRenderingContext2D, dark: boolean) => {
-  c.save(); c.translate(W / 2, 1684); c.globalAlpha = 0.85; c.strokeStyle = c.fillStyle = dark ? '#2F6470' : '#FFF7E8'; c.lineWidth = 2.8
+const credit = (c: CanvasRenderingContext2D, dark: boolean, y = 1684) => {
+  c.save(); c.translate(W / 2, y); c.globalAlpha = 0.85; c.strokeStyle = c.fillStyle = dark ? '#2F6470' : '#FFF7E8'; c.lineWidth = 2.8
   c.font = '700 29px Marhey'; c.textBaseline = 'middle'; c.direction = 'ltr'; c.textAlign = 'left'
   const w = c.measureText('SPACE EYE').width, x = -(w + 46) / 2
   c.beginPath(); c.ellipse(x + 14, 0, 15, 8, -0.5, 0, 7); c.stroke(); c.beginPath(); c.arc(x + 14, 0, 4.6, 0, 7); c.fill(); if (!dark) { c.save(); c.globalAlpha = 0.9; c.strokeStyle = '#7A1F28'; c.lineWidth = 9; c.lineJoin = 'round'; c.strokeText('SPACE EYE', x + 42, 1); c.restore() } c.fillText('SPACE EYE', x + 42, 1); c.restore()
@@ -28,13 +30,21 @@ export const renderCard = async (card: Card, shape: ShapeK): Promise<Blob> => {
     // One layer at a time keeps memory low on phones
     for (const l of layers) {
       if (typeof l === 'string') { if (l) c.drawImage(await svg(l), 0, 0, cv.width, cv.height); continue }
+      if ('man' in l) {
+        const M = await three(), s = l.man.s, shot = M.can3d() ? await M.still(l.man, null, Math.max(0.2, s * k)) : null
+        if (!shot) { c.drawImage(await svg(`<g transform="${manTransform(l.man)}">${man(l.man)}</g>`), 0, 0, cv.width, cv.height); continue }
+        const B = bodyOf(l.man), rx = B.balls[0][2] * B.k * 1.16
+        c.save(); c.setTransform(k, 0, 0, k, -v.x * k, -v.y * k); c.translate(l.man.x * W, l.man.y * H); c.scale(s, s)
+        c.save(); c.translate(0, 3); c.scale(1, 0.16); const g = c.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, 'rgba(53,100,137,.5)'); g.addColorStop(0.6, 'rgba(53,100,137,.26)'); g.addColorStop(1, 'rgba(53,100,137,0)'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, rx, 0, 7); c.fill(); c.restore()
+        c.drawImage(shot.c, shot.q.x, shot.q.y, shot.q.w, shot.q.h); c.restore(); continue
+      }
       const im = await load(l.src), [x, y, w, h] = l.box, q = Math.min(im.naturalWidth / w, im.naturalHeight / h)
       c.save(); c.setTransform(k, 0, 0, k, -v.x * k, -v.y * k); c.translate(l.x, l.y); c.rotate((l.r * Math.PI) / 180); c.scale(l.sx, l.sy); c.clip(new Path2D(l.clip))
       c.drawImage(im, (im.naturalWidth - w * q) / 2, (im.naturalHeight - h * q) / 2, w * q, h * q, x, y, w, h); c.restore()
     }
     c.setTransform(k, 0, 0, k, -v.x * k, -v.y * k)
     card.text.forEach(t => drawText(c, t))
-    if (card.credit) credit(c, card.bg !== 'room')
+    if (card.credit) credit(c, card.bg !== 'room', card.cy)
     c.setTransform(1, 0, 0, 1, 0, 0)
     return await new Promise((ok, no) => cv.toBlob(b => (b ? ok(b) : no(new Error('blob'))), 'image/png'))
   } finally { urls.forEach(u => URL.revokeObjectURL(u)) }

@@ -4,8 +4,8 @@ import { T, type Lang } from '../i18n'
 import { Ico, Sheet } from './bits'
 import { calm } from './Snow'
 
-type Props = { card: Card; lang: Lang; onClose: () => void; toast: (s: string) => void; onCredit?: (v: boolean) => void; title?: string }
-export const ExportSheet = ({ card, lang, onClose, toast, onCredit, title }: Props) => {
+type Props = { card: Card; lang: Lang; onClose: () => void; toast: (s: string) => void; onCredit?: (v: boolean) => void; title?: string; /** choices that belong to this card only */ extra?: React.ReactNode }
+export const ExportSheet = ({ card, lang, onClose, toast, onCredit, title, extra }: Props) => {
   const t = T(lang), [shape, setShape] = useState<ShapeK>('story'), [file, setFile] = useState<File | null>(null), [url, setUrl] = useState(''), [err, setErr] = useState(false), [safe, setSafe] = useState(false), [n, setN] = useState(0), [note, setNote] = useState<'' | 'cancelled' | 'noShare' | 'saved'>(''), run = useRef(0)
   // The file is painted ahead of the tap and is dropped the moment the card changes, so Share never sends a stale image
   useEffect(() => {
@@ -26,6 +26,7 @@ export const ExportSheet = ({ card, lang, onClose, toast, onCredit, title }: Pro
       <div className="side">
         <h2>{title ?? t('expT')}</h2>
         <div className="seg" role="group"><button aria-pressed={shape === 'story'} onClick={() => setShape('story')}>{t('story')}</button><button aria-pressed={shape === 'square'} onClick={() => setShape('square')}>{t('square')}</button></div>
+        {extra}
         {app ? <p className="long">{t('longT')}</p> : null}
         <div className="cta">{can ? <button className="felt big" onClick={doShare}><Ico n="share" />{t('share')}</button> : null}<button className={'felt big' + (can ? ' quiet' : '')} disabled={!file} onClick={doSave}><Ico n="save" />{t('save')}</button></div>
         <p className="note" role="status">{note ? t(note) : ''}</p>

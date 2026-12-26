@@ -1,10 +1,14 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { H, SAFE, W, type Item, type Scene } from '../../shared/scene'
 import type { Adj } from '../../shared/ids'
-import { man, manBox, partFrame } from '../art/man'
+import type { Nudge } from '../../shared/scene'
+import { manBox, partFrame } from '../art/man'
+import { useThree } from '../three/load'
+import { ballRing, FACE, pull, putAt } from '../three/move'
+import { Man3, ManFlat } from './Man3'
 import { edge, SHAPE, tree, twinkles } from '../art/tree'
 import { base } from '../art/items'
-import { itemBody, layers, nameAt, onTree, see, slotPts, treeAt } from '../art/scene'
+import { crewRect, itemBody, layers, nameAt, onTree, plateW, see, slotPts, treeAt } from '../art/scene'
 import { depthOf } from '../art/spin'
 import type { Pal } from '../art/scene'
 import { asset } from '../export'
@@ -14,10 +18,14 @@ import { Snow, puff } from './Snow'
 export type Rect = { x: number; y: number; w: number; h: number }
 export type Cam = { z: number; tx: number; ty: number }
 /** Fit a scene rect in the viewport without ever exposing the edge of the painted backdrop. */
-export const fit = (r: Rect, vw: number, vh: number, frame = false): Cam => {
-  let z = Math.min(vw / r.w, vh / r.h)
+/** Screen pixels kept free for the controls that float over the picture. */
+export type Pad = { t: number; r: number; b: number; l: number }
+const NOPAD: Pad = { t: 0, r: 0, b: 0, l: 0 }
+export const fit = (r: Rect, vw: number, vh: number, frame = false, p: Pad = NOPAD): Cam => {
+  const iw = Math.max(80, vw - p.l - p.r), ih = Math.max(80, vh - p.t - p.b)
+  let z = Math.min(iw / r.w, ih / r.h)
   if (!frame) z = Math.max(z, vw / 1600, vh / H)
-  let tx = vw / 2 - (r.x + r.w / 2) * z, ty = vh / 2 - (r.y + r.h / 2) * z
+  let tx = p.l + iw / 2 - (r.x + r.w / 2) * z, ty = p.t + ih / 2 - (r.y + r.h / 2) * z
   if (!frame) { tx = Math.min(260 * z, Math.max(vw - 1340 * z, tx)); ty = Math.min(0, Math.max(vh - H * z, ty)) }
   return { z, tx, ty }
 }
@@ -44,24 +52,26 @@ const Orn = memo(({ i, sel, name, tag, onDown, onKey, still }: { i: Item; sel: b
 })
 
 /** A friend's snowman, live. Drawn once per change of outfit, then only moved. */
-const Friend = memo(({ p, hue, away, n, dim }: { p: Pal; hue: string; away: string; n: number; dim?: boolean }) => {
-  const key = JSON.stringify({ ...p.man, x: 0, y: 0, s: 1 }), art = useMemo(() => man({ ...p.man, x: 0, y: 0, s: 1 }, { anim: true }), [key])
+const Friend = memo(({ p, hue, away, n, dim, z }: { p: Pal; hue: string; away: string; n: number; dim?: boolean; z: number }) => {
+  const mod = useThree(), L3 = useMemo(() => (mod ? new mod.Living() : null), [mod]); useEffect(() => () => L3?.free(), [L3])
   const L = useMemo(() => layers({ mode: 'man', man: p.man, items: p.pins } as Scene), [p.man, p.pins]), orn = (i: Item) => <Orn key={i.id} still i={i} sel={false} name="" onDown={() => undefined} onKey={() => undefined} />
-  return <div className={'pal' + (p.online ? '' : ' off') + (dim ? ' dim' : '')} data-pal={p.id}>{L.manBack.map(orn)}<div className="subject" role="img" aria-label={p.name} style={{ transform: `translate(${p.man.x * W}px,${p.man.y * H}px) scale(${p.man.s})` }}><Raw html={art} cls="squish" /></div>{L.manFront.map(orn)}<NameTag p={p} hue={hue} n={n} note={p.online ? '' : away} /></div>
+  return <div className={'pal' + (p.online ? '' : ' off') + (dim ? ' dim' : '')} data-pal={p.id} data-worn={[p.man.hat, p.man.outfit, p.man.scarf, p.man.off.length].join()}>{L.manBack.map(orn)}{L3 ? <Man3 m={p.man} L={L3} mod={mod!} z={z} fps={24} label={p.name} /> : mod === null ? <ManFlat m={p.man} label={p.name} /> : null}{L.manFront.map(orn)}<NameTag p={p} hue={hue} n={n} z={z} note={p.online ? '' : away} /></div>
 })
-const NameTag = ({ p, hue, n, note }: { p: Pal; hue: string; n: number; note?: string }) => { const [x, y, up] = nameAt(p.man, n); return <b className="nametag" dir="auto" style={{ transform: `translate(${x}px,${y - 24}px) translate(-50%,${up ? '-50%' : '0'})`, color: hue }}>{p.name}{note ? <small> {note}</small> : null}</b> }
+/** The card in the snow at someone's feet. Its words stay readable however far the camera is, and never leave the card. */
+const NameTag = ({ p, hue, n, note, z, me }: { p: Pal; hue: string; n: number; note?: string; z: number; me?: boolean }) => { const [x, y] = nameAt(p.man), f = Math.min(44, Math.max(29, 12.5 / z)); return <span className={'nametag' + (me ? ' me' : '') + (note ? ' away' : '')} style={{ transform: `translate(${x}px,${y}px) translate(-50%,-50%)`, fontSize: f, maxWidth: plateW(n), ['--hue' as string]: hue }}><b dir="auto">{p.name}</b>{note ? <small>{note}</small> : null}</span> }
 
+/** Item art for the layer list. */
 export type StageApi = { toScene: (x: number, y: number) => [number, number]; inside: (x: number, y: number) => boolean }
 type Props = {
   scene: Scene; focus: string; /** everyone in the room, me included, already on their spots */ crew?: { pals: Pal[]; me: string; hue: (id: string) => string; away: string }; sel: string | null; setSel: (id: string | null) => void
   onItem: (id: string, p: Partial<Item>, final: boolean) => void; onSubject?: (x: number, y: number) => void; onText?: (x: number, y: number) => void
-  onPart?: (part: string) => void; onSide?: (s: 'man' | 'tree') => void; onTreeMove?: (x: number, y: number) => void; part?: Adj | null; spinning?: boolean; onSpin?: (dx: number, phase: 'start' | 'move' | 'end') => void; onAdj?: (p: Adj, v: [number, number, number, number]) => void; onSize?: (k: number, start: boolean) => void; onKeyItem: (e: React.KeyboardEvent, id: string) => void; nameOf: (k: string) => string; tagOf?: (id: string) => string | undefined
-  api?: React.MutableRefObject<StageApi | null>; onPointer?: (x: number, y: number) => void; ledge?: number; children?: ReactNode; showSlots?: boolean; subjectLabel: string
+  onPart?: (part: string) => void; /** a piece (or a ball) was taken by hand */ onGrab?: (k: Adj | `ball${number}` | null) => void; ball?: number | null; onBall?: (i: number, k: number, start: boolean) => void; onSide?: (s: 'man' | 'tree') => void; onTreeMove?: (x: number, y: number) => void; part?: Adj | null; spinning?: boolean; onSpin?: (dx: number, phase: 'start' | 'move' | 'end') => void; onAdj?: (p: Adj, v: Nudge) => void; onSize?: (k: number, start: boolean) => void; onKeyItem: (e: React.KeyboardEvent, id: string) => void; nameOf: (k: string) => string; tagOf?: (id: string) => string | undefined
+  api?: React.MutableRefObject<StageApi | null>; onPointer?: (x: number, y: number) => void; ledge?: number; children?: ReactNode; showSlots?: boolean; subjectLabel: string; pad?: Pad
 }
 /** Which piece of the world each wardrobe tab looks at. */
 const TREE_FOCUS = new Set(['shape', 'orn', 'garland', 'lights', 'topper', 'stand', 'tprops'])
-export const focusRect = (s: Scene, focus: string): Rect & { frame?: boolean } => {
-  if (focus === 'crew') return { x: 0, y: 610, w: W, h: 1130 }
+export const focusRect = (s: Scene, focus: string, pals: Pal[] = []): Rect & { frame?: boolean } => {
+  if (focus === 'crew') return crewRect(s.tree, pals.length ? pals.map(p => p.man) : [s.man])
   if (focus === 'text' || focus === 'bg') return { x: -14, y: -14, w: W + 28, h: H + 28, frame: true }
   if (s.mode === 'both' && (focus === 'mood' || focus === 'props' || focus === 'tprops' || focus === 'both')) return { x: 10, y: 690, w: 1060, h: 990 }
   if (s.mode === 'tree' || (s.mode === 'both' && TREE_FOCUS.has(focus))) {
@@ -81,7 +91,7 @@ export const focusRect = (s: Scene, focus: string): Rect & { frame?: boolean } =
   return { x: x - b.w * k - 40, y: y - tall - 30, w: b.w * k * 2 + 80, h: tall + 130 }
 }
 
-type G = { mode: 'item' | 'grip' | 'subject' | 'tree' | 'text' | 'pinch' | 'pan' | 'part' | 'partgrip' | 'size'; id?: string; sx: number; sy: number; ox: number; oy: number; moved: boolean; os?: number; or?: number; d0?: number; a0?: number; adj?: [number, number, number, number]; unit?: number; tilt?: number; spin?: boolean }
+type G = { mode: 'item' | 'grip' | 'subject' | 'tree' | 'text' | 'pinch' | 'pan' | 'part' | 'partgrip' | 'ballgrip' | 'size'; id?: string; sx: number; sy: number; ox: number; oy: number; moved: boolean; os?: number; or?: number; d0?: number; a0?: number; adj?: Nudge; piece?: Adj; from?: [number, number]; ball?: number; what?: string | null; spin?: boolean }
 export const Stage = (p: Props) => {
   const { scene, focus, sel } = p
   const box = useRef<HTMLDivElement>(null), [vp, setVp] = useState<[number, number]>([0, 0]), [drag, setDrag] = useState<string | null>(null)
@@ -90,22 +100,28 @@ export const Stage = (p: Props) => {
     const el = box.current!, f = () => setVp([el.clientWidth, el.clientHeight])
     f(); const ro = new ResizeObserver(f); ro.observe(el); return () => ro.disconnect()
   }, [])
-  const r = focusRect(scene, focus), cam = fit(r, vp[0] || 1, vp[1] || 1, r.frame), C = useRef(cam); C.current = cam
+  const r = focusRect(scene, focus, p.crew?.pals); if (p.crew && focus !== 'crew' && !TREE_FOCUS.has(focus)) r.h += 90 * scene.man.s
+  const cam = fit(r, vp[0] || 1, vp[1] || 1, r.frame, r.frame ? undefined : p.pad), C = useRef(cam); C.current = cam
   const toScene = useCallback((x: number, y: number): [number, number] => { const b = box.current!.getBoundingClientRect(); return [(x - b.left - C.current.tx) / C.current.z, (y - b.top - C.current.ty) / C.current.z] }, [])
   if (p.api) p.api.current = { toScene, inside: (x, y) => { const b = box.current?.getBoundingClientRect(); return !!b && x > b.left && x < b.right && y > b.top && y < b.bottom - 6 } }
 
   const hasMan = scene.mode !== 'tree', hasTree = scene.mode !== 'man', manKey = hasMan ? JSON.stringify({ ...scene.man, x: 0, y: 0, s: 1 }) : '', treeKey = hasTree ? JSON.stringify({ ...scene.tree, x: 0, y: 0, s: 1 }) : ''
-  const manArt = useMemo(() => (hasMan ? man({ ...scene.man, x: 0, y: 0, s: 1 }, { anim: true }) : ''), [manKey]), treeArt = useMemo(() => (hasTree ? tree(scene.tree) : ''), [treeKey])
+  const mod = useThree(), L3 = useMemo(() => (mod && hasMan ? new mod.Living(() => bump(n => n + 1)) : null), [mod, hasMan]), [, bump] = useState(0), Fig = useRef(L3); Fig.current = L3; useEffect(() => () => L3?.free(), [L3])
+  if (L3) L3.set(scene.man)
+  const treeArt = useMemo(() => (hasTree ? tree(scene.tree) : ''), [treeKey])
   const sparkle = useMemo(() => (hasTree && !p.spinning ? twinkles(scene.tree) : ''), [hasTree, p.spinning, scene.tree.shape, scene.tree.lights, p.spinning ? 0 : scene.tree.a])
   const L = useMemo(() => layers(scene), [scene.items, scene.tree, scene.man, scene.mode])
-  // Squash only when the design changes, not while a piece is being dragged or resized
-  const squish = useMemo(() => JSON.stringify([scene.man.body, scene.man.hat, scene.man.outfit, scene.man.scarf, scene.man.glasses, scene.man.hold, scene.man.arms, scene.man.eyes, scene.man.mouth, scene.man.nose, scene.man.feet, scene.man.extra]), [manKey]), squishT = scene.tree.shape + scene.tree.garland + scene.tree.stand + scene.tree.topper + scene.tree.lights
+  const squishT = scene.tree.shape + scene.tree.garland + scene.tree.stand + scene.tree.topper + scene.tree.lights
   const [fonts, setFonts] = useState(0)
   useEffect(() => { const f = () => setFonts(n => n + 1); document.fonts.addEventListener('loadingdone', f); return () => document.fonts.removeEventListener('loadingdone', f) }, [])
   const block = useMemo(() => layout(scene.text, scene.bg), [scene.text, scene.bg, fonts])
   const B = useRef(block); B.current = block
   const cur0 = sel ? scene.items.find(i => i.id === sel) : undefined, cur1 = cur0 ? see(cur0, scene) : undefined, cur = cur1 && cur1.z >= 0 ? cur1 : undefined
-  const part = hasMan && !cur ? p.part ?? null : null, pf = part ? partFrame(scene.man, part, W, H) : null
+  const part = hasMan && !cur ? p.part ?? null : null, ball = hasMan && !cur && !part && p.ball !== null && p.ball !== undefined ? p.ball : null
+  /** Ring round the piece in hand, in scene pixels. Dashed and faint when it is round the back. */
+  const ringOf = (sc: Scene, k: Adj): { x: number; y: number; r: number; z: number } | null => { const m = sc.man; if (mod === null) { const f = partFrame(m, k, W, H); return { ...f, z: 1 } } const q = Fig.current?.rig && mod ? mod.pieceAt(Fig.current.rig, k, m.a) : null; return q && { x: m.x * W + q.x * m.s, y: m.y * H + q.y * m.s, r: Math.max(20 * m.s, q.r * m.s), z: q.z } }
+  const bf = ball === null ? null : ballRing(scene.man, ball), pf = part ? ringOf(scene, part) : bf ? { x: scene.man.x * W + bf.x * scene.man.s, y: scene.man.y * H + bf.y * scene.man.s, r: bf.r * scene.man.s * 0.94, z: 1 } : null
+  const local = (sc: Scene, x: number, y: number): [number, number] => [(x - sc.man.x * W) / sc.man.s, (y - sc.man.y * H) / sc.man.s]
 
   const capture = (e: React.PointerEvent) => { pts.current.set(e.pointerId, [e.clientX, e.clientY]); try { box.current!.setPointerCapture(e.pointerId) } catch { /* synthetic pointers */ } }
   const shown = (id?: string | null) => { const i = P.current.scene.items.find(q => q.id === id); return i && see(i, P.current.scene) }
@@ -114,7 +130,8 @@ export const Stage = (p: Props) => {
     if (!a || !b) return
     if (!it) {
       const q = P.current, d0 = Math.hypot(a[0] - b[0], a[1] - b[1]), a0 = Math.atan2(b[1] - a[1], b[0] - a[0])
-      if (q.part && q.onAdj) { const f = partFrame(q.scene.man, q.part, W, H); g.current = { mode: 'partgrip', id: undefined, sx: 1, sy: 0, ox: 0, oy: 0, moved: true, adj: f.a, d0, a0 } } else if (q.onSize) { q.onSize(1, true); g.current = { mode: 'size', sx: 0, sy: 0, ox: 0, oy: 0, moved: true, d0 } }
+      if (q.part && q.onAdj) g.current = { mode: 'partgrip', id: undefined, sx: 1, sy: 0, ox: 0, oy: 0, moved: true, adj: q.scene.man.adj[q.part] ?? [0, 0, 1, 0, 0], d0, a0 }
+      else if (q.ball !== null && q.ball !== undefined && q.onBall) { q.onBall(q.ball, 1, true); g.current = { mode: 'ballgrip', ball: q.ball, sx: 1, sy: 0, ox: 0, oy: 0, moved: true, d0 } } else if (q.onSize) { q.onSize(1, true); g.current = { mode: 'size', sx: 0, sy: 0, ox: 0, oy: 0, moved: true, d0 } }
       return
     }
     g.current = { mode: 'pinch', id: it.id, sx: 0, sy: 0, ox: it.x, oy: it.y, moved: true, os: it.s, or: it.r, d0: Math.hypot(a[0] - b[0], a[1] - b[1]), a0: Math.atan2(b[1] - a[1], b[0] - a[0]) }
@@ -130,7 +147,13 @@ export const Stage = (p: Props) => {
     if (e.button > 0) return
     const [x, y] = toScene(e.clientX, e.clientY), b = B.current, s = P.current.scene
     if (b && P.current.onText && focus === 'text' && x > b.x - 30 && x < b.x + b.w + 30 && y > b.y - 20 && y < b.y + b.h + 20) return down(e, { mode: 'text', sx: e.clientX, sy: e.clientY, ox: s.text.x, oy: s.text.y, moved: false })
-    if (P.current.part && P.current.onAdj && s.mode !== 'tree') { const f = partFrame(s.man, P.current.part, W, H); if (Math.hypot(x - f.x, y - f.y) < Math.max(f.r * 1.08, 26 / C.current.z)) return down(e, { mode: 'part', sx: e.clientX, sy: e.clientY, ox: 0, oy: 0, moved: false, adj: f.a, unit: f.unit, tilt: (f.tilt * Math.PI) / 180 }) }
+    if (s.mode !== 'tree' && P.current.onAdj && mod && Fig.current?.rig) {
+      const at = local(s, x, y), hit = mod.pick(Fig.current.rig, s.man, s.man.a, at[0], at[1]), hand = P.current.part, near = hand ? ringOf(s, hand) : null, grabbed = near && near.z > 0 && Math.hypot(x - near.x, y - near.y) < Math.max(near.r, 24 / C.current.z)
+      // the piece already in hand wins, then whatever is under the finger
+      const k = grabbed && (!hit || hit === 'head' || hit.startsWith('ball') || hit === hand || (hand === 'eyes' && hit.startsWith('eye'))) ? hand : hit && hit !== 'head' && !hit.startsWith('ball') ? (hit as Adj) : null
+      if (k) return down(e, { mode: 'part', piece: k, sx: e.clientX, sy: e.clientY, ox: 0, oy: 0, moved: false, adj: s.man.adj[k] ?? [0, 0, 1, 0, 0], from: at, what: hit })
+      if (hit) return down(e, { mode: 'subject', sx: e.clientX, sy: e.clientY, ox: s.man.x, oy: s.man.y, moved: false, what: hit, from: at })
+    }
     if (s.mode !== 'tree') { const mb = manBox(s.man), lx = (x - s.man.x * W) / s.man.s, ly = (y - s.man.y * H) / s.man.s; if (Math.abs(lx) < mb.w * 0.92 && ly < 30 && ly > mb.top - 60) return down(e, { mode: 'subject', sx: e.clientX, sy: e.clientY, ox: s.man.x, oy: s.man.y, moved: false }) }
     if (s.mode !== 'man' && (onTree(s.tree, x / W, y / H) || (Math.abs(x - s.tree.x * W) < 120 * s.tree.s && Math.abs(y - s.tree.y * H + 50) < 80))) return down(e, { mode: 'tree', sx: e.clientX, sy: e.clientY, ox: s.tree.x, oy: s.tree.y, moved: false })
     down(e, { mode: 'pan', sx: e.clientX, sy: e.clientY, ox: 0, oy: 0, moved: false })
@@ -143,7 +166,7 @@ export const Stage = (p: Props) => {
     const z = C.current.z, dx = e.clientX - q.sx, dy = e.clientY - q.sy
     if (!q.moved && Math.hypot(dx, dy) < (q.mode === 'subject' || q.mode === 'tree' ? 10 : 5)) return
     // an empty patch of snow, or a subject that cannot be moved, turns the scene like a wheel
-    if (q.mode === 'pan' || (q.mode === 'tree' && !P.current.onTreeMove) || (q.mode === 'subject' && !P.current.onSubject && !P.current.part)) { if (!P.current.onSpin) { q.moved = true; return } if (!q.moved) { q.moved = true; q.ox = e.clientX; P.current.onSpin(0, 'start') } P.current.onSpin(e.clientX - q.ox, 'move'); q.ox = e.clientX; q.spin = true; return }
+    if (q.mode === 'pan' || (q.mode === 'tree' && !P.current.onTreeMove) || (q.mode === 'subject' && !P.current.onSubject)) { if (!P.current.onSpin) { q.moved = true; return } if (!q.moved) { q.moved = true; q.ox = e.clientX; P.current.onSpin(0, 'start') } P.current.onSpin(e.clientX - q.ox, 'move'); q.ox = e.clientX; q.spin = true; return }
     q.moved = true
     if (q.mode === 'item') {
       setDrag(q.id!)
@@ -158,17 +181,17 @@ export const Stage = (p: Props) => {
     } else if (q.mode === 'pinch' && pts.current.size >= 2) {
       const [a, b] = [...pts.current.values()], rr = q.or! + ((Math.atan2(b[1] - a[1], b[0] - a[0]) - q.a0!) * 180) / Math.PI
       P.current.onItem(q.id!, { s: Math.min(3, Math.max(0.25, (q.os! * Math.hypot(a[0] - b[0], a[1] - b[1])) / Math.max(20, q.d0!))), r: ((rr + 540) % 360) - 180 }, false)
-    } else if (q.mode === 'part' && P.current.part) {
-      const u = z * q.unit!, X = dx / u, Y = dy / u, c = Math.cos(-q.tilt!), n = Math.sin(-q.tilt!), lim = (v: number) => Math.round(Math.min(90, Math.max(-90, v)) * 10) / 10
-      let ax = lim(q.adj![0] + X * c - Y * n), ay = lim(q.adj![1] + X * n + Y * c); if (Math.hypot(ax, ay) < 5) ax = ay = 0
-      P.current.onAdj?.(P.current.part, [ax, ay, q.adj![2], q.adj![3]])
+    } else if (q.mode === 'part' && q.piece) {
+      if (P.current.part !== q.piece && !q.spin) { P.current.onGrab?.(q.piece) }
+      const [x, y] = toScene(e.clientX, e.clientY), sc = P.current.scene; P.current.onAdj?.(q.piece, pull(q.piece, q.adj!, sc.man, sc.man.a, q.from!, local(sc, x, y)))
     } else if (q.mode === 'partgrip' && P.current.part) {
       let k: number, turn: number
       if (q.sx === 1) { if (pts.current.size < 2) return; const [a, b] = [...pts.current.values()]; k = Math.hypot(a[0] - b[0], a[1] - b[1]) / Math.max(20, q.d0!); turn = Math.atan2(b[1] - a[1], b[0] - a[0]) - q.a0! } else { const [x, y] = toScene(e.clientX, e.clientY); k = Math.hypot(x - q.ox, y - q.oy) / Math.max(10, q.d0!); turn = Math.atan2(y - q.oy, x - q.ox) - q.a0! }
       let r = ((q.adj![3] + (turn * 180) / Math.PI + 540) % 360) - 180; if (Math.abs(r) < 4) r = 0
-      P.current.onAdj?.(P.current.part, [q.adj![0], q.adj![1], Math.min(1.9, Math.max(0.5, q.adj![2] * k)), Math.round(r)])
+      P.current.onAdj?.(P.current.part, [q.adj![0], q.adj![1], Math.round(Math.min(3, Math.max(0.3, q.adj![2] * k)) * 100) / 100, Math.round(r), q.adj![4]])
+    } else if (q.mode === 'ballgrip') { let k: number; if (q.sx === 1) { if (pts.current.size < 2) return; const [a, b] = [...pts.current.values()]; k = Math.hypot(a[0] - b[0], a[1] - b[1]) / Math.max(20, q.d0!) } else { const [x, y] = toScene(e.clientX, e.clientY); k = Math.hypot(x - q.ox, y - q.oy) / Math.max(10, q.d0!) } P.current.onBall?.(q.ball!, k, false)
     } else if (q.mode === 'size' && pts.current.size >= 2) { const [a, b] = [...pts.current.values()]; P.current.onSize?.(Math.hypot(a[0] - b[0], a[1] - b[1]) / Math.max(20, q.d0!), false)
-    } else if (q.mode === 'subject') { if (P.current.part) return; let x = q.ox + dx / z / W; if (P.current.scene.mode === 'man' && Math.abs(x - 0.5) < 0.014) x = 0.5; P.current.onSubject?.(Math.min(0.86, Math.max(0.14, x)), Math.min(0.9, Math.max(0.6, q.oy + dy / z / H)))
+    } else if (q.mode === 'subject') { let x = q.ox + dx / z / W; if (P.current.scene.mode === 'man' && Math.abs(x - 0.5) < 0.014) x = 0.5; P.current.onSubject?.(Math.min(0.86, Math.max(0.14, x)), Math.min(0.9, Math.max(0.6, q.oy + dy / z / H)))
     } else if (q.mode === 'tree') { let x = q.ox + dx / z / W; if (P.current.scene.mode === 'tree' && Math.abs(x - 0.5) < 0.014) x = 0.5; P.current.onTreeMove?.(Math.min(0.86, Math.max(0.14, x)), Math.min(0.93, Math.max(0.62, q.oy + dy / z / H))) }
     else if (q.mode === 'text') P.current.onText?.(Math.min(1, Math.max(0, q.ox + dx / z / W)), Math.min(0.95, Math.max(0, q.oy + dy / z / H)))
   }
@@ -179,35 +202,44 @@ export const Stage = (p: Props) => {
     if (q.spin) return P.current.onSpin?.(0, 'end')
     if (q.id && q.moved) { const it = shown(q.id); if (it) P.current.onItem(q.id, { x: it.x, y: it.y, s: it.s, r: it.r }, true); if (q.mode === 'item') puff(e.clientX, e.clientY, 7) }
     if (!q.moved && q.mode === 'tree') { P.current.setSel(null); P.current.onSide?.('tree') }
-    if (!q.moved && (q.mode === 'pan' || q.mode === 'subject' || q.mode === 'part')) {
-      P.current.setSel(null)
-      if (q.mode !== 'pan' && P.current.onPart) {
-        // Tapping the snowman opens the matching drawer
-        const s = P.current.scene, mb = manBox(s.man), [x, y] = toScene(e.clientX, e.clientY), lx = (x - s.man.x * W) / s.man.s, ly = (y - s.man.y * H) / s.man.s, hd = ly - mb.headY
-        const part = depthOf(s.man.a) < 0.2 && ly < mb.neckY ? 'hat' : Math.abs(lx) > mb.headR * 1.25 && ly < mb.neckY * 0.35 && ly > mb.headY - 80 ? (lx < 0 ? 'hold' : 'arms') : hd < -mb.headR * 0.45 ? 'hat' : hd < mb.headR * 0.12 ? 'eyes' : hd < mb.headR * 0.3 && lx > 0 ? 'nose' : hd < mb.headR * 0.72 ? 'mouth' : ly < mb.neckY + 70 ? 'scarf' : ly < mb.baseY ? 'outfit' : ly > -70 ? 'feet' : 'body'
-        P.current.onSide?.('man'); puff(e.clientX, e.clientY, 10); P.current.onPart(part)
-      }
+    if (!q.moved && q.mode === 'part' && q.piece) { P.current.setSel(null); P.current.onSide?.('man'); puff(e.clientX, e.clientY, 8); return P.current.onGrab?.(q.piece) }
+    if (!q.moved && (q.mode === 'pan' || q.mode === 'subject')) {
+      P.current.setSel(null); if (q.mode === 'pan') return
+      const s = P.current.scene, hand = P.current.part, k = q.what ?? ''; P.current.onSide?.('man'); puff(e.clientX, e.clientY, 10); Fig.current?.hop()
+      // With a face piece in hand, tapping the head sends it there, whichever side we are looking at
+      if (k === 'head' && hand && FACE.has(hand) && P.current.onAdj) return P.current.onAdj(hand, putAt(hand, s.man.adj[hand] ?? [0, 0, 1, 0, 0], s.man, s.man.a, q.from!))
+      if (k.startsWith('ball') && P.current.onGrab) return P.current.onGrab(k as `ball${number}`)
+      P.current.onPart?.(k === 'head' ? 'eyes' : 'body')
     }
   }
   const crewN = p.crew?.pals.length ?? 0, mine = !!p.crew && focus !== 'crew' && !TREE_FOCUS.has(focus)
   const busy = drag !== null || g.current?.moved
-  const gs = cur ? Math.max(cur.s * base(cur.k) * 92, cur.s * base(cur.k) * 50 + 34 / cam.z) : 0, ga = cur ? ((cur.r + 45) * Math.PI) / 180 : 0
+  const gs = cur ? Math.max(cur.s * base(cur.k) * 92, cur.s * base(cur.k) * 50 + 34 / cam.z) : 0, hold = useRef<number | null>(null)
   const orn = (still: boolean) => (i: Item) => <Orn still={still} key={i.id} i={i} sel={i.id === sel} name={p.nameOf(i.k)} tag={p.tagOf?.(i.id)} onDown={onItemDown} onKey={onKeyItem} />
-  const partGrip = (e: React.PointerEvent) => { const [x, y] = toScene(e.clientX, e.clientY); down(e, { mode: 'partgrip', sx: 0, sy: 0, ox: pf!.x, oy: pf!.y, moved: true, adj: pf!.a, d0: Math.hypot(x - pf!.x, y - pf!.y), a0: Math.atan2(y - pf!.y, x - pf!.x) }) }
-  const pg = pf ? Math.max(pf.r * 1.08, 30 / cam.z) : 0
+  const partGrip = (e: React.PointerEvent) => { const [x, y] = toScene(e.clientX, e.clientY); if (!part) p.onBall?.(ball!, 1, true); down(e, { mode: part ? 'partgrip' : 'ballgrip', sx: 0, sy: 0, ox: pf!.x, oy: pf!.y, moved: true, adj: part ? scene.man.adj[part] ?? [0, 0, 1, 0, 0] : undefined, ball: ball ?? undefined, d0: Math.hypot(x - pf!.x, y - pf!.y), a0: Math.atan2(y - pf!.y, x - pf!.x) }) }
+  const pg = pf ? Math.max(pf.r * 1.12, 24 / cam.z) : 0
+  /** The turn-and-size handle goes to the first corner that is on screen and clear of the wheel and the buttons. */
+  const corner = (x: number, y: number, r: number, turn: number) => {
+    if (busy && hold.current !== null) return hold.current + turn
+    const rtl = document.documentElement.dir === 'rtl', [vw, vh] = vp, bad = (a: number) => { const X = (x + Math.cos(a) * r) * cam.z + cam.tx, Y = (y + Math.sin(a) * r) * cam.z + cam.ty, side = rtl ? vw - X : X, other = rtl ? X : vw - X; return Math.max(0, 26 - X, X - vw + 26, 26 - Y, Y - vh + 30) * 3 + (side < 80 && Y > vh - 250 ? 60 : 0) + (other < 50 && Y > vh * 0.3 ? 40 : 0) + (Y > vh - 88 && Math.abs(X - vw / 2) < 128 ? 80 : 0) }
+    const a = [45, -45, 135, -135, 0, -90, 180, 90].map(d => ((d + (turn * 180) / Math.PI) * Math.PI) / 180), best = a.reduce((m, q) => (bad(q) < bad(m) - 0.5 ? q : m), a[0]); hold.current = best - turn; return best
+  }
+  const ga = cur ? corner(cur.x * W, cur.y * H, gs, (cur.r * Math.PI) / 180) : 0, pa = pf ? corner(pf.x, pf.y, pg * 1.047, 0) : 0
   return (
     <div className={'stage' + (r.frame ? ' framed' : '')} ref={box} onPointerDown={bgDown} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
       <div className="clip"><div className={'world' + (busy ? ' busy' : '')} style={{ width: W, height: H, transform: `translate(${cam.tx}px,${cam.ty}px) scale(${cam.z})` }}>
         <img className="bg" key={scene.bg} src={asset(`bg/${scene.bg}.webp`)} alt="" draggable={false} />
+        {L.behind.map(orn(false))}
         {L.treeBack.map(orn(true))}
         {hasTree ? <div className="subject" role="img" aria-label={p.nameOf('classic')} style={{ transform: `translate(${scene.tree.x * W}px,${scene.tree.y * H}px) scale(${scene.tree.s})` }}><Raw html={treeArt} cls="squish" key={squishT} /><Raw html={sparkle} /></div> : null}
         {L.treeFront.map(orn(false))}
-        {p.crew?.pals.filter(q => q.id !== p.crew!.me && q.man.y <= scene.man.y).map(q => <Friend key={q.id} p={q} n={crewN} hue={p.crew!.hue(q.id)} away={p.crew!.away} />)}
+        {p.crew?.pals.filter(q => q.id !== p.crew!.me && q.man.y <= scene.man.y).map(q => <Friend key={q.id} p={q} z={cam.z} n={crewN} hue={p.crew!.hue(q.id)} away={p.crew!.away} />)}
         {L.manBack.map(orn(true))}
-        {hasMan ? <div className="subject" role="img" aria-label={p.subjectLabel} style={{ transform: `translate(${scene.man.x * W}px,${scene.man.y * H}px) scale(${scene.man.s})` }}><Raw html={manArt} cls="squish" key={squish} /></div> : null}
+        {p.crew ? <svg className="txt mering" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true"><ellipse cx={scene.man.x * W} cy={scene.man.y * H - 6} rx={250 * scene.man.s} ry={62 * scene.man.s} style={{ stroke: p.crew.hue(p.crew.me), fill: p.crew.hue(p.crew.me) }} /></svg> : null}
+        {!hasMan ? null : L3 ? <Man3 m={scene.man} L={L3} mod={mod!} z={cam.z} label={p.subjectLabel} /> : mod === null ? <ManFlat m={scene.man} label={p.subjectLabel} /> : null}
         {L.manFront.map(orn(false))}
-        {p.crew ? p.crew.pals.filter(q => q.id === p.crew!.me).map(q => <NameTag key={q.id} p={q} n={crewN} hue={p.crew!.hue(q.id)} />) : null}
-        {p.crew?.pals.filter(q => q.id !== p.crew!.me && q.man.y > scene.man.y).map(q => <Friend key={q.id} p={q} n={crewN} dim={mine} hue={p.crew!.hue(q.id)} away={p.crew!.away} />)}
+        {p.crew ? p.crew.pals.filter(q => q.id === p.crew!.me).map(q => <NameTag key={q.id} me p={q} n={crewN} z={cam.z} hue={p.crew!.hue(q.id)} />) : null}
+        {p.crew?.pals.filter(q => q.id !== p.crew!.me && q.man.y > scene.man.y).map(q => <Friend key={q.id} p={q} z={cam.z} n={crewN} dim={mine} hue={p.crew!.hue(q.id)} away={p.crew!.away} />)}
         {p.showSlots && drag ? <svg className="txt" viewBox={`0 0 ${W} ${H}`} width={W} height={H}>{slotPts(scene.tree).map(([x, y], i) => <circle key={i} className="slot" cx={x * W} cy={y * H} r="13" />)}</svg> : null}
         {L.free.map(orn(false))}
         {block && r.frame ? <div className={focus === 'text' && p.onText ? 'grab' : ''}><TextLayer lines={block.lines} z={cam.z} /></div> : null}
@@ -215,7 +247,7 @@ export const Stage = (p: Props) => {
         {r.frame ? <div className="mask" /> : null}
         {focus === 'text' ? <div className="safe" style={{ top: SAFE.top, bottom: SAFE.bottom }} /> : null}
         {cur && !r.frame ? <button className="grip" aria-hidden="true" tabIndex={-1} onPointerDown={grip} style={{ transform: `translate(${cur.x * W + Math.cos(ga) * gs}px,${cur.y * H + Math.sin(ga) * gs}px) scale(${1 / cam.z})` }}><svg viewBox="0 0 24 24" className="ico"><path d="M19 12a7 7 0 1 1-2.200-5.100M19.500 4v4.500H15" /></svg></button> : null}
-        {pf && !r.frame && p.onAdj ? <><svg className="txt" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true"><circle className="ring" cx={pf.x} cy={pf.y} r={pg} strokeWidth={2.4 / cam.z} strokeDasharray={`${7 / cam.z} ${7 / cam.z}`} /></svg><button className="grip" aria-hidden="true" tabIndex={-1} onPointerDown={partGrip} style={{ transform: `translate(${pf.x + pg * 0.74}px,${pf.y + pg * 0.74}px) scale(${1 / cam.z})` }}><svg viewBox="0 0 24 24" className="ico"><path d="M19 12a7 7 0 1 1-2.200-5.100M19.500 4v4.500H15" /></svg></button></> : null}
+        {pf && !r.frame && p.onAdj ? <><svg className="txt" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true"><circle className={'ring' + (pf.z < 0 ? ' behind' : '')} cx={pf.x} cy={pf.y} r={pg} strokeWidth={2.4 / cam.z} strokeDasharray={`${7 / cam.z} ${7 / cam.z}`} /></svg><button className="grip" aria-hidden="true" tabIndex={-1} onPointerDown={partGrip} style={{ transform: `translate(${pf.x + Math.cos(pa) * pg * 1.047}px,${pf.y + Math.sin(pa) * pg * 1.047}px) scale(${1 / cam.z})` }}><svg viewBox="0 0 24 24" className="ico"><path d="M19 12a7 7 0 1 1-2.200-5.100M19.500 4v4.500H15" /></svg></button></> : null}
         {p.children}
       </div></div>
       <Snow amount={scene.bg === 'room' ? 'none' : (scene.snow as 'light')} ledge={p.ledge ?? 0} />

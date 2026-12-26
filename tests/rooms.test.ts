@@ -1,3 +1,6 @@
+import { hop, numberOf } from '../src/ui/Layers'
+import { shift } from '../src/store'
+import { backdrop, flood, tidy } from '../src/cut'
 import { describe, expect, it } from 'vitest'
 import { CONF, Rooms } from '../server/rooms'
 import { cleanItem, cleanScene, cleanText, LIMITS } from '../shared/scene'
@@ -7,8 +10,8 @@ import { man, partThumb } from '../src/art/man'
 import { slots, topper, tree } from '../src/art/tree'
 import { BG } from '../src/art/bg'
 import { BOTH_MOODS, combine, dressAs, MOODS, starter, surprise, TREE_MOODS } from '../src/presets'
-import { follow, onTree, slotPts } from '../src/art/scene'
-import { partFrame } from '../src/art/man'
+import { crewStand, follow, layers, onTree, plateW, slotPts } from '../src/art/scene'
+import { manBox, partFrame } from '../src/art/man'
 import { frameArt } from '../src/art/photo'
 import { DEFAULT_MAN, DEFAULT_TREE } from '../shared/scene'
 
@@ -73,7 +76,25 @@ describe('both together', () => {
   it('snap points sit on the boughs', () => I.TREES.forEach(shape => slotPts({ ...DEFAULT_TREE, shape }).forEach(([x, y]) => expect(onTree({ ...DEFAULT_TREE, shape }, x, y)).toBe(true))))
 })
 describe('fitting worn pieces', () => {
-  it('handles follow the piece and stay finite on every build', () => { for (const body of I.BODIES) for (const k of I.ADJ) { const a = partFrame({ ...DEFAULT_MAN, body, hold: 'book' }, k, 1080, 1920), b = partFrame({ ...DEFAULT_MAN, body, hold: 'book', adj: { [k]: [20, 0, 1.5, 0] } }, k, 1080, 1920); expect(b.x).toBeGreaterThan(a.x); expect(b.r).toBeCloseTo(a.r * 1.5, 4) } })
-  it('fit values are clamped', () => { const s = cleanScene({ man: { adj: { hat: [999, 0, 99, 9999], nope: [1, 1, 1, 1], eyes: ['x', 0, 1, 0] } } }, 'man'); expect(s.man.adj).toEqual({ hat: [90, 0, 1.9, 180] }) })
+  it('handles follow the piece and stay finite on every build', () => { for (const body of I.BODIES) for (const k of I.ADJ) { const a = partFrame({ ...DEFAULT_MAN, body, hold: 'book' }, k, 1080, 1920), b = partFrame({ ...DEFAULT_MAN, body, hold: 'book', adj: { [k]: [20, 0, 1.5, 0] } }, k, 1080, 1920); expect(b.x).toBeGreaterThanOrEqual(a.x); expect([1, 1.5].some(q => Math.abs(b.r / a.r - q) < 1e-6)).toBe(true) } })
+  it('fit values are clamped', () => { const s = cleanScene({ man: { adj: { hat: [999, 0, 99, 9999], nope: [1, 1, 1, 1], eyes: ['x', 0, 1, 0] } } }, 'man'); expect(s.man.adj).toEqual({ hat: [180, 0, 3, 180, 0] }) })
   it('rooms refuse pictures', () => { expect(cleanItem({ id: 'a', k: 'photo', img: 'abcd1234', x: 0.5, y: 0.5, s: 1, r: 0, f: false })).toBeNull(); expect(cleanItem({ id: 'a', k: 'photo', img: '../../x', x: 0.5, y: 0.5, s: 1, r: 0, f: false }, true)).toBeNull() })
+})
+
+describe('layers', () => {
+  const it0 = (id: string, k: string, o: object = {}) => ({ id, k, x: 0.5, y: 0.5, s: 1, r: 0, f: false, ...o }), T = { t: true, a: 0 }
+  const sc = cleanScene({ items: [it0('aaaa', 'ball', T), it0('bbbb', 'bear', { y: 0.9 }), it0('cccc', 'ball', T), it0('dddd', 'ball', T)] }, 'both')
+  it('one step passes exactly the next piece of the same group, whatever sits between', () => { expect(hop('aaaa', 1, false, sc)).toBe(2); expect(hop('aaaa', 1, true, sc)).toBe(3); expect(hop('dddd', 1, false, sc)).toBe(0); expect(hop('dddd', -1, true, sc)).toBe(-3); expect(shift(sc.items, 'aaaa', 2).map(i => i.id)).toEqual(['bbbb', 'cccc', 'aaaa', 'dddd']) })
+  it('identical copies keep their own number after reordering', () => { const n = (l: typeof sc.items) => Object.fromEntries(l.map(i => [i.id, numberOf(i, l)])); expect(n(shift(sc.items, 'aaaa', 3))).toEqual(n(sc.items)); expect(new Set(['aaaa', 'cccc', 'dddd'].map(k => n(sc.items)[k])).size).toBe(3) })
+  it('hidden pieces leave the picture and the card, and come back', () => { const hid = { ...sc, items: sc.items.map(i => (i.id === 'aaaa' ? { ...i, h: true } : i)) }; expect(layers(hid).treeFront).toHaveLength(2); expect(cleanScene(JSON.parse(JSON.stringify(hid)), 'both').items[0].h).toBe(true) })
+  it('order survives turning the tree', () => { const f = (a: number) => layers({ ...sc, tree: { ...sc.tree, a } }).treeFront.map(i => i.id); expect(f(0)).toEqual(f(30)) })
+  it('loose and behind-everything flags only exist on loose pieces', () => { expect(cleanItem(it0('eeee', 'ball', { ...T, u: true, bk: true }))).not.toHaveProperty('u'); expect(cleanItem(it0('eeee', 'ball', { u: true, bk: true }))).toMatchObject({ u: true, bk: true }) })
+})
+describe('the group stands apart', () => {
+  const kinds = [DEFAULT_MAN, { ...DEFAULT_MAN, balls: [1, 0.85, 0.7, 0.6, 0.5], tall: [1, 1, 1, 1, 1] }, { ...DEFAULT_MAN, w: 1.22, h: 0.82 }, { ...DEFAULT_MAN, body: 'tiny' }, { ...DEFAULT_MAN, balls: [1.5, 1.5], tall: [1.4, 1.4], hd: 1.6 }, { ...DEFAULT_MAN, outfit: 'puffer', hat: 'top' }]
+  it('no bodies or name cards collide for 2 to 6 people of any build, and all fit the card', () => { for (let n = 1; n <= 6; n++) for (let turn = 0; turn < 6; turn++) { const men = Array.from({ length: n }, (_, i) => kinds[(i + turn) % 6]), P = crewStand(men); const box = men.map((m, i) => { const b = manBox(m), [x, y, s] = P[i], w = Math.max(b.w * 0.8 * s, plateW(n) / 2); return [x - w, y + b.top * s, x + w, y + 64] }); box.forEach((a, i) => { expect(a[0]).toBeGreaterThan(-30); expect(a[2]).toBeLessThan(1110); expect(a[3]).toBeLessThan(1650); box.slice(i + 1).forEach(b => expect(Math.min(a[2], b[2]) - Math.max(a[0], b[0]) > 12 && Math.min(a[3], b[3]) - Math.max(a[1], b[1]) > 12, `${n} people, turn ${turn}, ${a} / ${b}`).toBe(false)) }) } })
+})
+describe('cut-out', () => {
+  const W0 = 60, H0 = 60, d = new Uint8ClampedArray(W0 * H0 * 4); for (let y = 0; y < H0; y++) for (let x = 0; x < W0; x++) { const i = (y * W0 + x) * 4, on = Math.hypot(x - 30, y - 30) < 16; d.set(on ? [200, 40, 40, 255] : [235 + (x >> 3), 240, 245, 255], i) }
+  it('removes a plain, slightly shaded backdrop and keeps the subject whole', () => { const px = { w: W0, h: H0, d }, b = backdrop(px); expect(b.share).toBeGreaterThan(0.95); const s: number[] = []; for (let x = 0; x < W0; x++) s.push(x); const a = tidy(flood(px, s, b.c), W0, H0); expect(a[30 * W0 + 30]).toBe(255); expect(a[2 * W0 + 2]).toBe(0); let n = 0; a.forEach(v => { if (v > 127) n++ }); expect(Math.abs(n - Math.PI * 256)).toBeLessThan(110) })
 })

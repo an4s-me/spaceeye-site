@@ -15,7 +15,7 @@ export const EXTRAS = ['none', 'bag', 'medal', 'lights', 'apron', 'chain'] as co
 export const OUTFITS = ['none', 'hoodie', 'puffer', 'varsity', 'denim', 'sweater', 'jersey', 'overalls', 'suit', 'bisht'] as const
 export const FEET = ['none', 'sneaker', 'boots', 'clogs', 'skates'] as const
 /** Worn pieces that can be dragged, resized and turned on the snowman. */
-export const ADJ = ['eyes', 'mouth', 'nose', 'hat', 'glasses', 'hold'] as const
+export const ADJ = ['eyes', 'eyeL', 'eyeR', 'mouth', 'nose', 'cheeks', 'glasses', 'hat', 'ears', 'scarf', 'armL', 'armR', 'hold', 'buttons', 'extra', 'feet'] as const
 export type Adj = (typeof ADJ)[number]
 
 export const TREES = ['classic', 'plump', 'slim', 'whimsy'] as const

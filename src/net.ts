@@ -3,7 +3,7 @@ import type { Socket } from 'socket.io-client'
 import { DEFAULT_TEXT, type Item, type Man, type Scene } from '../shared/scene'
 import type { Ack, Entry, Op, RoomItem, RoomState } from '../shared/protocol'
 import { ls, shift, type Ctl } from './store'
-import { crewSpots, followMan, pinsIn, pinsOut, standAt, type Pal } from './art/scene'
+import { crewStand, followMan, pinsIn, pinsOut, standAt, type Pal } from './art/scene'
 import { newId } from './presets'
 
 export const ROOMS_URL: string = import.meta.env.VITE_ROOMS_URL || ''
@@ -58,6 +58,7 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
     s.on('members', (m: { hostId: string; members: RoomState['members']; left?: string }) => {
       const p = St.current; if (!p) return
       m.members.forEach(x => { if (x.id !== You.current && !p.members.some(y => y.id === x.id)) Say.current('joined', x.name) })
+      m.members.forEach(x => { const o = p.members.find(y => y.id === x.id); if (o && x.id !== You.current && o.online !== x.online) Say.current(x.online ? 'cameBack' : 'dropped', x.name) })
       if (m.left) Say.current('left', m.left)
       if (m.hostId === You.current && p.hostId !== You.current) Say.current('hostNow')
       put(s2 => ({ ...s2, hostId: m.hostId, members: m.members })); setCursors(c => Object.fromEntries(Object.entries(c).filter(([k]) => m.members.some(x => x.id === k && x.online))))
@@ -136,7 +137,7 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
   // Everyone stands in the same scene. `pals` are the snowmen on their spots; `scene` is that place seen from my seat, with my own snowman and pins in hand.
   const view = useMemo(() => {
     if (!state) return null
-    const spots = crewSpots(state.members.length), items = state.items.map(i => (ovr[i.id] ? { ...i, ...ovr[i.id] } : i))
+    const spots = crewStand(state.members.map(m => m.man)), items = state.items.map(i => (ovr[i.id] ? { ...i, ...ovr[i.id] } : i))
     const pals: Pal[] = state.members.map((m, n) => { const man = standAt(m.man, spots[n] ?? spots[0]); return { id: m.id, name: m.name, online: m.online, man, pins: pinsOut(items.filter(i => i.m && i.by === m.id), man) } })
     const me = pals.find(p => p.id === you) ?? pals[0]
     const scene: Scene = { v: 1, mode: 'both', bg: state.bg, snow: 'light', credit: true, man: me.man, tree: state.tree, text: DEFAULT_TEXT, items: [...items.filter(i => !i.m), ...me.pins] }
@@ -167,10 +168,10 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
     move: (id, p, final) => {
       if (!live) return; const it = scene.items.find(i => i.id === id); if (!it) return
       start.current[id] ??= keep(it)
-      const n = keep({ ...it, ...p }), q: Partial<Item> = { x: n.x, y: n.y, s: n.s, r: n.r, f: n.f, t: !!n.t, m: !!n.m, ...(n.a === undefined ? {} : { a: n.a }), ...(n.c ? { c: n.c } : {}) }
+      const n = keep({ ...it, ...p }), q: Partial<Item> = { x: n.x, y: n.y, s: n.s, r: n.r, f: n.f, t: !!n.t, m: !!n.m, h: !!n.h, u: !!n.u, bk: !!n.bk, ...(n.a === undefined ? {} : { a: n.a }), ...(n.c ? { c: n.c } : {}) }
       const t = Date.now()
       if (final || t - lastSend.current > 110) { lastSend.current = t; rawSet(id, q) } else setOvr(o => ({ ...o, [id]: { ...o[id], ...q } }))
-      if (final) { const a = start.current[id]; delete start.current[id]; pushUndo(() => rawSet(id, { x: a.x, y: a.y, s: a.s, r: a.r, f: a.f, t: !!a.t, m: !!a.m, ...(a.a === undefined ? {} : { a: a.a }), ...(a.c ? { c: a.c } : {}) })) }
+      if (final) { const a = start.current[id]; delete start.current[id]; pushUndo(() => rawSet(id, { x: a.x, y: a.y, s: a.s, r: a.r, f: a.f, t: !!a.t, m: !!a.m, h: !!a.h, u: !!a.u, bk: !!a.bk, ...(a.a === undefined ? {} : { a: a.a }), ...(a.c ? { c: a.c } : {}) })) }
     },
     remove: id => { if (!live) return; const i = scene.items.find(x => x.id === id); if (!i) return; const k = keep(i); rawDel(id); pushUndo(() => { const { id: _, ...r } = k as RoomItem; rawAdd({ id: newId(), k: r.k, x: r.x, y: r.y, s: r.s, r: r.r, f: r.f, ...(r.t ? { t: true, a: r.a } : r.m ? { m: true, a: r.a } : {}), ...(r.c ? { c: r.c } : {}) }) }) },
     order: (id, d) => { if (!live) return; put(s => ({ ...s, items: shift(s.items, id, d) as RoomItem[] })); send({ id: newId(), t: 'order', item: id, d }, a => bump(a, s => s)) },

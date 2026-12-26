@@ -1,3 +1,5 @@
+import { three } from './three/load'
+void three()
 import { createRoot } from 'react-dom/client'
 import '@fontsource/marhey/arabic-500.css'
 import '@fontsource/marhey/arabic-700.css'

@@ -84,6 +84,7 @@ export class Rooms {
     const o = JSON.parse(Buffer.from(b, 'base64url').toString()) as Omit<Room, 'seats' | 'touched' | 'sealed'> & { seats: (Member & { key: string })[] }, t = this.now()
     const live = this.find(o.code); if (live) return live
     if (t - o.born > this.conf.maxMs || this.rooms.size >= this.conf.maxRooms) return no('room_not_found')
+    const dy = ROOM_TREE.y - o.tree.y; if (dy) { o.tree = { ...o.tree, ...ROOM_TREE }; o.items = o.items.map(i => (i.t ? { ...i, y: i.y + dy } : i)) }
     const r: Room = { ...o, touched: t, sealed: t, seats: o.seats.map(s => ({ ...s, key: Buffer.from(s.key, 'base64url'), online: false, sid: null, offAt: t, seen: new Map() })) }
     this.rooms.set(r.code, r); return r
   }
@@ -124,7 +125,7 @@ export class Rooms {
         return { ack: { ok: true, rev: ++r.rev, item }, ev: { t: 'set', item, rev: r.rev } }
       }
       case 'del': if (idx < 0) return { ack: { ok: true, rev: r.rev } }; if (r.items[idx].m && r.items[idx].by !== s.id) return { ack: no('bad') }; r.items.splice(idx, 1); return { ack: { ok: true, rev: ++r.rev }, ev: { t: 'del', id: o.item, rev: r.rev } }
-      case 'order': { const j = idx + (o.d === 1 ? 1 : -1); if (idx < 0 || j < 0 || j >= r.items.length) return { ack: { ok: true, rev: r.rev } }; [r.items[idx], r.items[j]] = [r.items[j], r.items[idx]]; return { ack: { ok: true, rev: ++r.rev }, ev: { t: 'order', ids: r.items.map(i => i.id), rev: r.rev } } }
+      case 'order': { const d = Number.isInteger(o.d) ? Math.max(-200, Math.min(200, o.d)) : 0, j = Math.max(0, Math.min(r.items.length - 1, idx + d)); if (idx < 0 || j === idx) return { ack: { ok: true, rev: r.rev } }; const [mv] = r.items.splice(idx, 1); r.items.splice(j, 0, mv); return { ack: { ok: true, rev: ++r.rev }, ev: { t: 'order', ids: r.items.map(i => i.id), rev: r.rev } } }
       case 'tree': r.tree = { ...cleanTree({ ...r.tree, ...(o.p && typeof o.p === 'object' ? o.p : {}) }, r.tree), ...ROOM_TREE, a: 0 }; return { ack: { ok: true, rev: ++r.rev }, ev: { t: 'tree', tree: r.tree, rev: r.rev } }
       default: return { ack: no('bad') }
     }
