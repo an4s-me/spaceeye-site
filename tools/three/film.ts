@@ -7,10 +7,12 @@ import { paintTree } from '../../src/export'
 import { loadKit, World } from '../../src/war/world'
 /** A scripted round, one frame at a time, for looking at the pictures. Only the filming tool moves these snowmen; the game itself has none. */
 const w = window as unknown as Record<string, unknown>; let now = 1000; performance.now = () => now
+// the same dice every time, so two versions can be laid side by side
+let dice = 11; Math.random = () => { dice = (dice * 48271) % 2147483647; return dice / 2147483647 }
 const HUES = ['#E5484D', '#2F9BFF', '#35B36A', '#F2A33A', '#9B6BEB', '#F06CA8']
 w.film = async (W: number, H: number, n: number, tier: 0 | 1 | 2, stroll = false) => {
   const cv = document.createElement('canvas'); document.body.style.margin = '0'; document.body.append(cv); const men = MOODS.map(m => m.make().man), looks = Array.from({ length: n }, (_, i) => ({ id: 'p' + i, name: 'P' + i, man: { ...DEFAULT_MAN, ...men[(i * 3 + 1) % men.length], a: 0 }, pins: [] })), hue = (id: string) => HUES[+id.slice(1)]
-  let sd = 7; const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647 }; const m = new War(stroll ? 'stroll' : 'film', looks, rnd, stroll), sc = TREE_MOODS[0].make(), tree = { ...sc.tree, a: 0 }, art = await paintTree(sceneLayers({ ...sc, snow: 'none', credit: false, text: DEFAULT_TEXT, mode: 'tree', tree }), tree), kit = await loadKit(false)
+  let sd = 7; const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647 }; const m = new War(stroll ? 'stroll' : 'film', looks, rnd, stroll), sc = TREE_MOODS[0].make(), tree = { ...sc.tree, a: 0 }, art = await paintTree(sceneLayers({ ...sc, snow: 'none', credit: false, text: DEFAULT_TEXT, mode: 'tree', tree }), tree), kit = await loadKit(tier === 0)
   const world = new World(cv, m.info(), 'p0', hue, kit, art, () => 30, () => undefined, false, tier); world.size(W, H); looks.forEach(l => (m as unknown as { here?: (id: string) => void }).here?.(l.id)); w.__film = { world, m }
   let t = 0, acc = 0, seq = 1; const goals = new Map<string, { x: number; y: number }>()
   if (w.END) setTimeout(() => undefined, 0)

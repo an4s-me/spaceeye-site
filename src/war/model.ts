@@ -8,7 +8,7 @@ import { lathe, loft, mold, noise, smooth, V, type P3 } from '../three/kit'
  */
 export const SNOW = '#F2F6FF', WOOD = '#6A3E2A', WOOD2 = '#8A5438', PALE = '#E7BC8C', IRON = '#1D4A48', ICE = '#BFE6FA', BRASS = '#E0A544'
 /** What a vertex is made of. It travels in the colour's fourth byte. */
-export const K = { plain: 0, snow: 50, brick: 102, pic: 140, ember: 200, glow: 255 } as const
+export const K = { plain: 0, snow: 50, gloss: 62, cloth: 82, brick: 102, pic: 140, ember: 200, glow: 255 } as const
 /** Picture sheet, in pixels of 1024. Plain pieces read one white dot of it. */
 export type Pic = [x: number, y: number, w: number, h: number]
 export const WHITE: Pic = [1012, 1012, 0, 0]
@@ -18,6 +18,8 @@ export const CELL = { x0: -700, z0: -760, w: 1200, h: 800, n: 4 }
 export const cellOf = (x: number, z: number) => Math.max(0, Math.min(CELL.n - 1, Math.floor((x - CELL.x0) / CELL.w))) + CELL.n * Math.max(0, Math.floor((z - CELL.z0) / CELL.h))
 
 const C = new T.Color(), C2 = new T.Color(), M = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler()
+/** Brass, iron, glazed domes and ice take a highlight; everything else is matt. */
+const GLOSSY = new Set([BRASS, IRON, ICE, '#2D8C93', '#9AD2F0', '#C9D3DC', '#F4F7FA'])
 export class Pile {
   cells = new Map<number, Part[]>()
   /** where everything put from now on stands: lets a house be modelled around its own feet */
@@ -26,7 +28,7 @@ export class Pile {
   from(x: number, y: number, z: number, ry = 0, s = 1) { this.at.compose(V(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(0, ry, 0)), V(s, s, s)); this.ax = x; this.az = z; return this }
   put(g: T.BufferGeometry, c: string, x = 0, y = 0, z = 0, o: Opt = {}) {
     const s = o.s ?? 1; M.compose(V(x, y, z), Q.setFromEuler(E.set(o.rx ?? 0, o.ry ?? 0, o.rz ?? 0)), typeof s === 'number' ? V(s, s, s) : V(...s)).premultiply(this.at)
-    const q = g.clone().applyMatrix4(M), P = q.attributes.position, N = q.attributes.normal, U = q.attributes.uv, n = P.count, col = new Uint8Array(n * 4), uv = new Uint16Array(n * 2), a = C.set(c).clone().convertLinearToSRGB(), b = o.top ? C2.set(o.top).clone().convertLinearToSRGB() : a, k = o.k ?? (o.pic ? K.pic : K.plain), pic = o.pic
+    const q = g.clone().applyMatrix4(M), P = q.attributes.position, N = q.attributes.normal, U = q.attributes.uv, n = P.count, col = new Uint8Array(n * 4), uv = new Uint16Array(n * 2), a = C.set(c).clone().convertLinearToSRGB(), b = o.top ? C2.set(o.top).clone().convertLinearToSRGB() : a, k = o.k ?? (o.pic ? K.pic : GLOSSY.has(c) ? K.gloss : K.plain), pic = o.pic
     for (let i = 0; i < n; i++) { const up = o.top && N.getY(i) > 0.6, w = up ? b : a; col.set([Math.round(w.r * 255), Math.round(w.g * 255), Math.round(w.b * 255), up ? K.snow : k], i * 4); const r = pic ?? WHITE; uv.set([((r[0] + (pic && U ? U.getX(i) : 0.5) * r[2]) / 1024) * 65535, ((r[1] + (pic && U ? 1 - U.getY(i) : 0.5) * r[3]) / 1024) * 65535], i * 2) }
     const idx = q.index ? new Uint32Array(q.index.array) : Uint32Array.from({ length: n }, (_, i) => i); if (M.determinant() < 0) for (let i = 0; i < idx.length; i += 3) { const t = idx[i]; idx[i] = idx[i + 1]; idx[i + 1] = t }
     const cell = cellOf(Number.isNaN(this.ax) ? M.elements[12] : this.ax, Number.isNaN(this.ax) ? M.elements[14] : this.az); let l = this.cells.get(cell); if (!l) this.cells.set(cell, (l = [])); l.push({ p: P.array as Float32Array, n: N.array as Float32Array, c: col, u: uv, i: idx }); return this

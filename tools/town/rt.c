@@ -51,7 +51,7 @@ static float vn(float x, float y) { int i = floorf(x), j = floorf(y); float f = 
 static float lin(u8 c) { float x = c / 255.f; return x <= .04045f ? x / 12.92f : powf((x + .055f) / 1.055f, 2.4f); }
 static u8 enc(float x) { x = sqrtf(fmaxf(0, x) / 2.f) * 255 + .5f; return x > 255 ? 255 : (u8)x; }
 static float *VL; /* sky moon warm per vertex */
-static const float SKY[3] = {.062f, .112f, .30f}, MOO[3] = {.20f, .31f, .66f};
+static const float SKY[3] = {.074f, .122f, .305f}, MOO[3] = {.23f, .325f, .64f};
 int main(int c, char **a) {
   FILE *f = fopen(a[1], "rb"); u32 hd[6]; float gd[8]; if (fread(hd, 4, 6, f) != 6) return 1; nv = hd[0]; nt = hd[1]; nl = hd[2]; int W = hd[3], H = hd[4]; if (fread(gd, 4, 8, f) != 8) return 1; MOON = norm(V(gd[4], gd[5], gd[6])); float tilt = gd[7];
   P = malloc(nv * 12); No = malloc(nv * 12); Co = malloc(nv * 4); I = malloc(nt * 12); u8 *sk = malloc(nt); L = malloc(nl * sizeof(Light)); if (fread(P, 12, nv, f) != nv || fread(No, 12, nv, f) != nv || fread(Co, 4, nv, f) != nv || fread(I, 12, nt, f) != nt || fread(sk, 1, nt, f) != nt || fread(L, sizeof(Light), nl, f) != nl) return 2; fclose(f);
@@ -93,5 +93,12 @@ int main(int c, char **a) {
       float fr = .62f; for (int e = 0; e < 3; e++) { C[e] = C[e] * (1 - ice * .35f) + ice * fr * rc[e] / RS; X[e] = X[e] * (1 - ice * .5f) + ice * fr * rw[e] / RS; } }
     for (int e = 0; e < 3; e++) { oc[o * 3 + e] = enc(C[e]); ow[o * 3 + e] = enc(X[e]); }
   }
+  { // red: height of the drifts (0..20 units, nothing near a wall or on a path), green: roughness, blue: does the moon reach here
+    int w3 = W / 3, h3_ = H / 3; float *hm = malloc(sizeof(float) * w3 * h3_), *tmp = malloc(sizeof(float) * w3 * h3_); u8 *su = malloc((size_t)w3 * h3_ * 3);
+    #pragma omp parallel for
+    for (int j = 0; j < h3_; j++) for (int i = 0; i < w3; i++) { int u = i * 3 + 1, v = j * 3 + 1; float x = x0 + (u + .5f) * sx, z = z0 + (v + .5f) * sz; size_t o = ((size_t)v * W + u) * 4; int gu = u / 2 < w ? u / 2 : w - 1, gv = v / 2 < h ? v / 2 : h - 1; Lit *g = &G2[gv * w + gu]; float soft = mk[o + 2] / 255.f, open = fminf(1, fmaxf(0, (g->sky - .74f) / .19f)) * (1 - fminf(1, g->bad * 3)); open = open * open * (3 - 2 * open); float wx = x + 60 * vn(x * .004f, z * .004f), wz = z * 1.7f, t = 34 * vn(wx * .0052f, wz * .0052f) + 13 * vn(wx * .017f + 9, wz * .017f); hm[j * w3 + i] = (1 - soft) * open * fmaxf(0, t - 9) * .46f;
+      float ice = mk[o + 1] / 255.f * (1 - g->bad), r = .96f - .24f * soft - .06f * vn(x * .05f, z * .05f), mx = fmaxf(al[o], fmaxf(al[o + 1], al[o + 2])), mn = fminf(al[o], fminf(al[o + 1], al[o + 2])), brick = fminf(1, (mx - mn) / 70.f) * (1 - ice); r += (.46f - r) * brick; r += (.07f + .16f * vn(x * .021f, z * .06f) * vn(x * .09f, z * .2f) - r) * ice; su[(j * w3 + i) * 3 + 1] = (u8)(fminf(1, fmaxf(0, r)) * 255); su[(j * w3 + i) * 3 + 2] = (u8)(fminf(1, g->moon / MOON.y) * 255); }
+    for (int pass = 0; pass < 3; pass++) { for (int j = 0; j < h3_; j++) for (int i = 0; i < w3; i++) { float s = 0; int n = 0; for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) { int u = i + x, v = j + y; if (u < 0 || v < 0 || u >= w3 || v >= h3_) continue; s += hm[v * w3 + u]; n++; } tmp[j * w3 + i] = s / n; } float *t = hm; hm = tmp; tmp = t; }
+    for (int i = 0; i < w3 * h3_; i++) su[i * 3] = (u8)(fminf(1, hm[i] / 20.f) * 255 + .5f); sprintf(nm, "%s.surf", a[4]); f = fopen(nm, "wb"); fwrite(su, 3, (size_t)w3 * h3_, f); fclose(f); }
   sprintf(nm, "%s.cool", a[4]); f = fopen(nm, "wb"); fwrite(oc, 3, (size_t)W * H, f); fclose(f); sprintf(nm, "%s.warm", a[4]); f = fopen(nm, "wb"); fwrite(ow, 3, (size_t)W * H, f); fclose(f); return 0;
 }
