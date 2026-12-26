@@ -24,6 +24,15 @@ const setup = (conf = {}) => {
 const orn = (id: string, x = 0.5) => ({ id, k: 'ball', x, y: 0.5, s: 1, r: 0, f: false })
 
 describe('rooms', () => {
+  it('a room its host closed stays closed, whatever a phone still remembers', () => {
+    const { R, a, b, room } = setup(), seal = R.seal(room); expect(R.end(room, b.seat)).toBe(false); expect(R.end(room, a.seat)).toBe(true)
+    expect(R.revive(seal)).toMatchObject({ ok: false }); expect(R.rejoin(room.code, b.seat.id, b.key, 's9').ok).toBe(false)
+  })
+  it('an ornament sent again after a restart hangs once, and nobody else can take its name', () => {
+    const { R, a, b, room } = setup(); expect(R.op(room, a.seat, { id: 'op-a1', t: 'add', item: orn('i1') }).ack.ok).toBe(true)
+    expect(R.op(room, a.seat, { id: 'op-a2', t: 'add', item: orn('i1') })).toMatchObject({ ack: { ok: true, item: { id: 'i1' } } }); expect(room.items).toHaveLength(1); expect(room.rev).toBe(1)
+    expect(R.op(room, b.seat, { id: 'op-b1', t: 'add', item: orn('i1') }).ack.ok).toBe(false); expect(room.items[0].by).toBe(a.seat.id)
+  })
   it('codes are 8 unambiguous characters and never repeat', () => { const R = new Rooms(), s = new Set<string>(); for (let i = 0; i < 800; i++) { const r = R.create('a', {}, 's' + i); if (r.ok) { expect(r.room.code).toMatch(/^[2-9A-HJKMNP-Z]{8}$/); s.add(r.room.code) } } expect(s.size).toBe(800) })
   it('two people adding at once keep both ornaments', () => { const { R, a, b, room } = setup(); R.op(room, a.seat, { id: 'op-a1', t: 'add', item: orn('i1') }); R.op(room, b.seat, { id: 'op-b1', t: 'add', item: orn('i2') }); expect(room.items.map(i => i.id)).toEqual(['i1', 'i2']); expect(room.items[1].by).toBe(b.seat.id) })
   it('a resent operation is applied once', () => { const { R, a, room } = setup(); const o = { id: 'op-dup', t: 'add', item: orn('i1') }; const x = R.op(room, a.seat, o), y = R.op(room, a.seat, o); expect(y.ack).toBe(x.ack); expect(y.ev).toBeUndefined(); expect(room.items).toHaveLength(1); expect(room.rev).toBe(1) })

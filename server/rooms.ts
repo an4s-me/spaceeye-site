@@ -20,6 +20,8 @@ const no = (err: string): Fail => ({ ok: false, err })
 /** In-memory authority for every room. No socket code here, so it can be tested directly. */
 export class Rooms {
   rooms = new Map<string, Room>()
+  /** Rooms their host closed. A sealed copy on somebody's phone must not open them again. */
+  private closed = new Map<string, number>()
   constructor(public conf: Conf = CONF, private now = () => Date.now(), private secret = randomBytes(32).toString('hex')) {}
   /** Two friends with one name would be impossible to tell apart on the card. */
   private freeName(r: Room | null, n: string, self = '') { let k = n, i = 2; while (r?.seats.some(s => s.id !== self && s.name === k)) k = `${[...n].slice(0, LIMITS.member - 2).join('')} ${i++}`; return k }
@@ -73,8 +75,11 @@ export class Rooms {
       const moved = !h || (!h.online && t - h.offAt > this.conf.hostMs && r.seats.some(s => s.online)) ? this.handoff(r) : null
       if (moved || r.seats.length !== n) changed.push(r)
     }
+    for (const [c, born] of this.closed) if (t - born > this.conf.maxMs) this.closed.delete(c)
     return { dead, changed }
   }
+  /** The host ends it for everybody, for good. */
+  end(r: Room, s: Seat) { if (s.id !== r.hostId) return false; this.rooms.delete(r.code); this.closed.set(r.code, r.born); return true }
   // ---------- surviving a restart ----------
   // The host machine sleeps when nobody is connected and forgets everything. Members keep a sealed copy of the room; only this server can have written it.
   private sign(b: string) { return createHmac('sha256', this.secret).update(b).digest('base64url') }
@@ -84,6 +89,7 @@ export class Rooms {
     if (!b || !sig || more !== undefined || sig.length !== want.length || !timingSafeEqual(Buffer.from(sig), Buffer.from(want))) return no('bad')
     const o = JSON.parse(Buffer.from(b, 'base64url').toString()) as Omit<Room, 'seats' | 'touched' | 'sealed' | 'war'> & { seats: (Member & { key: string })[] }, t = this.now()
     const live = this.find(o.code); if (live) return live
+    if (this.closed.has(o.code)) return no('room_not_found')
     if (t - o.born > this.conf.maxMs || this.rooms.size >= this.conf.maxRooms) return no('room_not_found')
     const dy = ROOM_TREE.y - o.tree.y; if (dy) { o.tree = { ...o.tree, ...ROOM_TREE }; o.items = o.items.map(i => (i.t ? { ...i, y: i.y + dy } : i)) }
     const r: Room = { ...o, war: null, touched: t, sealed: t, seats: o.seats.map(s => ({ ...s, key: Buffer.from(s.key, 'base64url'), online: false, sid: null, offAt: t, seen: new Map() })) }
@@ -123,8 +129,9 @@ export class Rooms {
     switch (o.t) {
       case 'add': {
         const it = cleanItem(o.item); if (!it) return { ack: no('bad') }
+        // the same piece sent again after a cut line or a restart is the same piece, not an error
+        const twin = r.items.find(i => i.id === it.id); if (twin) return { ack: twin.by === s.id ? { ok: true, rev: r.rev, item: twin } : no('exists') }
         if (r.items.length >= LIMITS.roomItems) return { ack: no('limit') }
-        if (r.items.some(i => i.id === it.id)) return { ack: no('exists') }
         const item: RoomItem = { ...it, rev: 1, by: s.id }; r.items.push(item)
         return { ack: { ok: true, rev: ++r.rev, item }, ev: { t: 'add', item, rev: r.rev } }
       }

@@ -58,7 +58,7 @@ export class War {
   steer(id: string, seq: unknown, x: unknown, y: unknown) { const f = this.get(id); if (!f || !Number.isInteger(seq) || (seq as number) <= f.seq || (seq as number) > f.seq + 1e6) return; f.seq = seq as number; f.move = cleanMove(x, y); f.heard = this.t }
   /** Asks for a throw. The server alone decides if the hand is ready; an early tap is kept for a moment, never doubled. */
   throwAt(id: string, a: unknown) { const f = this.get(id), v = Number(a); if (!f || f.out || this.phase !== 'play' || !Number.isFinite(v)) return; if (f.cd <= 0.15) f.aim = ((v % 360) + 360) % 360 }
-  online(id: string, v: boolean) { const f = this.get(id); if (f) { f.online = v; f.awayFor = 0; if (!v) f.move = { x: 0, y: 0 } } }
+  online(id: string, v: boolean) { const f = this.get(id); if (f) { f.online = v; f.awayFor = 0; if (!v) f.move = { x: 0, y: 0 }; /* a reloaded page counts from one again */ else f.seq = 0 } }
   /** This player's screen shows the town. The clock starts when all of them do, or after a short patience for a slow phone. */
   here(id: string) { this.shown.add(id) }
   /** Someone walks out of the match (or the room): others play on. */
