@@ -233,7 +233,7 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
   // One steady camera: the whole figure, the whole tree, or both. It only moves in close when asked to.
   const wholeOf = shared ? (half === 'man' ? 'me' : 'orn') : mode === 'both' ? 'both' : mode === 'tree' ? (tab === 'tprops' ? 'tprops' : 'orn') : tab === 'props' ? 'props' : 'me'
   const framed = tab === 'text' || tab === 'bg', focus = framed ? tab : all ? 'crew' : near ? (cur ? (cur.m ? 'pins' : cur.t ? 'orn' : mode === 'both' ? 'both' : 'props') : tab) : wholeOf
-  const pad = all ? { t: 8, r: 6, b: 26, l: 6 } : { t: mode === 'both' && !shared ? 60 : 8, r: 12, b: 70, l: 12 }
+  const pad = all ? { t: 8, r: 6, b: 26, l: 6 } : { t: mode === 'both' && !shared ? 60 : 8, r: 12, b: innerHeight < 640 ? 58 : 70, l: 12 }
   const size0 = useRef(1), Size = useRef(size); Size.current = size
   const endSize = () => { if (cur) ctl.move(cur.id, { s: S.current.scene.items.find(i => i.id === cur.id)?.s ?? cur.s }, true) }
   return (

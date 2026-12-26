@@ -17,7 +17,8 @@ export const Home = ({ lang, man: sm, tree: st, go, setLang }: Props) => {
   useLayoutEffect(() => { const el = box.current!, f = () => setVp([el.clientWidth, el.clientHeight]); f(); const r = new ResizeObserver(f); r.observe(el); return () => r.disconnect() }, [])
   const wide = vp[0] / vp[1] > 0.95, cam = fit(wide ? { x: -190, y: 640, w: 1460, h: 1060 } : { x: 40, y: 430, w: 1000, h: 1420 }, vp[0], vp[1])
   const [vx0, vx1] = [-cam.tx / cam.z, (vp[0] - cam.tx) / cam.z], mid = (vx0 + vx1) / 2, span = Math.min(vx1 - vx0, 1500), low = vp[1] < 640, feet = Math.min(1580, (vp[1] - (wide ? 168 : low ? 186 : 206) - cam.ty) / cam.z)
-  const A = { x: mid - span * (wide ? 0.25 : 0.225), s: wide ? 0.6 : Math.min(0.58, span / 1480) }, B = { x: mid + span * (wide ? 0.25 : 0.24), s: wide ? 0.6 : Math.min(0.6, span / 1420) }
+  const cap = vp[1] < 500 ? Math.max(0.2, (feet * cam.z + cam.ty - 12) / 960 / cam.z) : 9
+  const A = { x: mid - span * (wide ? 0.25 : 0.225), s: wide ? Math.min(0.6, cap * 1.1) : Math.min(0.58, span / 1480) }, B = { x: mid + span * (wide ? 0.25 : 0.24), s: wide ? Math.min(0.6, cap) : Math.min(0.6, span / 1420) }
   const art = useMemo(() => ({ t: tree(st.tree), w: twinkles(st.tree) }), [st.tree]), mod = useThree(), L3 = useMemo(() => (mod ? new mod.Living() : null), [mod]), me = { ...sm.man, x: 0, y: 0, s: 1 }
   useEffect(() => () => L3?.free(), [L3])
   // Ornaments in the saved draft hang on the landing tree too, so returning players see their own work

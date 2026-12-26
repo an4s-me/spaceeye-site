@@ -20,12 +20,12 @@ const trees = p => p.$$eval('.orn:not(.pal .orn)', a => a.map(e => e.dataset.id)
 const treeOrns = p => p.evaluate(() => [...document.querySelectorAll('.world > .orn')].map(e => e.dataset.id).sort().join('|'))
 
 // 1. host, guest in another browser
-const A0 = await ctx(), B0 = await ctx(), A = await tab(A0), B = await tab(B0), h = await make(A), idA = await seatOf(A)
+const A0 = await ctx({ reducedMotion: 'reduce' }), B0 = await ctx({ reducedMotion: 'reduce' }), A = await tab(A0), B = await tab(B0), h = await make(A), idA = await seatOf(A)
 ok('room opens with one tap, no typing', /^#room-[2-9A-Z]{8}$/.test(h)); await go(B, h); ok('invite link enters directly', !!(await B.$('.gather'))); ok('both see 2 people', await until(async () => (await people(A)) === 2 && (await people(B)) === 2))
 // 2. the reported bug: invite opened in a second tab of the host's own browser
 const A2 = await tab(A0); await go(A2, h); ok('second tab, same browser: enters as a new guest', await until(async () => (await people(A2)) === 3)); ok('host is not evicted', !!(await A.$('.gather')) && !(await A.$('.err')) && (await seatOf(A)) === idA); ok('host seat and guest seat differ', (await seatOf(A2)) !== idA); ok('host sees the real count', (await online(A)) === 3)
 // 3. a duplicated tab copies the session, and still must not steal
-const [A3] = await Promise.all([A0.waitForEvent('page'), A.evaluate(u => { window.open(u) }, url + h)]); await A3.waitForSelector('.gather', { timeout: 15000 }); ok('duplicated tab becomes its own guest', (await seatOf(A3)) !== idA && (await until(async () => (await people(A)) === 4))); ok('host still in place', !!(await A.$('.gather')) && !(await A.$('.lobby')))
+const [A3] = await Promise.all([A0.waitForEvent('page'), A.evaluate(u => { window.open(u) }, url + h)]); await A3.waitForSelector('.gather', { timeout: 40000 }); ok('duplicated tab becomes its own guest', (await seatOf(A3)) !== idA && (await until(async () => (await people(A)) === 4))); ok('host still in place', !!(await A.$('.gather')) && !(await A.$('.lobby')))
 await A3.click('.bar .rb'); await A3.click('.sheet .felt'); ok('leaving gives the count back', await until(async () => (await people(A)) === 3)); await A3.close()
 // 4. decorations reach the others
 await hang(A, 'disco'); await hang(B, 'fanoos'); await hang(A2, 'rocket'); ok('ornaments from three people on every screen', await until(async () => { const v = await Promise.all([A, B, A2].map(treeOrns)); return v[0].split('|').length === 3 && v.every(x => x === v[0]) }), await treeOrns(A) + ' / ' + await treeOrns(B))

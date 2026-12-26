@@ -1,24 +1,17 @@
 /**
  * Snowball war rules. Pure and deterministic: the server runs the one real match, and each phone runs only `walk` to move its own
- * snowman without waiting for the network. Units are arena units (see AR), time is seconds, angles are degrees (0 = right, 90 = towards us).
+ * snowman without waiting for the network. The ground is the town in city.ts, time is seconds, angles are degrees (0 = right, 90 = towards us).
  */
 import type { Item, Man } from './scene'
+import { blocks, CITY, icy, PLAZA, settle, spawnsFor } from './city'
 
-export const AR = { w: 1200, h: 900 }
 export const RULES = {
-  energy: 100, snow: 10, ice: 25, cooldown: 0.55, round: 75, countdown: 3.2,
-  speed: 290, body: 44, ball: 15, snowV: 700, iceV: 860, reach: 640,
-  iceMax: 2, iceField: 3, iceEvery: [6, 10] as const, pick: 62, push: 150, stun: 0.16, guard: 0.35,
+  energy: 100, snow: 10, ice: 25, cooldown: 0.55, round: 90, countdown: 3.2,
+  speed: 330, body: 44, ball: 15, snowV: 700, iceV: 860, reach: 640,
+  iceMax: 2, iceField: 4, iceEvery: [5, 9] as const, pick: 62, push: 150, stun: 0.16, guard: 0.35,
   /** movement stops if a phone goes quiet, so a stuck key never walks forever */ quiet: 0.6,
   /** a fighter who lost the line is taken out of the round after this long */ away: 12, koPts: 15
 }
-export type Block = { x: number; y: number; r: number; k: 'tree' | 'fort' | 'mound' }
-/** The room's own tree in the middle and snow forts to hide behind. */
-export const BLOCKS: Block[] = [
-  { x: 600, y: 380, r: 74, k: 'tree' },
-  { x: 270, y: 300, r: 58, k: 'fort' }, { x: 930, y: 300, r: 58, k: 'mound' },
-  { x: 300, y: 660, r: 58, k: 'mound' }, { x: 900, y: 660, r: 58, k: 'fort' }
-]
 export type Look = { id: string; name: string; man: Man; pins: Item[] }
 export type Move = { x: number; y: number }
 export type Body = { x: number; y: number; vx: number; vy: number }
@@ -41,16 +34,12 @@ export type Snap = { t: number; p: Phase; left: number; f: [id: string, x: numbe
 
 const D = Math.PI / 180, clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v)
 export const cleanMove = (x: unknown, y: unknown): Move => { const a = Number(x), b = Number(y); if (!Number.isFinite(a) || !Number.isFinite(b)) return { x: 0, y: 0 }; const l = Math.hypot(a, b); return l > 1 ? { x: a / l, y: b / l } : l < 0.08 ? { x: 0, y: 0 } : { x: a, y: b } }
-const free = (b: { x: number; y: number }, r: number) => {
-  for (const o of BLOCKS) { const dx = b.x - o.x, dy = b.y - o.y, d = Math.hypot(dx, dy), m = o.r + r; if (d < m) { const k = d > 0.01 ? m / d : 0; b.x = d > 0.01 ? o.x + dx * k : o.x; b.y = d > 0.01 ? o.y + dy * k : o.y + m } }
-  b.x = clamp(b.x, r, AR.w - r); b.y = clamp(b.y, r * 0.7, AR.h - r * 0.5)
-}
 /** Quick to start, quick to stop, a little slide: it is snow, but it has to obey the thumb. */
 export const walk = (b: Body, m: Move, dt: number, stunned = false) => {
-  const want = stunned ? 0 : RULES.speed, k = 1 - Math.exp(-dt * (m.x || m.y ? 13 : 9))
+  const want = stunned ? 0 : RULES.speed, k = 1 - Math.exp(-dt * (m.x || m.y ? 13 : 9) * (icy(b.x, b.y) ? 0.22 : 1))
   b.vx += (m.x * want - b.vx) * k; b.vy += (m.y * want - b.vy) * k
   if (Math.hypot(b.vx, b.vy) < 3 && !m.x && !m.y) b.vx = b.vy = 0
-  b.x += b.vx * dt; b.y += b.vy * dt; free(b, RULES.body)
+  b.x += b.vx * dt; b.y += b.vy * dt; settle(b, RULES.body)
 }
 const r1 = (v: number) => Math.round(v * 10) / 10
 
@@ -58,9 +47,9 @@ export class War {
   f: Fighter[]; balls: Ball[] = []; picks: Pick[] = []; phase: Phase = 'count'; t = 0; result: Result | null = null
   private n = 1; private nextIce = 4; private ev: WarEvent[] = []; private outs = 0
   constructor(public id: string, public looks: Look[], private rnd: () => number = Math.random) {
-    const n = looks.length
-    // everyone starts the same distance from the tree, facing it
-    this.f = looks.map((l, i) => { const a = 90 + (360 / n) * i, x = 600 + Math.cos(a * D) * 460, y = 440 + Math.sin(a * D) * 350, b = { x, y, vx: 0, vy: 0 }; free(b, RULES.body); return { ...b, id: l.id, face: (Math.atan2(420 - b.y, 600 - b.x) / D + 360) % 360, hp: RULES.energy, ice: 0, cd: 0, pts: 0, hits: 0, kos: 0, out: '', place: 0, outAt: 0, stun: 0, guard: 0, move: { x: 0, y: 0 }, seq: 0, heard: 0, aim: null, online: true, awayFor: 0 } })
+    // everyone starts exactly the same distance from the tree, facing it; who gets which doorstep is drawn by lot
+    const S = spawnsFor(looks.length), lot = S.map((_, i) => i).sort(() => this.rnd() - 0.5)
+    this.f = looks.map((l, i) => { const p = S[lot[i]] ?? S[0]; return { x: p.x, y: p.y, vx: 0, vy: 0, id: l.id, face: (Math.atan2(PLAZA.y - p.y, PLAZA.x - p.x) / D + 360) % 360, hp: RULES.energy, ice: 0, cd: 0, pts: 0, hits: 0, kos: 0, out: '', place: 0, outAt: 0, stun: 0, guard: 0, move: { x: 0, y: 0 }, seq: 0, heard: 0, aim: null, online: true, awayFor: 0 } })
   }
   get left() { return this.phase === 'count' ? RULES.round : Math.max(0, RULES.countdown + RULES.round - this.t) }
   private get(id: string) { return this.f.find(f => f.id === id) }
@@ -94,7 +83,7 @@ export class War {
     }
     // two snowmen cannot stand in one spot
     const up = this.standing()
-    up.forEach((a, i) => up.slice(i + 1).forEach(b => { const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.01, m = R.body * 1.7; if (d < m) { const k = (m - d) / 2 / d; a.x -= dx * k; a.y -= dy * k; b.x += dx * k; b.y += dy * k; free(a, R.body); free(b, R.body) } }))
+    up.forEach((a, i) => up.slice(i + 1).forEach(b => { const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.01, m = R.body * 1.7; if (d < m) { const k = (m - d) / 2 / d; a.x -= dx * k; a.y -= dy * k; b.x += dx * k; b.y += dy * k; settle(a, R.body); settle(b, R.body) } }))
     this.balls = this.balls.filter(b => {
       // small steps so a fast ball never jumps through anyone
       const n = Math.max(1, Math.ceil((Math.hypot(b.vx, b.vy) * dt) / 18))
@@ -102,7 +91,7 @@ export class War {
         b.x += (b.vx * dt) / n; b.y += (b.vy * dt) / n
         const hit = up.find(f => !f.out && f.id !== b.by && Math.hypot(f.x - b.x, f.y - b.y) < R.body + R.ball)
         if (hit) { this.hurt(hit, b); return false }
-        if (b.x < 0 || b.y < -20 || b.x > AR.w || b.y > AR.h || BLOCKS.some(o => Math.hypot(o.x - b.x, o.y - b.y) < o.r + R.ball * 0.4)) { this.ev.push({ e: 'splat', x: r1(b.x), y: r1(b.y), ice: b.ice }); return false }
+        if (blocks(b.x, b.y, R.ball * 0.4)) { this.ev.push({ e: 'splat', x: r1(b.x), y: r1(b.y), ice: b.ice }); return false }
       }
       b.left -= dt; if (b.left > 0) return true
       this.ev.push({ e: 'splat', x: r1(b.x), y: r1(b.y), ice: b.ice }); return false
@@ -111,9 +100,9 @@ export class War {
     this.judge()
   }
   private spawnIce() {
-    for (let i = 0; i < 30; i++) {
-      const p = { x: 90 + this.rnd() * (AR.w - 180), y: 90 + this.rnd() * (AR.h - 170) }
-      if (BLOCKS.every(o => Math.hypot(o.x - p.x, o.y - p.y) > o.r + 60) && this.standing().every(f => Math.hypot(f.x - p.x, f.y - p.y) > 170) && this.picks.every(q => Math.hypot(q.x - p.x, q.y - p.y) > 200)) { const k = { id: this.n++, x: Math.round(p.x), y: Math.round(p.y) }; this.picks.push(k); this.ev.push({ e: 'drop', pick: k.id }); return }
+    for (let i = 0; i < 60; i++) {
+      const p = { x: CITY.x0 + 80 + this.rnd() * (CITY.x1 - CITY.x0 - 160), y: CITY.y0 + 80 + this.rnd() * (CITY.y1 - CITY.y0 - 160) }, q = { ...p }; settle(q, 78)
+      if (Math.hypot(q.x - p.x, q.y - p.y) < 1 && !icy(p.x, p.y) && this.standing().every(f => Math.hypot(f.x - p.x, f.y - p.y) > 330) && this.picks.every(o => Math.hypot(o.x - p.x, o.y - p.y) > 420)) { const k = { id: this.n++, x: Math.round(p.x), y: Math.round(p.y) }; this.picks.push(k); this.ev.push({ e: 'drop', pick: k.id }); return }
     }
   }
   private hurt(f: Fighter, b: Ball) {

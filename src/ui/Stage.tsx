@@ -214,17 +214,19 @@ export const Stage = (p: Props) => {
   }
   const crewN = p.crew?.pals.length ?? 0, mine = !!p.crew && focus !== 'crew' && !TREE_FOCUS.has(focus)
   const busy = drag !== null || g.current?.moved
-  const gs = cur ? Math.max(cur.s * base(cur.k) * 92, cur.s * base(cur.k) * 50 + 34 / cam.z) : 0, hold = useRef<number | null>(null)
+  const gs = cur ? Math.max(cur.s * base(cur.k) * 92, cur.s * base(cur.k) * 50 + 34 / cam.z, 48 / cam.z) : 0, hold = useRef<number | null>(null)
   const orn = (still: boolean) => (i: Item) => <Orn still={still} key={i.id} i={i} sel={i.id === sel} name={p.nameOf(i.k)} tag={p.tagOf?.(i.id)} onDown={onItemDown} onKey={onKeyItem} />
   const partGrip = (e: React.PointerEvent) => { const [x, y] = toScene(e.clientX, e.clientY); if (!part) p.onBall?.(ball!, 1, true); down(e, { mode: part ? 'partgrip' : 'ballgrip', sx: 0, sy: 0, ox: pf!.x, oy: pf!.y, moved: true, adj: part ? scene.man.adj[part] ?? [0, 0, 1, 0, 0] : undefined, ball: ball ?? undefined, d0: Math.hypot(x - pf!.x, y - pf!.y), a0: Math.atan2(y - pf!.y, x - pf!.x) }) }
   const pg = pf ? Math.max(pf.r * 1.12, 24 / cam.z) : 0
+  /** the handle never sits on the piece itself, so the middle always means «move» */
+  const pd = Math.max(pg * 1.047, 48 / cam.z)
   /** The turn-and-size handle goes to the first corner that is on screen and clear of the wheel and the buttons. */
   const corner = (x: number, y: number, r: number, turn: number) => {
     if (busy && hold.current !== null) return hold.current + turn
     const rtl = document.documentElement.dir === 'rtl', [vw, vh] = vp, bad = (a: number) => { const X = (x + Math.cos(a) * r) * cam.z + cam.tx, Y = (y + Math.sin(a) * r) * cam.z + cam.ty, side = rtl ? vw - X : X, other = rtl ? X : vw - X; return Math.max(0, 26 - X, X - vw + 26, 26 - Y, Y - vh + 30) * 3 + (side < 80 && Y > vh - 250 ? 60 : 0) + (other < 50 && Y > vh * 0.3 ? 40 : 0) + (Y > vh - 88 && Math.abs(X - vw / 2) < 128 ? 80 : 0) }
     const a = [45, -45, 135, -135, 0, -90, 180, 90].map(d => ((d + (turn * 180) / Math.PI) * Math.PI) / 180), best = a.reduce((m, q) => (bad(q) < bad(m) - 0.5 ? q : m), a[0]); hold.current = best - turn; return best
   }
-  const ga = cur ? corner(cur.x * W, cur.y * H, gs, (cur.r * Math.PI) / 180) : 0, pa = pf ? corner(pf.x, pf.y, pg * 1.047, 0) : 0
+  const ga = cur ? corner(cur.x * W, cur.y * H, gs, (cur.r * Math.PI) / 180) : 0, pa = pf ? corner(pf.x, pf.y, pd, 0) : 0
   return (
     <div className={'stage' + (r.frame ? ' framed' : '')} ref={box} onPointerDown={bgDown} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
       <div className="clip"><div className={'world' + (busy ? ' busy' : '')} style={{ width: W, height: H, transform: `translate(${cam.tx}px,${cam.ty}px) scale(${cam.z})` }}>
@@ -247,7 +249,7 @@ export const Stage = (p: Props) => {
         {r.frame ? <div className="mask" /> : null}
         {focus === 'text' ? <div className="safe" style={{ top: SAFE.top, bottom: SAFE.bottom }} /> : null}
         {cur && !r.frame ? <button className="grip" aria-hidden="true" tabIndex={-1} onPointerDown={grip} style={{ transform: `translate(${cur.x * W + Math.cos(ga) * gs}px,${cur.y * H + Math.sin(ga) * gs}px) scale(${1 / cam.z})` }}><svg viewBox="0 0 24 24" className="ico"><path d="M19 12a7 7 0 1 1-2.200-5.100M19.500 4v4.500H15" /></svg></button> : null}
-        {pf && !r.frame && p.onAdj ? <><svg className="txt" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true"><circle className={'ring' + (pf.z < 0 ? ' behind' : '')} cx={pf.x} cy={pf.y} r={pg} strokeWidth={2.4 / cam.z} strokeDasharray={`${7 / cam.z} ${7 / cam.z}`} /></svg><button className="grip" aria-hidden="true" tabIndex={-1} onPointerDown={partGrip} style={{ transform: `translate(${pf.x + Math.cos(pa) * pg * 1.047}px,${pf.y + Math.sin(pa) * pg * 1.047}px) scale(${1 / cam.z})` }}><svg viewBox="0 0 24 24" className="ico"><path d="M19 12a7 7 0 1 1-2.200-5.100M19.500 4v4.500H15" /></svg></button></> : null}
+        {pf && !r.frame && p.onAdj ? <><svg className="txt" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true"><circle className={'ring' + (pf.z < 0 ? ' behind' : '')} cx={pf.x} cy={pf.y} r={pg} strokeWidth={2.4 / cam.z} strokeDasharray={`${7 / cam.z} ${7 / cam.z}`} /></svg><button className="grip" aria-hidden="true" tabIndex={-1} onPointerDown={partGrip} style={{ transform: `translate(${pf.x + Math.cos(pa) * pd}px,${pf.y + Math.sin(pa) * pd}px) scale(${1 / cam.z})` }}><svg viewBox="0 0 24 24" className="ico"><path d="M19 12a7 7 0 1 1-2.200-5.100M19.500 4v4.500H15" /></svg></button></> : null}
         {p.children}
       </div></div>
       <Snow amount={scene.bg === 'room' ? 'none' : (scene.snow as 'light')} ledge={p.ledge ?? 0} />
