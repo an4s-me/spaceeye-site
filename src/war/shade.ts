@@ -54,11 +54,11 @@ float ggx(float nh, float r){ float a = r*r, a2 = a*a, k = nh*nh*(a2-1.)+1.; ret
 export const solidMat = (a: Air, atlas: T.Texture, fx: Fx, leaf = false) => new T.ShaderMaterial({
   uniforms: { ...a, map: { value: atlas } }, defines: defs(fx), side: leaf ? T.DoubleSide : T.FrontSide,
   vertexShader: `${COMMON}
-attribute vec4 aCol; attribute vec3 aLit; varying vec3 vC, vL, vN, vP; varying vec2 vU; varying float vK, vD, vW;
+attribute vec4 aCol; attribute vec3 aLit; varying vec3 vC, vL, vN, vP; varying vec2 vU; varying float vK, vD, vW, vF;
 void main(){ vec4 w = modelMatrix*vec4(position,1.); ${leaf ? 'float sw = max(0., position.y-150.)*.012; w.x += sin(uTime*1.1+w.z*.01+position.x*.02)*sw*2.4; w.y += sin(uTime*1.7+position.x*.03)*sw;' : ''}
-vP = w.xyz; vN = normalize(mat3(modelMatrix)*normal); vC = pow(aCol.rgb, vec3(2.2)); vK = aCol.a*255.; vL = aLit*aLit*2.; vU = uv; vW = lamps(w.xz); vec4 q = viewMatrix*w; vD = -q.z; gl_Position = projectionMatrix*q; }`,
+vP = w.xyz; vN = normalize(mat3(modelMatrix)*normal); vC = pow(aCol.rgb, vec3(2.2)); vK = aCol.a*255.; vL = aLit*aLit*2.; vU = uv; vW = lamps(w.xz); vec4 q = viewMatrix*w; vD = -q.z; vF = veil(vP, cameraPosition, vD); gl_Position = projectionMatrix*q; }`,
   fragmentShader: `${COMMON}${HOLE}${SHADOW}${ENV}
-uniform sampler2D map, uGrain; varying vec3 vC, vL, vN, vP; varying vec2 vU; varying float vK, vD, vW;
+uniform sampler2D map, uGrain; varying vec3 vC, vL, vN, vP; varying vec2 vU; varying float vK, vD, vW, vF;
 void main(){ peek(vD); vec3 alb = vC*texture2D(map, vU).rgb, n = normalize(vN), v = normalize(cameraPosition-vP); ${leaf ? 'n *= gl_FrontFacing ? 1. : -1.;' : ''} float glow = 0., rough = .9; bool snow = vK > 46. && vK < 54., gloss = vK > 56. && vK < 70., cloth = vK > 76. && vK < 90.;
 if (vK > 170.) glow = vK > 228. ? 1.7 : .8 + .5*sin(uTime*7.+vP.x*.3)*sin(uTime*4.3+vP.z*.4);
 else if (vK > 121.) glow = smoothstep(.42,.75,dot(alb,vec3(.4,.5,.1)))*1.1;
@@ -82,7 +82,7 @@ c += around(reflect(-v,n), rough)*mix(alb*1.1, vec3(1.), .25+.6*pow(1.-nv,5.))*u
 #endif
 }
 #endif
-gl_FragColor = vec4(haze(lit(c), veil(vP, cameraPosition, vD)), 1.); ${OUT} }`
+gl_FragColor = vec4(haze(lit(c), vF), 1.); ${OUT} }`
 })
 
 export const groundMat = (a: Air, cool: T.Texture, warm: T.Texture, fx: Fx) => new T.ShaderMaterial({
@@ -93,28 +93,25 @@ vec2 u = (w.xz-uBox.xy)/uBox.zw; if (u.x > 0. && u.y > 0. && u.x < 1. && u.y < 1
 #endif
 vP = w.xyz; vec4 q = viewMatrix*w; vD = -q.z; gl_Position = projectionMatrix*q; }`,
   fragmentShader: `${COMMON}${SHADOW}${ENV} uniform sampler2D cool, warm, uSurf, uGrain, uTrk; varying vec3 vP; varying float vD;
-void main(){ vec2 u = (vP.xz-uBox.xy)/uBox.zw, m = clamp(u, vec2(.004), vec2(.996)); vec3 a = texture2D(cool, m).rgb, b = texture2D(warm, m).rgb; a *= a*2.*vec3(.88,.97,1.10); b *= b*2.; float on = lamps(vP.xz), near = smoothstep(3400.,900.,vD); vec3 v = normalize(cameraPosition-vP), n = vec3(0.,1.,0.), s = texture2D(uSurf, m).rgb; float rough = s.g, reach = s.b, ice = smoothstep(.40,.22,rough), powder = 0., sunk = 0.; vec2 g = vec2(0.);
+void main(){ vec2 u = (vP.xz-uBox.xy)/uBox.zw, m = clamp(u, vec2(.004), vec2(.996)); vec3 a = texture2D(cool, m).rgb, b; a *= a*2.*vec3(.88,.97,1.10); float on = lamps(vP.xz), near = smoothstep(3400.,900.,vD); vec3 v = normalize(cameraPosition-vP), n = vec3(0.,1.,0.), s = texture2D(uSurf, m).rgb; float rough = s.g, reach = s.b, ice = smoothstep(.40,.22,rough), powder = 0., sunk = 0.; vec2 g = vec2(0.);
 #ifdef FX_GRAIN
 /* powder: two sizes of the same fine relief, gone on ice and in the distance */
 g += ((texture2D(uGrain, vP.xz/171.).xy-.5)*.62 + (texture2D(uGrain, vP.zx/47.+.37).xy-.5)*.55)*near*(1.-ice*.86)*(.45+.55*rough);
 #endif
 #ifdef FX_TRACKS
-{ vec2 t = vP.xz/vec2(3400.,2600.); if (t.x > 0. && t.y > 0. && t.x < 1. && t.y < 1.) { vec2 e = vec2(2.4/3400., 2.4/2600.); vec2 k = texture2D(uTrk, t).rg, kx = texture2D(uTrk, t+vec2(e.x,0.)).rg, kz = texture2D(uTrk, t+vec2(0.,e.y)).rg; sunk = k.r*(1.-ice); powder = k.g; g += (vec2(kx.r-k.r, kz.r-k.r)*-7.5*(1.-ice) + vec2(kx.g-k.g, kz.g-k.g)*3.6)*-1.; } }
+{ vec2 t = vP.xz/vec2(3400.,2600.); if (t.x > 0. && t.y > 0. && t.x < 1. && t.y < 1.) { vec2 e = vec2(2.4/3400., 2.4/2600.); vec2 k = texture2D(uTrk, t).rg, kx = texture2D(uTrk, t+vec2(e.x,0.)).rg, kz = texture2D(uTrk, t+vec2(0.,e.y)).rg; sunk = k.r*(1.-ice); powder = k.g; g += (vec2(kx.r-k.r, kz.r-k.r)*-5.6*(1.-ice) + vec2(kx.g-k.g, kz.g-k.g)*2.4)*-1.; } }
 #endif
-n = normalize(vec3(g.x, 1., g.y)); float ml = max(0., dot(n, MOONV))/MOONV.y, sh = moonSeen(vP);
+n = normalize(vec3(g.x, 1., g.y)); b = texture2D(warm, clamp(m - n.xz*150./uBox.zw, vec2(.004), vec2(.996))).rgb; b *= b*2.; float ml = max(0., dot(n, MOONV))/MOONV.y, sh = moonSeen(vP);
 vec3 pale = a + vec3(.05,.08,.15)*powder; a = mix(a, max(a, vec3(.085,.135,.30)+vec3(.12,.17,.30)*reach), powder*.75); b *= 1.+powder*ice*.8; ice *= 1.-powder; rough = mix(rough, .95, powder);
-a *= mix(1., clamp(ml, .25, 2.), .35+.65*reach); a *= mix(1., .40, (1.-sh)*reach); a *= 1.-.30*sunk; b *= 1.-.16*sunk;
-#ifdef FX_GRAIN
-{ vec2 q = vec2(70./uBox.z, 70./uBox.w); vec2 w = vec2(dot(texture2D(warm, m+vec2(q.x,0.)).rgb-texture2D(warm, m-vec2(q.x,0.)).rgb, vec3(.5)), dot(texture2D(warm, m+vec2(0.,q.y)).rgb-texture2D(warm, m-vec2(0.,q.y)).rgb, vec3(.5))); b *= clamp(1.+dot(n.xz, w)*7.5, .5, 1.7); }
-#endif
+a *= mix(1., clamp(ml, .25, 2.), .35+.65*reach); a *= mix(1., .24, (1.-sh)*reach); b *= mix(1., .74, 1.-sh); a *= 1.-.30*sunk; b *= 1.-.16*sunk;
 vec3 c = a*1.10*(1.-.42*min(1.,b.r*1.6*on)) + b*1.62*on; vec2 e = max(-u, u-1.); float far = smoothstep(0., .06, max(e.x, e.y)), nv = max(0., dot(n, v));
 #ifdef FX_THIN
 c += vec3(.010,.030,.066)*(1.-ice)*(1.-reach*.7)*(1.-sunk*.5);
 #endif
 #ifdef FX_GLOSS
-{ float D = ggx(max(0., dot(n, normalize(v+MOONV))), max(.10,rough)); c += MOO*min(D,9.)*(.020+.055*ice+.03*(1.-rough))*reach*sh*(1.-far);
+float shine = ice*.95 + smoothstep(.8,.42,rough)*.9; if (shine > .02) { float D = ggx(max(0., dot(n, normalize(v+MOONV))), max(.10,rough)); c += MOO*min(D,9.)*(.020+.055*ice+.03*(1.-rough))*reach*sh*(1.-far);
 #ifdef FX_ENV
-float F = .035+.965*pow(1.-nv,5.); c += around(reflect(-v, normalize(vec3(g.x*.35,1.,g.y*.35))), rough)*F*(ice*.95 + smoothstep(.8,.42,rough)*.9)*uEnvOn;
+float F = .035+.965*pow(1.-nv,5.); c += around(reflect(-v, normalize(vec3(g.x*.35,1.,g.y*.35))), rough)*F*shine*uEnvOn;
 #endif
 }
 #endif
