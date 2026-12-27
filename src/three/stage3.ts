@@ -4,6 +4,7 @@ import type { Adj } from '../../shared/ids'
 import { bodyOf } from '../art/man'
 import { build, refit, type Rig } from './man3'
 import { deg, V } from './kit'
+import { occlusion } from './occ'
 
 /** One renderer for the whole page. Each view asks it for a picture and copies it, so a room of six costs one GPU context. */
 let R: T.WebGLRenderer | null | undefined, scene: T.Scene, cam: T.OrthographicCamera, key: T.DirectionalLight
@@ -16,7 +17,7 @@ const start = () => {
   R.outputColorSpace = T.SRGBColorSpace; R.toneMapping = T.NoToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.setClearColor(0, 0)
   scene = new T.Scene(); cam = new T.OrthographicCamera(-1, 1, 1, -1, 1, 6000); cam.position.set(0, 0, 3000)
   scene.add(new T.HemisphereLight('#F1F7FF', '#B9CFEA', 2.35))
-  key = new T.DirectionalLight('#FFF3E2', 1.7); key.position.set(-560, 1050, 1050); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 7; key.shadow.bias = -0.0006; key.shadow.normalBias = 3.5; key.shadow.intensity = 0.55; scene.add(key, key.target)
+  key = new T.DirectionalLight('#FFF3E2', 1.7); key.position.set(-560, 1050, 1050); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 5; key.shadow.bias = -0.0008; key.shadow.normalBias = 4; scene.add(key, key.target)
   const rim = new T.DirectionalLight('#BFDDFF', 0.95); rim.position.set(900, 500, -700); scene.add(rim)
   const fill = new T.DirectionalLight('#FFFFFF', 0.28); fill.position.set(500, 100, 1200); scene.add(fill)
   R.domElement.addEventListener('webglcontextlost', e => { e.preventDefault() })
@@ -117,5 +118,5 @@ export const still = async (m: Man, q: Rect | null, scale: number, a = m.a): Pro
   if (!start()) return null
   let ok: () => void = () => undefined; const wait = new Promise<void>(r => { ok = r }), r = build(m, () => ok())
   if (m.hold !== 'none') { const { picReady } = await import('./pics'); if (!picReady(m.hold)) await Promise.race([wait, new Promise(s => setTimeout(s, 2500))]) }
-  const f = q ?? frameOf(r), z = Math.min(scale, 2300 / f.w, 2300 / f.h), w = Math.max(1, Math.round(f.w * z)), h = Math.max(1, Math.round(f.h * z)), c = document.createElement('canvas'); c.width = w; c.height = h; pose(r, a); shoot(r, f, c.getContext('2d')!, w, h); r.own(); return { c, q: f }
+  const f = q ?? frameOf(r), z = Math.min(scale, 2300 / f.w, 2300 / f.h), w = Math.max(1, Math.round(f.w * z)), h = Math.max(1, Math.round(f.h * z)), c = document.createElement('canvas'); c.width = w; c.height = h; r.root.rotation.set(0, 0, 0); occlusion(r.root, r.box.top, r.box.r).step(99); pose(r, a); shoot(r, f, c.getContext('2d')!, w, h); r.own(); return { c, q: f }
 }
