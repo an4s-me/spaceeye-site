@@ -1,0 +1,4 @@
+Contact: https://wa.me/9647705343096
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: ar, en
+Canonical: https://spaceeye.onrender.com/.well-known/security.txt
