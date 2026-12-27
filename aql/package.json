@@ -1,6 +1,6 @@
 {
   "name": "aql-did-aql",
-  "version": "1.9.2",
+  "version": "1.10.0",
   "private": true,
   "description": "عقل ضد عقل: SPACE EYE quiz show and IQ game (static page + WebSocket room relay)",
   "main": "server.js",
