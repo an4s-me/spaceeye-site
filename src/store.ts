@@ -60,17 +60,17 @@ export const useDrafts = (lang: Lang, full?: () => void) => {
   })
   /** Scenes the person has really worked on. Until then «both» is only a preview of the other two, whatever the browser agreed to store. */
   const own = useRef(new Set<Mode>(MODES.filter(m => ls.get(KEY(m)))))
-  const last = useRef({ key: '', t: 0, n: 0 }), timer = useRef<Record<string, number>>({})
+  const last = useRef({ key: '', t: 0, n: 0, open: false }), timer = useRef<Record<string, number>>({})
   const due = useRef(new Map<Mode, Scene>()), told = useRef(false)
   const write = (m: Mode) => { const s = due.current.get(m); clearTimeout(timer.current[m]); if (!s) return; due.current.delete(m); if (!ls.set(KEY(m), JSON.stringify(s)) && !told.current) { told.current = true; Full.current?.() } }
   const save = (m: Mode, s: Scene) => { due.current.set(m, s); clearTimeout(timer.current[m]); timer.current[m] = window.setTimeout(() => write(m), 180) }
   // a phone may close the page the moment it leaves the screen: nothing waits then
   useEffect(() => { const f = () => { for (const m of [...due.current.keys()]) write(m) }, h = () => { if (document.hidden) f() }; addEventListener('pagehide', f); document.addEventListener('visibilitychange', h); return () => { f(); removeEventListener('pagehide', f); document.removeEventListener('visibilitychange', h) } }, [])
-  const patch = useCallback((m: Mode, f: (s: Scene) => Scene, key = '') => {
+  const patch = useCallback((m: Mode, f: (s: Scene) => Scene, key = '', /** still under the finger */ open = false) => {
     const t = Date.now(), L = last.current, same = !!key && L.key === m + key, one = L.n === press.n
     // the same press always joins; small steps from the keyboard or a slider join while they follow quickly; two separate taps on a piece stay two steps
-    const join = same && ((one && (press.ids.size > 0 || t - press.up < 150)) || (t - L.t < 900 && (one || !key.startsWith('mv'))))
-    last.current = { key: m + key, t, n: press.n }; own.current.add(m)
+    const join = same && (L.open || (one && (press.ids.size > 0 || t - press.up < 150)) || (t - L.t < 900 && (one || !key.startsWith('mv'))))
+    last.current = { key: m + key, t, n: press.n, open }; own.current.add(m)
     setH(H => {
       const c = H[m], now = f(c.now)
       if (now === c.now) return H
@@ -91,7 +91,7 @@ export const useDrafts = (lang: Lang, full?: () => void) => {
   const ctl = (m: Mode): Ctl => ({
     scene: h[m].now, patch: (f, k) => patch(m, f, k),
     add: i => { if (h[m].now.items.length >= LIMITS.items) return null; const id = newId(); patch(m, s => ({ ...s, items: [...s.items, { ...i, id }] })); return id },
-    move: (id, p) => patch(m, s => ({ ...s, items: s.items.map(x => (x.id === id ? { ...x, ...p } : x)) }), 'mv' + id),
+    move: (id, p, final) => patch(m, s => ({ ...s, items: s.items.map(x => (x.id === id ? { ...x, ...p } : x)) }), 'mv' + id, !final),
     remove: id => patch(m, s => ({ ...s, items: s.items.filter(x => x.id !== id) })),
     order: (id, d) => patch(m, s => ({ ...s, items: shift(s.items, id, d) })),
     undo: () => step(m, -1), redo: () => step(m, 1), canUndo: h[m].past.length > 0, canRedo: h[m].next.length > 0

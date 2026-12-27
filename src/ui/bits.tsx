@@ -84,7 +84,9 @@ export const Sheet = ({ children, onClose, label, cls = '' }: { children: ReactN
     document.addEventListener('keydown', k, true)
     return () => { document.removeEventListener('keydown', k, true); prev?.focus?.() }
   }, [])
-  return <div className="veil" onPointerDown={e => { if (e.target === e.currentTarget) onClose?.() }}><div ref={r} className={'sheet ' + cls} role="dialog" aria-modal="true" aria-label={label} tabIndex={-1}>{children}</div></div>
+  // closed when the finger leaves, not when it lands, or the same tap would press what lies underneath
+  const out = useRef(false)
+  return <div className="veil" onPointerDown={e => { out.current = e.target === e.currentTarget }} onClick={e => { if (out.current && e.target === e.currentTarget) onClose?.(); out.current = false }}><div ref={r} className={'sheet ' + cls} role="dialog" aria-modal="true" aria-label={label} tabIndex={-1}>{children}</div></div>
 }
 
 let gl: boolean | undefined

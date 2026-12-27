@@ -7,7 +7,7 @@ import { calm } from './Snow'
 let line: Promise<void> = Promise.resolve()
 type Props = { card: Card; lang: Lang; onClose: () => void; toast: (s: string) => void; onCredit?: (v: boolean) => void; title?: string; /** choices that belong to this card only */ extra?: React.ReactNode }
 export const ExportSheet = ({ card, lang, onClose, toast, onCredit, title, extra }: Props) => {
-  const t = T(lang), [shape, setShape] = useState<ShapeK>('story'), [file, setFile] = useState<File | null>(null), [url, setUrl] = useState(''), [err, setErr] = useState(false), [safe, setSafe] = useState(false), [n, setN] = useState(0), [note, setNote] = useState<'' | 'cancelled' | 'noShare' | 'saved'>(''), run = useRef(0)
+  const t = T(lang), [shape, setShape] = useState<ShapeK>('story'), [file, setFile] = useState<File | null>(null), [url, setUrl] = useState(''), [err, setErr] = useState(false), [safe, setSafe] = useState(false), [n, setN] = useState(0), [note, setNote] = useState<'' | 'cancelled' | 'noShare' | 'saved' | 'longT'>(''), run = useRef(0)
   // The file is painted ahead of the tap and is dropped the moment the card changes, so Share never sends a stale image
   useEffect(() => {
     const id = ++run.current; let u = ''
@@ -21,7 +21,7 @@ export const ExportSheet = ({ card, lang, onClose, toast, onCredit, title, extra
   }, [card, shape, n])
   const app = inApp(), can = !!file && canShareFile(file)
   const doShare = async () => { if (!file) return; const r = await shareFile(file); setNote(r === 'cancel' ? 'cancelled' : r === 'fail' ? 'noShare' : '') }
-  const doSave = () => { if (!file) return; saveFile(file); setNote('saved'); toast(t('saved')) }
+  const doSave = () => { if (!file) return; saveFile(file); if (app) return setNote('longT') /* such apps often swallow a download without a word */; setNote('saved'); toast(t('saved')) }
   return (
     <Sheet label={title ?? t('expT')} onClose={onClose} cls="export">
       <div className={'print ' + shape + (calm() ? '' : ' reveal')} data-ready={!!file}>

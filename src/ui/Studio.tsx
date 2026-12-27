@@ -19,7 +19,7 @@ import { Spin, type SpinApi } from './Spin'
 import { Dyes, GroupIco, HeadArt, Ico, ItemArt, ManArt, PartArt, Sheet, TreeArt } from './bits'
 import { Pull, type Tall } from './Pull'
 import { Stage, type StageApi } from './Stage'
-import { puff } from './Snow'
+import { calm, puff } from './Snow'
 
 type Tab = string
 /** Six sections that always fit side by side; what each one holds sits in a second, short row. */
@@ -69,7 +69,7 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
   const go = (k: Tab, e?: React.MouseEvent) => { if (!(tabs.includes(k) || mode === 'both')) return; setTab(k); if (e) puff(e.clientX, (e.currentTarget as HTMLElement).getBoundingClientRect().top - 8, 8) }
   const group = bar.find(g => g.tabs.includes(tab)), pickTab = (k: Tab, e?: React.MouseEvent) => { setSel(null); setGrab(null); open(); setLay(false); go(k, e) }
   if (group) lastTab.current[half + group.id] = tab
-  useEffect(() => { strip.current?.querySelector<HTMLElement>('[aria-selected=true]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); if (grid.current) grid.current.scrollLeft = 0; grid.current?.querySelector<HTMLElement>('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' }) }, [tab])
+  useEffect(() => { strip.current?.querySelector<HTMLElement>('[aria-selected=true]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm() ? 'auto' : 'smooth' }); if (grid.current) grid.current.scrollLeft = 0; grid.current?.querySelector<HTMLElement>('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' }) }, [tab])
 
   useEffect(() => { if (gather) { setSel(null); setTab('crew') } }, [gather])
   const patchMan = (p: Partial<Man>, key?: string) => ctl.patch(s => { const man = { ...s.man, ...p }; return { ...s, man, items: shared ? s.items : followMan(s.items, s.man, man) } }, key)
@@ -117,7 +117,7 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
     if (id) setSel(at || k === 'photo' ? id : null)
     const b = document.querySelector('.world')?.getBoundingClientRect(); if (b) puff(b.left + (x * b.width), b.top + y * b.height, 9)
   }
-  useEffect(() => { document.querySelector<HTMLElement>('.shelves [aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }) }, [shelf, tab])
+  useEffect(() => { document.querySelector<HTMLElement>('.shelves [aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm() ? 'auto' : 'smooth' }) }, [shelf, tab])
   // ---- the person's own pictures ----
   const askPic = (id: string | null) => { if (!id && scene.items.filter(i => i.k === 'photo').length >= LIMITS.photos) return toast(t('photoMax')); swap.current = id; file.current!.value = ''; file.current!.click() }
   const gotPic = async (f?: File) => { if (!f) return; try { const im = await loadPicture(f); if (!im.naturalWidth) throw new Error(); setPic({ im, alpha: /png|webp|gif|svg/.test(f.type), swap: swap.current }) } catch { toast(t('photoBad')) } }
@@ -156,11 +156,11 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
     const i0 = S.current.scene.items.find(q => q.id === id); if (!i0) return
     const i = see(i0, Live.current), d = e.shiftKey ? 0.03 : 0.008, m = (p: Partial<Item>) => { e.preventDefault(); setSel(id); put(id, p, true) }
     if (e.key === 'ArrowLeft') m({ x: i.x - d }); else if (e.key === 'ArrowRight') m({ x: i.x + d }); else if (e.key === 'ArrowUp') m({ y: i.y - d * 0.56 }); else if (e.key === 'ArrowDown') m({ y: i.y + d * 0.56 })
-    else if (e.key === '+' || e.key === '=') m({ s: Math.min(3, i.s * 1.1) }); else if (e.key === '-') m({ s: Math.max(0.25, i.s / 1.1) }); else if (e.key === '[') m({ r: i.r - 8 }); else if (e.key === ']') m({ r: i.r + 8 })
+    else if (e.key === '+' || e.key === '=') m({ s: Math.min(3, i.s * 1.1) }); else if (e.key === '-') m({ s: Math.max(0.25, i.s / 1.1) }); else if (e.key === '[' || e.code === 'BracketLeft') m({ r: i.r - 8 }); else if (e.key === ']' || e.code === 'BracketRight') m({ r: i.r + 8 })
     else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); S.current.remove(id) } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel(sel === id ? null : id) } else if (e.key === 'Escape') setSel(null)
   }
   useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (!(e.ctrlKey || e.metaKey) || (e.target as HTMLElement).closest('input,textarea')) return; /* by its place on the keyboard when the letters are not Latin ones */ const is = (l: string) => e.key.toLowerCase() === l || (e.code === 'Key' + l.toUpperCase() && !/^[a-z]$/i.test(e.key)); if (is('z')) { e.preventDefault(); if (e.shiftKey) S.current.redo?.(); else S.current.undo() } if (is('y')) { e.preventDefault(); S.current.redo?.() } }
+    const k = (e: KeyboardEvent) => { if (!(e.ctrlKey || e.metaKey) || (e.target as HTMLElement).closest?.('input,textarea')) return; /* by its place on the keyboard when the letters are not Latin ones */ const is = (l: string) => e.key.toLowerCase() === l || (e.code === 'Key' + l.toUpperCase() && !/^[a-z]$/i.test(e.key)); if (is('z')) { e.preventDefault(); if (e.shiftKey) S.current.redo?.(); else S.current.undo() } if (is('y')) { e.preventDefault(); S.current.redo?.() } }
     window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k)
   }, [])
 
@@ -214,7 +214,7 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
   if (half === 'man' && (part || kin.length)) head = <>{kin.length ? <div className="seg kin" role="group" aria-label={t('whichOne')}>{kin.filter(worn).map(k => <button key={k} data-g={k} aria-pressed={part === k} onClick={() => take(k)}>{t(`p_${k}` as Key)}</button>)}</div> : null}{part && scene.man.adj[part] ? <button className="link unadj" onClick={() => setAdj(part, [0, 0, 1, 0, 0], '')}>{t('unadj')}</button> : null}{head}</>
   // A selected decoration takes over the drawer header, so its tools are always under the thumb
   if (cur && tab !== 'text') head = <div className="tools" role="toolbar" aria-label={n(cur.k)}>
-    <button className="rb hot" aria-label={t('del')} title={t('del')} onClick={() => { ctl.remove(cur.id); setSel(null) }}><Ico n="trash" /></button>
+    <button className="rb hot" aria-label={t('del')} title={t('del')} onClick={e => { const keys = e.currentTarget.matches(':focus-visible'); ctl.remove(cur.id); setSel(null); if (keys) setTimeout(() => (strip.current?.querySelector<HTMLElement>('[aria-selected=true]') ?? grid.current?.querySelector<HTMLElement>('button'))?.focus()) }}><Ico n="trash" /></button>
     <button className="rb" aria-label={t('smaller')} title={t('smaller')} onClick={() => nudge({ s: Math.max(0.25, cur.s / 1.15) })}><Ico n="minus" /></button>
     <button className="rb" aria-label={t('bigger')} title={t('bigger')} onClick={() => nudge({ s: Math.min(3, cur.s * 1.15) })}><Ico n="plus" /></button>
     <button className="rb" aria-label={t('rot')} title={t('rot')} onClick={() => nudge({ r: ((cur.r + 15 + 180) % 360) - 180 })}><Ico n="rot" /></button>
@@ -249,7 +249,7 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
           onItem={put} crew={crew} spinning={!!spin} onSpin={(dx, ph) => wheel.current?.drag(dx, ph)}
           onSubject={mode !== 'tree' && !shared ? (x, y) => patchMan({ x, y }, 'pos') : undefined} onTreeMove={mode !== 'man' && !shared ? (x, y) => patchTree({ x, y }, 'tpos') : undefined} onText={tabs.includes('text') ? (x, y) => patchText({ x, y }, 'txt') : undefined}
           onPart={p => { setGrab(null); if (mode === 'both') face('man', p); else go(p) }} onSide={mode === 'both' ? h => { if (h !== half) face(h) } : undefined} part={part} onGrab={take} ball={ball} onBall={(i, k, st) => { if (st) ballSize.current = freeBuild(S.current.scene.man); else shape(b => { b.balls[i] = Math.min(1.5, Math.max(0.35, (ballSize.current.balls[i] ?? 1) * k)); return b }, 'bs' + i) }} onAdj={(k, v) => setAdj(k, v)} onSize={(k, st) => { const z = Size.current; if (!z) return; if (st) size0.current = z.v; else z.set(Math.min(z.hi, Math.max(z.lo, size0.current * k))) }}
-          onKeyItem={onKeyItem} nameOf={n} tagOf={tagOf} onPointer={onPointer} showSlots={mode !== 'man' && !!cur && !GROUND.has(cur.k)} subjectLabel={t('sideMan')} waiting={[t('figLate'), t('figFail')]}>{children}</Stage>
+          onKeyItem={onKeyItem} nameOf={n} tagOf={tagOf} onPointer={onPointer} showSlots={mode !== 'man' && !!cur && !GROUND.has(cur.k)} subjectLabel={t('sideMan')} treeLabel={t('sideTree')} waiting={[t('figLate'), t('figFail')]}>{children}</Stage>
         {framed || all || full ? null : <Spin key={who} a={who === 'man' ? manA : treeA} on={turn} label={`${t('spin')}: ${t(who === 'man' ? 'sideMan' : 'sideTree')}`} left={t('spinL')} right={t('spinR')} hint={t('spinHint')} api={wheel} />}
         {size && !all && !full ? <Sizer label={`${t('size')}: ${size.k}`} v={size.v} lo={size.lo} hi={size.hi} on={size.set} end={endSize} /> : null}
         {mode === 'both' && !shared ? <div className="sides" role="group"><button aria-pressed={half === 'man'} aria-label={t('sideMan')} title={t('sideMan')} onClick={() => face('man')}><ItemArt k="minisnow" /></button><button aria-pressed={half === 'tree'} aria-label={t('sideTree')} title={t('sideTree')} onClick={() => face('tree')}><ItemArt k="pinelet" /></button></div> : null}

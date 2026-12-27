@@ -1,10 +1,10 @@
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BGS, REACTIONS } from '../../shared/ids'
-import { cleanMan, DEFAULT_MAN, DEFAULT_TEXT, LIMITS, W, H, type Man } from '../../shared/scene'
+import { cleanMan, DEFAULT_MAN, DEFAULT_TEXT, LIMITS, W, H, type Item, type Man } from '../../shared/scene'
 import { MOODS } from '../presets'
 import { CODE_RE, normCode } from '../../shared/protocol'
 import { asset, copy, paintTree, type Card } from '../export'
-import { crewLayers, crewStand, pinsOut, sceneLayers, standAt, nameAt, pin, plateW, see } from '../art/scene'
+import { crewLayers, crewStand, followMan, HOME_POSE, pinsOut, sceneLayers, standAt, nameAt, pin, plateW, see } from '../art/scene'
 import { wrapDeg } from '../art/spin'
 import { GREET, nm, T, why, type Key, type Lang } from '../i18n'
 import { layout, dirOf, fitLine, type Placed } from '../text'
@@ -19,16 +19,19 @@ import { part } from './Safe'
 
 /** Asked before the address changes under an open room. True means «stay here». */
 export type Guard = React.MutableRefObject<((to: string) => boolean) | null>
-type Props = { code: string; lang: Lang; solo: Man; go: (h: string, swap?: boolean) => void; toast: (s: string) => void; guard: Guard }
+type Props = { code: string; lang: Lang; solo: Man; /** what the person pinned on him, photos aside */ pins: Item[]; go: (h: string, swap?: boolean) => void; toast: (s: string) => void; guard: Guard }
 const link = (c: string) => `${location.origin}${location.pathname}#room-${c}`
 const HUES = ['#C93F42', '#2A6B5C', '#D9723B', '#2B4A6F', '#7C3F63', '#8A5A3C']
 
 /** People paste the whole invite where the code goes, and that is fine. */
 const codeIn = (v: string) => (/room-([0-9a-z]{8})/i.exec(v)?.[1] ?? v).toUpperCase().slice(0, 12)
 
+/** Rooms this page walked out of on purpose. Back, or an old link in this tab, asks before going in again. */
+const left = new Set<string>()
+
 /** Nobody has to type anything to get in: a friendly stand-in name until they pick their own. */
 const NICK = { ar: ['ندفة', 'ثلّوج', 'بردان', 'دفيان', 'گطنة', 'شتوي', 'جليدة', 'رايقة'], en: ['Flurry', 'Frosty', 'Mitten', 'Cocoa', 'Icicle', 'Pinecone', 'Chilly', 'Snowdrop'] }
-export const Room = ({ code, lang, solo: mine0, go, toast, guard }: Props) => {
+export const Room = ({ code, lang, solo: mine0, pins, go, toast, guard }: Props) => {
   // Someone who never opened the studio still arrives dressed, so a room is never six copies of one snowman
   const solo = useMemo(() => (JSON.stringify({ ...mine0, x: 0, y: 0, s: 0 }) === JSON.stringify({ ...DEFAULT_MAN, x: 0, y: 0, s: 0 }) ? cleanMan({ ...MOODS[Math.floor(Math.random() * MOODS.length)].make().man, a: 0 }) : { ...mine0, a: 0 }), [mine0])
   const t = T(lang)
@@ -37,7 +40,8 @@ export const Room = ({ code, lang, solo: mine0, go, toast, guard }: Props) => {
   const me = () => (ls.get('thaljati:name') ?? '').trim() || NICK[lang][Math.floor(Math.random() * NICK[lang].length)]
   useEffect(() => { wake() }, [])
   const [was, setWas] = useState<ReturnType<typeof oldSeat>>(null)
-  const fresh = () => { setWas(null); void r.join(invited, me(), solo) }
+  const wearing = useMemo(() => followMan(pins, mine0, { ...mine0, ...HOME_POSE }), [pins, mine0]), dress = (c: string | null) => { if (c) r.pinUp(wearing) }
+  const fresh = () => { setWas(null); void r.join(invited, me(), solo).then(dress) }
   /** An invite link goes straight in. A refresh keeps this tab's own seat; a second tab is a new guest; a closed tab is offered its old place. */
   const enter = () => { tried.current = code; void (async () => {
     const mine = tabSeat(code)
@@ -47,10 +51,12 @@ export const Room = ({ code, lang, solo: mine0, go, toast, guard }: Props) => {
     fresh()
   })() }
   const back = async () => { const s = was!; setWas(null); if (!(await claim(s.id)) || !(await r.resume(code, s))) fresh() }
-  useEffect(() => { if (code && tried.current !== code && r.status === 'idle') enter() }, [code, r.status])
+  const [again0, setAgain] = useState(false)
+  useEffect(() => { if (!code || tried.current === code || r.status !== 'idle') return; if (left.has(invited)) { tried.current = code; setAgain(true) } else enter() }, [code, r.status])
   useEffect(() => { if (r.state && r.status === 'in' && code !== r.state.code) { tried.current = r.state.code; go('room-' + r.state.code, true) } }, [r.state?.code, r.status])
   if (r.state && (r.status === 'in' || r.status === 'lost')) return <Live r={r} lang={lang} toast={toast} go={go} guard={guard} />
   if (r.status === 'elsewhere') return <main className="lobby"><img className="back" src={asset('bg/night.webp')} alt="" /><div className="card"><button className="rb x" aria-label={t('home')} onClick={() => go('')}><Ico n="home" /></button><h1>{t('elseT')}</h1><p>{t('elseB')}</p><button className="felt big" onClick={async () => { const s = oldSeat(code); if (s && await r.resume(code, s)) return }}>{t('takeBack')}</button><button className="felt quiet" onClick={fresh}>{t('asGuest')}</button></div></main>
+  if (again0) return <main className="lobby"><img className="back" src={asset('bg/night.webp')} alt="" /><div className="card"><button className="rb x" aria-label={t('home')} onClick={() => go('', true)}><Ico n="home" /></button><h1>{t('leftT')}</h1><p>{t('leftB')}</p><button className="felt big" data-a="reenter" onClick={() => { left.delete(invited); setAgain(false); enter() }}>{t('leftGo')}</button><button className="felt quiet" onClick={() => go('', true)}>{t('home')}</button></div></main>
   if (was) return <main className="lobby"><img className="back" src={asset('bg/night.webp')} alt="" /><div className="card"><button className="rb x" aria-label={t('home')} onClick={() => go('')}><Ico n="home" /></button><h1>{t('wasT')}</h1><p>{t('wasB')}</p><button className="felt big" onClick={back}><bdi>{t('backAs')} «{was.name}»</bdi></button><button className="felt quiet" onClick={fresh}>{t('asGuest')}</button></div></main>
   const busy = r.status === 'joining'
   const err = r.status === 'ended' ? (r.err === 'ended' || r.err === 'out' ? 'e_' + r.err : 'e_room_not_found') : r.err ? (['room_not_found', 'room_full', 'rate', 'net', 'code', 'shut'].includes(r.err) ? 'e_' + r.err : r.err === 'seat' ? 'e_room_not_found' : 'e_net') : ''
@@ -63,8 +69,8 @@ export const Room = ({ code, lang, solo: mine0, go, toast, guard }: Props) => {
           {err ? <p className="err" role="alert">{t(err as Key)}</p> : <p>{t('roomS')}</p>}
           {again ? <button className="felt big" onClick={enter}>{t('retry')}</button> : <>
             <div className="town" aria-hidden="true"><HeadArt m={{ ...solo, hat: 'sidara' }} /><ItemArt k="pinelet" /><HeadArt m={{ ...solo, hat: 'party', hatC: 'gold', eyes: 'happy' }} /></div>
-            <button className="felt big" onClick={() => void r.create(me(), solo)}>{t('create')}</button>
-            <form className="join" onSubmit={e => { e.preventDefault(); if (!CODE_RE.test(C)) return r.setErr('code'); void r.join(C, me(), solo) }}><label className="fld"><span>{t('or')}</span><input dir="ltr" value={typed} placeholder="XXXXXXXX" maxLength={200} autoCapitalize="characters" autoComplete="off" spellCheck={false} aria-label={t('code')} onChange={e => setTyped(codeIn(e.target.value))} /></label><button className="felt quiet">{t('join')}</button></form></>}
+            <button className="felt big" onClick={() => void r.create(me(), solo).then(dress)}>{t('create')}</button>
+            <form className="join" onSubmit={e => { e.preventDefault(); if (!CODE_RE.test(C)) return r.setErr('code'); void r.join(C, me(), solo).then(dress) }}><label className="fld"><span>{t('or')}</span><input dir="ltr" value={typed} placeholder="XXXXXXXX" maxLength={200} autoCapitalize="characters" autoComplete="off" spellCheck={false} aria-label={t('code')} onChange={e => setTyped(codeIn(e.target.value))} /></label><button className="felt quiet">{t('join')}</button></form></>}
         </>}
       </div>
     </main>
@@ -135,8 +141,8 @@ const Live = ({ r, lang, toast, go, guard }: { r: RoomApi } & Pick<Props, 'lang'
     <button className={'state' + (lost ? ' lost2' : '')} onClick={() => setSheet('members')} aria-label={`${t('members')}: ${on} / 6`}><i aria-hidden="true" /><b dir="ltr">{s.members.length}/6</b><span>{lost ? t('reconn') : on === s.members.length ? t('onLine') : `${s.members.length - on} ${t('st_off')}`}</span><Ico n="gear" /></button>
     <button className="felt gold inv" aria-label={t('inviteF')} onClick={() => setSheet('invite')}><Ico n="add" /><span>{t('invShort')}</span></button>
   </>
-  const strip = <div className="seats" role="list" aria-label={t('members')}>{s.members.map(m => <button key={m.id} role="listitem" data-seat={m.id} className={(m.online ? '' : 'off') + (m.id === r.you ? ' me' : '')} style={{ ['--hue' as string]: hue(m.id) }} onClick={() => setSheet('members')} aria-label={`${m.name}: ${m.id === s.hostId ? t('host') + ', ' : ''}${t(m.online ? 'st_on' : 'st_off')}`}><span className="face"><HeadArt m={m.man} />{m.id === s.hostId ? <u className="crown"><Ico n="crown" /></u> : null}{m.ready ? <u className="rdy"><Ico n="snowball" /></u> : null}<i className="dot" /></span><b dir="auto">{m.name}</b></button>)}
-    {Array.from({ length: 6 - s.members.length }, (_, i) => <button key={'e' + i} role="listitem" className="open" aria-label={t('openSeat')} onClick={() => setSheet('invite')}><span className="face"><Ico n="add" /></span><b>{i ? ' ' : t('invShort')}</b></button>)}</div>
+  const strip = <div className="seats" role="group" aria-label={t('members')}>{s.members.map(m => <button key={m.id} data-seat={m.id} className={(m.online ? '' : 'off') + (m.id === r.you ? ' me' : '')} style={{ ['--hue' as string]: hue(m.id) }} onClick={() => setSheet('members')} aria-label={`${m.name}: ${m.id === s.hostId ? t('host') + ', ' : ''}${t(m.online ? 'st_on' : 'st_off')}`}><span className="face"><HeadArt m={m.man} />{m.id === s.hostId ? <u className="crown"><Ico n="crown" /></u> : null}{m.ready ? <u className="rdy"><Ico n="snowball" /></u> : null}<i className="dot" /></span><b dir="auto">{m.name}</b></button>)}
+    {Array.from({ length: 6 - s.members.length }, (_, i) => <button key={'e' + i} className="open" aria-label={t('openSeat')} onClick={() => setSheet('invite')}><span className="face"><Ico n="add" /></span><b>{i ? ' ' : t('invShort')}</b></button>)}</div>
   const side = <>
     <div className="floats" aria-hidden="true">{r.floats.map(f => <span key={f.n} style={{ insetInlineEnd: 14 + (Math.floor(f.n * 1000) % 60) }}><ItemArt k={f.k} /><b style={{ background: hue(f.id) }}>{nameOf(f.id)}</b></span>)}</div>
     {lost ? <p className="lost" role="alert">{t('offline')}</p> : null}
@@ -181,7 +187,7 @@ const Live = ({ r, lang, toast, go, guard }: { r: RoomApi } & Pick<Props, 'lang'
       <p className="hint">{t('ttl')}</p></Sheet> : null}
     {sheet === 'war' ? <Sheet label={t('war')} onClose={() => setSheet('')} cls="lobbyw"><button className="rb x" aria-label={t('close')} onClick={() => setSheet('')}><Ico n="close" /></button><h2>{t('war')}</h2><p className="hint">{t('warB')}</p>{lobby()}{canTown() ? <button className="link" data-a="stroll" onClick={() => { setSheet(''); setStroll(true) }}>{t('warWalk')}</button> : null}</Sheet> : null}
     {card ? <ExportSheet card={card} lang={lang} title={t('r_all')} toast={toast} extra={pose} onClose={() => setSheet('')} /> : null}
-    {sheet === 'leave' ? <Sheet label={t('leaveQ')} onClose={() => { setTo(''); setSheet('') }} cls="small"><h2>{t('leaveQ')}</h2><p>{t('leaveB')}</p><div className="row"><button className="felt" onClick={() => { guard.current = null; r.leave(); go(to, true) }}>{t('leave')}</button><button className="felt quiet" onClick={() => { setTo(''); setSheet('') }}>{t('stayIn')}</button></div></Sheet> : null}
+    {sheet === 'leave' ? <Sheet label={t('leaveQ')} onClose={() => { setTo(''); setSheet('') }} cls="small"><h2>{t('leaveQ')}</h2><p>{t('leaveB')}</p><div className="row"><button className="felt" onClick={() => { guard.current = null; left.add(s.code); r.leave(); go(to, true) }}>{t('leave')}</button><button className="felt quiet" onClick={() => { setTo(''); setSheet('') }}>{t('stayIn')}</button></div></Sheet> : null}
     {sheet === 'out' ? <Sheet label={t('kick')} onClose={() => setSheet('members')} cls="small"><h2><bdi>{nameOf(out)}</bdi><br />{t('kickQ')}</h2><p>{t('kickB')}</p><div className="row"><button className="felt" data-a="outshut" onClick={() => { void r.host({ shut: true }); void r.kick(out); setSheet('members') }}>{t('kickShut')}</button><button className="felt quiet" data-a="outonly" onClick={() => { void r.kick(out); setSheet('members') }}>{t('kickOnly')}</button><button className="link" onClick={() => setSheet('members')}>{t('cancel')}</button></div></Sheet> : null}
     {sheet === 'end' ? <Sheet label={t('endQ')} onClose={() => setSheet('')} cls="small"><h2>{t('endQ')}</h2><p>{t('endB')}</p><div className="row"><button className="felt" onClick={() => r.end()}>{t('end')}</button><button className="felt quiet" onClick={() => setSheet('')}>{t('cancel')}</button></div></Sheet> : null}
   </>

@@ -5,9 +5,10 @@ import { calm, haptic } from './Snow'
 export type SpinApi = { drag: (dx: number, phase: 'start' | 'move' | 'end') => void; to: (a: number) => void }
 type Props = { a: number; on: (a: number, done: boolean) => void; label: string; left: string; right: string; hint?: string; api?: React.MutableRefObject<SpinApi | null> }
 const CLICKS = [0, 90, 180, -90]
+let known = false
 /** The turntable under the subject: a ridged wheel you push with a thumb. It coasts, then settles on a side if one is close. */
 export const Spin = ({ a, on, label, left, right, hint, api }: Props) => {
-  const st = useRef({ a, v: 0, t: 0, raf: 0, x: 0, held: false }), On = useRef(on), [hot, setHot] = useState(false), [seen, setSeen] = useState(false)
+  const st = useRef({ a, v: 0, t: 0, raf: 0, x: 0, held: false }), On = useRef(on), [hot, setHot] = useState(false), [seen, tellSeen] = useState(known), setSeen = (v: boolean) => { known = v; tellSeen(v) }
   On.current = on; if (!st.current.held && !st.current.raf) st.current.a = a
   const s = st.current, stop = () => { cancelAnimationFrame(s.raf); s.raf = 0 }
   // taken away in mid-turn (another drawer, the other figure): he stays exactly as he looks now, and that is what is kept

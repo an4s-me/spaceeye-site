@@ -66,7 +66,7 @@ type Props = {
   scene: Scene; focus: string; /** everyone in the room, me included, already on their spots */ crew?: { pals: Pal[]; me: string; hue: (id: string) => string; away: string }; sel: string | null; setSel: (id: string | null) => void
   onItem: (id: string, p: Partial<Item>, final: boolean) => void; onSubject?: (x: number, y: number) => void; onText?: (x: number, y: number) => void
   onPart?: (part: string) => void; /** a piece (or a ball) was taken by hand */ onGrab?: (k: Adj | `ball${number}` | null) => void; ball?: number | null; onBall?: (i: number, k: number, start: boolean) => void; onSide?: (s: 'man' | 'tree') => void; onTreeMove?: (x: number, y: number) => void; part?: Adj | null; spinning?: boolean; onSpin?: (dx: number, phase: 'start' | 'move' | 'end') => void; onAdj?: (p: Adj, v: Nudge) => void; onSize?: (k: number, start: boolean) => void; onKeyItem: (e: React.KeyboardEvent, id: string) => void; nameOf: (k: string) => string; tagOf?: (id: string) => string | undefined
-  api?: React.MutableRefObject<StageApi | null>; onPointer?: (x: number, y: number) => void; ledge?: number; children?: ReactNode; showSlots?: boolean; subjectLabel: string; /** said while the snowman himself is still downloading, and when he did not come */ waiting: [string, string]; pad?: Pad
+  api?: React.MutableRefObject<StageApi | null>; onPointer?: (x: number, y: number) => void; ledge?: number; children?: ReactNode; showSlots?: boolean; subjectLabel: string; treeLabel: string; /** said while the snowman himself is still downloading, and when he did not come */ waiting: [string, string]; pad?: Pad
 }
 /** Which piece of the world each wardrobe tab looks at. */
 const TREE_FOCUS = new Set(['shape', 'orn', 'garland', 'lights', 'topper', 'stand', 'tprops'])
@@ -236,7 +236,7 @@ export const Stage = (p: Props) => {
         <img className="bg" key={scene.bg} src={asset(`bg/${scene.bg}.webp`)} alt="" draggable={false} />{!r.frame && vp[0] / cam.z > 1601 ? ['l', 'r'].map(k => <img key={scene.bg + k} className={'bg ' + k} src={asset(`bg/${scene.bg}.webp`)} alt="" draggable={false} />) : null}
         {L.behind.map(orn(false))}
         {L.treeBack.map(orn(true))}
-        {hasTree ? <div className="subject" role="img" aria-label={p.nameOf('classic')} style={{ transform: `translate(${scene.tree.x * W}px,${scene.tree.y * H}px) scale(${scene.tree.s})` }}><Raw html={treeArt} cls="squish" key={squishT} /><Raw html={sparkle} /></div> : null}
+        {hasTree ? <div className="subject" role="img" aria-label={`${p.treeLabel}: ${p.nameOf(scene.tree.shape)}`} style={{ transform: `translate(${scene.tree.x * W}px,${scene.tree.y * H}px) scale(${scene.tree.s})` }}><Raw html={treeArt} cls="squish" key={squishT} /><Raw html={sparkle} /></div> : null}
         {L.treeFront.map(orn(false))}
         {p.crew?.pals.filter(q => q.id !== p.crew!.me && q.man.y <= scene.man.y).map(q => <Friend key={q.id} p={q} z={cam.z} bg={scene.bg} n={crewN} hue={p.crew!.hue(q.id)} away={p.crew!.away} />)}
         {L.manBack.map(orn(true))}

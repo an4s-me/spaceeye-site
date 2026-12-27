@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Socket } from 'socket.io-client'
-import { DEFAULT_TEXT, type Item, type Man, type Scene } from '../shared/scene'
+import { DEFAULT_TEXT, LIMITS, type Item, type Man, type Scene } from '../shared/scene'
 import type { Snap, WarInfo } from '../shared/war'
 import type { Ack, Entry, Op, RoomItem, RoomState } from '../shared/protocol'
 import { ls, shift, type Ctl } from './store'
@@ -54,10 +54,10 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
     }
     const s = { ...s0, items, tree, members: withMine(s0.members) }; St.current = s; setState(s)
   }
-  const withMine = (l: RoomState['members']) => { const m = mine.current; return m ? l.map(x => (x.id === You.current ? { ...x, man: m } : x)) : l }
+  const withMine = (l: RoomState['members']) => { const m = mine.current, w = wish.current; return m || w ? l.map(x => (x.id === You.current ? { ...x, ...w, ...(m ? { man: m } : {}) } : x)) : l }
 
   /** My newest design until the server says it has it, and the number of the change it belongs to. */
-  const mine = useRef<Man | null>(null), mt = useRef(0), mseq = useRef(0), stale = useRef(false)
+  const mine = useRef<Man | null>(null), mt = useRef(0), mseq = useRef(0), stale = useRef(false), /** my name and «show me on the card», likewise */ wish = useRef<{ name?: string; inCard?: boolean } | null>(null)
   type Wait = { op: Op; done: (a: Ack) => void; tries: number; out: boolean }
   const waiting = useRef(new Map<string, Wait>()), fly = useRef(new Set<string>()), next = useRef(new Map<string, Partial<Item>>()), undo = useRef<(() => void)[]>([])
 
@@ -71,6 +71,8 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
 
   /** Shown at once here; if the server says no, its own picture of the room comes back. */
   const tell = (ev: string, v: unknown) => sock.current?.emit(ev, v, (a?: { ok: boolean }) => { if (a && !a.ok) setTimeout(sync, 900) })
+  const pushWish = () => { const w = wish.current, s = sock.current; if (!w || !s?.connected || !seated.current) return; for (const k of ['name', 'inCard'] as const) { const v = w[k]; if (v === undefined) continue; s.timeout(6000).emit(k === 'name' ? 'name' : 'consent', v, (e: Error | null, a?: { ok: boolean; err?: string }) => { const n = wish.current; if (!n || n[k] !== v) return; if (e || (a && !a.ok && a.err !== 'name')) { setTimeout(pushWish, 1200); return } const { [k]: _, ...rest } = n; wish.current = Object.keys(rest).length ? rest : null }) } }
+  const want = (w: { name?: string; inCard?: boolean }) => { wish.current = { ...wish.current, ...w }; put(s => ({ ...s, members: withMine(s.members) })); pushWish() }
 
   const open = async () => {
     if (sock.current) return sock.current
@@ -139,8 +141,8 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
     })
   }
   const send = (op: Op, done: (a: Ack) => void) => { waiting.current.set(op.id, { op, done, tries: 0, out: false }); fire(op.id) }
-  resend.current = () => { for (const w of waiting.current.values()) w.out = false; for (const id of [...waiting.current.keys()]) fire(id); for (const id of [...next.current.keys()]) pump(id); if (mine.current) pushMan() }
-  forget.current = () => { waiting.current.clear(); fly.current.clear(); next.current.clear(); undo.current = []; setUndoN(0); clearTimeout(mt.current); mt.current = 0; mine.current = null }
+  resend.current = () => { for (const w of waiting.current.values()) w.out = false; for (const id of [...waiting.current.keys()]) fire(id); for (const id of [...next.current.keys()]) pump(id); if (mine.current) pushMan(); pushWish() }
+  forget.current = () => { waiting.current.clear(); fly.current.clear(); next.current.clear(); undo.current = []; setUndoN(0); clearTimeout(mt.current); mt.current = 0; mine.current = null; wish.current = null }
   const bump = (a: Ack, f: (s: RoomState) => RoomState) => put(s => { const n = f(s); return a.ok && a.rev ? { ...n, rev: Math.max(s.rev, a.rev) } : n })
   const drop = (id: string) => setOvr(o => { const { [id]: _, ...r } = o; return r })
   const pump = (id: string) => {
@@ -232,17 +234,19 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
     create: (name: string, man: Man) => enter('create', { name, man }, name),
     join: (code: string, name: string, man: Man) => enter('join', { code, name, man }, name),
     resume: (code: string, s = tabSeat(code)) => (s ? enter('rejoin', { code, id: s.id, key: s.key, seal: ls.get(sealKey(code)) ?? undefined }, s.name) : Promise.resolve(null)),
-    rename: (n: string) => { const name = n.trim(); if (!name) return; ls.set('thaljati:name', name); if (seat.current) { seat.current.name = name; keepSeat(seat.current.code, { id: seat.current.id, key: seat.current.key, name }) } put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, name } : m)) })); tell('name', name) },
-    leave: () => { const s = sock.current; if (s?.connected) s.emit('leave', () => stop('idle')); setTimeout(() => stop('idle'), 400) },
+    rename: (n: string) => { const name = n.trim(); if (!name) return; ls.set('thaljati:name', name); if (seat.current) { seat.current.name = name; keepSeat(seat.current.code, { id: seat.current.id, key: seat.current.key, name }) } want({ name }) },
+    leave: () => { const s = sock.current; let gone = false; const end = () => { if (gone) return; gone = true; if (sock.current === s) stop('idle') /* never the line of the room opened after this one */ }; if (s?.connected) s.emit('leave', end); setTimeout(end, 400) },
     end: () => sock.current?.emit('end', () => undefined),
     kick: (id: string) => new Promise<Ack>(ok => sock.current?.emit('kick', id, ok)),
-    consent: (v: boolean) => { put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, inCard: v } : m)) })); tell('consent', v) },
+    consent: (v: boolean) => want({ inCard: v }),
     host: (p: Partial<Pick<RoomState, 'bg' | 'greet' | 'shut'>>) => new Promise<Ack>(ok => sock.current?.emit('host', p, ok)),
     cursor: (x: number, y: number, a?: number) => { const t = Date.now(); if (t - curT.current < 70) return; curT.current = t; sock.current?.volatile.emit('cur', { x, y, a }) },
     war, line, closeWar: () => setWar(null),
     ready: (v: boolean) => { put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, ready: v } : m)) })); tell('ready', v) },
     startWar: () => new Promise<Ack>(ok => sock.current?.emit('war:start', ok)),
-    react: (k: string) => sock.current?.emit('react', k)
+    react: (k: string) => sock.current?.emit('react', k),
+    /** What is pinned on my own snowman comes in with him. */
+    pinUp: (l: Item[]) => { if (St.current?.items.some(i => i.by === You.current)) return; for (const i of l.slice(0, LIMITS.pins)) rawAdd({ ...i, id: newId() }) }
   }
 }
 export type RoomApi = ReturnType<typeof useRoom>
