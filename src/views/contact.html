@@ -1,0 +1,97 @@
+<header class="phd compact">
+  <div class="wrap phd-in">
+    <div class="phd-main">
+      <nav class="crumbs" aria-label="مكانك بالموقع"><a href="#home">الرئيسية</a><i class="sep" aria-hidden="true"></i><span>تواصل</span></nav>
+      <h1 class="pt" tabindex="-1">{{split:خلّ نبني مشروعك}}</h1>
+      <p class="pl">رسالة وحدة تكفي حتى نبدأ. اختار نوع رسالتك، واكتبها هنا، وهي تتكوّن قدامك وتنرسل على واتساب.</p>
+    </div>
+    <div class="ins" data-eye="contact" aria-hidden="true"></div>
+  </div>
+  <div class="hz" aria-hidden="true"></div>
+</header>
+<section class="svc-body">
+  <div class="wrap">
+    <div class="ct">
+      <div>
+        <form class="brief" id="brief" novalidate data-mode="project">
+          <div class="mode" role="radiogroup" aria-label="نوع الرسالة">
+            <label class="md"><input type="radio" name="mode" value="project" checked><span><b>عندي مشروع</b><small>طلب خدمة أو أكثر</small></span></label>
+            <label class="md"><input type="radio" name="mode" value="question"><span><b>عندي سؤال</b><small>استفسار سريع</small></span></label>
+          </div>
+          <div class="fld"><label for="f-name"><span class="mono">01</span><span class="p-only">اسم المشروع أو العلامة</span><span class="q-only">اسمك أو اسم علامتك <small>(اختياري)</small></span></label><input id="f-name" name="name" maxlength="60" autocomplete="organization" enterkeyhint="next" placeholder="الاسم الحالي، أو اكتب إنه لسه مو محدد"></div>
+          <div class="fld p-only"><label for="f-field"><span class="mono">02</span>مجال العمل</label><input id="f-field" name="field" maxlength="60" autocomplete="off" enterkeyhint="next" placeholder="مطعم، متجر، عيادة، مدرّس…"></div>
+          <fieldset class="fld p-only"><legend><span class="mono">03</span>شنو تحتاج؟</legend>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="svc" data-k="identity" value="الهوية البصرية"><span>الهوية البصرية</span></label>
+              <label class="opt"><input type="checkbox" name="svc" data-k="booklets" value="تصميم ملزمة"><span>تصميم ملزمة</span></label>
+              <label class="opt"><input type="checkbox" name="svc" data-k="reels" value="محتوى وريلز"><span>محتوى وريلز</span></label>
+              <label class="opt"><input type="checkbox" name="svc" data-k="editing" value="مونتاج وموشن"><span>مونتاج وموشن</span></label>
+              <label class="opt"><input type="checkbox" name="svc" data-k="photo" value="تصوير منتجات"><span>تصوير منتجات</span></label>
+              <label class="opt"><input type="checkbox" name="svc" data-k="digital" value="موقع أو تطبيق"><span>موقع أو تطبيق</span></label>
+            </div>
+            <label class="sr" for="f-desc">وصف قصير للاحتياج</label>
+            <textarea id="f-desc" name="desc" rows="3" maxlength="500" placeholder="وصف قصير: هوية من الصفر، تطوير هوية موجودة، أو أجزاء محددة."></textarea>
+          </fieldset>
+          <div class="fld p-only"><label for="f-budget"><span class="mono">04</span>الميزانية التقريبية <small>(اختياري)</small></label><input id="f-budget" name="budget" maxlength="60" autocomplete="off" placeholder="رقم تقريبي، أو اكتب: نحدّدها ويّاكم"></div>
+          <div class="fld q-only"><label for="f-q"><span class="mono">02</span>سؤالك</label><textarea id="f-q" name="q" rows="4" maxlength="700" placeholder="اكتب سؤالك باختصار، ونرد عليك."></textarea></div>
+          <div class="ct-acts">
+            <a class="btn btn-p mag" id="wa" href="https://wa.me/9647705343096" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.6 7.6L3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 20.5 11.6z"/></svg>أرسل على واتساب</a>
+            <button class="btn btn-g" type="button" id="cp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>انسخ لإنستغرام</button>
+          </div>
+          <p class="hint" id="hint" aria-live="polite"></p>
+          <p class="keep">رسالتك تبقى بجهازك لحد ما ترسلها إنت. <a class="tx" href="#privacy">الخصوصية</a> <button class="tx" type="button" id="wipe">امسح الكتابة</button></p>
+        </form>
+      </div>
+      <div>
+        <div class="letter">
+          <div class="hd"><svg viewBox="0 0 141.66 40" role="img" aria-label="SPACE EYE"><use href="#se-lock-h"/></svg><span class="mono" id="lt-date"></span></div>
+          <p class="to" id="lt-sub">الموضوع: طلب مشروع جديد</p>
+          <pre id="lt-body">هلا SPACE EYE،
+أريد أبدأ مشروع ويّاكم.
+
+اسم المشروع: …
+مجال العمل: …
+أحتاج: …</pre>
+          <div class="ft"><span>رسالتك تتكوّن هنا وإنت تكتب</span><bdi class="mono">+964 770 534 3096</bdi></div>
+        </div>
+        <div class="mp">
+          <canvas class="mp-c" id="mp-c" width="720" height="720" role="img" aria-label="شارة مرسومة باسم مشروعك"></canvas>
+          <div class="mp-t">
+            <h2>شارة مشروعك</h2>
+            <p>تنرسم من الاسم اللي تكتبه، وكل خدمة تختارها تصير قمر على مدارها.</p>
+            <div class="mp-a"><button class="btn btn-g btn-sm" type="button" id="mp-dl">نزّلها صورة</button><button class="btn btn-g btn-sm" type="button" id="mp-sh" hidden>شاركها</button></div>
+          </div>
+        </div>
+        <div class="direct">
+          <a class="line" href="https://wa.me/9647705343096" target="_blank" rel="noopener"><span class="bub"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.6 7.6L3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 20.5 11.6z"/><path d="M9 8.6c.4 2 2.1 4.2 4.6 5.2l1.3-1.2 2 .9"/></svg></span><span><b>واتساب</b><bdi>+964 770 534 3096</bdi></span><span class="go">افتح المحادثة</span></a>
+          <a class="line" href="https://www.instagram.com/space.e.g/" target="_blank" rel="noopener"><span class="bub"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".7" fill="currentColor" stroke="none"/></svg></span><span><b>إنستغرام</b><bdi>@space.e.g</bdi></span><span class="go">افتح الحساب</span></a>
+          <div class="line"><span class="bub"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.8h3.2l1.6 4.1-2.1 1.5a11.5 11.5 0 0 0 5.2 5.2l1.5-2.1 4.1 1.6v3.2a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 6a2 2 0 0 1 2-2.2z"/></svg></span><span><b>اتصال</b><bdi>+964 770 534 3096</bdi></span><span class="two"><a class="mini" href="tel:+9647705343096">اتصل</a><button class="mini" type="button" data-copy="+964 770 534 3096">نسخ</button></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="sbar"><span><i></i>بعد ما ترسل</span><span class="label">What happens next</span></div>
+    <h2 class="sr">بعد ما ترسل</h2><ol class="steps s3">
+      <li><span class="n">01</span><h3>توصلنا رسالتك</h3><p>على واتساب أو إنستغرام، بنفس الترتيب اللي كتبته.</p></li>
+      <li><span class="n">02</span><h3>نفهم مشروعك</h3><p>نتواصل ويّاك، ونرسلك عرض سعر مفصّل.</p></li>
+      <li><span class="n">03</span><h3>نبدأ الشغل</h3><p>بعد ما تثبّت العرض، نثبّت الفكرة وبعدها ننفّذ.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="band" id="faq" aria-labelledby="fq-t">
+  <div class="wrap">
+    <div class="sbar"><span data-en="Questions"><i></i>أسئلة</span><span class="label">FAQ</span></div>
+    <div class="head2"><h2 id="fq-t" class="h2">قبل ما تسأل</h2><p class="lead">أكثر الأسئلة اللي توصلنا، بأجوبة قصيرة وواضحة.</p></div>
+    <dl class="faq">
+      <div class="qa"><dt>شگد تكلف الخدمة؟</dt><dd>السعر يتحدد حسب المشروع وحجمه. ترسلنا المعلومات الثلاث، ونرسلك عرض سعر مفصّل.</dd></div>
+      <div class="qa"><dt>شگد ياخذ وقت؟</dt><dd>المواعيد تنثبّت بعرض السعر، حسب الخدمة وحجم الشغل.</dd></div>
+      <div class="qa"><dt>شنو الملفات اللي أستلمها بالهوية؟</dt><dd>دليل الهوية PDF، الشعار SVG وPDF وPNG بخلفية شفافة، والقوالب حسب البرنامج اللي يستخدمه فريقك.</dd></div>
+      <div class="qa"><dt>تطبعون المطبوعات؟</dt><dd>نسلّمك ملفات جاهزة للمطبعة ويّا مواصفات الورق والطباعة. الطباعة نفسها تكون عن طريق المطبعة أو المنفّذ اللي تختاره.</dd></div>
+      <div class="qa"><dt>الهوية تشمل برمجة موقع؟</dt><dd>تشمل ستايل الواجهة كقيم وعناصر جاهزة للمبرمج. برمجة الموقع أو التطبيق خدمة منفصلة نقدّمها ويّا شريكنا البرمجي.</dd></div>
+      <div class="qa"><dt>أقدر أطلب خدمة وحدة بس؟</dt><dd>أكيد. كل خدمة تنطلب وحدها، والنتيجة تكون أقوى لما الخدمات تشتغل بنفس الهوية.</dd></div>
+    </dl>
+  </div>
+</section>

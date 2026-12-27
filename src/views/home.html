@@ -1,0 +1,161 @@
+<section class="hero" id="top" aria-labelledby="hero-t">
+  <canvas class="sky" aria-hidden="true"></canvas>
+  <div class="stage">
+    <svg id="mark" class="mark" viewBox="-23 -21 46 42" role="img" aria-label="شعار SPACE EYE">
+      <defs>
+        <radialGradient id="pg"><stop offset="0" stop-color="#00D9FF" stop-opacity=".5"/><stop offset=".5" stop-color="#00D9FF" stop-opacity=".12"/><stop offset="1" stop-color="#00D9FF" stop-opacity="0"/></radialGradient>
+        <clipPath id="m-clip"><path id="m-clipp" d="M-20.384 0A28.322 28.322 0 0 1 20.384 0A28.322 28.322 0 0 1-20.384 0Z"/></clipPath>
+      </defs>
+      <g class="m-lines" stroke-width=".4215">
+        <ellipse class="m-draw" style="--d:.28s" rx="19.445" ry="8.041" transform="rotate(90.8)" pathLength="1"/>
+        <ellipse class="m-draw" style="--d:.44s" rx="19.445" ry="8.041" transform="rotate(35.65)" pathLength="1"/>
+        <ellipse class="m-draw" style="--d:.6s" rx="19.445" ry="8.041" transform="rotate(-35.82)" pathLength="1"/>
+        <path id="m-lens" class="m-draw" style="--d:0s" d="M-20.384 0A29.419 29.419 0 0 1 20.384 0A29.419 29.419 0 0 1-20.384 0Z" pathLength="1"/>
+        <g clip-path="url(#m-clip)">
+          <circle class="m-draw" style="--d:.14s" r="8.2965" pathLength="1"/>
+          <g class="m-pupil" id="m-pupil"><circle r="5.4" fill="url(#pg)" stroke="none"/><circle r=".62" fill="#00D9FF" stroke="none"/></g>
+        </g>
+      </g>
+      <g class="m-sats"><circle class="m-sat" r=".5" cx="-6.47" cy="12" fill="#00D9FF"/><circle class="m-sat" r=".38" cx="-15.95" cy="-6.34" fill="#F2F5FA"/><circle class="m-sat" r=".42" cx="3.23" cy="-11.09" fill="#7B61FF"/></g>
+    </svg>
+  </div>
+  <div class="reticle" aria-hidden="true"><svg viewBox="-23 -23 46 46"><circle r="14" fill="none" stroke="currentColor" stroke-opacity=".7"/><path d="M0-22v6M0 16v6M-22 0h6M16 0h6" stroke="currentColor" stroke-width="1.2"/><circle r="1.6" fill="#00D9FF"/></svg><span class="gaze">AZ <b id="az">000.0°</b>&nbsp;&nbsp;EL <b id="el">+00.0°</b></span></div>
+  <div class="low">
+    <div class="planet" aria-hidden="true"></div>
+    <div class="wrap hero-copy">
+      <div>
+        <h1 id="hero-t" tabindex="-1">{{split:رؤية تتجاوز المدار}}</h1>
+        <p class="hero-sub">ستوديو إبداعي عراقي للتصميم والمحتوى والحلول الرقمية.</p>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-p mag" href="#contact">ابدأ مشروعك</a>
+        <a class="btn btn-g" href="#services">شوف الخدمات</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lens" id="about" aria-labelledby="about-t">
+  <div class="ln-pin">
+    <canvas class="ln-sky" aria-hidden="true"></canvas>
+    <div class="ln-scope" aria-hidden="true">
+      <svg class="ln-ring" viewBox="0 0 400 400"><g fill="none" stroke="currentColor">
+        <circle cx="200" cy="200" r="197" stroke-opacity=".14"/>
+        <g class="ln-rot"><circle cx="200" cy="200" r="186" stroke-opacity=".5" stroke-width="9" stroke-dasharray="1.2 8.54"/><circle cx="200" cy="14" r="3.4" fill="#00D9FF" stroke="none"/></g>
+        <circle cx="200" cy="200" r="176" stroke-opacity=".34"/>
+        <g class="ln-cross" stroke-opacity=".55"><path d="M200 30v58M200 312v58M30 200h58M312 200h58"/></g>
+      </g></svg>
+      <div class="ln-glass"><span class="ln-glow"></span><div class="ln-ob"><span class="fce f-wire"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M0 0H100V100H0Z"/><path pathLength="1" d="M0 0L100 100M100 0L0 100"/></svg></span><span class="fce f-id"><svg viewBox="0 0 41.52 49.6"><use href="#se-lock-v"/></svg></span><span class="fce f-bk im im-p3-1"></span><span class="fce f-rl im im-v-sajjad"></span><span class="fce f-ph"><i class="lmp"></i><i class="bot"></i></span><span class="fce f-dg im im-s-lab"></span></div></div>
+      <div class="ln-fin"><i class="a0"><svg viewBox="0 0 41.52 49.6"><use href="#se-lock-v"/></svg></i><i class="a1 im im-p3-1"></i><i class="a2 im im-v-sajjad"></i><i class="a3"><u class="lmp"></u><u class="bot"></u></i><i class="a4 im im-s-lab"></i><b><svg viewBox="0 0 41.52 40"><use href="#se-icon"/></svg></b></div>
+      <svg class="ln-lock" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 14V0H14M86 0H100V14M100 86V100H86M14 100H0V86"/></svg>
+    </div>
+    <div class="wrap ln-copy">
+      <h2 class="sr" id="about-t">منو إحنا</h2>
+      <div class="ln-t">
+        <p class="ln-s">نشتغل مثل مرصد.</p>
+        <p class="ln-s">نشوف فكرتك من بعيد،</p>
+        <p class="ln-s">نقرّبها،</p>
+        <p class="ln-s">ونثبّتها قبل ما نرسم أي خط.</p>
+        <p class="ln-s ln-list"><span class="ln-k">بعدها نحوّلها</span> <a href="#identity">لهوية،</a> <a href="#booklets">ملزمة،</a> <a href="#reels">ريل،</a> <a href="#photo">صورة،</a> <a href="#digital">أو منتج رقمي،</a></p>
+        <div class="ln-s ln-end"><p>وكلها تحچي نفس اللغة.</p><a class="tlink" href="#works">ادخل المرصد<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a class="tlink" href="#studio">تعرّف على الستوديو<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="shut" id="offer" aria-labelledby="of-t">
+  <div class="wrap">
+    <div class="head2">
+      <h2 id="of-t" class="h2">من الهوية للمنتج الرقمي، بمكان واحد</h2>
+      <p class="lead">كل خدمة نشتغلها بنفس الدقة: فكرة واضحة، تنفيذ مضبوط، وملفات تستلمها جاهزة. تقدر تطلب خدمة وحدة، وقوتها تبين أكثر لما تشتغل ويّا الباقي بنفس الهوية.</p>
+    </div>
+    <ul class="sh">
+      <li class="sl s-identity"><a href="#identity"><span class="sl-v" aria-hidden="true"><span class="sid"><svg class="orbx" viewBox="-23 -21 46 42"><use href="#atom"/></svg><svg class="lk" viewBox="0 0 141.66 40"><use href="#se-lock-h"/></svg><span class="chips"><i style="--c:#0A0E1C;--n:0"></i><i style="--c:#121A2E;--n:1"></i><i style="--c:#F2F5FA;--n:2"></i><i style="--c:#00D9FF;--n:3"></i><i style="--c:#9AA3B8;--n:4"></i><i style="--c:#7B61FF;--n:5"></i></span></span></span><span class="sl-k" aria-hidden="true">الهوية البصرية</span><span class="sl-b"><b>الهوية البصرية</b><span class="s">هوية متكاملة من الفكرة للتطبيق، بدليل واحد.</span><span class="bt-c"><i>دليل هوية</i><i>6 إصدارات شعار</i><i>قوالب جاهزة</i></span></span><span class="arw" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+      <li class="sl s-booklets on"><a href="#booklets"><span class="sl-v" aria-hidden="true"><span class="fan"><i class="im im-sr-1" style="--k:0"></i><i class="im im-mb-f" style="--k:1"></i><i class="im im-p3-1" style="--k:2"></i><i class="im im-g4-1" style="--k:3"></i><i class="im im-hm-1" style="--k:4"></i></span></span><span class="sl-k" aria-hidden="true">تصميم الملازم</span><span class="sl-b"><b>تصميم الملازم</b><span class="s">ملازم مرتّبة تسهّل الدراسة، جاهزة للمطبعة.</span><span class="bt-c"><i>غلاف</i><i>إخراج داخلي</i><i>ملف مطبعة</i></span></span><span class="arw" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+      <li class="sl s-reels"><a href="#reels"><span class="sl-v" aria-hidden="true"><span class="duo"><i class="im im-v-sajjad"></i><i class="im im-v-sajjad-bts"></i></span></span><span class="sl-k" aria-hidden="true">المحتوى والريلز</span><span class="sl-b"><b>المحتوى والريلز</b><span class="s">فكرة وسكربت وتصوير، وريلز جاهزة للنشر.</span><span class="bt-c"><i>سكربت</i><i>تصوير</i><i>ريلز جاهزة</i></span></span><span class="arw" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+      <li class="sl s-editing"><a href="#editing"><span class="sl-v" aria-hidden="true"><span class="cutr"><i style="--s:0;--w:34"></i><i style="--s:36;--w:22;--c:#00D9FF"></i><i style="--s:60;--w:40"></i><i style="--s:8;--w:46"></i><i style="--s:56;--w:18;--c:#7B61FF"></i><i style="--s:76;--w:20"></i><i class="wv" style="--s:0;--w:100"></i><b></b></span></span><span class="sl-k" aria-hidden="true">المونتاج والموشن</span><span class="sl-b"><b>المونتاج والموشن</b><span class="s">مونتاج بإيقاع، موشن جرافيك، وشخصيات متحركة.</span><span class="bt-c"><i>مونتاج</i><i>موشن</i><i>كرتون</i></span></span><span class="arw" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+      <li class="sl s-photo"><a href="#photo"><span class="sl-v" aria-hidden="true"><span class="shoot"><i class="lmp"></i><i class="bot"></i></span></span><span class="sl-k" aria-hidden="true">تصوير المنتجات</span><span class="sl-b"><b>تصوير المنتجات</b><span class="s">إضاءة مدروسة، وأسلوب موحّد لكل صورك.</span><span class="bt-c"><i>إضاءة</i><i>تعديل</i><i>صور متجر</i></span></span><span class="arw" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+      <li class="sl s-digital"><a href="#digital"><span class="sl-v" aria-hidden="true"><span class="wins"><i class="im im-s-qexam"></i><i class="im im-s-run"></i><i class="im im-s-lab"></i></span></span><span class="sl-k" aria-hidden="true">الحلول الرقمية</span><span class="sl-b"><b>الحلول الرقمية</b><span class="s">مواقع وتطبيقات ومنصات، ويّا شريكنا البرمجي.</span><span class="bt-c"><i>مواقع</i><i>تطبيقات</i><i>اشتراكات</i></span></span><span class="arw" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+    </ul>
+    <p class="more"><a class="tlink" href="#process">شلون نشتغل، من أول رسالة للتسليم<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></p>
+  </div>
+</section>
+
+<section class="dome" id="works" aria-labelledby="hw-t">
+  <div class="wrap dm-h"><h2 id="hw-t" class="h2">شغل حقيقي، تقدر تفتحه هسه</h2><p class="lead">ملازم تتصفّحها، ريلز تشتغل، ومواقع شغّالة. هذي عيّنة من اللي سلّمناه.</p><a class="tlink" href="#works">ادخل المرصد<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
+  <div class="dm-v" aria-hidden="true"><div class="dm-s" data-start="181.9">
+<a class="dt im im-p1-1" href="#b1" data-t="مجلة الفيزياء" data-s="الأول المتوسط · عصام الشمري" style="--a:4.54;--y:-1" tabindex="-1"></a>
+<a class="dt im im-p2-1" href="#b2" data-t="مجلة الفيزياء" data-s="الثاني المتوسط · عصام الشمري" style="--a:4.54;--y:1" tabindex="-1"></a>
+<a class="dt im im-p3-5" href="#b3" data-t="مجلة الفيزياء" data-s="الثالث المتوسط · عصام الشمري" style="--a:13.63;--y:-1" tabindex="-1"></a>
+<a class="dt im im-p3-1" href="#b3" data-t="مجلة الفيزياء" data-s="الثالث المتوسط · عصام الشمري" style="--a:13.63;--y:1" tabindex="-1"></a>
+<a class="dt im im-a6-3" href="#b6" data-t="شرحيات الفيزياء · الجزء الأول" data-s="السادس الإعدادي · عصام الشمري" style="--a:22.72;--y:-1" tabindex="-1"></a>
+<a class="dt im im-p4-1" href="#b4" data-t="مجلة الفيزياء" data-s="الرابع العلمي · عصام الشمري" style="--a:22.72;--y:1" tabindex="-1"></a>
+<a class="dt im im-p5-1" href="#b5" data-t="مجلة الفيزياء" data-s="الخامس الإعدادي، المنهج كاملًا · عصام الشمري" style="--a:31.82;--y:-1" tabindex="-1"></a>
+<a class="dt im im-sr-5" href="#b14" data-t="سرّ الأحياء: الأنسجة" data-s="السادس الإعدادي · سراء الداودي" style="--a:31.82;--y:1" tabindex="-1"></a>
+<a class="dt im im-a6-1" href="#b6" data-t="شرحيات الفيزياء · الجزء الأول" data-s="السادس الإعدادي · عصام الشمري" style="--a:40.91;--y:-1" tabindex="-1"></a>
+<a class="dt im im-mb-19" href="#b21" data-t="تطبيقات التفاضل" data-s="السادس العلمي · محمود البارودي" style="--a:40.91;--y:1" tabindex="-1"></a>
+<a class="dt im im-e2-1" href="#b7" data-t="شرحيات الفيزياء · الجزء الثاني" data-s="السادس الإعدادي، المتميزين · عصام الشمري" style="--a:50.00;--y:-1" tabindex="-1"></a>
+<a class="dt im im-hs-1" href="#b8" data-t="الأطياف الذرية والليزر" data-s="الفصل الثامن · حسين الصالحي" style="--a:50.00;--y:1" tabindex="-1"></a>
+<a class="dt im im-g2-5" href="#b10" data-t="Physics Magazine" data-s="الثاني المتوسط، المتميزين · عصام الشمري" style="--a:59.09;--y:-1" tabindex="-1"></a>
+<a class="dt im im-g1-1" href="#b9" data-t="Physics Magazine" data-s="الأول المتوسط، المتميزين · عصام الشمري" style="--a:59.09;--y:1" tabindex="-1"></a>
+<a class="dt im im-om-5" href="#b16" data-t="ملزمة الأحياء" data-s="التكوين الجنيني والوراثة · عمر مال الله" style="--a:68.18;--y:-1" tabindex="-1"></a>
+<a class="dt im im-g2-1" href="#b10" data-t="Physics Magazine" data-s="الثاني المتوسط، المتميزين · عصام الشمري" style="--a:68.18;--y:1" tabindex="-1"></a>
+<a class="dt im im-g3-1" href="#b11" data-t="Physics Magazine" data-s="الثالث المتوسط، المتميزين · عصام الشمري" style="--a:77.27;--y:-1" tabindex="-1"></a>
+<a class="dt im im-p5-5" href="#b5" data-t="مجلة الفيزياء" data-s="الخامس الإعدادي، المنهج كاملًا · عصام الشمري" style="--a:77.27;--y:1" tabindex="-1"></a>
+<a class="dt im im-g4-1" href="#b12" data-t="Physics Magazine" data-s="الرابع العلمي، المتميزين · عصام الشمري" style="--a:86.36;--y:-1" tabindex="-1"></a>
+<a class="dt im im-dr-11" href="#b15" data-t="دفتر الرسومات: الأنسجة" data-s="السادس الإعدادي · سراء الداودي" style="--a:86.36;--y:1" tabindex="-1"></a>
+<a class="dt im im-g5-1" href="#b13" data-t="Physics Magazine" data-s="الخامس العلمي، المنهج كاملًا · عصام الشمري" style="--a:95.46;--y:-1" tabindex="-1"></a>
+<a class="dt im im-sr-1" href="#b14" data-t="سرّ الأحياء: الأنسجة" data-s="السادس الإعدادي · سراء الداودي" style="--a:95.46;--y:1" tabindex="-1"></a>
+<a class="dt im im-g4-5" href="#b12" data-t="Physics Magazine" data-s="الرابع العلمي، المتميزين · عصام الشمري" style="--a:104.55;--y:-1" tabindex="-1"></a>
+<a class="dt im im-dr-1" href="#b15" data-t="دفتر الرسومات: الأنسجة" data-s="السادس الإعدادي · سراء الداودي" style="--a:104.55;--y:1" tabindex="-1"></a>
+<a class="dt im im-hm-17" href="#b25" data-t="القطوع المخروطية" data-s="السادس العلمي · همام الشمسي" style="--a:113.64;--y:-1" tabindex="-1"></a>
+<a class="dt im im-om-1" href="#b16" data-t="ملزمة الأحياء" data-s="التكوين الجنيني والوراثة · عمر مال الله" style="--a:113.64;--y:1" tabindex="-1"></a>
+<a class="dt im im-hw-1" href="#b17" data-t="دفتر واجبات الوراثة" data-s="الفصل الخامس · عمر مال الله" style="--a:122.73;--y:-1" tabindex="-1"></a>
+<a class="dt im im-p1-3" href="#b1" data-t="مجلة الفيزياء" data-s="الأول المتوسط · عصام الشمري" style="--a:122.73;--y:1" tabindex="-1"></a>
+<a class="dt im im-oc-1" href="#b18" data-t="ملزمة الأحياء: الخلية" data-s="الفصل الأول · عمر مال الله · عيّنة تصميم" style="--a:131.82;--y:-1" tabindex="-1"></a>
+<a class="dt im im-e2-35" href="#b7" data-t="شرحيات الفيزياء · الجزء الثاني" data-s="السادس الإعدادي، المتميزين · عصام الشمري" style="--a:131.82;--y:1" tabindex="-1"></a>
+<a class="dt im im-ot-1" href="#b19" data-t="ملزمة الأحياء: الأنسجة" data-s="الفصل الثاني · عمر مال الله · عيّنة تصميم" style="--a:140.91;--y:-1" tabindex="-1"></a>
+<a class="dt im im-or-1" href="#b20" data-t="ملزمة الأحياء: التكاثر" data-s="الفصل الثالث · عمر مال الله" style="--a:140.91;--y:1" tabindex="-1"></a>
+<a class="dt im im-g5-5" href="#b13" data-t="Physics Magazine" data-s="الخامس العلمي، المنهج كاملًا · عصام الشمري" style="--a:150.00;--y:-1" tabindex="-1"></a>
+<a class="dt im im-mb-f" href="#b21" data-t="تطبيقات التفاضل" data-s="السادس العلمي · محمود البارودي" style="--a:150.00;--y:1" tabindex="-1"></a>
+<a class="dt im im-de-15" href="#b26" data-t="المعادلات التفاضلية الاعتيادية" data-s="السادس العلمي · إيناس المولى" style="--a:159.09;--y:-1" tabindex="-1"></a>
+<a class="dt im im-hm-1" href="#b25" data-t="القطوع المخروطية" data-s="السادس العلمي · همام الشمسي" style="--a:159.09;--y:1" tabindex="-1"></a>
+<a class="dt im im-de-1" href="#b26" data-t="المعادلات التفاضلية الاعتيادية" data-s="السادس العلمي · إيناس المولى" style="--a:168.18;--y:-1" tabindex="-1"></a>
+<a class="dt im im-ge-1" href="#b27" data-t="اللغة الألمانية A1.1" data-s="المستوى الأول · زينب علي" style="--a:168.18;--y:1" tabindex="-1"></a>
+<a class="dt im im-b4-61" href="#b22" data-t="التكامل" data-s="الفصل الرابع · محمود البارودي" style="--a:177.27;--y:-1" tabindex="-1"></a>
+<a class="dt im im-b4-1" href="#b22" data-t="التكامل" data-s="الفصل الرابع · محمود البارودي" style="--a:177.27;--y:1" tabindex="-1"></a>
+<a class="dt im im-b5-1" href="#b23" data-t="المعادلات التفاضلية" data-s="الفصل الخامس · محمود البارودي" style="--a:186.36;--y:-1" tabindex="-1"></a>
+<a class="dt im im-b6-1" href="#b24" data-t="الهندسة الفضائية" data-s="الفصل السادس · محمود البارودي" style="--a:186.36;--y:1" tabindex="-1"></a>
+<a class="dt dt-r im im-v-sajjad" href="#work" data-t="جمعها شنو؟" data-s="الأستاذ سجاد · شخصية كرتونية وموشن · 81 ثانية" style="--a:198.13;--y:0" tabindex="-1"></a>
+<a class="dt dt-r im im-v-sajjad-bts" href="#work" data-t="خلف كواليس ⁦«As You Like It»⁩" data-s="الأستاذ سجاد العبيدي · موشن وشخصيات كرتونية · 48 ثانية" style="--a:212.57;--y:0" tabindex="-1"></a>
+<a class="dt dt-r im im-v-humam" href="#work" data-t="الدرج ينزلق، وراسه شگد سرعته؟" data-s="الأستاذ همام · رياضيات · 4:06" style="--a:227.00;--y:0" tabindex="-1"></a>
+<a class="dt dt-r im im-v-aqeel" href="#work" data-t="«العرّاب»: التحذير والإغراء" data-s="الأستاذ عقيل الزبيدي · اللغة العربية · 2:15" style="--a:241.44;--y:0" tabindex="-1"></a>
+<a class="dt dt-w im im-v-fizo" href="#work" data-t="«فيزو» يشرح الامتصاص الانتقائي" data-s="شخصية كرتونية · فيزياء · 2:02" style="--a:264.44;--y:0" tabindex="-1"></a>
+<a class="dt dt-s dt-m" href="#motion" data-t="ست ريلز بست ستايلات" data-s="نماذج حركة" style="--a:289.88;--y:-1" tabindex="-1"><b>ست ريلز</b><em>ست ستايلات</em></a>
+<a class="dt dt-s im im-s-aql" href="#sites" data-t="عقل ضد عقل" data-s="aql-iq.onrender.com" style="--a:289.88;--y:1" tabindex="-1"></a>
+<a class="dt dt-s im im-s-run" href="#sites" data-t="Esam Run" data-s="esam-run.onrender.com" style="--a:309.20;--y:-1" tabindex="-1"></a>
+<a class="dt dt-s im im-s-esam" href="#sites" data-t="موقع الأستاذ عصام الشمري" data-s="esam-alshammari.onrender.com" style="--a:309.20;--y:1" tabindex="-1"></a>
+<a class="dt dt-s im im-s-kept" href="#sites" data-t="Kept" data-s="kept-b2tk.onrender.com" style="--a:328.54;--y:-1" tabindex="-1"></a>
+<a class="dt dt-s im im-s-lab" href="#sites" data-t="مختبر ظاهرة الفيزياء التفاعلي ثلاثي الأبعاد" data-s="esam-lab.onrender.com" style="--a:328.54;--y:1" tabindex="-1"></a>
+<a class="dt dt-s im im-s-qexam" href="#sites" data-t="Q EXAM" data-s="exam-builder-0i6k.onrender.com" style="--a:347.86;--y:-1" tabindex="-1"></a>
+<a class="dt dt-s im im-s-astro" href="#sites" data-t="مكتبة استرو" data-s="قريبًا" style="--a:347.86;--y:1" tabindex="-1"></a>
+  </div><span class="dm-x"></span></div>
+  <p class="dm-cap" aria-hidden="true"><b></b><span></span></p>
+  <div class="wrap"><ul class="dm-c">
+    <li><a class="dc" href="#booklets" data-go="86.4"><small>تصميم الملازم</small><b>ملازم تتصفّحها صفحة صفحة</b><span>27 ملزمة فيزياء (عربي وإنكليزي) وأحياء ورياضيات وألماني، بصفحاتها الحقيقية.</span></a></li>
+    <li><a class="dc" href="#work" data-go="235.5"><small>المحتوى والريلز</small><b>ريلز وشروحات كرتونية</b><span>شخصيات متحركة: سجاد وهمام وعقيل وفيزو، ويّا مراجعات يوتيوب للأستاذ عصام.</span></a></li>
+    <li><a class="dc" href="#sites" data-go="318.9"><small>الحلول الرقمية</small><b>6 مواقع ومنصات نفّذناها</b><span>ألعاب، مختبر تفاعلي، موقع أستاذ، منصة امتحانات، وتطبيق دراسة.</span></a></li>
+  </ul></div>
+</section>
+
+<section class="band band-tight" aria-labelledby="ps-t">
+  <div class="wrap">
+    <div class="sbar"><span><i></i>منتجاتنا</span><span class="label">Products</span></div>
+    <div class="head2"><h2 id="ps-t" class="h2">منتجات تنطلق من مدارنا</h2><p class="lead">هذي منتجات نبنيها ونشغّلها بنفسنا، مو خدمات. نفس الدقة اللي نشتغل بيها لعملائنا.</p></div>
+    <ul class="pstrip">
+      <li><a class="ps" href="#products"><span class="st2">قريبًا</span><b>مكتبة استرو</b><span>مكتبة إلكترونية للطلاب: ملازم، كودات منصات، وقرطاسية.</span><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+      <li><a class="ps" href="#products"><span class="st2 live">متاح الآن</span><b class="en">Kept</b><span>يحوّل الكورسات إلى مواعيد دراسة واضحة، ويذكّرك بيها.</span><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+      <li><a class="ps" href="#products"><span class="st2">للمدرّسين</span><b>تطبيق متابعة الطلاب</b><span>المدرّس يتابع طلابه بمكان واحد، باشتراك شهري.</span><span class="arw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+    </ul>
+  </div>
+</section>

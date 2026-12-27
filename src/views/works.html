@@ -1,0 +1,32 @@
+<section class="obs" id="sky" tabindex="0" role="group" aria-labelledby="obs-h" aria-describedby="obs-help" data-sky="{{up}}data/sky.json">
+  <canvas class="obs-c" aria-hidden="true"></canvas>
+  <span class="obs-x" aria-hidden="true"></span>
+  <div class="wrap obs-top">
+    <nav class="crumbs obs-ui" aria-label="مكانك بالموقع"><a href="#home">الرئيسية</a><i class="sep" aria-hidden="true"></i><span>شغلنا</span></nav>
+    <h1 class="pt" id="obs-h" tabindex="-1">{{split:سماء أعمالنا}}</h1>
+    <p class="pl">النجوم البيضاء حقيقية، بمكانها هسه فوق بغداد. والسماوية شغلنا: وجّه التلسكوب، وكل نجمة تنفتح على عمل.</p>
+  </div>
+  <div class="obs-hud obs-ui">
+    <dl><div><dt>بغداد</dt><dd id="obs-t">--:--</dd></div><div><dt>السمت</dt><dd id="obs-az">000°</dd></div><div><dt>الارتفاع</dt><dd id="obs-el">00°</dd></div></dl>
+    <label class="obs-tm"><span>حرّك وقت السماء</span><input id="obs-time" type="range" min="-720" max="720" step="5" value="0" aria-valuetext="الوقت الحالي"></label>
+    <button class="obs-now" type="button" hidden>رجّعها لهسه</button>
+  </div>
+  <div class="obs-dock obs-ui">
+    <div class="wrap">
+      <div class="obs-card">
+        <div class="obs-tx"><span class="obs-k">شغلنا</span><b class="obs-t">وجّه التلسكوب على نجمة سماوية</b><span class="obs-s">اسحب السماء، أو اختار مجموعة</span></div>
+        <a class="btn btn-p btn-sm obs-a" href="#list">افتح العمل</a>
+        <div class="obs-nv"><button class="obs-prev" type="button" aria-label="العمل السابق"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" class="fl"/></svg></button><button class="obs-next" type="button" aria-label="العمل الجاي"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div>
+      </div>
+      <div class="obs-ch" role="group" aria-label="المجموعات"><button type="button" aria-pressed="true">الكل</button>{{works_chips}}</div>
+    </div>
+  </div>
+  <p class="sr" id="obs-help">استعمل السهمين حتى تتنقل بين الأعمال، وزر الإدخال حتى تفتح العمل. القائمة الكاملة تحت.</p>
+  <p class="sr obs-live" aria-live="polite"></p>
+</section>
+<section class="svc-body wl" id="list" aria-labelledby="wl-t">
+  <div class="wrap">
+    <div class="rv-hd"><h2 id="wl-t" class="h2">كل الأعمال، بدون تلسكوب</h2><p>نفس نجوم السماء، مرتّبة بقائمة.</p></div>
+{{works_list}}
+  </div>
+</section>
