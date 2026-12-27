@@ -91,8 +91,9 @@ const ribbon = (c: CanvasRenderingContext2D, T: Tree, t: number, front: boolean)
   if (head <= 1) for (let i = 0; i < 16; i++) { const v = head - i * 0.0065; if (v < 0) break; const q = helix(T, v); if (q.z >= 0 === front) spot(c, i ? '#FFD77E' : '#FFF1C4', q.x, q.y, (34 - i * 1.7) * (0.8 + 0.2 * q.z), 0.95 * (1 - i / 16)) }
   c.restore()
 }
-const crown = (c: CanvasRenderingContext2D, T: Tree, t: number) => {
-  const k = bell(CLIMB[1] - 0.12, CLIMB[1] + 1.5, t) ** 0.8, calm = 0.24 + 0.1 * Math.sin((TAU * 2 * t) / LOOP), [x, y] = tip(T.shape, T.a); c.save(); c.translate(T.x * W + x * T.s, T.y * H + (y - 20) * T.s); c.scale(T.s, T.s); c.globalCompositeOperation = 'lighter'
+/** `day`: against a pale sky the same light would burn the star away. */
+const crown = (c: CanvasRenderingContext2D, T: Tree, t: number, day: boolean) => {
+  const k = (day ? 0.42 : 1) * bell(CLIMB[1] - 0.12, CLIMB[1] + 1.5, t) ** 0.8, calm = 0.24 + 0.1 * Math.sin((TAU * 2 * t) / LOOP), [x, y] = tip(T.shape, T.a); c.save(); c.translate(T.x * W + x * T.s, T.y * H + (y - 20) * T.s); c.scale(T.s, T.s); c.globalCompositeOperation = 'lighter'
   spot(c, '#FFD77E', 0, 0, 120 + 190 * k, calm + 0.55 * k); if (k > 0.02) { c.rotate(t * 0.35); for (let i = 0; i < 8; i++) { c.rotate(TAU / 8); const g = c.createLinearGradient(0, 0, 0, -(120 + (i % 2) * 90) * (0.5 + k * 0.6)); g.addColorStop(0, `rgba(255,240,196,${(0.5 * k).toFixed(3)})`); g.addColorStop(1, 'rgba(255,215,126,0)'); c.fillStyle = g; c.globalAlpha = 1; c.beginPath(); c.moveTo(-9, 0); c.lineTo(0, -(120 + (i % 2) * 90) * (0.5 + k * 0.6)); c.lineTo(9, 0); c.fill() } } c.restore()
 }
 
@@ -126,7 +127,7 @@ export const stage = async (cut: Cut): Promise<Film> => {
         for (const i of L.treeBack) put(c, cel.get(i.id), i)
         ribbon(c, s.tree, t, false); c.drawImage(q.fir, 0, 0)
         c.save(); c.translate(s.tree.x * W, s.tree.y * H); c.scale(s.tree.s, s.tree.s); c.globalCompositeOperation = 'lighter'; for (const l of q.lamps) spot(c, l.cold ? '#CFEFFF' : '#FFD98A', l.x, l.y, 54, 0.62 * Math.max(0, Math.sin((TAU * (2 + (l.i % 2)) * t) / LOOP + l.i * 1.9)) ** 1.5); c.restore()
-        for (const i of L.treeFront) put(c, cel.get(i.id), i, sw(i)); ribbon(c, s.tree, t, true); if (s.tree.topper !== 'none') crown(c, s.tree, t)
+        for (const i of L.treeFront) put(c, cel.get(i.id), i, sw(i)); ribbon(c, s.tree, t, true); if (s.tree.topper !== 'none') crown(c, s.tree, t, !['eve', 'night', 'room'].includes(cut.bg))
       }
       if (man) {
         const { a, p, land } = act(t, late, s.man.arms === 'wave' || s.man.arms === 'cheer', q.faceful), m = { ...s.man, a: s.man.a + a }, k = s.man.s, X = m.x * W, Y = m.y * H, sq = 1 + p.squash

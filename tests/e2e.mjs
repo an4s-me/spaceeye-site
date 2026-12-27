@@ -134,7 +134,7 @@ if (part !== 'rooms') {
   }
   // 4. words + export parity
   if (run('4')) {
-    const p = await open(390, 844); await p.goto(url + '#man'); await p.waitForSelector('.studio'); await p.click('[data-t=text]'); await W(p, 700)
+    const p = await open(390, 844, { reducedMotion: 'reduce' }) /* the fireworks stand still at the moment the card shows */; await p.goto(url + '#man'); await p.waitForSelector('.studio'); await p.click('[data-t=text]'); await W(p, 700)
     const cases = [['mixed', 'ثلجة Yosef الـ1 بـ Baghdad 2027!', 'يوسف & Sara', 'من SPACE EYE، وكل سنة (2027) وانتو بخير ويانا'], ['tashkeel', 'لَمَّتُنا تُدَفِّي القُلوبَ', 'مُحَمَّد', 'ﷲ لا إله گـچـپـڤ ـ لإلآ'], ['long', 'م'.repeat(44), 'W'.repeat(22), 'كلمةطويلةجداًبلافراغات'.repeat(4)], ['english', 'Warm hearts, cold noses', 'Sara', 'See you in the snow']]
     for (const [n, g, m, c] of cases) for (const f of n === 'mixed' ? ['marhey', 'rakkas', 'ruqaa', 'lalezar', 'lemonada'] : ['marhey']) {
       await p.fill('.fld.greet input', g); await p.fill('.fld.name input', m); await p.fill('.fld.cap input', c); await p.click('.f-' + f); await W(p, 500)
