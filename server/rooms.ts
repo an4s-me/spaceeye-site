@@ -159,7 +159,7 @@ export class Rooms {
   }
   /** What members may see. Seat keys and socket ids never leave the server. */
   view(r: Room): RoomState {
-    return { code: r.code, bg: r.bg, greet: r.greet, shut: r.shut, hostId: r.hostId, rev: r.rev, tree: r.tree, items: r.items, members: r.seats.map(({ id, name, online, inCard, man, manRev, ready }) => ({ id, name, online, inCard, man, manRev, ready: !!ready })), war: r.war && r.war.phase !== 'done' ? r.war.info() : null }
+    return { code: r.code, bg: r.bg, greet: r.greet, shut: r.shut, hostId: r.hostId, rev: r.rev, tree: r.tree, items: r.items, members: r.seats.map(({ id, name, online, inCard, man, manRev, ready }) => ({ id, name, online, inCard, man, manRev, ready: !!ready })), war: r.war && r.war.phase !== 'done' ? r.war.info() : null, last: r.war?.phase === 'done' ? r.war.info() : null }
   }
 }
 /** Token bucket. */

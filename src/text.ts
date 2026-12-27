@@ -58,6 +58,8 @@ export const fitLine = (s: string, size: number, max: number, least = 0.78): { t
   const g = typeof Intl !== 'undefined' && 'Segmenter' in Intl ? [...new Intl.Segmenter().segment(s)].map(q => q.segment) : [...s]; let n = g.length; while (n > 1 && measure(g.slice(0, n).join('').trim() + '…', f(z)) > max) n--
   const text = g.slice(0, n).join('').trim() + '…'; return { text, size: z, w: measure(text, f(z)) }
 }
+/** The part of the travel that can be seen: words pushed past the edge stop there, so dragging them back answers at once. */
+export const within = (t: Txt, bg: string, x: number, y: number): [number, number] => { const b = layout(t, bg); if (!b) return [x, y]; const w = b.w / 2; return [Math.min(W - 60 - w, Math.max(60 + w, x * W)) / W, Math.min(H - 60 - b.h, Math.max(50, y * H)) / H] }
 export const loadFonts = (names: string[]) => Promise.all(names.flatMap(n => { const F = Object.values(FONT).find(f => f.css === n)!; return ['ثلجتي', 'Snow 27'].map(s => document.fonts.load(`${F.w} 40px "${n}"`, s)) }))
 export const drawText = (c: CanvasRenderingContext2D, p: Placed) => {
   c.save(); c.font = `${p.weight} ${p.size}px "${p.font}"`; c.direction = p.dir; c.textAlign = p.align; c.textBaseline = 'alphabetic'; c.lineJoin = 'round'

@@ -160,7 +160,7 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
     else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); S.current.remove(id) } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel(sel === id ? null : id) } else if (e.key === 'Escape') setSel(null)
   }
   useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (!(e.ctrlKey || e.metaKey) || (e.target as HTMLElement).closest('input,textarea')) return; if (e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) S.current.redo?.(); else S.current.undo() } if (e.key.toLowerCase() === 'y') { e.preventDefault(); S.current.redo?.() } }
+    const k = (e: KeyboardEvent) => { if (!(e.ctrlKey || e.metaKey) || (e.target as HTMLElement).closest('input,textarea')) return; /* by its place on the keyboard when the letters are not Latin ones */ const is = (l: string) => e.key.toLowerCase() === l || (e.code === 'Key' + l.toUpperCase() && !/^[a-z]$/i.test(e.key)); if (is('z')) { e.preventDefault(); if (e.shiftKey) S.current.redo?.(); else S.current.undo() } if (is('y')) { e.preventDefault(); S.current.redo?.() } }
     window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k)
   }, [])
 
@@ -240,7 +240,7 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
   const framed = tab === 'text' || tab === 'bg', full = tall === 'full' && !lay, focus = framed ? tab : all ? 'crew' : near || (full && innerHeight < 760 && !!HAND[tab]) ? (cur ? (cur.m ? 'pins' : cur.t ? 'orn' : mode === 'both' ? 'both' : 'props') : tab) : wholeOf
   const pad = all || full ? { t: 8, r: 6, b: 26, l: 6 } : { t: mode === 'both' && !shared ? (innerHeight < 700 ? 44 : 58) : 8, r: 12, b: innerHeight < 700 ? 52 : 70, l: 12 }
   const size0 = useRef(1), Size = useRef(size); Size.current = size
-  const endSize = () => { if (cur) ctl.move(cur.id, { s: S.current.scene.items.find(i => i.id === cur.id)?.s ?? cur.s }, true) }
+  const endSize = (v: number) => { if (cur) ctl.move(cur.id, { s: v }, true) }
   return (
     <main className={'studio ' + mode + (shared ? ' shared' : '')} data-tab={tab} data-tall={lay && tall === 'fold' ? 'mid' : tall}>
       <header className="bar">{top}{all ? strip2 : null}</header>
@@ -249,8 +249,8 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
           onItem={put} crew={crew} spinning={!!spin} onSpin={(dx, ph) => wheel.current?.drag(dx, ph)}
           onSubject={mode !== 'tree' && !shared ? (x, y) => patchMan({ x, y }, 'pos') : undefined} onTreeMove={mode !== 'man' && !shared ? (x, y) => patchTree({ x, y }, 'tpos') : undefined} onText={tabs.includes('text') ? (x, y) => patchText({ x, y }, 'txt') : undefined}
           onPart={p => { setGrab(null); if (mode === 'both') face('man', p); else go(p) }} onSide={mode === 'both' ? h => { if (h !== half) face(h) } : undefined} part={part} onGrab={take} ball={ball} onBall={(i, k, st) => { if (st) ballSize.current = freeBuild(S.current.scene.man); else shape(b => { b.balls[i] = Math.min(1.5, Math.max(0.35, (ballSize.current.balls[i] ?? 1) * k)); return b }, 'bs' + i) }} onAdj={(k, v) => setAdj(k, v)} onSize={(k, st) => { const z = Size.current; if (!z) return; if (st) size0.current = z.v; else z.set(Math.min(z.hi, Math.max(z.lo, size0.current * k))) }}
-          onKeyItem={onKeyItem} nameOf={n} tagOf={tagOf} onPointer={onPointer} showSlots={mode !== 'man' && !!cur && !GROUND.has(cur.k)} subjectLabel={t('sideMan')}>{children}</Stage>
-        {framed || all || full ? null : <Spin a={who === 'man' ? manA : treeA} on={turn} label={`${t('spin')}: ${t(who === 'man' ? 'sideMan' : 'sideTree')}`} left={t('spinL')} right={t('spinR')} hint={t('spinHint')} api={wheel} />}
+          onKeyItem={onKeyItem} nameOf={n} tagOf={tagOf} onPointer={onPointer} showSlots={mode !== 'man' && !!cur && !GROUND.has(cur.k)} subjectLabel={t('sideMan')} waiting={[t('figLate'), t('figFail')]}>{children}</Stage>
+        {framed || all || full ? null : <Spin key={who} a={who === 'man' ? manA : treeA} on={turn} label={`${t('spin')}: ${t(who === 'man' ? 'sideMan' : 'sideTree')}`} left={t('spinL')} right={t('spinR')} hint={t('spinHint')} api={wheel} />}
         {size && !all && !full ? <Sizer label={`${t('size')}: ${size.k}`} v={size.v} lo={size.lo} hi={size.hi} on={size.set} end={endSize} /> : null}
         {mode === 'both' && !shared ? <div className="sides" role="group"><button aria-pressed={half === 'man'} aria-label={t('sideMan')} title={t('sideMan')} onClick={() => face('man')}><ItemArt k="minisnow" /></button><button aria-pressed={half === 'tree'} aria-label={t('sideTree')} title={t('sideTree')} onClick={() => face('tree')}><ItemArt k="pinelet" /></button></div> : null}
         {all ? null : <>{full ? null : <div className="float">{framed ? null : <button className="rb" data-a="near" aria-pressed={near} aria-label={t(near ? 'whole' : 'closer')} title={t(near ? 'whole' : 'closer')} onClick={() => setNear(!near)}><Ico n={near ? 'whole' : 'zoom'} /></button>}<button className="rb" data-a="layers" aria-pressed={lay} aria-label={t('layers')} title={t('layers')} onClick={() => setLay(!lay)}><Ico n="layers" /></button></div>}
@@ -265,7 +265,7 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
           {group.tabs.map(k => <button key={k} role="tab" id={'tab-' + k} aria-controls="panel" aria-selected={tab === k} tabIndex={tab === k ? 0 : -1} data-t={k} onClick={e => pickTab(k, e)}>{t(`t_${k}` as Key)}</button>)}
         </div></div> : null}
         {lay ? <Layers scene={scene} sel={sel} piece={part} pieces={pieces} t={t} name={n} text={[scene.text.greet, scene.text.name, scene.text.cap].filter(Boolean).join(' ')} onText={() => { setLay(false); setTab('text') }} close={() => setLay(false)}
-          pick={i => { if (mode === 'both' || shared) setHalf(i.t ? 'tree' : i.m ? 'man' : half); setGrab(null); setSel(sel === i.id ? null : i.id); if (i.z < 0.2 && i.a !== undefined) setTimeout(() => wheel.current?.to(wrapDeg(-i.a!)), 0) }} pickPiece={k => take(k as I.Adj)} set={(id, p) => ctl.move(id, p, true)} order={(id, d) => ctl.order(id, d)}
+          pick={i => { const h = i.t ? 'tree' : i.m ? 'man' : half; if ((mode === 'both' || shared) && h !== half) face(h); setGrab(null); setSel(sel === i.id ? null : i.id); if (i.z < 0.2 && i.a !== undefined) setTimeout(() => wheel.current?.to(wrapDeg(-i.a!)), 0) }} pickPiece={k => take(k as I.Adj)} set={(id, p) => ctl.move(id, p, true)} order={(id, d) => ctl.order(id, d)}
           togglePiece={k => patchMan({ off: scene.man.off.includes(k) ? scene.man.off.filter(q => q !== k) : [...scene.man.off, k] })} depth={(k, d) => { const a = scene.man.adj[k as I.Adj] ?? [0, 0, 1, 0, 0]; setAdj(k as I.Adj, [a[0], a[1], a[2], a[3], Math.max(-12, Math.min(60, a[4] + d))]) }} /> : null}
         <div id="panel" role={group && group.tabs.length > 1 ? 'tabpanel' : 'group'} aria-labelledby={group && group.tabs.length > 1 ? 'tab-' + tab : 'grp-' + group?.id} className={'panel ' + flow}>
           {head ? <div className="head">{head}</div> : null}
@@ -274,7 +274,7 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
         <nav className="groups" aria-label={t('sections')}>{bar.map(g => <button key={g.id} id={'grp-' + g.id} data-grp={g.id} aria-pressed={g === group} onClick={e => pickTab(g === group ? tab : g.tabs.includes(lastTab.current[half + g.id]) ? lastTab.current[half + g.id] : g.tabs[0], e)}><GroupIco n={g.id} /><b>{t(`b_${g.id}` as Key)}</b></button>)}</nav></>}
       </section>
       <input ref={file} type="file" accept="image/*" hidden data-photo onChange={e => gotPic(e.target.files?.[0])} />
-      {pic ? <Crop pic={pic.im} alpha={pic.alpha} t={t} onDone={hangPic} onClose={() => setPic(null)} /> : null}
+      {pic ? <Crop pic={pic.im} alpha={pic.alpha} frame={pic.swap ? scene.items.find(i => i.id === pic.swap)?.fr : undefined} t={t} onDone={hangPic} onClose={() => setPic(null)} /> : null}
       {gk ? <div className="ghost" ref={ghost}><ItemArt k={gk} /></div> : null}
       {ask === 'reset' ? <Sheet label={t('resetQ')} onClose={() => setAsk(null)} cls="small"><h2>{t('resetQ')}</h2><p>{t('resetB')}</p><div className="row"><button className="felt" onClick={() => { setAsk(null); setSel(null); ctl.patch(() => { const b = starter(mode); return { ...b, items: [] } }) }}>{t('yesReset')}</button><button className="felt quiet" onClick={() => setAsk(null)}>{t('cancel')}</button></div></Sheet> : null}
       {ask === 'quiz' && Q ? <Sheet label={t('quiz')} onClose={() => setAsk(null)} cls="quiz"><div className="dots" aria-hidden="true">{dots(ans.length + 1, 3)}</div><h2>{t(Q.q)}</h2>

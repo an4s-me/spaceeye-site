@@ -1,11 +1,10 @@
 import { Component, lazy, type ComponentType, type ReactNode } from 'react'
+import { afresh } from '../afresh'
 import { asset } from '../export'
 import { T, type Lang } from '../i18n'
 import { ls } from '../store'
 
-const rest = (ms: number) => new Promise(r => setTimeout(r, ms)), KEY = 'thaljati:fresh'
-/** A new version was put online while this page was open, so the piece it asks for no longer exists. Drafts and seats are saved, so one fresh start is safe; never twice in a minute. */
-const afresh = () => { try { const t = Number(sessionStorage.getItem(KEY) ?? 0); if (!navigator.onLine || Date.now() - t < 60_000) return false; sessionStorage.setItem(KEY, String(Date.now())); location.reload(); return true } catch { return false } }
+const rest = (ms: number) => new Promise(r => setTimeout(r, ms))
 /** A part of the site that is fetched when somebody opens it. A dropped line is tried again before anything is said about it. */
 export const part = <C extends ComponentType<any>>(f: () => Promise<{ default: C }>) => lazy(async (): Promise<{ default: C }> => {
   for (const wait of [700, 1800]) { try { return await f() } catch { await rest(wait) } }

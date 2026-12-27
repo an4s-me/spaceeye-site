@@ -4,11 +4,11 @@ import { RULES, War as Match, type Snap, type WarInfo } from '../../shared/war'
 import type { WarLine } from '../net'
 import { ls } from '../store'
 import type { Key } from '../i18n'
-import { HeadArt, Ico } from '../ui/bits'
+import { canTown, HeadArt, Ico } from '../ui/bits'
 import type { Hud, Tag, TreeArt, World as WorldT } from './world'
 import { hush, muted, play, setMuted, still, tune, unlock } from './sound'
 
-type Props = { info: WarInfo; you: string; line: WarLine; hue: (id: string) => string; tree: () => Promise<TreeArt | null>; t: (k: Key) => string; stroll?: boolean; lost?: boolean; result?: React.ReactNode; onLeave: () => void }
+type Props = { info: WarInfo; you: string; line: WarLine; hue: (id: string) => string; tree: () => Promise<TreeArt | null>; t: (k: Key) => string; stroll?: boolean; /** counts presses of the phone's Back button */ backs?: number; lost?: boolean; result?: React.ReactNode; onLeave: () => void }
 const CODES: Record<string, [number, number]> = { KeyW: [0, -1], ArrowUp: [0, -1], KeyS: [0, 1], ArrowDown: [0, 1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] }
 const tierOf = (): 0 | 1 | 2 => { const q = /[?&]tier=([012])/.exec(location.search); if (q) return +q[1] as 0 | 1 | 2; const n = navigator as Navigator & { deviceMemory?: number }, c = n.hardwareConcurrency ?? 4, m = n.deviceMemory ?? 4; return c <= 2 || m <= 2 ? 0 : matchMedia('(pointer: coarse)').matches ? 1 : 2 }
 
@@ -16,8 +16,8 @@ const tierOf = (): 0 | 1 | 2 => { const q = /[?&]tier=([012])/.exec(location.sea
 const ask = (e: HTMLDivElement | null) => { e?.querySelector<HTMLElement>('.quiet')?.focus({ preventScroll: true }) }
 
 /** The match on this screen: the town, the thumbs, and what must be read at a glance. */
-export const War = ({ info, you, line, hue, tree, t, stroll, lost, result, onLeave }: Props) => {
-  const box = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), W = useRef<WorldT | null>(null), [state, setState] = useState<'load' | 'on' | 'no'>('load'), [hud, setHud] = useState<Hud | null>(null), [quiet, setQuiet] = useState(muted), [map, setMap] = useState(() => ls.get('thaljati:map') !== '0'), [place, setPlace] = useState(''), [pops, setPops] = useState<{ n: number; x: number; y: number; d: number; mine: boolean }[]>([]), [watch, setWatch] = useState(''), [askOut, setAskOut] = useState(false), [taught, setTaught] = useState(false)
+export const War = ({ info, you, line, hue, tree, t, stroll, backs = 0, lost, result, onLeave }: Props) => {
+  const box = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), W = useRef<WorldT | null>(null), [state, setState] = useState<'load' | 'on' | 'no'>('load'), [tries, setTries] = useState(0), [hud, setHud] = useState<Hud | null>(null), [quiet, setQuiet] = useState(muted), [map, setMap] = useState(() => ls.get('thaljati:map') !== '0'), [place, setPlace] = useState(''), [pops, setPops] = useState<{ n: number; x: number; y: number; d: number; mine: boolean }[]>([]), [watch, setWatch] = useState(''), [askOut, setAskOut] = useState(false), [taught, setTaught] = useState(false)
   const tags = useRef(new Map<string, HTMLDivElement>()), bars = useRef(new Map<string, HTMLElement>()), mini = useRef<HTMLCanvasElement>(null), stick = useRef<HTMLDivElement>(null), btn = useRef<HTMLButtonElement>(null), H = useRef<Hud | null>(null), filming = useRef(true), [film, setFilm] = useState(true)
   const keys = useRef(new Set<string>()), joy = useRef<{ id: number; x: number; y: number; dx: number; dy: number } | null>(null), fire = useRef<{ id: number; x: number; y: number; a: number | null; t: number; key?: boolean } | null>(null), seq = useRef(1), sent = useRef({ x: 0, y: 0, t: 0, zero: 0 })
   const fighter = info.looks.some(l => l.id === you), mine = hud?.rows.find(r => r.id === you), playing = fighter && !mine?.out && info.phase !== 'done', calm = useMemo(() => matchMedia('(prefers-reduced-motion: reduce)').matches, []), nameOf = (id: string) => info.looks.find(l => l.id === id)?.name ?? ''
@@ -53,7 +53,7 @@ export const War = ({ info, you, line, hue, tree, t, stroll, lost, result, onLea
     }
     raf = requestAnimationFrame(loop)
     const drawMini = () => {
-      const c = mini.current, g = c?.getContext('2d'); if (!c || !g || !world) return; const k = c.width / CITY.w; g.clearRect(0, 0, c.width, c.height); g.fillStyle = '#9DBCE2'; g.beginPath(); g.roundRect(0, 0, c.width, c.height, 14); g.fill(); g.save(); g.clip(); g.fillStyle = '#5E97CC'; g.fillRect(0, (STREAM.y - STREAM.h / 2) * k, c.width, STREAM.h * k); g.fillStyle = '#C9DDF4'; for (const f of FORDS) g.fillRect((f - FORD_W / 2) * k, (STREAM.y - STREAM.h / 2) * k, FORD_W * k, STREAM.h * k); g.fillStyle = '#8A5A3C'; g.fillRect((BRIDGE.x - BRIDGE.w / 2) * k, (STREAM.y - 100) * k, BRIDGE.w * k, 200 * k)
+      const c = mini.current, g = c?.getContext('2d'); if (!c || !g || !world) return; const k = c.width / CITY.w; g.clearRect(0, 0, c.width, c.height); g.fillStyle = '#9DBCE2'; g.beginPath(); if (g.roundRect) g.roundRect(0, 0, c.width, c.height, 14); else g.rect(0, 0, c.width, c.height) /* Safari before 16 */; g.fill(); g.save(); g.clip(); g.fillStyle = '#5E97CC'; g.fillRect(0, (STREAM.y - STREAM.h / 2) * k, c.width, STREAM.h * k); g.fillStyle = '#C9DDF4'; for (const f of FORDS) g.fillRect((f - FORD_W / 2) * k, (STREAM.y - STREAM.h / 2) * k, FORD_W * k, STREAM.h * k); g.fillStyle = '#8A5A3C'; g.fillRect((BRIDGE.x - BRIDGE.w / 2) * k, (STREAM.y - 100) * k, BRIDGE.w * k, 200 * k)
       for (const o of WALLS) { if (o.k === 'stream' || o.k === 'lamp') continue; g.fillStyle = { house: '#B9774C', stall: '#C93F42', palm: '#2F6A54', tree: '#1D6B4C', gift: '#E2A53A', fountain: '#6FA9D8', fort: '#F4F9FF', mound: '#F4F9FF', rail: '#fff' }[o.k as 'house'] ?? '#fff'; if (o.t === 'r') g.fillRect((o.x - o.w / 2) * k, (o.y - o.h / 2) * k, o.w * k, o.h * k); else { g.beginPath(); g.arc(o.x * k, o.y * k, Math.max(2.5, o.r * k), 0, 7); g.fill() } }
       const s = world.spots(); for (const [, x, y] of s.k) { g.fillStyle = '#16A3E8'; g.save(); g.translate(x * k, y * k); g.rotate(0.785); g.fillRect(-4, -4, 8, 8); g.restore() } for (const f of s.f) { g.fillStyle = hue(f.id); g.strokeStyle = '#fff'; g.lineWidth = f.id === you ? 4 : 2; g.beginPath(); g.arc(f.x * k, f.y * k, f.id === you ? 8 : 6, 0, 7); g.fill(); g.stroke() } g.restore()
     }
@@ -68,7 +68,8 @@ export const War = ({ info, you, line, hue, tree, t, stroll, lost, result, onLea
     const ku = (e: KeyboardEvent) => { keys.current.delete(e.code); if (e.code === 'Space' && fire.current?.key) { fire.current = null; e.preventDefault() } }, hide = () => { still(document.hidden); if (document.hidden) letGo() }
     addEventListener('keydown', kd); addEventListener('keyup', ku); addEventListener('blur', letGo); document.addEventListener('visibilitychange', hide)
     return () => { on = false; cancelAnimationFrame(raf); ro.disconnect(); line.onSnap(null); hush(); world?.free(); W.current = null; removeEventListener('keydown', kd); removeEventListener('keyup', ku); removeEventListener('blur', letGo); document.removeEventListener('visibilitychange', hide) }
-  }, [info.id])
+  }, [info.id, tries])
+  useEffect(() => { if (!backs) return; if (playing && !stroll) setAskOut(q => !q); else onLeave() }, [backs])
   useEffect(() => { const w = W.current; if (!w) return; const up = info.looks.filter(l => !hud?.rows.find(r => r.id === l.id)?.out); w.watch = playing ? '' : watch && up.some(l => l.id === watch) ? watch : up[0]?.id ?? '' }, [playing, watch, hud, state])
   useEffect(() => { if (!playing || askOut) letGo() }, [playing, askOut])
   useEffect(() => { W.current?.setCrown(info.result?.winner ?? null) }, [info.result, state])
@@ -85,7 +86,7 @@ export const War = ({ info, you, line, hue, tree, t, stroll, lost, result, onLea
   const next = (d: number) => { const up = info.looks.filter(l => !hud?.rows.find(r => r.id === l.id)?.out), i = up.findIndex(l => l.id === (hud?.follow ?? watch)); if (up.length) setWatch(up[(i + d + up.length) % up.length].id) }
   const s = hud ? Math.ceil(hud.left) : RULES.round
   return <main className={'war' + (playing ? ' live' : '') + (stroll ? ' walk' : '') + (film ? ' film' : '')} ref={box} data-phase={hud?.phase ?? 'load'} onContextMenu={e => e.preventDefault()}>
-    <canvas ref={cv} aria-label={t('city')} role="img" />
+    <canvas ref={cv} key={tries} aria-label={t('city')} role="img" />
     <div className="glass" onPointerDown={jd} onPointerMove={jm} onPointerUp={ju} onPointerCancel={ju} onLostPointerCapture={ju} />
     <div className="tags" aria-hidden="true">{state === 'on' ? info.looks.map(l => { const r = hud?.rows.find(q => q.id === l.id); return <div key={l.id} className={(l.id === you ? 'me' : '') + (r?.out ? ' out' : '')} ref={e => { if (e) tags.current.set(l.id, e); else tags.current.delete(l.id) }} style={{ ['--hue' as string]: hue(l.id) }}><i className="ptr" /><b dir="auto">{l.name}</b>{r?.out || stroll ? null : <u ref={e => { if (e) bars.current.set(l.id, e); else bars.current.delete(l.id) }} />}</div> }) : null}{pops.map(p => <em key={p.n} className={p.mine ? 'ow' : ''} style={{ left: p.x, top: p.y }} dir="ltr">{p.mine ? `−${p.d}` : `+${p.d}`}</em>)}</div>
     <header><button className="rb" aria-label={t(stroll ? 'close' : 'warOut')} title={t(stroll ? 'close' : 'warOut')} onClick={() => (stroll || !playing ? onLeave() : setAskOut(true))}><Ico n="out" /></button>
@@ -96,7 +97,7 @@ export const War = ({ info, you, line, hue, tree, t, stroll, lost, result, onLea
     <div className="stick" ref={stick} aria-hidden="true"><i /></div>
     {playing && state === 'on' ? <div className="hand"><button ref={btn} className="toss" aria-label={t('toss')} data-ice={mine && mine.ice > 0 ? '' : undefined} onPointerDown={fd} onPointerMove={fm} onPointerUp={fu} onPointerCancel={fu} onLostPointerCapture={fu}><span /></button>{mine && mine.ice ? <b dir="ltr">{t('iceN')} ×{mine.ice}</b> : null}</div> : null}
     {state === 'on' && (hud === null || hud.phase === 'count' || stroll) && !calm ? <div className="opening" aria-hidden="true"><b>{t('city')}</b><small>{t('cityNight')}</small></div> : null}
-    {state === 'load' ? <p className="big" role="status">{t('cityLoad')}</p> : null}{state === 'no' ? <div className="big no" role="alert"><p>{t('no3d')}</p><button className="felt" onClick={onLeave}>{t('back1')}</button></div> : null}
+    {state === 'load' ? <p className="big" role="status">{t('cityLoad')}</p> : null}{state === 'no' ? <div className="big no" role="alert"><p>{t(canTown() ? 'cityFail' : 'no3d')}</p><div className="row">{canTown() ? <button className="felt" data-a="retry" onClick={() => { setState('load'); setFilm(true); filming.current = true; setTries(tries + 1) }}>{t('retry')}</button> : null}<button className="felt quiet" onClick={onLeave}>{t('back1')}</button></div></div> : null}
     {state === 'on' && hud?.phase === 'count' && !stroll ? hud.left > RULES.countdown - 0.05 ? <p className="big wait" role="status">{t('waitAll')}</p> : s > 3 ? null : <p className="count" key={s} aria-live="assertive" dir="ltr">{s}</p> : null}
     {state === 'on' && !taught && playing && (hud?.phase === 'count' || stroll) ? <p className="teach"><span className="touch">{t('howTouch')}</span><span className="keys">{t('howKeys')}</span></p> : null}
     {state === 'on' && !playing && info.phase !== 'done' ? <div className="follow" dir="rtl"><button className="rb" aria-label={t('prevP')} onClick={() => next(-1)}><Ico n="chright" /></button><p>{mine?.out ? <small>{t('youOut')}</small> : <small>{t('watching')}</small>}<b dir="auto">{nameOf(hud?.follow ?? '')}</b></p><button className="rb" aria-label={t('nextP')} onClick={() => next(1)}><Ico n="chleft" /></button></div> : null}

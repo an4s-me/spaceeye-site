@@ -10,7 +10,8 @@ export const Spin = ({ a, on, label, left, right, hint, api }: Props) => {
   const st = useRef({ a, v: 0, t: 0, raf: 0, x: 0, held: false }), On = useRef(on), [hot, setHot] = useState(false), [seen, setSeen] = useState(false)
   On.current = on; if (!st.current.held && !st.current.raf) st.current.a = a
   const s = st.current, stop = () => { cancelAnimationFrame(s.raf); s.raf = 0 }
-  useEffect(() => stop, [])
+  // taken away in mid-turn (another drawer, the other figure): he stays exactly as he looks now, and that is what is kept
+  useEffect(() => () => { if (s.raf || s.held) { stop(); s.held = false; On.current(Math.round(s.a * 10) / 10, true) } }, [])
   const set = (n: number, done = false) => { const o = s.a; s.a = wrapDeg(n); if (CLICKS.some(c => Math.abs(wrapDeg(s.a - c)) < 2 && Math.abs(wrapDeg(o - c)) >= 2)) haptic(); On.current(Math.round(s.a * 10) / 10, done) }
   const glide = (to: number) => {
     stop(); const from = s.a, d = wrapDeg(to - from), T = performance.now(), ms = Math.min(620, 260 + Math.abs(d) * 2.4)

@@ -3,8 +3,8 @@ import { H, W, type Scene } from '../../shared/scene'
 import { useThree } from '../three/load'
 import { Man3 } from './Man3'
 import { tree, twinkles } from '../art/tree'
-import { item, base } from '../art/items'
-import { layers } from '../art/scene'
+import { base } from '../art/items'
+import { itemBody, layers } from '../art/scene'
 import { asset } from '../export'
 import { T, type Lang } from '../i18n'
 import { fit } from './Stage'
@@ -22,7 +22,7 @@ export const Home = ({ lang, man: sm, tree: st, go, setLang }: Props) => {
   const art = useMemo(() => ({ t: tree(st.tree), w: twinkles(st.tree) }), [st.tree]), mod = useThree(), L3 = useMemo(() => (mod ? new mod.Living() : null), [mod]), me = { ...sm.man, x: 0, y: 0, s: 1 }
   useEffect(() => () => L3?.free(), [L3])
   // Ornaments in the saved draft hang on the landing tree too, so returning players see their own work
-  const orn = useMemo(() => layers(st).treeFront.map(i => `<g transform="translate(${(((i.x - st.tree.x) * W) / st.tree.s).toFixed(1)} ${(((i.y - st.tree.y) * H) / st.tree.s).toFixed(1)}) rotate(${i.r}) scale(${((i.f ? -1 : 1) * i.s * base(i.k)) / st.tree.s} ${(i.s * base(i.k)) / st.tree.s})">${item(i.k, 1, i.c)}</g>`).join(''), [st])
+  const orn = useMemo(() => layers(st).treeFront.map(i => `<g transform="translate(${(((i.x - st.tree.x) * W) / st.tree.s).toFixed(1)} ${(((i.y - st.tree.y) * H) / st.tree.s).toFixed(1)}) rotate(${i.r}) scale(${((i.f ? -1 : 1) * i.s * base(i.k)) / st.tree.s} ${(i.s * base(i.k)) / st.tree.s})">${itemBody(i)}</g>`).join(''), [st])
   const px = (x: number) => x * cam.z + cam.tx, py = (y: number) => y * cam.z + cam.ty
   const door = (e: React.MouseEvent, h: string) => { puff(e.clientX || px(mid), e.clientY || py(feet), 26); go(h) }
   return (

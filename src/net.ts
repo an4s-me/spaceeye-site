@@ -43,10 +43,30 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
   Say.current = say; WarNow.current = war
   // The ref is the truth and React follows it: several server events can land inside one render
   const put = useCallback((f: (s: RoomState) => RoomState) => { if (!St.current) return; St.current = f(St.current); setState(St.current) }, [])
-  const set = (s: RoomState) => { St.current = s; setState(s) }
+  /** The server's whole picture, with whatever of mine it has not confirmed yet laid over it: my newest outfit, and tree edits still on their way. */
+  const set = (s0: RoomState) => {
+    let { items, tree } = s0
+    for (const { op } of waiting.current.values()) {
+      if (op.t === 'add' && !items.some(i => i.id === op.item.id)) items = [...items, { ...op.item, rev: 0, by: You.current }]
+      else if (op.t === 'del') items = items.filter(i => i.id !== op.item)
+      else if (op.t === 'order') items = shift(items, op.item, op.d) as RoomItem[]
+      else if (op.t === 'tree') tree = { ...tree, ...op.p }
+    }
+    const s = { ...s0, items, tree, members: withMine(s0.members) }; St.current = s; setState(s)
+  }
+  const withMine = (l: RoomState['members']) => { const m = mine.current; return m ? l.map(x => (x.id === You.current ? { ...x, man: m } : x)) : l }
+
+  /** My newest design until the server says it has it, and the number of the change it belongs to. */
+  const mine = useRef<Man | null>(null), mt = useRef(0), mseq = useRef(0), stale = useRef(false)
+  type Wait = { op: Op; done: (a: Ack) => void; tries: number; out: boolean }
+  const waiting = useRef(new Map<string, Wait>()), fly = useRef(new Set<string>()), next = useRef(new Map<string, Partial<Item>>()), undo = useRef<(() => void)[]>([])
 
   const stop = useCallback((why: Status, e = '') => { const c = seat.current?.code; if (c) { dropSeat(c, seat.current!.id); ls.del(sealKey(c)) } release(); seat.current = null; seated.current = false; forget.current(); sock.current?.disconnect(); sock.current = null; setStatus(why); setErr(e); setCursors({}); if (why === 'idle') { St.current = null; setState(null) } }, [])
-  const entered = (r: Extract<Entry, { ok: true }>, name: string) => { seat.current = { id: r.you, key: r.key, name, code: r.state.code }; keepSeat(r.state.code, { id: r.you, key: r.key, name }); void claim(r.you); You.current = r.you; setYou(r.you); set(r.state); setWar(q => r.state.war ?? (q?.phase === 'done' ? q : null)); if (r.state.war === null && WarNow.current && WarNow.current.phase !== 'done') Say.current('warLost'); setOvr({}); setStatus('in'); setErr(''); setSlow(false); seated.current = true; resend.current() }
+  const entered = (r: Extract<Entry, { ok: true }>, name: string) => { seat.current = { id: r.you, key: r.key, name, code: r.state.code }; keepSeat(r.state.code, { id: r.you, key: r.key, name }); void claim(r.you); You.current = r.you; setYou(r.you); stale.current = waiting.current.size > 0; set(r.state)
+    // a round that ended while this phone was asleep still has its result to show
+    const was = WarNow.current, { war: now, last } = r.state, over = was && last?.id === was.id ? last : null
+    setWar(q => now ?? over ?? (q?.phase === 'done' ? q : null)); if (!now && !over && was && was.phase !== 'done') Say.current('warLost')
+     setOvr({}); setStatus('in'); setErr(''); setSlow(false); seated.current = true; resend.current() }
   const syncT = useRef(0), sync = () => sock.current?.emit('sync', (r: { ok: boolean; err?: string; state?: RoomState }) => { if (r.ok && r.state) set(r.state); else if (r.err === 'rate' && !syncT.current) syncT.current = window.setTimeout(() => { syncT.current = 0; sync() }, 900) })
 
   /** Shown at once here; if the server says no, its own picture of the room comes back. */
@@ -68,7 +88,7 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
       m.members.forEach(x => { const o = p.members.find(y => y.id === x.id); if (o && x.id !== You.current && o.online !== x.online) Say.current(x.online ? 'cameBack' : 'dropped', x.name) })
       if (m.left) Say.current('left', m.left)
       if (m.hostId === You.current && p.hostId !== You.current) Say.current('hostNow')
-      put(s2 => ({ ...s2, hostId: m.hostId, members: m.members })); setCursors(c => Object.fromEntries(Object.entries(c).filter(([k]) => m.members.some(x => x.id === k && x.online))))
+      put(s2 => ({ ...s2, hostId: m.hostId, members: withMine(m.members) })); setCursors(c => Object.fromEntries(Object.entries(c).filter(([k]) => m.members.some(x => x.id === k && x.online))))
     })
     s.on('man', (m: { id: string; man: Man; manRev: number }) => put(q => ({ ...q, members: q.members.map(x => (x.id === m.id && m.manRev > x.manRev ? { ...x, man: m.man, manRev: m.manRev } : x)) })))
     s.on('room', (p: Partial<RoomState>) => { put(q => ({ ...q, ...p })) })
@@ -80,7 +100,7 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
         if (e.t === 'add') n.items = [...z.items.filter(i => i.id !== e.item!.id), e.item!]
         if (e.t === 'set') n.items = z.items.map(i => (i.id === e.item!.id ? e.item! : i))
         if (e.t === 'del') n.items = z.items.filter(i => i.id !== e.id)
-        if (e.t === 'order') n.items = e.ids!.map(i => z.items.find(x => x.id === i)!).filter(Boolean)
+        if (e.t === 'order') n.items = [...e.ids!.map(i => z.items.find(x => x.id === i)!).filter(Boolean), ...z.items.filter(i => i.rev === 0 && !e.ids!.includes(i.id))]
         if (e.t === 'tree') n.tree = e.tree!
         return n
       })
@@ -103,26 +123,24 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
       const s = await open()
       if (!s.connected) await new Promise<void>((ok, no) => { const k = setTimeout(() => { s.off('connect', f); no(new Error('net')) }, 75000), f = () => { clearTimeout(k); ok() }; s.once('connect', f) })
       const r = await s.timeout(12000).emitWithAck(ev, body) as Entry
-      if (r.ok) entered(r, name); else { if (ev === 'rejoin') dropSeat(String(body.code), String(body.id)); setStatus('idle'); setErr(r.err === 'name' ? 'name' : r.err) }
+      if (r.ok) entered(r, name); else { if (ev === 'rejoin' && (r.err === 'seat' || r.err === 'room_not_found')) dropSeat(String(body.code), String(body.id)); /* «too many tries» is about the line, not about my place */ setStatus('idle'); setErr(r.err === 'name' ? 'name' : r.err) }
       return r.ok ? r.state.code : null
     } catch { sock.current?.disconnect(); sock.current = null; setStatus('idle'); setErr('net'); return null } finally { clearTimeout(t); setSlow(false) }
   }
 
   // ---------- tree edits: optimistic, one request in flight per item, safe to resend ----------
-  type Wait = { op: Op; done: (a: Ack) => void; tries: number; out: boolean }
-  const waiting = useRef(new Map<string, Wait>()), fly = useRef(new Set<string>()), next = useRef(new Map<string, Partial<Item>>()), undo = useRef<(() => void)[]>([])
   /** Sent only from a seat. No answer, or a line that dropped, means it is sent again under the same id; the server applies an id once. */
   const fire = (id: string) => {
     const w = waiting.current.get(id), s = sock.current; if (!w || w.out || !s?.connected || !seated.current) return; w.out = true
     s.timeout(6000).emit('op', w.op, (e: Error | null, a: Ack) => {
       w.out = false; if (waiting.current.get(id) !== w) return
       if (e || (!a.ok && (a.err === 'rate' || a.err === 'seat'))) { setTimeout(() => fire(id), Math.min(5000, 500 + w.tries++ * 700)); return }
-      waiting.current.delete(id); w.done(a)
+      waiting.current.delete(id); w.done(a); if (stale.current && !waiting.current.size) { stale.current = false; sync() }
     })
   }
   const send = (op: Op, done: (a: Ack) => void) => { waiting.current.set(op.id, { op, done, tries: 0, out: false }); fire(op.id) }
-  resend.current = () => { for (const w of waiting.current.values()) w.out = false; for (const id of [...waiting.current.keys()]) fire(id); for (const id of [...next.current.keys()]) pump(id) }
-  forget.current = () => { waiting.current.clear(); fly.current.clear(); next.current.clear(); undo.current = []; setUndoN(0) }
+  resend.current = () => { for (const w of waiting.current.values()) w.out = false; for (const id of [...waiting.current.keys()]) fire(id); for (const id of [...next.current.keys()]) pump(id); if (mine.current) pushMan() }
+  forget.current = () => { waiting.current.clear(); fly.current.clear(); next.current.clear(); undo.current = []; setUndoN(0); clearTimeout(mt.current); mt.current = 0; mine.current = null }
   const bump = (a: Ack, f: (s: RoomState) => RoomState) => put(s => { const n = f(s); return a.ok && a.rev ? { ...n, rev: Math.max(s.rev, a.rev) } : n })
   const drop = (id: string) => setOvr(o => { const { [id]: _, ...r } = o; return r })
   const pump = (id: string) => {
@@ -137,19 +155,29 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
   }
   const start = useRef<Record<string, Item>>({})
   const pushUndo = (f: () => void) => { undo.current = [...undo.current.slice(-30), f]; setUndoN(undo.current.length) }
+  const pending = (t: Op['t'], id: string) => [...waiting.current.values()].some(w => w.op.t === t && 'item' in w.op && w.op.item === id)
   const rawAdd = (it: Item) => {
-    put(s => ({ ...s, items: [...s.items, { ...it, rev: 0, by: You.current }] }))
-    send({ id: newId(), t: 'add', item: it }, a => { if (a.ok) { bump(a, s => ({ ...s, items: s.items.some(i => i.id === it.id) ? s.items.map(i => (i.id === it.id && i.rev === 0 ? a.item! : i)) : [...s.items, a.item!] })); pump(it.id) } else { put(s => ({ ...s, items: s.items.filter(i => i.id !== it.id) })); if (a.err === 'limit') Say.current('e_limit') } })
+    put(s => ({ ...s, items: [...s.items.filter(i => i.id !== it.id), { ...it, rev: 0, by: You.current }] }))
+    send({ id: newId(), t: 'add', item: it }, a => {
+      if (!a.ok) { put(s => ({ ...s, items: s.items.filter(i => i.id !== it.id) })); if (a.err === 'limit') Say.current('e_limit'); return }
+      // taken off again before the answer came: it stays off. Otherwise it goes where the room has it, after everything hung before it.
+      if (pending('del', it.id)) return bump(a, s => s)
+      bump(a, s => { const got = a.item!, i = s.items.findIndex(q => q.id === it.id); if (i >= 0 && pending('order', it.id)) return { ...s, items: s.items.map(q => (q.id === it.id ? got : q)) }; const l = s.items.filter(q => q.id !== it.id), n = l.findIndex(q => q.rev === 0); return { ...s, items: n < 0 ? [...l, got] : [...l.slice(0, n), got, ...l.slice(n)] } })
+      pump(it.id)
+    })
   }
-  const rawDel = (id: string) => { put(s => ({ ...s, items: s.items.filter(i => i.id !== id) })); send({ id: newId(), t: 'del', item: id }, a => bump(a, s => s)) }
+  const rawDel = (id: string) => { next.current.delete(id); drop(id); put(s => ({ ...s, items: s.items.filter(i => i.id !== id) })); send({ id: newId(), t: 'del', item: id }, a => bump(a, s => s)) }
+  const rawOrder = (id: string, d: number) => { put(s => ({ ...s, items: shift(s.items, id, d) as RoomItem[] })); send({ id: newId(), t: 'order', item: id, d }, a => bump(a, s => s)) }
   const rawSet = (id: string, p: Partial<Item>) => { setOvr(o => ({ ...o, [id]: { ...o[id], ...p } })); next.current.set(id, { ...next.current.get(id), ...p }); pump(id) }
   const lastSend = useRef(0)
 
-  const mt = useRef(0), mp = useRef<Man | null>(null), mk = useRef({ k: '', t: 0 })
-  const sendMan = (m: Man) => {
-    put(s => ({ ...s, members: s.members.map(x => (x.id === You.current ? { ...x, man: m } : x)) })); mp.current = m
-    if (!mt.current) mt.current = window.setTimeout(() => { mt.current = 0; if (mp.current) sock.current?.emit('man', mp.current) }, 220)
+  const mk = useRef({ k: '', t: 0 })
+  /** Sent again until the server says yes, so a tunnel or a lift never undresses anybody. */
+  const pushMan = () => {
+    clearTimeout(mt.current); mt.current = 0; const m = mine.current, n = mseq.current, s = sock.current; if (!m || !s?.connected || !seated.current) return
+    s.timeout(6000).emit('man', m, (e: Error | null, a?: { ok: boolean }) => { if (mseq.current !== n) return; if (!e && a?.ok) mine.current = null; else if (!mt.current) mt.current = window.setTimeout(pushMan, 700) })
   }
+  const sendMan = (m: Man) => { mine.current = m; mseq.current++; put(s => ({ ...s, members: withMine(s.members) })); if (!mt.current) mt.current = window.setTimeout(pushMan, 220) }
   // Everyone stands in the same scene. `pals` are the snowmen on their spots; `scene` is that place seen from my seat, with my own snowman and pins in hand.
   const view = useMemo(() => {
     if (!state) return null
@@ -189,8 +217,8 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
       if (final || t - lastSend.current > 110) { lastSend.current = t; rawSet(id, q) } else setOvr(o => ({ ...o, [id]: { ...o[id], ...q } }))
       if (final) { const a = start.current[id]; delete start.current[id]; pushUndo(() => rawSet(id, { x: a.x, y: a.y, s: a.s, r: a.r, f: a.f, t: !!a.t, m: !!a.m, h: !!a.h, u: !!a.u, bk: !!a.bk, ...(a.a === undefined ? {} : { a: a.a }), ...(a.c ? { c: a.c } : {}) })) }
     },
-    remove: id => { if (!live) return; const i = scene.items.find(x => x.id === id); if (!i) return; const k = keep(i); rawDel(id); pushUndo(() => { const { id: _, ...r } = k as RoomItem; rawAdd({ id: newId(), k: r.k, x: r.x, y: r.y, s: r.s, r: r.r, f: r.f, ...(r.t ? { t: true, a: r.a } : r.m ? { m: true, a: r.a } : {}), ...(r.c ? { c: r.c } : {}) }) }) },
-    order: (id, d) => { if (!live) return; put(s => ({ ...s, items: shift(s.items, id, d) as RoomItem[] })); send({ id: newId(), t: 'order', item: id, d }, a => bump(a, s => s)) },
+    remove: id => { if (!live) return; const i = scene.items.find(x => x.id === id); if (!i) return; const k = keep(i); rawDel(id); /* the same name again, so the steps before this one still find it */ pushUndo(() => { const r = k as RoomItem; rawAdd({ id, k: r.k, x: r.x, y: r.y, s: r.s, r: r.r, f: r.f, ...(r.t ? { t: true, a: r.a } : r.m ? { m: true, a: r.a } : {}), ...(r.c ? { c: r.c } : {}), ...(r.u ? { u: true } : {}), ...(r.bk ? { bk: true } : {}) }) }) },
+    order: (id, d) => { if (!live) return; const l = St.current!.items, i = l.findIndex(q => q.id === id), j = Math.max(0, Math.min(l.length - 1, i + d)); if (i < 0 || j === i) return; rawOrder(id, j - i); pushUndo(() => rawOrder(id, i - j)) },
     undo: () => { mk.current.k = ''; const f = undo.current.pop(); setUndoN(undo.current.length); f?.() }
   } : null
 

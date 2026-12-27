@@ -1,6 +1,6 @@
 import { cleanScene, DEFAULT_TEXT, DEFAULT_TREE, LIMITS, type Item, type Man, type Mode, type Scene, type Tree } from '../shared/scene'
 import { rnd } from './art/paint'
-import { angleOf, follow, ring } from './art/scene'
+import { angleOf, follow, followMan, ring } from './art/scene'
 import { wrapDeg } from './art/spin'
 import { BG_INK } from './art/sky'
 import type { Key } from './i18n'
@@ -59,7 +59,8 @@ export const TREE_MOODS: { id: string; label: Key; make: () => Scene }[] = (['ba
 export const combine = (m: Scene, t: Scene, bg = m.bg): Scene => {
   const tree: Tree = { ...t.tree, x: 0.69, y: 0.8, s: 0.78 }, big = m.man.body === 'tall' ? 0.72 : m.man.body === 'classic' ? 0.76 : 0.72
   const hung = follow(t.items.filter(i => i.t), t.tree, tree), under = t.items.filter(i => !i.t && i.x > t.tree.x).slice(0, 1).map(i => ({ ...i, x: 0.9, y: 0.825, s: i.s * 0.72 }))
-  const s = cleanScene({ v: 1, mode: 'both', bg, snow: m.snow, credit: m.credit, man: { ...m.man, x: 0.275, y: 0.8, s: big }, tree, items: [...hung, ...under].map(i => ({ ...i, id: newId() })), text: { ...DEFAULT_TEXT, greet: m.text.greet, name: m.text.name, cap: m.text.cap, font: m.text.font, y: 0.15 } }, 'both')
+  const man = { ...m.man, x: 0.275, y: 0.8, s: big }, pins = followMan(m.items.filter(i => i.m), m.man, man)
+  const s = cleanScene({ v: 1, mode: 'both', bg, snow: m.snow, credit: m.credit, man, tree, items: [...hung, ...under, ...pins].map(i => ({ ...i, id: newId() })), text: { ...DEFAULT_TEXT, greet: m.text.greet, name: m.text.name, cap: m.text.cap, font: m.text.font, y: 0.15 } }, 'both')
   return { ...s, text: { ...s.text, color: BG_INK[bg].ink } }
 }
 const PAIRS: [string, string, string][] = [['calm', 'baghdad', 'shan'], ['trend', 'toys', 'shan'], ['cute', 'sweet', 'forest'], ['student', 'classic', 'room'], ['mystery', 'calm', 'night'], ['maker', 'frost', 'river'], ['fun', 'toys', 'palms']]

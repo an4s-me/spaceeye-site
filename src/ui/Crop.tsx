@@ -7,11 +7,11 @@ import { part } from './Safe'
 
 const Cutter = part(() => import('./Cutter').then(m => ({ default: m.Cutter })))
 const OUT = 560
-type Props = { pic: HTMLImageElement; alpha: boolean; t: (k: Key) => string; onDone: (data: string, frame: string) => void; onClose: () => void }
+type Props = { pic: HTMLImageElement; alpha: boolean; /** the frame it already hangs in, when only the picture is being changed */ frame?: string; t: (k: Key) => string; onDone: (data: string, frame: string) => void; onClose: () => void }
 /** Choose a frame, then drag and zoom the picture inside it. What shows in the frame is exactly what hangs on the tree. */
-export const Crop = ({ pic: pic0, alpha: alpha0, t, onDone, onClose }: Props) => {
+export const Crop = ({ pic: pic0, alpha: alpha0, frame, t, onDone, onClose }: Props) => {
   const [cut, setCut] = useState<HTMLImageElement | null>(null), [cutting, setCutting] = useState(false), pic = cut ?? pic0, alpha = alpha0 || !!cut
-  const [fr, setFr] = useState<string>(alpha ? 'none' : 'ball'), [v, setV] = useState({ x: 0, y: pic.naturalHeight > pic.naturalWidth * 1.15 ? 0.12 : 0, z: 1 }), box = useRef<HTMLDivElement>(null), pts = useRef(new Map<number, [number, number]>()), g = useRef<{ x: number; y: number; z: number; d: number; cx: number; cy: number } | null>(null)
+  const [fr, setFr] = useState<string>(frame ?? (alpha ? 'none' : 'ball')), [v, setV] = useState({ x: 0, y: pic.naturalHeight > pic.naturalWidth * 1.15 ? 0.12 : 0, z: 1 }), box = useRef<HTMLDivElement>(null), pts = useRef(new Map<number, [number, number]>()), g = useRef<{ x: number; y: number; z: number; d: number; cx: number; cy: number } | null>(null)
   const iw = pic.naturalWidth, ih = pic.naturalHeight, base = fr === 'none' ? 1 / Math.max(iw, ih) : 1 / Math.min(iw, ih), k = base * v.z, w = iw * k, h = ih * k
   // Offsets are fractions of the window; a framed picture may never leave a gap
   const hold = (q: typeof v) => { const s = base * q.z, mx = fr === 'none' ? 0.5 : Math.max(0, (iw * s - 1) / 2), my = fr === 'none' ? 0.5 : Math.max(0, (ih * s - 1) / 2); return { z: q.z, x: Math.min(mx, Math.max(-mx, q.x)), y: Math.min(my, Math.max(-my, q.y)) } }
@@ -31,7 +31,7 @@ export const Crop = ({ pic: pic0, alpha: alpha0, t, onDone, onClose }: Props) =>
       <svg viewBox={`${bx} ${by} ${bw} ${bh}`} aria-hidden="true"><path fillRule="evenodd" d={`M${bx - 1} ${by - 1}h${bw + 2}v${bh + 2}h${-bw - 2}Z${f.clip}`} /><path className="rim" d={f.clip} /></svg>
     </div>
     <label className="zoom"><Ico n="minus" /><input type="range" min="1" max="4" step="0.01" value={v.z} aria-label={t('size')} onChange={e => setV(hold({ ...p, z: +e.target.value }))} /><Ico n="plus" /></label>
-    <div className="row"><button className="lb cutgo" aria-pressed={!!cut} onClick={() => setCutting(true)}><Ico n="scissors" />{t(cut ? 'cutAgain' : 'cut')}</button>{cut ? <button className="lb" onClick={() => { setCut(null); setFr('ball') }}>{t('cutUndo')}</button> : null}</div>
+    <div className="row"><button className="lb cutgo" aria-pressed={!!cut} onClick={() => setCutting(true)}><Ico n="scissors" />{t(cut ? 'cutAgain' : 'cut')}</button>{cut ? <button className="lb" onClick={() => { setCut(null); setFr(frame && frame !== 'none' ? frame : 'ball') }}>{t('cutUndo')}</button> : null}</div>
     <div className="frames" role="group" aria-label={t('frame')}>{FRAMES.map(k => <button key={k} aria-pressed={fr === k} aria-label={t(`fr_${k}` as Key)} onClick={() => setFr(k)}><svg viewBox="-72 -76 144 150" aria-hidden="true"><g dangerouslySetInnerHTML={{ __html: frameArt(k).back }} /><path d={frameArt(k).clip} fill="#BCE6F5" /><g dangerouslySetInnerHTML={{ __html: frameArt(k).front }} /></svg><b>{t(`fr_${k}` as Key)}</b></button>)}</div>
     <div className="row"><button className="felt big" onClick={done}>{t('photoGo')}</button><button className="felt big quiet" onClick={onClose}>{t('cancel2')}</button></div>
     <p className="hint">{t('photoPriv')}</p>

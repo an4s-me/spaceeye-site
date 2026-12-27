@@ -8,7 +8,7 @@ type Props = { pic: HTMLImageElement; t: (k: Key) => string; onDone: (im: HTMLIm
 const BIG = 960
 /** Lifts the subject off its background, then lets the person fix it with a finger. */
 export const Cutter = ({ pic, t, onDone, onClose }: Props) => {
-  const view = useRef<HTMLCanvasElement>(null), wrap = useRef<HTMLDivElement>(null), pts = useRef(new Map<number, [number, number]>()), last = useRef<[number, number] | null>(null), pinch = useRef<{ d: number; cx: number; cy: number; z: number; x: number; y: number } | null>(null)
+  const view = useRef<HTMLCanvasElement>(null), wrap = useRef<HTMLDivElement>(null), pts = useRef(new Map<number, [number, number]>()), last = useRef<[number, number] | null>(null), tap = useRef<{ p: [number, number]; x: number; y: number } | null>(null), pinch = useRef<{ d: number; cx: number; cy: number; z: number; x: number; y: number } | null>(null)
   const S = useMemo(() => {
     const k = Math.min(1, BIG / Math.max(pic.naturalWidth, pic.naturalHeight)), w = Math.max(1, Math.round(pic.naturalWidth * k)), h = Math.max(1, Math.round(pic.naturalHeight * k))
     const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true })!; x.imageSmoothingQuality = 'high'; x.drawImage(pic, 0, 0, w, h)
@@ -34,18 +34,21 @@ export const Cutter = ({ pic, t, onDone, onClose }: Props) => {
   const back = () => { const a = S.undo.pop(); if (a) { S.a.set(a); paint(); bump(n => n + 1) } }
   const down = (e: React.PointerEvent) => {
     if (busy) return; e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); pts.current.set(e.pointerId, [e.clientX, e.clientY])
-    if (pts.current.size === 2) { if (last.current) back(); last.current = null; pinch.current = { ...mid(), ...v }; return }
+    if (pts.current.size === 2) { if (last.current) back(); last.current = null; tap.current = null; pinch.current = { ...mid(), ...v }; return }
     if (pts.current.size > 2) return
-    const p = at(e.clientX, e.clientY); keep()
-    if (tool === 'magic') { const x = Math.floor(p[0]), y = Math.floor(p[1]); if (x < 0 || y < 0 || x >= S.w || y >= S.h) { S.undo.pop(); return } const i = (y * S.w + x) * 4, d = S.px.d, m = flood(S.px, [y * S.w + x], [d[i], d[i + 1], d[i + 2]], 0.85); for (let q = 0; q < m.length; q++) if (m[q]) S.a[q] = 0; paint(); bump(n => n + 1); return }
+    const p = at(e.clientX, e.clientY)
+    if (tool === 'magic') { tap.current = { p, x: e.clientX, y: e.clientY }; return } // decided when the finger leaves: it may be the start of a pinch
+    keep()
     last.current = p; dab(...p, ...p); bump(n => n + 1)
   }
+  const wipe = ([a, b]: [number, number]) => { const x = Math.floor(a), y = Math.floor(b); if (x < 0 || y < 0 || x >= S.w || y >= S.h) return; keep(); const i = (y * S.w + x) * 4, d = S.px.d, m = flood(S.px, [y * S.w + x], [d[i], d[i + 1], d[i + 2]], 0.85); for (let q = 0; q < m.length; q++) if (m[q]) S.a[q] = 0; paint(); bump(n => n + 1) }
   const move = (e: React.PointerEvent) => {
+    if (tap.current && Math.hypot(e.clientX - tap.current.x, e.clientY - tap.current.y) > 12) tap.current = null
     if (!pts.current.has(e.pointerId)) return; pts.current.set(e.pointerId, [e.clientX, e.clientY])
     if (pts.current.size === 2 && pinch.current) { const m = mid(), q = pinch.current, z = Math.min(5, Math.max(1, (q.z * m.d) / Math.max(20, q.d))), W = wrap.current!.clientWidth, H = wrap.current!.clientHeight; const lim = (n: number, s: number) => Math.min((s * (z - 1)) / 2, Math.max((-s * (z - 1)) / 2, n)); setV({ z, x: lim(q.x + m.cx - q.cx, W), y: lim(q.y + m.cy - q.cy, H) }); return }
     if (last.current) { const p = at(e.clientX, e.clientY); dab(...last.current, ...p); last.current = p }
   }
-  const end = (e: React.PointerEvent) => { pts.current.delete(e.pointerId); if (!pts.current.size) { last.current = null; pinch.current = null } }
+  const end = (e: React.PointerEvent) => { if (tap.current && e.type === 'pointerup') wipe(tap.current.p); tap.current = null; pts.current.delete(e.pointerId); if (!pts.current.size) { last.current = null; pinch.current = null } }
   const done = () => {
     let l = S.w, r = 0, u = S.h, b = 0; for (let y = 0; y < S.h; y++) for (let x = 0; x < S.w; x++) if (S.a[y * S.w + x] > 24) { if (x < l) l = x; if (x > r) r = x; if (y < u) u = y; if (y > b) b = y }
     if (r <= l || b <= u) return setNote('cutEmpty')

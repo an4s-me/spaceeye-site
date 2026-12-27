@@ -32,6 +32,15 @@ export type Ctl = {
   canRedo: boolean
 }
 type Hist = { past: Scene[]; now: Scene; next: Scene[] }
+const MODES = ['man', 'tree', 'both'] as const
+
+/** One press is one step back, however long the finger rests on the way. Counted for the whole page, so no control has to remember to say so. */
+const press = { n: 0, ids: new Set<number>(), up: 0 }
+if (typeof window !== 'undefined') {
+  const off = (e: PointerEvent) => { press.ids.delete(e.pointerId); if (!press.ids.size) press.up = Date.now() }
+  addEventListener('pointerdown', e => { if (e.isPrimary) press.ids.clear(); if (!press.ids.size) press.n++; press.ids.add(e.pointerId) }, true)
+  addEventListener('pointerup', off, true); addEventListener('pointercancel', off, true)
+}
 
 export const shift = (items: Item[], id: string, d: number) => {
   const i = items.findIndex(x => x.id === id), j = Math.max(0, Math.min(items.length - 1, i + d))
@@ -46,18 +55,22 @@ export const useDrafts = (lang: Lang, full?: () => void) => {
   const L = lang === 'ar' ? 0 : 1
   const [h, setH] = useState<Record<Mode, Hist>>(() => {
     const H = (now: Scene): Hist => ({ past: [], now, next: [] }), m = loadDraft('man') ?? starter('man', GREET[0][L]), t = loadDraft('tree') ?? starter('tree', GREET[2][L])
-    const own = loadDraft('both'); sweepPhotos(new Set([m, t, own].flatMap(s => s?.items.map(i => i.img ?? '') ?? [])))
-    return { man: H(m), tree: H(t), both: H(own ?? combine(m, t)) }
+    const both = loadDraft('both'); sweepPhotos(new Set([m, t, both].flatMap(s => s?.items.map(i => i.img ?? '') ?? [])))
+    return { man: H(m), tree: H(t), both: H(both ?? combine(m, t)) }
   })
-  const last = useRef({ key: '', t: 0 }), timer = useRef<Record<string, number>>({})
+  /** Scenes the person has really worked on. Until then «both» is only a preview of the other two, whatever the browser agreed to store. */
+  const own = useRef(new Set<Mode>(MODES.filter(m => ls.get(KEY(m)))))
+  const last = useRef({ key: '', t: 0, n: 0 }), timer = useRef<Record<string, number>>({})
   const due = useRef(new Map<Mode, Scene>()), told = useRef(false)
   const write = (m: Mode) => { const s = due.current.get(m); clearTimeout(timer.current[m]); if (!s) return; due.current.delete(m); if (!ls.set(KEY(m), JSON.stringify(s)) && !told.current) { told.current = true; Full.current?.() } }
   const save = (m: Mode, s: Scene) => { due.current.set(m, s); clearTimeout(timer.current[m]); timer.current[m] = window.setTimeout(() => write(m), 180) }
   // a phone may close the page the moment it leaves the screen: nothing waits then
   useEffect(() => { const f = () => { for (const m of [...due.current.keys()]) write(m) }, h = () => { if (document.hidden) f() }; addEventListener('pagehide', f); document.addEventListener('visibilitychange', h); return () => { f(); removeEventListener('pagehide', f); document.removeEventListener('visibilitychange', h) } }, [])
   const patch = useCallback((m: Mode, f: (s: Scene) => Scene, key = '') => {
-    const t = Date.now(), join = !!key && last.current.key === m + key && t - last.current.t < 900
-    last.current = { key: m + key, t }
+    const t = Date.now(), L = last.current, same = !!key && L.key === m + key, one = L.n === press.n
+    // the same press always joins; small steps from the keyboard or a slider join while they follow quickly; two separate taps on a piece stay two steps
+    const join = same && ((one && (press.ids.size > 0 || t - press.up < 150)) || (t - L.t < 900 && (one || !key.startsWith('mv'))))
+    last.current = { key: m + key, t, n: press.n }; own.current.add(m)
     setH(H => {
       const c = H[m], now = f(c.now)
       if (now === c.now) return H
@@ -66,7 +79,7 @@ export const useDrafts = (lang: Lang, full?: () => void) => {
     })
   }, [])
   const step = useCallback((m: Mode, d: -1 | 1) => {
-    last.current.key = ''
+    last.current.key = ''; own.current.add(m)
     setH(H => {
       const c = H[m]
       if (d < 0 ? !c.past.length : !c.next.length) return H
@@ -83,10 +96,22 @@ export const useDrafts = (lang: Lang, full?: () => void) => {
     order: (id, d) => patch(m, s => ({ ...s, items: shift(s.items, id, d) })),
     undo: () => step(m, -1), redo: () => step(m, 1), canUndo: h[m].past.length > 0, canRedo: h[m].next.length > 0
   })
-  /** Ready-made greetings follow the interface language; anything typed by hand is left alone. */
-  const translate = (to: Lang) => (['man', 'tree', 'both'] as const).forEach(m => setH(H => { const s = H[m].now, i = GREET.findIndex(g => g.includes(s.text.greet)); if (i < 0) return H; const now = { ...s, text: { ...s.text, greet: GREET[i][to === 'ar' ? 0 : 1] } }; save(m, now); return { ...H, [m]: { ...H[m], now } } }))
-  /** The first visit to «both» brings the person's own snowman and tree together; later it keeps its own draft. */
-  const pair = () => { if (!ls.get(KEY('both'))) setH(H => ({ ...H, both: { past: [], now: combine(H.man.now, H.tree.now), next: [] } })) }
+  /** Ready-made greetings follow the interface language, in the steps behind and ahead too; anything typed by hand is left alone. */
+  const translate = (to: Lang) => setH(H => {
+    const tr = (s: Scene): Scene => { const g = GREET.find(q => q.includes(s.text.greet)); return g ? { ...s, text: { ...s.text, greet: g[to === 'ar' ? 0 : 1] } } : s }, n = { ...H }
+    for (const m of MODES) { const c = H[m]; n[m] = { past: c.past.map(tr), now: tr(c.now), next: c.next.map(tr) }; if (own.current.has(m)) save(m, n[m].now) }
+    return n
+  })
+  /** «both» brings the person's own snowman and tree together until it has a draft of its own. True when it has just done so. */
+  const pair = () => { if (own.current.has('both')) return false; setH(H => ({ ...H, both: { past: [], now: combine(H.man.now, H.tree.now), next: [] } })); return true }
+  // The same site in another tab: take over what was made there instead of writing an old copy over it
+  useEffect(() => {
+    const f = (e: StorageEvent) => {
+      const m = MODES.find(q => e.key === KEY(q)); if (!m || !e.newValue || due.current.has(m)) return
+      try { const now = cleanScene(JSON.parse(e.newValue), m); own.current.add(m); last.current.key = ''; setH(H => (JSON.stringify(H[m].now) === JSON.stringify(now) ? H : { ...H, [m]: { past: [...H[m].past.slice(-59), H[m].now], now, next: [] } })) } catch { /* not a scene */ }
+    }
+    addEventListener('storage', f); return () => removeEventListener('storage', f)
+  }, [])
   /** Solo designs changed since they were last brought (or declined) in «both»? Only their looks count, not the angle they were left at. */
   const sig = () => { const f = (s: Scene) => JSON.stringify([{ ...s.man, a: 0 }, { ...s.tree, a: 0 }, s.items.map(i => ({ ...i, id: '' }))]), k = f(h.man.now) + f(h.tree.now); let n = 5381; for (let i = 0; i < k.length; i++) n = ((n * 33) ^ k.charCodeAt(i)) >>> 0; return String(n) }
   const seen = () => ls.set('thaljati:both-seen', sig()), stale = () => { const s = ls.get('thaljati:both-seen'); return s !== null && s !== sig() }

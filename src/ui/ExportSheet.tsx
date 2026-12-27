@@ -4,6 +4,7 @@ import { T, type Lang } from '../i18n'
 import { Ico, Sheet } from './bits'
 import { calm } from './Snow'
 
+let line: Promise<void> = Promise.resolve()
 type Props = { card: Card; lang: Lang; onClose: () => void; toast: (s: string) => void; onCredit?: (v: boolean) => void; title?: string; /** choices that belong to this card only */ extra?: React.ReactNode }
 export const ExportSheet = ({ card, lang, onClose, toast, onCredit, title, extra }: Props) => {
   const t = T(lang), [shape, setShape] = useState<ShapeK>('story'), [file, setFile] = useState<File | null>(null), [url, setUrl] = useState(''), [err, setErr] = useState(false), [safe, setSafe] = useState(false), [n, setN] = useState(0), [note, setNote] = useState<'' | 'cancelled' | 'noShare' | 'saved'>(''), run = useRef(0)
@@ -11,8 +12,12 @@ export const ExportSheet = ({ card, lang, onClose, toast, onCredit, title, extra
   useEffect(() => {
     const id = ++run.current; let u = ''
     setFile(null); setErr(false); setNote('')
-    renderCard(card, shape).then(b => { if (id !== run.current) return; const f = toFile(b, shape); u = URL.createObjectURL(f); setFile(f); setUrl(u) }, () => { if (id === run.current) setErr(true) })
-    return () => { if (u) setTimeout(() => URL.revokeObjectURL(u), 500) }
+    // one painting at a time; one that nobody waits for any more is never started
+    line = line.then(async () => {
+      if (id !== run.current) return
+      try { const f = toFile(await renderCard(card, shape), shape); if (id !== run.current) return; u = URL.createObjectURL(f); setFile(f); setUrl(u) } catch { if (id === run.current) setErr(true) }
+    })
+    return () => { if (run.current === id) run.current++; if (u) setTimeout(() => URL.revokeObjectURL(u), 500) }
   }, [card, shape, n])
   const app = inApp(), can = !!file && canShareFile(file)
   const doShare = async () => { if (!file) return; const r = await shareFile(file); setNote(r === 'cancel' ? 'cancelled' : r === 'fail' ? 'noShare' : '') }

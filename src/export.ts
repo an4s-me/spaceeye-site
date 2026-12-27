@@ -4,7 +4,7 @@ import { bodyOf } from './art/body'
 import { three } from './three/load'
 import { drawText, loadFonts, type Placed } from './text'
 
-export type Card = { bg: string; art: string | Layer[]; text: Placed[]; credit: boolean; /** where the signature goes, when not in the usual place */ cy?: number }
+export type Card = { bg: string; art: string | Layer[]; /** the person's own words, moved as one when the picture is cut to a square */ text: Placed[]; /** names that belong to people and stay with them */ tags?: Placed[]; credit: boolean; /** where the signature goes, when not in the usual place */ cy?: number }
 export type ShapeK = 'story' | 'square'
 export const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`
 const load = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().then(() => ok(i), () => ok(i)) : ok(i)); i.onerror = () => no(new Error('image')); i.src = src })
@@ -42,8 +42,10 @@ export const renderCard = async (card: Card, shape: ShapeK): Promise<Blob> => {
       c.drawImage(im, (im.naturalWidth - w * q) / 2, (im.naturalHeight - h * q) / 2, w * q, h * q, x, y, w, h); c.restore()
     }
     c.setTransform(k, 0, 0, k, -v.x * k, -v.y * k)
-    card.text.forEach(t => drawText(c, t))
-    if (card.credit) credit(c, card.bg !== 'room', card.cy)
+    // A square shows the middle of the story. Words near its edges come in with it, and the signature never sits on them or gets cut.
+    const top = v.y + 40, end = v.y + v.h, first = card.text[0], last = card.text.at(-1), u = first ? first.y - first.size * 0.86 : 0, d = last ? last.y + last.size * 0.4 : 0, by = !first || shape === 'story' ? 0 : u < top ? top - u : d > end - 40 ? end - 40 - d : 0
+    card.text.forEach(t => drawText(c, { ...t, y: t.y + by })); card.tags?.forEach(t => drawText(c, t))
+    if (card.credit) { let y = Math.min(card.cy ?? 1684, end - 34); if (first && y + 26 > u + by && y - 26 < d + by) y = d + by + 42 < end - 26 ? d + by + 42 : u + by - 34; credit(c, card.bg !== 'room', y) }
     c.setTransform(1, 0, 0, 1, 0, 0)
     return await new Promise((ok, no) => cv.toBlob(b => (b ? ok(b) : no(new Error('blob'))), 'image/png'))
   } finally { urls.forEach(u => URL.revokeObjectURL(u)) }
