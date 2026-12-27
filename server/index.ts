@@ -23,7 +23,7 @@ const app = express()
 app.disable('x-powered-by'); app.set('trust proxy', 1); app.use(compression())
 app.use((_q, r, n) => {
   r.setHeader('X-Content-Type-Options', 'nosniff'); r.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin'); r.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
-  r.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' blob: data: ws: wss:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'")
+  r.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' blob: data: ws: wss:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'")
   n()
 })
 app.get('/healthz', (q, r) => { const o = q.headers.origin; if (o && ORIGINS.includes(o)) r.setHeader('Access-Control-Allow-Origin', o); r.setHeader('Cache-Control', 'no-store'); r.json({ ok: true, up: Math.round(process.uptime()) }) })

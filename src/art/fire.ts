@@ -1,3 +1,4 @@
+import type { Item, Man } from '../../shared/scene'
 import { mix, rnd } from './paint'
 
 /**
@@ -41,6 +42,7 @@ const dots = new Map<string, HTMLCanvasElement>()
 const dot = (c: string) => { let d = dots.get(c); if (!d) { d = document.createElement('canvas'); d.width = d.height = 64; const x = d.getContext('2d')!, g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.1, mix(c, '#FFFFFF', 0.55)); g.addColorStop(0.24, c + 'E6'); g.addColorStop(0.5, c + '4D'); g.addColorStop(1, c + '00'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); dots.set(c, d) } return d }
 const hazes = new Map<string, HTMLCanvasElement>()
 const haze = (c: string) => { let d = hazes.get(c); if (!d) { d = document.createElement('canvas'); d.width = d.height = 128; const x = d.getContext('2d')!, g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, c + 'CC'); g.addColorStop(0.35, c + '59'); g.addColorStop(1, c + '00'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); hazes.set(c, d) } return d }
+const star = (() => { let d: HTMLCanvasElement | null = null; return () => { if (!d) { d = document.createElement('canvas'); d.width = d.height = 48; const x = d.getContext('2d')!, g = x.createRadialGradient(24, 24, 0, 24, 24, 24); g.addColorStop(0, '#FFF6CF'); g.addColorStop(0.3, '#FFD968'); g.addColorStop(0.62, '#F7AE2B'); g.addColorStop(1, '#F7AE2B00'); x.fillStyle = g; x.fillRect(0, 0, 48, 48) } return d } })()
 const clamp = (v: number) => Math.max(0, Math.min(1, v)), out3 = (v: number) => 1 - (1 - v) ** 3
 const spark = (c: CanvasRenderingContext2D, col: string, x: number, y: number, r: number, a: number) => { if (a < 0.02) return; c.globalAlpha = Math.min(1, a); c.drawImage(dot(col), x - r, y - r, r * 2, r * 2) }
 type Ray = { a: number; l: number; w: number; p: number; in: boolean }
@@ -57,9 +59,10 @@ const open = (c: CanvasRenderingContext2D, b: Burst, age: number) => {
   const flash = (r: number, a: number) => { if (a < 0.01) return; c.globalAlpha = Math.min(1, a); c.drawImage(haze(b.c[0]), b.x - r, b.y - r, r * 2, r * 2); /* and once more in the river */ c.globalAlpha = Math.min(1, a * 0.75); c.drawImage(haze(b.c[0]), b.x - r * 0.42, 1165, r * 0.84, 300) }
   if (b.kind === 'sign') {
     flash(230, 0.6 * (1 - clamp(age / 0.5)) + 0.22 * (1 - u))
-    const q = out3(clamp(age / 0.4)), end = clamp((age - 1.75) / 0.85), full = (1 - end) ** 1.3
-    b.to!.forEach(([x, y], i) => { const px = b.x + x * q, py = b.y + y * q + 46 * end * end + (i % 3) * 8 * end; spark(c, GOLD, px, py, 27, full * 0.42) })
-    b.to!.forEach(([x, y], i) => { const tw = 0.74 + 0.26 * Math.sin(age * 17 + i * 2.1), px = b.x + x * q, py = b.y + y * q + 46 * end * end + (i % 3) * 8 * end; spark(c, i % 4 ? GOLD : WARM, px, py, 15 - 5 * end, full * tw) })
+    const q = out3(clamp(age / 0.4)), end = clamp((age - 1.75) / 0.85), full = (1 - end) ** 1.3, at = b.to!.map(([x, y], i): [number, number] => [b.x + x * q, b.y + y * q + 46 * end * end + (i % 3) * 8 * end])
+    for (const [x, y] of at) spark(c, '#FF9A2E', x, y, 34, full * 0.3)
+    // the stars themselves lie over the glow instead of adding to it, which is what keeps them gold
+    c.globalCompositeOperation = 'source-over'; at.forEach(([x, y], i) => { const r = (i % 4 ? 11 : 13) - 4 * end; c.globalAlpha = full * (0.8 + 0.2 * Math.sin(age * 17 + i * 2.1)); c.drawImage(star(), x - r, y - r, r * 2, r * 2) }); c.globalCompositeOperation = 'lighter'
     return
   }
   flash(b.r * 1.7, 0.75 * (1 - clamp(age / 0.6)) ** 1.5 + 0.2 * (1 - u))
@@ -69,9 +72,11 @@ const open = (c: CanvasRenderingContext2D, b: Burst, age: number) => {
   for (const inner of [false, true]) { if (inner && b.kind !== 'peony') break; c.strokeStyle = inner ? b.c[1] : b.c[0]; for (let i = N; i > 0; i--) { const v0 = Math.max(0, u - i * gap), v1 = Math.max(0, u - (i - 1) * gap); if (v1 <= 0) continue; c.globalAlpha = fade * (1 - (i - 1) / N) ** 1.5 * 0.85; c.lineWidth = 5.4 - (i - 1) * (4 / N); c.beginPath(); for (const y of L) { if (y.in !== inner) continue; const cx = Math.cos(y.a) * y.l, cy = Math.sin(y.a) * y.l * 0.97; c.moveTo(b.x + cx * R(v0), b.y + cy * R(v0) + fall(v0)); c.lineTo(b.x + cx * R(v1), b.y + cy * R(v1) + fall(v1)) } c.stroke() } }
   for (const y of L) { const r = R(u), x = b.x + Math.cos(y.a) * y.l * r, h = b.y + Math.sin(y.a) * y.l * 0.97 * r + fall(u); spark(c, y.in ? b.c[1] : b.c[0], x, h, 15 * y.w, fade * (u > 0.5 ? 0.5 + 0.5 * Math.sin(age * 27 + y.p) : 1)); if (u > 0.45 && !willow) spark(c, WARM, x + Math.sin(y.p * 9) * 16, h + Math.cos(y.p * 7) * 16, 9, fade * Math.max(0, Math.sin(age * 34 + y.p * 3))) }
 }
-/** Paints the sky at second `t`, in scene units, over a backdrop that is already there. */
-export const fire = (c: CanvasRenderingContext2D, t: number, year = true) => {
+/** The sky writes the year unless somebody is already wearing it. */
+export const skyYear = (men: Man[], items: Item[]) => !men.some(m => (m.hat === 'h2027' && !m.off.includes('hat')) || (m.glasses === 'g2027' && !m.off.includes('glasses'))) && !items.some(i => i.k === 'b27' && !i.h)
+/** Paints the sky at second `t`, in scene units, over a backdrop that is already there. `low` hangs the year that much lower, for screens where something covers the top of the sky. */
+export const fire = (c: CanvasRenderingContext2D, t: number, year = true, low = 0) => {
   const now = ((t % LOOP) + LOOP) % LOOP; c.save(); c.globalCompositeOperation = 'lighter'
-  for (const b of SKY) for (const k of year || b.kind !== 'sign' ? [now, now + LOOP] : []) { const age = k - b.t; if (age >= 0) open(c, b, age); else if (age > -RISE) rocket(c, b, 1 + age / RISE) }
+  for (const s of SKY) { const sign = s.kind === 'sign', b = sign && low ? { ...s, y: s.y + low } : s; for (const k of year || !sign ? [now, now + LOOP] : []) { const age = k - b.t; if (age >= 0) open(c, b, age); else if (age > -RISE) rocket(c, b, 1 + age / RISE) } }
   c.restore()
 }

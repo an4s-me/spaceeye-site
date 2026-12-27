@@ -5,6 +5,7 @@ import type { Nudge } from '../../shared/scene'
 import { manBox } from '../art/body'
 import { useLate, useThree } from '../three/load'
 import { ballRing, FACE, pull, putAt } from '../three/move'
+import { skyYear } from '../art/fire'
 import { Fire } from './Fire'
 import { Man3 } from './Man3'
 import { edge, SHAPE, tree, twinkles } from '../art/tree'
@@ -235,7 +236,7 @@ export const Stage = (p: Props) => {
     <div className={'stage' + (r.frame ? ' framed' : '')} ref={box} onPointerDownCapture={wake} onPointerMoveCapture={wake} onPointerDown={bgDown} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
       <div className="clip"><div className={'world' + (busy ? ' busy' : '')} style={{ width: W, height: H, transform: `translate(${cam.tx}px,${cam.ty}px) scale(${cam.z})` }}>
         <img className="bg" key={scene.bg} src={asset(`bg/${scene.bg}.webp`)} alt="" draggable={false} />{!r.frame && vp[0] / cam.z > 1601 ? ['l', 'r'].map(k => <img key={scene.bg + k} className={'bg ' + k} src={asset(`bg/${scene.bg}.webp`)} alt="" draggable={false} />) : null}
-        {scene.bg === 'eve' ? <Fire z={cam.z} /> : null}
+        {scene.bg === 'eve' ? <Fire z={cam.z} side={vp[0] / cam.z > 1601} year={skyYear(p.crew ? p.crew.pals.map(q => q.man) : hasMan ? [scene.man] : [], scene.items)} /> : null}
         {L.behind.map(orn(false))}
         {L.treeBack.map(orn(true))}
         {hasTree ? <div className="subject" role="img" aria-label={`${p.treeLabel}: ${p.nameOf(scene.tree.shape)}`} style={{ transform: `translate(${scene.tree.x * W}px,${scene.tree.y * H}px) scale(${scene.tree.s})` }}><Raw html={treeArt} cls="squish" key={squishT} /><Raw html={sparkle} /></div> : null}

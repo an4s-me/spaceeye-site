@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { C, G, P } from '../art/paint'
 import { item } from '../art/items'
+import { skyYear } from '../art/fire'
 import { sceneLayers } from '../art/scene'
 import type { Cut } from '../film'
 import { unpack } from '../../shared/pack'
@@ -27,7 +28,7 @@ export const Gift = ({ code, lang, go, toast, setLang }: Props) => {
   const burst = useCallback(() => { if (open) return; haptic(24); setOpen('burst'); puff(innerWidth / 2, innerHeight * 0.52, 60); setTimeout(() => { setOpen('done'); api.current?.hop?.() }, calm() ? 60 : 420) }, [open])
   const scene = useMemo<Scene | null>(() => { if (!g) return null; const s = g.scene, a = (v: number) => ((v + 540) % 360) - 180; return turn ? { ...s, man: { ...s.man, a: a(s.man.a + turn) }, tree: { ...s.tree, a: a(s.tree.a + turn) } } : s }, [g, turn])
   const answer = (h: string) => { setReply(from); go(h) }
-  const words = useMemo(() => (g ? layout(g.scene.text, g.scene.bg)?.lines ?? [] : []), [g]), card = useMemo(() => (g && save ? { bg: g.scene.bg, art: sceneLayers(g.scene), text: words, credit: true } : null), [g, save, words]), film = useMemo<Cut | undefined>(() => (g ? { bg: g.scene.bg, snow: g.scene.snow, scenes: [g.scene], lines: words, credit: true } : undefined), [g, words])
+  const words = useMemo(() => (g ? layout(g.scene.text, g.scene.bg)?.lines ?? [] : []), [g]), card = useMemo(() => (g && save ? { bg: g.scene.bg, year: skyYear(g.scene.mode === 'tree' ? [] : [g.scene.man], g.scene.items), art: sceneLayers(g.scene), text: words, credit: true } : null), [g, save, words]), film = useMemo<Cut | undefined>(() => (g ? { bg: g.scene.bg, snow: g.scene.snow, scenes: [g.scene], lines: words, credit: true } : undefined), [g, words])
   if (!g || !scene) return <main className="lobby"><img className="back" src={asset('bg/night.webp')} alt="" /><div className="card"><h1>{t('gBad')}</h1><p>{t('gBadB')}</p><button className="felt big" onClick={() => go('man', true)}>{t('gMake')}</button><button className="link" onClick={() => go('', true)}>{t('home')}</button></div></main>
   const who = from ? `${t('gBy')} ${from}` : ''
   return (

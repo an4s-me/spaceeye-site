@@ -12,7 +12,7 @@ const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args
 let pass = 0; const bad = [], errs = []; const ok = (n, c, x = '') => { if (c) { pass++; console.log('  ok  ', n) } else { bad.push(`${n} ${x}`); console.log('  FAIL', n, x) } }
 const ctx = (o = {}) => b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, acceptDownloads: true, ...o })
 const tab = async c => { const p = nav(await c.newPage()); p.on('pageerror', e => errs.push(e.message)); return p }
-const W = (p, ms) => p.waitForTimeout(ms), until = async (f, ms = 6000) => { const t = Date.now(); for (;;) { const v = await f().catch(() => false); if (v || Date.now() - t > ms) return v; await new Promise(r => setTimeout(r, 80)) } }
+const SLOW = Number(process.env.SLOW ?? 1), W = (p, ms) => p.waitForTimeout(ms * SLOW), until = async (f, ms = 6000) => { const t = Date.now(); for (;;) { const v = await f().catch(() => false); if (v || Date.now() - t > ms) return v; await new Promise(r => setTimeout(r, 80)) } }
 const people = p => p.$$eval('.seats [data-seat]', a => a.length), online = p => p.$$eval('.seats [data-seat]:not(.off)', a => a.length), code = p => p.evaluate(() => location.hash)
 const seatOf = p => p.evaluate(() => JSON.parse(sessionStorage.getItem('thaljati:seat:' + location.hash.slice(6)))?.id)
 const make = async p => { await p.goto(url + '#room'); await p.click('.lobby .felt.big'); await p.waitForSelector('.invite'); await p.click('.invite .link'); await p.waitForSelector('.gather'); return code(p) }

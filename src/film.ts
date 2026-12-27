@@ -1,6 +1,6 @@
 import { H, W, type Item, type Scene, type Tree } from '../shared/scene'
 import { bodyOf } from './art/body'
-import { BEST, fire, LOOP } from './art/fire'
+import { BEST, fire, LOOP, skyYear } from './art/fire'
 import { base, shade } from './art/items'
 import { itemBody, layers, see, treeTransform } from './art/scene'
 import { frameArt } from './art/photo'
@@ -17,7 +17,7 @@ import type { Actor, Pose } from './three/stage3'
  * The card, alive: six seconds that end where they began, so a Story can loop it without a jump. Nothing is recorded from the screen.
  * Every picture is worked out for its own moment and painted at full size, so a slow phone takes longer but the film is just as smooth.
  */
-export type Cut = { bg: string; snow: string; /** what stands on the snow, back to front: one scene for a solo card, one for each friend in a room */ scenes: Scene[]; lines: Placed[]; tags?: Placed[]; credit: boolean; cy?: number }
+export type Cut = { bg: string; snow: string; /** what stands on the snow, back to front: one scene for a solo card, one for each friend in a room */ scenes: Scene[]; /** loose things that stand before everyone */ front?: Item[]; lines: Placed[]; /** the name cards and the names on them */ plates?: string; tags?: Placed[]; credit: boolean; cy?: number }
 export const FPS = 30, FRAMES = LOOP * FPS
 const TAU = Math.PI * 2, clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v)), bell = (a: number, b: number, t: number) => (t > a && t < b ? Math.sin((Math.PI * (t - a)) / (b - a)) : 0), soft = (a: number, b: number, t: number) => { const u = clamp((t - a) / (b - a)); return u * u * (3 - 2 * u) }
 
@@ -101,21 +101,23 @@ const PETS = new Set(['penguin', 'cat', 'bear', 'babysnow'])
 export type Film = { /** Paints the moment `t` (seconds) over the whole canvas. */ paint: (c: CanvasRenderingContext2D, t: number) => void; free: () => void }
 /** Everything that will be needed, made ready before the first frame. */
 export const stage = async (cut: Cut): Promise<Film> => {
+  const year = skyYear(cut.scenes.filter(s => s.mode !== 'tree').map(s => s.man), cut.scenes.flatMap(s => s.items))
   const [bg, mod] = await Promise.all([load(asset(`bg/${cut.bg}.webp`)), three(), loadFonts([...new Set(['Marhey', ...cut.lines.map(l => l.font)])])])
   const back = sheet(1600, H); back.getContext('2d')!.drawImage(bg, 0, 0, 1600, H)
-  const words = sheet(W, H), wc = words.getContext('2d')!; cut.lines.forEach(l => drawText(wc, l)); cut.tags?.forEach(l => drawText(wc, l)); if (cut.credit) sign(wc, cut.bg, cut.cy, cut.lines)
+  const words = sheet(W, H), wc = words.getContext('2d')!; if (cut.plates) wc.drawImage(await bits(cut.plates, 0, 0, W, H, 1), 0, 0, W, H); cut.lines.forEach(l => drawText(wc, l)); cut.tags?.forEach(l => drawText(wc, l)); if (cut.credit) sign(wc, cut.bg, cut.cy, cut.lines)
   const sets = await Promise.all(cut.scenes.map(async (s, n) => {
     const hasTree = s.mode !== 'man', hasMan = s.mode !== 'tree', items = s.items.filter(i => !i.h), L = layers(s), cel = await cels(items)
     let fir: HTMLCanvasElement | null = null; if (hasTree) { const art = `<g transform="${treeTransform(s.tree)}">${tree(s.tree)}</g>`; fir = sheet(W, H); fir.getContext('2d')!.drawImage(await settle(await bits(art, 0, 0, W, H, 1)), 0, 0, W, H) }
     const man: Actor | null = hasMan ? await mod.actor(s.man, s.man.s, cut.bg) : null, B = bodyOf(s.man), rx = B.balls[0][2] * B.k * 1.16
     return { s, n, L, cel, fir, man, rx, pins: items.filter(i => i.m && !i.t), lamps: hasTree ? twinkleSpots(s.tree) : [], /** pins on the face do not follow every nod, so the nods stay small */ faceful: items.some(i => i.m && (i.y - s.man.y) * H < B.neck.y * B.k * s.man.s) }
   }))
+  const front = (cut.front ?? []).filter(i => !i.h), near = await cels(front)
   const put = (c: CanvasRenderingContext2D, q: Cel | undefined, i: Item, turn = 0, up = 0) => { if (!q) return; const k = i.s * base(i.k); c.save(); c.translate(i.x * W, i.y * H - up); c.rotate((i.r * Math.PI) / 180); c.scale(i.f ? -k : k, k); if (turn) { c.translate(0, -54); c.rotate((turn * Math.PI) / 180); c.translate(0, 54) } c.drawImage(q.c, q.x, q.y, q.w, q.h); c.restore() }
   const paint = (c: CanvasRenderingContext2D, t: number) => {
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.imageSmoothingQuality = 'high'
     // the smallest breath of the camera; the words stay where they are
     const z = 1 + 0.012 * (1 - Math.cos((TAU * t) / LOOP)); c.save(); c.translate(540, 1500); c.scale(z, z); c.translate(-540, -1500)
-    c.drawImage(back, -260, 0); if (cut.bg === 'eve') fire(c, t)
+    c.drawImage(back, -260, 0); if (cut.bg === 'eve') fire(c, t, year)
     const snowy = cut.snow !== 'none' && cut.bg !== 'room'; if (snowy) snowfall(c, t, false, cut.snow === 'heavy')
     for (const q of sets) {
       const { s, L, cel, man } = q, late = q.n * 0.17, sw = (i: Item) => (i.k === 'balloon' ? 3.2 : 1.7) * Math.sin((TAU * 2 * t) / LOOP + i.x * 19 + i.y * 23), idle = (i: Item) => (PETS.has(i.k) ? 13 * bell(0.5, 0.86, t) + 11 * bell(4.0, 4.36, t) + 11 * bell(4.42, 4.76, t) : 0)
@@ -136,6 +138,7 @@ export const stage = async (cut: Cut): Promise<Film> => {
       }
       for (const i of L.free) put(c, cel.get(i.id), i, i.k === 'balloon' ? sw(i) : 0, idle(i))
     }
+    for (const i of front) put(c, near.get(i.id), i)
     if (snowy) snowfall(c, t, true, cut.snow === 'heavy'); c.restore(); c.drawImage(words, 0, 0)
   }
   return { paint, free: () => sets.forEach(q => q.man?.free()) }

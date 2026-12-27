@@ -5,7 +5,7 @@ import { bodyOf } from './art/body'
 import { three } from './three/load'
 import { drawText, loadFonts, type Placed } from './text'
 
-export type Card = { bg: string; art: string | Layer[]; /** the person's own words, moved as one when the picture is cut to a square */ text: Placed[]; /** names that belong to people and stay with them */ tags?: Placed[]; credit: boolean; /** where the signature goes, when not in the usual place */ cy?: number }
+export type Card = { bg: string; /** whether the fireworks write the year; not when somebody is wearing it */ year?: boolean; art: string | Layer[]; /** the person's own words, moved as one when the picture is cut to a square */ text: Placed[]; /** names that belong to people and stay with them */ tags?: Placed[]; credit: boolean; /** where the signature goes, when not in the usual place */ cy?: number }
 export type ShapeK = 'story' | 'square'
 export const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`
 export const load = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().then(() => ok(i), () => ok(i)) : ok(i)); i.onerror = () => no(new Error('image')); i.src = src })
@@ -51,7 +51,7 @@ export const renderCard = async (card: Card, shape: ShapeK): Promise<Blob> => {
     const c = cv.getContext('2d')!, v = shape === 'story' ? { x: 0, y: 0, w: W, h: H } : SQUARE, k = W / v.w
     c.imageSmoothingQuality = 'high'
     c.drawImage(bg, -v.x * k - 260 * k, -v.y * k, 1600 * k, H * k)
-    if (card.bg === 'eve') { c.save(); c.setTransform(k, 0, 0, k, -v.x * k, -v.y * k); fire(c, BEST); c.restore() }
+    if (card.bg === 'eve') { c.save(); c.setTransform(k, 0, 0, k, -v.x * k, -v.y * k); fire(c, BEST, card.year !== false); c.restore() }
     // One layer at a time keeps memory low on phones
     for (const l of layers) {
       if (typeof l === 'string') { if (l) c.drawImage(await svg(l), 0, 0, cv.width, cv.height); continue }

@@ -3,6 +3,7 @@ import { DEFS } from './art/paint'
 import { FIR_DEFS } from './art/firs'
 import { sceneLayers } from './art/scene'
 import { asset, type Card } from './export'
+import { skyYear } from './art/fire'
 import type { Cut } from './film'
 import { replyTo, setReply } from './gift'
 import { T, type Lang } from './i18n'
@@ -20,6 +21,8 @@ import { calm } from './ui/Snow'
 const Room = part(() => import('./ui/Room').then(m => ({ default: m.Room })))
 const Gift = part(() => import('./ui/Gift').then(m => ({ default: m.Gift })))
 const route = () => location.hash.replace(/^#\/?/, '')
+/** Every place that has been visited carries a mark, so a link that was just opened can be told from a step back. */
+const MARK = { here: 1 }, opened = () => { if (history.state?.here) return false; history.replaceState(MARK, ''); return true }
 
 export const App = () => {
   const [lang, setLang] = useState<Lang>(() => (ls.get('thaljati:lang') === 'en' ? 'en' : 'ar')), [hash, setHash] = useState(route), [toastS, setToast] = useState(''), [wipe, setWipe] = useState(0), [exp, setExp] = useState(false)
@@ -27,12 +30,12 @@ export const App = () => {
   useEffect(() => { document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'; document.title = lang === 'ar' ? 'ثلجتي | SPACE EYE' : 'Snow Me | SPACE EYE'; ls.set('thaljati:lang', lang) }, [lang])
   const guard = useRef<((to: string) => boolean) | null>(null), Exp = useRef(exp), At = useRef(hash); Exp.current = exp; At.current = hash
   // the phone's Back button closes an open card before it leaves the studio, and a room may ask first
-  useEffect(() => { const f = () => { const to = route(); if (Exp.current) { history.pushState(null, '', '#' + At.current); setExp(false); return } if (guard.current?.(to)) return; setHash(to) }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
+  useEffect(() => { opened(); const f = () => { const to = route(), link = opened(); if (Exp.current) { setExp(false); if (!link) { history.pushState(MARK, '', '#' + At.current); return } } if (guard.current?.(to)) return; setHash(to) }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
   const flipLang = () => { const n = lang === 'ar' ? 'en' : 'ar'; setLang(n); translate(n) }
   const toast = useCallback((s: string) => { setToast(s); clearTimeout(tt.current); tt.current = window.setTimeout(() => setToast(''), 2800) }, [])
   /** `swap` puts the new place where the old one was, so Back does not lead into a room that was left or a door already passed. */
   const go = useCallback((h: string, swap = false) => {
-    const f = () => { if (swap) { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); setHash(h) } else if (h) location.hash = h; else { history.pushState(null, '', location.pathname + location.search); setHash('') } }
+    const f = () => { if (swap) { history.replaceState(MARK, '', h ? '#' + h : location.pathname + location.search); setHash(h) } else if (h) location.hash = h; else { history.pushState(MARK, '', location.pathname + location.search); setHash('') } }
     if (calm() || h.startsWith('room-')) return f()
     setWipe(Date.now()); setTimeout(f, 330)
   }, [])
@@ -41,7 +44,7 @@ export const App = () => {
   const scene = solo ? ctl(mode).scene : null
   useEffect(() => { setOffer(false); if (hash === 'both') { if (!pair() && stale()) setOffer(true); else seen() } }, [hash])
   const bringBoth = () => { ctl('both').patch(() => combine(ctl('man').scene, ctl('tree').scene)); seen(); setOffer(false); toast(t('bothDone')) }
-  const card = useMemo<Card | null>(() => (exp && scene ? { bg: scene.bg, art: sceneLayers(scene), text: layout(scene.text, scene.bg)?.lines ?? [], credit: scene.credit } : null), [exp, scene]), film = useMemo<Cut | undefined>(() => (card && scene ? { bg: scene.bg, snow: scene.snow, scenes: [scene], lines: card.text, credit: scene.credit } : undefined), [card])
+  const card = useMemo<Card | null>(() => (exp && scene ? { bg: scene.bg, year: skyYear(scene.mode === 'tree' ? [] : [scene.man], scene.items), art: sceneLayers(scene), text: layout(scene.text, scene.bg)?.lines ?? [], credit: scene.credit } : null), [exp, scene]), film = useMemo<Cut | undefined>(() => (card && scene ? { bg: scene.bg, snow: scene.snow, scenes: [scene], lines: card.text, credit: scene.credit } : undefined), [card])
   // someone who came to answer a present is told what to do next, once
   const [due, setDue] = useState(replyTo), was = useRef(page); useEffect(() => { if (was.current === 'gift' && solo) { setDue(replyTo()); toast(t('gNow')) } was.current = page }, [page])
   const switcher = <div className="switch" role="group">{(['man', 'tree', 'both'] as const).map(m => { const l = t(m === 'man' ? 'toMan' : m === 'tree' ? 'toTree' : 'toBoth'); return <button key={m} aria-pressed={mode === m} aria-label={l} title={l} onClick={() => mode !== m && go(m)}><ItemArt k={m === 'man' ? 'minisnow' : m === 'tree' ? 'pinelet' : 'duo'} /></button> })}</div>

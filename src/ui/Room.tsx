@@ -4,9 +4,11 @@ import { cleanMan, DEFAULT_MAN, DEFAULT_TEXT, LIMITS, W, H, type Item, type Man 
 import { MOODS } from '../presets'
 import { CODE_RE, normCode } from '../../shared/protocol'
 import { asset, copy, paintTree, type Card } from '../export'
+import { skyYear } from '../art/fire'
 import { crewLayers, crewStand, followMan, HOME_POSE, pinsOut, sceneLayers, standAt, nameAt, pin, plateW, see } from '../art/scene'
 import { wrapDeg } from '../art/spin'
 import { GREET, nm, T, why, type Key, type Lang } from '../i18n'
+import type { Cut } from '../film'
 import { layout, dirOf, fitLine, type Placed } from '../text'
 import qrcode from 'qrcode-generator'
 import { claim, oldSeat, seatBusy, tabSeat, useRoom, wake, type RoomApi } from '../net'
@@ -97,7 +99,7 @@ const Live = ({ r, lang, toast, go, guard }: { r: RoomApi } & Pick<Props, 'lang'
   useEffect(() => {
     guard.current = h => {
       if (h === 'room-' + s.code) return false
-      history.pushState(null, '', '#room-' + s.code); const a = At.current, other = h.startsWith('room-')
+      history.pushState(history.state, '', '#room-' + s.code); const a = At.current, other = h.startsWith('room-')
       if (a.inWar) setBacks(n => n + 1); else if (a.stroll && !other) setStroll(false); else if (a.sheet && a.sheet !== 'leave' && !other) setSheet(a.sheet === 'out' ? 'members' : ''); else { setTo(h); setStroll(false); setSheet('leave') }
       return true
     }
@@ -123,11 +125,16 @@ const Live = ({ r, lang, toast, go, guard }: { r: RoomApi } & Pick<Props, 'lang'
     return { bg: 'night', credit: true, cy: 1716, art: [...crewLayers({ ...s.tree, a: 0 }, scene.items, pals, 'night'), plates.join('')], text: layout({ ...DEFAULT_TEXT, greet: title, y: 0.098, color: BG_INK.night.ink }, 'night')?.lines ?? [], tags }
   }, [sheet, war, allow])
   // One picture of the place, with a pose of its own: turning people for the photo never touches their designs
-  const card = useMemo<Card | null>(() => {
+  const shoot = useMemo<{ card: Card; film: Cut } | null>(() => {
     if (sheet !== 'card') return null
     const pals = inShot.map(p => { const man = { ...p.man, a: faces[p.id] ?? (asIs ? p.man.a : 0) }; return { ...p, man } }), plates: string[] = [], tags: Placed[] = []
     for (const p of pals) { const [x, y] = nameAt(p.man), f = fitLine(p.name, 38, plateW(snap.pals.length) - 44), w = f.w + 44; plates.push(`<g transform="translate(${x} ${y})"><rect x="${-w / 2}" y="-27" width="${w}" height="58" rx="26" fill="#1B3355" opacity=".18"/><rect x="${-w / 2}" y="-31" width="${w}" height="58" rx="26" fill="#fff" stroke="${hue(p.id)}" stroke-width="5"/></g>`); tags.push({ text: f.text, x, y: y + f.size * 0.27, size: f.size, font: 'Marhey', weight: 700, color: '#183E3B', halo: '#FFFFFF', align: 'center', dir: dirOf(f.text) }) }
-    return { bg: snap.bg, credit: true, cy: 1690, art: [...crewLayers({ ...snap.tree, a: turn }, snap.items, pals, snap.bg), plates.join('')], text: layout({ ...DEFAULT_TEXT, greet, y: 0.118, color: BG_INK[snap.bg].ink }, snap.bg)?.lines ?? [], tags }
+    const tree = { ...snap.tree, a: turn }, text = layout({ ...DEFAULT_TEXT, greet, y: 0.118, color: BG_INK[snap.bg].ink }, snap.bg)?.lines ?? [], one = { v: 1, bg: snap.bg, snow: 'light', credit: true, text: DEFAULT_TEXT, tree, man: DEFAULT_MAN } as const
+    return {
+      card: { bg: snap.bg, year: skyYear(pals.map(p => p.man), snap.items), credit: true, cy: 1690, art: [...crewLayers(tree, snap.items, pals, snap.bg), plates.join('')], text, tags },
+      // the same picture, alive: the tree, then everyone from the back row to the front, each a beat after the one before
+      film: { bg: snap.bg, snow: 'light', credit: true, cy: 1690, plates: plates.join(''), tags, lines: text, front: snap.items.filter(i => !i.t && !i.m && !i.bk && !i.h), scenes: [{ ...one, mode: 'tree', items: snap.items.filter(i => i.t || i.bk) }, ...[...pals].sort((a, b) => a.man.y - b.man.y).map(p => ({ ...one, mode: 'man' as const, man: p.man, items: p.pins }))] }
+    }
   }, [sheet, snap, allow, greet, turn, asIs, faces])
 
   const url = link(s.code), canShare = !!navigator.share
@@ -186,7 +193,7 @@ const Live = ({ r, lang, toast, go, guard }: { r: RoomApi } & Pick<Props, 'lang'
         <button className="link hot" onClick={() => setSheet('end')}>{t('end')}</button></div> : null}
       <p className="hint">{t('ttl')}</p></Sheet> : null}
     {sheet === 'war' ? <Sheet label={t('war')} onClose={() => setSheet('')} cls="lobbyw"><button className="rb x" aria-label={t('close')} onClick={() => setSheet('')}><Ico n="close" /></button><h2>{t('war')}</h2><p className="hint">{t('warB')}</p>{lobby()}{canTown() ? <button className="link" data-a="stroll" onClick={() => { setSheet(''); setStroll(true) }}>{t('warWalk')}</button> : null}</Sheet> : null}
-    {card ? <ExportSheet card={card} lang={lang} title={t('r_all')} toast={toast} extra={pose} onClose={() => setSheet('')} /> : null}
+    {shoot ? <ExportSheet card={shoot.card} film={shoot.film} lang={lang} title={t('r_all')} toast={toast} extra={pose} onClose={() => setSheet('')} /> : null}
     {sheet === 'leave' ? <Sheet label={t('leaveQ')} onClose={() => { setTo(''); setSheet('') }} cls="small"><h2>{t('leaveQ')}</h2><p>{t('leaveB')}</p><div className="row"><button className="felt" onClick={() => { guard.current = null; left.add(s.code); r.leave(); go(to, true) }}>{t('leave')}</button><button className="felt quiet" onClick={() => { setTo(''); setSheet('') }}>{t('stayIn')}</button></div></Sheet> : null}
     {sheet === 'out' ? <Sheet label={t('kick')} onClose={() => setSheet('members')} cls="small"><h2><bdi>{nameOf(out)}</bdi><br />{t('kickQ')}</h2><p>{t('kickB')}</p><div className="row"><button className="felt" data-a="outshut" onClick={() => { void r.host({ shut: true }); void r.kick(out); setSheet('members') }}>{t('kickShut')}</button><button className="felt quiet" data-a="outonly" onClick={() => { void r.kick(out); setSheet('members') }}>{t('kickOnly')}</button><button className="link" onClick={() => setSheet('members')}>{t('cancel')}</button></div></Sheet> : null}
     {sheet === 'end' ? <Sheet label={t('endQ')} onClose={() => setSheet('')} cls="small"><h2>{t('endQ')}</h2><p>{t('endB')}</p><div className="row"><button className="felt" onClick={() => r.end()}>{t('end')}</button><button className="felt quiet" onClick={() => setSheet('')}>{t('cancel')}</button></div></Sheet> : null}

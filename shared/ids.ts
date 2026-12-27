@@ -70,7 +70,7 @@ export const SETS: Record<string, readonly string[]> = {
 }
 export const FRAMES = ['ball', 'heart', 'star', 'instant', 'flake', 'none'] as const
 /** Things a snowman may hold (subset of ITEMS). */
-export const HOLDABLE = ['none', ...HOLDS, 'gift', 'cane', 'fanoos', 'star', 'klecha', 'heart', 'bear', 'polaroid', 'rosebud', 'icecream', 'pizza', 'trophy', 'guitar', 'handbag'] as const
+export const HOLDABLE = ['none', ...HOLDS, 'gift', 'cane', 'fanoos', 'star', 'klecha', 'heart', 'bear', 'polaroid', 'rosebud', 'icecream', 'pizza', 'trophy', 'guitar', 'handbag', 'clock'] as const
 
 export const FONTS = ['marhey', 'rakkas', 'ruqaa', 'lalezar', 'lemonada'] as const
 export const ALIGNS = ['left', 'center', 'right'] as const
