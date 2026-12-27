@@ -132,9 +132,20 @@ export class Living {
   free() { this.job?.stop(); this.job = null; this.rig?.own(); this.rig = null; this.key = this.base = ''; this.cut = 0 }
 }
 
+/** Built, dressed and shaded, with whatever he holds already drawn. */
+const solid = async (m: Man, small = false): Promise<Rig> => {
+  start(); let ok: () => void = () => undefined; const wait = new Promise<void>(r => { ok = r }), old = detail(small ? 0.5 : 1); let r: Rig; try { r = build(m, () => ok()) } finally { detail(old) }
+  if (m.hold !== 'none') { const { picReady } = await import('./pics'); if (!picReady(m.hold)) await Promise.race([wait, new Promise(s => setTimeout(s, 2500))]) }
+  r.root.rotation.set(0, 0, 0); shadeNow(r.root, r.box.top, r.box.r, small ? 18 : 44); return r
+}
+const canvas = (w: number, h: number) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c }
 /** A still picture of him, for the card, thumbnails and the battle. Waits until the thing in his hand is drawn. */
 export const still = async (m: Man, q: Rect | null, scale: number, o: { a?: number; bg?: string; /** thumbnails are cut and shaded more simply */ small?: boolean } = {}): Promise<{ c: HTMLCanvasElement; q: Rect }> => {
-  start(); let ok: () => void = () => undefined; const wait = new Promise<void>(r => { ok = r }), old = detail(o.small ? 0.5 : 1); let r: Rig; try { r = build(m, () => ok()) } finally { detail(old) }
-  if (m.hold !== 'none') { const { picReady } = await import('./pics'); if (!picReady(m.hold)) await Promise.race([wait, new Promise(s => setTimeout(s, 2500))]) }
-  const f = q ?? frameOf(r), z = Math.min(scale, 2300 / f.w, 2300 / f.h), w = Math.max(1, Math.round(f.w * z)), h = Math.max(1, Math.round(f.h * z)), c = document.createElement('canvas'); c.width = w; c.height = h; r.root.rotation.set(0, 0, 0); shadeNow(r.root, r.box.top, r.box.r, o.small ? 18 : 44); pose(r, o.a ?? m.a); shoot(r, f, c.getContext('2d')!, w, h, o.bg); r.own(); return { c, q: f }
+  const r = await solid(m, o.small), f = q ?? frameOf(r), z = Math.min(scale, 2300 / f.w, 2300 / f.h), c = canvas(f.w * z, f.h * z); pose(r, o.a ?? m.a); shoot(r, f, c.getContext('2d')!, c.width, c.height, o.bg); r.own(); return { c, q: f }
+}
+/** Ready to be filmed: made once, then posed frame by frame into a picture of his own, with room to jump and wave. */
+export type Actor = { c: HTMLCanvasElement; q: Rect; draw: (a: number, p: Pose) => void; free: () => void }
+export const actor = async (m: Man, scale: number, bg?: string): Promise<Actor> => {
+  const r = await solid(m), f = frameOf(r), q = { x: f.x - 60, y: f.y - 80, w: f.w + 120, h: f.h + 80 }, z = Math.min(scale, 1700 / q.w, 1700 / q.h), c = canvas(q.w * z, q.h * z), x = c.getContext('2d')!
+  return { c, q, draw: (a, p) => { x.clearRect(0, 0, c.width, c.height); pose(r, a, p); shoot(r, q, x, c.width, c.height, bg) }, free: () => r.own() }
 }

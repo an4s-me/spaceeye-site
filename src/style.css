@@ -289,3 +289,29 @@ details { width: 100%; max-width: 420px; text-align: start } summary { min-heigh
 .war[data-phase=done] :is(.minimap, .score, .tags u) { display: none } .war[data-phase=done] .clock { visibility: hidden }
 @media (min-aspect-ratio: 11/10) { .opening { inset-inline: auto; right: 6%; left: auto; top: 15%; justify-items: center } .opening b { font-size: clamp(44px, 6.6vw, 104px) } }
 .war.walk .clock b { font-size: clamp(17px, 5.2vw, 26px); white-space: nowrap }
+
+/* ---- where the card goes: a Story, or one friend ---- */
+.where { width: 100%; max-width: 380px; padding: 5px; gap: 5px; border-radius: 26px; background: #dcebf3 } .where button { flex: 1 1 0; min-height: 48px; font-size: 16.5px; background: transparent; border-radius: 21px } .where [aria-pressed=true] { background: #fff; color: var(--pine); box-shadow: 0 2px 7px rgba(27, 51, 85, .18) }
+.kinds { gap: 6px } .kinds button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding-inline: 16px } .kinds .ico { width: 17px; height: 17px; fill: currentColor; stroke-width: 1.5 }
+.shoot { position: relative; width: 100%; height: 100% } .shoot canvas { width: 100%; height: 100%; display: block; border-radius: 7px; background: #cfe3ee } .shoot p { position: absolute; inset: auto 12px 14px; padding: 8px 14px 12px; border-radius: 18px; background: rgba(255, 252, 244, .94); box-shadow: 0 4px 14px rgba(16, 42, 66, .25); display: grid; gap: 6px; font-size: 14.5px }
+progress { width: 100%; height: 10px; border: 0; border-radius: 6px; overflow: hidden; background: #d6e6ef; accent-color: var(--pine) } progress::-webkit-progress-bar { background: #d6e6ef } progress::-webkit-progress-value { background: var(--pine); border-radius: 6px } progress::-moz-progress-bar { background: var(--pine) }
+.send { width: 100%; max-width: 420px; display: grid; gap: 11px; justify-items: center } .send .lead { font-size: 15px } .send .fld { text-align: start; width: 100% } .pairup { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; width: 100% } .send .ways .felt { white-space: nowrap; padding-inline: 10px }
+
+/* ---- a present from a friend ---- */
+.gift { position: relative; height: calc(100*var(--vh)); overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; gap: 10px; padding: calc(12px + var(--st)) 14px calc(14px + var(--sb)); background: #1b3355 }
+.gift > .back { position: absolute; inset: -30px; width: calc(100% + 60px); height: calc(100% + 60px); filter: blur(16px) brightness(.62) saturate(1.1) }
+.gift header { position: relative; z-index: 2; text-align: center; color: #fff8ea; padding-inline: 64px; min-height: 72px; display: grid; align-content: center; text-shadow: 0 2px 10px rgba(9, 24, 44, .55) } .gift header h1 { font-size: clamp(24px, 7.2vw, 34px); line-height: 1.45 } .gift header p { font-size: 18px; line-height: 1.5; font-weight: 700; color: #ffe2a0 }
+.giftbox { position: relative; z-index: 1; height: 100%; aspect-ratio: 9/16; max-width: 100%; border-radius: 24px; box-shadow: 0 14px 40px rgba(6, 18, 36, .5) } .giftbox .stage { border-radius: 24px; overflow: hidden } .giftbox .mask { box-shadow: 0 0 0 10px #fff, 0 0 0 3000px #fff }
+.gift:not(.open) .world > :not(.bg):not(.mask):not(.fire), .gift:not(.open) .late { opacity: 0 } .gift.open .world > :not(.bg):not(.mask):not(.fire) { animation: fade .25s }
+.wrapped { position: absolute; inset: auto 0 14%; margin: auto; width: 88%; aspect-ratio: 600/620; z-index: 3 } .wrapped svg { width: 100%; height: 100%; overflow: visible } .ball { transform-origin: 0 230px; animation: rock 2.6s ease-in-out infinite } .bits circle { opacity: 0; animation: fly .62s ease-out both }
+.totag { position: absolute; left: 50%; bottom: 17%; translate: -50% 0; rotate: -4deg; max-width: 78%; padding: 5px 18px 8px; border-radius: 13px 16px 12px 15px; background: #fff6e6; color: #7a2a2c; font-size: 18px; box-shadow: 0 4px 10px rgba(27, 51, 85, .3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.burst .ball { animation: pop .44s ease-in both } .burst .totag { opacity: 0; transition: opacity .15s }
+@keyframes rock { 0%, 62%, 100% { transform: rotate(0) } 68% { transform: rotate(-5deg) } 75% { transform: rotate(5deg) } 82% { transform: rotate(-3.500deg) } 90% { transform: rotate(2deg) } }
+@keyframes pop { 30% { transform: scale(.92, .9) } 72% { transform: scale(1.12); opacity: 1 } to { transform: scale(1.28); opacity: 0 } }
+@keyframes fly { 0%, 46% { transform: translate(0, 0) scale(.3); opacity: 0 } 58% { opacity: 1 } to { transform: translate(var(--x), var(--y)) scale(1.2); opacity: 0 } }
+.gift footer { position: relative; z-index: 2; width: min(100%, 460px); min-height: 60px; display: flex; flex-wrap: wrap; gap: 9px; justify-content: center } .gift footer .felt { flex: 1 1 150px; white-space: nowrap; padding-inline: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis } .gift .veil { z-index: 30 }
+@media (max-height: 620px) { .gift header { min-height: 48px } .gift header h1 { font-size: 22px; line-height: 1.35 } .gift header p { font-size: 15px } .gift { gap: 6px } }
+@media (max-height: 500px) and (min-width: 600px) { .gift { grid-template: minmax(0, 1fr) auto / 1fr auto; column-gap: 24px } .giftbox { grid-area: 1 / 2 / 3 / 3 } .gift header { align-content: end } }
+@media (prefers-reduced-motion: reduce) { .ball { animation: none } .bits circle { display: none } }
+
+.fire { position: absolute; left: -260px; top: 0; width: 1600px; height: 1480px; pointer-events: none }

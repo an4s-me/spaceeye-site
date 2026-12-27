@@ -55,7 +55,7 @@ export const girth = (B: Body, y: number) => { let r = 0, x = 0; for (const b of
 export const bodySpots = (m: Man): Pt[] => { const B = bodyOf(m), k = B.k * m.s, out: Pt[] = []; for (const b of [...B.balls].reverse()) for (const [u, w] of [[0.42, -0.1], [-0.42, 0.12], [0.02, 0.46], [0.62, 0.3], [-0.62, -0.28], [-0.2, -0.38], [0.3, 0.2], [-0.72, 0.4]] as Pt[]) out.push([(b[0] + b[2] * u) * k, (b[1] + b[3] * w) * k]); return out }
 
 /** How far a hat rises over the middle of the head, in half heads. Measured on the figure; everyday hats share one value so trying them on does not move the camera. */
-const RISE: Record<string, number> = { top: 2.5, beanie: 2.5, santa: 2.5, chef: 2.5, pot: 2.5, grad: 2.5, frog: 2.5, cowboy: 2.5, party: 2.9, bunny: 3.2 }
+const RISE: Record<string, number> = { top: 2.5, beanie: 2.5, santa: 2.5, chef: 2.5, pot: 2.5, grad: 2.5, frog: 2.5, cowboy: 2.5, party: 2.9, bunny: 3.2, h2027: 2.3 }
 /** Bounding facts used by the camera and hit-testing (local units after the body scale). */
 export const manBox = (m: Man) => {
   const B = bodyOf(m), w = B.sh.w + 150, a = m.off.includes('hat') ? undefined : m.adj.hat, up = Math.max(1.7, 0.9 + ((RISE[m.off.includes('hat') ? 'none' : m.hat] ?? 2.15) - 0.9) * (a?.[2] ?? 1) - (a?.[1] ?? 0) / 112)

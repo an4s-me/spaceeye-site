@@ -63,8 +63,10 @@ const garland = (k: string, c: string, t: Tree) => {
     return L(`M${x - 15} ${y}a15 11 0 1 0 30 0a15 11 0 1 0 -30 0`, q === CREAM ? '#E8D9B8' : dk(q, 0.25), 9) + L(`M${x - 15} ${y - 1.5}a15 11 0 1 0 30 0a15 11 0 1 0 -30 0`, q, 6)
   }).join('')
 }
-/** A few bulbs that twinkle in the live preview, drawn on their own light layer so the tree itself never repaints. */
-export const twinkles = (t: Tree) => (t.lights === 'none' ? '' : coil(t.shape, 5, 0.62, t.a || 0).beads(150).filter(p => Math.abs(p.f) < 74).map(({ x, y, i }) => `<g class="twk" style="animation-delay:-${((i * 0.77) % 2.6).toFixed(2)}s">${glow(x, y + 8, 58, t.lights === 'frost' ? 'gi' : 'gw')}</g>`).join(''))
+/** Where the few bulbs that twinkle are, for the live preview and for the film. */
+export const twinkleSpots = (t: Tree) => (t.lights === 'none' ? [] : coil(t.shape, 5, 0.62, t.a || 0).beads(150).filter(p => Math.abs(p.f) < 74).map(({ x, y, i }) => ({ x, y: y + 8, i, cold: t.lights === 'frost' })))
+/** The same bulbs drawn on their own light layer, so the tree itself never repaints. */
+export const twinkles = (t: Tree) => twinkleSpots(t).map(({ x, y, i, cold }) => `<g class="twk" style="animation-delay:-${((i * 0.77) % 2.6).toFixed(2)}s">${glow(x, y, 58, cold ? 'gi' : 'gw')}</g>`).join('')
 const lights = (k: string, t: Tree) => {
   if (k === 'none') return ''
   const sets: Record<string, string[]> = { warm: ['#FFD98A'], party: ['#E8504F', '#FFD067', '#5FB98B', '#6FC0E4', '#F2A09B'], frost: ['#E6F8FF'], lantern: ['#F0B94A', '#D9723B'] }

@@ -1,13 +1,16 @@
-/** Catalogue ids shared by the client renderer and the server validator. */
+/**
+ * Catalogue ids shared by the client renderer and the server validator. Links people have already sent hold places in these lists,
+ * so a list only ever grows at its end; ITEMS grows by one more list after EVE. tests/pack.test.ts keeps watch.
+ */
 export const BODIES = ['classic', 'round', 'tiny', 'tall'] as const
 export const EYES = ['dot', 'spark', 'happy', 'sleepy', 'wink', 'star', 'heart', 'side', 'cool', 'button'] as const
 export const MOUTHS = ['coal', 'curve', 'grin', 'smirk', 'oh', 'cat', 'tongue', 'flat'] as const
 export const NOSES = ['carrot', 'stub', 'long', 'bent', 'baby', 'cherry'] as const
 export const CHEEKS = ['none', 'rosy', 'freckle'] as const
-export const HATS = ['none', 'top', 'beanie', 'santa', 'beret', 'flaps', 'grad', 'bucket', 'sidara', 'charawiya', 'crown', 'chef', 'party', 'bow', 'pot', 'cap', 'bunny', 'frog', 'cowboy'] as const
+export const HATS = ['none', 'top', 'beanie', 'santa', 'beret', 'flaps', 'grad', 'bucket', 'sidara', 'charawiya', 'crown', 'chef', 'party', 'bow', 'pot', 'cap', 'bunny', 'frog', 'cowboy', 'h2027'] as const
 export const EARS = ['none', 'phones', 'muffs', 'buds'] as const
 export const SCARVES = ['none', 'knit', 'stripe', 'plaid', 'dots', 'shemagh', 'nordic', 'star', 'tie'] as const
-export const GLASSES = ['none', 'round', 'square', 'heart', 'starry', 'shades', 'ski', 'mono', 'y2k', 'pixel'] as const
+export const GLASSES = ['none', 'round', 'square', 'heart', 'starry', 'shades', 'ski', 'mono', 'y2k', 'pixel', 'g2027'] as const
 export const ARMS = ['relax', 'wave', 'cheer', 'hug', 'shrug'] as const
 export const HANDS = ['twig', 'mitten'] as const
 export const BUTTONS = ['none', 'coal', 'color', 'heart', 'star', 'wood', 'bell'] as const
@@ -24,7 +27,7 @@ export const LIGHTS = ['none', 'warm', 'party', 'frost', 'lantern'] as const
 export const GARLANDS = ['none', 'ribbon', 'beads', 'popcorn', 'candy', 'paper'] as const
 export const STANDS = ['bucket', 'basket', 'skirt', 'copper', 'crate'] as const
 
-export const BGS = ['shan', 'river', 'palms', 'forest', 'night', 'room', 'card'] as const
+export const BGS = ['shan', 'river', 'palms', 'forest', 'night', 'room', 'card', 'eve'] as const
 export const SNOWS = ['none', 'light', 'heavy'] as const
 
 export const ORNAMENTS = [
@@ -41,11 +44,14 @@ export const PROPS = [
   'globe', 'samovar', 'gingerhouse', 'babysnow', 'pinelet', 'sign'
 ] as const
 export const HOLDS = [
-  'book', 'coffee', 'istikan', 'camera', 'football', 'laptop', 'palette', 'oud', 'phone', 'balloon', 'broom', 'flowers', 'mic', 'gamepad', 'boba', 'matcha', 'skateboard'
+  'book', 'coffee', 'istikan', 'camera', 'football', 'laptop', 'palette', 'oud', 'phone', 'balloon', 'broom', 'flowers', 'mic', 'gamepad', 'boba', 'matcha', 'skateboard', 'sparkler', 'popper'
 ] as const
-export const ITEMS = [...ORNAMENTS, ...PROPS, ...HOLDS] as const
+/** For the last night of the year. */
+export const EVE = ['b20', 'b27', 'clock', 'firework'] as const
+export const ITEMS = [...ORNAMENTS, ...PROPS, ...HOLDS, ...EVE] as const
 /** Ornament shelves by personality. The first word a person recognises themselves in is the filter. */
 export const SETS: Record<string, readonly string[]> = {
+  newyear: ['clock', 'firework', 'disco', 'ballzig', 'star', 'ball', 'balloon', 'popper', 'sparkler', 'b20', 'b27'],
   classic: ['ball', 'ballstripe', 'balldots', 'ballsnow', 'ballzig', 'drop', 'finial', 'bell', 'jingles', 'star', 'flake', 'cane', 'stocking', 'mitt', 'bowtie', 'cone', 'holly', 'candle', 'bulb', 'minisnow', 'dove'],
   baghdad: ['fanoos', 'dates', 'pome', 'klecha', 'bead', 'samoon', 'palmy', 'window', 'oud', 'istikan', 'dove'],
   trend: ['disco', 'cherries', 'mushroom', 'croissant', 'polaroid', 'cassette', 'butterfly', 'boba', 'matcha', 'shades', 'handbag', 'skateboard'],

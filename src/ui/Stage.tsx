@@ -5,6 +5,7 @@ import type { Nudge } from '../../shared/scene'
 import { manBox } from '../art/body'
 import { useLate, useThree } from '../three/load'
 import { ballRing, FACE, pull, putAt } from '../three/move'
+import { Fire } from './Fire'
 import { Man3 } from './Man3'
 import { edge, SHAPE, tree, twinkles } from '../art/tree'
 import { base } from '../art/items'
@@ -61,7 +62,7 @@ const Friend = memo(({ p, hue, away, n, dim, z, bg }: { p: Pal; hue: string; awa
 const NameTag = ({ p, hue, n, note, z, me }: { p: Pal; hue: string; n: number; note?: string; z: number; me?: boolean }) => { const [x, y] = nameAt(p.man), f = Math.min(44, Math.max(29, 12.5 / z)); return <span className={'nametag' + (me ? ' me' : '') + (note ? ' away' : '')} style={{ transform: `translate(${x}px,${y}px) translate(-50%,-50%)`, fontSize: f, maxWidth: plateW(n), ['--hue' as string]: hue }}><b dir="auto">{p.name}</b>{note ? <small>{note}</small> : null}</span> }
 
 /** Item art for the layer list. */
-export type StageApi = { toScene: (x: number, y: number) => [number, number]; inside: (x: number, y: number) => boolean }
+export type StageApi = { toScene: (x: number, y: number) => [number, number]; inside: (x: number, y: number) => boolean; /** a small jump for joy */ hop?: () => void }
 type Props = {
   scene: Scene; focus: string; /** everyone in the room, me included, already on their spots */ crew?: { pals: Pal[]; me: string; hue: (id: string) => string; away: string }; sel: string | null; setSel: (id: string | null) => void
   onItem: (id: string, p: Partial<Item>, final: boolean) => void; onSubject?: (x: number, y: number) => void; onText?: (x: number, y: number) => void
@@ -103,7 +104,7 @@ export const Stage = (p: Props) => {
   const r = focusRect(scene, focus, p.crew?.pals); if (p.crew && focus !== 'crew' && !TREE_FOCUS.has(focus)) r.h += 90 * scene.man.s
   const cam = fit(r, vp[0] || 1, vp[1] || 1, r.frame, r.frame ? undefined : p.pad), C = useRef(cam); C.current = cam
   const toScene = useCallback((x: number, y: number): [number, number] => { const b = box.current!.getBoundingClientRect(); return [(x - b.left - C.current.tx) / C.current.z, (y - b.top - C.current.ty) / C.current.z] }, [])
-  if (p.api) p.api.current = { toScene, inside: (x, y) => { const b = box.current?.getBoundingClientRect(); return !!b && x > b.left && x < b.right && y > b.top && y < b.bottom - 6 } }
+  if (p.api) p.api.current = { toScene, inside: (x, y) => { const b = box.current?.getBoundingClientRect(); return !!b && x > b.left && x < b.right && y > b.top && y < b.bottom - 6 }, hop: () => Fig.current?.hop() }
 
   const hasMan = scene.mode !== 'tree', hasTree = scene.mode !== 'man', treeKey = hasTree ? JSON.stringify({ ...scene.tree, x: 0, y: 0, s: 1 }) : ''
   const mod = useThree(), L3 = useMemo(() => (mod && hasMan ? new mod.Living(() => bump(n => n + 1)) : null), [mod, hasMan]), [, bump] = useState(0), Fig = useRef(L3); Fig.current = L3; useEffect(() => () => L3?.free(), [L3])
@@ -234,6 +235,7 @@ export const Stage = (p: Props) => {
     <div className={'stage' + (r.frame ? ' framed' : '')} ref={box} onPointerDownCapture={wake} onPointerMoveCapture={wake} onPointerDown={bgDown} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
       <div className="clip"><div className={'world' + (busy ? ' busy' : '')} style={{ width: W, height: H, transform: `translate(${cam.tx}px,${cam.ty}px) scale(${cam.z})` }}>
         <img className="bg" key={scene.bg} src={asset(`bg/${scene.bg}.webp`)} alt="" draggable={false} />{!r.frame && vp[0] / cam.z > 1601 ? ['l', 'r'].map(k => <img key={scene.bg + k} className={'bg ' + k} src={asset(`bg/${scene.bg}.webp`)} alt="" draggable={false} />) : null}
+        {scene.bg === 'eve' ? <Fire z={cam.z} /> : null}
         {L.behind.map(orn(false))}
         {L.treeBack.map(orn(true))}
         {hasTree ? <div className="subject" role="img" aria-label={`${p.treeLabel}: ${p.nameOf(scene.tree.shape)}`} style={{ transform: `translate(${scene.tree.x * W}px,${scene.tree.y * H}px) scale(${scene.tree.s})` }}><Raw html={treeArt} cls="squish" key={squishT} /><Raw html={sparkle} /></div> : null}

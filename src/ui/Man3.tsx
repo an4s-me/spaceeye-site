@@ -7,8 +7,10 @@ import { calm } from './Snow'
 
 // One clock for every snowman on the page. If drawing is slow on this device it simply draws less often.
 type Job = { run: (dt: number) => void; gap: () => number; last: number }
-const jobs = new Set<Job>(); let raf = 0, cost = 4
-const tick = (t: number) => { raf = jobs.size ? requestAnimationFrame(tick) : 0; for (const j of jobs) { if (t - j.last < Math.max(j.gap(), cost * 1.7) - 2) continue; const dt = (t - j.last) / 1000; j.last = t; const s = performance.now(); j.run(dt); cost += (performance.now() - s - cost) * 0.08 } }
+const jobs = new Set<Job>(); let raf = 0, cost = 4, still0 = false
+/** Everyone on the page holds still while the camera is busy, so the film gets the whole phone. */
+export const hush = (v: boolean) => { still0 = v }, hushed = () => still0
+const tick = (t: number) => { raf = jobs.size ? requestAnimationFrame(tick) : 0; if (still0) { for (const j of jobs) j.last = t; return } for (const j of jobs) { if (t - j.last < Math.max(j.gap(), cost * 1.7) - 2) continue; const dt = (t - j.last) / 1000; j.last = t; const s = performance.now(); j.run(dt); cost += (performance.now() - s - cost) * 0.08 } }
 const enlist = (j: Job) => { jobs.add(j); if (!raf) raf = requestAnimationFrame(tick); return () => { jobs.delete(j) } }
 
 type Props = { m: Man; L: Living; mod: Three; /** screen pixels per scene unit */ z: number; /** the backdrop whose light falls on him */ bg?: string; fps?: number; label?: string }
