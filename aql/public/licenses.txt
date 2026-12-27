@@ -1,0 +1,16 @@
+عقل ضد عقل  |  SPACE EYE, Baghdad  |  © 2026
+
+This site is made by SPACE EYE. It uses the open-source work below; thank you to its authors.
+
+Fonts (SIL Open Font License 1.1, https://openfontlicense.org)
+- Alexandria: Copyright 2022 The Alexandria Project Authors (https://github.com/Gue3bara/Alexandria)
+- IBM Plex Sans Arabic: Copyright 2019 IBM Corp.
+- Space Grotesk: Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+- Space Mono: Copyright 2016 The Space Mono Project Authors (https://github.com/googlefonts/spacemono)
+
+Code
+- qrcode-generator (MIT License): Copyright (c) 2009 Kazuhiko Arase (https://github.com/kazuhikoarase/qrcode-generator)
+- ws (MIT License), on the server: Copyright (c) 2011 Einar Otto Stangvik and contributors (https://github.com/websockets/ws)
+
+Everything else (the game, its drawings, characters, questions and music engine) is by SPACE EYE.
+"QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
