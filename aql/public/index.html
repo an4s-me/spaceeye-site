@@ -4374,6 +4374,9 @@ html.hasdock .wrap.show.tv .ticker{display:none}
 .prv a{color:var(--cyan);text-underline-offset:4px}
 .boot{min-height:100vh;min-height:100dvh;display:grid;align-content:center;justify-items:center;gap:14px;text-align:center}.boot svg{width:min(56vw,250px);overflow:visible;animation:bootp 1.7s ease-in-out infinite alternate}@keyframes bootp{to{opacity:.55;transform:scale(.97)}}.boot h1{margin:0;font:200 clamp(38px,11vw,68px)/1.5 var(--f-disp)}.boot p{margin:0;color:var(--soft);font-size:16px}
 
+/* a dialog taller than the screen (phone on its side) can be scrolled to its buttons */
+.overlay.ask{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+
 </style>
 </head>
 <body>
@@ -14608,7 +14611,7 @@ function home(){{const d=document.getElementById('hdock');if(d)d.remove();docume
 function resumeHTML(){const sv=store.get('hsave',null);if(!sv||!sv.H||Date.now()-sv.t>3*3600e3||['lobby','end'].includes(sv.H.ph)||!sv.H.rounds)return'';const t=sv.H.rounds[sv.H.ri],m=Math.max(1,Math.round((Date.now()-sv.t)/60000));
   return`<div class="card resume enter"><div class="rs-t">${EYE('','')}<div><b>مسابقة ما خلصت بالغرفة <span class="mono">${esc(sv.code)}</span></b><span class="muted small">الجولة <span class="num">${sv.H.ri+1}/${sv.H.rounds.length}</span> · ${esc((RD[t]||{}).n||'')} · قبل ${nCnt(m,'m')} · النقاط <span class="num">${sv.H.tot.p1||0}</span> – <span class="num">${sv.H.tot.p2||0}</span></span></div></div><div class="chips"><button class="btn" data-act="hrestore">كمّلها من مكانها</button><button class="btn ghost sm" data-act="hdrop">تجاهل</button></div></div>`}
 /* what the game keeps, in plain words */
-function privacyBox(){askBox({c:'priv',h:'الخصوصية والبيانات',p:'',a:[['فهمت','',null,1]]});const c=document.querySelector('.overlay.priv .card h2');if(c)c.insertAdjacentHTML('afterend','<ul class="prv"><li>ماكو حساب ولا رقم هاتف ولا إيميل. الاسم والصورة اختيارك.</li><li>اسمك وصورتك وإجاباتك تنتقل بين شاشة الغرفة وموبايلات اللاعبين بس وقت اللعب، والخادم ما يخزّن شي: الغرفة تنمسح أول ما تفرغ.</li><li>نتائجك وتقدمك بالأكاديمية ومكانك بآخر مسابقة تنحفظ على جهازك، حتى ترجعله إذا طلعت بالغلط، وتنمسح إذا مسحت بيانات المتصفح.</li><li>ماكو إعلانات ولا أدوات تتبّع.</li>'+(window.__WS?'<li><a href="/licenses.txt" target="_blank" rel="noopener">تراخيص الخطوط والمكتبات المفتوحة</a></li>':'')+'</ul>')}
+function privacyBox(){askBox({c:'priv',h:'الخصوصية والبيانات',p:'',a:[['فهمت','',null,1]]});const c=document.querySelector('.overlay.priv .card h2');if(c)c.insertAdjacentHTML('afterend','<ul class="prv"><li>ماكو حساب ولا رقم هاتف ولا إيميل. الاسم والصورة اختيارك.</li><li>اسمك وصورتك وإجاباتك تنتقل بين شاشة الغرفة وموبايلات اللاعبين بس وقت اللعب، وتنمسح من الخادم أول ما تفرغ الغرفة. يبقى رمز مشفّر للشاشة لحد 8 ساعات حتى تگدر ترجعون، وما بيه أسماء ولا إجابات.</li><li>نتائجك وتقدمك بالأكاديمية ومكانك بآخر مسابقة تنحفظ على جهازك، حتى ترجعله إذا طلعت بالغلط، وتنمسح إذا مسحت بيانات المتصفح.</li><li>ماكو إعلانات ولا أدوات تتبّع'+(window.__WS?'، وشركة الاستضافة تسجّل فتح الصفحة مثل أي موقع':'')+'.</li>'+(window.__WS?'<li><a href="/licenses.txt" target="_blank" rel="noopener">تراخيص الخطوط والمكتبات المفتوحة</a></li>':'')+'</ul>')}
 
 /* ---------- solo ---------- */
 function soloStart(){const {n,m}=PRE,lv=SLV[PRE.lv]?PRE.lv:'adv',seed=Date.now().toString(36)+Math.random().toString(36).slice(2,6),qs=buildTest(seed,n,{level:lv}).map(genQ);
