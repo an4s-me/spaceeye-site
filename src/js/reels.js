@@ -1,6 +1,6 @@
 /* Reels: six coded reels on one clock, the real videos, and the YouTube cards. */
 import './scenes.js';
-import {D,R,$,$$,RM,t,seen} from './core.js';
+import {D,R,$,$$,RM,moving,t,seen} from './core.js';
 
 /* ---------- six live reels: one rAF clock for every visible one ---------- */
 {
@@ -10,7 +10,7 @@ import {D,R,$,$$,RM,t,seen} from './core.js';
   });
   const paint=r=>{for(const x of r.els){const on=r.t>=x.a&&r.t<x.o;if(on!==x.on){x.on=on;x.e.classList.toggle('on',on);}}r.bar.style.transform='scaleX('+(r.t/r.L).toFixed(4)+')';};
   if(RM)all.forEach(r=>{r.t=r.L-.7;paint(r);r.ph.classList.add('vis');});
-  else{
+  moving(()=>{
     let last=0,raf=0;
     const tick=now=>{
       const dt=last?Math.min(.1,(now-last)/1000):0;last=now;let any=false;
@@ -23,7 +23,7 @@ import {D,R,$,$$,RM,t,seen} from './core.js';
       seen(r.ph,on=>{r.vis=on;r.ph.classList.toggle('vis',on);kick();},{threshold:.3});
       r.ph.addEventListener('click',()=>{r.pz=!r.pz;r.ph.classList.toggle('pz',r.pz);r.ph.setAttribute('aria-pressed',String(r.pz));if(!r.pz)kick();});
     });
-  }
+  });
 }
 
 /* ---------- videos ---------- */
@@ -44,17 +44,21 @@ const guard=(vp,v,again)=>{
   v.addEventListener('playing',()=>{if(note){note.remove();note=null;}});
 };
 /* short reels: the muted one plays while it is on screen; a tap pauses; sound only on request */
+/* phones in low-power mode refuse to start a video by themselves; they allow it after the first touch */
+const waiting=new Set();
+D.addEventListener('click',e=>{if(!waiting.size||e.target.closest('.vp'))return;const w=[...waiting];waiting.clear();w.forEach(f=>f());});
 $$('.vp:not(.vp-n)').forEach(vp=>{
   const auto=vp.dataset.auto!=='0',v=$('video',vp),tg=$('.vp-tg',vp),snd=$('.vp-snd',vp),bar=$('.rv-bar i',vp);
-  let user=null;
+  let user=null,here=false;
   const st=()=>{vp.dataset.state=v.paused?(v.currentTime>0?'pause':'idle'):'play';tg.setAttribute('aria-label',v.paused?t('شغّل الريل','Play the reel'):t('أوقف الريل','Pause the reel'));};
-  const play=()=>{v.preload='auto';const p=v.play();if(p&&p.catch)p.catch(()=>{});};
+  const play=()=>{v.preload='auto';const p=v.play();if(p&&p.catch)p.catch(()=>{if(user===null&&v.muted)waiting.add(again);});};
+  const again=()=>{if(here&&user===null&&v.paused)play();};
   v.addEventListener('play',()=>{st();alone(v);});v.addEventListener('pause',st);
   v.addEventListener('timeupdate',()=>{if(v.duration)bar.style.transform='scaleX('+(v.currentTime/v.duration).toFixed(4)+')';});
   tg.addEventListener('click',()=>{if(v.paused){user='play';play();}else{user='pause';v.pause();}});
   snd.addEventListener('click',()=>{v.muted=!v.muted;snd.setAttribute('aria-pressed',String(!v.muted));snd.setAttribute('aria-label',v.muted?t('شغّل الصوت','Turn sound on'):t('اكتم الصوت','Mute'));if(!v.muted&&v.paused){user='play';play();}});
   const frugal=navigator.connection&&navigator.connection.saveData;
-  seen(vp,on=>{if(!on){if(!v.paused)v.pause();}else if(auto&&!RM&&!frugal&&user!=='pause')play();},{threshold:.5});
+  seen(vp,on=>{here=on;if(!on){if(!v.paused)v.pause();}else if(auto&&!RM&&!frugal&&user!=='pause')play();},{threshold:.5});
   guard(vp,v,()=>{user='play';play();});
 });
 /* narrated lessons: nothing loads until tapped; the tap starts them with sound and hands over to the browser's own controls */

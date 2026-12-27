@@ -10,6 +10,8 @@ export const mqFine=matchMedia('(hover: hover) and (pointer: fine)');
 const mqRM=matchMedia('(prefers-reduced-motion: reduce)');
 export let RM=mqRM.matches;
 mqRM.addEventListener('change',e=>{RM=e.matches;R.dispatchEvent(new CustomEvent('se:motion'));});
+/* set up a moving part now, or as soon as the device allows motion again */
+export function moving(f){let done=false;const go=()=>{if(!RM&&!done){done=true;f();}};go();R.addEventListener('se:motion',go);}
 
 export const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 export const lerp=(a,b,k)=>a+(b-a)*k;

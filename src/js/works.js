@@ -225,12 +225,13 @@ tm.addEventListener('input',()=>{shift=+tm.value;tm.setAttribute('aria-valuetext
 $('.obs-now').addEventListener('click',()=>{const from=shift,t0=performance.now();const back=n=>{const k=RM?1:clamp((n-t0)/900,0,1);shift=from*(1-eIO(k));tm.value=String(Math.round(shift));if(k<1)requestAnimationFrame(back);else{shift=0;$('.obs-now').hidden=true;}kick();};requestAnimationFrame(back);tm.focus({preventScroll:true});});
 
 /* ---------- start ---------- */
-fetch(sec.dataset.sky).then(r=>r.json()).then(j=>{
+const loadSky=(left=3)=>fetch(sec.dataset.sky).then(r=>{if(!r.ok)throw 0;return r.json();}).then(j=>{
   const e=(a,i)=>vec(a[i]/20*RAD,a[i+1]/20*RAD),stars=[];
   for(let i=0;i<j.s.length;i+=4)stars.push({v:e(j.s,i),m:j.s[i+2]/10,c:TINT(j.s[i+3]/10),ph:i*2.4%6.28,sp:2+i%7});
   S={stars,lines:j.l.map(l=>{const o=[];for(let i=0;i<l.length;i+=2)o.push(e(l,i));return o;}),names:j.n.map(n=>({v:stars[n[0]].v,n:n[EN?2:1]})),cons:j.c.map(n=>({v:e(n,0),n:n[EN?3:2]}))};
   kick();
-}).catch(()=>{});
+}).catch(()=>{if(left>0)setTimeout(loadSky,2500,left-1);});
+loadSky();
 setInterval(()=>{base=Date.now();},30000);
 size();aim();document.fonts.ready.then(()=>{boxes();kick();});
 seen(sec,on=>{vis=on;if(on){size();kick();}});

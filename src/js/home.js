@@ -1,5 +1,5 @@
 /* Home: the living mark, the lens, the shutters and the dome. */
-import {D,R,$,$$,RM,mqPhone,mqFine,clamp,lerp,eIO,DEG,rng,onScroll,onResize,seen,opened,arrived} from './core.js';
+import {D,R,$,$$,RM,moving,mqPhone,mqFine,clamp,lerp,eIO,DEG,rng,onScroll,onResize,seen,opened,arrived} from './core.js';
 
 /* Geometry of the SPACE EYE mark, fitted to the official outline (units, origin = eye centre) */
 const G={a:19.445,b:8.041,orb:[90.8,35.65,-35.82],r:8.2965,L:20.3838,H:8.2065};
@@ -55,7 +55,7 @@ function startIntro(){
     const sx=cx+Math.cos(an)*rr,sy=cy+Math.sin(an)*rr*.72,dx=tx-sx,dy=ty-sy,sw=.24+rnd()*.24;
     return{sx,sy,tx,ty,cx:(sx+tx)/2-dy*sw,cy:(sy+ty)/2+dx*sw,d:rnd()*420,du:980+rnd()*460,r:.55+rnd()*1.05,c:rnd()<.16?1:(rnd()<.05?2:0)};
   });
-  S.t0=performance.now();
+  R.dataset.intro='';S.t0=performance.now();
   setTimeout(()=>R.classList.add('awake'),1250);
   setTimeout(()=>R.classList.add('drawn'),3400);
 }
@@ -120,8 +120,9 @@ const kick=()=>{if(booted&&!S.run){S.run=true;S.lastY=scrollY;requestAnimationFr
 seen(hero,on=>{S.vis=on;if(on)kick();});
 opened.then(()=>{
   booted=true;sizeSky();
-  if(RM||arrived||scrollY>80)R.classList.add('awake','drawn');else startIntro();
-  kick();
+  const begin=()=>{if(RM||arrived||scrollY>80||R.classList.contains('awake'))R.classList.add('awake','drawn');else startIntro();kick();};
+  /* opened in a background tab: the opening waits until someone is looking */
+  if(D.hidden&&!RM){R.dataset.intro='';D.addEventListener('visibilitychange',begin,{once:true});}else begin();
 });
 onResize(()=>{if(booted){sizeSky();kick();}});
 R.addEventListener('se:motion',()=>{if(RM){R.classList.add('awake');setLens(1);}kick();});
@@ -134,7 +135,7 @@ onScroll(y=>{
 
 /* ================= 1: the lens. Scroll is the focus wheel ================= */
 const lens=$('.lens');
-if(lens&&!RM){
+if(lens)moving(()=>{
   lens.classList.add('live');
   const pin=$('.ln-pin',lens),cv=$('.ln-sky',lens),cx=cv.getContext('2d'),scope=$('.ln-scope',lens),ob=$('.ln-ob',lens),lock=$('.ln-lock',lens),fin=$('.ln-fin',lens);
   const wire=$('.f-wire',ob),fc=['.f-id','.f-bk','.f-rl','.f-ph','.f-dg'].map(s=>$(s,ob)),sn=$$('.ln-s',lens),opts=$$('.ln-list a',lens);
@@ -205,9 +206,13 @@ if(lens&&!RM){
     vis=on;lens.classList.toggle('seen',on);
     if(on&&!run){run=true;size();if(!mqLn.matches){const r=lens.getBoundingClientRect();p=clamp(-r.top/(r.height-H),0,1);}requestAnimationFrame(frame);}
   });
-  seen(pin,on=>{play=on;},{threshold:.5});
+  seen(pin,on=>{
+    play=on;if(!mqLn.matches)return;
+    if(!on&&t>=1)t=0;                          /* told to the end and left: tell it again next time */
+    else if(on&&vis&&!run){run=true;requestAnimationFrame(frame);}
+  },{threshold:.5});
   let lw=innerWidth;addEventListener('resize',()=>{if(!vis||(mqLn.matches&&innerWidth===lw))return;lw=innerWidth;size();if(!run){run=true;requestAnimationFrame(frame);}});
-}
+});
 
 /* ================= 2: shutters. Hover or focus opens a slat; on touch the first tap opens, the second enters ================= */
 const sh=$('.sh');

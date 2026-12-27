@@ -121,9 +121,9 @@ export function mountEye(host){
   const r0=rng(41),s={t:0,q:1,life:0,age:9,i:0,n:0,a:null,b:null,beat:0,shut:0,flash:0,push:0,after:null,wave:Array.from({length:21},()=>.25+r0()*.75),dust:Array.from({length:60},()=>{const a=r0()*TAU,r=Math.sqrt(r0());return[r*Math.cos(a),r*Math.sin(a),.4+r0()*1.6,r0()*6.283,.12+r0()*.22];}),mini:kind==='digital'?D.createElement('canvas').getContext('2d'):null};
   const shutEye=host.hasAttribute('data-closed');
   let W=0,HH=0,k=1,dpr=1,vis=false,run=false,last=0,gx=0,gy=0,tx=0,ty=0,free=true,o=shutEye?0:(RM?1:0),blinkAt=0,blinkT=-1,wake=0,swapAt=0,shotAt=-1;
-  const names=(host.dataset.pics||'').split(',').filter(Boolean),pics=[];s.n=names.length;
+  const names=(host.dataset.pics||'').split(',').filter(Boolean),pics=[],asked=new Set();s.n=names.length;
   const size=()=>{const b=host.getBoundingClientRect();if(!b.width)return;W=b.width;HH=b.height;dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*dpr);cv.height=Math.round(HH*dpr);k=Math.min(W/46,HH/42);};
-  const need=i=>{const n=names[i%names.length];if(!n||pics[i%names.length])return;const im=new Image();im.decoding='async';im.onload=()=>{pics[i%names.length]=im;if(!s.b){s.b=im;s.age=0;}if(RM||!run)draw();};im.src=host.dataset.base+n+'.webp';};
+  const need=i=>{const j=i%names.length,n=names[j];if(!n||pics[j]||asked.has(j))return;asked.add(j);const im=new Image();im.onerror=()=>setTimeout(()=>asked.delete(j),4000);im.decoding='async';im.onload=()=>{pics[j]=im;if(!s.b){s.b=im;s.age=0;}if(RM||!run)draw();};im.src=host.dataset.base+n+'.webp';};
   if(names.length){need(0);}
   const next=()=>{if(names.length<2)return;const j=(s.i+1)%names.length;need(j);if(!pics[j])return;s.a=s.b;s.b=pics[j];s.i=j;s.q=0;s.age=0;swapAt=s.t;need(j+1);};
   function draw(){

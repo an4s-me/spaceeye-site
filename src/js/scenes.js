@@ -1,6 +1,6 @@
 /* The small working models used on the service pages. Each one runs only while it is on screen. */
 import './eye.js';
-import {$,$$,RM,D,clamp,rng,seen} from './core.js';
+import {$,$$,RM,moving,D,clamp,rng,seen} from './core.js';
 
 /* designs inside the cards play while they are in view (reduced motion: the stylesheet shows their finished state) */
 $$('.vis,.fans').forEach(v=>seen(v,on=>v.classList.toggle('play',on),{threshold:.3}));
@@ -42,13 +42,13 @@ $$('.mx').forEach(mx=>{
 });
 /* editing page title: a live timecode that runs with the playhead (6 s loop, 25 fps) */
 const tcEl=$('.sig-tl .stc');
-if(tcEl&&!RM){
+if(tcEl)moving(()=>{
   let timer=0;const t0=performance.now();
   seen(tcEl,on=>{
     clearInterval(timer);if(!on)return;
     timer=setInterval(()=>{const t=((performance.now()-t0)%6000)/1000,sec=Math.floor(t),f=Math.floor((t-sec)*25);tcEl.textContent='00:00:'+String(sec).padStart(2,'0')+':'+String(f).padStart(2,'0');},40);
   });
-}
+});
 
 /* ---------- photo: the key light follows the pointer or the slider ---------- */
 const lt=$('#lt');

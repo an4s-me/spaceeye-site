@@ -26,5 +26,14 @@
 
   /* If the main script never arrives, show everything anyway. */
   setTimeout(function(){d.classList.add('ready');d.classList.remove('arrive');var v=document.querySelector('.view');if(v)v.classList.add('in');},3200);
-  setTimeout(function(){d.classList.add('awake','drawn');},5200);
+  setTimeout(function(){if(!d.hasAttribute('data-intro'))d.classList.add('awake','drawn');},5200);
+
+  /* One script lost on a weak connection stops every motion on the page. Load the page once more, by itself, and only once. */
+  addEventListener('error',function(e){
+    var s=e.target;if(!s||s.tagName!=='SCRIPT'||d.hasAttribute('data-ix')||navigator.onLine===false)return;
+    try{
+      var k='se-again',n=+sessionStorage.getItem(k)||0;if(Date.now()-n<60000)return;
+      sessionStorage.setItem(k,String(Date.now()));if(+sessionStorage.getItem(k))setTimeout(function(){location.reload();},700);
+    }catch(x){}
+  },true);
 })();
