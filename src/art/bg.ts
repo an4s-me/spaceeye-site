@@ -1,4 +1,4 @@
-import { P, C, R, D, L, O, E, G, at, sm, rnd, rr, poly, brush, specks, snowcap, starPath, glow, dk, lt, mix, uid, circ, WOOD, GOLD, CRAN, PINE, CREAM, SNOW, COAL, type Pt } from './paint'
+import { P, C, R, D, L, O, E, G, at, sm, rnd, rr, poly, brush, specks, snowcap, starPath, glow, dk, lt, mix, uid, circ, WOOD, GOLD, CRAN, PINE, CREAM, SNOW, type Pt } from './paint'
 import { item } from './items'
 
 /** Lens softness by distance. These filters only run while baking the WebP backdrops. */

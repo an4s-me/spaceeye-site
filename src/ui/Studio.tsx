@@ -3,8 +3,8 @@ import * as I from '../../shared/ids'
 import { cleanScene, LIMITS, W, H, type Item, type Man, type Nudge, type Scene, type Tree } from '../../shared/scene'
 import { DYEABLE } from '../art/items'
 import { angleOf, follow, followMan, pin, ring, see } from '../art/scene'
-import { depthOf, wrapDeg } from '../art/spin'
-import { ballsOf, bodySpots } from '../art/man'
+import { wrapDeg } from '../art/spin'
+import { ballsOf, bodySpots } from '../art/body'
 import { freeBuild } from '../three/move'
 import { BG_INK } from '../art/sky'
 import { asset } from '../export'
@@ -169,13 +169,13 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
     case 'mood':
       flow = 'moods'
       head = <div className="acts"><button className="felt gold" onClick={() => wear(surprise(mode, Math.floor(Math.random() * 1e9)))}>{t('surprise')}</button><button className="felt" onClick={() => { setAns([]); setAsk('quiz') }}>{t('quiz')}</button>{bring ? <button className="felt quiet" onClick={bring}>{t('bring')}</button> : null}<button className="felt quiet" onClick={() => setAsk('reset')}>{t('reset')}</button></div>
-      body = moodsFor(mode).map(m => { const f = MOOD_ART(mode, m.id, m.make); return <button key={m.id} className="mood" data-k={m.id} onClick={() => wear(m.make())}><span className="pic" style={{ backgroundImage: `url(${asset(`bg/${f.bg}-t.webp`)})` }}>{mode === 'tree' ? <TreeArt part="shape" id={f.tree.shape} c={f.tree.garC} /> : <ManArt m={{ ...f.man, x: 0.5, y: 0.5, s: 1 }} vb={mode === 'both' ? '-300 -780 820 810' : '-360 -770 720 800'} />}{mode === 'both' ? <span className="mini"><TreeArt part="shape" id={f.tree.shape} c={f.tree.garC} /></span> : null}</span><b>{t(m.label)}</b></button> })
+      body = moodsFor(mode).map(m => { const f = MOOD_ART(mode, m.id, m.make); return <button key={m.id} className="mood" data-k={m.id} onClick={() => wear(m.make())}><span className="pic" style={{ backgroundImage: `url(${asset(`bg/${f.bg}-t.webp`)})` }}>{mode === 'tree' ? <TreeArt part="shape" id={f.tree.shape} c={f.tree.garC} /> : <ManArt m={{ ...f.man, x: 0.5, y: 0.5, s: 1 }} />}{mode === 'both' ? <span className="mini"><TreeArt part="shape" id={f.tree.shape} c={f.tree.garC} /></span> : null}</span><b>{t(m.label)}</b></button> })
       break
     case 'body': {
       flow = 'build'; const B = freeBuild(scene.man), i = ball ?? B.balls.length - 1, top = ball === null, rng = (l: Key, v: number, lo: number, hi: number, on: (v: number) => void) => <label className="rng"><span>{t(l)}</span><input type="range" min={lo} max={hi} step="0.01" value={v} onChange={e => on(+e.target.value)} /><output>{Math.round(v * 100)}%</output></label>
       head = <Step t={t} label={t('balls')} a="less" b="more" dn={() => count(N - 1)} up={() => count(N + 1)} v={N + 1} />
       body = <>
-        <div className="pile" role="group" aria-label={t('balls')}><button aria-pressed={top} aria-label={t('headBall')} onClick={() => setGrab(null)} style={{ width: 24 + 30 * B.hd, height: 24 + 28 * B.hd }}><i /></button>{B.balls.map((v, q) => q).reverse().map(q => <button key={q} aria-pressed={ball === q} aria-label={`${t('ballN')} ${q + 1}`} onClick={() => take(`ball${q}`)} style={{ width: 20 + 44 * B.balls[q], height: 18 + 36 * B.balls[q] * B.tall[q] }} />)}</div>
+        <div className="pile" role="group" aria-label={t('balls')}><button aria-pressed={top} aria-label={t('headBall')} onClick={() => setGrab(null)} style={{ width: 24 + 30 * B.hd, height: 24 + 28 * B.hd }}><i /></button>{B.balls.map((_, q) => q).reverse().map(q => <button key={q} aria-pressed={ball === q} aria-label={`${t('ballN')} ${q + 1}`} onClick={() => take(`ball${q}`)} style={{ width: 20 + 44 * B.balls[q], height: 18 + 36 * B.balls[q] * B.tall[q] }} />)}</div>
         <div className="rngs">{top ? rng('headBall', B.hd, 0.6, 1.6, v => shape(b => ({ ...b, hd: v }), 'hd')) : <>{rng('wide', B.balls[i], 0.35, 1.5, v => shape(b => { b.balls[i] = v; return b }, 'bw' + i))}{rng('high', B.tall[i], 0.6, 1.5, v => shape(b => { b.tall[i] = v; return b }, 'bt' + i))}</>}
           <div className="tint"><span>{t('snowCol')}</span><Dyes v={scene.man.snowC} on={c => patchMan({ snowC: c })} label={t('snowCol')} name={n} own={t('natural')} /></div></div>
         <div className="rowt"><b>{t('readyBuild')}</b><div>{PART.body.map(id => <Tile l={lang} key={id} id={id} on={!scene.man.balls.length && scene.man.body === id} act={() => patchMan({ body: id, balls: [], tall: [], hd: 1, w: 1, h: 1 })}><PartArt part="body" id={id} m={scene.man} /></Tile>)}</div></div>

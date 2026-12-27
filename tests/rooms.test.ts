@@ -6,12 +6,11 @@ import { CONF, Rooms } from '../server/rooms'
 import { cleanItem, cleanScene, cleanText, LIMITS } from '../shared/scene'
 import * as I from '../shared/ids'
 import { item, ITEM_KEYS } from '../src/art/items'
-import { man, partThumb } from '../src/art/man'
 import { slots, topper, tree } from '../src/art/tree'
 import { BG } from '../src/art/bg'
 import { BOTH_MOODS, combine, dressAs, MOODS, starter, surprise, TREE_MOODS } from '../src/presets'
 import { crewStand, follow, layers, onTree, plateW, slotPts } from '../src/art/scene'
-import { manBox, partFrame } from '../src/art/man'
+import { manBox } from '../src/art/body'
 import { frameArt } from '../src/art/photo'
 import { DEFAULT_MAN, DEFAULT_TREE } from '../shared/scene'
 
@@ -68,7 +67,6 @@ describe('scene safety', () => {
 describe('catalogue', () => {
   const good = (s: string) => { expect(s.length).toBeGreaterThan(60); expect(s).not.toMatch(/NaN|undefined|Infinity/) }
   it('every item id is drawn', () => { expect(new Set(ITEM_KEYS)).toEqual(new Set(I.ITEMS)); I.ITEMS.forEach(k => good(item(k))) })
-  it('every wearable draws on every body', () => { const P: [string, readonly string[]][] = [['eyes', I.EYES], ['mouth', I.MOUTHS], ['nose', I.NOSES], ['cheeks', I.CHEEKS], ['hat', I.HATS], ['ears', I.EARS], ['scarf', I.SCARVES], ['glasses', I.GLASSES], ['arms', I.ARMS], ['hands', I.HANDS], ['buttons', I.BUTTONS], ['extra', I.EXTRAS], ['outfit', I.OUTFITS], ['feet', I.FEET], ['hold', I.HOLDABLE]]; for (const body of I.BODIES) for (const [k, l] of P) for (const id of l) good(man({ ...DEFAULT_MAN, body, [k]: id })); for (const [k, l] of P) if (k !== 'hold') for (const id of l) if (id !== 'none') good(partThumb(k, id, DEFAULT_MAN)[0]) })
   it('every tree option draws and has snap points', () => { for (const shape of I.TREES) { expect(slots(shape).length).toBeGreaterThan(9); for (const lights of I.LIGHTS) for (const garland of I.GARLANDS) good(tree({ ...DEFAULT_TREE, shape, lights, garland })); for (const stand of I.STANDS) for (const snow of [0, 1, 2, 3]) for (const density of [0, 1, 2]) good(tree({ ...DEFAULT_TREE, shape, stand, snow, density })) } I.TOPPERS.filter(x => x !== 'none').forEach(k => good(topper(k))) })
   it('backdrops draw', () => I.BGS.forEach(k => good(BG[k]())))
   it('meets the promised counts', () => { const wear = [I.BODIES, I.EYES, I.MOUTHS, I.NOSES, I.CHEEKS, I.HATS, I.EARS, I.SCARVES, I.GLASSES, I.ARMS, I.HANDS, I.BUTTONS, I.EXTRAS, I.OUTFITS, I.FEET, I.HOLDABLE].reduce((a, l) => a + l.filter(x => x !== 'none').length, 0); expect(wear).toBeGreaterThanOrEqual(45); expect(I.ORNAMENTS.length + I.PROPS.length).toBeGreaterThanOrEqual(35); expect(MOODS.length).toBeGreaterThanOrEqual(6); console.log('wearables', wear, 'ornaments', I.ORNAMENTS.length, 'props', I.PROPS.length) })
@@ -85,7 +83,6 @@ describe('both together', () => {
   it('snap points sit on the boughs', () => I.TREES.forEach(shape => slotPts({ ...DEFAULT_TREE, shape }).forEach(([x, y]) => expect(onTree({ ...DEFAULT_TREE, shape }, x, y)).toBe(true))))
 })
 describe('fitting worn pieces', () => {
-  it('handles follow the piece and stay finite on every build', () => { for (const body of I.BODIES) for (const k of I.ADJ) { const a = partFrame({ ...DEFAULT_MAN, body, hold: 'book' }, k, 1080, 1920), b = partFrame({ ...DEFAULT_MAN, body, hold: 'book', adj: { [k]: [20, 0, 1.5, 0] } }, k, 1080, 1920); expect(b.x).toBeGreaterThanOrEqual(a.x); expect([1, 1.5].some(q => Math.abs(b.r / a.r - q) < 1e-6)).toBe(true) } })
   it('fit values are clamped', () => { const s = cleanScene({ man: { adj: { hat: [999, 0, 99, 9999], nope: [1, 1, 1, 1], eyes: ['x', 0, 1, 0] } } }, 'man'); expect(s.man.adj).toEqual({ hat: [180, 0, 3, 180, 0] }) })
   it('rooms refuse pictures', () => { expect(cleanItem({ id: 'a', k: 'photo', img: 'abcd1234', x: 0.5, y: 0.5, s: 1, r: 0, f: false })).toBeNull(); expect(cleanItem({ id: 'a', k: 'photo', img: '../../x', x: 0.5, y: 0.5, s: 1, r: 0, f: false }, true)).toBeNull() })
 })

@@ -1,18 +1,18 @@
 import * as T from 'three'
 import type { Man, Nudge } from '../../shared/scene'
 import { DYES, type Dye } from '../../shared/ids'
-import { bodyOf, elbow, handsOf, HEADP, type Body, type Hand } from '../art/man'
+import { bodyOf, elbow, handsOf, HEADP, type Body, type Hand } from '../art/body'
 import { HOLD_AT } from '../art/items'
-import { add, box, cloth, deg, fuse, fuzz, gloss, heartShape, keep, lathe, loft, mat, mold, noise, paint, poly, puff, ring, S, smooth, starShape, tone, V, type P3 } from './kit'
+import { add, box, cloth, deg, fuse, fuzz, gloss, heartShape, keep, lathe, loft, mat, mold, noise, paint, puff, ring, S, seg, smooth, starShape, tone, V, type P3 } from './kit'
 import { itemTexture } from './pics'
 import { metal, necktie, patch, roll, skinOf, sleeve, strap, wear, type Skin } from './clothes'
 
 /**
  * The snowman as a real solid: matte snow balls, coal, a carrot, and clothes cut to fit whatever pile the player builds.
- * Uses the same anchor sheet as the flat drawing (bodyOf), so pins, handles and the camera line up with it exactly.
+ * Built on the measurements in art/body.ts, so pins, handles and the camera line up with him exactly.
  */
 type Ball = [number, number, number, number]
-const CREAM = '#FFF6E6', GOLD = '#F0B94A', CRAN = '#C93F42', COAL = '#2A3038', BARK = '#6B4634', CARROT = '#F07F2E', DENIM = '#5684A8'
+const CREAM = '#FFF6E6', GOLD = '#F0B94A', CRAN = '#C93F42', COAL = '#2A3038', BARK = '#6B4634', CARROT = '#F07F2E'
 const dye = (k: string) => DYES[k as Dye]
 const mix = (a: string, b: string, t: number) => '#' + new T.Color(a).lerp(new T.Color(b), t).getHexString()
 let snowCol = '#F6F9FC'
@@ -23,7 +23,7 @@ const rolled = new Map<string, T.BufferGeometry>()
 /** A hand-rolled ball: a little lumpy, darker where another ball sits on it. */
 const snowball = (g: T.Object3D, [x, y, rx, ry]: Ball, seed: number, near: Ball[]) => {
   const memo = JSON.stringify([x, y, rx, ry, seed, near]), had = rolled.get(memo); if (had) { const m = add(g, had, snow(), x, -y, 0); m.scale.set(rx, ry, rx * DEPTH); return m }
-  const geo = smooth(mold(new T.SphereGeometry(1, 56, 40), p => p.multiplyScalar(1 + 0.012 * noise(p.x * 2.2 + seed, p.y * 2.2, p.z * 2.2) + 0.005 * noise(p.x * 6, p.y * 6 + seed, p.z * 6)))), P = geo.attributes.position, col = new Float32Array(P.count * 3)
+  const geo = smooth(mold(new T.SphereGeometry(1, seg(56), seg(40)), p => p.multiplyScalar(1 + 0.012 * noise(p.x * 2.2 + seed, p.y * 2.2, p.z * 2.2) + 0.005 * noise(p.x * 6, p.y * 6 + seed, p.z * 6)))), P = geo.attributes.position, col = new Float32Array(P.count * 3)
   for (let i = 0; i < P.count; i++) {
     const wx = x + P.getX(i) * rx, wy = -y + P.getY(i) * ry, wz = P.getZ(i) * rx * DEPTH; let ao = 1
     for (const b of near) { const d = Math.hypot((wx - b[0]) / b[2], (wy + b[1]) / b[3], wz / b[2]) - 1; ao *= 1 - 0.34 * Math.exp(-Math.max(0, d) * 7) }
@@ -37,7 +37,6 @@ const onBall = (b: Ball, u: number, v: number, out = 1): T.Vector3 => { const c 
 const facing = (b: Ball, p: T.Vector3) => { const n = V((p.x - b[0]) / b[2] ** 2, (p.y + b[1]) / b[3] ** 2, p.z / (b[2] * DEPTH) ** 2).normalize(); return new T.Quaternion().setFromUnitVectors(V(0, 0, 1), n) }
 /** Pin a flat thing onto a ball, lying against it. `back` mirrors it to the other side. */
 const stick = (g: T.Object3D, b: Ball, u: number, v: number, geo: T.BufferGeometry, m: T.Material, out = 1.06, k = 1, back = false) => { const p = onBall(b, u, v, out), q = add(g, geo, m); q.position.copy(p); q.quaternion.copy(facing(b, p)); q.scale.setScalar(k); if (back) { q.position.set(2 * b[0] - p.x, p.y, -p.z); q.quaternion.premultiply(new T.Quaternion().setFromAxisAngle(V(0, 1, 0), Math.PI)) } return q }
-const seam = (g: T.Object3D, b: Ball, pts: [number, number][], r: number, m: T.Material, out = 1.06, back = false) => { const c = pts.map(([u, v]) => { const p = onBall(b, u, v, out); return (back ? [2 * b[0] - p.x, p.y, -p.z] : [p.x, p.y, p.z]) as P3 }); return add(g, loft(c, r, Math.max(8, pts.length * 5), 8), m) }
 /** Cloth panel that follows the ball: `at(s,t)` maps the unit square to the pattern sheet. */
 const panel = (g: T.Object3D, b: Ball, at: (s: number, t: number) => [number, number], m: T.Material, o = 1.09, base = 1.045, back = false, nx = 18, ny = 14) => {
   const pos: number[] = [], uv: number[] = [], idx: number[] = []
@@ -47,14 +46,6 @@ const panel = (g: T.Object3D, b: Ball, at: (s: number, t: number) => [number, nu
   { const mid = Math.floor(ny / 2) * (nx + 1) + Math.floor(nx / 2), n = geo.attributes.normal, q = geo.attributes.position; if ((q.getX(mid) - b[0]) * n.getX(mid) + (q.getY(mid) + b[1]) * n.getY(mid) + q.getZ(mid) * n.getZ(mid) < 0) { for (let i = 0; i < idx.length; i += 3) { const t = idx[i]; idx[i] = idx[i + 1]; idx[i + 1] = t } geo.setIndex(idx); geo.computeVertexNormals() } }
   return add(g, geo, m)
 }
-/** A garment shell over one ball, from the neck down to `hem`. `wave` swells it (quilting). */
-const shell = (g: T.Object3D, b: Ball, hem: number, m: T.Material, k = 1.05, from = -1, wave?: (v: number, a: number) => number) => {
-  const a = Math.acos(-from), z = Math.acos(-hem), geo = new T.SphereGeometry(1, 64, 40, 0, Math.PI * 2, a, z - a), H = -Math.cos(z)
-  mold(geo, p => { const q = wave ? wave(-p.y, Math.atan2(p.x, p.z)) : 0, drape = 1 + 0.012 * noise(p.x * 3, p.y * 3, p.z * 3); p.multiplyScalar((k + q) * drape) }); smooth(geo)
-  const q = add(g, geo, m, b[0], -b[1], 0); q.scale.set(b[2], b[3], b[2] * DEPTH); void H; return q
-}
-const hoop = (g: T.Object3D, b: Ball, v: number, t: number, m: T.Material, k = 1.05, tall = 1) => { const c = Math.sqrt(1 - v * v) * k, q = add(g, keep(`hoop${(t / (c * b[2])).toFixed(3)}:${tall}`, () => new T.TorusGeometry(1, t / (c * b[2]), 12, 64).rotateX(Math.PI / 2).scale(1, tall * c * b[2], 1)), m, b[0], -b[1] - v * b[3] * k, 0); q.scale.set(c * b[2], 1, c * b[2] * DEPTH); return q }
-const stripe = (g: T.Object3D, b: Ball, v0: number, v1: number, m: T.Material, k = 1.062) => shell(g, b, v1, m, k, v0)
 
 // ---------- face: head space, 112 units to the cheek ----------
 const hz = (x: number, y: number, hr: number) => 112 * DEPTH * Math.sqrt(Math.max(0.02, 1 - (x / 112) ** 2 - (y / hr) ** 2))
@@ -85,7 +76,7 @@ const eyes = (f: Face) => {
       const base = tint || '#4C9CC9', g = x.createRadialGradient(96, 150, 6, 96, 118, 100); x.fillStyle = '#0D141C'; x.fillRect(0, 0, 192, 192); g.addColorStop(0, tone(base, 0.55)); g.addColorStop(0.34, base); g.addColorStop(0.72, tone(base, -0.62)); g.addColorStop(1, 'rgba(13,20,28,0)'); x.fillStyle = g; x.beginPath(); x.ellipse(96, 104, 78, 80, 0, 0, 7); x.fill()
       for (let i = 0; i < 40; i++) { const a = (i / 40) * Math.PI * 2 + 0.05; x.strokeStyle = i % 2 ? 'rgba(255,255,255,.10)' : 'rgba(5,14,24,.20)'; x.lineWidth = 2.4; x.beginPath(); x.moveTo(96 + Math.cos(a) * 36, 98 + Math.sin(a) * 38); x.lineTo(96 + Math.cos(a) * 74, 104 + Math.sin(a) * 76); x.stroke() }
       const p = x.createRadialGradient(96, 92, 20, 96, 92, 50); p.addColorStop(0, '#0A1017'); p.addColorStop(0.78, '#0A1017'); p.addColorStop(1, 'rgba(10,16,23,0)'); x.fillStyle = p; x.fillRect(0, 0, 192, 192); const t = x.createLinearGradient(0, 0, 0, 96); t.addColorStop(0, 'rgba(6,10,16,.95)'); t.addColorStop(1, 'rgba(6,10,16,0)'); x.fillStyle = t; x.fillRect(0, 0, 192, 96)
-    }), ball = add(e, keep('eyeball', () => { const q = new T.SphereGeometry(1, 40, 28), P = q.attributes.position, U = q.attributes.uv as T.BufferAttribute; for (let i = 0; i < P.count; i++) U.setXY(i, P.getX(i) * 0.5 + 0.5, P.getY(i) * 0.5 + 0.5); return q }), mat('#FFFFFF', { map: look, r: 0.16 }), 0, 0, 0.5); ball.scale.set(17.5, 20.5, 9.5); S(e, [5.8, 6.6, 2.2], shine, -5.4, 8, 8.4, 18).rotation.z = 0.35; S(e, [2.7, 2.9, 1.2], shine, 6.6, -5.2, 8.6, 12); S(e, [1.5, 1.6, 1], shine, 3, 11, 8.5, 10) }
+    }), ball = add(e, keep('eyeball', () => { const q = new T.SphereGeometry(1, seg(36), seg(24)), P = q.attributes.position, U = q.attributes.uv as T.BufferAttribute; for (let i = 0; i < P.count; i++) U.setXY(i, P.getX(i) * 0.5 + 0.5, P.getY(i) * 0.5 + 0.5); return q }), mat('#FFFFFF', { map: look, r: 0.16 }), 0, 0, 0.5); ball.scale.set(17.5, 20.5, 9.5); S(e, [5.8, 6.6, 2.2], shine, -5.4, 8, 8.4, 18).rotation.z = 0.35; S(e, [2.7, 2.9, 1.2], shine, 6.6, -5.2, 8.6, 12); S(e, [1.5, 1.6, 1], shine, 3, 11, 8.5, 10) }
   const arc = (up: number) => (e: T.Group) => { arcs(e, [[-15, -6 * up], [-8, 6 * up], [0, 10 * up], [8, 6 * up], [15, -6 * up]], [2.6, 4, 4, 4, 2.6]) }
   const kinds: Record<string, (e: T.Group) => void> = {
     dot, spark, happy: arc(1),
@@ -210,12 +201,12 @@ const hat = (f: Face, k: string, c: string, a: string) => {
     case 'cowboy': { const m = cloth(c, 'twill', 1); add(g, keep('cowc', () => smooth(mold(new T.CylinderGeometry(62, 84, 128, 48, 12, false), p => { const t = (p.y + 64) / 128; if (t > 0.99) p.y += -16 * Math.exp(-((p.x / 26) ** 2)) + 6; p.x *= 1 - 0.1 * t * t; p.z *= 1 + 0.12 * t; if (t > 0.6) p.x *= 1 - 0.2 * (t - 0.6) * Math.max(0, p.z / 60) }))), m, 0, 103, 0); add(g, keep('cowb', () => smooth(mold(new T.SphereGeometry(1, 64, 20), p => { p.y = p.y * 0.05 + 0.34 * p.x * p.x - 0.1 * p.z * p.z }))), m, 0, 58, 0).scale.set(158, 130, 136); add(g, keep('cowr', () => lathe([[84, 64], [80, 86]], 48, false)), mat(tone(c, -0.5), { side: true })); badge(keep('st11', () => puff(starShape(12, 0.5), 3, 2)), mat(GOLD, { r: 0.3 }), 76, 84, 0, -0.1) }
   }
 }
-const shellBand = (g: T.Object3D, r: number, h: number, y: number, a: number, b: number, m: T.Material) => { const q = add(g, keep(`sb${a}:${b}`, () => new T.SphereGeometry(1.012, 48, 6, 0, Math.PI * 2, Math.acos(b), Math.acos(a) - Math.acos(b))), m, 0, y, 0); q.scale.set(r, h, r * DEPTH); return q }
-const fuzzRing = (g: T.Object3D, r: number, y: number, t: number, c: string) => { const q = add(g, keep(`fr${r}:${t}`, () => smooth(mold(new T.TorusGeometry(r, t, 18, 96).rotateX(Math.PI / 2), p => { const a = Math.atan2(p.x, p.z), cx = Math.sin(a) * r, cz = Math.cos(a) * r, k = 1 + 0.13 * noise(p.x * 0.09, p.y * 0.09, p.z * 0.09) + 0.1 * noise(p.x * 0.2, p.y * 0.2, p.z * 0.2); p.set(cx + (p.x - cx) * k, p.y * k * 1.1, cz + (p.z - cz) * k) }))), mat(c, { r: 1, b: 'fleece', bs: 2 }), 0, y, 0); q.scale.z = DEPTH; return q }
+const shellBand = (g: T.Object3D, r: number, h: number, y: number, a: number, b: number, m: T.Material) => { const q = add(g, keep(`sb${a}:${b}`, () => new T.SphereGeometry(1.012, seg(48), seg(6), 0, Math.PI * 2, Math.acos(b), Math.acos(a) - Math.acos(b))), m, 0, y, 0); q.scale.set(r, h, r * DEPTH); return q }
+const fuzzRing = (g: T.Object3D, r: number, y: number, t: number, c: string) => { const q = add(g, keep(`fr${r}:${t}`, () => smooth(mold(new T.TorusGeometry(r, t, seg(15), seg(90)).rotateX(Math.PI / 2), p => { const a = Math.atan2(p.x, p.z), cx = Math.sin(a) * r, cz = Math.cos(a) * r, k = 1 + 0.13 * noise(p.x * 0.09, p.y * 0.09, p.z * 0.09) + 0.1 * noise(p.x * 0.2, p.y * 0.2, p.z * 0.2); p.set(cx + (p.x - cx) * k, p.y * k * 1.1, cz + (p.z - cz) * k) }))), mat(c, { r: 1, b: 'fleece', bs: 2 }), 0, y, 0); q.scale.z = DEPTH; return q }
 const ears = (f: Face, c: string) => {
   const k = f.m.ears; if (k === 'none') return
   const eg = perch(f, 'ears')
-  const bare = f.m.hat === 'none' || f.m.hat === 'bow', R = bare ? 118 : 122, band = (t: number, m: T.Material) => { const q = add(eg, keep(`hb${R}:${t}`, () => new T.TorusGeometry(R, t, 12, 48, Math.PI)), m, 0, 0, 0); q.scale.y = bare ? 1 : 1.36 }
+  const bare = f.m.hat === 'none' || f.m.hat === 'bow', R = bare ? 118 : 122, band = (t: number, m: T.Material) => { const q = add(eg, keep(`hb${R}:${t}`, () => new T.TorusGeometry(R, t, seg(11), seg(44), Math.PI)), m, 0, 0, 0); q.scale.y = bare ? 1 : 1.36 }
   for (const q of [-1, 1]) {
     if (k === 'phones') { const p = add(eg, keep('cup', () => lathe([[0, -14], [26, -14], [32, -8], [32, 8], [26, 14], [0, 14]], 32).rotateZ(Math.PI / 2)), mat(c, { r: 0.35 }), q * 124, 0, 0); void p; add(eg, keep('pad', () => ring(22, 10, 32).rotateZ(Math.PI / 2)), mat(COAL, { r: 0.8 }), q * 108, 0, 0) }
     if (k === 'muffs') fuzz(eg, [24, 35, 35], tone(c, 0.3), q * 116, 0, 0, 0.13)
@@ -242,7 +233,7 @@ const scarf = (g: T.Object3D, B: Body, k: string, c: string, a: string, F: (x: n
   const w = B.neck.w, y = -B.neck.y
   if (k === 'tie') { const S0 = skinOf('none', B), q = Math.min(1.1, w / 130), wh = cloth('#FDFCF8', 'twill'); roll(g, S0, -B.neck.y - 8, 10, 6, 13 * q + 3, wh, { w: 0.7 }); necktie(g, S0, mat(c, { r: 0.5, b: 'twill', k: 'hard' }), wh, -B.neck.y - 30 * q, -B.neck.y - Math.min(178, w * 1.55), q); return }
   const tex = weave(k, c, a), m = mat('#FFFFFF', { map: tex, r: 0.97, b: k === 'shemagh' ? 'twill' : 'knit' }), t = 17 + w * 0.07
-  const geo = keep(`neck${(t / w).toFixed(3)}`, () => { const q = new T.TorusGeometry(1, t / w, 18, 72).rotateX(Math.PI / 2), uv = q.attributes.uv as T.BufferAttribute; mold(q, p => { p.y *= 1.35 * (1 + 0.1 * noise(p.x * 4, p.y * 9, p.z * 4)); p.y -= 0.09 * p.z }); for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * 4); return smooth(q) })
+  const geo = keep(`neck${(t / w).toFixed(3)}`, () => { const q = new T.TorusGeometry(1, t / w, seg(16), seg(64)).rotateX(Math.PI / 2), uv = q.attributes.uv as T.BufferAttribute; mold(q, p => { p.y *= 1.35 * (1 + 0.1 * noise(p.x * 4, p.y * 9, p.z * 4)); p.y -= 0.09 * p.z }); for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * 4); return smooth(q) })
   const n = add(g, geo, m, 0, y - 6, 0); n.scale.set(w * 1.0, w, w * DEPTH)
   const kx = -w * 0.42, kz = Math.sqrt(Math.max(0, 1 - 0.18)) * w * DEPTH + t * 0.75, knot = S(g, [t * 1.25, t * 1.35, t * 0.9], m, kx, y - 12, kz, 24); knot.rotation.z = 0.2
   ;[[kx - 6, 78 + w * 0.36, 0.17, 0], [kx + 20, 58 + w * 0.32, -0.15, 6]].forEach(([x, len, r, dz]) => {
@@ -257,14 +248,14 @@ const scarf = (g: T.Object3D, B: Body, k: string, c: string, a: string, F: (x: n
 
 /** A foot-shaped form: `w` and `h` give half width and height along its length, from heel to toe. */
 const lasted = (key: string, z0: number, z1: number, w: (t: number) => number, h: (t: number) => number, y0: number, sq = 0.82) => keep(key, () => {
-  const nz = 40, na = 28, pos: number[] = [], uv: number[] = [], idx: number[] = []
+  const nz = seg(30), na = seg(22), pos: number[] = [], uv: number[] = [], idx: number[] = []
   for (let j = 0; j <= nz; j++) for (let i = 0; i <= na; i++) { const t = j / nz, a = (i / na) * Math.PI * 2, c = Math.cos(a), q = Math.sin(a), e = Math.sin(Math.min(1, Math.min(t, 1 - t) * 7 + 0.0001) * Math.PI * 0.5) ** 0.75, W2 = w(t) * e, H2 = h(t) * e; pos.push(Math.sign(c) * Math.abs(c) ** sq * W2, y0 + (q > 0 ? Math.abs(q) ** sq * H2 : -(Math.abs(q) ** 0.5) * 6 * e), z0 + (z1 - z0) * t); uv.push(i / na, t); if (i && j) { const n = j * (na + 1) + i; idx.push(n, n - 1, n - na - 1, n - 1, n - na - 2, n - na - 1) } }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); return smooth(g)
 })
 const shoes = (g: T.Object3D, id: string, c: string, a: string, b: Ball, hem: number) => {
   if (id === 'none') return
   const s = Math.max(0.8, Math.min(1.42, b[2] / 172)), w = mat('#FDFCF8', { r: 0.5 }), cl = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v)), foot = (t: number) => 24 + 7 * Math.sin(cl((t - 0.3) / 0.7) * Math.PI * 0.75) - 3 * cl((0.3 - t) / 0.3)
-  const slab = (key: string, grow: number, y0: number, h: number, m: T.Material) => add(oo, keep(key, () => { const N = 64, pts = Array.from({ length: N }, (_, i) => { const a = (i / N) * Math.PI * 2, t = 0.5 - 0.5 * Math.cos(a), z = -40 + 86 * t, e = Math.sin(Math.min(1, Math.min(t, 1 - t) * 7 + 0.0001) * Math.PI * 0.5) ** 0.75; return new T.Vector2(Math.sign(Math.sin(a)) * (foot(t) + grow) * e, z + Math.sign(t - 0.5) * grow * 0.7) }), e = new T.ExtrudeGeometry(new T.Shape(pts), { depth: h, bevelEnabled: true, bevelSize: 1.6, bevelThickness: 1.6, bevelSegments: 3, curveSegments: 4 }); return smooth(e.rotateX(Math.PI / 2).translate(0, y0 + h, 0)) }), m)
+  const slab = (key: string, grow: number, y0: number, h: number, m: T.Material) => add(oo, keep(key, () => { const N = seg(56), pts = Array.from({ length: N }, (_, i) => { const a = (i / N) * Math.PI * 2, t = 0.5 - 0.5 * Math.cos(a), z = -40 + 86 * t, e = Math.sin(Math.min(1, Math.min(t, 1 - t) * 7 + 0.0001) * Math.PI * 0.5) ** 0.75; return new T.Vector2(Math.sign(Math.sin(a)) * (foot(t) + grow) * e, z + Math.sign(t - 0.5) * grow * 0.7) }), e = new T.ExtrudeGeometry(new T.Shape(pts), { depth: h, bevelEnabled: true, bevelSize: 1.6, bevelThickness: 1.6, bevelSegments: 3, curveSegments: 4 }); return smooth(e.rotateX(Math.PI / 2).translate(0, y0 + h, 0)) }), m)
   let oo = new T.Group()
   const tall = hem / s > 104
   for (const q of [-1, 1]) {
@@ -310,7 +301,7 @@ const extras = (g: T.Object3D, m: Man, B: Body, a: string, s: Skin, F: (x: numbe
   if (m.extra === 'chain') {
     const w = B.neck.w, N = 27, P = Array.from({ length: N }, (_, i) => { const t = ((i / (N - 1)) - 0.5) * Math.PI * 1.06, x = Math.sin(t) * w * 1.02, y = B.neck.y + 4 + low * Math.max(0, Math.cos(t)) + Math.cos(t) * w * 0.56; return [x, -y, Math.max(Math.cos(t) * w * 0.98, F(x, y)) + 5] as P3 }), back = Array.from({ length: 16 }, (_, i) => { const t = 0.53 * Math.PI + ((i + 1) / 17) * Math.PI * 0.94; return [Math.sin(t) * w * 1.03, -B.neck.y - 4, Math.cos(t) * w * 1.03] as P3 }), all = [...P, ...back]
     // real links: each one turned a quarter from the last
-    all.forEach((p, i) => { const n = all[(i + 1) % all.length], d = V(n[0] - p[0], n[1] - p[1], n[2] - p[2]), l = add(g, keep('link', () => new T.TorusGeometry(6.4, 2.3, 9, 22).scale(1.32, 1, 1)), gold, (p[0] + n[0]) / 2, (p[1] + n[1]) / 2, (p[2] + n[2]) / 2), z = V(p[0], 0, p[2]).normalize(), x = d.normalize(), y = V().crossVectors(z, x).normalize(); l.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, V().crossVectors(x, y))); if (i % 2) l.rotateX(Math.PI * 0.42) })
+    all.forEach((p, i) => { const n = all[(i + 1) % all.length], d = V(n[0] - p[0], n[1] - p[1], n[2] - p[2]), l = add(g, keep('link', () => new T.TorusGeometry(6.4, 2.3, seg(8, 5), seg(18, 10)).scale(1.32, 1, 1)), gold, (p[0] + n[0]) / 2, (p[1] + n[1]) / 2, (p[2] + n[2]) / 2), z = V(p[0], 0, p[2]).normalize(), x = d.normalize(), y = V().crossVectors(z, x).normalize(); l.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, V().crossVectors(x, y))); if (i % 2) l.rotateX(Math.PI * 0.42) })
     const c = P[(N - 1) / 2], q = add(g, keep('pend', () => puff(starShape(23, 0.52), 5, 3.4)), gold, c[0], c[1] - 28, F(0, -c[1] + 28) + 8); add(g, keep('bail', () => ring(5, 1.8, 18).rotateX(Math.PI / 2)), gold, c[0], c[1] - 7, F(0, -c[1] + 8) + 8); add(g, keep('gem', () => new T.OctahedronGeometry(1, 2)), mat(CRAN, { r: 0.08 }), c[0], c[1] - 28, q.position.z + 6).scale.set(7, 7, 4)
   }
   if (m.extra === 'bag') {
@@ -395,7 +386,7 @@ export const build = (m: Man, ready: () => void): Rig => {
   const hb: Ball = [B.head[0], B.head[1], B.head[2], B.head[3]]
   B.balls.forEach((b, i) => snowball(g, b, i * 3 + 2, [...B.balls.filter((_, j) => Math.abs(j - i) === 1), ...(i === B.balls.length - 1 ? [hb] : [])]))
   // the drift he stands in: loose lumps pushed up round his foot
-  { const b = B.balls[0], r = b[2] * 0.86, drift = mat(mix(snowCol, '#FFFFFF', 0.4), { r: 1, b: 'snow', k: 'snow' }), q = add(g, keep('drift', () => smooth(mold(new T.TorusGeometry(1, 0.15, 22, 128).rotateX(Math.PI / 2), p => { const a = Math.atan2(p.x, p.z), n = noise(Math.sin(a) * 2.1 + 5, Math.cos(a) * 2.1, 1), n2 = noise(Math.sin(a) * 5 + 2, Math.cos(a) * 5, p.y * 3), k = 1 + 0.05 * n; p.x *= k; p.z *= k; p.y = p.y * (0.86 + 0.34 * n + 0.1 * n2) }))), drift, b[0], 0, 0); q.scale.set(r, Math.min(r, 165), r * 0.94)
+  { const b = B.balls[0], r = b[2] * 0.86, drift = mat(mix(snowCol, '#FFFFFF', 0.4), { r: 1, b: 'snow', k: 'snow' }), q = add(g, keep('drift', () => smooth(mold(new T.TorusGeometry(1, 0.15, seg(16), seg(110)).rotateX(Math.PI / 2), p => { const a = Math.atan2(p.x, p.z), n = noise(Math.sin(a) * 2.1 + 5, Math.cos(a) * 2.1, 1), n2 = noise(Math.sin(a) * 5 + 2, Math.cos(a) * 5, p.y * 3), k = 1 + 0.05 * n; p.x *= k; p.z *= k; p.y = p.y * (0.86 + 0.34 * n + 0.1 * n2) }))), drift, b[0], 0, 0); q.scale.set(r, Math.min(r, 165), r * 0.94)
     for (const [a, u, w] of [[-1.0, 1.1, 13], [0.7, 1.12, 16], [1.5, 1.1, 11], [2.4, 1.1, 14], [-2.2, 1.1, 16]] as const) { const e = add(g, keep('clod' + w, () => smooth(mold(new T.IcosahedronGeometry(1, 5), p => p.multiplyScalar(1 + 0.12 * noise(p.x * 1.6 + w, p.y * 1.6, p.z * 1.6))))), drift, b[0] + Math.sin(a) * r * u, w * 0.1, Math.cos(a) * r * u); e.scale.set(w * 1.2, w * 0.66, w) } }
   wear(g, B, m, skinOf(m.outfit, B), dye(m.outfitC), dye(m.accent), m.scarf !== 'none' && m.scarf !== 'tie')
   const { head, F } = faceOf(B, m); head.name = '!head'; head.position.set(0, -B.neck.y, 0); g.add(head); snowball(F.g, [0, 0, 112, F.hr], 11, [[0, F.hr * 1.7, 118, 110]])

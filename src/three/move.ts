@@ -1,6 +1,6 @@
 import type { Man, Nudge } from '../../shared/scene'
 import type { Adj } from '../../shared/ids'
-import { ballsOf, bodyOf, HEADP } from '../art/man'
+import { ballsOf, bodyOf, HEADP } from '../art/body'
 
 /** How a pull of the finger moves each kind of piece. Points are in his own units, feet at 0,0 and y down. */
 const deg = Math.PI / 180, wrap = (a: number) => ((((a + 180) % 360) + 360) % 360) - 180, cl = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v)), r1 = (v: number) => Math.round(v * 10) / 10

@@ -1,6 +1,6 @@
 import type { Tree } from '../../shared/scene'
 import { DYES, type Dye } from '../../shared/ids'
-import { P, C, R, D, L, O, E, G, at, sm, rnd, rr, brush, specks, snowcap, starPath, heartPath, glow, dk, lt, mix, WOOD, GOLD, CRAN, PINE, CREAM, SNOW, type Pt } from './paint'
+import { P, C, R, D, L, O, G, at, sm, brush, snowcap, starPath, heartPath, glow, dk, lt, WOOD, GOLD, CRAN, CREAM, type Pt } from './paint'
 import { item } from './items'
 import { foliage } from './foliage'
 import { angleAt, depthOf, reach, wrapDeg } from './spin'

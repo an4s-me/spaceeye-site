@@ -32,7 +32,7 @@ export type WarInfo = { id: string; phase: Phase; looks: Look[]; result: Result 
 /** One frame from the server. Arrays keep it small: about 40 bytes a fighter. */
 export type Snap = { t: number; p: Phase; left: number; f: [id: string, x: number, y: number, face: number, hp: number, ice: number, pts: number, flags: number, seq: number, cd: number, vx: number, vy: number][]; b: [id: number, x: number, y: number, vx: number, vy: number, ice: 0 | 1, by: string][]; k: [number, number, number][]; e: WarEvent[] }
 
-const D = Math.PI / 180, clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v)
+const D = Math.PI / 180
 export const cleanMove = (x: unknown, y: unknown): Move => { const a = Number(x), b = Number(y); if (!Number.isFinite(a) || !Number.isFinite(b)) return { x: 0, y: 0 }; const l = Math.hypot(a, b); return l > 1 ? { x: a / l, y: b / l } : l < 0.08 ? { x: 0, y: 0 } : { x: a, y: b } }
 /** Quick to start, quick to stop, a little slide: it is snow, but it has to obey the thumb. */
 export const walk = (b: Body, m: Move, dt: number, stunned = false) => {

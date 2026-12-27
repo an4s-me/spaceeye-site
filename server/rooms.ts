@@ -1,6 +1,6 @@
 import { createHash, createHmac, randomBytes, randomInt, timingSafeEqual } from 'node:crypto'
 import { BGS } from '../shared/ids'
-import { cleanItem, cleanMan, cleanText, cleanTree, DEFAULT_MAN, DEFAULT_TREE, LIMITS, type Man } from '../shared/scene'
+import { cleanItem, cleanMan, cleanText, cleanTree, DEFAULT_MAN, DEFAULT_TREE, LIMITS } from '../shared/scene'
 import { ROOM_TREE } from '../shared/scene'
 import { War, type Look } from '../shared/war'
 import type { Ack, Member, Op, RoomItem, RoomState } from '../shared/protocol'

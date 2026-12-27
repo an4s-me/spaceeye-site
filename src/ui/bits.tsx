@@ -1,7 +1,6 @@
 import { memo, useEffect, useRef, type ReactNode } from 'react'
 import { defsFor } from '../art/scene'
 import { item, defaultDye } from '../art/items'
-import { partThumb, man } from '../art/man'
 import { tree, topper } from '../art/tree'
 import { DYES, type Dye } from '../../shared/ids'
 import { headView, partView, Shot } from './pics3'
@@ -28,8 +27,7 @@ const uri = (key: string, make: () => [string, string]) => {
 }
 const Img = ({ src, cls = '' }: { src: string; cls?: string }) => <img src={src} alt="" draggable={false} className={'art ' + cls} />
 export const ItemArt = memo(({ k, c }: { k: string; c?: string }) => <Img src={uri(`i:${k}:${c ?? ''}`, () => [k === 'duo' ? `<g transform="translate(24 -6) scale(.98)">${item('pinelet')}</g><g transform="translate(-24 14) scale(.86)">${item('minisnow')}</g>` : item(k, 1, c ?? defaultDye(k)), k === 'broom' || k === 'balloon' ? '-110 -112 220 224' : k === 'oud' ? '-86 -110 200 200' : '-74 -78 148 152'])} />)
-const PartFlat = memo(({ part, id, m }: { part: string; id: string; m: Man }) => <Img src={uri(`p:${part}:${id}:${m.hatC}:${m.scarfC}:${m.accent}:${part === 'outfit' ? m.outfitC : part === 'arms' ? m.hands : ''}:${part === 'feet' ? m.outfitC : ''}`, () => partThumb(part, id, m))} />)
-export const PartArt = ({ part, id, m }: { part: string; id: string; m: Man }) => { const v = partView(part, id, m); return <Shot k={v.k} m={v.m} q={v.q} z={part === 'body' || part === 'outfit' || part === 'arms' ? 0.2 : 0.3} flat={<PartFlat part={part} id={id} m={m} />} /> }
+export const PartArt = ({ part, id, m }: { part: string; id: string; m: Man }) => { const v = partView(part, id, m); return <Shot k={v.k} m={v.m} q={v.q} z={part === 'body' || part === 'outfit' || part === 'arms' ? 0.2 : 0.3} /> }
 export const TreeArt = memo(({ part, id, c }: { part: string; id: string; c: string }) => <Img src={uri(`t:${part}:${id}:${c}`, () => {
   const bare = { ...DEFAULT_TREE, lights: 'none', garland: 'none', topper: 'none', garC: c, snow: 1, density: 0 }
   if (part === 'topper') return [topper(id), '-88 -100 176 150']
@@ -37,10 +35,8 @@ export const TreeArt = memo(({ part, id, c }: { part: string; id: string; c: str
   if (part === 'shape') return [tree({ ...bare, shape: id, snow: 2 }), '-430 -980 860 1010']
   return [tree({ ...bare, [part]: id, shape: 'plump' }), '-230 -520 460 360']
 })} />)
-const ManFlatArt = memo(({ m, vb = '-400 -800 800 830' }: { m: Man; vb?: string }) => <Img src={uri('m:' + JSON.stringify(m) + vb, () => [man({ ...m }), vb])} />)
-export const ManArt = ({ m, vb }: { m: Man; vb?: string }) => <Shot k={'m:' + JSON.stringify({ ...m, x: 0, y: 0, s: 1 })} m={m} q={null} z={0.3} flat={<ManFlatArt m={m} vb={vb} />} />
-export const HeadArt = ({ m, tall }: { m: Man; tall?: boolean }) => { const v = headView({ ...DEFAULT_MAN, ...m }); return <Shot k={v.k} m={v.m} q={v.q} z={0.2} flat={<HeadFlat m={m} tall={tall} />} /> }
-const HeadFlat = memo(({ m, tall }: { m: Man; tall?: boolean }) => <ManFlatArt m={{ ...DEFAULT_MAN, ...m, a: 0, adj: {}, w: 1, h: 1, outfit: 'none', feet: 'none', body: 'tiny', arms: 'relax', hold: 'none', extra: 'none' }} vb={tall ? "-350 -860 700 700" : "-290 -740 580 580"} />)
+export const ManArt = ({ m }: { m: Man }) => <Shot k={'m:' + JSON.stringify({ ...m, x: 0, y: 0, s: 1 })} m={m} q={null} z={0.3} />
+export const HeadArt = ({ m }: { m: Man }) => { const v = headView({ ...DEFAULT_MAN, ...m }); return <Shot k={v.k} m={v.m} q={v.q} z={0.2} /> }
 
 export const YARN = (c: string) => DYES[c as Dye]
 export const Dyes = ({ v, on, label, name, own }: { v: string; on: (c: string) => void; label: string; name: (k: string) => string; /** label of the natural colour, when there is one */ own?: string }) => (

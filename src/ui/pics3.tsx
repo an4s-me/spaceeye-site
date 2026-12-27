@@ -1,7 +1,6 @@
 import { memo, useEffect, useState } from 'react'
 import { DEFAULT_MAN, type Man } from '../../shared/scene'
-import { bodyOf } from '../art/man'
-import { useThree } from '../three/load'
+import { bodyOf } from '../art/body'
 
 /** Small still pictures of the 3D figure: drawn once each, a few per frame, then kept. */
 type Box = { x: number; y: number; w: number; h: number }
@@ -10,7 +9,7 @@ const work = async () => {
   if (busy) return; busy = true; const { three } = await import('../three/load'), M = await three()
   while (waiting.size) {
     const [k, j] = waiting.entries().next().value!; waiting.delete(k); if (!j.subs.size) continue
-    const s = await M.still(j.m, j.q, j.z), u = s ? await new Promise<string>(ok => s.c.toBlob(b => ok(b ? URL.createObjectURL(b) : ''), 'image/webp', 0.9)) : ''
+    const s = await M.still(j.m, j.q, j.z, { small: true }), u = await new Promise<string>(ok => s.c.toBlob(b => ok(b ? URL.createObjectURL(b) : ''), 'image/webp', 0.9))
     if (u) { if (kept.size > 500) { const [o, v] = kept.entries().next().value!; kept.delete(o); URL.revokeObjectURL(v) } kept.set(k, u); j.subs.forEach(f => f(u)) }
     await new Promise(r => setTimeout(r, 0))
   }
@@ -21,10 +20,8 @@ const usePic = (k: string, m: Man, q: Box | null, z: number) => {
   useEffect(() => { const had = kept.get(k); if (had) { set([k, had]); return } const f = (v: string) => set([k, v]), j = waiting.get(k) ?? { m, q, z, subs: new Set() }; j.subs.add(f); waiting.set(k, j); void work(); return () => { j.subs.delete(f) } }, [k])
   return kept.get(k) ?? u[1]
 }
-/** `flat` is what a device without WebGL shows. */
-export const Shot = memo(({ k, m, q, z = 0.34, flat }: { k: string; m: Man; q: Box | null; z?: number; flat: React.ReactNode }) => {
-  const mod = useThree(), u = usePic(k, m, q, z * Math.min(2, devicePixelRatio || 1)); if (mod === null) return <>{flat}</>
-  return u ? <img src={u} alt="" draggable={false} className="art" /> : <span className="art soon" />
+export const Shot = memo(({ k, m, q, z = 0.34 }: { k: string; m: Man; q: Box | null; z?: number }) => {
+  const u = usePic(k, m, q, z * Math.min(2, devicePixelRatio || 1)); return u ? <img src={u} alt="" draggable={false} className="art" /> : <span className="art soon" />
 }, (a, b) => a.k === b.k)
 
 const plain = (m: Man, o: Partial<Man>): Man => ({ ...DEFAULT_MAN, hat: 'none', scarf: 'none', buttons: 'none', cheeks: 'none', eyes: 'dot', arms: 'relax', hatC: m.hatC, scarfC: m.scarfC, accent: m.accent, outfitC: m.outfitC, snowC: m.snowC, noseC: m.noseC, eyeC: m.eyeC, ...o })

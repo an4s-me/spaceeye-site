@@ -1,10 +1,12 @@
 import * as T from 'three'
 import type { Man } from '../../shared/scene'
 import type { Adj } from '../../shared/ids'
-import { bodyOf } from '../art/man'
+import { bodyOf } from '../art/body'
 import { build, refit, type Rig } from './man3'
-import { deg, V } from './kit'
-import { occlusion } from './occ'
+import { deg, detail, V } from './kit'
+import { shadeNow, shadeSoon } from './occ'
+import { softDraw } from './soft'
+import { KEY, lightBy } from './toy'
 
 /** One renderer for the whole page. Each view asks it for a picture and copies it, so a room of six costs one GPU context. */
 let R: T.WebGLRenderer | null | undefined, scene: T.Scene, cam: T.OrthographicCamera, key: T.DirectionalLight
@@ -16,14 +18,13 @@ const start = () => {
   } catch { R = null; return null }
   R.outputColorSpace = T.SRGBColorSpace; R.toneMapping = T.NoToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.setClearColor(0, 0)
   scene = new T.Scene(); cam = new T.OrthographicCamera(-1, 1, 1, -1, 1, 6000); cam.position.set(0, 0, 3000)
-  scene.add(new T.HemisphereLight('#F1F7FF', '#B9CFEA', 2.35))
-  key = new T.DirectionalLight('#FFF3E2', 1.7); key.position.set(-560, 1050, 1050); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 5; key.shadow.bias = -0.0008; key.shadow.normalBias = 4; scene.add(key, key.target)
-  const rim = new T.DirectionalLight('#BFDDFF', 0.95); rim.position.set(900, 500, -700); scene.add(rim)
-  const fill = new T.DirectionalLight('#FFFFFF', 0.28); fill.position.set(500, 100, 1200); scene.add(fill)
+  // the light itself is worked out in toy.ts; this lamp only throws the shadow
+  key = new T.DirectionalLight('#FFFFFF', 1); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 5; key.shadow.bias = -0.0008; key.shadow.normalBias = 4; scene.add(key, key.target)
   R.domElement.addEventListener('webglcontextlost', e => { e.preventDefault() })
   return R
 }
-export const can3d = () => !!start()
+/** True when there is no graphics card to draw with, and the processor does it instead (soft.ts). */
+export const byHand = () => !start()
 
 /** Everything that moves. All zero is him standing still. */
 export type Pose = { hop: number; squash: number; lean: number; sway: number; yaw: number; pitch: number; roll: number; blink: number; armL: number; armR: number; reach: number; tail: number }
@@ -41,16 +42,17 @@ export const pose = (r: Rig, a: number, p: Pose = REST) => {
 export type Rect = { x: number; y: number; w: number; h: number }
 /** The box that holds him whichever way he faces (his own units, feet at 0,0, y down like the scene). */
 export const frameOf = (r: Rig): Rect => { const w = Math.ceil(r.box.r + 26), t = Math.ceil(r.box.top + 60); return { x: -w, y: -t, w: w * 2, h: t + 46 } }
-/** Draws one snowman into a 2D canvas, filling it. */
-export const shoot = (r: Rig, q: Rect, out: CanvasRenderingContext2D, w: number, h: number, dx = 0, dy = 0) => {
-  const g = start(); if (!g) return
+/** Draws one snowman into a 2D canvas, filling it, in the light of backdrop `bg`. `quick` is for while something is moving. */
+export const shoot = (r: Rig, q: Rect, out: CanvasRenderingContext2D, w: number, h: number, bg?: string, quick = false) => {
+  const g = start(); lightBy(bg)
+  if (!g || g.getContext().isContextLost()) { out.putImageData(softDraw(r.root, r.box, q, w, h, !quick), 0, 0); return }
   const cw = g.domElement.width, chh = g.domElement.height
   if (cw < w || chh < h) g.setSize(Math.max(cw, w), Math.max(chh, h), false)
   const H = g.domElement.height; g.setViewport(0, 0, w, h); g.setScissor(0, 0, w, h); g.setScissorTest(true)
   cam.left = q.x; cam.right = q.x + q.w; cam.top = -q.y; cam.bottom = -(q.y + q.h); cam.updateProjectionMatrix()
-  const c = key.shadow.camera, m = Math.max(r.box.r, r.box.top * 0.62) + 40; if (c.right !== m) { c.left = -m; c.right = m; c.top = m; c.bottom = -m; c.near = 10; c.far = 4000; c.updateProjectionMatrix() } key.target.position.set(0, r.box.top * 0.48, 0); key.position.set(-560, 1050 + r.box.top * 0.48, 1050)
+  const c = key.shadow.camera, m = Math.max(r.box.r, r.box.top * 0.62) + 40; if (c.right !== m) { c.left = -m; c.right = m; c.top = m; c.bottom = -m; c.near = 10; c.far = 4000; c.updateProjectionMatrix() } key.target.position.set(0, r.box.top * 0.48, 0); key.position.set(KEY[0] * 1587, KEY[1] * 1587 + r.box.top * 0.48, KEY[2] * 1587)
   scene.add(r.root); g.render(scene, cam); scene.remove(r.root)
-  out.drawImage(g.domElement, 0, H - h, w, h, dx, dy, w, h)
+  out.drawImage(g.domElement, 0, H - h, w, h, 0, 0, w, h)
 }
 
 // ---------- pieces under the finger ----------
@@ -79,25 +81,40 @@ export const pick = (r: Rig, m: Man, a: number, x: number, y: number): string | 
 }
 
 // ---------- life ----------
-const keyOf = (m: Man) => JSON.stringify({ ...m, x: 0, y: 0, s: 1, a: 0 })
+const keyOf = (m: Man) => JSON.stringify({ ...m, x: 0, y: 0, s: 1, a: 0 }), baseOf = (m: Man) => JSON.stringify([m.body, m.balls, m.tall, m.hd, m.w, m.h])
 const spring = (v: number, x: number, to: number, k: number, d: number, dt: number): [number, number] => { v += (-(x - to) * k - v * d) * dt; return [x + v * dt, v] }
 /** One living snowman: turns with weight, breathes, blinks, glances about, and wobbles when he is dressed. */
 export class Living {
-  rig: Rig | null = null; key = ''; a = 0; dirty = true
+  rig: Rig | null = null; key = ''; a = 0; dirty = true; /** the backdrop whose light falls on him */ bg = 'day'
+  private cut = 0; private base = ''; private last = 0; private due = 0; private job: ReturnType<typeof shadeSoon> | null = null; private m: Man | null = null
   private va = 0; private lag = 0; private vl = 0; private sq = 0; private vs = 0; private t = Math.random() * 20; private nextBlink = 2; private blink = 0; private look = 0; private tilt = 0; private nextLook = 3; private toLook = 0; private toTilt = 0; private hopT = -1; private wave = 0
-  constructor(private onReady: () => void = () => undefined) {}
+  /** `fine`: how finely he is cut. Friends across the yard need less than the one in your hands. */
+  constructor(private onReady: () => void = () => undefined, private fine = 1) {}
   /** The design as it should be now. Dressing makes him wobble; dragging a piece does not. */
   set(m: Man) {
-    const k = keyOf(m); if (k === this.key) return; const first = !this.key, was = this.style, ready = () => { this.dirty = true; this.onReady() }
-    if (!this.rig || !refit(this.rig, m, ready)) { this.rig?.own(); this.rig = build(m, ready) }
-    this.key = k; this.dirty = true; this.style = JSON.stringify({ ...m, x: 0, y: 0, s: 1, a: 0, adj: 0, balls: m.balls.length, tall: 0, w: 1, h: 1, hd: 1 }); if (!first && was !== this.style) this.vs += 1.5
+    const k = keyOf(m); if (k === this.key) return; const first = !this.key, was = this.style, now = performance.now(), base = baseOf(m), fast = !first && base !== this.base && now - this.last < 260
+    // a slider being pulled changes his whole body many times a second: cut him coarsely until the hand rests
+    this.make(m, fast ? Math.min(0.5, this.fine) : this.cut && base === this.base ? this.cut : this.fine)
+    if (base !== this.base) this.last = now; this.base = base; this.key = k; this.m = m; this.style = JSON.stringify({ ...m, x: 0, y: 0, s: 1, a: 0, adj: 0, balls: m.balls.length, tall: 0, w: 1, h: 1, hd: 1 }); if (!first && was !== this.style) this.vs += 1.5
+  }
+  private make(m: Man, cut: number) {
+    const ready = () => { this.dirty = true; this.onReady() }, old = detail(cut)
+    try { if (!this.rig || cut !== this.cut || !refit(this.rig, m, ready)) { this.rig?.own(); this.rig = build(m, ready) } } finally { detail(old) }
+    this.cut = cut; this.dirty = true; this.job?.stop(); this.job = null; this.due = 0.14
+  }
+  /** Between changes: finish what was cut coarsely, then work out the soft shade between his pieces. */
+  private tidy(dt: number) {
+    if (this.job) { if (this.job.step(dt)) this.job = null; this.dirty = true; return }
+    if (this.due <= 0 || !this.rig || (this.due -= dt) > 0) return
+    if (this.cut < this.fine && this.m) { this.make(this.m, this.fine); this.due = 0.05; return }
+    const r = this.rig, a = r.root.rotation.y; r.root.rotation.y = 0; r.body.scale.setScalar(r.k); r.body.position.y = 0; r.body.rotation.set(0, 0, 0); r.head.rotation.set(0, 0, 0); this.job = shadeSoon(r.root, r.box.top, r.box.r); r.root.rotation.y = a
   }
   private style = ''
   hop() { this.hopT = 0; this.vs -= 1.2 }
   /** Head follows a point of interest, -1..1 across and down. */
   watch(x: number, y: number) { this.toLook = x * 22; this.toTilt = y * 10; this.nextLook = this.t + 2.5 }
   step(dt: number, angle: number, still: boolean): Pose {
-    dt = Math.min(dt, 0.05); this.t += dt
+    this.tidy(dt); dt = Math.min(dt, 0.05); this.t += dt
     if (still) { this.a = angle; return REST }
     // the body turns exactly with the wheel, so pins stay put on it; head, scarf and arms follow with their own weight
     const d = ((angle - this.a + 540) % 360) - 180; this.a = angle; if (dt > 0) this.va += (Math.max(-900, Math.min(900, d / dt)) - this.va) * Math.min(1, dt * 14)
@@ -109,14 +126,15 @@ export class Living {
     const br = Math.sin(this.t * 1.9), lag = Math.max(-26, Math.min(26, this.lag)); this.wave = Math.sin(this.t * 1.25)
     return { hop, squash: br * 0.006 + this.sq * 0.12, lean: 0, sway: lag * 0.12, yaw: this.look + lag, pitch: this.tilt + br * 0.6, roll: this.wave * 1.1 + lag * 0.1, blink: this.blink > 1 ? 2 - this.blink : this.blink, armL: br * 1.6 - lag * 0.3, armR: br * 1.6 + lag * 0.3 + (hop ? 14 : 0), reach: 0, tail: this.wave * 2 - lag * 0.7 }
   }
-  draw(out: CanvasRenderingContext2D, w: number, h: number, q: Rect, p: Pose) { if (!this.rig) return; pose(this.rig, this.a, p); out.clearRect(0, 0, w, h); shoot(this.rig, q, out, w, h); this.dirty = false }
-  free() { this.rig?.own(); this.rig = null; this.key = '' }
+  draw(out: CanvasRenderingContext2D, w: number, h: number, q: Rect, p: Pose, quick = false) { if (!this.rig) return; pose(this.rig, this.a, p); out.clearRect(0, 0, w, h); shoot(this.rig, q, out, w, h, this.bg, quick); this.dirty = false }
+  /** Something about him is still being worked out. */
+  get busy() { return this.due > 0 || !!this.job }
+  free() { this.job?.stop(); this.job = null; this.rig?.own(); this.rig = null; this.key = this.base = ''; this.cut = 0 }
 }
 
-/** A still picture of him, for cards, thumbnails and the battle. Waits until the thing in his hand is drawn. */
-export const still = async (m: Man, q: Rect | null, scale: number, a = m.a): Promise<{ c: HTMLCanvasElement; q: Rect } | null> => {
-  if (!start()) return null
-  let ok: () => void = () => undefined; const wait = new Promise<void>(r => { ok = r }), r = build(m, () => ok())
+/** A still picture of him, for the card, thumbnails and the battle. Waits until the thing in his hand is drawn. */
+export const still = async (m: Man, q: Rect | null, scale: number, o: { a?: number; bg?: string; /** thumbnails are cut and shaded more simply */ small?: boolean } = {}): Promise<{ c: HTMLCanvasElement; q: Rect }> => {
+  start(); let ok: () => void = () => undefined; const wait = new Promise<void>(r => { ok = r }), old = detail(o.small ? 0.5 : 1); let r: Rig; try { r = build(m, () => ok()) } finally { detail(old) }
   if (m.hold !== 'none') { const { picReady } = await import('./pics'); if (!picReady(m.hold)) await Promise.race([wait, new Promise(s => setTimeout(s, 2500))]) }
-  const f = q ?? frameOf(r), z = Math.min(scale, 2300 / f.w, 2300 / f.h), w = Math.max(1, Math.round(f.w * z)), h = Math.max(1, Math.round(f.h * z)), c = document.createElement('canvas'); c.width = w; c.height = h; r.root.rotation.set(0, 0, 0); occlusion(r.root, r.box.top, r.box.r).step(99); pose(r, a); shoot(r, f, c.getContext('2d')!, w, h); r.own(); return { c, q: f }
+  const f = q ?? frameOf(r), z = Math.min(scale, 2300 / f.w, 2300 / f.h), w = Math.max(1, Math.round(f.w * z)), h = Math.max(1, Math.round(f.h * z)), c = document.createElement('canvas'); c.width = w; c.height = h; r.root.rotation.set(0, 0, 0); shadeNow(r.root, r.box.top, r.box.r, o.small ? 18 : 44); pose(r, o.a ?? m.a); shoot(r, f, c.getContext('2d')!, w, h, o.bg); r.own(); return { c, q: f }
 }

@@ -1,6 +1,6 @@
 import { H, SQUARE, W } from '../shared/scene'
-import { manTransform, wrapSvg, type Layer } from './art/scene'
-import { bodyOf, man } from './art/man'
+import { wrapSvg, type Layer } from './art/scene'
+import { bodyOf } from './art/body'
 import { three } from './three/load'
 import { drawText, loadFonts, type Placed } from './text'
 
@@ -31,8 +31,7 @@ export const renderCard = async (card: Card, shape: ShapeK): Promise<Blob> => {
     for (const l of layers) {
       if (typeof l === 'string') { if (l) c.drawImage(await svg(l), 0, 0, cv.width, cv.height); continue }
       if ('man' in l) {
-        const M = await three(), s = l.man.s, shot = M.can3d() ? await M.still(l.man, null, Math.max(0.2, s * k)) : null
-        if (!shot) { c.drawImage(await svg(`<g transform="${manTransform(l.man)}">${man(l.man)}</g>`), 0, 0, cv.width, cv.height); continue }
+        const s = l.man.s, shot = await (await three()).still(l.man, null, Math.max(0.2, s * k), { bg: card.bg })
         const B = bodyOf(l.man), rx = B.balls[0][2] * B.k * 1.16
         c.save(); c.setTransform(k, 0, 0, k, -v.x * k, -v.y * k); c.translate(l.man.x * W, l.man.y * H); c.scale(s, s)
         c.save(); c.translate(0, 3); c.scale(1, 0.16); const g = c.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, 'rgba(53,100,137,.5)'); g.addColorStop(0.6, 'rgba(53,100,137,.26)'); g.addColorStop(1, 'rgba(53,100,137,0)'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, rx, 0, 7); c.fill(); c.restore()

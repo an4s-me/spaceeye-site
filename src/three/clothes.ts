@@ -1,7 +1,7 @@
 import * as T from 'three'
 import type { Man } from '../../shared/scene'
-import type { Body } from '../art/man'
-import { add, box, cloth, deg, gloss, heartShape, keep, lathe, loft, mat, noise, paint, poly, puff, ring, S, smooth, starShape, TILE, tone, V, type P3 } from './kit'
+import type { Body } from '../art/body'
+import { add, box, cloth, deg, gloss, heartShape, keep, lathe, loft, mat, noise, paint, poly, puff, ring, S, seg, smooth, starShape, TILE, tone, V, type P3 } from './kit'
 
 /**
  * Clothes are cut on one smooth surface that hangs from the shoulders over however many balls he is built from,
@@ -57,11 +57,11 @@ const foldsOf = (s: Skin, B: Body, o: Fold) => {
 }
 /** The body of a garment. `lip` turns the edge under, so an open hem has a thickness. */
 const coat = (g: T.Object3D, s: Skin, m: T.Material, fold: (t: number, y: number) => number, o: { from?: number; to?: number; y0?: number; neck?: (t: number) => number; lip?: number; out?: number; nx?: number; ny?: number } = {}) => {
-  const a0 = o.from ?? 0, a1 = o.to ?? Math.PI * 2, y0 = o.y0 ?? s.hem, yT = s.top, closed = a1 - a0 > 6.28, nx = o.nx ?? 132, ny = o.ny ?? 60, lip = o.lip ?? 0, out = o.out ?? 0, mid = s.R((y0 + yT) / 2)
+  const a0 = o.from ?? 0, a1 = o.to ?? Math.PI * 2, y0 = o.y0 ?? s.hem, yT = s.top, closed = a1 - a0 > 6.28, nx = seg(o.nx ?? 120), ny = seg(o.ny ?? 52), lip = o.lip ?? 0, out = o.out ?? 0, mid = s.R((y0 + yT) / 2)
   return sheet(g, m, nx, ny, (u, v) => { const t = a0 + u * (a1 - a0) - (closed ? Math.PI : 0), w = lip ? v * (1 + 0.07) - 0.07 : v, y1 = o.neck ? o.neck(Math.atan2(Math.sin(t), Math.cos(t))) : yT; if (w < 0) { const q = -w / 0.07, p = s.at(t, y0 + 1, out + fold(t, y0) - lip * Math.sin(q * Math.PI * 0.5) * 1.6); p.y += -lip * 0.55 * Math.sin(q * Math.PI) + q * 5; return p } const y = y0 + w * (y1 - y0), e = Math.min(1, (y1 - y) / (18 * s.k)); return s.at(t, y, out + fold(t, y) * e) }, (a1 - a0) * mid, yT - y0, closed)
 }
 /** Ribbed knit band, round a hem or a neck. */
-export const band = (g: T.Object3D, s: Skin, y: number, h: number, thick: number, m: T.Material, tuck = 0) => sheet(g, m, 132, 12, (u, v) => { const t = u * Math.PI * 2 - Math.PI, a = v * Math.PI * 1.25 - Math.PI * 0.125, yy = y + h * (0.5 - 0.5 * Math.cos(clamp(a, 0, Math.PI))) - (a < 0 || a > Math.PI ? 0 : 0), p = s.at(t, Math.max(yy, 1), thick * (Math.sin(clamp(a, 0, Math.PI)) ** 0.42) - tuck * (1 - v)); if (a < 0) { p.x *= 0.95; p.z *= 0.95; p.y += 3 } return p }, 2 * Math.PI * s.R(y + h / 2), h, true)
+export const band = (g: T.Object3D, s: Skin, y: number, h: number, thick: number, m: T.Material, tuck = 0) => sheet(g, m, seg(120), seg(11), (u, v) => { const t = u * Math.PI * 2 - Math.PI, a = v * Math.PI * 1.25 - Math.PI * 0.125, yy = y + h * (0.5 - 0.5 * Math.cos(clamp(a, 0, Math.PI))) - (a < 0 || a > Math.PI ? 0 : 0), p = s.at(t, Math.max(yy, 1), thick * (Math.sin(clamp(a, 0, Math.PI)) ** 0.42) - tuck * (1 - v)); if (a < 0) { p.x *= 0.95; p.z *= 0.95; p.y += 3 } return p }, 2 * Math.PI * s.R(y + h / 2), h, true)
 /** A piece of cloth sewn on top: pocket, patch, lapel. The edges are turned under. */
 export const patch = (g: T.Object3D, s: Skin, at: (u: number, v: number) => [number, number], m: T.Material, out = 7, base = 1, nx = 16, ny = 14, bow = 0, lift?: (t: number, y: number) => number) => {
   const [t0, y0] = at(0, 0.5), [t1] = at(1, 0.5), [, ya] = at(0.5, 0), [, yb] = at(0.5, 1), q = sheet(g, m, nx, ny, (u, v) => { const [t, y] = at(u, v), e = Math.min(1, Math.min(u, 1 - u) * nx * 0.62, Math.min(v, 1 - v) * ny * 0.62); return s.at(t, y, base + (out - base) * Math.sqrt(e) + bow * Math.sin(Math.PI * u) * Math.sin(Math.PI * v) + (lift ? lift(t, y) : 0)) }, Math.abs(t1 - t0) * s.R(y0), Math.abs(yb - ya), false)
@@ -91,9 +91,9 @@ const hood = (g: T.Object3D, S0: Skin, B: Body, m: T.Material, lining: T.Materia
     const c = Math.cos(a), s = Math.sin(a), k = 1 - 0.22 * Math.max(0, s), r = rr + (c * k + 0.12) * (tr + sag), h0 = y - w * (0.24 * Math.exp(-((t / 0.95) ** 2)) + 0.16 * e) - f * w * 0.1, h = h0 + s * th * 0.86, rest = Math.max(0, S0.R(h0) * 0.985 - rr) * (1 - b)
     return V(Math.sin(t) * (r + rest), h, Math.cos(t) * (r + rest) * DEPTH - w * 0.05 * e)
   }
-  const q = sheet(g, m, 96, 26, (u, v) => at(1)(u, 1 - v), 2 * Math.PI * w, w * 1.6, true); q.name = ''
+  const q = sheet(g, m, seg(84), seg(24), (u, v) => at(1)(u, 1 - v), 2 * Math.PI * w, w * 1.6, true); q.name = ''
   // the opening, seen from above and behind
-  sheet(g, lining, 72, 8, (u, v) => { const t = turn(u), b = bk(t), p = at(0.86)(u, 0.2 + v * 0.26); p.y += w * 0.03 + b * w * 0.03; p.x *= 0.985; p.z *= 0.985; return p }, 2 * Math.PI * w, w * 0.4, true)
+  sheet(g, lining, seg(60), seg(7), (u, v) => { const t = turn(u), b = bk(t), p = at(0.86)(u, 0.2 + v * 0.26); p.y += w * 0.03 + b * w * 0.03; p.x *= 0.985; p.z *= 0.985; return p }, 2 * Math.PI * w, w * 0.4, true)
   return (q0: number) => { const p = at(1.02)(0.5 + q0 * 0.05, 0.93); return p }
 }
 
@@ -108,14 +108,14 @@ export const wear = (g: T.Object3D, B: Body, m: Man, s: Skin, dyC: string, acC: 
       const st = mat(tone(c, -0.3), { r: 0.95 }), ys = (v: number) => y0 + v * (y1 - y0); for (const q of [-1, 1]) { stitches(g, s, [q * side(0.36) * 0.93, ys(0.38)], [q * side(1) * 0.93, ys(0.93)], st, 15 * k + 3.4, 1, 9) } stitches(g, s, [-side(1) * 0.86, ys(0.93)], [side(1) * 0.86, ys(0.93)], st, 15 * k + 4.4, 1, 9)
       const end = hood(g, s, B, body, cloth(tone(c, -0.42), 'fleece'), scarfed)
       for (const q of [-1, 1]) { const p = end(q), L = 66 * k + 14, x2 = p.x * 1.16, yb = p.y - L, z = (x: number, yy: number) => Math.max(s.front(x, yy) + 7 * k + 3, 0); const e = add(g, keep('eyelet', () => ring(4.6, 1.7, 20).rotateX(Math.PI / 2)), metal('#D9DEE3'), p.x, p.y, p.z + 1); e.rotation.x = -0.35; add(g, loft([[p.x, p.y, p.z + 1], [p.x + q * 1.5, p.y - L * 0.26, Math.max(p.z + 3, z(p.x, p.y - L * 0.26))], [x2 - q * 2, p.y - L * 0.62, z(x2, p.y - L * 0.62) + 1], [x2, yb, z(x2, yb)]], 3.1, 18, 9), cr); add(g, keep('aglet', () => lathe([[0, 8], [2.6, 8], [3.8, 5], [3.8, -7], [2.8, -9], [0, -9]], 16)), metal('#D9DEE3'), x2, yb - 5, z(x2, yb - 5)) }
-      pinOn(g, s, 0.46, y(0.63), HEART(), cloth(acC, 'fleece'), 3, 14 * k + 3); break
+      if (!scarfed) pinOn(g, s, 0.46, y(0.63), HEART(), cloth(acC, 'fleece'), 3, 14 * k + 3); break
     }
     case 'puffer': {
       const n = Math.max(3, Math.round(H / (54 * k + 8))), nylon = mat(c, { r: 0.5, b: 'fleece', k: 'hard' }), bf = (t: number, yy: number) => { const q = ((yy - s.hem) / H) * n, i = Math.floor(q), v = q - i, e = Math.sin(clamp(v, 0, 1) * Math.PI) ** 0.52; return 15 * k * e + (1 - e) * 2.6 * k * noise(Math.sin(t) * 7, Math.cos(t) * 7, i * 3.1) + e * 2.4 * k * noise(Math.sin(t) * 4 + i, Math.cos(t) * 4, v * 3) + 1.5 * k * noise(Math.sin(t) * 14, Math.cos(t) * 14, v * 2 + i) * (1 - e * 0.5) }
       coat(g, s, nylon, bf, { ny: 84, nx: 150 }); band(g, s, s.hem - 9 * k, 17 * k + 3, 4, cloth(tone(c, -0.3), 'rib'), 4)
       roll(g, s, ny - nw * (scarfed ? 0.56 : 0.14), nw * 0.12, 19 * k + 5, 17 * k + 5, nylon); if (!scarfed) roll(g, s, ny + nw * 0.06, nw * 0.12, 15 * k + 4, 15 * k + 4, nylon)
       { const flat = mat(tone(c, -0.28), { r: 0.6 }), y0 = s.hem + 4 * k, y1 = s.top - 14 * k; patch(g, s, (u, v) => [(u - 0.5) * 0.105, y0 + v * (y1 - y0)], flat, 15 * k, 6 * k, 8, 40); const n = Math.round((y1 - y0) / (8.5 * k)); for (let i = 0; i < n; i++) { const e = pinOn(g, s, i % 2 ? 0.011 : -0.011, y0 + ((i + 0.5) / n) * (y1 - y0), keep('tooth', () => box(6, 2.6, 2.4, 1)), metal('#E4E9ED'), 16 * k, Math.max(0.8, 1.15 * k)); e.castShadow = false } pinOn(g, s, 0, y1 - 16 * k, keep('pull', () => lathe([[0, 9], [3.4, 8], [4.4, 3], [2.6, -2], [4.6, -12], [0, -13]], 16)), metal('#E4E9ED'), 19 * k, Math.max(0.8, k * 1.2)) }
-      patch(g, s, (u, v) => [0.34 + u * 0.24, y(0.66) + v * 22 * k], acc, 21 * k, 13 * k, 10, 6); break
+      if (!scarfed) patch(g, s, (u, v) => [0.34 + u * 0.24, y(0.66) + v * 22 * k], acc, 21 * k, 13 * k, 10, 6); break
     }
     case 'varsity': {
       const body = cloth(c, 'fleece'), rib = cloth(CREAM, 'rib'), hide = mat(CREAM, { r: 0.55 }); coat(g, s, body, foldsOf(s, B, { gather: 0.75, pull: 0.9 }), { y0: s.hem + 12 * k, neck: under(ny - nw * (scarfed ? 0.44 : 0.04), nw * 0.12) }); band(g, s, s.hem - 12 * k, 40 * k + 4, 11 * k + 2, rib, 6 * k); for (const v of [0.36, 0.6]) thread(g, s, Array.from({ length: 41 }, (_, i) => [(i / 40) * Math.PI * 2, s.hem - 12 * k + (40 * k + 4) * v] as [number, number]), 2.2 * k + 0.6, cloth(acC, 'rib'), 10.5 * k + 1.4)
@@ -166,7 +166,7 @@ export const wear = (g: T.Object3D, B: Body, m: Man, s: Skin, dyC: string, acC: 
 }
 /** A roll of cloth resting on him all round the neck: `dip` lowers it in front, `thick` is how far it stands out, `tall` how high. */
 export const roll = (g: T.Object3D, s: Skin, y0: number, dip: number, thick: number, tall: number, m: T.Material, o: { w?: number; gap?: number } = {}) => {
-  const gap = o.gap ?? 0, q = sheet(g, m, 96, 18, (u, v) => { const t = gap ? gap + u * (Math.PI * 2 - gap * 2) : u * Math.PI * 2 - Math.PI, tt = Math.atan2(Math.sin(t), Math.cos(t)), f = Math.exp(-((tt / (o.w ?? 0.9)) ** 2)), y = y0 - dip * f, a = v * Math.PI * 2, c = Math.cos(a), h = Math.sin(a), e = gap ? Math.min(1, Math.min(u, 1 - u) * 14) ** 0.5 : 1, R = s.at(t, y, thick * 0.3), q = e * thick * Math.abs(c) ** 0.8 * Math.sign(c), yy = e * tall * Math.abs(h) ** 0.9 * Math.sign(h), n = Math.hypot(R.x - s.X(y), R.z / DEPTH), k = (n + q) / n; return V(s.X(y) + (R.x - s.X(y)) * k, y + yy, R.z * k) }, 2 * Math.PI * s.R(y0), tall * 3, true)
+  const gap = o.gap ?? 0, q = sheet(g, m, seg(84), seg(16), (u, v) => { const t = gap ? gap + u * (Math.PI * 2 - gap * 2) : u * Math.PI * 2 - Math.PI, tt = Math.atan2(Math.sin(t), Math.cos(t)), f = Math.exp(-((tt / (o.w ?? 0.9)) ** 2)), y = y0 - dip * f, a = v * Math.PI * 2, c = Math.cos(a), h = Math.sin(a), e = gap ? Math.min(1, Math.min(u, 1 - u) * 14) ** 0.5 : 1, R = s.at(t, y, thick * 0.3), q = e * thick * Math.abs(c) ** 0.8 * Math.sign(c), yy = e * tall * Math.abs(h) ** 0.9 * Math.sign(h), n = Math.hypot(R.x - s.X(y), R.z / DEPTH), k = (n + q) / n; return V(s.X(y) + (R.x - s.X(y)) * k, y + yy, R.z * k) }, 2 * Math.PI * s.R(y0), tall * 3, true)
   return q
 }
 /** Knot, blade and the two points of a shirt collar. */
@@ -179,7 +179,7 @@ const under = (y0: number, dip: number, w = 0.9) => (t: number) => y0 - dip * Ma
 /** Turned-down collar with two points. */
 const lapels = (g: T.Object3D, s: Skin, B: Body, m: T.Material, r: number, scarfed: boolean) => {
   const w = B.neck.w * r * (scarfed ? 1.08 : 1), y = -B.neck.y - (scarfed ? B.neck.w * 0.34 : 2)
-  sheet(g, m, 80, 12, (u, v) => { const tt = (u - 0.5) * 2 * 3.03 + Math.PI, open = Math.max(0, 1 - Math.min(u, 1 - u) / 0.2), drop = 0.36 + 0.42 * open ** 1.6, h = y + w * (0.17 * Math.sin(Math.min(1, v * 3) * Math.PI * 0.5) - drop * Math.max(0, v - 0.18) - 0.12 * Math.cos(tt)), rr = Math.max(w * (0.93 + 0.36 * v ** 0.8), (s.R(h) + 3 + 4 * v) * (v < 0.2 ? 0.96 : 1)); return V(Math.sin(tt) * rr, h, Math.cos(tt) * rr * DEPTH) }, 2 * Math.PI * w, w * 0.7, false, true)
+  sheet(g, m, seg(72), seg(11), (u, v) => { const tt = (u - 0.5) * 2 * 3.03 + Math.PI, open = Math.max(0, 1 - Math.min(u, 1 - u) / 0.2), drop = 0.36 + 0.42 * open ** 1.6, h = y + w * (0.17 * Math.sin(Math.min(1, v * 3) * Math.PI * 0.5) - drop * Math.max(0, v - 0.18) - 0.12 * Math.cos(tt)), rr = Math.max(w * (0.93 + 0.36 * v ** 0.8), (s.R(h) + 3 + 4 * v) * (v < 0.2 ? 0.96 : 1)); return V(Math.sin(tt) * rr, h, Math.cos(tt) * rr * DEPTH) }, 2 * Math.PI * w, w * 0.7, false, true)
   void deg
 }
 /** The jumper's pattern, one stitch to a square, as a knitter would chart it. */
@@ -188,7 +188,7 @@ const fairisle = (c: string, a: string) => paint(`isle:${c}:${a}`, 12 * 16, CHAR
 
 /** Sleeve along the arm, with the creases of a bent elbow. `Q` walks from the shoulder to the hand. */
 export const sleeve = (o: T.Object3D, id: string, Q: (t: number) => P3, r: number, dyC: string, acC: string) => {
-  const t1 = id === 'jersey' ? 0.4 : 0.7, col = id === 'varsity' ? CREAM : id === 'denim' ? mix(dyC, DENIM, 0.7) : dyC, m = id === 'puffer' ? mat(col, { r: 0.5, b: 'fleece', k: 'hard' }) : id === 'varsity' ? mat(col, { r: 0.55 }) : id === 'jersey' ? mat(col, { r: 0.62, b: 'twill', k: 'hard' }) : cloth(col, id === 'sweater' ? 'knit' : id === 'hoodie' ? 'fleece' : 'twill'), c = new T.CatmullRomCurve3([-0.12, 0.12, 0.36, 0.6, 0.82, 1].map(v => V(...(v < 0 ? (() => { const a = Q(0), b = Q(0.12); return [a[0] * 2 - b[0], a[1] * 2 - b[1], a[2] * 2 - b[2]] as P3 })() : Q(v * t1))))), nx = 30, ny = 44, F = c.computeFrenetFrames(ny, false), L = c.getLength()
+  const t1 = id === 'jersey' ? 0.4 : 0.7, col = id === 'varsity' ? CREAM : id === 'denim' ? mix(dyC, DENIM, 0.7) : dyC, m = id === 'puffer' ? mat(col, { r: 0.5, b: 'fleece', k: 'hard' }) : id === 'varsity' ? mat(col, { r: 0.55 }) : id === 'jersey' ? mat(col, { r: 0.62, b: 'twill', k: 'hard' }) : cloth(col, id === 'sweater' ? 'knit' : id === 'hoodie' ? 'fleece' : 'twill'), c = new T.CatmullRomCurve3([-0.12, 0.12, 0.36, 0.6, 0.82, 1].map(v => V(...(v < 0 ? (() => { const a = Q(0), b = Q(0.12); return [a[0] * 2 - b[0], a[1] * 2 - b[1], a[2] * 2 - b[2]] as P3 })() : Q(v * t1))))), nx = seg(24), ny = seg(38), F = c.computeFrenetFrames(ny, false), L = c.getLength()
   const wide = (v: number) => (id === 'bisht' ? r * (1.15 + 0.75 * v * v) : id === 'jersey' ? r * (1.18 + 0.12 * v) : id === 'suit' || id === 'denim' ? r * (1.2 - 0.12 * v) : r * (1.24 - 0.12 * v))
   const wr = (v: number, a: number) => { if (id === 'puffer') { const q = v * 5, e = Math.sin((q - Math.floor(q)) * Math.PI) ** 0.55; return r * (0.2 * e - 0.05) + r * 0.05 * noise(a * 3, q, 1) } const soft = id === 'suit' ? 0.55 : id === 'bisht' ? 0.5 : 1; let d = 0; for (const [p, w, h, ph] of [[0.3, 0.05, 0.08, 0], [0.44, 0.042, 0.11, 1.3], [0.56, 0.045, 0.1, 2.2], [0.68, 0.04, 0.08, 3.4], [0.82, 0.045, 0.13, 0.6], [0.93, 0.04, 0.11, 2]] as const) { const q = v - p - 0.05 * Math.sin(a + ph); d += h * Math.exp(-((q / w) ** 2)) * (0.65 + 0.35 * Math.cos(a * 1 + ph * 2)) } return r * soft * d + r * 0.03 * noise(Math.cos(a) * 2, v * 7, Math.sin(a) * 2) }
   sheet(o, m, nx, ny, (u, v) => { const j = Math.round(v * ny), a = u * Math.PI * 2, p = c.getPointAt(v), q = wide(v) + wr(v, a), open = id === 'bisht' || id === 'jersey'; void open; return p.addScaledVector(F.normals[j], Math.cos(a) * q).addScaledVector(F.binormals[j], Math.sin(a) * q) }, 2 * Math.PI * r * 1.15, L, true)

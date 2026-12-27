@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type { Man } from '../../shared/scene'
-import { bodyOf } from '../art/man'
+import { bodyOf } from '../art/body'
 import type { Rig } from '../three/man3'
 import { MOON } from './look'
 import { COMMON, type Air } from './shade'

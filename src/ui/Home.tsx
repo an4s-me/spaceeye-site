@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { H, W, type Scene } from '../../shared/scene'
 import { useThree } from '../three/load'
-import { Man3, ManFlat } from './Man3'
+import { Man3 } from './Man3'
 import { tree, twinkles } from '../art/tree'
 import { item, base } from '../art/items'
 import { layers } from '../art/scene'
@@ -34,7 +34,7 @@ export const Home = ({ lang, man: sm, tree: st, go, setLang }: Props) => {
       <button className="lang" onClick={setLang} lang={lang === 'ar' ? 'en' : 'ar'}>{t('lang')}</button>
       <div className="plate"><h1>{t('title')}</h1><p>{t('sub')}</p></div>
       <button className="door man" style={{ left: px(A.x) - 560 * A.s * cam.z / 2, top: py(feet) - 740 * A.s * cam.z, width: 560 * A.s * cam.z, height: 740 * A.s * cam.z + 66 }} onClick={e => door(e, 'man')}>
-        <span className="fig" aria-hidden="true"><span className="scaled" style={{ transform: `scale(${A.s * cam.z})` }}>{L3 ? <Man3 m={me} L={L3} mod={mod!} z={A.s * cam.z} fps={40} /> : mod === null ? <ManFlat m={me} /> : null}</span></span>
+        <span className="fig" aria-hidden="true"><span className="scaled" style={{ transform: `scale(${A.s * cam.z})` }}>{L3 ? <Man3 m={me} L={L3} mod={mod!} z={A.s * cam.z} bg="shan" fps={40} /> : null}</span></span>
         <span className="board">{t('goMan')}</span>
       </button>
       <button className="door tree" style={{ left: px(B.x) - 560 * B.s * cam.z / 2, top: py(feet) - 940 * B.s * cam.z, width: 560 * B.s * cam.z, height: 940 * B.s * cam.z + 66 }} onClick={e => door(e, 'tree')}>

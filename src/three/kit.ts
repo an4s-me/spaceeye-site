@@ -50,15 +50,19 @@ export const gloss = (c: string) => mat(c, { r: 0.22 })
 export const tone = (c: string, k: number) => { const q = new T.Color(c), h = { h: 0, s: 0, l: 0 }; q.getHSL(h); return '#' + (k < 0 ? q.lerp(new T.Color('#10203a'), -k) : q.lerp(new T.Color('#ffffff'), k)).getHexString() }
 
 // ---------- shapes ----------
+/** How finely things are cut: 1 for the one in front of you, less for friends across the yard and while something is being dragged. */
+export let fine = 1
+export const detail = (v: number) => { const was = fine; fine = v; return was }
+export const seg = (n: number, lo = 6) => Math.max(Math.min(lo, n), Math.round(n * fine))
 const geos = new Map<string, T.BufferGeometry>()
-export const keep = (k: string, f: () => T.BufferGeometry) => { let g = geos.get(k); if (!g) { g = f(); geos.set(k, g) } return g }
-const ball = (n = 32) => keep('ball' + n, () => new T.SphereGeometry(1, n, Math.round(n * 0.7)))
+export const keep = (key: string, f: () => T.BufferGeometry) => { const k = fine + key; let g = geos.get(k); if (!g) { g = f(); geos.set(k, g) } return g }
+const ball = (n = 32) => keep('ball' + n, () => new T.SphereGeometry(1, seg(n, 10), seg(Math.round(n * 0.7), 7)))
 export const add = (g: T.Object3D, geo: T.BufferGeometry, m: T.Material, x = 0, y = 0, z = 0) => { const q = new T.Mesh(geo, m); q.position.set(x, y, z); q.castShadow = q.receiveShadow = true; g.add(q); return q }
 export const S = (g: T.Object3D, r: number | P3, m: T.Material, x = 0, y = 0, z = 0, n = 32) => { const q = add(g, ball(n), m, x, y, z); if (typeof r === 'number') q.scale.setScalar(r); else q.scale.set(...r); return q }
 /** Reshape a geometry point by point and give it fresh normals. */
 export const mold = (geo: T.BufferGeometry, f: (p: T.Vector3) => void) => { const a = geo.attributes.position as T.BufferAttribute, p = V(); for (let i = 0; i < a.count; i++) { p.fromBufferAttribute(a, i); f(p); a.setXYZ(i, p.x, p.y, p.z) } geo.computeVertexNormals(); return geo }
 /** Fluffy lump: wool, fur trims, pompoms. */
-export const fuzz = (g: T.Object3D, r: number | P3, c: string, x = 0, y = 0, z = 0, k = 0.09) => { const q = add(g, keep('fuzz' + k, () => smooth(mold(new T.IcosahedronGeometry(1, 12), p => p.multiplyScalar(1 + k * noise(p.x * 5, p.y * 5, p.z * 5) + k * 0.7 * noise(p.x * 11, p.y * 11, p.z * 11))))), mat(c, { r: 1, b: 'fleece', bs: 2 }), x, y, z); if (typeof r === 'number') q.scale.setScalar(r); else q.scale.set(...r); return q }
+export const fuzz = (g: T.Object3D, r: number | P3, c: string, x = 0, y = 0, z = 0, k = 0.09) => { const q = add(g, keep('fuzz' + k, () => smooth(mold(new T.IcosahedronGeometry(1, seg(12, 6)), p => p.multiplyScalar(1 + k * noise(p.x * 5, p.y * 5, p.z * 5) + k * 0.7 * noise(p.x * 11, p.y * 11, p.z * 11))))), mat(c, { r: 1, b: 'fleece', bs: 2 }), x, y, z); if (typeof r === 'number') q.scale.setScalar(r); else q.scale.set(...r); return q }
 /** Seams of a sphere or lathe share positions but not normals; average them so no line shows. */
 export const smooth = (geo: T.BufferGeometry) => {
   geo.computeVertexNormals(); const p = geo.attributes.position, n = geo.attributes.normal as T.BufferAttribute, m = new Map<string, number[]>()
@@ -67,16 +71,17 @@ export const smooth = (geo: T.BufferGeometry) => {
   return geo
 }
 /** Turned shape from a list of [radius, height]. */
-export const lathe = (pts: [number, number][], n = 48, soft = true) => { const c = soft ? new T.SplineCurve(pts.map(p => new T.Vector2(Math.max(0, p[0]), p[1]))).getPoints(pts.length * 5).map(v => new T.Vector2(Math.max(0, v.x), v.y)) : pts.map(p => new T.Vector2(...p)); return smooth(new T.LatheGeometry(c, n, 0)) }
-export const ring = (r: number, t: number, n = 48, arc = Math.PI * 2) => new T.TorusGeometry(r, t, 14, n, arc).rotateX(Math.PI / 2)
+export const lathe = (pts: [number, number][], n = 48, soft = true) => { const c = soft ? new T.SplineCurve(pts.map(p => new T.Vector2(Math.max(0, p[0]), p[1]))).getPoints(pts.length * seg(4, 2)).map(v => new T.Vector2(Math.max(0, v.x), v.y)) : pts.map(p => new T.Vector2(...p)); return smooth(new T.LatheGeometry(c, seg(n, 12), 0)) }
+export const ring = (r: number, t: number, n = 48, arc = Math.PI * 2) => new T.TorusGeometry(r, t, seg(11, 6), seg(n, 12), arc).rotateX(Math.PI / 2)
 /** A tube whose thickness changes along the way, with round ends. */
-export const loft = (pts: P3[], rad: number[] | number, seg = 20, side = 10, flat = 1) => {
-  const c = new T.CatmullRomCurve3(pts.map(p => V(...p))), F = c.computeFrenetFrames(seg, false), pos: number[] = [], uv: number[] = [], idx: number[] = [], R = (t: number) => { if (typeof rad === 'number') return rad; const q = t * (rad.length - 1), i = Math.min(rad.length - 2, Math.floor(q)); return rad[i] + (rad[i + 1] - rad[i]) * (q - i) }
+export const loft = (pts: P3[], rad: number[] | number, along = 20, round = 10, flat = 1) => {
+  const steps = seg(along, 6), side = seg(round, 6)
+  const c = new T.CatmullRomCurve3(pts.map(p => V(...p))), F = c.computeFrenetFrames(steps, false), pos: number[] = [], uv: number[] = [], idx: number[] = [], R = (t: number) => { if (typeof rad === 'number') return rad; const q = t * (rad.length - 1), i = Math.min(rad.length - 2, Math.floor(q)); return rad[i] + (rad[i + 1] - rad[i]) * (q - i) }
   const rows: [T.Vector3, T.Vector3, T.Vector3, number, number][] = []
-  const cap = 4, len = c.getLength()
+  const cap = seg(4, 2), len = c.getLength()
   for (let i = cap; i > 0; i--) { const a = (i / cap) * Math.PI / 2; rows.push([c.getPointAt(0).addScaledVector(F.tangents[0], -Math.sin(a) * R(0)), F.normals[0], F.binormals[0], Math.cos(a) * R(0), 0]) }
-  for (let i = 0; i <= seg; i++) rows.push([c.getPointAt(i / seg), F.normals[i], F.binormals[i], R(i / seg), i / seg])
-  for (let i = 1; i <= cap; i++) { const a = (i / cap) * Math.PI / 2; rows.push([c.getPointAt(1).addScaledVector(F.tangents[seg], Math.sin(a) * R(1)), F.normals[seg], F.binormals[seg], Math.cos(a) * R(1), 1]) }
+  for (let i = 0; i <= steps; i++) rows.push([c.getPointAt(i / steps), F.normals[i], F.binormals[i], R(i / steps), i / steps])
+  for (let i = 1; i <= cap; i++) { const a = (i / cap) * Math.PI / 2; rows.push([c.getPointAt(1).addScaledVector(F.tangents[steps], Math.sin(a) * R(1)), F.normals[steps], F.binormals[steps], Math.cos(a) * R(1), 1]) }
   rows.forEach(([p, n, b, r, t], i) => { for (let j = 0; j <= side; j++) { const a = (j / side) * Math.PI * 2, x = Math.cos(a) * r, y = Math.sin(a) * r * flat; pos.push(p.x + n.x * x + b.x * y, p.y + n.y * x + b.y * y, p.z + n.z * x + b.z * y); uv.push((t * len) / 60, j / side); if (i && j) { const q = i * (side + 1) + j; idx.push(q, q - 1, q - side - 1, q - 1, q - side - 2, q - side - 1) } } })
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); return smooth(g)
 }
@@ -84,8 +89,8 @@ export const starShape = (r: number, k = 0.5, n = 5) => { const s = new T.Shape(
 export const heartShape = (r: number) => { const s = new T.Shape(); s.moveTo(0, -r); s.bezierCurveTo(-r * 0.5, -r * 0.55, -r * 1.12, -r * 0.1, -r, r * 0.38); s.bezierCurveTo(-r * 0.85, r * 0.95, -r * 0.2, r * 0.98, 0, r * 0.42); s.bezierCurveTo(r * 0.2, r * 0.98, r * 0.85, r * 0.95, r, r * 0.38); s.bezierCurveTo(r * 1.12, -r * 0.1, r * 0.5, -r * 0.55, 0, -r); return s }
 export const poly = (p: [number, number][]) => { const s = new T.Shape(); p.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y))); return s }
 /** Puffy cut-out: badges, hearts, stars. */
-export const puff = (s: T.Shape, d = 6, b = 3) => { const g = new T.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelThickness: b, bevelSize: b * 0.8, bevelSegments: 4, curveSegments: 14 }); g.translate(0, 0, -d / 2); return g }
-export const box = (w: number, h: number, d: number, r = 6) => { const s = new T.Shape(), x = w / 2 - r, y = h / 2 - r; s.absarc(x, y, r, 0, Math.PI / 2, false); s.absarc(-x, y, r, Math.PI / 2, Math.PI, false); s.absarc(-x, -y, r, Math.PI, Math.PI * 1.5, false); s.absarc(x, -y, r, Math.PI * 1.5, Math.PI * 2, false); const g = new T.ExtrudeGeometry(s, { depth: Math.max(0.1, d - r), bevelEnabled: true, bevelThickness: r / 2, bevelSize: 0.01, bevelSegments: 3, curveSegments: 6 }); g.translate(0, 0, -(d - r) / 2); return g }
+export const puff = (s: T.Shape, d = 6, b = 3) => { const g = new T.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelThickness: b, bevelSize: b * 0.8, bevelSegments: seg(3, 2), curveSegments: seg(12, 5) }); g.translate(0, 0, -d / 2); return g }
+export const box = (w: number, h: number, d: number, r = 6) => { const s = new T.Shape(), x = w / 2 - r, y = h / 2 - r; s.absarc(x, y, r, 0, Math.PI / 2, false); s.absarc(-x, y, r, Math.PI / 2, Math.PI, false); s.absarc(-x, -y, r, Math.PI, Math.PI * 1.5, false); s.absarc(x, -y, r, Math.PI * 1.5, Math.PI * 2, false); const g = new T.ExtrudeGeometry(s, { depth: Math.max(0.1, d - r), bevelEnabled: true, bevelThickness: r / 2, bevelSize: 0.01, bevelSegments: seg(3, 2), curveSegments: seg(6, 3) }); g.translate(0, 0, -(d - r) / 2); return g }
 
 /** Measures how far one step of the piece's own map goes, and rescales it so the weave is the same size everywhere on him. */
 const weaveTo = (g: T.BufferGeometry) => {

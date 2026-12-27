@@ -1,15 +1,14 @@
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { H, SAFE, W, type Item, type Scene } from '../../shared/scene'
 import type { Adj } from '../../shared/ids'
 import type { Nudge } from '../../shared/scene'
-import { manBox, partFrame } from '../art/man'
+import { manBox } from '../art/body'
 import { useThree } from '../three/load'
 import { ballRing, FACE, pull, putAt } from '../three/move'
-import { Man3, ManFlat } from './Man3'
+import { Man3 } from './Man3'
 import { edge, SHAPE, tree, twinkles } from '../art/tree'
 import { base } from '../art/items'
 import { crewRect, itemBody, layers, nameAt, onTree, plateW, see, slotPts, treeAt } from '../art/scene'
-import { depthOf } from '../art/spin'
 import type { Pal } from '../art/scene'
 import { asset } from '../export'
 import { drawText, layout, loadFonts, type Placed } from '../text'
@@ -52,10 +51,10 @@ const Orn = memo(({ i, sel, name, tag, onDown, onKey, still }: { i: Item; sel: b
 })
 
 /** A friend's snowman, live. Drawn once per change of outfit, then only moved. */
-const Friend = memo(({ p, hue, away, n, dim, z }: { p: Pal; hue: string; away: string; n: number; dim?: boolean; z: number }) => {
-  const mod = useThree(), L3 = useMemo(() => (mod ? new mod.Living() : null), [mod]); useEffect(() => () => L3?.free(), [L3])
+const Friend = memo(({ p, hue, away, n, dim, z, bg }: { p: Pal; hue: string; away: string; n: number; dim?: boolean; z: number; bg: string }) => {
+  const mod = useThree(), L3 = useMemo(() => (mod ? new mod.Living(undefined, 0.6) : null), [mod]); useEffect(() => () => L3?.free(), [L3])
   const L = useMemo(() => layers({ mode: 'man', man: p.man, items: p.pins } as Scene), [p.man, p.pins]), orn = (i: Item) => <Orn key={i.id} still i={i} sel={false} name="" onDown={() => undefined} onKey={() => undefined} />
-  return <div className={'pal' + (p.online ? '' : ' off') + (dim ? ' dim' : '')} data-pal={p.id} data-worn={[p.man.hat, p.man.outfit, p.man.scarf, p.man.off.length].join()}>{L.manBack.map(orn)}{L3 ? <Man3 m={p.man} L={L3} mod={mod!} z={z} fps={24} label={p.name} /> : mod === null ? <ManFlat m={p.man} label={p.name} /> : null}{L.manFront.map(orn)}<NameTag p={p} hue={hue} n={n} z={z} note={p.online ? '' : away} /></div>
+  return <div className={'pal' + (p.online ? '' : ' off') + (dim ? ' dim' : '')} data-pal={p.id} data-worn={[p.man.hat, p.man.outfit, p.man.scarf, p.man.off.length].join()}>{L.manBack.map(orn)}{L3 ? <Man3 m={p.man} L={L3} mod={mod!} z={z} bg={bg} fps={24} label={p.name} /> : null}{L.manFront.map(orn)}<NameTag p={p} hue={hue} n={n} z={z} note={p.online ? '' : away} /></div>
 })
 /** The card in the snow at someone's feet. Its words stay readable however far the camera is, and never leave the card. */
 const NameTag = ({ p, hue, n, note, z, me }: { p: Pal; hue: string; n: number; note?: string; z: number; me?: boolean }) => { const [x, y] = nameAt(p.man), f = Math.min(44, Math.max(29, 12.5 / z)); return <span className={'nametag' + (me ? ' me' : '') + (note ? ' away' : '')} style={{ transform: `translate(${x}px,${y}px) translate(-50%,-50%)`, fontSize: f, maxWidth: plateW(n), ['--hue' as string]: hue }}><b dir="auto">{p.name}</b>{note ? <small>{note}</small> : null}</span> }
@@ -105,7 +104,7 @@ export const Stage = (p: Props) => {
   const toScene = useCallback((x: number, y: number): [number, number] => { const b = box.current!.getBoundingClientRect(); return [(x - b.left - C.current.tx) / C.current.z, (y - b.top - C.current.ty) / C.current.z] }, [])
   if (p.api) p.api.current = { toScene, inside: (x, y) => { const b = box.current?.getBoundingClientRect(); return !!b && x > b.left && x < b.right && y > b.top && y < b.bottom - 6 } }
 
-  const hasMan = scene.mode !== 'tree', hasTree = scene.mode !== 'man', manKey = hasMan ? JSON.stringify({ ...scene.man, x: 0, y: 0, s: 1 }) : '', treeKey = hasTree ? JSON.stringify({ ...scene.tree, x: 0, y: 0, s: 1 }) : ''
+  const hasMan = scene.mode !== 'tree', hasTree = scene.mode !== 'man', treeKey = hasTree ? JSON.stringify({ ...scene.tree, x: 0, y: 0, s: 1 }) : ''
   const mod = useThree(), L3 = useMemo(() => (mod && hasMan ? new mod.Living(() => bump(n => n + 1)) : null), [mod, hasMan]), [, bump] = useState(0), Fig = useRef(L3); Fig.current = L3; useEffect(() => () => L3?.free(), [L3])
   if (L3) L3.set(scene.man)
   const treeArt = useMemo(() => (hasTree ? tree(scene.tree) : ''), [treeKey])
@@ -119,7 +118,7 @@ export const Stage = (p: Props) => {
   const cur0 = sel ? scene.items.find(i => i.id === sel) : undefined, cur1 = cur0 ? see(cur0, scene) : undefined, cur = cur1 && cur1.z >= 0 ? cur1 : undefined
   const part = hasMan && !cur ? p.part ?? null : null, ball = hasMan && !cur && !part && p.ball !== null && p.ball !== undefined ? p.ball : null
   /** Ring round the piece in hand, in scene pixels. Dashed and faint when it is round the back. */
-  const ringOf = (sc: Scene, k: Adj): { x: number; y: number; r: number; z: number } | null => { const m = sc.man; if (mod === null) { const f = partFrame(m, k, W, H); return { ...f, z: 1 } } const q = Fig.current?.rig && mod ? mod.pieceAt(Fig.current.rig, k, m.a) : null; return q && { x: m.x * W + q.x * m.s, y: m.y * H + q.y * m.s, r: Math.max(20 * m.s, q.r * m.s), z: q.z } }
+  const ringOf = (sc: Scene, k: Adj): { x: number; y: number; r: number; z: number } | null => { const m = sc.man, q = Fig.current?.rig && mod ? mod.pieceAt(Fig.current.rig, k, m.a) : null; return q && { x: m.x * W + q.x * m.s, y: m.y * H + q.y * m.s, r: Math.max(20 * m.s, q.r * m.s), z: q.z } }
   const bf = ball === null ? null : ballRing(scene.man, ball), pf = part ? ringOf(scene, part) : bf ? { x: scene.man.x * W + bf.x * scene.man.s, y: scene.man.y * H + bf.y * scene.man.s, r: bf.r * scene.man.s * 0.94, z: 1 } : null
   const local = (sc: Scene, x: number, y: number): [number, number] => [(x - sc.man.x * W) / sc.man.s, (y - sc.man.y * H) / sc.man.s]
 
@@ -235,13 +234,13 @@ export const Stage = (p: Props) => {
         {L.treeBack.map(orn(true))}
         {hasTree ? <div className="subject" role="img" aria-label={p.nameOf('classic')} style={{ transform: `translate(${scene.tree.x * W}px,${scene.tree.y * H}px) scale(${scene.tree.s})` }}><Raw html={treeArt} cls="squish" key={squishT} /><Raw html={sparkle} /></div> : null}
         {L.treeFront.map(orn(false))}
-        {p.crew?.pals.filter(q => q.id !== p.crew!.me && q.man.y <= scene.man.y).map(q => <Friend key={q.id} p={q} z={cam.z} n={crewN} hue={p.crew!.hue(q.id)} away={p.crew!.away} />)}
+        {p.crew?.pals.filter(q => q.id !== p.crew!.me && q.man.y <= scene.man.y).map(q => <Friend key={q.id} p={q} z={cam.z} bg={scene.bg} n={crewN} hue={p.crew!.hue(q.id)} away={p.crew!.away} />)}
         {L.manBack.map(orn(true))}
         {p.crew ? <svg className="txt mering" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true"><ellipse cx={scene.man.x * W} cy={scene.man.y * H - 6} rx={250 * scene.man.s} ry={62 * scene.man.s} style={{ stroke: p.crew.hue(p.crew.me), fill: p.crew.hue(p.crew.me) }} /></svg> : null}
-        {!hasMan ? null : L3 ? <Man3 m={scene.man} L={L3} mod={mod!} z={cam.z} label={p.subjectLabel} /> : mod === null ? <ManFlat m={scene.man} label={p.subjectLabel} /> : null}
+        {L3 ? <Man3 m={scene.man} L={L3} mod={mod!} z={cam.z} bg={scene.bg} label={p.subjectLabel} /> : null}
         {L.manFront.map(orn(false))}
         {p.crew ? p.crew.pals.filter(q => q.id === p.crew!.me).map(q => <NameTag key={q.id} me p={q} n={crewN} z={cam.z} hue={p.crew!.hue(q.id)} />) : null}
-        {p.crew?.pals.filter(q => q.id !== p.crew!.me && q.man.y > scene.man.y).map(q => <Friend key={q.id} p={q} z={cam.z} n={crewN} dim={mine} hue={p.crew!.hue(q.id)} away={p.crew!.away} />)}
+        {p.crew?.pals.filter(q => q.id !== p.crew!.me && q.man.y > scene.man.y).map(q => <Friend key={q.id} p={q} z={cam.z} bg={scene.bg} n={crewN} dim={mine} hue={p.crew!.hue(q.id)} away={p.crew!.away} />)}
         {p.showSlots && drag ? <svg className="txt" viewBox={`0 0 ${W} ${H}`} width={W} height={H}>{slotPts(scene.tree).map(([x, y], i) => <circle key={i} className="slot" cx={x * W} cy={y * H} r="13" />)}</svg> : null}
         {L.free.map(orn(false))}
         {block && r.frame ? <div className={focus === 'text' && p.onText ? 'grab' : ''}><TextLayer lines={block.lines} z={cam.z} /></div> : null}
