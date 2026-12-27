@@ -97,18 +97,20 @@ const hood = (g: T.Object3D, S0: Skin, B: Body, m: T.Material, lining: T.Materia
   return (q0: number) => { const p = at(1.02)(0.5 + q0 * 0.05, 0.93); return p }
 }
 
+/** Something already hangs on his chest, so the little badge stays off. */
+export const chested = (m: Man) => m.outfit === 'hoodie' && ['chain', 'medal', 'bag', 'apron'].includes(m.extra) && !m.off.includes('extra')
 export const wear = (g: T.Object3D, B: Body, m: Man, s: Skin, dyC: string, acC: string, scarfed: boolean) => {
-  const id = m.outfit; if (id === 'none') return
+  const id = m.outfit, busy = chested(m); if (id === 'none') return
   const k = s.k, c = id === 'denim' ? mix(dyC, DENIM, 0.7) : id === 'overalls' ? mix(dyC, DENIM, 0.55) : dyC, nw = B.neck.w, ny = -B.neck.y, cr = mat(CREAM, { r: 0.7 }), acc = mat(acC, { r: 0.55 }), gold = metal(), H = s.top - s.hem, y = (v: number) => s.hem + v * H, at = (v: number) => s.R(y(v))
   switch (id) {
     case 'hoodie': {
-      const body = cloth(c, 'fleece'), rib = cloth(tone(c, -0.08), 'rib'), f = foldsOf(s, B, { gather: 1, pull: 1 }); coat(g, s, body, f, { y0: s.hem + 12 * k }); band(g, s, s.hem - 12 * k, 40 * k + 4, 11 * k + 2, rib, 6 * k)
+      const body = cloth(c, 'fleece'), rib = cloth(tone(c, -0.08), 'rib'), f = foldsOf(s, B, { gather: 1, pull: 1 }); coat(g, s, body, f, { y0: s.hem + 12 * k, neck: scarfed ? under(ny - nw * 0.3, nw * 0.06) : under(ny - nw * 0.1, nw * 0.3, 1.2) }); band(g, s, s.hem - 12 * k, 40 * k + 4, 11 * k + 2, rib, 6 * k)
       // kangaroo pocket with slanted openings
       const w = 0.56, y0 = s.hem + 36 * k, y1 = y0 + Math.min(88 * k, H * 0.32), side = (v: number) => w * (v < 0.34 ? 1 : 1 - 0.36 * ((v - 0.34) / 0.66)); patch(g, s, (u, v) => [(u - 0.5) * 2 * side(v), y0 + v * (y1 - y0)], body, 13 * k + 3, 4, 26, 18, 4 * k)
-      const st = mat(tone(c, -0.3), { r: 0.95 }), ys = (v: number) => y0 + v * (y1 - y0); for (const q of [-1, 1]) { stitches(g, s, [q * side(0.36) * 0.93, ys(0.38)], [q * side(1) * 0.93, ys(0.93)], st, 15 * k + 3.4, 1, 9) } stitches(g, s, [-side(1) * 0.86, ys(0.93)], [side(1) * 0.86, ys(0.93)], st, 15 * k + 4.4, 1, 9)
+      const st = mat(tone(c, -0.3), { r: 0.95 }), ys = (v: number) => y0 + v * (y1 - y0); for (const q of [-1, 1]) { stitches(g, s, [q * side(0.36) * 0.93, ys(0.38)], [q * side(1) * 0.93, ys(0.93)], st, 11.5 * k + 2.6, 1, 9) } stitches(g, s, [-side(1) * 0.86, ys(0.93)], [side(1) * 0.86, ys(0.93)], st, 12.5 * k + 3, 1, 9)
       const end = hood(g, s, B, body, cloth(tone(c, -0.42), 'fleece'), scarfed)
       for (const q of [-1, 1]) { const p = end(q), L = 66 * k + 14, x2 = p.x * 1.16, yb = p.y - L, z = (x: number, yy: number) => Math.max(s.front(x, yy) + 7 * k + 3, 0); const e = add(g, keep('eyelet', () => ring(4.6, 1.7, 20).rotateX(Math.PI / 2)), metal('#D9DEE3'), p.x, p.y, p.z + 1); e.rotation.x = -0.35; add(g, loft([[p.x, p.y, p.z + 1], [p.x + q * 1.5, p.y - L * 0.26, Math.max(p.z + 3, z(p.x, p.y - L * 0.26))], [x2 - q * 2, p.y - L * 0.62, z(x2, p.y - L * 0.62) + 1], [x2, yb, z(x2, yb)]], 3.1, 18, 9), cr); add(g, keep('aglet', () => lathe([[0, 8], [2.6, 8], [3.8, 5], [3.8, -7], [2.8, -9], [0, -9]], 16)), metal('#D9DEE3'), x2, yb - 5, z(x2, yb - 5)) }
-      if (!scarfed) pinOn(g, s, 0.46, y(0.63), HEART(), cloth(acC, 'fleece'), 3, 14 * k + 3); break
+      if (!scarfed && !busy && y(0.63) < ny - nw * 0.6) pinOn(g, s, 0.46, y(0.63), HEART(), cloth(acC, 'fleece'), 3, 14 * k + 3); break
     }
     case 'puffer': {
       const n = Math.max(3, Math.round(H / (54 * k + 8))), nylon = mat(c, { r: 0.5, b: 'fleece', k: 'hard' }), bf = (t: number, yy: number) => { const q = ((yy - s.hem) / H) * n, i = Math.floor(q), v = q - i, e = Math.sin(clamp(v, 0, 1) * Math.PI) ** 0.52; return 15 * k * e + (1 - e) * 2.6 * k * noise(Math.sin(t) * 7, Math.cos(t) * 7, i * 3.1) + e * 2.4 * k * noise(Math.sin(t) * 4 + i, Math.cos(t) * 4, v * 3) + 1.5 * k * noise(Math.sin(t) * 14, Math.cos(t) * 14, v * 2 + i) * (1 - e * 0.5) }

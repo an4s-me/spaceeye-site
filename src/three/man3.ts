@@ -3,9 +3,9 @@ import type { Man, Nudge } from '../../shared/scene'
 import { DYES, type Dye } from '../../shared/ids'
 import { bodyOf, elbow, handsOf, HEADP, type Body, type Hand } from '../art/body'
 import { HOLD_AT } from '../art/items'
-import { add, box, cloth, deg, fuse, fuzz, gloss, heartShape, keep, lathe, loft, mat, mold, noise, paint, puff, ring, S, seg, smooth, starShape, tone, V, type P3 } from './kit'
+import { add, box, cloth, deg, fine, fuse, fuzz, gloss, heartShape, keep, lathe, loft, mat, mold, noise, paint, puff, ring, S, seg, smooth, starShape, tone, V, type P3 } from './kit'
 import { itemTexture } from './pics'
-import { metal, necktie, patch, roll, skinOf, sleeve, strap, wear, type Skin } from './clothes'
+import { chested, metal, necktie, patch, roll, skinOf, sleeve, strap, wear, type Skin } from './clothes'
 
 /**
  * The snowman as a real solid: matte snow balls, coal, a carrot, and clothes cut to fit whatever pile the player builds.
@@ -22,7 +22,7 @@ const DEPTH = 0.97
 const rolled = new Map<string, T.BufferGeometry>()
 /** A hand-rolled ball: a little lumpy, darker where another ball sits on it. */
 const snowball = (g: T.Object3D, [x, y, rx, ry]: Ball, seed: number, near: Ball[]) => {
-  const memo = JSON.stringify([x, y, rx, ry, seed, near]), had = rolled.get(memo); if (had) { const m = add(g, had, snow(), x, -y, 0); m.scale.set(rx, ry, rx * DEPTH); return m }
+  const memo = JSON.stringify([fine, x, y, rx, ry, seed, near]), had = rolled.get(memo); if (had) { const m = add(g, had, snow(), x, -y, 0); m.scale.set(rx, ry, rx * DEPTH); return m }
   const geo = smooth(mold(new T.SphereGeometry(1, seg(56), seg(40)), p => p.multiplyScalar(1 + 0.012 * noise(p.x * 2.2 + seed, p.y * 2.2, p.z * 2.2) + 0.005 * noise(p.x * 6, p.y * 6 + seed, p.z * 6)))), P = geo.attributes.position, col = new Float32Array(P.count * 3)
   for (let i = 0; i < P.count; i++) {
     const wx = x + P.getX(i) * rx, wy = -y + P.getY(i) * ry, wz = P.getZ(i) * rx * DEPTH; let ao = 1
@@ -342,7 +342,7 @@ const NAMES: Partial<Record<PartK, string[]>> = { eyes: ['!p:eyeL', '!p:eyeR'], 
 const sign = (m: Man): Record<string, string> => {
   const A = (...k: (keyof Man['adj'])[]) => k.map(q => [m.adj[q], m.off.includes(q)]), j = (...v: unknown[]) => JSON.stringify(v)
   return {
-    base: j(m.body, m.balls, m.tall, m.hd, m.w, m.h, m.snowC, m.outfit, m.outfitC, m.outfit === 'none' ? '' : m.accent, m.outfit !== 'none' && m.scarf !== 'none' && m.scarf !== 'tie'), eyes: j(m.eyes, m.eyeC, A('eyes', 'eyeL', 'eyeR')), mouth: j(m.mouth, A('mouth')), nose: j(m.nose, m.noseC, A('nose')), cheeks: j(m.cheeks, A('cheeks')), glasses: j(m.glasses, m.accent, A('glasses')),
+    base: j(m.body, m.balls, m.tall, m.hd, m.w, m.h, m.snowC, m.outfit, chested(m), m.outfitC, m.outfit === 'none' ? '' : m.accent, m.outfit !== 'none' && m.scarf !== 'none' && m.scarf !== 'tie'), eyes: j(m.eyes, m.eyeC, A('eyes', 'eyeL', 'eyeR')), mouth: j(m.mouth, A('mouth')), nose: j(m.nose, m.noseC, A('nose')), cheeks: j(m.cheeks, A('cheeks')), glasses: j(m.glasses, m.accent, A('glasses')),
     hat: j(m.hat, m.hatC, m.accent, A('hat')), ears: j(m.ears, m.accent, m.hat === 'none' || m.hat === 'bow', A('ears')), scarf: j(m.scarf, m.scarfC, m.accent, A('scarf')), buttons: j(m.buttons, m.accent, m.extra, A('buttons')), extra: j(m.extra, m.accent, A('extra')), feet: j(m.feet, m.accent, m.outfitC, A('feet')), arms: j(m.arms, m.hands, m.hold, m.scarfC, A('armL', 'armR', 'hold'))
   }
 }

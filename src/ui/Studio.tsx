@@ -16,19 +16,23 @@ import { Crop } from './Crop'
 import { hop, Layers } from './Layers'
 import { Sizer } from './Sizer'
 import { Spin, type SpinApi } from './Spin'
-import { Dyes, HeadArt, Ico, ItemArt, ManArt, PartArt, Sheet, TreeArt } from './bits'
+import { Dyes, GroupIco, HeadArt, Ico, ItemArt, ManArt, PartArt, Sheet, TreeArt } from './bits'
+import { Pull, type Tall } from './Pull'
 import { Stage, type StageApi } from './Stage'
 import { puff } from './Snow'
 
 type Tab = string
-export const MAN_TABS: Tab[] = ['mood', 'body', 'outfit', 'pins', 'hat', 'eyes', 'mouth', 'nose', 'glasses', 'scarf', 'arms', 'hold', 'feet', 'extra', 'props', 'bg', 'text']
-export const TREE_TABS: Tab[] = ['mood', 'shape', 'orn', 'garland', 'lights', 'topper', 'stand', 'tprops', 'bg', 'text']
-/** In a room the wardrobe sits beside a view of everyone; the backdrop and greeting belong to the host. */
-const ROOM_MAN: Tab[] = [...MAN_TABS.filter(k => !['mood', 'props', 'bg', 'text'].includes(k))], ROOM_TREE_TABS: Tab[] = [...TREE_TABS.filter(k => !['mood', 'bg', 'text'].includes(k))]
+/** Six sections that always fit side by side; what each one holds sits in a second, short row. */
+type Group = { id: string; tabs: Tab[] }
+const MAN_BAR: Group[] = [{ id: 'mood', tabs: ['mood'] }, { id: 'form', tabs: ['body', 'arms'] }, { id: 'face', tabs: ['eyes', 'mouth', 'nose', 'cheeks'] }, { id: 'wear', tabs: ['hat', 'outfit', 'scarf', 'glasses', 'feet', 'extra'] }, { id: 'deco', tabs: ['pins', 'hold', 'props'] }, { id: 'card', tabs: ['bg', 'text'] }]
+const TREE_BAR: Group[] = [{ id: 'mood', tabs: ['mood'] }, { id: 'fir', tabs: ['shape', 'stand'] }, { id: 'hang', tabs: ['orn', 'garland', 'topper'] }, { id: 'glow', tabs: ['lights'] }, { id: 'under', tabs: ['tprops'] }, { id: 'card', tabs: ['bg', 'text'] }]
+/** In a room the backdrop, the greeting and whole designs belong to the host, so those sections stay out of the wardrobe. */
+const HOSTS = ['mood', 'props', 'bg', 'text']
+const barOf = (half: 'man' | 'tree', shared: boolean): Group[] => { const l = half === 'man' ? MAN_BAR : TREE_BAR; return shared ? l.map(g => ({ ...g, tabs: g.tabs.filter(t => !HOSTS.includes(t)) })).filter(g => g.tabs.length) : l }
 const PART: Record<string, readonly string[]> = { body: I.BODIES, eyes: I.EYES, mouth: I.MOUTHS, nose: I.NOSES, hat: I.HATS, scarf: I.SCARVES, glasses: I.GLASSES, arms: I.ARMS, buttons: I.BUTTONS, extra: I.EXTRAS, ears: I.EARS, outfit: I.OUTFITS, feet: I.FEET, cheeks: I.CHEEKS, hands: I.HANDS, shape: I.TREES, garland: I.GARLANDS, lights: I.LIGHTS, topper: I.TOPPERS, stand: I.STANDS }
 /** The piece each drawer works on, and the drawer each piece belongs to. */
-const HAND: Record<Tab, I.Adj> = { eyes: 'eyes', mouth: 'mouth', nose: 'nose', hat: 'hat', glasses: 'glasses', hold: 'hold', scarf: 'scarf', feet: 'feet', extra: 'extra' }
-const HOME: Record<I.Adj, Tab> = { eyes: 'eyes', eyeL: 'eyes', eyeR: 'eyes', mouth: 'mouth', nose: 'nose', cheeks: 'body', glasses: 'glasses', hat: 'hat', ears: 'hat', scarf: 'scarf', armL: 'arms', armR: 'arms', hold: 'hold', buttons: 'extra', extra: 'extra', feet: 'feet' }
+const HAND: Record<Tab, I.Adj> = { eyes: 'eyes', mouth: 'mouth', nose: 'nose', hat: 'hat', glasses: 'glasses', hold: 'hold', scarf: 'scarf', feet: 'feet', extra: 'extra', cheeks: 'cheeks' }
+const HOME: Record<I.Adj, Tab> = { eyes: 'eyes', eyeL: 'eyes', eyeR: 'eyes', mouth: 'mouth', nose: 'nose', cheeks: 'cheeks', glasses: 'glasses', hat: 'hat', ears: 'hat', scarf: 'scarf', armL: 'arms', armR: 'arms', hold: 'hold', buttons: 'extra', extra: 'extra', feet: 'feet' }
 const PROPS_MAN = [...I.PROPS, 'skateboard', 'boba', 'disco', 'polaroid', 'butterfly', 'football', 'balloon', 'coffee', 'laptop', 'camera', 'flowers', 'oud', 'broom', 'cane', 'jingles', 'star', 'flake', 'holly', 'heart', 'candle'] as string[]
 const PROPS_TREE = [...I.PROPS, 'skateboard', 'oud', 'football', 'drum', 'horse', 'laptop', 'flowers', 'balloon', 'coffee', 'istikan'] as string[]
 const GROUND = new Set<string>(I.PROPS)
@@ -38,7 +42,7 @@ type Props = {
   bring?: () => void; tagOf?: (id: string) => string | undefined; onPointer?: (x: number, y: number) => void; children?: ReactNode; shared?: boolean; /** where a shared tree is looked at from: private to this viewer */ onTurn?: (a: number) => void; crew?: Parameters<typeof Stage>[0]['crew']; crewPanel?: ReactNode; /** the row of members under the bar */ strip2?: ReactNode; /** bump to bring everyone back into view */ gather?: number
 }
 export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tagOf, onPointer, children, shared, onTurn, crew, crewPanel, strip2, gather }: Props) => {
-  const [half, setHalf] = useState<'man' | 'tree'>(mode === 'tree' ? 'tree' : 'man'), tabs = shared ? (half === 'man' ? ROOM_MAN : ROOM_TREE_TABS) : half === 'man' ? MAN_TABS : TREE_TABS
+  const [half, setHalf] = useState<'man' | 'tree'>(mode === 'tree' ? 'tree' : 'man'), bar = barOf(half, !!shared), tabs = bar.flatMap(g => g.tabs)
   const t = T(lang), n = useCallback((k: string) => nm(lang, k), [lang])
   // Turning is shown live and stored once, when the wheel comes to rest. In a room everyone walks round the shared tree on their own.
   const [spin, setSpin] = useState<{ w: 'man' | 'tree'; a: number } | null>(null), [own, setOwn] = useState(0), who = mode === 'both' ? half : mode === 'tree' ? 'tree' : 'man', solo2 = !!shared, wheel = useRef<SpinApi | null>(null)
@@ -52,17 +56,19 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
   const [tab, setTab] = useState<Tab>(startTab ?? tabs[0]), [sel, setSel] = useState<string | null>(null), [ask, setAsk] = useState<'reset' | 'quiz' | null>(null), [ans, setAns] = useState<string[]>([])
   const api = useRef<StageApi | null>(null), ghost = useRef<HTMLDivElement>(null), [gk, setGk] = useState<string | null>(null), strip = useRef<HTMLDivElement>(null), grid = useRef<HTMLDivElement>(null)
   const S = useRef(ctl); S.current = ctl
-  const [lay, setLay] = useState(false), [near, setNear] = useState(false), [fold, setFold] = useState(false), [shelf, setShelf] = useState(''), file = useRef<HTMLInputElement>(null), [pic, setPic] = useState<{ im: HTMLImageElement; alpha: boolean; swap: string | null } | null>(null), swap = useRef<string | null>(null)
+  const [lay, setLay] = useState(false), [near, setNear] = useState(false), [tall, setTall] = useState<Tall>('mid'), drawer = useRef<HTMLElement>(null), lastTab = useRef<Record<string, Tab>>({}), [shelf, setShelf] = useState(''), file = useRef<HTMLInputElement>(null), [pic, setPic] = useState<{ im: HTMLImageElement; alpha: boolean; swap: string | null } | null>(null), swap = useRef<string | null>(null)
   const cur0 = scene.items.find(i => i.id === sel), cur = cur0 ? see(cur0, scene) : undefined
   /** Positions come from the picture as it looks now; what is stored is the spot on the tree or the snowman. */
   const put = (id: string, p: Partial<Item>, final: boolean) => { const i = S.current.scene.items.find(q => q.id === id); if (!i) return; if (p.x === undefined && p.y === undefined) return S.current.move(id, p, final); const now = see(i, Live.current); S.current.move(id, { ...p, ...pin(Live.current, p.x ?? now.x, p.y ?? now.y, GROUND.has(i.k) || !!i.u) }, final) }
-  const face = (h: 'man' | 'tree', k?: Tab) => { setHalf(h); setSel(null); const list = shared ? (h === 'man' ? ROOM_MAN : ROOM_TREE_TABS) : h === 'man' ? MAN_TABS : TREE_TABS; if (k) setTab(k); else if (!list.includes(tab)) setTab(h === 'man' ? 'outfit' : 'orn') }
+  const face = (h: 'man' | 'tree', k?: Tab) => { setHalf(h); setSel(null); const list = barOf(h, !!shared).flatMap(g => g.tabs); if (k) setTab(k); else if (!list.includes(tab)) setTab(h === 'man' ? 'outfit' : 'orn') }
   // Whatever is in hand: each drawer starts with its own piece, and touching any piece on him picks that one up
   const [grab, setGrab] = useState<{ tab: Tab; k: I.Adj | `ball${number}` } | null>(null), worn = (k: I.Adj) => { const m = scene.man; return k === 'hold' ? m.hold !== 'none' : k === 'glasses' ? m.glasses !== 'none' : k === 'hat' ? m.hat !== 'none' : k === 'ears' ? m.ears !== 'none' : k === 'scarf' ? m.scarf !== 'none' : k === 'feet' ? m.feet !== 'none' : k === 'extra' ? m.extra !== 'none' : k === 'cheeks' ? m.cheeks !== 'none' : k === 'buttons' ? m.buttons !== 'none' && m.outfit === 'none' : true }
   const held = half !== 'man' ? null : grab?.tab === tab ? grab.k : (HAND[tab] ?? null), ball = held?.startsWith('ball') ? Math.min(+held.slice(4), ballsOf(scene.man).length - 1) : null, part = held && ball === null && worn(held as I.Adj) ? (held as I.Adj) : null
   useEffect(() => { if (sel && !cur) setSel(null) }, [sel, cur])
-  const all = !!shared && tab === 'crew', look = (v: 'crew' | 'man' | 'tree') => { setLay(false); setGrab(null); setSel(null); setFold(false); if (v === 'crew') setTab('crew'); else { setHalf(v); setTab(v === 'man' ? 'outfit' : 'orn') } }
+  const open = () => setTall(h => (h === 'fold' ? 'mid' : h)), all = !!shared && tab === 'crew', look = (v: 'crew' | 'man' | 'tree') => { setLay(false); setGrab(null); setSel(null); open(); if (v === 'crew') setTab('crew'); else { setHalf(v); setTab(v === 'man' ? 'outfit' : 'orn') } }
   const go = (k: Tab, e?: React.MouseEvent) => { if (!(tabs.includes(k) || mode === 'both')) return; setTab(k); if (e) puff(e.clientX, (e.currentTarget as HTMLElement).getBoundingClientRect().top - 8, 8) }
+  const group = bar.find(g => g.tabs.includes(tab)), pickTab = (k: Tab, e?: React.MouseEvent) => { setSel(null); setGrab(null); open(); setLay(false); go(k, e) }
+  if (group) lastTab.current[half + group.id] = tab
   useEffect(() => { strip.current?.querySelector<HTMLElement>('[aria-selected=true]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); if (grid.current) grid.current.scrollLeft = 0; grid.current?.querySelector<HTMLElement>('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' }) }, [tab])
 
   useEffect(() => { if (gather) { setSel(null); setTab('crew') } }, [gather])
@@ -178,8 +184,7 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
         <div className="pile" role="group" aria-label={t('balls')}><button aria-pressed={top} aria-label={t('headBall')} onClick={() => setGrab(null)} style={{ width: 24 + 30 * B.hd, height: 24 + 28 * B.hd }}><i /></button>{B.balls.map((_, q) => q).reverse().map(q => <button key={q} aria-pressed={ball === q} aria-label={`${t('ballN')} ${q + 1}`} onClick={() => take(`ball${q}`)} style={{ width: 20 + 44 * B.balls[q], height: 18 + 36 * B.balls[q] * B.tall[q] }} />)}</div>
         <div className="rngs">{top ? rng('headBall', B.hd, 0.6, 1.6, v => shape(b => ({ ...b, hd: v }), 'hd')) : <>{rng('wide', B.balls[i], 0.35, 1.5, v => shape(b => { b.balls[i] = v; return b }, 'bw' + i))}{rng('high', B.tall[i], 0.6, 1.5, v => shape(b => { b.tall[i] = v; return b }, 'bt' + i))}</>}
           <div className="tint"><span>{t('snowCol')}</span><Dyes v={scene.man.snowC} on={c => patchMan({ snowC: c })} label={t('snowCol')} name={n} own={t('natural')} /></div></div>
-        <div className="rowt"><b>{t('readyBuild')}</b><div>{PART.body.map(id => <Tile l={lang} key={id} id={id} on={!scene.man.balls.length && scene.man.body === id} act={() => patchMan({ body: id, balls: [], tall: [], hd: 1, w: 1, h: 1 })}><PartArt part="body" id={id} m={scene.man} /></Tile>)}</div></div>
-        <div className="rowt"><b>{t('t_cheeks')}</b><div>{parts('cheeks')}</div></div></>
+        <div className="rowt"><b>{t('readyBuild')}</b><div>{PART.body.map(id => <Tile l={lang} key={id} id={id} on={!scene.man.balls.length && scene.man.body === id} act={() => patchMan({ body: id, balls: [], tall: [], hd: 1, w: 1, h: 1 })}><PartArt part="body" id={id} m={scene.man} /></Tile>)}</div></div></>
       break
     }
     case 'outfit': head = dye('outfitC'); body = parts('outfit'); break
@@ -191,7 +196,7 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
     case 'hold': body = I.HOLDABLE.map(id => <Tile l={lang} key={id} id={id} on={scene.man.hold === id} act={() => patchMan({ hold: id })}>{id === 'none' ? <None /> : <ItemArt k={id} />}</Tile>); break
     case 'extra': head = dye('accent'); body = <>{parts('extra')}<hr />{parts('buttons').slice(1)}</>; break
     case 'eyes': case 'nose': { const k = tab === 'eyes' ? 'eyeC' : 'noseC'; head = <Dyes v={scene.man[k]} on={c => patchMan({ [k]: c })} label={t('color')} name={n} own={t('natural')} />; body = parts(tab); break }
-    case 'mouth': case 'topper': body = parts(tab); break
+    case 'mouth': case 'cheeks': case 'topper': body = parts(tab); break
     case 'shape': head = <><Step t={t} label={t('snowOn')} a="less" b="more" dn={() => patchTree({ snow: Math.max(0, scene.tree.snow - 1) })} up={() => patchTree({ snow: Math.min(3, scene.tree.snow + 1) })} v={dots(scene.tree.snow, 3)} /><Step t={t} label={t('dense')} a="less" b="more" dn={() => patchTree({ density: Math.max(0, scene.tree.density - 1) })} up={() => patchTree({ density: Math.min(2, scene.tree.density + 1) })} v={dots(scene.tree.density + 1, 3)} /></>; body = parts('shape'); break
     case 'garland': case 'stand': head = dye('garC'); body = parts(tab); break
     case 'lights': body = parts('lights'); break
@@ -232,12 +237,12 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
     : shared ? null : half === 'man' ? { k: t('sideMan'), v: scene.man.s, lo: 0.4, hi: 1.35, set: v => patchMan({ s: v }, 'sz') } : { k: t('sideTree'), v: scene.tree.s, lo: 0.4, hi: 1.12, set: v => patchTree({ s: v }, 'tz') }
   // One steady camera: the whole figure, the whole tree, or both. It only moves in close when asked to.
   const wholeOf = shared ? (half === 'man' ? 'me' : 'orn') : mode === 'both' ? 'both' : mode === 'tree' ? (tab === 'tprops' ? 'tprops' : 'orn') : tab === 'props' ? 'props' : 'me'
-  const framed = tab === 'text' || tab === 'bg', focus = framed ? tab : all ? 'crew' : near ? (cur ? (cur.m ? 'pins' : cur.t ? 'orn' : mode === 'both' ? 'both' : 'props') : tab) : wholeOf
-  const pad = all ? { t: 8, r: 6, b: 26, l: 6 } : { t: mode === 'both' && !shared ? 60 : 8, r: 12, b: innerHeight < 640 ? 58 : 70, l: 12 }
+  const framed = tab === 'text' || tab === 'bg', full = tall === 'full' && !lay, focus = framed ? tab : all ? 'crew' : near || (full && innerHeight < 760 && !!HAND[tab]) ? (cur ? (cur.m ? 'pins' : cur.t ? 'orn' : mode === 'both' ? 'both' : 'props') : tab) : wholeOf
+  const pad = all || full ? { t: 8, r: 6, b: 26, l: 6 } : { t: mode === 'both' && !shared ? (innerHeight < 700 ? 44 : 58) : 8, r: 12, b: innerHeight < 700 ? 52 : 70, l: 12 }
   const size0 = useRef(1), Size = useRef(size); Size.current = size
   const endSize = () => { if (cur) ctl.move(cur.id, { s: S.current.scene.items.find(i => i.id === cur.id)?.s ?? cur.s }, true) }
   return (
-    <main className={'studio ' + mode + (shared ? ' shared' : '') + (fold && !lay ? ' folded' : '')} data-tab={tab}>
+    <main className={'studio ' + mode + (shared ? ' shared' : '')} data-tab={tab} data-tall={lay && tall === 'fold' ? 'mid' : tall}>
       <header className="bar">{top}{all ? strip2 : null}</header>
       <section className="view">
         <Stage scene={scene} focus={focus} pad={pad} sel={tab === 'text' || tab === 'bg' ? null : sel} setSel={setSel} api={api} ledge={18}
@@ -245,26 +250,28 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
           onSubject={mode !== 'tree' && !shared ? (x, y) => patchMan({ x, y }, 'pos') : undefined} onTreeMove={mode !== 'man' && !shared ? (x, y) => patchTree({ x, y }, 'tpos') : undefined} onText={tabs.includes('text') ? (x, y) => patchText({ x, y }, 'txt') : undefined}
           onPart={p => { setGrab(null); if (mode === 'both') face('man', p); else go(p) }} onSide={mode === 'both' ? h => { if (h !== half) face(h) } : undefined} part={part} onGrab={take} ball={ball} onBall={(i, k, st) => { if (st) ballSize.current = freeBuild(S.current.scene.man); else shape(b => { b.balls[i] = Math.min(1.5, Math.max(0.35, (ballSize.current.balls[i] ?? 1) * k)); return b }, 'bs' + i) }} onAdj={(k, v) => setAdj(k, v)} onSize={(k, st) => { const z = Size.current; if (!z) return; if (st) size0.current = z.v; else z.set(Math.min(z.hi, Math.max(z.lo, size0.current * k))) }}
           onKeyItem={onKeyItem} nameOf={n} tagOf={tagOf} onPointer={onPointer} showSlots={mode !== 'man' && !!cur && !GROUND.has(cur.k)} subjectLabel={t('sideMan')}>{children}</Stage>
-        {framed || all ? null : <Spin a={who === 'man' ? manA : treeA} on={turn} label={`${t('spin')}: ${t(who === 'man' ? 'sideMan' : 'sideTree')}`} left={t('spinL')} right={t('spinR')} hint={t('spinHint')} api={wheel} />}
-        {size && !all ? <Sizer label={`${t('size')}: ${size.k}`} v={size.v} lo={size.lo} hi={size.hi} on={size.set} end={endSize} /> : null}
+        {framed || all || full ? null : <Spin a={who === 'man' ? manA : treeA} on={turn} label={`${t('spin')}: ${t(who === 'man' ? 'sideMan' : 'sideTree')}`} left={t('spinL')} right={t('spinR')} hint={t('spinHint')} api={wheel} />}
+        {size && !all && !full ? <Sizer label={`${t('size')}: ${size.k}`} v={size.v} lo={size.lo} hi={size.hi} on={size.set} end={endSize} /> : null}
         {mode === 'both' && !shared ? <div className="sides" role="group"><button aria-pressed={half === 'man'} aria-label={t('sideMan')} title={t('sideMan')} onClick={() => face('man')}><ItemArt k="minisnow" /></button><button aria-pressed={half === 'tree'} aria-label={t('sideTree')} title={t('sideTree')} onClick={() => face('tree')}><ItemArt k="pinelet" /></button></div> : null}
-        {all ? null : <div className="float">{framed ? null : <button className="rb" data-a="near" aria-pressed={near} aria-label={t(near ? 'whole' : 'closer')} title={t(near ? 'whole' : 'closer')} onClick={() => setNear(!near)}><Ico n={near ? 'whole' : 'zoom'} /></button>}<button className="rb" data-a="layers" aria-pressed={lay} aria-label={t('layers')} title={t('layers')} onClick={() => { setFold(false); setLay(!lay) }}><Ico n="layers" /></button><button className="rb" data-a="undo" aria-label={t('undo')} title={t('undo')} disabled={!ctl.canUndo} onClick={ctl.undo}><Ico n="undo" /></button>{ctl.redo ? <button className="rb" data-a="redo" aria-label={t('redo')} title={t('redo')} disabled={!ctl.canRedo} onClick={ctl.redo}><Ico n="redo" /></button> : null}</div>}
+        {all ? null : <>{full ? null : <div className="float">{framed ? null : <button className="rb" data-a="near" aria-pressed={near} aria-label={t(near ? 'whole' : 'closer')} title={t(near ? 'whole' : 'closer')} onClick={() => setNear(!near)}><Ico n={near ? 'whole' : 'zoom'} /></button>}<button className="rb" data-a="layers" aria-pressed={lay} aria-label={t('layers')} title={t('layers')} onClick={() => setLay(!lay)}><Ico n="layers" /></button></div>}
+          <div className="steps" role="group" aria-label={t('undo')}><button data-a="undo" aria-label={t('undo')} title={t('undo')} disabled={!ctl.canUndo} onClick={ctl.undo}><Ico n="undo" /></button>{ctl.redo ? <button data-a="redo" aria-label={t('redo')} title={t('redo')} disabled={!ctl.canRedo} onClick={ctl.redo}><Ico n="redo" /></button> : null}</div>
+          <Pull el={drawer} v={tall} set={v => { setLay(false); setTall(v) }} open={t('unfold')} fold={t('fold')} /></>}
         {side}
       </section>
-      <section className="drawer">
+      <section className="drawer" ref={drawer}>
         {shared ? <div className="looks" role="group" aria-label={t('looks')}>{([['crew', 'lookAll', 'crowd'], ['man', 'lookMe', ''], ['tree', 'lookTree', '']] as const).map(([k, l, i]) => <button key={k} data-look={k} aria-pressed={k === 'crew' ? all : !all && half === k} onClick={() => look(k)}>{i ? <Ico n={i} /> : <ItemArt k={k === 'man' ? 'minisnow' : 'pinelet'} />}<b>{t(l)}</b></button>)}</div> : null}
         {all ? crewPanel : <>
-        <button className="fold" aria-expanded={!fold} aria-label={t(fold ? 'unfold' : 'fold')} title={t(fold ? 'unfold' : 'fold')} onClick={() => { setLay(false); setFold(!fold) }}><Ico n={fold ? 'chup' : 'chdown'} /></button>
-        <div className="tabs" role="tablist" ref={strip} onKeyDown={e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const i = tabs.indexOf(tab) + (lang === 'ar' ? -d : d); const k = tabs[(i + tabs.length) % tabs.length]; setTab(k); setTimeout(() => strip.current?.querySelector<HTMLElement>('[aria-selected=true]')?.focus()) }}>
-          {tabs.map(k => <button key={k} role="tab" id={'tab-' + k} aria-controls="panel" aria-selected={tab === k} tabIndex={tab === k ? 0 : -1} data-t={k} onClick={e => { setSel(null); setGrab(null); setFold(false); setLay(false); go(k, e) }}><span className="ti"><TabArt k={k} half={half} scene={scene} /></span><b>{t((k === 'mood' ? 't_mood' : `t_${k}`) as Key)}</b></button>)}
-        </div>
+        {group && group.tabs.length > 1 ? <div className="subs"><div className="tabs" role="tablist" aria-label={t(`b_${group.id}` as Key)} ref={strip} onKeyDown={e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const l = group.tabs, k = l[(l.indexOf(tab) + (lang === 'ar' ? -d : d) + l.length) % l.length]; pickTab(k); setTimeout(() => strip.current?.querySelector<HTMLElement>('[aria-selected=true]')?.focus()) }}>
+          {group.tabs.map(k => <button key={k} role="tab" id={'tab-' + k} aria-controls="panel" aria-selected={tab === k} tabIndex={tab === k ? 0 : -1} data-t={k} onClick={e => pickTab(k, e)}>{t(`t_${k}` as Key)}</button>)}
+        </div></div> : null}
         {lay ? <Layers scene={scene} sel={sel} piece={part} pieces={pieces} t={t} name={n} text={[scene.text.greet, scene.text.name, scene.text.cap].filter(Boolean).join(' ')} onText={() => { setLay(false); setTab('text') }} close={() => setLay(false)}
           pick={i => { if (mode === 'both' || shared) setHalf(i.t ? 'tree' : i.m ? 'man' : half); setGrab(null); setSel(sel === i.id ? null : i.id); if (i.z < 0.2 && i.a !== undefined) setTimeout(() => wheel.current?.to(wrapDeg(-i.a!)), 0) }} pickPiece={k => take(k as I.Adj)} set={(id, p) => ctl.move(id, p, true)} order={(id, d) => ctl.order(id, d)}
           togglePiece={k => patchMan({ off: scene.man.off.includes(k) ? scene.man.off.filter(q => q !== k) : [...scene.man.off, k] })} depth={(k, d) => { const a = scene.man.adj[k as I.Adj] ?? [0, 0, 1, 0, 0]; setAdj(k as I.Adj, [a[0], a[1], a[2], a[3], Math.max(-12, Math.min(60, a[4] + d))]) }} /> : null}
-        <div id="panel" role="tabpanel" aria-labelledby={'tab-' + tab} className={'panel ' + flow}>
+        <div id="panel" role={group && group.tabs.length > 1 ? 'tabpanel' : 'group'} aria-labelledby={group && group.tabs.length > 1 ? 'tab-' + tab : 'grp-' + group?.id} className={'panel ' + flow}>
           {head ? <div className="head">{head}</div> : null}
           <div className="opts" ref={grid}>{body}</div>
-        </div></>}
+        </div>
+        <nav className="groups" aria-label={t('sections')}>{bar.map(g => <button key={g.id} id={'grp-' + g.id} data-grp={g.id} aria-pressed={g === group} onClick={e => pickTab(g === group ? tab : g.tabs.includes(lastTab.current[half + g.id]) ? lastTab.current[half + g.id] : g.tabs[0], e)}><GroupIco n={g.id} /><b>{t(`b_${g.id}` as Key)}</b></button>)}</nav></>}
       </section>
       <input ref={file} type="file" accept="image/*" hidden data-photo onChange={e => gotPic(e.target.files?.[0])} />
       {pic ? <Crop pic={pic.im} alpha={pic.alpha} t={t} onDone={hangPic} onClose={() => setPic(null)} /> : null}
@@ -283,20 +290,6 @@ const None = () => <span className="nothing" aria-hidden="true"><svg viewBox="0 
 const Step = ({ t, label, dn, up, a, b, v }: { t: (k: Key) => string; label: string; dn: () => void; up: () => void; a: Key; b: Key; v: ReactNode }) => <div className="step" role="group" aria-label={label}><span>{label}</span><button className="rb" aria-label={`${label}: ${t(a)}`} onClick={dn}><Ico n="minus" /></button><i>{v}</i><button className="rb" aria-label={`${label}: ${t(b)}`} onClick={up}><Ico n="plus" /></button></div>
 const moodCache = new Map<string, Scene>()
 const MOOD_ART = (mode: Mode, id: string, make: () => Scene) => { const k = mode + id; let s = moodCache.get(k); if (!s) { s = make(); moodCache.set(k, s) } return s }
-
-const TabArt = ({ k, half, scene }: { k: string; half: 'man' | 'tree'; scene: Scene }) => {
-  if (k === 'mood') return half === 'man' ? <HeadArt m={{ ...scene.man, hat: 'party', glasses: 'none', scarf: 'none' }} /> : <ItemArt k="jingles" />
-  if (k === 'bg') return <img className="art photo" src={asset('bg/shan-t.webp')} alt="" />
-  if (k === 'text') return <span className="aa">أبc</span>
-  if (k === 'hold') return <ItemArt k="istikan" />
-  if (k === 'props') return <ItemArt k="sled" />
-  if (k === 'tprops') return <ItemArt k="gift" />
-  if (k === 'orn') return <ItemArt k="ballzig" />
-  if (k === 'crew') return <ItemArt k="duo" />
-  if (k === 'pins') return <ItemArt k="heart" />
-  const d: Record<string, string> = { body: 'round', eyes: 'spark', mouth: 'grin', nose: 'carrot', hat: 'beanie', scarf: 'stripe', glasses: 'round', arms: 'wave', buttons: 'color', extra: 'chain', outfit: 'hoodie', feet: 'sneaker', shape: 'classic', garland: 'ribbon', lights: 'party', topper: 'star', stand: 'bucket' }
-  return half === 'man' ? <PartArt part={k} id={d[k]} m={{ ...scene.man, hatC: 'cran', scarfC: 'cran', accent: 'navy' }} /> : <TreeArt part={k} id={d[k]} c="cran" />
-}
 
 type WP = { scene: Scene; patchText: (p: Partial<Scene['text']>, key?: string) => void; t: (k: Key) => string; n: (k: string) => string; lang: Lang }
 const Words = ({ scene, patchText, t, n, lang }: WP) => {

@@ -16,16 +16,17 @@ import { Snow, puff } from './Snow'
 
 export type Rect = { x: number; y: number; w: number; h: number }
 export type Cam = { z: number; tx: number; ty: number }
-/** Fit a scene rect in the viewport without ever exposing the edge of the painted backdrop. */
 /** Screen pixels kept free for the controls that float over the picture. */
 export type Pad = { t: number; r: number; b: number; l: number }
 const NOPAD: Pad = { t: 0, r: 0, b: 0, l: 0 }
+/** Fit a scene rect in the viewport without ever exposing the edge of the painted backdrop. It is painted from -260 to 1340; very wide or very low views borrow its mirror image on either side. */
 export const fit = (r: Rect, vw: number, vh: number, frame = false, p: Pad = NOPAD): Cam => {
   const iw = Math.max(80, vw - p.l - p.r), ih = Math.max(80, vh - p.t - p.b)
   let z = Math.min(iw / r.w, ih / r.h)
-  if (!frame) z = Math.max(z, vw / 1600, vh / H)
+  if (!frame) z = Math.max(z, vw / 4760, vh / H)
+  const more = z < vw / 1600 ? 1590 : 0
   let tx = p.l + iw / 2 - (r.x + r.w / 2) * z, ty = p.t + ih / 2 - (r.y + r.h / 2) * z
-  if (!frame) { tx = Math.min(260 * z, Math.max(vw - 1340 * z, tx)); ty = Math.min(0, Math.max(vh - H * z, ty)) }
+  if (!frame) { tx = Math.min((260 + more) * z, Math.max(vw - (1340 + more) * z, tx)); ty = Math.min(0, Math.max(vh - H * z, ty)) }
   return { z, tx, ty }
 }
 /** The words are painted by the very function that prints them on the PNG, so preview and card cannot drift apart. */
@@ -225,11 +226,13 @@ export const Stage = (p: Props) => {
     const rtl = document.documentElement.dir === 'rtl', [vw, vh] = vp, bad = (a: number) => { const X = (x + Math.cos(a) * r) * cam.z + cam.tx, Y = (y + Math.sin(a) * r) * cam.z + cam.ty, side = rtl ? vw - X : X, other = rtl ? X : vw - X; return Math.max(0, 26 - X, X - vw + 26, 26 - Y, Y - vh + 30) * 3 + (side < 80 && Y > vh - 250 ? 60 : 0) + (other < 50 && Y > vh * 0.3 ? 40 : 0) + (Y > vh - 88 && Math.abs(X - vw / 2) < 128 ? 80 : 0) }
     const a = [45, -45, 135, -135, 0, -90, 180, 90].map(d => ((d + (turn * 180) / Math.PI) * Math.PI) / 180), best = a.reduce((m, q) => (bad(q) < bad(m) - 0.5 ? q : m), a[0]); hold.current = best - turn; return best
   }
+  // The ring says what is in hand, then steps back so the face stays clear; any touch brings it round again
+  const [rest, setRest] = useState(false), nap = useRef(0), wake = useCallback(() => { setRest(false); clearTimeout(nap.current); nap.current = window.setTimeout(() => setRest(true), 2600) }, []); useEffect(() => { wake(); return () => clearTimeout(nap.current) }, [part, ball, wake])
   const ga = cur ? corner(cur.x * W, cur.y * H, gs, (cur.r * Math.PI) / 180) : 0, pa = pf ? corner(pf.x, pf.y, pd, 0) : 0
   return (
-    <div className={'stage' + (r.frame ? ' framed' : '')} ref={box} onPointerDown={bgDown} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
+    <div className={'stage' + (r.frame ? ' framed' : '')} ref={box} onPointerDownCapture={wake} onPointerMoveCapture={wake} onPointerDown={bgDown} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
       <div className="clip"><div className={'world' + (busy ? ' busy' : '')} style={{ width: W, height: H, transform: `translate(${cam.tx}px,${cam.ty}px) scale(${cam.z})` }}>
-        <img className="bg" key={scene.bg} src={asset(`bg/${scene.bg}.webp`)} alt="" draggable={false} />
+        <img className="bg" key={scene.bg} src={asset(`bg/${scene.bg}.webp`)} alt="" draggable={false} />{!r.frame && vp[0] / cam.z > 1601 ? ['l', 'r'].map(k => <img key={scene.bg + k} className={'bg ' + k} src={asset(`bg/${scene.bg}.webp`)} alt="" draggable={false} />) : null}
         {L.behind.map(orn(false))}
         {L.treeBack.map(orn(true))}
         {hasTree ? <div className="subject" role="img" aria-label={p.nameOf('classic')} style={{ transform: `translate(${scene.tree.x * W}px,${scene.tree.y * H}px) scale(${scene.tree.s})` }}><Raw html={treeArt} cls="squish" key={squishT} /><Raw html={sparkle} /></div> : null}
@@ -248,7 +251,7 @@ export const Stage = (p: Props) => {
         {r.frame ? <div className="mask" /> : null}
         {focus === 'text' ? <div className="safe" style={{ top: SAFE.top, bottom: SAFE.bottom }} /> : null}
         {cur && !r.frame ? <button className="grip" aria-hidden="true" tabIndex={-1} onPointerDown={grip} style={{ transform: `translate(${cur.x * W + Math.cos(ga) * gs}px,${cur.y * H + Math.sin(ga) * gs}px) scale(${1 / cam.z})` }}><svg viewBox="0 0 24 24" className="ico"><path d="M19 12a7 7 0 1 1-2.200-5.100M19.500 4v4.500H15" /></svg></button> : null}
-        {pf && !r.frame && p.onAdj ? <><svg className="txt" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true"><circle className={'ring' + (pf.z < 0 ? ' behind' : '')} cx={pf.x} cy={pf.y} r={pg} strokeWidth={2.4 / cam.z} strokeDasharray={`${7 / cam.z} ${7 / cam.z}`} /></svg><button className="grip" aria-hidden="true" tabIndex={-1} onPointerDown={partGrip} style={{ transform: `translate(${pf.x + Math.cos(pa) * pd}px,${pf.y + Math.sin(pa) * pd}px) scale(${1 / cam.z})` }}><svg viewBox="0 0 24 24" className="ico"><path d="M19 12a7 7 0 1 1-2.200-5.100M19.500 4v4.500H15" /></svg></button></> : null}
+        {pf && !r.frame && p.onAdj ? <><svg className="txt" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true"><circle className={'ring' + (pf.z < 0 ? ' behind' : '') + (rest && !busy ? ' rest' : '')} cx={pf.x} cy={pf.y} r={pg} strokeWidth={2.4 / cam.z} strokeDasharray={`${7 / cam.z} ${7 / cam.z}`} /></svg><button className={'grip' + (rest && !busy ? ' rest' : '')} aria-hidden="true" tabIndex={-1} onPointerDown={partGrip} style={{ transform: `translate(${pf.x + Math.cos(pa) * pd}px,${pf.y + Math.sin(pa) * pd}px) scale(${1 / cam.z})` }}><svg viewBox="0 0 24 24" className="ico"><path d="M19 12a7 7 0 1 1-2.200-5.100M19.500 4v4.500H15" /></svg></button></> : null}
         {p.children}
       </div></div>
       <Snow amount={scene.bg === 'room' ? 'none' : (scene.snow as 'light')} ledge={p.ledge ?? 0} />

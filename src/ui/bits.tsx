@@ -7,6 +7,7 @@ import { headView, partView, Shot } from './pics3'
 import { DEFAULT_MAN, DEFAULT_TREE, type Man } from '../../shared/scene'
 
 const P: Record<string, string> = {
+  grab: 'M4 9.500h16M4 14.500h16',
   add: 'M9.500 11a3.300 3.300 0 1 0 0-.01M3.500 19.500q.5-5 6-5t6 5M18.500 7.500v7M15 11h7', chat: 'M5 19.500l1.200-3.600A8 8 0 1 1 9 18.300zM9 10.500q1 3.500 5 4.500l1-1.300',
   zoom: 'M10.500 4a6.500 6.500 0 1 0 .01 0M15.500 15.500L21 21M10.500 7.500v6M7.500 10.500h6', chleft: 'M15 6l-6 6 6 6', chright: 'M9 6l6 6-6 6', chup: 'M6 15l6-6 6 6', chdown: 'M6 9l6 6 6-6', crowd: 'M8 6a3 3 0 1 0 .01 0M16.500 7a2.500 2.500 0 1 0 .01 0M2.500 19q.5-6 5.500-6t5.500 6M15 13.500q5.500-1 6.500 5', camera: 'M4 7.500h3.500l1.500-2.500h6l1.500 2.500H20V19H4zM12 9.500a3.500 3.500 0 1 0 .01 0', crown: 'M4 18h16M4 8l4 4 4-6 4 6 4-4-1.500 7h-13z', gear: 'M12 8.500a3.500 3.500 0 1 0 .01 0M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100',
   sound: 'M4 9.500v5h4l5 4v-13l-5 4zM16 9q2 3 0 6M18.500 6.500q4 5.500 0 11', mute: 'M4 9.500v5h4l5 4v-13l-5 4zM16.500 9.500l5 5M21.500 9.500l-5 5', map: 'M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14', snowball: 'M12 4a8 8 0 1 0 .01 0M9 9.500l.01 0M14.500 11l.01 0M10 14.500l.01 0',
@@ -18,6 +19,21 @@ const P: Record<string, string> = {
 }
 export const Ico = ({ n }: { n: string }) => <svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d={P[n]} /></svg>
 
+/** The sections of the decorating bar: a soft fill under one pine line, so they stay clear at thumb size. */
+const G: Record<string, ReactNode> = {
+  mood: <><path fill="#F6CA70" d="M20.500 3.500l2.500 5.300 5.800.7-4.300 4 1.200 5.800-5.200-2.900-5.200 2.900 1.200-5.800-4.300-4 5.800-.7Z" /><path d="M13.500 18.500L4.500 27.500M8 7.500v4M6 9.500h4M25.500 23v4M23.500 25h4" /></>,
+  form: <><circle fill="#DCEDF5" cx="16" cy="21" r="8.300" /><circle fill="#fff" cx="16" cy="9.300" r="5.800" /><path d="M7.700 19L3.500 15.500M24.300 19l4.200-3.500M16 18.200v.1M16 22.700v.1" /></>,
+  face: <><circle fill="#fff" cx="16" cy="16" r="12.200" /><path fill="#F07F2E" stroke="#B4541A" strokeWidth="1.400" d="M15.500 14.600q7.500.6 9.500 3.400-4.500 1.400-9.500.400Z" /><path strokeWidth="3.200" d="M11 12.200v.1M18.800 10.800v.1" /><path d="M10.500 19.800q3.800 4.700 9 2.400" /></>,
+  wear: <><path fill="#EFA09B" d="M11.200 5.200L5.400 8.300 3 16l4.800 1.900V27h16.400v-9.100L29 16l-2.400-7.700-5.800-3.100q-4.800 5.200-9.600 0Z" /><path d="M11.800 20.500h8.400v6.300M11.800 20.500v6.300" strokeWidth="1.700" /></>,
+  deco: <><circle fill="#E4686A" cx="16" cy="19" r="9.800" /><path fill="#F6CA70" d="M13.200 5.800h5.600v3.600h-5.600Z" /><path d="M6.800 17.500l4.200 3 5-3.600 5 3.600 4.200-3M16 5.800V3.200" /></>,
+  card: <><rect fill="#FFF2D8" x="7.500" y="2.800" width="17" height="26.400" rx="4" /><path d="M12 8h8M13.800 11.500h4.400" /><path fill="#DCEDF5" d="M7.500 24.500q4.500-3.500 8.500-1.500t8.500-1.700v3.900a4 4 0 0 1-4 4h-9a4 4 0 0 1-4-4Z" /><circle fill="#fff" cx="16" cy="19" r="2.900" /></>,
+  fir: <><path fill="#A9D3B5" d="M16 3l5.800 8h-2.500l5.200 7h-2.900l5 6.500H5.400l5-6.500H7.500l5.200-7h-2.500Z" /><path d="M16 24.500v4.300M12.500 28.800h7" /></>,
+  glow: <><path d="M2.500 6.500q6.500 8 13.500 6.500T29.500 6.500" /><path fill="#F6CA70" d="M7 12.300q3 4.700.3 7.700-3.800-.6-3-7.700Z" /><path fill="#E4686A" d="M14.300 14.500h3.400q2.400 6.300-1.700 8.700-4.100-2.400-1.700-8.700Z" /><path fill="#7CC4E6" d="M25 12.300q-3 4.700-.3 7.700 3.800-.6 3-7.700Z" /></>,
+  under: <><rect fill="#E4686A" x="5" y="13.500" width="22" height="14.700" rx="2.500" /><path fill="#F6CA70" d="M13.200 9.500h5.600v18.700h-5.600Z" /><path d="M3.800 9.500h24.400v4.300H3.800Z" fill="#EFA09B" /><path d="M16 9.300q-7.500 0-6.500-4T16 9.300q0-8 6.500-4T16 9.300Z" fill="#F6CA70" /></>
+}
+G.hang = G.deco
+export const GroupIco = ({ n }: { n: string }) => <svg className="gico" viewBox="0 0 32 32" aria-hidden="true">{G[n]}</svg>
+
 /** Art thumbnails are cached data-URI images, so scrolling a drawer never repaints vector art. */
 const cache = new Map<string, string>()
 const uri = (key: string, make: () => [string, string]) => {
@@ -27,16 +43,16 @@ const uri = (key: string, make: () => [string, string]) => {
 }
 const Img = ({ src, cls = '' }: { src: string; cls?: string }) => <img src={src} alt="" draggable={false} className={'art ' + cls} />
 export const ItemArt = memo(({ k, c }: { k: string; c?: string }) => <Img src={uri(`i:${k}:${c ?? ''}`, () => [k === 'duo' ? `<g transform="translate(24 -6) scale(.98)">${item('pinelet')}</g><g transform="translate(-24 14) scale(.86)">${item('minisnow')}</g>` : item(k, 1, c ?? defaultDye(k)), k === 'broom' || k === 'balloon' ? '-110 -112 220 224' : k === 'oud' ? '-86 -110 200 200' : '-74 -78 148 152'])} />)
-export const PartArt = ({ part, id, m }: { part: string; id: string; m: Man }) => { const v = partView(part, id, m); return <Shot k={v.k} m={v.m} q={v.q} z={part === 'body' || part === 'outfit' || part === 'arms' ? 0.2 : 0.3} /> }
-export const TreeArt = memo(({ part, id, c }: { part: string; id: string; c: string }) => <Img src={uri(`t:${part}:${id}:${c}`, () => {
+export const PartArt = ({ part, id, m }: { part: string; id: string; m: Man }) => { const v = partView(part, id, m); return <Shot k={v.k} m={v.m} q={v.q} px={90} fill={part !== 'body' && part !== 'arms'} /> }
+export const TreeArt = memo(({ part, id, c }: { part: string; id: string; c: string }) => <Img cls={part === 'shape' || part === 'topper' ? '' : 'fill'} src={uri(`t:${part}:${id}:${c}`, () => {
   const bare = { ...DEFAULT_TREE, lights: 'none', garland: 'none', topper: 'none', garC: c, snow: 1, density: 0 }
   if (part === 'topper') return [topper(id), '-88 -100 176 150']
-  if (part === 'stand') return [tree({ ...bare, stand: id, shape: 'slim' }), '-220 -230 440 280']
+  if (part === 'stand') return [tree({ ...bare, stand: id, shape: 'slim' }), '-200 -316 400 364']
   if (part === 'shape') return [tree({ ...bare, shape: id, snow: 2 }), '-430 -980 860 1010']
-  return [tree({ ...bare, [part]: id, shape: 'plump' }), '-230 -520 460 360']
+  return [tree({ ...bare, [part]: id, shape: 'plump' }), '-190 -520 380 340']
 })} />)
-export const ManArt = ({ m }: { m: Man }) => <Shot k={'m:' + JSON.stringify({ ...m, x: 0, y: 0, s: 1 })} m={m} q={null} z={0.3} />
-export const HeadArt = ({ m }: { m: Man }) => { const v = headView({ ...DEFAULT_MAN, ...m }); return <Shot k={v.k} m={v.m} q={v.q} z={0.2} /> }
+export const ManArt = ({ m }: { m: Man }) => <Shot k={'m:' + JSON.stringify({ ...m, x: 0, y: 0, s: 1 })} m={m} q={null} px={124} />
+export const HeadArt = ({ m }: { m: Man }) => { const v = headView({ ...DEFAULT_MAN, ...m }); return <Shot k={v.k} m={v.m} q={v.q} px={64} /> }
 
 export const YARN = (c: string) => DYES[c as Dye]
 export const Dyes = ({ v, on, label, name, own }: { v: string; on: (c: string) => void; label: string; name: (k: string) => string; /** label of the natural colour, when there is one */ own?: string }) => (
