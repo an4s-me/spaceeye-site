@@ -82,7 +82,7 @@ export const focusRect = (s: Scene, focus: string, pals: Pal[] = []): Rect & { f
   }
   const b = manBox(s.man), k = s.man.s, x = s.man.x * W, y = s.man.y * H, hy = y + b.headY * k, hr = b.headR * k
   if (['eyes', 'mouth', 'nose', 'glasses'].includes(focus)) return { x: x - hr * 1.75, y: hy - hr * 1.6, w: hr * 3.5, h: hr * 3.1 }
-  if (focus === 'hat') return { x: x - hr * 2, y: hy - hr * 2.7, w: hr * 4, h: hr * 4.1 }
+  if (focus === 'hat') { const up = Math.max(hr * 2.7, hy - y - b.top * k + hr * 0.2); return { x: x - up * 0.74, y: hy - up, w: up * 1.48, h: up + hr * 1.4 } }
   if (focus === 'scarf') return { x: x - hr * 2.4, y: y + b.neckY * k - hr * 1.7, w: hr * 4.8, h: hr * 4.3 }
   if (focus === 'feet') return { x: x - b.w * k * 0.9, y: y - 330 * k, w: b.w * k * 1.8, h: 430 * k }
   if (focus === 'outfit') return { x: x - b.w * k - 20, y: hy - hr * 1.75, w: b.w * k * 2 + 40, h: y - hy + hr * 1.75 + 60 * k }

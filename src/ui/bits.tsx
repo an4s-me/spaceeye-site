@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef, type ReactNode } from 'react'
+import { memo, useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
 import { defsFor } from '../art/scene'
 import { item, defaultDye } from '../art/items'
 import { tree, topper } from '../art/tree'
@@ -6,6 +6,9 @@ import { DYES, type Dye } from '../../shared/ids'
 import { headView, partView, Shot } from './pics3'
 import { DEFAULT_MAN, DEFAULT_TREE, type Man } from '../../shared/scene'
 
+const WIDE = '(min-width: 900px) and (min-height: 500px)'
+/** A screen with a whole side panel to spare. */
+export const useWide = () => useSyncExternalStore(f => { const q = matchMedia(WIDE); q.addEventListener('change', f); return () => q.removeEventListener('change', f) }, () => matchMedia(WIDE).matches)
 const P: Record<string, string> = {
   grab: 'M4 9.500h16M4 14.500h16',
   add: 'M9.500 11a3.300 3.300 0 1 0 0-.01M3.500 19.500q.5-5 6-5t6 5M18.500 7.500v7M15 11h7', chat: 'M5 19.500l1.200-3.600A8 8 0 1 1 9 18.300zM9 10.500q1 3.500 5 4.500l1-1.300',

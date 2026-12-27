@@ -6,14 +6,18 @@ import { bodyOf } from '../art/body'
 type Box = { x: number; y: number; w: number; h: number }
 const kept = new Map<string, string>(), waiting = new Map<string, { m: Man; q: Box | null; z: number; subs: Set<(u: string) => void> }>(); let busy = false
 const work = async () => {
-  if (busy) return; busy = true; const { three } = await import('../three/load'), M = await three()
-  while (waiting.size) {
-    const [k, j] = waiting.entries().next().value!; waiting.delete(k); if (!j.subs.size) continue
-    const s = await M.still(j.m, j.q, j.z, { small: true }), u = await new Promise<string>(ok => s.c.toBlob(b => ok(b ? URL.createObjectURL(b) : ''), 'image/webp', 0.9))
-    if (u) { if (kept.size > 500) { const [o, v] = kept.entries().next().value!; kept.delete(o); URL.revokeObjectURL(v) } kept.set(k, u); j.subs.forEach(f => f(u)) }
-    await new Promise(r => setTimeout(r, 0))
-  }
-  busy = false
+  if (busy) return; busy = true
+  try {
+    const { three } = await import('../three/load'), M = await three()
+    while (waiting.size) {
+      const [k, j] = waiting.entries().next().value!; waiting.delete(k); if (!j.subs.size) continue
+      try {
+        const s = await M.still(j.m, j.q, j.z, { small: true }), u = await new Promise<string>(ok => s.c.toBlob(b => ok(b ? URL.createObjectURL(b) : ''), 'image/webp', 0.9))
+        if (u) { if (kept.size > 500) { const [o, v] = kept.entries().next().value!; kept.delete(o); URL.revokeObjectURL(v) } kept.set(k, u); j.subs.forEach(f => f(u)) }
+      } catch { /* one picture that cannot be drawn must not hold up the rest */ }
+      await new Promise(r => setTimeout(r, 0))
+    }
+  } catch { addEventListener('online', () => void work(), { once: true }) } finally { busy = false }
 }
 const usePic = (k: string, m: Man, q: Box | null, z: number) => {
   const [u, set] = useState<[string, string]>(() => [k, kept.get(k) ?? ''])

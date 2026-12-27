@@ -11,7 +11,7 @@ import { itemTexture } from '../three/pics'
 import { castTo, dyed, figMat, lighten, moonShadow, type FigMat } from './fig'
 import { Life } from './life'
 import { TILT } from './look'
-import { paint } from '../three/kit'
+import { detail, paint } from '../three/kit'
 import { buildTown, glowTex, RAD, warmth, type Kit, type Town } from './town'
 export { loadKit } from './town'
 
@@ -48,7 +48,7 @@ export class World {
   private lost = (e: Event) => { e.preventDefault() }
   /** The very snowman from the editor, pins included, brought to one common size so nobody is a bigger target. */
   private addFig(l: Look, hue: string) {
-    const m: Man = { ...l.man, a: 0 }, rig = build(m, () => undefined), k = Math.min(172 / rig.box.top, 84 / rig.box.r), pins: T.Mesh[] = [], B = bodyOf(m), home = { ...m, ...HOME_POSE }
+    const m: Man = { ...l.man, a: 0 }, full = detail(0.6), rig = build(m, () => undefined); detail(full); const k = Math.min(172 / rig.box.top, 84 / rig.box.r), pins: T.Mesh[] = [], B = bodyOf(m), home = { ...m, ...HOME_POSE }
     const lit = lighten(rig, this.town.air), high = rig.box.top * k; rig.root.scale.setScalar(k); this.s.add(rig.root)
     for (const i of l.pins) { const ly = manLy(home, i.y), g = girth(B, ly), a = angleOf(i, { man: home, tree: { x: 0, y: 0, s: 1 } as never }) * RAD, tx = itemTexture(i.k, () => undefined), z = (i.s / home.s) * base(i.k) / B.k, q = new T.Mesh(new T.PlaneGeometry(tx.size, tx.size), new T.MeshBasicMaterial({ map: tx.map, transparent: true, alphaTest: 0.06, side: T.DoubleSide })), R = Math.max(20, g.r) * 1.03 + 6; q.position.set(g.x + Math.sin(a) * R, -ly, Math.cos(a) * R); q.rotation.set(0, a, 0); q.rotateZ(-i.r * RAD); q.scale.set((i.f ? -1 : 1) * z, z, z); rig.body.add(q); pins.push(q) }
     const shadow = moonShadow(m, rig.box.top), blob = new T.Mesh(new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: blobTex(), transparent: true, depthWrite: false })), w = Math.min(220, B.balls[0][2] * B.k * k * 3); blob.scale.set(w, 1, w * 0.8); blob.renderOrder = 2; this.s.add(shadow, blob)

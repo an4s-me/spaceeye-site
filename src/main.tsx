@@ -1,5 +1,5 @@
 import { three } from './three/load'
-void three()
+three().catch(() => undefined)
 import { createRoot } from 'react-dom/client'
 import '@fontsource/marhey/arabic-500.css'
 import '@fontsource/marhey/arabic-700.css'
@@ -15,5 +15,6 @@ import '@fontsource/lemonada/arabic-600.css'
 import '@fontsource/lemonada/latin-600.css'
 import './style.css'
 import { App } from './App'
+import { Safe } from './ui/Safe'
 
-createRoot(document.getElementById('root')!).render(<App />)
+createRoot(document.getElementById('root')!).render(<Safe><App /></Safe>)

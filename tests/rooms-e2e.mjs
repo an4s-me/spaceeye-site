@@ -2,6 +2,7 @@
 import { chromium } from 'playwright-core'
 import { spawn } from 'node:child_process'
 import { mkdirSync, readFileSync } from 'node:fs'
+import { nav } from './nav.mjs'
 const PORT = 8790, url = `http://localhost:${PORT}/`, OUT = '/tmp/qa'; mkdirSync(OUT, { recursive: true })
 let srv; const up = async () => { srv = spawn('node', ['dist-server/index.js'], { env: { ...process.env, PORT, TEST_FAST: '1', ROOM_SECRET: 'e2e', HOST_AWAY_S: '4' }, stdio: 'ignore' }); for (let i = 0; i < 60; i++) { try { if ((await fetch(url + 'healthz')).ok) return } catch { /* starting */ } await new Promise(r => setTimeout(r, 100)) } }
 const down = () => new Promise(r => { srv.once('exit', r); srv.kill('SIGKILL') })
@@ -10,7 +11,7 @@ await up(); process.on('exit', () => srv?.kill('SIGKILL'))
 const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
 let pass = 0; const bad = [], errs = []; const ok = (n, c, x = '') => { if (c) { pass++; console.log('  ok  ', n) } else { bad.push(`${n} ${x}`); console.log('  FAIL', n, x) } }
 const ctx = (o = {}) => b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, acceptDownloads: true, ...o })
-const tab = async c => { const p = await c.newPage(); p.on('pageerror', e => errs.push(e.message)); return p }
+const tab = async c => { const p = nav(await c.newPage()); p.on('pageerror', e => errs.push(e.message)); return p }
 const W = (p, ms) => p.waitForTimeout(ms), until = async (f, ms = 6000) => { const t = Date.now(); for (;;) { const v = await f().catch(() => false); if (v || Date.now() - t > ms) return v; await new Promise(r => setTimeout(r, 80)) } }
 const people = p => p.$$eval('.seats [data-seat]', a => a.length), online = p => p.$$eval('.seats [data-seat]:not(.off)', a => a.length), code = p => p.evaluate(() => location.hash)
 const seatOf = p => p.evaluate(() => JSON.parse(sessionStorage.getItem('thaljati:seat:' + location.hash.slice(6)))?.id)

@@ -123,7 +123,7 @@ export const Studio = ({ mode, ctl, lang, top, side, startTab, toast, bring, tag
   const gotPic = async (f?: File) => { if (!f) return; try { const im = await loadPicture(f); if (!im.naturalWidth) throw new Error(); setPic({ im, alpha: /png|webp|gif|svg/.test(f.type), swap: swap.current }) } catch { toast(t('photoBad')) } }
   const hangPic = (data: string, fr: string) => {
     const img = newId(), to = pic!.swap; setPic(null)
-    if (!keepPhoto(img, data)) return toast(t('photoBad'))
+    const kept = keepPhoto(img, data); if (!kept) return toast(t('photoBad')); if (kept === 'visit') toast(t('photoVisit'))
     if (to) return ctl.move(to, { img, fr }, true)
     place('photo', undefined, { img, fr })
   }

@@ -102,7 +102,7 @@ const CREW: [number, number, number, number][][] = [
   [[150, 1150, 290, 420], [930, 1150, 290, 420], [190, 1555, 352, 335], [540, 1575, 340, 350], [890, 1555, 352, 335]], [[150, 1140, 290, 420], [930, 1140, 290, 420], [142, 1545, 268, 335], [407, 1565, 262, 355], [673, 1565, 262, 355], [938, 1545, 268, 335]]
 ]
 /** Everyone is scaled to fit his own place, so a tower of six balls and a wide little one both stand clear of their neighbours. */
-export const crewStand = (men: Man[]): [number, number, number][] => { const P = CREW[Math.min(6, Math.max(1, men.length)) - 1]; return men.map((m, i) => { const [x, y, w, h] = P[i] ?? P[0], b = manBox(m); return [x, y, Math.min(0.72, h / -b.top, (w * 1.12) / (b.w * 2))] }) }
+export const crewStand = (men: Man[]): [number, number, number][] => { const P = CREW[Math.min(6, Math.max(1, men.length)) - 1]; return men.map((m, i) => { const [x, y, w, h] = P[i] ?? P[0], b = manBox(m); return [x, y, Math.min(0.72, h / Math.max(-b.bare, -b.top * (y > 1500 ? 1 : 0.84)), (w * 1.12) / (b.w * 2))] /* a tall hat in the front row must not reach the names behind it */ }) }
 /** How wide a name card may be at this place. */
 export const plateW = (n: number) => { const P = CREW[Math.min(6, Math.max(1, n)) - 1]; return Math.min(...P.map(p => p[2])) - 14 }
 /** The name card stands in the snow at his feet. */

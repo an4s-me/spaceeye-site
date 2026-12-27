@@ -1,3 +1,6 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
-export default defineConfig({ base: './', plugins: [react()], build: { target: 'es2021', assetsInlineLimit: 0, chunkSizeWarningLimit: 900 }, server: { proxy: { '/socket.io': { target: 'http://localhost:8787', ws: true }, '/healthz': 'http://localhost:8787' } } })
+
+/** The site is also served as plain files, where nobody adds headers for us, so the page carries its own rules: only our own code runs, and it may only call the rooms server. */
+const rules = (rooms: string): Plugin => ({ name: 'page-rules', apply: 'build', transformIndexHtml: { order: 'post', handler: () => [{ tag: 'meta', injectTo: 'head-prepend', attrs: { 'http-equiv': 'Content-Security-Policy', content: ["default-src 'self'", "script-src 'self' 'wasm-unsafe-eval'", "worker-src 'self' blob:", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self' data:", `connect-src 'self' blob: data: ${rooms ? `${rooms} ${rooms.replace(/^http/, 'ws')}` : 'ws: wss:'}`, "object-src 'none'", "base-uri 'self'", "form-action 'self'"].join('; ') } }] } })
+export default defineConfig(({ mode }) => ({ base: './', plugins: [react(), rules(loadEnv(mode, process.cwd(), 'VITE_').VITE_ROOMS_URL ?? '')], build: { target: 'es2021', assetsInlineLimit: 0, chunkSizeWarningLimit: 900 }, server: { proxy: { '/socket.io': { target: 'http://localhost:8787', ws: true }, '/healthz': 'http://localhost:8787' } } }))

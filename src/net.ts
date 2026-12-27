@@ -49,6 +49,9 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
   const entered = (r: Extract<Entry, { ok: true }>, name: string) => { seat.current = { id: r.you, key: r.key, name, code: r.state.code }; keepSeat(r.state.code, { id: r.you, key: r.key, name }); void claim(r.you); You.current = r.you; setYou(r.you); set(r.state); setWar(q => r.state.war ?? (q?.phase === 'done' ? q : null)); if (r.state.war === null && WarNow.current && WarNow.current.phase !== 'done') Say.current('warLost'); setOvr({}); setStatus('in'); setErr(''); setSlow(false); seated.current = true; resend.current() }
   const syncT = useRef(0), sync = () => sock.current?.emit('sync', (r: { ok: boolean; err?: string; state?: RoomState }) => { if (r.ok && r.state) set(r.state); else if (r.err === 'rate' && !syncT.current) syncT.current = window.setTimeout(() => { syncT.current = 0; sync() }, 900) })
 
+  /** Shown at once here; if the server says no, its own picture of the room comes back. */
+  const tell = (ev: string, v: unknown) => sock.current?.emit(ev, v, (a?: { ok: boolean }) => { if (a && !a.ok) setTimeout(sync, 900) })
+
   const open = async () => {
     if (sock.current) return sock.current
     const { io } = await import('socket.io-client')
@@ -86,7 +89,7 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
     s.on('react', (r: { id: string; k: string }) => { const n = Date.now() + Math.random(); setFloats(f => [...f.slice(-10), { n, ...r }]); setTimeout(() => setFloats(f => f.filter(x => x.n !== n)), 2600) })
     s.on('war', (w: WarInfo) => { setWar(w); if (w.phase !== 'done' && !w.looks.some(l => l.id === You.current)) Say.current('warOn') })
     s.on('war:snap', (q: Snap) => snapTo.current?.(q))
-    s.on('ended', () => stop('ended', 'ended'))
+    s.on('ended', (why?: string) => stop('ended', why === 'out' ? 'out' : 'ended'))
     s.on('lostwar', () => { setWar(null); Say.current('warLost') })
     // Someone opened this very seat in another tab. Nothing is lost: step aside and offer to take it back.
     s.on('replaced', () => { seat.current = null; seated.current = false; forget.current(); release(); sock.current = null; s.disconnect(); setStatus('elsewhere'); setCursors({}) })
@@ -201,14 +204,15 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
     create: (name: string, man: Man) => enter('create', { name, man }, name),
     join: (code: string, name: string, man: Man) => enter('join', { code, name, man }, name),
     resume: (code: string, s = tabSeat(code)) => (s ? enter('rejoin', { code, id: s.id, key: s.key, seal: ls.get(sealKey(code)) ?? undefined }, s.name) : Promise.resolve(null)),
-    rename: (n: string) => { const name = n.trim(); if (!name) return; ls.set('thaljati:name', name); if (seat.current) { seat.current.name = name; keepSeat(seat.current.code, { id: seat.current.id, key: seat.current.key, name }) } put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, name } : m)) })); sock.current?.emit('name', name) },
+    rename: (n: string) => { const name = n.trim(); if (!name) return; ls.set('thaljati:name', name); if (seat.current) { seat.current.name = name; keepSeat(seat.current.code, { id: seat.current.id, key: seat.current.key, name }) } put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, name } : m)) })); tell('name', name) },
     leave: () => { const s = sock.current; if (s?.connected) s.emit('leave', () => stop('idle')); setTimeout(() => stop('idle'), 400) },
     end: () => sock.current?.emit('end', () => undefined),
-    consent: (v: boolean) => { put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, inCard: v } : m)) })); sock.current?.emit('consent', v) },
-    host: (p: Partial<Pick<RoomState, 'bg' | 'greet'>>) => new Promise<Ack>(ok => sock.current?.emit('host', p, ok)),
+    kick: (id: string) => new Promise<Ack>(ok => sock.current?.emit('kick', id, ok)),
+    consent: (v: boolean) => { put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, inCard: v } : m)) })); tell('consent', v) },
+    host: (p: Partial<Pick<RoomState, 'bg' | 'greet' | 'shut'>>) => new Promise<Ack>(ok => sock.current?.emit('host', p, ok)),
     cursor: (x: number, y: number, a?: number) => { const t = Date.now(); if (t - curT.current < 70) return; curT.current = t; sock.current?.volatile.emit('cur', { x, y, a }) },
     war, line, closeWar: () => setWar(null),
-    ready: (v: boolean) => { put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, ready: v } : m)) })); sock.current?.emit('ready', v) },
+    ready: (v: boolean) => { put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, ready: v } : m)) })); tell('ready', v) },
     startWar: () => new Promise<Ack>(ok => sock.current?.emit('war:start', ok)),
     react: (k: string) => sock.current?.emit('react', k)
   }

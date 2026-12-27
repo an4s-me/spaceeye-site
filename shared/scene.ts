@@ -10,7 +10,7 @@ export const SQUARE = { x: -200, y: 236, w: 1480, h: 1480 }
 /** Instagram covers roughly these bands with its own UI. */
 export const SAFE = { top: 250, bottom: 320, side: 64 }
 
-export const LIMITS = { greet: 44, name: 22, cap: 70, items: 120, roomItems: 140, member: 16, photos: 10 }
+export const LIMITS = { greet: 44, name: 22, cap: 70, items: 120, roomItems: 140, /** on one snowman in a room */ pins: 24, member: 16, photos: 10 }
 
 export type Item = { id: string; k: string; x: number; y: number; s: number; r: number; f: boolean; c?: string; /** hung on the tree: moves with it and sits behind the snowman */ t?: boolean; /** person's own picture, kept on their device only */ img?: string; fr?: string; /** pinned on the snowman: turns and moves with him */ m?: boolean; /** where it sits round the tree or the snowman, degrees from the front */ a?: number; /** kept but not drawn */ h?: boolean; /** let go of by hand: never sticks to a surface again until asked */ u?: boolean; /** loose and behind the figures */ bk?: boolean }
 /**
@@ -48,8 +48,10 @@ const obj = (v: unknown): Record<string, unknown> => (v && typeof v === 'object'
 /** Trim user text: drop control/bidi-override characters, collapse whitespace, cap by code points. */
 export const cleanText = (v: unknown, max: number, trim = true) => {
   if (typeof v !== 'string') return ''
-  let s = v.normalize('NFC').replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069\ufeff]/g, ' ').replace(/\s+/g, ' ')
+  // control and direction-forcing characters go; the joiners that emoji and Persian need stay; a tower of accents is cut short
+  let s = v.normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f\u061c\u200b\u200e\u200f\u2028-\u202f\u2060-\u206f\ufeff\ufff9-\ufffb]/g, ' ').replace(/(\p{M}{4})\p{M}+/gu, '$1').replace(/\s+/g, ' ')
   if (trim) s = s.trim()
+  if (!s.replace(/[\s\u034f\u115f\u1160\u180e\u200c\u200d\u2800\u3164\ufe00-\ufe0f\uffa0]/g, '')) return trim ? '' : s.replace(/[^ ]/g, '')
   return [...s].slice(0, max).join('')
 }
 

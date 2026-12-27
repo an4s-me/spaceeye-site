@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { cleanScene, LIMITS, type Item, type Scene } from '../shared/scene'
 import { combine, newId, starter, type Mode } from './presets'
 import { sweepPhotos } from './photos'
@@ -7,10 +7,15 @@ import { GREET, type Lang } from './i18n'
 const KEY = (m: string) => `thaljati:v1:${m}`
 export const ls = {
   get: (k: string) => { try { return localStorage.getItem(k) } catch { return null } },
-  set: (k: string, v: string) => { try { localStorage.setItem(k, v) } catch { /* private mode: play on without saving */ } },
+  /** False when the browser would not keep it: private mode, or its storage is full. Play goes on either way. */
+  set: (k: string, v: string) => { try { localStorage.setItem(k, v); return true } catch { return false } },
   del: (k: string) => { try { localStorage.removeItem(k) } catch { /* ignore */ } }
 }
-const loadDraft = (m: Mode): Scene | null => { try { const s = ls.get(KEY(m)); return s ? cleanScene(JSON.parse(s), m) : null } catch { return null } }
+/** The last draft that could be read is kept beside the newest one, so a half-written or damaged save costs a few minutes and not the whole design. */
+const loadDraft = (m: Mode): Scene | null => {
+  for (const k of [KEY(m), KEY(m) + ':bak']) { const s = ls.get(k); if (!s) continue; try { const o = JSON.parse(s) as unknown; if (!o || typeof o !== 'object' || !('items' in o)) continue; if (k === KEY(m)) ls.set(k + ':bak', s); return cleanScene(o, m) } catch { /* the copy before it, then */ } }
+  return null
+}
 
 /** What a studio needs from whoever owns the scene (solo draft, room snowman or shared tree). */
 export type Ctl = {
@@ -36,7 +41,8 @@ export const shift = (items: Item[], id: string, d: number) => {
 }
 
 /** Two independent local drafts, each with its own undo history. */
-export const useDrafts = (lang: Lang) => {
+export const useDrafts = (lang: Lang, full?: () => void) => {
+  const Full = useRef(full); Full.current = full
   const L = lang === 'ar' ? 0 : 1
   const [h, setH] = useState<Record<Mode, Hist>>(() => {
     const H = (now: Scene): Hist => ({ past: [], now, next: [] }), m = loadDraft('man') ?? starter('man', GREET[0][L]), t = loadDraft('tree') ?? starter('tree', GREET[2][L])
@@ -44,7 +50,11 @@ export const useDrafts = (lang: Lang) => {
     return { man: H(m), tree: H(t), both: H(own ?? combine(m, t)) }
   })
   const last = useRef({ key: '', t: 0 }), timer = useRef<Record<string, number>>({})
-  const save = (m: Mode, s: Scene) => { clearTimeout(timer.current[m]); timer.current[m] = window.setTimeout(() => ls.set(KEY(m), JSON.stringify(s)), 180) }
+  const due = useRef(new Map<Mode, Scene>()), told = useRef(false)
+  const write = (m: Mode) => { const s = due.current.get(m); clearTimeout(timer.current[m]); if (!s) return; due.current.delete(m); if (!ls.set(KEY(m), JSON.stringify(s)) && !told.current) { told.current = true; Full.current?.() } }
+  const save = (m: Mode, s: Scene) => { due.current.set(m, s); clearTimeout(timer.current[m]); timer.current[m] = window.setTimeout(() => write(m), 180) }
+  // a phone may close the page the moment it leaves the screen: nothing waits then
+  useEffect(() => { const f = () => { for (const m of [...due.current.keys()]) write(m) }, h = () => { if (document.hidden) f() }; addEventListener('pagehide', f); document.addEventListener('visibilitychange', h); return () => { f(); removeEventListener('pagehide', f); document.removeEventListener('visibilitychange', h) } }, [])
   const patch = useCallback((m: Mode, f: (s: Scene) => Scene, key = '') => {
     const t = Date.now(), join = !!key && last.current.key === m + key && t - last.current.t < 900
     last.current = { key: m + key, t }

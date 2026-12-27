@@ -1,6 +1,7 @@
 // Solo release checks in a real Chrome. Usage: node tests/e2e.mjs [url]. Rooms: tests/rooms-e2e.mjs
 import { chromium } from 'playwright-core'
 import { mkdirSync, writeFileSync } from 'fs'
+import { drawers, nav } from './nav.mjs'
 const url = process.argv[2] ?? 'http://localhost:8787/', part = process.argv[3] ?? 'all', OUT = process.env.OUT ?? '/tmp/qa'
 mkdirSync(OUT, { recursive: true })
 const b = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
@@ -8,7 +9,7 @@ const b = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bi
 const PIC = await (async () => { const p = await b.newPage(), d = await p.evaluate(() => { const c = document.createElement('canvas'); c.width = 120; c.height = 160; const x = c.getContext('2d'); x.fillStyle = '#ff00ff'; x.fillRect(0, 0, 120, 160); return c.toDataURL().split(',')[1] }); await p.close(); return Buffer.from(d, 'base64') })()
 let pass = 0; const bad = [], errs = []
 const ok = (n, c, x = '') => { if (c) pass++; else { bad.push(`${n} ${x}`); console.log('  FAIL', n, x) } }
-const open = async (w, h, o = {}) => { const m = w < 900, c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: m ? 2 : 1, hasTouch: m, isMobile: m, acceptDownloads: true, ...o }), p = await c.newPage(); p.on('pageerror', e => errs.push(e.message)); p.on('console', e => e.type() === 'error' && !/ERR_INTERNET_DISCONNECTED|WebSocket|ERR_CONNECTION/.test(e.text()) && errs.push(e.text())); return p }
+const open = async (w, h, o = {}) => { const m = w < 900, c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: m ? 2 : 1, hasTouch: m, isMobile: m, acceptDownloads: true, ...o }), p = nav(await c.newPage()); p.on('pageerror', e => errs.push(e.message)); p.on('console', e => e.type() === 'error' && !/ERR_INTERNET_DISCONNECTED|WebSocket|ERR_CONNECTION/.test(e.text()) && errs.push(e.text())); return p }
 const draft = (p, m) => p.evaluate(m => JSON.parse(localStorage.getItem('thaljati:v1:' + m)), m)
 const W = (p, ms = 260) => p.waitForTimeout(ms)
 const png = b => ({ sig: b.subarray(1, 4).toString(), w: b.readUInt32BE(16), h: b.readUInt32BE(20), kb: b.length / 1024 })
@@ -38,7 +39,7 @@ if (part !== 'rooms') {
     await W(p, 500); ok(n + ' dir', (await p.evaluate(() => document.documentElement.dir)) === (lang === 'ar' ? 'rtl' : 'ltr')); await audit(p, n + ' home'); await p.screenshot({ path: `${OUT}/${w}-${lang}-home.png` })
     for (const m of ['man', 'tree', 'both']) {
       await p.goto(url + '#' + m); await p.waitForSelector('.studio'); await W(p, 300)
-      const tabs = await p.$$eval('.tabs button', a => a.map(x => x.dataset.t))
+      const tabs = await drawers(p)
       for (const t of tabs) { await p.click(`[data-t=${t}]`); await W(p, 90); await audit(p, `${n} ${m}/${t}`) }
       if (m === 'both') { await p.click('.sides button:nth-child(2)'); await W(p, 200); for (const t of ['shape', 'orn', 'stand']) { await p.click(`[data-t=${t}]`); await W(p, 380); await audit(p, `${n} both-tree/${t}`) } }
       if (m === 'tree') { await p.setInputFiles('[data-photo]', { name: 'a.png', mimeType: 'image/png', buffer: PIC }); await p.waitForSelector('.cropbox'); await W(p, 420); await audit(p, `${n} crop`); await p.screenshot({ path: `${OUT}/${w}-${lang}-crop.png` }); await p.keyboard.press('Escape') }
@@ -50,7 +51,7 @@ if (part !== 'rooms') {
   // 2. every option changes the scene
   if (run('2')) {
     const p = await open(390, 844); await p.goto(url + '#man'); await p.waitForSelector('.studio')
-    const F = { outfit: 'outfit', feet: 'feet', body: 'body', eyes: 'eyes', mouth: 'mouth', nose: 'nose', hat: 'hat', scarf: 'scarf', glasses: 'glasses', arms: 'arms', hold: 'hold', extra: 'extra' }
+    const F = { outfit: 'outfit', feet: 'feet', body: 'body', eyes: 'eyes', mouth: 'mouth', nose: 'nose', cheeks: 'cheeks', hat: 'hat', scarf: 'scarf', glasses: 'glasses', arms: 'arms', hold: 'hold', extra: 'extra' }
     for (const [t, f] of Object.entries(F)) { await p.click(`[data-t=${t}]`); const ids = await p.$$eval('.opts .tile', a => a.map(x => x.dataset.k)); for (const id of ids) await p.$eval(`.opts .tile[data-k="${id}"]`, e => e.click()); await W(p, 220); const d = await draft(p, 'man'); ok('option ' + t, ids.includes(d.man[f]) || t === 'body'); }
     await p.click('[data-t=mood]'); for (const m of ['calm', 'maker', 'student', 'cute', 'mystery', 'trend', 'fun']) { await p.$eval(`.mood[data-k=${m}]`, e => e.click()); await W(p, 420); await p.screenshot({ path: `${OUT}/mood-${m}.png` }); await p.click('.bar .go'); const g = await grab(p); const q = png(g.buf); ok('export ' + m, q.sig === 'PNG' && q.w === 1080 && q.h === 1920); writeFileSync(`${OUT}/story-${m}.png`, g.buf); await p.keyboard.press('Escape') }
     await p.goto(url + '#tree'); await p.waitForSelector('.studio'); await p.click('[data-t=mood]'); for (const m of ['baghdad', 'classic', 'frost', 'sweet', 'toys', 'calm']) { await p.$eval(`.mood[data-k=${m}]`, e => e.click()); await W(p, 420); await p.click('.bar .go'); const g = await grab(p); const q = png(g.buf); ok('export tree ' + m, q.w === 1080 && q.h === 1920); writeFileSync(`${OUT}/tree-${m}.png`, g.buf); await p.keyboard.press('Escape') }
@@ -112,7 +113,8 @@ if (part !== 'rooms') {
     await p.mouse.click(...head); await W(p, 400); const a2 = (await man()).adj.nose; ok('tap puts the nose on the back of the head', a2 && Math.abs(a2[0]) > 130, JSON.stringify(a2))
     const same = (await p.evaluate(() => document.querySelector('.world').style.transform)); for (const k of ['hat', 'eyes', 'scarf', 'hold', 'feet']) { await p.click(`[data-t=${k}]`); await W(p, 60) } ok('picking accessories does not move the camera', (await p.evaluate(() => document.querySelector('.world').style.transform)) === same); await p.click('[data-t=eyes]'); await p.click('[data-a=near]'); await W(p, 650); ok('zoom is a choice', (await p.evaluate(() => document.querySelector('.world').style.transform)) !== same); await p.click('[data-a=near]')
     await p.click('[data-a=layers]'); await W(p, 300); await audit(p, 'layers man'); await p.click('[data-layer=hat] .rb:last-child'); await W(p, 300); ok('hide a worn piece from the list', (await man()).off.includes('hat')); await p.click('[data-layer=hat] .rb:last-child'); await W(p, 300); ok('and show it again', !(await man()).off.includes('hat'))
-    await p.click('.fold'); await W(p, 400); ok('drawer folds and the scene grows', (await p.locator('.stage').boundingBox()).height > st.height + 120); await p.click('.fold'); await W(p, 400)
+    await p.click('.pull'); await W(p, 450); ok('drawer folds and the scene grows', (await p.locator('.stage').boundingBox()).height > st.height + 120); await p.click('.pull'); await W(p, 450)
+    { const h = await p.locator('.pull').boundingBox(), x = h.x + h.width / 2, y = h.y + h.height / 2; await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.move(x, y - 170, { steps: 8 }); await p.mouse.up(); await W(p, 500); ok('drawer pulls up into a full page', (await p.getAttribute('.studio', 'data-tall')) === 'full'); await audit(p, 'full drawer'); await p.mouse.move(x, y - 190); const q = await p.locator('.pull').boundingBox(); await p.mouse.move(x, q.y + q.height / 2); await p.mouse.down(); await p.mouse.move(x, q.y + 200, { steps: 8 }); await p.mouse.up(); await W(p, 500); ok('and back down', (await p.getAttribute('.studio', 'data-tall')) === 'mid') }
     // two identical balls, one exactly under the other
     await p.goto(url + '#tree'); await p.waitForSelector('.studio'); await p.click('[data-t=mood]'); await p.click('.acts .quiet'); await p.click('.sheet .felt'); await W(p, 300); await p.click('[data-t=orn]'); await p.click('.tile[data-k=ball]'); await p.click('.tile[data-k=ball]'); await W(p, 300)
     await p.evaluate(() => { const k = 'thaljati:v1:tree', s = JSON.parse(localStorage.getItem(k)); s.items[1] = { ...s.items[0], id: s.items[1].id, c: 'gold' }; s.items[0].c = 'navy'; localStorage.setItem(k, JSON.stringify(s)) }); await p.reload(); await p.waitForSelector('.orn'); await W(p, 400)

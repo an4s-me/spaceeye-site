@@ -12,7 +12,7 @@ const PORT = Number(process.env.PORT ?? 8787), DIST = resolve(process.env.DIST_D
 const ORIGINS = (process.env.ALLOWED_ORIGINS ?? '').split(',').map(s => s.trim()).filter(Boolean)
 const ms = (k: string, d: number) => (Number(process.env[k]) > 0 ? Number(process.env[k]) * 1000 : d)
 const rooms = new Rooms({ ...CONF, idleMs: ms('ROOM_IDLE_S', CONF.idleMs), hostMs: ms('HOST_AWAY_S', CONF.hostMs), graceMs: ms('MEMBER_AWAY_S', CONF.graceMs) }, undefined, process.env.ROOM_SECRET || undefined)
-const FAST = process.env.TEST_FAST === '1'
+const FAST = process.env.TEST_FAST === '1', MAX_LINES = 3000
 
 /** One line of JSON per event, for the host's log. Room codes are shortened; names, keys and designs are never written. */
 const log = (event: string, d: Record<string, unknown> = {}, level: 'info' | 'error' = 'info') => console[level === 'error' ? 'error' : 'log'](JSON.stringify({ t: new Date().toISOString(), level, event, ...d }))
@@ -35,11 +35,13 @@ app.use((_q, r) => { r.status(404).type('text').send('Not found') })
 
 const http = createServer(app)
 const io = new Server(http, { cors: ORIGINS.length ? { origin: ORIGINS } : undefined, maxHttpBufferSize: 90_000, pingInterval: 15_000, pingTimeout: 12_000, serveClient: false,
-  allowRequest: (q, cb) => { const o = q.headers.origin; let same = !o; try { same = same || new URL(o!).host === q.headers.host } catch { /* malformed origin */ } cb(null, same || ORIGINS.includes(o!)) } })
+  allowRequest: (q, cb) => { if (io.engine.clientsCount > MAX_LINES) return cb('busy', false); const o = q.headers.origin; let same = !o; try { same = same || new URL(o!).host === q.headers.host } catch { /* malformed origin */ } cb(null, same || ORIGINS.includes(o!)) } })
 
 const byIp = new Map<string, { make: Bucket; join: Bucket }>()
-const ipOf = (s: Socket) => { const cf = s.handshake.headers['cf-connecting-ip'], f = s.handshake.headers['x-forwarded-for']; return (typeof cf === 'string' ? cf : '') || (typeof f === 'string' ? f.split(',')[0].trim() : '') || s.handshake.address }
-const limits = (s: Socket) => { const ip = ipOf(s); let b = byIp.get(ip); if (!b) { b = { make: new Bucket(FAST ? 500 : 12, 0.05), join: new Bucket(FAST ? 500 : 24, 0.3) }; byIp.set(ip, b) } return b }
+// The host's own edge writes cf-connecting-ip. Elsewhere only the last hop of x-forwarded-for is the proxy's word; the ones before it are whatever the visitor typed.
+const ipOf = (s: Socket) => { const cf = s.handshake.headers['cf-connecting-ip'], f = s.handshake.headers['x-forwarded-for']; return (typeof cf === 'string' ? cf : '') || (typeof f === 'string' ? f.split(',').at(-1)!.trim() : '') || s.handshake.address }
+// One phone company can put a whole neighbourhood behind one address, so an address may do a lot more than a person would
+const limits = (s: Socket) => { const ip = ipOf(s); let b = byIp.get(ip); if (!b) { if (byIp.size >= 20_000) byIp.delete(byIp.keys().next().value!); b = { make: new Bucket(FAST ? 500 : 40, 0.4), join: new Bucket(FAST ? 500 : 120, 2.5) }; byIp.set(ip, b) } return b }
 type Cb = (r: unknown) => void
 const fn = (c: unknown): Cb => (typeof c === 'function' ? (c as Cb) : () => undefined)
 const ob = (v: unknown) => (v && typeof v === 'object' ? (v as Record<string, unknown>) : {})
@@ -49,34 +51,34 @@ io.on('connection', s => {
   // Whatever a stranger sends, one bad message ends in a polite no for him and never in a stop for everybody else.
   const on = (ev: string, f: (...a: any[]) => void) => s.on(ev, (...a: unknown[]) => { try { f(...a) } catch (e) { if (++did.bad < 50 || did.bad % 500 === 0) log('message.failed', { ev, err: e instanceof Error ? e.message : 'unknown', n: did.bad }, 'error'); fn(a[a.length - 1])({ ok: false, err: 'bad' }) } })
   let room: Room | null = null, me = ''
-  const ops = new Bucket(40, 14), cur = new Bucket(30, 22), pad = new Bucket(60, 45), full = new Bucket(12, 1.5), fun = new Bucket(6, 1.2)
+  const ops = new Bucket(40, 14), cur = new Bucket(30, 22), pad = new Bucket(60, 45), full = new Bucket(12, 1.5), fun = new Bucket(6, 1.2), /** changes that send the whole list of members to everyone */ list = new Bucket(12, 1.5), once = new Bucket(FAST ? 500 : 20, 0.3)
   /** Every action re-checks that this socket still owns a seat in a live room. */
   const seat = () => { if (!room || rooms.find(room.code) !== room) return null; return room.seats.find(x => x.id === me && x.sid === s.id) ?? null }
   const members = () => { if (room) io.to(room.code).emit('members', { hostId: room.hostId, members: rooms.view(room).members }) }
   const enter = (r: ReturnType<Rooms['join']> | ReturnType<Rooms['rejoin']>, cb: Cb) => {
     if (!r.ok) return cb(r)
-    if (room && room !== r.room) quit()
+    if (room && (room !== r.room || me !== r.seat.id)) quit() // one line, one seat
     room = r.room; me = r.seat.id; void s.join(room.code)
     if ('old' in r && r.old) { const o = io.sockets.sockets.get(r.old); o?.emit('replaced'); o?.disconnect(true) }
     cb({ ok: true, you: me, key: r.key, state: rooms.view(room) }); members()
   }
   const quit = () => { const x = seat(); if (!room || !x) return; const r = room; void s.leave(r.code); rooms.leave(r, x); room = null; if (rooms.rooms.has(r.code)) io.to(r.code).emit('members', { hostId: r.hostId, members: rooms.view(r).members, left: x.name }) }
 
-  on('create', (p, c) => { const cb = fn(c), q = ob(p); if (!limits(s).make.take()) return cb({ ok: false, err: 'rate' }); const a = rooms.create(q.name, q.man, s.id); if (a.ok) { did.made++; log('room.made', { room: tag(a.room), rooms: rooms.rooms.size }) } enter(a, cb) })
-  on('join', (p, c) => { const cb = fn(c), q = ob(p); if (!limits(s).join.take()) return cb({ ok: false, err: 'rate' }); enter(rooms.join(normCode(str(q.code)), q.name, q.man, s.id), cb) })
+  on('create', (p, c) => { const cb = fn(c), q = ob(p); if (!once.take() || !limits(s).make.take()) return cb({ ok: false, err: 'rate' }); const a = rooms.create(q.name, q.man, s.id); if (a.ok) { did.made++; log('room.made', { room: tag(a.room), rooms: rooms.rooms.size }) } enter(a, cb) })
+  on('join', (p, c) => { const cb = fn(c), q = ob(p); if (!once.take() || !limits(s).join.take()) return cb({ ok: false, err: 'rate' }); enter(rooms.join(normCode(str(q.code)), q.name, q.man, s.id), cb) })
   // The same seat opened twice: the newer socket gets it, the older one is told and nothing is deleted
   on('rejoin', (p, c) => { const cb = fn(c), q = ob(p); if (!limits(s).join.take(0.3)) return cb({ ok: false, err: 'rate' }); if (q.seal && !rooms.find(normCode(str(q.code)))) rooms.revive(q.seal); enter(rooms.rejoin(normCode(str(q.code)), q.id, q.key, s.id), cb) })
   on('sync', c => { const cb = fn(c); if (!seat()) return cb({ ok: false, err: 'seat' }); if (!full.take()) return cb({ ok: false, err: 'rate' }); cb({ ok: true, state: rooms.view(room!) }) })
   on('man', (m, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take()) return cb({ ok: false, err: 'rate' }); const r = rooms.setMan(room!, x, m); s.to(room!.code).emit('man', r); cb({ ok: true }) })
-  on('name', (v, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take()) return cb({ ok: false, err: 'rate' }); const a = rooms.rename(room!, x, v); if (a.ok) members(); cb(a) })
-  on('consent', (v, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take()) return cb({ ok: false, err: 'rate' }); rooms.consent(room!, x, v); members(); cb({ ok: true }) })
-  on('host', (p, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take()) return cb({ ok: false, err: 'rate' }); const a = rooms.hostSet(room!, x, ob(p)); if (a.ok) { const { bg, greet } = room!; io.to(room!.code).emit('room', { bg, greet }) } cb(a) })
+  on('name', (v, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!list.take()) return cb({ ok: false, err: 'rate' }); const a = rooms.rename(room!, x, v); if (a.ok) members(); cb(a) })
+  on('consent', (v, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!list.take()) return cb({ ok: false, err: 'rate' }); rooms.consent(room!, x, v); members(); cb({ ok: true }) })
+  on('host', (p, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take()) return cb({ ok: false, err: 'rate' }); const a = rooms.hostSet(room!, x, ob(p)); if (a.ok) { const { bg, greet, shut } = room!; io.to(room!.code).emit('room', { bg, greet, shut }) } cb(a) })
   on('op', (o, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take()) return cb({ ok: false, err: 'rate' }); const { ack, ev } = rooms.op(room!, x, o); cb(ack); if (ev) s.to(room!.code).emit('ev', ev) })
   // Presence is ephemeral: never stored, dropped when the line is busy
   on('cur', p => { const x = seat(); if (!x || !cur.take()) return; const q = ob(p), a = Number(q.x), b = Number(q.y); if (a >= -0.3 && a <= 1.3 && b >= 0 && b <= 1) s.to(room!.code).volatile.emit('cur', { id: me, x: a, y: b, ...(typeof q.a === 'number' && Math.abs(q.a) <= 180 ? { a: q.a } : {}) }) })
   on('react', k => { const x = seat(); if (!x || !fun.take() || !(REACTIONS as readonly unknown[]).includes(k)) return; io.to(room!.code).emit('react', { id: me, k }) })
   // The snow war. Players only send wishes (which way, where to throw); positions, hits, pickups and the result are worked out here.
-  on('ready', (v, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take()) return cb({ ok: false, err: 'rate' }); rooms.ready(room!, x, v); members(); cb({ ok: true }) })
+  on('ready', (v, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!list.take()) return cb({ ok: false, err: 'rate' }); rooms.ready(room!, x, v); members(); cb({ ok: true }) })
   on('war:start', c => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take(4)) return cb({ ok: false, err: 'rate' }); const a = rooms.startWar(room!, x); if (a.ok) { did.wars++; log('war.started', { room: tag(room!), war: room!.war!.id, players: room!.war!.looks.length }); io.to(room!.code).emit('war', room!.war!.info()); members(); play(room!) } cb(a) })
   on('war:in', (n, a, b) => { const x = seat(); if (x && pad.take()) room!.war?.steer(x.id, n, a, b) })
   on('war:throw', a => { const x = seat(); if (x && pad.take()) room!.war?.throwAt(x.id, a) })
@@ -84,6 +86,7 @@ io.on('connection', s => {
   on('war:quit', () => { const x = seat(); if (x && pad.take()) room!.war?.quit(x.id) })
   on('t', c => { if (pad.take()) fn(c)(1) })
   on('leave', c => { quit(); fn(c)({ ok: true }) })
+  on('kick', (id, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!list.take()) return cb({ ok: false, err: 'rate' }); const y = rooms.kick(room!, x, id); if (!y) return cb({ ok: false, err: 'host_only' }); const o = y.sid ? io.sockets.sockets.get(y.sid) : undefined; o?.emit('ended', 'out'); void o?.leave(room!.code); log('member.out', { room: tag(room!) }); members(); cb({ ok: true }) })
   on('end', c => { const cb = fn(c), x = seat(); if (!x || !room || !rooms.end(room, x)) return cb({ ok: false, err: 'host_only' }); const code = room.code; log('room.closed', { room: tag(room) }); cb({ ok: true }); io.to(code).emit('ended'); io.in(code).socketsLeave(code) })
   on('disconnect', () => { const x = seat(); if (x && room && rooms.drop(room, x, s.id)) members() })
 })

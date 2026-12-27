@@ -57,6 +57,31 @@ describe('rooms', () => {
   it('seventh person is refused', () => { const { R, room } = setup(); for (let i = 0; i < 4; i++) expect(R.join(room.code, 'n' + i, {}, 'q' + i).ok).toBe(true); expect(R.join(room.code, 'x', {}, 'q9')).toMatchObject({ err: 'room_full' }) })
   it('host leaves or vanishes: the role moves on', () => { const { R, a, b, room, tick } = setup(); R.drop(room, a.seat, 's1'); tick(5000); R.sweep(); expect(room.hostId).toBe(a.seat.id); tick(CONF.hostMs); R.sweep(); expect(room.hostId).toBe(b.seat.id); const s = setup(); s.R.leave(s.room, s.a.seat); expect(s.room.hostId).toBe(s.b.seat.id) })
   it('rooms expire when idle and when old', () => { const { R, room, tick } = setup(); tick(CONF.idleMs + 1); expect(R.join(room.code, 'x', {}, 'z')).toMatchObject({ err: 'room_not_found' }); const s = setup({ idleMs: 1e12 }); s.tick(CONF.maxMs + 1); expect(s.R.sweep().dead).toHaveLength(1) })
+  it('a nameless newcomer pushes nobody out, and a full room makes way for the longest gone, the host last', () => {
+    const { R, a, b, room, tick } = setup(), more = [1, 2, 3, 4].map(i => { const r = R.join(room.code, 'n' + i, {}, 'q' + i); if (!r.ok) throw 0; return r.seat })
+    R.op(room, more[1], { id: 'op-p1', t: 'add', item: { ...orn('pin1'), m: true, a: 0 } })
+    R.drop(room, a.seat, 's1'); tick(1000); R.drop(room, more[1], 'q2'); tick(1000); R.drop(room, b.seat, 's2'); tick(61e3)
+    expect(R.join(room.code, '\u200b\u2060', {}, 'zz')).toMatchObject({ err: 'name' }); expect(room.seats).toHaveLength(6)
+    const c = R.join(room.code, 'جديد', {}, 'z1'); expect(c.ok).toBe(true); expect(room.seats).toHaveLength(6); expect(room.seats.some(x => x === more[1])).toBe(false); expect(room.items).toHaveLength(0); expect(room.hostId).toBe(a.seat.id)
+    const d = R.join(room.code, 'ثاني', {}, 'z2'); expect(d.ok).toBe(true); expect(room.seats).not.toContain(b.seat); expect(room.hostId).toBe(a.seat.id)
+    const e = R.join(room.code, 'ثالث', {}, 'z3'); expect(e.ok).toBe(true); expect(room.seats).not.toContain(a.seat); expect(e.ok && room.hostId !== e.seat.id && room.seats.find(x => x.id === room.hostId)?.online).toBe(true)
+    expect(R.join(room.code, 'رابع', {}, 'z4')).toMatchObject({ err: 'room_full' })
+  })
+  it('the host can show somebody out and shut the door; nobody else can', () => {
+    const { R, a, b, room } = setup(); expect(R.kick(room, b.seat, a.seat.id)).toBeNull(); expect(R.kick(room, a.seat, a.seat.id)).toBeNull(); expect(R.hostSet(room, b.seat, { shut: true })).toMatchObject({ err: 'host_only' })
+    expect(R.kick(room, a.seat, b.seat.id)).toBe(b.seat); expect(room.seats).toHaveLength(1); expect(R.rejoin(room.code, b.seat.id, b.key, 's2')).toMatchObject({ err: 'seat' })
+    expect(R.hostSet(room, a.seat, { shut: true }).ok).toBe(true); expect(R.join(room.code, 'سارة', {}, 's3')).toMatchObject({ err: 'shut' }); expect(R.rejoin(room.code, a.seat.id, a.key, 's1b').ok).toBe(true)
+    const S = new Rooms(CONF, () => 1e6, 'k'), T = new Rooms(CONF, () => 1e6, 'k'), r = S.create('a', {}, 's'); if (!r.ok) throw 0; S.hostSet(r.room, r.seat, { shut: true }); T.revive(S.seal(r.room)); expect(T.join(r.room.code, 'b', {}, 'x')).toMatchObject({ err: 'shut' })
+  })
+  it('an old sealed copy cannot bring a quiet room back', () => {
+    let t = 1e6; const S = new Rooms(CONF, () => t, 'k'), r = S.create('a', {}, 's'); if (!r.ok) throw 0; const seal = S.seal(r.room)
+    t += CONF.idleMs - 1000; expect(new Rooms(CONF, () => t, 'k').revive(seal)).toHaveProperty('code', r.room.code); t += 2000; expect(new Rooms(CONF, () => t, 'k').revive(seal)).toMatchObject({ ok: false })
+  })
+  it('one snowman cannot use up the whole tree', () => {
+    const { R, a, b, room } = setup(); for (let i = 0; i < LIMITS.pins + 3; i++) R.op(room, b.seat, { id: 'op-pin' + i, t: 'add', item: { ...orn('pin-' + i), m: true, a: 0 } })
+    expect(room.items).toHaveLength(LIMITS.pins); expect(R.op(room, b.seat, { id: 'op-t1', t: 'add', item: orn('onthetree') }).ack.ok).toBe(true); expect(R.op(room, b.seat, { id: 'op-t2', t: 'set', item: 'onthetree', rev: 1, p: { m: true, a: 0 } }).ack).toMatchObject({ err: 'limit' }); expect(R.op(room, a.seat, { id: 'op-t3', t: 'add', item: { ...orn('mine1'), m: true, a: 0 } }).ack.ok).toBe(true)
+  })
+  it('names that look the same are told apart', () => { const { R, room } = setup(); for (const n of ['ســارة', 'سا\u200cرة', 'سَارة']) { const c = R.join(room.code, n, {}, n); expect(c.ok && c.seat.name).toMatch(/ \d$/); if (c.ok) R.leave(room, c.seat) } expect(cleanText('👩\u200d🚀', 9)).toBe('👩\u200d🚀'); expect([...cleanText('a' + '\u0301'.repeat(40), 60)].length).toBeLessThan(6) })
   it('rooms do not leak into each other', () => { const { R, a, room } = setup(); const o = R.create('x', {}, 'o1'); if (!o.ok) throw 0; R.op(room, a.seat, { id: 'op-1a', t: 'add', item: orn('i1') }); expect(o.room.items).toHaveLength(0) })
 })
 describe('scene safety', () => {

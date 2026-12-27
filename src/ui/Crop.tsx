@@ -1,10 +1,11 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { FRAMES } from '../../shared/ids'
 import { frameArt } from '../art/photo'
 import type { Key } from '../i18n'
 import { Ico, Sheet } from './bits'
+import { part } from './Safe'
 
-const Cutter = lazy(() => import('./Cutter').then(m => ({ default: m.Cutter })))
+const Cutter = part(() => import('./Cutter').then(m => ({ default: m.Cutter })))
 const OUT = 560
 type Props = { pic: HTMLImageElement; alpha: boolean; t: (k: Key) => string; onDone: (data: string, frame: string) => void; onClose: () => void }
 /** Choose a frame, then drag and zoom the picture inside it. What shows in the frame is exactly what hangs on the tree. */
