@@ -29,9 +29,11 @@ export const Home = ({ lang, man: sm, tree: st, go, setLang }: Props) => {
   // the year is written just under the sign board, wherever that ends on this screen
   const plate = useRef<HTMLDivElement>(null), [under, setUnder] = useState(260); useLayoutEffect(() => { const e = plate.current; if (e) setUnder(e.offsetTop + e.offsetHeight) }, [vp, lang]); const low0 = Math.round(Math.max(0, (under + 14 - cam.ty) / cam.z + 100 - 612))
   const cap = vp[1] < 500 ? Math.max(0.2, (feet * cam.z + cam.ty - 12) / 960 / cam.z) : 9
-  const A = { x: mid - span * (wide ? 0.25 : 0.225), s: wide ? Math.min(0.6, cap * 1.1) : Math.min(0.58, span / 1480) }, B = { x: mid + span * (wide ? 0.25 : 0.24), s: wide ? Math.min(0.6, cap) : Math.min(0.6, span / 1420) }
+  // on a low, wide screen both stand clear of the sign board instead of behind it
+  const off = Math.max(span * 0.25, vp[1] < 560 ? 158 / cam.z + 190 : 0)
+  const A = { x: mid - (wide ? off : span * 0.225), s: wide ? Math.min(0.6, cap * 1.1) : Math.min(0.58, span / 1480) }, B = { x: mid + (wide ? off : span * 0.24), s: wide ? Math.min(0.6, cap) : Math.min(0.6, span / 1420) }
   // a small screen has no sky left between the board and the figures: there the board alone says the year
-  const gap = wide ? 999 : feet * cam.z + cam.ty - Math.max(820 * A.s, 930 * B.s) * cam.z - under, broad = vp[0] / cam.z > 1601
+  const gap = wide ? (vp[1] < 560 ? 0 : 999) : feet * cam.z + cam.ty - Math.max(820 * A.s, 930 * B.s) * cam.z - under, broad = vp[0] / cam.z > 1601
   const art = useMemo(() => ({ t: tree(st.tree), w: twinkles(st.tree) }), [st.tree]), mod = useThree(), L3 = useMemo(() => (mod ? new mod.Living() : null), [mod]), me = { ...sm.man, x: 0, y: 0, s: 1 }
   useEffect(() => () => L3?.free(), [L3])
   // Ornaments in the saved draft hang on the landing tree too, so returning players see their own work
