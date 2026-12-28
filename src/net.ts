@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Socket } from 'socket.io-client'
 import { DEFAULT_TEXT, LIMITS, type Item, type Man, type Scene } from '../shared/scene'
-import type { Snap, WarInfo } from '../shared/war'
+import { TOWN, type Snap, type WarInfo } from '../shared/war'
 import type { Ack, Entry, Op, RoomItem, RoomState } from '../shared/protocol'
 import { ls, shift, type Ctl } from './store'
 import { crewStand, followMan, pinsIn, pinsOut, standAt, type Pal } from './art/scene'
@@ -34,7 +34,7 @@ export type Cursor = { x: number; y: number; a?: number; t: number }
 export type Float = { n: number; id: string; k: string }
 
 /** What the battle view needs from the line. */
-export type WarLine = { onSnap: (f: ((s: Snap) => void) | null) => void; steer: (n: number, x: number, y: number) => void; toss: (a: number) => void; quit: () => void; /** the town is drawn on this screen */ here: () => void; ping: () => number }
+export type WarLine = { onSnap: (f: ((s: Snap) => void) | null) => void; steer: (n: number, x: number, y: number) => void; toss: (a: number, /** 1: a snowball even if he holds something */ hand?: 0 | 1) => void; quit: () => void; /** the town is drawn on this screen */ here: () => void; ping: () => number }
 
 export const useRoom = (say: (k: string, extra?: string) => void) => {
   const [status, setStatus] = useState<Status>('idle'), [err, setErr] = useState(''), [state, setState] = useState<RoomState | null>(null), [you, setYou] = useState(''), [slow, setSlow] = useState(false)
@@ -64,7 +64,7 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
   const stop = useCallback((why: Status, e = '') => { const c = seat.current?.code; if (c) { dropSeat(c, seat.current!.id); ls.del(sealKey(c)) } release(); seat.current = null; seated.current = false; forget.current(); sock.current?.disconnect(); sock.current = null; setStatus(why); setErr(e); setCursors({}); if (why === 'idle') { St.current = null; setState(null) } }, [])
   const entered = (r: Extract<Entry, { ok: true }>, name: string) => { seat.current = { id: r.you, key: r.key, name, code: r.state.code }; keepSeat(r.state.code, { id: r.you, key: r.key, name }); void claim(r.you); You.current = r.you; setYou(r.you); stale.current = waiting.current.size > 0; set(r.state)
     // a round that ended while this phone was asleep still has its result to show
-    const was = WarNow.current, { war: now, last } = r.state, over = was && last?.id === was.id ? last : null
+    const was = WarNow.current, same = r.state.town === TOWN, now = same ? r.state.war : null, last = same ? r.state.last : null, over = was && last?.id === was.id ? last : null
     setWar(q => now ?? over ?? (q?.phase === 'done' ? q : null)); if (!now && !over && was && was.phase !== 'done') Say.current('warLost')
      setOvr({}); setStatus('in'); setErr(''); setSlow(false); seated.current = true; resend.current() }
   const syncT = useRef(0), sync = () => sock.current?.emit('sync', (r: { ok: boolean; err?: string; state?: RoomState }) => { if (r.ok && r.state) set(r.state); else if (r.err === 'rate' && !syncT.current) syncT.current = window.setTimeout(() => { syncT.current = 0; sync() }, 900) })
@@ -77,7 +77,7 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
   const open = async () => {
     if (sock.current) return sock.current
     const { io } = await import('socket.io-client')
-    const s = io(ROOMS_URL || undefined, { transports: ['websocket', 'polling'], reconnectionDelay: 600, reconnectionDelayMax: 5000, timeout: 20000 })
+    const s = io(ROOMS_URL || undefined, { transports: ['websocket', 'polling'], reconnectionDelay: 600, reconnectionDelayMax: 5000, timeout: 20000, auth: { town: TOWN } })
     sock.current = s
     s.on('connect', () => {
       const q = seat.current; if (!q) return
@@ -109,7 +109,7 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
     })
     s.on('cur', (c: { id: string; x: number; y: number; a?: number }) => setCursors(q => ({ ...q, [c.id]: { x: c.x, y: c.y, a: c.a, t: Date.now() } })))
     s.on('react', (r: { id: string; k: string }) => { const n = Date.now() + Math.random(); setFloats(f => [...f.slice(-10), { n, ...r }]); setTimeout(() => setFloats(f => f.filter(x => x.n !== n)), 2600) })
-    s.on('war', (w: WarInfo) => { setWar(w); if (w.phase !== 'done' && !w.looks.some(l => l.id === You.current)) Say.current('warOn') })
+    s.on('war', (w: WarInfo) => { if (St.current?.town !== TOWN) return; setWar(w); if (w.phase !== 'done' && !w.looks.some(l => l.id === You.current)) Say.current('warOn') })
     s.on('war:snap', (q: Snap) => snapTo.current?.(q))
     s.on('ended', (why?: string) => stop('ended', why === 'out' ? 'out' : 'ended'))
     s.on('lostwar', () => { setWar(null); Say.current('warLost') })
@@ -226,7 +226,7 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
 
   const curT = useRef(0)
   /** One steady object, so the battle view is never rebuilt by a render. */
-  const line = useMemo<WarLine>(() => ({ onSnap: f => { snapTo.current = f }, steer: (n, x, y) => sock.current?.volatile.emit('war:in', n, x, y), toss: a => sock.current?.emit('war:throw', Math.round(a * 10) / 10), quit: () => sock.current?.emit('war:quit'), here: () => sock.current?.emit('war:here'), ping: () => rtt.current }), [])
+  const line = useMemo<WarLine>(() => ({ onSnap: f => { snapTo.current = f }, steer: (n, x, y) => sock.current?.volatile.emit('war:in', n, x, y), toss: (a, hand = 0) => sock.current?.emit('war:throw', Math.round(a * 10) / 10, hand), quit: () => sock.current?.emit('war:quit'), here: () => sock.current?.emit('war:here'), ping: () => rtt.current }), [])
   useEffect(() => { if (!war || war.phase === 'done') return; const f = () => { const t = performance.now(); sock.current?.volatile.emit('t', () => { rtt.current += (Math.min(900, performance.now() - t) - rtt.current) * 0.4 }) }; f(); const i = setInterval(f, 1000); return () => clearInterval(i) }, [war?.id, war?.phase])
   useEffect(() => { const t = setInterval(() => setCursors(c => { const n = Object.fromEntries(Object.entries(c).filter(([, v]) => Date.now() - v.t < 6000)); return Object.keys(n).length === Object.keys(c).length ? c : n }), 2000); return () => { clearInterval(t); sock.current?.disconnect(); sock.current = null } }, [])
   return {

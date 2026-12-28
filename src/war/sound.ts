@@ -1,6 +1,6 @@
 import { ls } from '../store'
 /** Small sounds made on the spot, so nothing has to be downloaded. Silent until the first touch, as browsers ask. */
-type K = 'throw' | 'ice' | 'hit' | 'hurt' | 'splat' | 'pick' | 'go' | 'out' | 'step' | 'beep' | 'win' | 'end' | 'wings' | 'bang'
+type K = 'throw' | 'ice' | 'hit' | 'hurt' | 'splat' | 'pick' | 'go' | 'out' | 'step' | 'beep' | 'win' | 'end' | 'wings' | 'bang' | 'pop' | 'launch' | 'boom' | 'baby' | 'fire' | 'heal' | 'arm'
 let ac: AudioContext | null = null, out: GainNode, noiseB: AudioBuffer, mute = ls.get('thaljati:mute') === '1'
 export const muted = () => mute
 export const setMuted = (v: boolean) => { mute = v; ls.set('thaljati:mute', v ? '1' : '0'); if (out) out.gain.value = v ? 0 : 0.5 }
@@ -26,6 +26,14 @@ export const play = (k: K, near = 1) => {
     case 'step': hiss(2600, 1300, 0.05, 0.05 * v, 0.8); break
     case 'wings': for (let i = 0; i < 7; i++) hiss(900 + i * 60, 500, 0.05, 0.1 * v, 1.2, i * 0.065); break
     case 'bang': tone(110, 40, 0.5, 0.2 * v); hiss(500, 120, 0.7, 0.16 * v, 0.6); for (let i = 0; i < 6; i++) hiss(3200, 2400, 0.04, 0.05 * v, 2, 0.3 + i * 0.07 + Math.random() * 0.05); break
+    case 'pop': tone(980, 240, 0.09, 0.2 * v, 'triangle'); hiss(2600, 900, 0.06, 0.2 * v, 1.2); break
+    case 'launch': tone(190, 60, 0.3, 0.34 * v); hiss(420, 1900, 0.42, 0.34 * v, 0.7); break
+    case 'boom': tone(120, 32, 0.6, 0.5 * v); tone(74, 28, 0.8, 0.3 * v, 'triangle'); hiss(900, 110, 0.6, 0.55 * v, 0.5); hiss(3400, 1200, 0.28, 0.14 * v, 0.9, 0.05); break
+    // two little hiccups of laughter
+    case 'baby': for (const [f, at] of [[720, 0], [860, 0.1], [780, 0.21]] as const) { tone(f, f * 1.28, 0.08, 0.13 * v, 'triangle', at); tone(f * 2.02, f * 2.4, 0.07, 0.04 * v, 'sine', at) } break
+    case 'fire': hiss(260 + Math.random() * 120, 700, 0.22, 0.26 * v, 0.5); hiss(1800, 900, 0.14, 0.06 * v, 0.7); break
+    case 'heal': [659, 831, 988, 1319].forEach((f, i) => tone(f, f, 0.24, 0.11 * v, 'sine', i * 0.07)); break
+    case 'arm': tone(330, 494, 0.12, 0.16 * v, 'triangle'); tone(660, 988, 0.2, 0.12 * v, 'triangle', 0.09); hiss(2400, 3600, 0.08, 0.12 * v, 3, 0.03); break
     case 'win': [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, f, 0.34, 0.17, 'triangle', i * 0.1)); break
     case 'end': [523, 440, 392].forEach((f, i) => tone(f, f, 0.3, 0.15, 'triangle', i * 0.13)); break
   }

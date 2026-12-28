@@ -14,7 +14,7 @@ export type Pic = [x: number, y: number, w: number, h: number]
 export const WHITE: Pic = [1012, 1012, 0, 0]
 type Opt = { ry?: number; rx?: number; rz?: number; s?: number | P3; top?: string; k?: number; pic?: Pic }
 type Part = { p: Float32Array; n: Float32Array; c: Uint8Array; u: Uint16Array; i: Uint32Array }
-export const CELL = { x0: -700, z0: -760, w: 1200, h: 800, n: 4 }
+export const CELL = { x0: -1500, z0: -760, w: 1280, h: 800, n: 5 }
 export const cellOf = (x: number, z: number) => Math.max(0, Math.min(CELL.n - 1, Math.floor((x - CELL.x0) / CELL.w))) + CELL.n * Math.max(0, Math.floor((z - CELL.z0) / CELL.h))
 
 const C = new T.Color(), C2 = new T.Color(), M = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler()

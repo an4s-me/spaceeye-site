@@ -2,6 +2,7 @@ import * as T from 'three'
 import { CITY, PLAZA } from '../../shared/city'
 import { paint } from '../three/kit'
 import { STAMP } from './stamp'
+import { loadToys, type Toys } from './arms'
 import { makeAtlas } from './atlas'
 import { GROUND } from './look'
 import { cube, cyl, dropShapes, K, Pile, turned } from './model'
@@ -11,17 +12,17 @@ import { air, coneMat, glowMat, groundMat, puffMat, skyMat, solidMat, treeMat, t
 export const RAD = Math.PI / 180
 export const glowTex = () => paint('glow', 64, 64, c => { const g = c.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.12, 'rgba(255,255,255,.62)'); g.addColorStop(0.4, 'rgba(255,255,255,.2)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, 64, 64) })
 const at = (f: string) => `${import.meta.env.BASE_URL}town/${f}?${STAMP}`
-export type Kit = { cool: T.Texture; warm: T.Texture; light: Uint8Array | null; grid: Float32Array }
-const GX = 92, GZ = 76
+export type Kit = { cool: T.Texture; warm: T.Texture; light: Uint8Array | null; grid: Float32Array; toys: Toys }
+const GX = 124, GZ = 95
 
 /** Fetches what was worked out ahead of time. A phone that cannot unpack the light still gets a town, lit more simply. */
 export const loadKit = async (small: boolean): Promise<Kit> => {
   const pic = async (f: string) => { const i = new Image(); i.decoding = 'async'; i.src = at(f); await i.decode(); const t = new T.Texture(i); t.flipY = false; t.anisotropy = small ? 2 : 6; t.needsUpdate = true; return t }
   const unpack = async () => { try { const r = await fetch(at('light.bin')); if (!r.ok) return null; const raw = new Uint8Array(await r.arrayBuffer()); if (raw[0] !== 0x1f) return raw; return new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) } catch { return null } }
-  const [cool, warm, light] = await Promise.all([pic(small ? 'cool-s.webp' : 'cool.webp'), pic('warm.webp'), unpack(), document.fonts?.load('62px Rakkas', 'چايخانة').catch(() => []), document.fonts?.load('700 21px Marhey', '١٢').catch(() => [])])
+  const [cool, warm, light, toys] = await Promise.all([pic(small ? 'cool-s.webp' : 'cool.webp'), pic('warm.webp'), unpack(), loadToys(), document.fonts?.load('62px Rakkas', 'چايخانة').catch(() => []), document.fonts?.load('700 21px Marhey', '١٢').catch(() => [])])
   // how warm it is where somebody stands
   const c = document.createElement('canvas'); c.width = GX; c.height = GZ; const g = c.getContext('2d', { willReadFrequently: true })!; g.drawImage(warm.image as CanvasImageSource, 0, 0, GX, GZ); const d = g.getImageData(0, 0, GX, GZ).data, grid = Float32Array.from({ length: GX * GZ }, (_, i) => { const v = d[i * 4] / 255; return v * v * 2 })
-  return { cool, warm, light, grid }
+  return { cool, warm, light, grid, toys }
 }
 export const warmth = (k: Kit, x: number, z: number) => { const u = Math.max(0, Math.min(GX - 1.01, ((x - GROUND.x0) / GROUND.w) * GX - 0.5)), v = Math.max(0, Math.min(GZ - 1.01, ((z - GROUND.z0) / GROUND.d) * GZ - 0.5)), i = Math.floor(u), j = Math.floor(v), f = u - i, g = v - j, q = (a: number, b: number) => k.grid[(j + b) * GX + i + a]; return (q(0, 0) * (1 - f) + q(1, 0) * f) * (1 - g) + (q(0, 1) * (1 - f) + q(1, 1) * f) * g }
 
@@ -56,5 +57,5 @@ export const buildTown = (kit: Kit, treeArt: { c: HTMLCanvasElement; w: number; 
   // the room's own tree, exactly as the friends dressed it
   let tree: T.Mesh | null = null, treeTex: T.Texture | null = null; if (treeArt) { const t = treeTex = new T.CanvasTexture(treeArt.c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; const h = 580, w = (h * treeArt.w) / treeArt.h, q = new T.Mesh(new T.PlaneGeometry(w, h).translate(0, h * (0.5 - treeArt.foot), 0), treeMat(A, t)); q.position.set(PLAZA.x, 20, PLAZA.y + 4); q.rotation.x = -tilt * 0.4; q.renderOrder = 3; root.add(q); tree = q }
   dropShapes(); void CITY
-  return { root, air: A, plan, points, solid, train: go, wheel: { turn: wheel, cabs, n, r: R }, tree, free: () => { root.traverse(o => { const m = o as T.Mesh; m.geometry?.dispose(); if (m.material) (Array.isArray(m.material) ? m.material : [m.material]).forEach(q => q.dispose()); if ((o as T.InstancedMesh).isInstancedMesh) (o as T.InstancedMesh).dispose() }); atlas.dispose(); kit.cool.dispose(); kit.warm.dispose(); if (tree) treeTex?.dispose() } }
+  return { root, air: A, plan, points, solid, train: go, wheel: { turn: wheel, cabs, n, r: R }, tree, free: () => { root.traverse(o => { const m = o as T.Mesh; m.geometry?.dispose(); if (m.material) (Array.isArray(m.material) ? m.material : [m.material]).forEach(q => q.dispose()); if ((o as T.InstancedMesh).isInstancedMesh) (o as T.InstancedMesh).dispose() }); atlas.dispose(); kit.cool.dispose(); kit.warm.dispose(); Object.values(kit.toys).forEach(g => g.dispose()); if (tree) treeTex?.dispose() } }
 }

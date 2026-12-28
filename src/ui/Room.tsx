@@ -1,5 +1,6 @@
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BGS, REACTIONS } from '../../shared/ids'
+import { TOWN } from '../../shared/war'
 import { cleanMan, DEFAULT_MAN, DEFAULT_TEXT, LIMITS, W, H, type Item, type Man } from '../../shared/scene'
 import { MOODS } from '../presets'
 import { CODE_RE, normCode } from '../../shared/protocol'
@@ -164,7 +165,7 @@ const Live = ({ r, lang, toast, go, guard }: { r: RoomApi } & Pick<Props, 'lang'
     <div className="turns" role="group" aria-label={t('camTurn')}>{inShot.map(p => { const a = faces[p.id] ?? (asIs ? p.man.a : 0); return <button key={p.id} data-turn={p.id} aria-label={`${p.name} ${Math.round(a)}°`} style={{ ['--hue' as string]: hue(p.id) }} onClick={() => setFaces({ ...faces, [p.id]: wrapDeg(Math.round(a / 45) * 45 + 45) })}><HeadArt m={p.man} /><i style={{ transform: `rotate(${-a}deg)` }} /></button> })}</div><small>{t('camTurn')}</small></div>
   const start = async () => { const a = await r.startWar(); if (!a.ok) toast(why(lang, a.err)) }
   const lobby = (after?: boolean) => <><ul className="crew3">{s.members.map(m => <li key={m.id} className={(m.ready ? 'yes' : '') + (m.online ? '' : ' off')} style={{ ['--hue' as string]: hue(m.id) }}><span className="face"><HeadArt m={m.man} /></span><b dir="auto">{m.name}</b><small>{t(!m.online ? 'st_off' : m.ready ? 'st_ready' : 'warNot')}</small></li>)}</ul>
-    {canTown() ? <button className={'felt big' + (me.ready ? ' quiet' : ' gold')} data-a="ready" aria-pressed={!!me.ready} onClick={() => r.ready(!me.ready)}><Ico n={me.ready ? 'check' : 'snowball'} />{t(me.ready ? 'warUnready' : after ? 'again' : 'warReady')}</button> : <p className="hint" data-a="no3d">{t('no3d')}</p>}
+    {s.town !== TOWN ? <p className="hint" data-a="warold" role="status">{t('warOld')}</p> : canTown() ? <button className={'felt big' + (me.ready ? ' quiet' : ' gold')} data-a="ready" aria-pressed={!!me.ready} onClick={() => r.ready(!me.ready)}><Ico n={me.ready ? 'check' : 'snowball'} />{t(me.ready ? 'warUnready' : after ? 'again' : 'warReady')}</button> : <p className="hint" data-a="no3d">{t('no3d')}</p>}
     {host ? <button className="felt big" data-a="start" disabled={readyN < 2} onClick={() => void start()}>{t('warGo')}{readyN ? <i className="cnt" dir="ltr">{readyN}</i> : null}</button> : null}<p className="hint">{t(readyN < 2 ? 'warNeed' : host ? 'warB' : 'warHost')}</p></>
   const res = war?.phase === 'done' ? war.result : null
   const result = res ? <section className="podium" role="dialog" aria-label={t('war')}><h2>{res.draw ? t('drawIs') : <>{t('winIs')}<b dir="auto">{res.rows[0].name}</b></>}</h2><ol>{res.rows.map(q => { const l = war!.looks.find(z => z.id === q.id)!; return <li key={q.id} className={q.place === 1 ? 'first' : ''} style={{ ['--hue' as string]: hue(q.id) }}><i dir="ltr">{q.place}</i><span className="face"><HeadArt m={l.man} />{q.place === 1 ? <u className="crown"><Ico n="crown" /></u> : null}</span><b dir="auto">{q.name}</b><small>{q.hits} {t('hitsN')}</small><strong>{q.pts} {t('pts')}</strong></li> })}</ol>
