@@ -6,7 +6,7 @@ export const grainTile = (): T.DataTexture => {
   const N = 256, H = new Float32Array(N * N), hash = (x: number, y: number, s: number) => { let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(s, 1274126177); h = Math.imul(h ^ (h >>> 13), 1103515245); return ((h ^ (h >>> 16)) >>> 0) / 4294967296 }
   for (const [f, a, sx] of [[10, 1, 0.55], [22, 0.62, 1], [56, 0.34, 1], [110, 0.2, 1]] as const) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const fx = Math.max(2, Math.round(f * sx)), u = (x / N) * fx, v = (y / N) * f, i = Math.floor(u), j = Math.floor(v), p = u - i, q = v - j, s = p * p * (3 - 2 * p), t = q * q * (3 - 2 * q), h = (m: number, n: number) => hash((i + m) % fx, (j + n) % f, f); H[y * N + x] += a * ((h(0, 0) * (1 - s) + h(1, 0) * s) * (1 - t) + (h(0, 1) * (1 - s) + h(1, 1) * s) * t) }
   const d = new Uint8Array(N * N * 4); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const at = (a: number, b: number) => H[((y + b + N) % N) * N + ((x + a + N) % N)], gx = (at(-1, 0) - at(1, 0)) * 3.1, gy = (at(0, -1) - at(0, 1)) * 3.1, i = (y * N + x) * 4; d[i] = Math.max(0, Math.min(255, 127.5 + gx * 127)); d[i + 1] = Math.max(0, Math.min(255, 127.5 + gy * 127)); d[i + 2] = 255; d[i + 3] = 255 }
-  const t = new T.DataTexture(d, N, N); t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t
+  const t = new T.DataTexture(d, N, N); t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = 1; t.needsUpdate = true; return t
 }
 
 const MAX = 96

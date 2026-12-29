@@ -87,12 +87,15 @@ gl_FragColor = vec4(haze(lit(c), vF), 1.); ${OUT} }`
 
 export const groundMat = (a: Air, cool: T.Texture, warm: T.Texture, fx: Fx) => new T.ShaderMaterial({
   uniforms: { ...a, cool: { value: cool }, warm: { value: warm } }, defines: defs(fx),
-  vertexShader: `${COMMON} uniform sampler2D uSurf; varying vec3 vP; varying float vD; void main(){ vec4 w = modelMatrix*vec4(position,1.);
+  vertexShader: `${COMMON} uniform sampler2D uSurf, warm; varying vec3 vP; varying float vD; varying vec2 vLamp; void main(){ vec4 w = modelMatrix*vec4(position,1.); vLamp = vec2(0.);
+#ifdef FX_GRAIN
+{ vec2 u = clamp((w.xz-uBox.xy)/uBox.zw, vec2(.004), vec2(.996)), q = 90./uBox.zw; vec3 k = vec3(.34); float w0 = dot(textureLod(warm, u, 3.5).rgb, k); vLamp = (vec2(dot(textureLod(warm, u+vec2(q.x,0.), 3.5).rgb, k), dot(textureLod(warm, u+vec2(0.,q.y), 3.5).rgb, k)) - w0)/max(w0,.12); }
+#endif
 #ifdef FX_RELIEF
 vec2 u = (w.xz-uBox.xy)/uBox.zw; if (u.x > 0. && u.y > 0. && u.x < 1. && u.y < 1.) w.y += texture2D(uSurf, u).r*20.;
 #endif
 vP = w.xyz; vec4 q = viewMatrix*w; vD = -q.z; gl_Position = projectionMatrix*q; }`,
-  fragmentShader: `${COMMON}${SHADOW}${ENV} uniform sampler2D cool, warm, uSurf, uGrain, uTrk; varying vec3 vP; varying float vD;
+  fragmentShader: `${COMMON}${SHADOW}${ENV} uniform sampler2D cool, warm, uSurf, uGrain, uTrk; varying vec3 vP; varying float vD; varying vec2 vLamp;
 void main(){ vec2 u = (vP.xz-uBox.xy)/uBox.zw, m = clamp(u, vec2(.004), vec2(.996)); vec3 a = texture2D(cool, m).rgb, b; a *= a*2.*vec3(.88,.97,1.10); float on = lamps(vP.xz), near = smoothstep(3400.,900.,vD); vec3 v = normalize(cameraPosition-vP), n = vec3(0.,1.,0.), s = texture2D(uSurf, m).rgb; float rough = s.g, reach = s.b, ice = smoothstep(.40,.22,rough), powder = 0., sunk = 0.; vec2 g = vec2(0.);
 #ifdef FX_GRAIN
 /* powder: two sizes of the same fine relief, gone on ice and in the distance */
@@ -103,8 +106,8 @@ g += ((texture2D(uGrain, vP.xz/171.).xy-.5)*.62 + (texture2D(uGrain, vP.zx/47.+.
 #endif
 n = normalize(vec3(g.x, 1., g.y)); b = texture2D(warm, m).rgb; b *= b*2.;
 #ifdef FX_GRAIN
-// a grain that faces a lamp is brighter; read from a blurred level so painted tiles and path edges do not turn into flecks
-{ vec2 q = 90./uBox.zw; float w0 = dot(texture2D(warm, m, 3.5).rgb, vec3(.34)); vec2 w = vec2(dot(texture2D(warm, m+vec2(q.x,0.), 3.5).rgb, vec3(.34)), dot(texture2D(warm, m+vec2(0.,q.y), 3.5).rgb, vec3(.34))) - w0; b *= clamp(1.+dot(n.xz, w)*3.2/max(w0,.12), .72, 1.34); }
+// a grain that faces a lamp is brighter; which way the light lies is worked out per corner of the ground mesh, not per pixel
+b *= clamp(1.+dot(n.xz, vLamp)*3.2, .72, 1.34);
 #endif
  float ml = max(0., dot(n, MOONV))/MOONV.y, sh = moonSeen(vP);
 vec3 pale = a + vec3(.08,.11,.19)*powder; a = mix(a, max(a, SKY*1.03+MOO*.44*reach), powder*.75); b *= 1.+powder*ice*.8; ice *= 1.-powder; rough = mix(rough, .95, powder);
