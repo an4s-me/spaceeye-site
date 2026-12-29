@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { DEFAULT_MAN, type Item, type Man } from '../../shared/scene'
-import type { Level } from '../../shared/racer'
+import type { Item, Man } from '../../shared/scene'
+import { botLooks, BOTS, skillOf } from '../../shared/racer'
 import { TRACKS } from '../../shared/track'
 import { asset } from '../export'
 import { T, type Key, type Lang } from '../i18n'
@@ -12,12 +12,9 @@ import { homeRace } from './line'
 import { clock, Race } from './Race'
 import { bests, ghostOf, keepBest, keepGhost, keepPick, picked, type Pick } from './store'
 const HUES = ['#e4506a', '#3b8fd6', '#37a66b', '#e79a2f', '#9a6bd0', '#24a7a7']
-/** The machines wear names of things in the kitchen, so nobody takes them for people. */
-const BOTS: { n: [string, string]; m: Partial<Man> }[] = [{ n: ['قوري', 'Teapot'], m: { hat: 'pot', scarf: 'stripe' } }, { n: ['مكناسة', 'Broom'], m: { hat: 'beanie', scarf: 'plaid' } }, { n: ['صوبة', 'Heater'], m: { hat: 'top', scarf: 'dots' } }, { n: ['ملعقة', 'Spoon'], m: { hat: 'party', scarf: 'nordic' } }, { n: ['صينية', 'Tray'], m: { hat: 'santa', scarf: 'knit' } }]
-const SKILL: Record<Level, Level[]> = { 0: [0, 0, 0, 0, 1], 1: [0, 1, 1, 1, 2], 2: [1, 2, 2, 2, 2] }
 const Drive = ({ p, man, pins, lang, t, backs, onNext, onMenu, again }: { p: Pick; man: Man; pins: Item[]; lang: Lang; t: (k: Key) => string; backs: number; onNext: () => void; onMenu: () => void; again: () => void }) => {
   const me = 'me', [rec, setRec] = useState(false), [ghost] = useState(() => (p.kind === 'time' ? ghostOf(p.track) : null)), best = useRef(ghost?.lap ?? 0)
-  const g = useMemo(() => { const looks = [{ id: me, name: ls.get('thaljati:name') || t('you'), man: { ...man, a: 0 }, pins, ride: p.ride }, ...(p.kind === 'time' ? [] : BOTS.map((b, i) => ({ id: `b${i}`, name: b.n[lang === 'ar' ? 0 : 1], man: { ...DEFAULT_MAN, ...b.m, a: 0 } as Man, pins: [], ride: (p.ride + 1 + i) % 4, bot: true })))]; return homeRace(looks, p.track, me, id => SKILL[p.level][Number(id[1])] ?? 1, p.kind === 'time') }, [])
+  const g = useMemo(() => { const looks = [{ id: me, name: ls.get('thaljati:name') || t('you'), man: { ...man, a: 0 }, pins, ride: p.ride }, ...(p.kind === 'time' ? [] : botLooks(BOTS.length, p.ride).map((l, i) => ({ ...l, name: BOTS[i].n[lang === 'ar' ? 0 : 1] })))]; return homeRace(looks, p.track, me, skillOf(p.level), p.kind === 'time') }, [])
   const info = useMemo(() => g.R.state(), [g]), hue = (id: string) => (id === me ? HUES[0] : HUES[1 + Number(id[1])] ?? '#888')
   return <Race info={info} you={me} line={g.line} hue={hue} t={t} backs={backs} trial={p.kind === 'time'} ghost={ghost} onLap={(s, path) => { const r = keepBest(p.track, 'lap', s); if (p.kind === 'time' && (!best.current || s < best.current)) { best.current = s; keepGhost(p.track, { lap: s, p: path }) } if (r) setRec(true) }} onDone={total => { if (keepBest(p.track, 'total', total)) setRec(true) }} onLeave={onMenu}
     foot={<>{rec ? <p className="newrec">{t('rNew')}</p> : null}<div className="row"><button className="felt gold" data-a="again" onClick={again}><Ico n="rot" />{t('rAgain')}</button><button className="felt" data-a="next" onClick={onNext}><Ico n="flag" />{t('rNext')}</button></div><button className="link" data-a="menu" onClick={onMenu}>{t('rChange')}</button></>} />

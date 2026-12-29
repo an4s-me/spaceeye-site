@@ -7,6 +7,7 @@ import { Server, type Socket } from 'socket.io'
 import { Bucket, CONF, Rooms, type Room } from './rooms'
 import { REACTIONS } from '../shared/ids'
 import { normCode } from '../shared/protocol'
+import type { RaceEvent } from '../shared/race'
 import { TOWN } from '../shared/war'
 
 const PORT = Number(process.env.PORT ?? 8787), DIST = resolve(process.env.DIST_DIR ?? 'dist')
@@ -20,7 +21,7 @@ const log = (event: string, d: Record<string, unknown> = {}, level: 'info' | 'er
 const tag = (r: Room) => r.code.slice(0, 3)
 /** Those in a room whose page knows this town. Everything about a round goes only to them. */
 const town = (r: Room) => `${r.code}/town`
-const did = { made: 0, wars: 0, bad: 0 }
+const did = { made: 0, wars: 0, races: 0, bad: 0 }
 
 const app = express()
 app.disable('x-powered-by'); app.set('trust proxy', 1); app.use(compression())
@@ -56,7 +57,7 @@ io.on('connection', s => {
   let room: Room | null = null, me = ''
   const ops = new Bucket(40, 14), cur = new Bucket(30, 22), pad = new Bucket(80, 60), full = new Bucket(12, 1.5), fun = new Bucket(6, 1.2), /** changes that send the whole list of members to everyone */ list = new Bucket(12, 1.5), once = new Bucket(FAST ? 500 : 20, 0.3)
   /** A page from before the last update keeps its room and its tree, and only stays out of the town. */
-  const fits = s.handshake.auth?.town === TOWN, seen = (r: Room) => (fits ? rooms.view(r) : { ...rooms.view(r), war: null, last: null })
+  const fits = s.handshake.auth?.town === TOWN, seen = (r: Room) => (fits ? rooms.view(r) : { ...rooms.view(r), war: null, last: null, race: null, lastRace: null })
   /** Every action re-checks that this socket still owns a seat in a live room. */
   const seat = () => { if (!room || rooms.find(room.code) !== room) return null; return room.seats.find(x => x.id === me && x.sid === s.id) ?? null }
   const members = () => { if (room) io.to(room.code).emit('members', { hostId: room.hostId, members: rooms.view(room).members }) }
@@ -77,7 +78,7 @@ io.on('connection', s => {
   on('man', (m, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take()) return cb({ ok: false, err: 'rate' }); const r = rooms.setMan(room!, x, m); s.to(room!.code).emit('man', r); cb({ ok: true }) })
   on('name', (v, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!list.take()) return cb({ ok: false, err: 'rate' }); const a = rooms.rename(room!, x, v); if (a.ok) members(); cb(a) })
   on('consent', (v, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!list.take()) return cb({ ok: false, err: 'rate' }); rooms.consent(room!, x, v); members(); cb({ ok: true }) })
-  on('host', (p, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take()) return cb({ ok: false, err: 'rate' }); const a = rooms.hostSet(room!, x, ob(p)); if (a.ok) { const { bg, greet, shut, mode } = room!; io.to(room!.code).emit('room', { bg, greet, shut, mode }); if (ob(p).mode) members() } cb(a) })
+  on('host', (p, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take()) return cb({ ok: false, err: 'rate' }); const a = rooms.hostSet(room!, x, ob(p)); if (a.ok) { const { bg, greet, shut, mode, game, fill, skill } = room!; io.to(room!.code).emit('room', { bg, greet, shut, mode, game, fill, skill }); if (ob(p).mode) members() } cb(a) })
   on('op', (o, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take()) return cb({ ok: false, err: 'rate' }); const { ack, ev } = rooms.op(room!, x, o); cb(ack); if (ev) s.to(room!.code).emit('ev', ev) })
   // Presence is ephemeral: never stored, dropped when the line is busy
   on('cur', p => { const x = seat(); if (!x || !cur.take()) return; const q = ob(p), a = Number(q.x), b = Number(q.y); if (a >= -0.3 && a <= 1.3 && b >= 0 && b <= 1) s.to(room!.code).volatile.emit('cur', { id: me, x: a, y: b, ...(typeof q.a === 'number' && Math.abs(q.a) <= 180 ? { a: q.a } : {}) }) })
@@ -92,6 +93,13 @@ io.on('connection', s => {
   on('war:power', n => { const x = seat(); if (x && pad.take()) room!.war?.power(x.id, n) })
   on('war:here', () => { const x = seat(); if (x && pad.take()) room!.war?.here(x.id) })
   on('war:quit', () => { const x = seat(); if (x && pad.take()) room!.war?.quit(x.id) })
+  // The race. A player sends numbered wishes for his own kart; the referee in here moves everybody.
+  on('track', (v, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!list.take()) return cb({ ok: false, err: 'rate' }); rooms.track(room!, x, v); members(); cb({ ok: true }) })
+  on('ride', (v, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!list.take()) return cb({ ok: false, err: 'rate' }); rooms.ride(room!, x, v); members(); cb({ ok: true }) })
+  on('race:start', c => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take(4)) return cb({ ok: false, err: 'rate' }); const a = rooms.startRace(room!, x); if (a.ok) { did.races++; const R = room!.heat!.R; log('race.started', { room: tag(room!), race: R.info.id, track: R.info.track, players: R.info.looks.filter(l => !l.bot).length, robots: R.info.looks.filter(l => l.bot).length }); io.to(town(room!)).emit('race', R.state()); members(); race(room!) } cb(a) })
+  on('race:in', (n, l) => { const x = seat(); if (x && pad.take()) room!.heat?.push(x.id, n, l) })
+  on('race:here', () => { const x = seat(); if (x && pad.take()) room!.heat?.R.here(x.id) })
+  on('race:quit', () => { const x = seat(); if (x && pad.take()) room!.heat?.R.quit(x.id) })
   on('t', c => { if (pad.take()) fn(c)(1) })
   on('leave', c => { quit(); fn(c)({ ok: true }) })
   on('kick', (id, c) => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!list.take()) return cb({ ok: false, err: 'rate' }); const y = rooms.kick(room!, x, id); if (!y) return cb({ ok: false, err: 'host_only' }); const o = y.sid ? io.sockets.sockets.get(y.sid) : undefined; o?.emit('ended', 'out'); void o?.leave(room!.code); void o?.leave(town(room!)); log('member.out', { room: tag(room!) }); members(); cb({ ok: true }) })
@@ -110,6 +118,17 @@ const play = (r: Room) => {
     if (n++ % 2) return
     // a picture may be dropped on a busy line; one that carries events may not
     const p = w.snap(), keep = p.e.length > 0; if (w.veiled) { const here = io.sockets.adapter.rooms.get(town(r)); for (const x of r.seats) if (x.sid && here?.has(x.sid)) { const to = io.to(x.sid), q = w.view(p, x.id); if (keep) to.emit('war:snap', q); else to.volatile.emit('war:snap', q) } } else if (keep) io.to(town(r)).emit('war:snap', p); else io.to(town(r)).volatile.emit('war:snap', p)
+  }, 1000 / 40)
+}
+/** Runs one race: sixty steps and twenty pictures a second, whatever the players' screens do. */
+const race = (r: Room) => {
+  const h = r.heat!, R = h.R, id = R.info.id; if (playing.has(id)) return; playing.add(id); let last = performance.now(), n = 0, ev: RaceEvent[] = []; const stop = () => { clearInterval(tick); playing.delete(id) }
+  const tick = setInterval(() => {
+    const t = performance.now(), dt = Math.min(0.25, (t - last) / 1000); last = t; if (r.heat !== h || rooms.rooms.get(r.code) !== r) return stop()
+    try { h.run(dt) } catch (e) { log('race.failed', { room: tag(r), race: id, err: e instanceof Error ? e.message : 'unknown' }, 'error'); r.heat = null; stop(); io.to(town(r)).emit('lostwar'); return }
+    ev.push(...R.events()); const done = R.phase === 'done'; if (!done && n++ % 2) return
+    const here = io.sockets.adapter.rooms.get(town(r)), keep = done || ev.length > 0; for (const x of r.seats) if (x.sid && here?.has(x.sid)) { const to = io.to(x.sid), q = R.snap(ev, x.id); if (keep) to.emit('race:snap', q, h.waiting(x.id)); else to.volatile.emit('race:snap', q, h.waiting(x.id)) } ev = []
+    if (done) { log('race.done', { room: tag(r), race: id, s: Math.round(R.clock) }); io.to(town(r)).emit('race', R.state()); stop() }
   }, 1000 / 40)
 }
 setInterval(() => {

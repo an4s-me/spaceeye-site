@@ -3,6 +3,9 @@ import type { Socket } from 'socket.io-client'
 import { DEFAULT_TEXT, LIMITS, type Item, type Man, type Scene } from '../shared/scene'
 import { TOWN, type Snap, type WarInfo } from '../shared/war'
 import type { MapId } from '../shared/maps'
+import type { RaceInfo, RaceSnap } from '../shared/race'
+import type { TrackId } from '../shared/track'
+import type { RaceLine } from './race/line'
 import type { Ack, Entry, Op, RoomItem, RoomState } from '../shared/protocol'
 import { ls, shift, type Ctl } from './store'
 import { crewStand, followMan, pinsIn, pinsOut, standAt, type Pal } from './art/scene'
@@ -39,9 +42,9 @@ export type WarLine = { onSnap: (f: ((s: Snap) => void) | null) => void; steer: 
 
 export const useRoom = (say: (k: string, extra?: string) => void) => {
   const [status, setStatus] = useState<Status>('idle'), [err, setErr] = useState(''), [state, setState] = useState<RoomState | null>(null), [you, setYou] = useState(''), [slow, setSlow] = useState(false)
-  const [cursors, setCursors] = useState<Record<string, Cursor>>({}), [floats, setFloats] = useState<Float[]>([]), [undoN, setUndoN] = useState(0), [war, setWar] = useState<WarInfo | null>(null), snapTo = useRef<((s: Snap) => void) | null>(null), rtt = useRef(80), slides = useRef(0), pows = useRef(0), [ovr, setOvr] = useState<Record<string, Partial<Item>>>({})
+  const [cursors, setCursors] = useState<Record<string, Cursor>>({}), [floats, setFloats] = useState<Float[]>([]), [undoN, setUndoN] = useState(0), [war, setWar] = useState<WarInfo | null>(null), snapTo = useRef<((s: Snap) => void) | null>(null), [race, setRace] = useState<RaceInfo | null>(null), raceTo = useRef<((s: RaceSnap, w: number) => void) | null>(null), RaceNow = useRef<RaceInfo | null>(null), rtt = useRef(80), slides = useRef(0), pows = useRef(0), [ovr, setOvr] = useState<Record<string, Partial<Item>>>({})
   const sock = useRef<Socket | null>(null), seat = useRef<(Seat & { code: string }) | null>(null), St = useRef(state), WarNow = useRef<WarInfo | null>(null), You = useRef(''), Say = useRef(say), seated = useRef(false), resend = useRef(() => {}), forget = useRef(() => {})
-  Say.current = say; WarNow.current = war
+  Say.current = say; WarNow.current = war; RaceNow.current = race
   // The ref is the truth and React follows it: several server events can land inside one render
   const put = useCallback((f: (s: RoomState) => RoomState) => { if (!St.current) return; St.current = f(St.current); setState(St.current) }, [])
   /** The server's whole picture, with whatever of mine it has not confirmed yet laid over it: my newest outfit, and tree edits still on their way. */
@@ -67,6 +70,7 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
     // a round that ended while this phone was asleep still has its result to show
     const was = WarNow.current, same = r.state.town === TOWN, now = same ? r.state.war : null, last = same ? r.state.last : null, over = was && last?.id === was.id ? last : null
     setWar(q => now ?? over ?? (q?.phase === 'done' ? q : null)); if (!now && !over && was && was.phase !== 'done') Say.current('warLost')
+    const rw = RaceNow.current, rn = same ? r.state.race : null, rl = same ? r.state.lastRace : null, ro = rw && rl?.id === rw.id ? rl : null; setRace(q => rn ?? ro ?? (q?.phase === 'done' ? q : null)); if (!rn && !ro && rw && rw.phase !== 'done') Say.current('warLost')
      setOvr({}); setStatus('in'); setErr(''); setSlow(false); seated.current = true; resend.current() }
   const syncT = useRef(0), sync = () => sock.current?.emit('sync', (r: { ok: boolean; err?: string; state?: RoomState }) => { if (r.ok && r.state) set(r.state); else if (r.err === 'rate' && !syncT.current) syncT.current = window.setTimeout(() => { syncT.current = 0; sync() }, 900) })
 
@@ -111,9 +115,11 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
     s.on('cur', (c: { id: string; x: number; y: number; a?: number }) => setCursors(q => ({ ...q, [c.id]: { x: c.x, y: c.y, a: c.a, t: Date.now() } })))
     s.on('react', (r: { id: string; k: string }) => { const n = Date.now() + Math.random(); setFloats(f => [...f.slice(-10), { n, ...r }]); setTimeout(() => setFloats(f => f.filter(x => x.n !== n)), 2600) })
     s.on('war', (w: WarInfo) => { if (St.current?.town !== TOWN) return; setWar(w); if (w.phase !== 'done' && !w.looks.some(l => l.id === You.current)) Say.current('warOn') })
+    s.on('race', (w: RaceInfo) => { if (St.current?.town !== TOWN) return; setRace(w); if (w.phase !== 'done' && !w.looks.some(l => l.id === You.current)) Say.current('raceOn') })
+    s.on('race:snap', (q: RaceSnap, w: number) => raceTo.current?.(q, w))
     s.on('war:snap', (q: Snap) => snapTo.current?.(q))
     s.on('ended', (why?: string) => stop('ended', why === 'out' ? 'out' : 'ended'))
-    s.on('lostwar', () => { setWar(null); Say.current('warLost') })
+    s.on('lostwar', () => { setWar(null); setRace(null); Say.current('warLost') })
     // Someone opened this very seat in another tab. Nothing is lost: step aside and offer to take it back.
     s.on('replaced', () => { seat.current = null; seated.current = false; forget.current(); release(); sock.current = null; s.disconnect(); setStatus('elsewhere'); setCursors({}) })
     s.on('seal', (t: string) => { const c = seat.current?.code; if (c && typeof t === 'string') ls.set(sealKey(c), t) })
@@ -228,7 +234,9 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
   const curT = useRef(0)
   /** One steady object, so the battle view is never rebuilt by a render. */
   const line = useMemo<WarLine>(() => ({ onSnap: f => { snapTo.current = f }, steer: (n, x, y, d = 0, a = 0) => { const s = sock.current; if (!s) return; const q = [n, Math.round(x * 100) / 100, Math.round(y * 100) / 100, d, Math.round(a)] as const; if (d !== slides.current) { slides.current = d; s.emit('war:in', ...q) } else s.volatile.emit('war:in', ...q) }, toss: (a, hand = 0, far = 0) => sock.current?.emit('war:throw', Math.round(a * 10) / 10, hand, Math.round(far)), power: () => { sock.current?.emit('war:power', ++pows.current) }, quit: () => sock.current?.emit('war:quit'), here: () => sock.current?.emit('war:here'), ping: () => rtt.current }), [])
-  useEffect(() => { if (!war || war.phase === 'done') return; const f = () => { const t = performance.now(); sock.current?.volatile.emit('t', () => { rtt.current += (Math.min(900, performance.now() - t) - rtt.current) * 0.4 }) }; f(); const i = setInterval(f, 1000); return () => clearInterval(i) }, [war?.id, war?.phase])
+  const raceLine = useMemo<RaceLine>(() => ({ onSnap: f => { raceTo.current = f }, send: (c, l) => sock.current?.volatile.emit('race:in', c, l), here: () => sock.current?.emit('race:here'), quit: () => sock.current?.emit('race:quit'), ping: () => rtt.current }), [])
+  const going = (war && war.phase !== 'done' ? war.id : '') + (race && race.phase !== 'done' ? race.id : '')
+  useEffect(() => { if (!going) return; const f = () => { const t = performance.now(); sock.current?.volatile.emit('t', () => { rtt.current += (Math.min(900, performance.now() - t) - rtt.current) * 0.4 }) }; f(); const i = setInterval(f, 1000); return () => clearInterval(i) }, [going])
   useEffect(() => { const t = setInterval(() => setCursors(c => { const n = Object.fromEntries(Object.entries(c).filter(([, v]) => Date.now() - v.t < 6000)); return Object.keys(n).length === Object.keys(c).length ? c : n }), 2000); return () => { clearInterval(t); sock.current?.disconnect(); sock.current = null } }, [])
   return {
     status, err, state, you, slow, cursors, floats, roomCtl, pals: view?.pals ?? [], setErr,
@@ -240,9 +248,12 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
     end: () => sock.current?.emit('end', () => undefined),
     kick: (id: string) => new Promise<Ack>(ok => sock.current?.emit('kick', id, ok)),
     consent: (v: boolean) => want({ inCard: v }),
-    host: (p: Partial<Pick<RoomState, 'bg' | 'greet' | 'shut' | 'mode'>>) => new Promise<Ack>(ok => sock.current?.emit('host', p, ok)),
+    host: (p: Partial<Pick<RoomState, 'bg' | 'greet' | 'shut' | 'mode' | 'game' | 'fill' | 'skill'>>) => new Promise<Ack>(ok => sock.current?.emit('host', p, ok)),
     cursor: (x: number, y: number, a?: number) => { const t = Date.now(); if (t - curT.current < 70) return; curT.current = t; sock.current?.volatile.emit('cur', { x, y, a }) },
-    war, line, closeWar: () => setWar(null),
+    war, line, closeWar: () => setWar(null), race, raceLine, closeRace: () => setRace(null),
+    track: (v: TrackId | 'any' | '') => { put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, track: v } : m)) })); tell('track', v) },
+    ride: (v: number) => { put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, ride: v } : m)) })); tell('ride', v) },
+    startRace: () => new Promise<Ack>(ok => sock.current?.emit('race:start', ok)),
     ready: (v: boolean) => { put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, ready: v } : m)) })); tell('ready', v) },
     vote: (v: MapId | 'any' | '') => { put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, vote: v } : m)) })); tell('vote', v) },
     side: (v: 0 | 1) => { put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, team: v } : m)) })); tell('side', v) },

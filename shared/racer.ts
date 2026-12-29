@@ -1,4 +1,5 @@
-import { B, BALL, IDLE, KART, TICK, type Input, type Kart, type Race } from './race'
+import { B, BALL, IDLE, KART, RIDES, TICK, type Input, type Kart, type Race, type RaceInfo } from './race'
+import { DEFAULT_MAN } from './scene'
 /** Robots that really drive: they get the same wishes as a thumb (a direction and three buttons), the same kart and the same boxes. No extra speed, no waiting for the player. What differs between the levels is how well they drive. */
 export type Level = 0 | 1 | 2
 type Skill = { /** seconds he looks ahead */ look: number; /** steers this hard towards his line */ hand: number; /** of the full pedal */ foot: number; /** uses drifts from this much bend */ slide: number; /** how much of the corner speed he dares */ dare: number; /** wanders off his line by this much */ sway: number; /** seconds before he uses what he found */ wait: [number, number]; nerve: number; /** a mistake every so many seconds */ slip: number }
@@ -51,3 +52,11 @@ export class Robots {
     return { s: Math.round(steer * 100) / 100, b, u, h: k.helped }
   }
 }
+
+/** Machines wear the names of things in the kitchen, so nobody takes them for people. */
+export const BOTS = [{ id: 'b0', n: ['قوري', 'Teapot'], hat: 'pot', scarf: 'stripe' }, { id: 'b1', n: ['مكناسة', 'Broom'], hat: 'beanie', scarf: 'plaid' }, { id: 'b2', n: ['صوبة', 'Heater'], hat: 'top', scarf: 'dots' }, { id: 'b3', n: ['ملعقة', 'Spoon'], hat: 'party', scarf: 'nordic' }, { id: 'b4', n: ['صينية', 'Tray'], hat: 'santa', scarf: 'knit' }] as const
+const SKILL: Record<Level, Level[]> = { 0: [0, 0, 0, 0, 1], 1: [0, 1, 1, 1, 2], 2: [1, 2, 2, 2, 2] }
+export const skillOf = (l: Level) => (id: string): Level => SKILL[l][Number(id[1])] ?? 1
+export const isBot = (id: string) => BOTS.some(b => b.id === id)
+/** `n` robots for the empty places; `ride` is where their choice of sledge starts. */
+export const botLooks = (n: number, ride: number): RaceInfo['looks'] => BOTS.slice(0, n).map((b, i) => ({ id: b.id, name: b.n[0], man: { ...DEFAULT_MAN, hat: b.hat, scarf: b.scarf, a: 0 }, pins: [], ride: (ride + 1 + i) % RIDES, bot: true }))

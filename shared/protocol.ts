@@ -1,9 +1,11 @@
 import type { Item, Man, Tree } from './scene'
 import type { WarInfo } from './war'
 import type { MapId } from './maps'
-export type Member = { id: string; name: string; online: boolean; inCard: boolean; man: Man; manRev: number; /** wants to play the next snow war */ ready?: boolean; /** where he would like to play it */ vote?: MapId | 'any' | ''; /** his side when sides play */ team?: 0 | 1 }
+import type { RaceInfo } from './race'
+import type { TrackId } from './track'
+export type Member = { id: string; name: string; online: boolean; inCard: boolean; man: Man; manRev: number; /** wants to play the next snow war */ ready?: boolean; /** where he would like to play it */ vote?: MapId | 'any' | ''; /** his side when sides play */ team?: 0 | 1; /** where he would like to race, and in what */ track?: TrackId | 'any' | ''; ride?: number }
 export type RoomItem = Item & { rev: number; by: string }
-export type RoomState = { code: string; bg: string; greet: number; /** nobody new may come in */ shut?: boolean; hostId: string; rev: number; members: Member[]; tree: Tree; items: RoomItem[]; /** the match going on right now, for anyone who walks in */ war?: WarInfo | null; /** the round that has just ended, for a phone that slept through the end */ last?: WarInfo | null; /** which town this server plays in */ town?: number; mode?: 'ffa' | 'team' }
+export type RoomState = { code: string; bg: string; greet: number; /** nobody new may come in */ shut?: boolean; hostId: string; rev: number; members: Member[]; tree: Tree; items: RoomItem[]; /** the match going on right now, for anyone who walks in */ war?: WarInfo | null; /** the round that has just ended, for a phone that slept through the end */ last?: WarInfo | null; /** which town this server plays in */ town?: number; mode?: 'ffa' | 'team'; /** what the room is about to play */ game?: 'war' | 'race'; /** empty places on the grid go to robots, and how well those drive */ fill?: boolean; skill?: 0 | 1 | 2; race?: RaceInfo | null; lastRace?: RaceInfo | null }
 export type Op =
   | { id: string; t: 'add'; item: Item }
   | { id: string; t: 'set'; item: string; rev: number; p: Partial<Item> }
