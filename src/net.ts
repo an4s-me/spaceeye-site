@@ -58,7 +58,7 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
     }
     const s = { ...s0, items, tree, members: withMine(s0.members) }; St.current = s; setState(s)
   }
-  const withMine = (l: RoomState['members']) => { const m = mine.current, w = wish.current; return m || w ? l.map(x => (x.id === You.current ? { ...x, ...w, ...(m ? { man: m } : {}) } : x)) : l }
+  const own = useRef(new Map<string, { v: unknown }>()), withMine = (l: RoomState['members']) => { const m = mine.current, w = wish.current, o = own.current; return m || w || o.size ? l.map(x => (x.id === You.current ? { ...x, ...w, ...(m ? { man: m } : {}), ...Object.fromEntries([...o].map(([k, q]) => [k, q.v])) } : x)) : l }
 
   /** My newest design until the server says it has it, and the number of the change it belongs to. */
   const mine = useRef<Man | null>(null), mt = useRef(0), mseq = useRef(0), stale = useRef(false), /** my name and «show me on the card», likewise */ wish = useRef<{ name?: string; inCard?: boolean } | null>(null)
@@ -74,8 +74,8 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
      setOvr({}); setStatus('in'); setErr(''); setSlow(false); seated.current = true; resend.current() }
   const syncT = useRef(0), sync = () => sock.current?.emit('sync', (r: { ok: boolean; err?: string; state?: RoomState }) => { if (r.ok && r.state) set(r.state); else if (r.err === 'rate' && !syncT.current) syncT.current = window.setTimeout(() => { syncT.current = 0; sync() }, 900) })
 
-  /** Shown at once here; if the server says no, its own picture of the room comes back. */
-  const tell = (ev: string, v: unknown) => sock.current?.emit(ev, v, (a?: { ok: boolean }) => { if (a && !a.ok) setTimeout(sync, 900) })
+  /** Shown at once here; if the server says no, its own picture of the room comes back. My own choices on their way to the server. A list of members sent before it heard them must not undo them on this screen: a "ready" that flickers off for one trip swallows the tap on "start". */
+  const pick = (k: 'track' | 'ride' | 'ready' | 'vote' | 'team', ev: string, v: unknown) => { const q = { v }; own.current.set(k, q); put(s => ({ ...s, members: withMine(s.members) })); sock.current?.emit(ev, v, (a?: { ok: boolean }) => { if (own.current.get(k) === q) own.current.delete(k); if (a && !a.ok) setTimeout(sync, 900) }) }
   const pushWish = () => { const w = wish.current, s = sock.current; if (!w || !s?.connected || !seated.current) return; for (const k of ['name', 'inCard'] as const) { const v = w[k]; if (v === undefined) continue; s.timeout(6000).emit(k === 'name' ? 'name' : 'consent', v, (e: Error | null, a?: { ok: boolean; err?: string }) => { const n = wish.current; if (!n || n[k] !== v) return; if (e || (a && !a.ok && a.err !== 'name')) { setTimeout(pushWish, 1200); return } const { [k]: _, ...rest } = n; wish.current = Object.keys(rest).length ? rest : null }) } }
   const want = (w: { name?: string; inCard?: boolean }) => { wish.current = { ...wish.current, ...w }; put(s => ({ ...s, members: withMine(s.members) })); pushWish() }
 
@@ -88,7 +88,7 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
       const q = seat.current; if (!q) return
       s.emit('rejoin', { code: q.code, id: q.id, key: q.key, seal: ls.get(sealKey(q.code)) ?? undefined }, (r: Entry) => { if (r.ok) { entered(r, q.name); Say.current('back2') } else if (r.err === 'rate') setTimeout(() => s.disconnect().connect(), 3000); else stop('ended', r.err === 'seat' ? 'room_not_found' : r.err) })
     })
-    s.on('disconnect', why => { seated.current = false; if (seat.current && why !== 'io client disconnect') { setStatus('lost'); setCursors({}); if (why === 'io server disconnect') stop('ended', 'room_not_found') } })
+    s.on('disconnect', why => { seated.current = false; own.current.clear(); if (seat.current && why !== 'io client disconnect') { setStatus('lost'); setCursors({}); if (why === 'io server disconnect') stop('ended', 'room_not_found') } })
     s.on('members', (m: { hostId: string; members: RoomState['members']; left?: string }) => {
       const p = St.current; if (!p) return
       m.members.forEach(x => { if (x.id !== You.current && !p.members.some(y => y.id === x.id)) Say.current('joined', x.name) })
@@ -251,12 +251,12 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
     host: (p: Partial<Pick<RoomState, 'bg' | 'greet' | 'shut' | 'mode' | 'game' | 'fill' | 'skill'>>) => new Promise<Ack>(ok => sock.current?.emit('host', p, ok)),
     cursor: (x: number, y: number, a?: number) => { const t = Date.now(); if (t - curT.current < 70) return; curT.current = t; sock.current?.volatile.emit('cur', { x, y, a }) },
     war, line, closeWar: () => setWar(null), race, raceLine, closeRace: () => setRace(null),
-    track: (v: TrackId | 'any' | '') => { put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, track: v } : m)) })); tell('track', v) },
-    ride: (v: number) => { put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, ride: v } : m)) })); tell('ride', v) },
+    track: (v: TrackId | 'any' | '') => pick('track', 'track', v),
+    ride: (v: number) => pick('ride', 'ride', v),
     startRace: () => new Promise<Ack>(ok => sock.current?.emit('race:start', ok)),
-    ready: (v: boolean) => { put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, ready: v } : m)) })); tell('ready', v) },
-    vote: (v: MapId | 'any' | '') => { put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, vote: v } : m)) })); tell('vote', v) },
-    side: (v: 0 | 1) => { put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, team: v } : m)) })); tell('side', v) },
+    ready: (v: boolean) => pick('ready', 'ready', v),
+    vote: (v: MapId | 'any' | '') => pick('vote', 'vote', v),
+    side: (v: 0 | 1) => pick('team', 'side', v),
     startWar: () => new Promise<Ack>(ok => sock.current?.emit('war:start', ok)),
     react: (k: string) => sock.current?.emit('react', k),
     /** What is pinned on my own snowman comes in with him. */
