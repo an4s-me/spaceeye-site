@@ -106,7 +106,7 @@ const paintLand = (land: Land) => {
     // inside the caves the ground is bare, blue and hard
     for (const z of land.zones) if (z.k === 'pack' && z.t === 'r') { flat(g => g.fillRect(z.x - z.w / 2, z.y - z.h / 2 - 10, z.w, z.h + 20), 92, 250, 12); soft(A, 16, () => { A.fillStyle = '#8FB3CC'; A.fillRect(z.x - z.w / 2 + 34, z.y - z.h / 2, z.w - 68, z.h) }); for (let i = 0; i < 60; i++) { const x = z.x + (((i * 0.618) % 1) - 0.5) * (z.w - 80), y = z.y + (((i * 0.377) % 1) - 0.5) * z.h; A.fillStyle = ['#6E8AA6', '#A9C6DA', '#5F7C9A'][i % 3]; A.beginPath(); A.ellipse(x, y, 5 + (i % 5) * 2, 3 + (i % 3) * 1.4, i, 0, 7); A.fill() } }
     for (const q of [0, 1]) { const m = (v: number) => (q ? X * 2 - v : v); trail([[m(620), 1460], [m(760), 1560], [m(930), 1700]]); trail([[m(180), 700], [m(200), 860], [m(290), 980]]); trail([[m(1380), 640], [m(1330), 780], [m(1380), 1000]]); trail([[m(1000), 2260], [m(1160), 2240], [m(1330), 2360]]); trail([[m(560), 1130], [m(520), 1000], [m(620), 900]], 0.7) }
-    for (const [p] of land.ways.slice(0, 6)) for (const o of [-14, 14]) for (const [c, w] of [['rgba(150,150,150,.7)', 10], ['rgba(46,46,46,.9)', 5]] as const) { H.save(); H.translate(0, o); H.strokeStyle = c; H.lineWidth = w; line(H, p); H.restore() }
+    for (const [p] of land.ways.slice(2, 6).map(([p, w]) => [p.map(([x, y], i) => [x + (i % 2 ? 9 : -9), y + (i % 2 ? -7 : 7)] as P), w] as const)) for (const o of [-14, 14]) for (const [c, w] of [['rgba(150,150,150,.7)', 10], ['rgba(46,46,46,.9)', 5]] as const) { H.save(); H.translate(0, o); H.strokeStyle = c; H.lineWidth = w; line(H, p); H.restore() }
   }
 
   // where a stove or a fire keeps the snow away
