@@ -1,6 +1,6 @@
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BGS, REACTIONS } from '../../shared/ids'
-import { TOWN } from '../../shared/war'
+import type { MapId } from '../../shared/maps'
 import { cleanMan, DEFAULT_MAN, DEFAULT_TEXT, LIMITS, W, H, type Item, type Man } from '../../shared/scene'
 import { MOODS } from '../presets'
 import { CODE_RE, normCode } from '../../shared/protocol'
@@ -16,7 +16,8 @@ import { claim, oldSeat, seatBusy, tabSeat, useRoom, wake, type RoomApi } from '
 import { ls } from '../store'
 import { Studio } from './Studio'
 import { ExportSheet } from './ExportSheet'
-import { canTown, HeadArt, Ico, ItemArt, Sheet, useWide } from './bits'
+import { HeadArt, Ico, ItemArt, Sheet, useWide } from './bits'
+import { Lobby, SIDES, Train } from './Lobby'
 import { BG_INK } from '../art/sky'
 import { part } from './Safe'
 
@@ -89,19 +90,19 @@ const NameBox = ({ now, on, t }: { now: string; on: (n: string) => void; t: (k: 
 const War = part(() => import('../war/War').then(m => ({ default: m.War }))), Stroll = part(() => import('../war/Stroll'))
 const Live = ({ r, lang, toast, go, guard }: { r: RoomApi } & Pick<Props, 'lang' | 'toast' | 'go' | 'guard'>) => {
   const t = T(lang), s = r.state!, me = s.members.find(m => m.id === r.you) ?? s.members[0], host = s.hostId === r.you, others = s.members.filter(m => m.id !== r.you), scene = r.roomCtl!.scene, lost = r.status === 'lost', wide = useWide()
-  const [turn, setTurn] = useState(0), [asked, setAsked] = useState(() => !!ls.get('thaljati:name')), [sheet, setSheet] = useState<'' | 'invite' | 'card' | 'leave' | 'end' | 'members' | 'war' | 'wincard' | 'out'>(host && s.members.length === 1 ? 'invite' : '')
-  const [asIs, setAsIs] = useState(false), [out, setOut] = useState(''), [faces, setFaces] = useState<Record<string, number>>({}), linkBox = useRef<HTMLInputElement>(null), [watching, setWatching] = useState(false), [stroll, setStroll] = useState(false), war = r.war, fighter = !!war?.looks.some(l => l.id === r.you), [quitId, setQuitId] = useState(''), inWar = !!war && (war.phase === 'done' ? fighter || watching : (fighter && quitId !== war.id) || watching)
+  const [turn, setTurn] = useState(0), [asked, setAsked] = useState(() => !!ls.get('thaljati:name')), [sheet, setSheet] = useState<'' | 'invite' | 'card' | 'leave' | 'end' | 'members' | 'war' | 'wincard' | 'out' | 'train'>(host && s.members.length === 1 ? 'invite' : '')
+  const [asIs, setAsIs] = useState(false), [out, setOut] = useState(''), [faces, setFaces] = useState<Record<string, number>>({}), linkBox = useRef<HTMLInputElement>(null), [watching, setWatching] = useState(false), [stroll, setStroll] = useState<MapId | null>(null), war = r.war, fighter = !!war?.looks.some(l => l.id === r.you), [quitId, setQuitId] = useState(''), inWar = !!war && (war.phase === 'done' ? fighter || watching : (fighter && quitId !== war.id) || watching)
   useEffect(() => { if (sheet === 'war' || me.ready) { import('../war/War').catch(() => 0); import('../war/world').catch(() => 0) } }, [sheet, me.ready])
   const readyN = s.members.filter(m => m.ready && m.online).length
   // the round begins: whoever said «ready» is taken there, from any sheet and from a walk through the town
-  useEffect(() => { if (war && war.phase !== 'done' && fighter) { setSheet(''); setStroll(false) } }, [war?.id])
+  useEffect(() => { if (war && war.phase !== 'done' && fighter) { setSheet(''); setStroll(null) } }, [war?.id])
   /** The phone's Back button, or another invite opened in this tab: close what is open first, and ask before leaving the others. */
   const [to, setTo] = useState(''), [backs, setBacks] = useState(0), At = useRef({ sheet, stroll, inWar }); At.current = { sheet, stroll, inWar }
   useEffect(() => {
     guard.current = h => {
       if (h === 'room-' + s.code) return false
       history.pushState(history.state, '', '#room-' + s.code); const a = At.current, other = h.startsWith('room-')
-      if (a.inWar) setBacks(n => n + 1); else if (a.stroll && !other) setStroll(false); else if (a.sheet && a.sheet !== 'leave' && !other) setSheet(a.sheet === 'out' ? 'members' : ''); else { setTo(h); setStroll(false); setSheet('leave') }
+      if (a.inWar) setBacks(n => n + 1); else if (a.stroll && !other) setStroll(null); else if (a.sheet && a.sheet !== 'leave' && !other) setSheet(a.sheet === 'out' ? 'members' : ''); else { setTo(h); setStroll(null); setSheet('leave') }
       return true
     }
     return () => { guard.current = null }
@@ -164,14 +165,12 @@ const Live = ({ r, lang, toast, go, guard }: { r: RoomApi } & Pick<Props, 'lang'
   const pose = <div className="pose">{aged ? <button className="link" data-a="again" onClick={() => setSnap(now)}><Ico n="camera" />{t('photoOld')}</button> : null}<div className="seg" role="group" aria-label={t('camLab')}><button data-cam="all" aria-pressed={!asIs} onClick={() => { setAsIs(false); setFaces({}) }}>{t('camAll')}</button><button data-cam="as" aria-pressed={asIs} onClick={() => { setAsIs(true); setFaces({}) }}>{t('camAs')}</button></div>
     <div className="turns" role="group" aria-label={t('camTurn')}>{inShot.map(p => { const a = faces[p.id] ?? (asIs ? p.man.a : 0); return <button key={p.id} data-turn={p.id} aria-label={`${p.name} ${Math.round(a)}°`} style={{ ['--hue' as string]: hue(p.id) }} onClick={() => setFaces({ ...faces, [p.id]: wrapDeg(Math.round(a / 45) * 45 + 45) })}><HeadArt m={p.man} /><i style={{ transform: `rotate(${-a}deg)` }} /></button> })}</div><small>{t('camTurn')}</small></div>
   const start = async () => { const a = await r.startWar(); if (!a.ok) toast(why(lang, a.err)) }
-  const lobby = (after?: boolean) => <><ul className="crew3">{s.members.map(m => <li key={m.id} className={(m.ready ? 'yes' : '') + (m.online ? '' : ' off')} style={{ ['--hue' as string]: hue(m.id) }}><span className="face"><HeadArt m={m.man} /></span><b dir="auto">{m.name}</b><small>{t(!m.online ? 'st_off' : m.ready ? 'st_ready' : 'warNot')}</small></li>)}</ul>
-    {s.town !== TOWN ? <p className="hint" data-a="warold" role="status">{t('warOld')}</p> : canTown() ? <button className={'felt big' + (me.ready ? ' quiet' : ' gold')} data-a="ready" aria-pressed={!!me.ready} onClick={() => r.ready(!me.ready)}><Ico n={me.ready ? 'check' : 'snowball'} />{t(me.ready ? 'warUnready' : after ? 'again' : 'warReady')}</button> : <p className="hint" data-a="no3d">{t('no3d')}</p>}
-    {host ? <button className="felt big" data-a="start" disabled={readyN < 2} onClick={() => void start()}>{t('warGo')}{readyN ? <i className="cnt" dir="ltr">{readyN}</i> : null}</button> : null}<p className="hint">{t(readyN < 2 ? 'warNeed' : host ? 'warB' : 'warHost')}</p></>
+  const lobby = (after?: boolean) => <Lobby s={s} you={r.you} hue={hue} t={t} after={after} ready={r.ready} vote={r.vote} side={r.side} mode={mode => void r.host({ mode })} start={() => void start()} goTrain={after ? undefined : () => setSheet('train')} />
   const res = war?.phase === 'done' ? war.result : null
-  const result = res ? <section className="podium" role="dialog" aria-label={t('war')}><h2>{res.draw ? t('drawIs') : <>{t('winIs')}<b dir="auto">{res.rows[0].name}</b></>}</h2><ol>{res.rows.map(q => { const l = war!.looks.find(z => z.id === q.id)!; return <li key={q.id} className={q.place === 1 ? 'first' : ''} style={{ ['--hue' as string]: hue(q.id) }}><i dir="ltr">{q.place}</i><span className="face"><HeadArt m={l.man} />{q.place === 1 ? <u className="crown"><Ico n="crown" /></u> : null}</span><b dir="auto">{q.name}</b><small>{q.hits} {t('hitsN')}</small><strong>{q.pts} {t('pts')}</strong></li> })}</ol>
+  const result = res ? <section className="podium" role="dialog" aria-label={t('war')}><h2>{res.draw ? t('drawIs') : res.side !== undefined ? <>{t('sideWin')}<b style={{ ['--side' as string]: SIDES[res.side] }}>{t(`side${res.side}`)}</b></> : <>{t('winIs')}<b dir="auto">{res.rows[0].name}</b></>}</h2>{res.sum ? <p className="sum" dir="ltr"><b style={{ background: SIDES[0] }}>{res.sum[0]}</b>:<b style={{ background: SIDES[1] }}>{res.sum[1]}</b></p> : null}<ol>{res.rows.map(q => { const l = war!.looks.find(z => z.id === q.id)!; return <li key={q.id} className={q.place === 1 ? 'first' : ''} style={{ ['--hue' as string]: hue(q.id) }}><i dir="ltr">{q.place}</i><span className="face"><HeadArt m={l.man} />{q.place === 1 ? <u className="crown"><Ico n="crown" /></u> : null}</span><b dir="auto">{q.name}</b><small>{q.hits} {t('hitsN')}</small><strong>{q.pts} {t('pts')}</strong>{q.team !== undefined ? <em style={{ background: SIDES[q.team] }} aria-label={t(`side${q.team}`)} /> : null}</li> })}</ol>
     <div className="row"><button className="felt gold" data-a="wincard" onClick={() => setSheet('wincard')}><Ico n="camera" />{t('winCard')}</button><button className="felt quiet" data-a="decorate" onClick={() => { r.ready(false); setWatching(false); r.closeWar() }}>{t('decorate')}</button></div>{lobby(true)}</section> : null
   if (inWar) return <><Suspense fallback={<main className="war"><p className="big" role="status">{t('cityLoad')}</p></main>}><War key={war!.id} info={war!} backs={backs} you={r.you} line={r.line} hue={hue} tree={townTree} t={t} lost={lost} result={result} onLeave={() => { if (fighter && war!.phase !== 'done') { r.line.quit(); setQuitId(war!.id) } setWatching(false); if (war!.phase === 'done') r.closeWar() }} /></Suspense>{winCard ? <ExportSheet card={winCard} lang={lang} title={t('winCard')} toast={toast} onClose={() => setSheet('')} /> : null}</>
-  if (stroll) return <Suspense fallback={null}><Stroll look={{ id: r.you, name: me.name, man: { ...me.man, a: 0 }, pins: r.pals.find(p => p.id === r.you) ? s.items.filter(i => i.m && i.by === r.you && !i.h) : [] }} hue={hue} tree={townTree} t={t} onLeave={() => setStroll(false)} /></Suspense>
+  if (stroll) return <Suspense fallback={null}><Stroll map={stroll} look={{ id: r.you, name: me.name, man: { ...me.man, a: 0 }, pins: r.pals.find(p => p.id === r.you) ? s.items.filter(i => i.m && i.by === r.you && !i.h) : [] }} hue={hue} tree={townTree} t={t} onLeave={() => setStroll(null)} /></Suspense>
   return <>
     <Studio mode="both" ctl={r.roomCtl!} lang={lang} startTab="crew" top={top} strip2={wide ? undefined : strip} side={side} toast={toast} shared crewPanel={crewPanel} crew={{ pals: r.pals, me: r.you, hue, away: t('st_off') }}
       tagOf={id => { const i = s.items.find(x => x.id === id); return i && !i.m ? `${t('by')} ${nameOf(i.by) || '…'}` : undefined }} onTurn={setTurn} onPointer={(x, y) => { const q = pin(here, x, y); r.cursor(q.x, q.y, q.t ? q.a : undefined) }}>{cursors}</Studio>
@@ -193,7 +192,8 @@ const Live = ({ r, lang, toast, go, guard }: { r: RoomApi } & Pick<Props, 'lang'
         <h3>{t('cardGreet')}</h3><div className="ready">{GREET.map((g, i) => <button key={i} aria-pressed={s.greet === i} onClick={() => r.host({ greet: s.greet === i ? -1 : i })}>{g[lang === 'ar' ? 0 : 1]}</button>)}</div>
         <button className="link hot" onClick={() => setSheet('end')}>{t('end')}</button></div> : null}
       <p className="hint">{t('ttl')}</p></Sheet> : null}
-    {sheet === 'war' ? <Sheet label={t('war')} onClose={() => setSheet('')} cls="lobbyw"><button className="rb x" aria-label={t('close')} onClick={() => setSheet('')}><Ico n="close" /></button><h2>{t('war')}</h2><p className="hint">{t('warB')}</p>{lobby()}{canTown() ? <button className="link" data-a="stroll" onClick={() => { setSheet(''); setStroll(true) }}>{t('warWalk')}</button> : null}</Sheet> : null}
+    {sheet === 'war' ? <Sheet label={t('war')} onClose={() => setSheet('')} cls="lobbyw"><button className="rb x" aria-label={t('close')} onClick={() => setSheet('')}><Ico n="close" /></button><h2>{t('war')}</h2>{lobby()}</Sheet> : null}
+    {sheet === 'train' ? <Sheet label={t('trainT')} onClose={() => setSheet('war')} cls="lobbyw"><button className="rb x" aria-label={t('close')} onClick={() => setSheet('war')}><Ico n="close" /></button><h2>{t('trainT')}</h2><Train t={t} on={m => { setSheet(''); setStroll(m) }} onBack={() => setSheet('war')} /></Sheet> : null}
     {shoot ? <ExportSheet card={shoot.card} film={shoot.film} lang={lang} title={t('r_all')} toast={toast} extra={pose} onClose={() => setSheet('')} /> : null}
     {sheet === 'leave' ? <Sheet label={t('leaveQ')} onClose={() => { setTo(''); setSheet('') }} cls="small"><h2>{t('leaveQ')}</h2><p>{t('leaveB')}</p><div className="row"><button className="felt" onClick={() => { guard.current = null; left.add(s.code); r.leave(); go(to, true) }}>{t('leave')}</button><button className="felt quiet" onClick={() => { setTo(''); setSheet('') }}>{t('stayIn')}</button></div></Sheet> : null}
     {sheet === 'out' ? <Sheet label={t('kick')} onClose={() => setSheet('members')} cls="small"><h2><bdi>{nameOf(out)}</bdi><br />{t('kickQ')}</h2><p>{t('kickB')}</p><div className="row"><button className="felt" data-a="outshut" onClick={() => { void r.host({ shut: true }); void r.kick(out); setSheet('members') }}>{t('kickShut')}</button><button className="felt quiet" data-a="outonly" onClick={() => { void r.kick(out); setSheet('members') }}>{t('kickOnly')}</button><button className="link" onClick={() => setSheet('members')}>{t('cancel')}</button></div></Sheet> : null}

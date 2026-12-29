@@ -84,6 +84,7 @@ export class World {
   get ready() { return performance.now() > this.cdAt }
   /** The toy in his hands, unless he has put it away for a snowball. */ bare = false
   get arm(): Arm { return this.bare || !this.am ? 0 : this.has } private has: Arm = 0; private am = 0
+  /** Puts the toy away for a snowball, or takes it back. */ swap() { if (!this.has || !this.am) return false; this.bare = !this.bare; return true }
   /** Whether that one can be hurt by him at all. */
   private foe(id: string) { if (id === this.you) return false; const t = (q: string) => this.info.looks.find(l => l.id === q)?.team, a = t(this.you); return a === undefined || a !== t(id) }
   /** Straight at the one nearest to `a`, allowing for his steps while the shot is on its way. */

@@ -10,6 +10,7 @@ const WIDE = '(min-width: 900px) and (min-height: 500px)'
 /** A screen with a whole side panel to spare. */
 export const useWide = () => useSyncExternalStore(f => { const q = matchMedia(WIDE); q.addEventListener('change', f); return () => q.removeEventListener('change', f) }, () => matchMedia(WIDE).matches)
 const P: Record<string, string> = {
+  ask: 'M9 9.200a3.100 3.100 0 1 1 4.600 2.700q-1.600.9-1.600 2.600M12 17.800v.2', slide: 'M3 17.500q6 2 13-1.500M4 12.500h5M6 8h5M13.500 12.500a3.600 3.600 0 1 0 .01 0M20 6l1.500 1.500', dice: 'M5 5h14v14H5zM9 9v.1M15 15v.1M12 12v.1M15 9v.1M9 15v.1', swap: 'M4 9h13l-3.500-3.500M20 15H7l3.500 3.500',
   grab: 'M4 9.500h16M4 14.500h16', play: 'M8 5.500v13l11-6.500z',
   add: 'M9.500 11a3.300 3.300 0 1 0 0-.01M3.500 19.500q.5-5 6-5t6 5M18.500 7.500v7M15 11h7', chat: 'M5 19.500l1.200-3.600A8 8 0 1 1 9 18.300zM9 10.500q1 3.500 5 4.500l1-1.300',
   zoom: 'M10.500 4a6.500 6.500 0 1 0 .01 0M15.500 15.500L21 21M10.500 7.500v6M7.500 10.500h6', chleft: 'M15 6l-6 6 6 6', chright: 'M9 6l6 6-6 6', chup: 'M6 15l6-6 6 6', chdown: 'M6 9l6 6 6-6', crowd: 'M8 6a3 3 0 1 0 .01 0M16.500 7a2.500 2.500 0 1 0 .01 0M2.500 19q.5-6 5.500-6t5.500 6M15 13.500q5.500-1 6.500 5', camera: 'M4 7.500h3.500l1.500-2.500h6l1.500 2.500H20V19H4zM12 9.500a3.500 3.500 0 1 0 .01 0', crown: 'M4 18h16M4 8l4 4 4-6 4 6 4-4-1.500 7h-13z', gear: 'M12 8.500a3.500 3.500 0 1 0 .01 0M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100',
