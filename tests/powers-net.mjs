@@ -1,0 +1,31 @@
+// The six frost powers in real rooms, over real sockets, on all four maps: two people walk to the boxes, use what they get, and each one's picture is compared with the other's. node tests/powers-net.mjs [rounds=2]
+import { io } from 'socket.io-client'; import { execFileSync, spawn } from 'node:child_process'; import { readFileSync } from 'node:fs'
+execFileSync('node_modules/.bin/esbuild', ['tests/powers-net-lib.ts', '--bundle', '--platform=node', '--format=esm', '--outfile=/tmp/powers-net-lib.mjs', '--log-level=error']); const { Paths, landOf, MAPS, BOX, F, POWER } = await import('/tmp/powers-net-lib.mjs')
+const TOWN = +/TOWN = (\d+)/.exec(readFileSync('shared/war.ts', 'utf8'))[1], PORT = 8866, W = ms => new Promise(r => setTimeout(r, ms)), ROUNDS = +(process.argv[2] ?? 2); let pass = 0; const bad = [], ok = (n, c, x = '') => { if (c) { pass++; console.log('  ok  ', n, x) } else { bad.push(n); console.log('  FAIL', n, x) } }
+const srv = spawn('node', ['dist-server/index.js'], { env: { ...process.env, PORT, TEST_FAST: '1' }, stdio: 'ignore' }); process.on('exit', () => srv.kill('SIGKILL')); await W(1000)
+const NAME = ['', 'vanish', 'carpet', 'crystal leap', 'speed', 'shell', 'frost'], uses = [], leaks = [], unsafe = [], twice = [], over = []; let drops = 0
+const wire = p => { const s = io(`http://localhost:${PORT}/`, { transports: ['websocket'], forceNew: true, reconnection: false, auth: { town: TOWN } }); s.on('war', w => { if (w.phase !== 'done') { p.map = w.map; s.emit('war:here') } else p.done = true }); s.on('war:snap', q => p.see(q)); return s }
+const play = async (map, round) => {
+  const L = landOf(map), G = new Paths(L), all = G.flood((L.spawns[0].x), (L.spawns[0].y)), can = (x, y) => all[G.at(x, y)] < 1e9, P = [0, 1].map(i => ({ i, n: 1, pows: 0, last: null, box: null, way: null })); for (const p of P) p.see = q => { p.last = q }
+  for (const p of P) { p.s = wire(p); const r = await p.s.emitWithAck(p.i ? 'join' : 'create', { code: P[0].code, name: 'p' + p.i, man: {} }); p.id = r.you; p.key = r.key; p.code = r.state.code } for (const p of P) { await p.s.emitWithAck('vote', map); await p.s.emitWithAck('ready', true) } await P[0].s.emitWithAck('war:start')
+  const row = (p, id) => p.last?.f.find(f => f[0] === id), live = {}
+  while (!P[0].done && !P[1].done) {
+    await W(50); for (const p of P) {
+      const q = p.last, m = row(p, p.id), o = P[1 - p.i]; if (!q || !m || q.p !== 'play' || p.off) continue
+      // what the other one's page is told about somebody hidden
+      const u = live[p.id]; if (m[20] === 1 && u && q.t - u.t0 > 300) { const seen = row(o, p.id); if (seen && o.last.t >= u.t0 + 300 && Math.abs(o.last.t - q.t) < 60) { const d = Math.hypot(seen[1] - m[1], seen[2] - m[2]); u.far = Math.max(u.far, d); u.flag ||= !!(seen[7] & F.hid); u.moved += 1 } }
+      if (u && m[20] !== u.k) { uses.push({ map, k: u.k, s: (q.t - u.t0) / 1000, far: u.far, flag: u.flag }); if (!can(m[1], m[2]) && !(m[7] & F.out)) unsafe.push(`${map} ${NAME[u.k]} ended at ${m[1]},${m[2]}`); delete live[p.id] }
+      if (!u && m[20]) live[p.id] = { k: m[20], t0: q.t, far: 0, flag: false, moved: 0 }
+      if (m[19] && m[20]) over.push('ok') // one waiting in the pocket while one works is allowed; two working at once cannot even be written down
+      if (m[19] && !m[20] && !m[22] && !p.wait) { p.wait = true; const k = m[19], was = m[21]; p.s.emit('war:power', ++p.pows); p.s.emit('war:power', p.pows); p.s.emit('war:power', p.pows); void was; if (k === 3) { const x = m[1], y = m[2]; setTimeout(() => { const z = row(p, p.id); if (z) { const d = Math.hypot(z[1] - x, z[2] - y); uses.push({ map, k: 3, leap: d }); if (!can(z[1], z[2])) unsafe.push(`${map} leap to ${z[1]},${z[2]}`) } }, 700) } else if (k === 6) uses.push({ map, k: 6 }); setTimeout(() => { p.wait = false }, 1500)
+        // the line breaks right after the press; the page comes back and says the same number again
+        if (p.i === 0 && round === 0 && !p.cut && k !== 3 && k !== 6) { p.cut = true; p.off = true; await W(200); const before = row(p, p.id)[21]; p.s.disconnect(); await W(900); p.s = wire(p); const r = await p.s.emitWithAck('rejoin', { code: p.code, id: p.id, key: p.key }); await W(250); p.s.emit('war:power', p.pows); await W(250); const z = row(p, p.id); drops++; if (!r.ok || z[21] > before + 1 || (z[20] && z[20] !== k)) twice.push(`${map} ${NAME[k]} ${before} → ${z[21]}`); p.off = false } }
+      const want = q.k.filter(v => v[3] === BOX).sort((a, b) => Math.hypot(a[1] - m[1], a[2] - m[2]) - Math.hypot(b[1] - m[1], b[2] - m[2]))[0], to = want ?? [0, (L.x0 + L.x1) / 2 + (p.i ? 300 : -300), (L.y0 + L.y1) / 2]; if (p.box !== to[0] || !p.way) { p.box = to[0]; p.way = G.flood(to[1], to[2]) } const g = G.step(p.way, m[1], m[2]), { x, y } = g, l = Math.hypot(x, y) || 1; p.s.emit('war:in', ++p.n, x / l, y / l, 0, 0)
+    }
+  } P.forEach(p => p.s.disconnect())
+}
+for (let r = 0; r < ROUNDS; r++) await Promise.all(MAPS.map(m => play(m, r)))
+const LAST = POWER.last; for (const k of [1, 2, 4, 5]) { const l = uses.filter(u => u.k === k && u.s); const max = Math.max(...l.map(u => u.s)), min = Math.min(...l.map(u => u.s)); ok(`${NAME[k]}: used ${l.length} times on ${new Set(l.map(u => u.map)).size} maps, never longer than it says`, l.length > 0 && max < LAST[k] + 0.25, `${min.toFixed(2)}–${max.toFixed(2)} s of ${LAST[k]}`) }
+{ const l = uses.filter(u => u.k === 3 && u.leap); ok(`crystal leap: ${l.length} times on ${new Set(l.map(u => u.map)).size} maps, always far`, l.length > 0 && l.every(u => u.leap > 450), l.map(u => Math.round(u.leap)).join(' ')) } ok(`frost: used ${uses.filter(u => u.k === 6).length} times`, uses.some(u => u.k === 6))
+{ const l = uses.filter(u => u.k === 1 && u.s > 1.2); ok('somebody hidden: the other page is told so, and gets another place than the true one', l.length > 0 && l.every(u => u.flag) && l.some(u => u.far > 60), l.map(u => Math.round(u.far)).join(' ')) } ok('everybody ends on ground he can walk away from', !unsafe.length, unsafe.slice(0, 3).join('; ')); ok(`${drops} lines cut right after a press: nothing is used twice, nothing starts again`, drops > 0 && !twice.length, twice.join('; '))
+console.log(`\npowers over the line: ${pass} passed, ${bad.length} failed`); bad.forEach(x => console.log(' ✗', x)); process.exit(bad.length ? 1 : 0)
