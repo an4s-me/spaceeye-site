@@ -10,16 +10,16 @@ export const roadMat = (a: Air, fx: Fx, start: number) => new T.ShaderMaterial({
   fragmentShader: `${COMMON}${NOISE} uniform sampler2D uGrain; uniform float uStart; varying vec4 vM, vL; varying vec2 vU; varying vec3 vN, vP; varying float vD, vF;
 float ggx(float nh, float r){ float a = r*r, a2 = a*a, k = nh*nh*(a2-1.)+1.; return a2/(3.1416*k*k); }
 void main(){
-  vec3 n = normalize(vN), v = normalize(cameraPosition-vP); float s = vU.x, l = vU.y, road = smoothstep(.72,1.,vL.z), near = smoothstep(5200.,1500.,vD), warm = vL.x*vL.x*2.;
+  vec3 n = normalize(vN), v = normalize(cameraPosition-vP); float s = vU.x, l = vU.y, road = smoothstep(.72,1.,vL.z), near = smoothstep(5200.,1500.,vD), warm = vL.x*vL.x*2./(1.+vL.x*vL.x*1.5);
   vec3 snow = vec3(.80,.86,.97); vec3 alb = snow; float gloss = 0., rough = .4;
   vec4 g = texture2D(uGrain, vP.xz/230.); vec2 g2 = texture2D(uGrain, vP.xz/61.).xy-.5; float broad = vn(vP.xz/520.);
   if (road > .001 && l < 9000.) {
     /* packed by hundreds of runners: long soft grooves along the way */
     float w1 = fwidth(l)/26.; float gr = vn(vec2(s/760., l/34.)), gr2 = vn(vec2(s/260.+9., l/13.)); float ruts = mix(.5, gr*.65+gr2*.35, clamp(1.2-w1*1.5,0.,1.));
-    vec3 pack = mix(vec3(.60,.70,.90), vec3(.83,.89,.98), smoothstep(.25,.75,ruts)); alb = mix(alb, pack, road*.92);
+    vec3 pack = mix(vec3(.60,.70,.90), vec3(.83,.89,.98), smoothstep(.25,.75,ruts)); alb = mix(alb, pack*mix(1.,.86,road), road*.95);
     float ice = vM.x*road, tile = vM.y*road, st = vM.z*road, wood = smoothstep(.72,.98,vM.w)*st; st -= wood;
     if (ice > .01) { float c1 = abs(vn(vP.xz/210.)-.5), c2 = abs(vn(vP.xz/77.+31.)-.5); vec3 k = mix(vec3(.16,.42,.66), vec3(.42,.72,.90), vn(vP.xz/330.)); k += vec3(.45,.5,.5)*(smoothstep(.018,.0,c1)+.5*smoothstep(.02,.0,c2)*near); alb = mix(alb, k, ice*.95); gloss = max(gloss, ice); rough = .16; }
-    if (tile > .01) { vec2 q = vec2(s,l)/96., f = fract(q), w = fwidth(q)*1.2, id = floor(q); float ch = mod(id.x+id.y,2.); vec2 e = abs(f-.5); float star = smoothstep(.02,-.02, max(e.x+e.y-.34, max(e.x,e.y)-.25)); vec3 k = mix(vec3(.86,.79,.66), vec3(.24,.50,.50), ch); k = mix(k, ch > .5 ? vec3(.88,.78,.56) : vec3(.66,.24,.22), star*.9); float line = max(smoothstep(.5-.02-w.x,.5,e.x), smoothstep(.5-.02-w.y,.5,e.y)); k = mix(k, vec3(.52,.47,.42), line*.6*clamp(1.-max(w.x,w.y),0.,1.)); k = mix(k, vec3(.62,.60,.55), smoothstep(.45,1.1,max(w.x,w.y))); k = mix(k, snow, smoothstep(.62,.86,broad*.7+g.x*.4)*.35); alb = mix(alb, k, tile); gloss = max(gloss, tile*.6); rough = .28; }
+    if (tile > .01) { vec2 q = vec2(s,l)/96., f = fract(q), w = fwidth(q)*1.2, id = floor(q); float ch = mod(id.x+id.y,2.); vec2 e = abs(f-.5); float star = smoothstep(.02,-.02, max(e.x+e.y-.34, max(e.x,e.y)-.25)); vec3 k = mix(vec3(.70,.63,.50), vec3(.15,.38,.38), ch); k = mix(k, ch > .5 ? vec3(.88,.78,.56) : vec3(.66,.24,.22), star*.9); float line = max(smoothstep(.5-.02-w.x,.5,e.x), smoothstep(.5-.02-w.y,.5,e.y)); k = mix(k, vec3(.52,.47,.42), line*.6*clamp(1.-max(w.x,w.y),0.,1.)); k = mix(k, vec3(.62,.60,.55), smoothstep(.45,1.1,max(w.x,w.y))); k = mix(k, snow, smoothstep(.62,.86,broad*.7+g.x*.4)*.35); alb = mix(alb, k, tile); gloss = max(gloss, tile*.6); rough = .28; }
     if (st > .01) { vec2 q = vec2(s/64., l/40.); q.y += .5*mod(floor(q.x),2.); vec2 f = fract(q), w = fwidth(q)*1.2; float d = max(abs(f.x-.5), abs(f.y-.5)), m = smoothstep(.5,.40-max(w.x,w.y)*.4,d), h = h21(floor(q)); vec3 k = mix(vec3(.30,.26,.28), mix(vec3(.50,.42,.38), vec3(.40,.36,.40), h), m); float cover = smoothstep(.38,.72,vn(vP.xz/170.)*.6+g.x*.5); k = mix(k, snow, cover*.86*clamp(1.4-near,.4,1.)); k = mix(k, mix(vec3(.48,.44,.46),snow,cover*.7), smoothstep(.4,1.,max(w.x,w.y))); alb = mix(alb, k, st*.96); }
     if (wood > .01) { float q = s/58., f = fract(q), w = fwidth(q); vec3 k = mix(vec3(.34,.20,.12), vec3(.52,.33,.20), h21(vec2(floor(q),3.)))*(.78+.44*vn(vec2(l/210.,q*4.))); k *= mix(1., smoothstep(0.,.07+w,f)*smoothstep(1.,.93-w,f)*.8+.2, clamp(1.-w*2.,0.,1.)); k = mix(k, snow, smoothstep(.52,.8,vn(vec2(l/120.,s/300.)))*.6); alb = mix(alb, k, wood); }
     /* kerbs: red and cream, a hand wide */
@@ -28,7 +28,7 @@ void main(){
   } else alb = mix(alb, vec3(.70,.78,.95), broad*.35);
   float soft = 1.-road*.55; n = normalize(n + vec3(g2.x,0.,g2.y)*(.55*soft)*near + vec3(g.x-.5,0.,g.y-.5)*.5*soft);
   float nm = max(0.,dot(n,MOONV)), up = .55+.45*n.y, fr = pow(1.-max(0.,dot(n,v)),4.);
-  vec3 c = alb*(SKY*up*1.35 + MOO*nm*1.7*vL.y*1. + WARM*warm*uOn*1.55);
+  vec3 c = alb*(SKY*up*1.02 + MOO*nm*1.42*vL.y + WARM*warm*uOn*1.15);
   c += (SKY*.5+MOO*.25*vL.y)*fr*.55*(1.-gloss);
   if (gloss > .01) { vec3 r = reflect(-v,n); float sk = clamp(r.y*1.7,0.,1.); c = mix(c, mix(uFog*1.05, SKY*1.5+MOO*.25, sk), gloss*(.12+.62*pow(1.-max(0.,dot(n,v)),3.))); c += MOO*ggx(max(0.,dot(n,normalize(v+MOONV))),rough)*.10*vL.y*gloss + WARM*warm*uOn*.35*gloss; }
   /* a glint here and there, where the snow is fresh */
@@ -39,8 +39,8 @@ void main(){
 export const vaultMat = (a: Air, ice: boolean) => new T.ShaderMaterial({
   uniforms: { ...a }, defines: { FX_ACES: '' }, side: T.DoubleSide,
   vertexShader: `${COMMON} attribute vec4 aL; attribute vec2 aU; varying vec4 vL; varying vec2 vU; varying vec3 vN, vP; varying float vF; void main(){ vec4 w = modelMatrix*vec4(position,1.); vP = w.xyz; vN = normal; vL = aL; vU = aU; vec4 q = viewMatrix*w; vF = smoothstep(uNear, uFar, -q.z); gl_Position = projectionMatrix*q; }`,
-  fragmentShader: `${COMMON}${NOISE} varying vec4 vL; varying vec2 vU; varying vec3 vN, vP; varying float vF; void main(){ float warm = vL.x*vL.x*2.; vec3 v = normalize(cameraPosition-vP), n = normalize(vN); if (dot(n,v) < 0.) n = -n; vec3 c;
-${ice ? `float a = vn(vU/vec2(150.,110.)), b = vn(vU/vec2(47.,40.)), k = abs(a-.5); vec3 alb = mix(vec3(.12,.34,.60), vec3(.50,.82,.98), a*.6+b*.4) + vec3(.4,.5,.5)*smoothstep(.03,.0,k); c = alb*(SKY*1.1 + vec3(.16,.42,.60)*(.6+.7*b) + WARM*warm*uOn*1.1); c += vec3(.35,.75,1.)*pow(1.-max(0.,dot(n,v)),3.)*.5;` : `vec2 q = vec2(vU.x/44., vU.y/20.); q.x += .5*mod(floor(q.y),2.); vec2 f = fract(q), w = fwidth(q)*1.3; float m = min(smoothstep(0.,.08+w.x,f.x)*smoothstep(1.,.92-w.x,f.x), smoothstep(0.,.16+w.y,f.y)); vec3 alb = vec3(.58,.38,.25)*mix(1.,(.8+.4*h21(floor(q)))*mix(.62,1.,m), clamp(1.-max(w.x,w.y),0.,1.)); alb = mix(alb, vec3(.30,.18,.14), smoothstep(40.,0.,abs(mod(vU.x,470.)-235.)-190.)*.0); c = alb*(SKY*.75 + WARM*warm*uOn*2.);`}
+  fragmentShader: `${COMMON}${NOISE} varying vec4 vL; varying vec2 vU; varying vec3 vN, vP; varying float vF; void main(){ float warm = vL.x*vL.x*2./(1.+vL.x*vL.x*1.5); vec3 v = normalize(cameraPosition-vP), n = normalize(vN); if (dot(n,v) < 0.) n = -n; vec3 c;
+${ice ? `float a = vn(vU/vec2(150.,110.)), b = vn(vU/vec2(47.,40.)), k = abs(a-.5); vec3 alb = mix(vec3(.12,.34,.60), vec3(.50,.82,.98), a*.6+b*.4) + vec3(.4,.5,.5)*smoothstep(.03,.0,k); c = alb*(SKY*1.1 + vec3(.16,.42,.60)*(.6+.7*b) + WARM*warm*uOn*1.1); c += vec3(.35,.75,1.)*pow(1.-max(0.,dot(n,v)),3.)*.5;` : `vec2 q = vec2(vU.x/44., vU.y/20.); q.x += .5*mod(floor(q.y),2.); vec2 f = fract(q), w = fwidth(q)*1.3; float m = min(smoothstep(0.,.08+w.x,f.x)*smoothstep(1.,.92-w.x,f.x), smoothstep(0.,.16+w.y,f.y)); vec3 alb = vec3(.58,.38,.25)*mix(1.,(.8+.4*h21(floor(q)))*mix(.62,1.,m), clamp(1.-max(w.x,w.y),0.,1.)); alb = mix(alb, vec3(.30,.18,.14), smoothstep(40.,0.,abs(mod(vU.x,470.)-235.)-190.)*.0); c = alb*(SKY*.6 + WARM*warm*uOn*.95);`}
 gl_FragColor = vec4(haze(lit(c), vF), 1.); ${OUT} }`
 })
 export const waterMat = (a: Air) => new T.ShaderMaterial({

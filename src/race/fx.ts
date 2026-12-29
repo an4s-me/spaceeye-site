@@ -16,7 +16,7 @@ export class Spray {
 const SEG = 54
 /** Two lines behind every kart, fading with age. */
 export class Lines {
-  mesh: T.Mesh; private pos: Float32Array; private al: Float32Array; private last: ([number, number, number] | null)[]; private g = new T.BufferGeometry(); private life: Float32Array
+  mesh: T.Mesh; private pos: Float32Array; private al: Float32Array; private last: ([number, number, number] | null)[]; private dir: ([number, number] | null)[] = []; private g = new T.BufferGeometry(); private life: Float32Array
   constructor(n: number) {
     const V = n * 2 * SEG * 2; this.pos = new Float32Array(V * 3); this.al = new Float32Array(V); this.life = new Float32Array(n * 2 * SEG); this.last = Array(n * 2).fill(null); const I: number[] = []; for (let t = 0; t < n * 2; t++) for (let i = 0; i < SEG - 1; i++) { const a = (t * SEG + i) * 2; I.push(a, a + 1, a + 2, a + 1, a + 3, a + 2) }
     this.g.setAttribute('position', new T.BufferAttribute(this.pos, 3).setUsage(T.DynamicDrawUsage)); this.g.setAttribute('aA', new T.BufferAttribute(this.al, 1).setUsage(T.DynamicDrawUsage)); this.g.setIndex(I)
@@ -27,7 +27,7 @@ export class Lines {
     const t = i * 2 + side, l = this.last[t]; if (l && Math.hypot(l[0] - x, l[2] - z) < 46) return; const o = t * SEG
     // the strip moves up by one: old points slide towards the tail
     for (let q = SEG - 1; q > 0; q--) { const a = (o + q) * 6, b = (o + q - 1) * 6; for (let j = 0; j < 6; j++) this.pos[a + j] = this.pos[b + j]; this.life[o + q] = this.life[o + q - 1] }
-    const jump = !l || Math.hypot(l[0] - x, l[2] - z) > 420, dx = l && !jump ? x - l[0] : 1, dz = l && !jump ? z - l[2] : 0, d = Math.hypot(dx, dz) || 1, nx = (-dz / d) * w, nz = (dx / d) * w, a = o * 6; this.pos.set([x - nx, y + 1.5, z - nz, x + nx, y + 1.5, z + nz], a); this.life[o] = k; if (jump) for (let q = 1; q < SEG; q++) { this.life[o + q] = 0; this.pos.set(this.pos.subarray(a, a + 6), (o + q) * 6) } this.last[t] = [x, y, z]
+    const jump = !l || Math.hypot(l[0] - x, l[2] - z) > 420, dx = l && !jump ? x - l[0] : 1, dz = l && !jump ? z - l[2] : 0, d = Math.hypot(dx, dz) || 1, nx = (-dz / d) * w, nz = (dx / d) * w, a = o * 6; this.pos.set([x - nx, y + 1.5, z - nz, x + nx, y + 1.5, z + nz], a); this.life[o] = k; if (!jump) { const p = this.dir[t], mx = p ? (nx / w + p[0]) / 2 : nx / w, mz = p ? (nz / w + p[1]) / 2 : nz / w, m = Math.hypot(mx, mz) || 1, b = (o + 1) * 6, cx = (this.pos[b] + this.pos[b + 3]) / 2, cz = (this.pos[b + 2] + this.pos[b + 5]) / 2, hw = Math.hypot(this.pos[b + 3] - this.pos[b], this.pos[b + 5] - this.pos[b + 2]) / 2; this.pos[b] = cx - (mx / m) * hw; this.pos[b + 2] = cz - (mz / m) * hw; this.pos[b + 3] = cx + (mx / m) * hw; this.pos[b + 5] = cz + (mz / m) * hw; this.dir[t] = [nx / w, nz / w] } else this.dir[t] = null; if (jump) for (let q = 1; q < SEG; q++) { this.life[o + q] = 0; this.pos.set(this.pos.subarray(a, a + 6), (o + q) * 6) } this.last[t] = [x, y, z]
   }
   step(dt: number) { for (let i = 0; i < this.life.length; i++) { const s = i % SEG; this.life[i] = Math.max(0, this.life[i] - dt * 0.09); const v = this.life[i] * Math.min(1, (SEG - 1 - s) / 14); this.al[i * 2] = this.al[i * 2 + 1] = v } this.g.attributes.position.needsUpdate = this.g.attributes.aA.needsUpdate = true }
   free() { this.g.dispose(); (this.mesh.material as T.Material).dispose() }
