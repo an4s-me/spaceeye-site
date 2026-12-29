@@ -104,7 +104,7 @@ export const walk = (land: Land, b: Body, m: Move, dt: number, pace = 1, /** a h
     b.vx += (m.x * want - b.vx) * k; b.vy += (m.y * want - b.vy) * k
     if (Math.hypot(b.vx, b.vy) < 3 && !m.x && !m.y) b.vx = b.vy = 0
   }
-  b.x += (b.vx + u.fx) * dt; b.y += (b.vy + u.fy) * dt; land.settle(b, RULES.body, air)
+  land.shift(b, b.x + (b.vx + u.fx) * dt, b.y + (b.vy + u.fy) * dt, RULES.body, air)
 }
 const SKY = { pace: 1, grip: 0.7, fx: 0, fy: 0 }
 export const slide = (b: Body, a: number) => { b.dash = RULES.dash.time; b.dx = Math.cos(a * D); b.dy = Math.sin(a * D) }
@@ -175,7 +175,7 @@ export class War {
     }
     // two snowmen cannot stand in one spot
     const up = this.standing()
-    up.forEach((a, i) => up.slice(i + 1).forEach(b => { const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.01, m = R.body * 1.7; if (d < m) { const k = (m - d) / 2 / d; a.x -= dx * k; a.y -= dy * k; b.x += dx * k; b.y += dy * k; L.settle(a, R.body); L.settle(b, R.body) } }))
+    up.forEach((a, i) => up.slice(i + 1).forEach(b => { const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.01, m = R.body * 1.7; if (d < m) { const k = (m - d) / 2 / d; L.shift(a, a.x - dx * k, a.y - dy * k, R.body); L.shift(b, b.x + dx * k, b.y + dy * k, R.body) } }))
     this.balls = this.balls.filter(b => this.fly(b, dt, up))
     if (this.kind === 'drill') { for (const s of this.rack) if (s.at && this.t > s.at) { s.at = 0; this.put(s.x, s.y, s.k) } return }
     if (this.t > this.nextIce) { this.nextIce = this.t + this.between(R.iceEvery); if (this.many(0) < R.iceField) this.drop(0) }

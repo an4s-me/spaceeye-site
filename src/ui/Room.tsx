@@ -64,8 +64,8 @@ export const Room = ({ code, lang, solo: mine0, pins, go, toast, guard }: Props)
   if (again0) return <main className="lobby"><img className="back" src={asset('bg/night.webp')} alt="" /><div className="card"><button className="rb x" aria-label={t('home')} onClick={() => go('', true)}><Ico n="home" /></button><h1>{t('leftT')}</h1><p>{t('leftB')}</p><button className="felt big" data-a="reenter" onClick={() => { left.delete(invited); setAgain(false); enter() }}>{t('leftGo')}</button><button className="felt quiet" onClick={() => go('', true)}>{t('home')}</button></div></main>
   if (was) return <main className="lobby"><img className="back" src={asset('bg/night.webp')} alt="" /><div className="card"><button className="rb x" aria-label={t('home')} onClick={() => go('')}><Ico n="home" /></button><h1>{t('wasT')}</h1><p>{t('wasB')}</p><button className="felt big" onClick={back}><bdi>{t('backAs')} «{was.name}»</bdi></button><button className="felt quiet" onClick={fresh}>{t('asGuest')}</button></div></main>
   const busy = r.status === 'joining'
-  const err = r.status === 'ended' ? (r.err === 'ended' || r.err === 'out' ? 'e_' + r.err : 'e_room_not_found') : r.err ? (['room_not_found', 'room_full', 'rate', 'net', 'code', 'shut'].includes(r.err) ? 'e_' + r.err : r.err === 'seat' ? 'e_room_not_found' : 'e_net') : ''
-  const again = !!code && !busy && r.status === 'idle' && ['net', 'rate', 'room_full', 'shut'].includes(r.err)
+  const err = r.status === 'ended' ? (r.err === 'ended' || r.err === 'out' ? 'e_' + r.err : 'e_room_not_found') : r.err ? (['room_not_found', 'room_full', 'rate', 'net', 'code', 'shut', 'wait_host'].includes(r.err) ? 'e_' + r.err : r.err === 'seat' ? 'e_room_not_found' : 'e_net') : ''
+  const again = !!code && !busy && r.status === 'idle' && ['net', 'rate', 'room_full', 'shut', 'wait_host'].includes(r.err)
   return (
     <main className="lobby"><img className="back" src={asset('bg/night.webp')} alt="" />
       <div className="card"><button className="rb x" aria-label={t('home')} onClick={() => go('')}><Ico n="home" /></button>

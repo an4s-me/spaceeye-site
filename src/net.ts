@@ -15,7 +15,9 @@ export const ROOMS_URL: string = import.meta.env.VITE_ROOMS_URL || ''
 /** Free hosting naps when idle; a silent ping from the room screen starts the server before it is needed. */
 export const wake = () => { void fetch(`${ROOMS_URL}/healthz`, { cache: 'no-store' }).catch(() => undefined) }
 type Seat = { id: string; key: string; name: string }
-const seatKey = (c: string) => `thaljati:seat:${c}`, sealKey = (c: string) => `thaljati:seal:${c}`
+const seatKey = (c: string) => `thaljati:seat:${c}`, sealKey = (c: string) => `thaljati:seal:${c}`, GONE = 'thaljati:gone'
+/** Signed notes of rooms that were closed while I was in them. The server forgets when it sleeps; these remind it. */
+const notes = (): string[] => { try { const l = JSON.parse(ls.get(GONE) ?? '[]'); return Array.isArray(l) ? l.filter(n => typeof n === 'string' && Date.now() - Number(n.split('.')[1]) < 8 * 3600e3).slice(-12) : [] } catch { return [] } }
 const ss = { get: (k: string) => { try { return sessionStorage.getItem(k) } catch { return null } }, set: (k: string, v: string) => { try { sessionStorage.setItem(k, v) } catch { /* private mode */ } }, del: (k: string) => { try { sessionStorage.removeItem(k) } catch { /* ignore */ } } }
 const read = (v: string | null): Seat | null => { try { return JSON.parse(v ?? 'null') } catch { return null } }
 /** A seat belongs to a browser tab, so opening the invite in a second tab is a second person, never a hijack of the first. */
@@ -58,7 +60,7 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
     }
     const s = { ...s0, items, tree, members: withMine(s0.members) }; St.current = s; setState(s)
   }
-  const own = useRef(new Map<string, { v: unknown }>()), withMine = (l: RoomState['members']) => { const m = mine.current, w = wish.current, o = own.current; return m || w || o.size ? l.map(x => (x.id === You.current ? { ...x, ...w, ...(m ? { man: m } : {}), ...Object.fromEntries([...o].map(([k, q]) => [k, q.v])) } : x)) : l }
+  const own = useRef(new Map<string, { v: unknown }>()), asleep = useRef(''), withMine = (l: RoomState['members']) => { const m = mine.current, w = wish.current, o = own.current; return m || w || o.size ? l.map(x => (x.id === You.current ? { ...x, ...w, ...(m ? { man: m } : {}), ...Object.fromEntries([...o].map(([k, q]) => [k, q.v])) } : x)) : l }
 
   /** My newest design until the server says it has it, and the number of the change it belongs to. */
   const mine = useRef<Man | null>(null), mt = useRef(0), mseq = useRef(0), stale = useRef(false), /** my name and «show me on the card», likewise */ wish = useRef<{ name?: string; inCard?: boolean } | null>(null)
@@ -82,11 +84,11 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
   const open = async () => {
     if (sock.current) return sock.current
     const { io } = await import('socket.io-client')
-    const s = io(ROOMS_URL || undefined, { transports: ['websocket', 'polling'], reconnectionDelay: 600, reconnectionDelayMax: 5000, timeout: 20000, auth: { town: TOWN } })
+    const s = io(ROOMS_URL || undefined, { transports: ['websocket', 'polling'], reconnectionDelay: 600, reconnectionDelayMax: 5000, timeout: 20000, auth: (cb: (a: object) => void) => cb({ town: TOWN, gone: notes() }) })
     sock.current = s
     s.on('connect', () => {
       const q = seat.current; if (!q) return
-      s.emit('rejoin', { code: q.code, id: q.id, key: q.key, seal: ls.get(sealKey(q.code)) ?? undefined }, (r: Entry) => { if (r.ok) { entered(r, q.name); Say.current('back2') } else if (r.err === 'rate') setTimeout(() => s.disconnect().connect(), 3000); else stop('ended', r.err === 'seat' ? 'room_not_found' : r.err) })
+      s.emit('rejoin', { code: q.code, id: q.id, key: q.key, seal: ls.get(sealKey(q.code)) ?? undefined }, (r: Entry) => { if (r.ok) { entered(r, q.name); Say.current('back2') } else if (r.err === 'wait_host') { if (asleep.current !== q.code) { asleep.current = q.code; Say.current('roomAsleep') } setTimeout(() => { if (sock.current === s && s.connected && !seated.current) s.disconnect().connect() }, 5000) } else if (r.err === 'rate') setTimeout(() => s.disconnect().connect(), 3000); else stop('ended', r.err === 'seat' ? 'room_not_found' : r.err) })
     })
     s.on('disconnect', why => { seated.current = false; own.current.clear(); if (seat.current && why !== 'io client disconnect') { setStatus('lost'); setCursors({}); if (why === 'io server disconnect') stop('ended', 'room_not_found') } })
     s.on('members', (m: { hostId: string; members: RoomState['members']; left?: string }) => {
@@ -118,6 +120,7 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
     s.on('race', (w: RaceInfo) => { if (St.current?.town !== TOWN) return; setRace(w); if (w.phase !== 'done' && !w.looks.some(l => l.id === You.current)) Say.current('raceOn') })
     s.on('race:snap', (q: RaceSnap, w: number) => raceTo.current?.(q, w))
     s.on('war:snap', (q: Snap) => snapTo.current?.(q))
+    s.on('gone', (n: string) => { if (typeof n === 'string') ls.set(GONE, JSON.stringify([...notes(), n].slice(-12))) })
     s.on('ended', (why?: string) => stop('ended', why === 'out' ? 'out' : 'ended'))
     s.on('lostwar', () => { setWar(null); setRace(null); Say.current('warLost') })
     // Someone opened this very seat in another tab. Nothing is lost: step aside and offer to take it back.

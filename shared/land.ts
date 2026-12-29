@@ -36,17 +36,37 @@ export class Land {
   private row(y: number) { return clamp(Math.floor((y - this.y0) / CELL) + 1, 0, this.gh - 1) }
   private near(x: number, y: number) { return this.grid[this.row(y) * this.gw + this.col(x)] }
   spawnsFor(n: number) { return PICKS[Math.min(6, Math.max(1, n))].map(i => this.spawns[i]) }
-  /** Pushes a round body out of anything solid and back inside the map. */
+  /** Pushes a round body out of anything solid and back inside the map. In a corner one wall pushes into the next, so it goes round until nothing pushes any more. */
   settle(b: At, r: number, /** over the low ones */ high = false) {
-    for (let n = 0; n < 2; n++) for (const o of this.near(b.x, b.y)) {
-      if (high && o.low) continue
-      if (o.t === 'c') { const dx = b.x - o.x, dy = b.y - o.y, m = o.r + r, d2 = dx * dx + dy * dy; if (d2 >= m * m) continue; const d = Math.sqrt(d2); if (d > 0.01) { b.x = o.x + (dx * m) / d; b.y = o.y + (dy * m) / d } else b.y = o.y + m; continue }
-      const hw = o.w / 2, hh = o.h / 2, dx = b.x - o.x, dy = b.y - o.y; if (Math.abs(dx) >= hw + r || Math.abs(dy) >= hh + r) continue
-      const cx = clamp(dx, -hw, hw), cy = clamp(dy, -hh, hh), ex = dx - cx, ey = dy - cy, d = Math.hypot(ex, ey)
-      if (d > 0.01) { if (d < r) { b.x = o.x + cx + (ex * r) / d; b.y = o.y + cy + (ey * r) / d } }
-      else { const px = hw + r - Math.abs(dx), py = hh + r - Math.abs(dy); if (px < py) b.x = o.x + (dx < 0 ? -1 : 1) * (hw + r); else b.y = o.y + (dy < 0 ? -1 : 1) * (hh + r) }
+    for (let n = 0; n < 24; n++) {
+      const x0 = b.x, y0 = b.y
+      for (const o of this.near(b.x, b.y)) {
+        if (high && o.low) continue
+        if (o.t === 'c') { const dx = b.x - o.x, dy = b.y - o.y, m = o.r + r, d2 = dx * dx + dy * dy; if (d2 >= m * m) continue; const d = Math.sqrt(d2); if (d > 0.01) { b.x = o.x + (dx * m) / d; b.y = o.y + (dy * m) / d } else b.y = o.y + m; continue }
+        const hw = o.w / 2, hh = o.h / 2, dx = b.x - o.x, dy = b.y - o.y; if (Math.abs(dx) >= hw + r || Math.abs(dy) >= hh + r) continue
+        const cx = clamp(dx, -hw, hw), cy = clamp(dy, -hh, hh), ex = dx - cx, ey = dy - cy, d = Math.hypot(ex, ey)
+        if (d > 0.01) { if (d < r) { b.x = o.x + cx + (ex * r) / d; b.y = o.y + cy + (ey * r) / d } }
+        else { const px = hw + r - Math.abs(dx), py = hh + r - Math.abs(dy); if (px < py) b.x = o.x + (dx < 0 ? -1 : 1) * (hw + r); else b.y = o.y + (dy < 0 ? -1 : 1) * (hh + r) }
+      }
+      b.x = clamp(b.x, this.x0 + r, this.x1 - r); b.y = clamp(b.y, this.y0 + r, this.y1 - r)
+      if (Math.abs(b.x - x0) + Math.abs(b.y - y0) < 0.02) return
     }
-    b.x = clamp(b.x, this.x0 + r, this.x1 - r); b.y = clamp(b.y, this.y0 + r, this.y1 - r)
+  }
+  /** How deep a round body stands in the deepest solid thing here; 0 means it touches at most. */
+  depth(x: number, y: number, r: number, high = false) {
+    let m = Math.max(0, this.x0 + r - x, x - this.x1 + r, this.y0 + r - y, y - this.y1 + r)
+    for (const o of this.near(x, y)) { if (high && o.low) continue; if (o.t === 'c') { m = Math.max(m, o.r + r - Math.hypot(x - o.x, y - o.y)); continue } const dx = Math.abs(x - o.x) - o.w / 2, dy = Math.abs(y - o.y) - o.h / 2; m = Math.max(m, dx > 0 || dy > 0 ? r - Math.hypot(Math.max(0, dx), Math.max(0, dy)) : r - Math.max(dx, dy)) }
+    return m
+  }
+  /** Moves a body to where it wants to be. A gap too narrow for it has no room at all: then it goes only as far as it fits, or stays where it was. */
+  shift(b: At, x: number, y: number, r: number, high = false) {
+    const px = b.x, py = b.y; b.x = x; b.y = y; this.settle(b, r, high); const d = this.depth(b.x, b.y, r, high), was = this.depth(px, py, r, high)
+    // a wall may stop him or turn him aside; if it throws him back from where he was going he stands still, or he would shiver in the corner
+    if (d < 0.1) { if (was < 0.1 && (b.x - px) * (x - px) + (b.y - py) * (y - py) < 0) { b.x = px; b.y = py } return }
+    // whoever already stands too deep may only come out, never go deeper
+    let bx = d < was ? b.x : px, by = d < was ? b.y : py
+    for (const [qx, qy] of [[x, py], [px, y]]) { const q = { x: qx, y: qy }; this.settle(q, r, high); const e = this.depth(q.x, q.y, r, high); if (e < 0.1 && (q.x - px) * (x - px) + (q.y - py) * (y - py) > 0 && Math.hypot(q.x - px, q.y - py) <= Math.hypot(x - px, y - py) + 0.01) { bx = q.x; by = q.y; break } }
+    b.x = bx; b.y = by
   }
   /** What a flying thing of this size hits here, if anything. */
   struck(x: number, y: number, r: number): Wall | 'edge' | null { if (x < this.x0 || x > this.x1 || y < this.y0 - 20 || y > this.y1 + 20) return 'edge'; for (const o of this.near(x, y)) { if (o.low) continue; if (o.t === 'c' ? (x - o.x) ** 2 + (y - o.y) ** 2 < (o.r + r) ** 2 : Math.abs(x - o.x) < o.w / 2 + r && Math.abs(y - o.y) < o.h / 2 + r) return o } return null }
@@ -71,7 +91,8 @@ export class Land {
       case 'ice': return { grip: 0.22, pace: 1, fx: 0, fy: 0, k: 'ice' }
       case 'tile': return { grip: 0.55, pace: 1.06, fx: 0, fy: 0, k: 'tile' }
       case 'deep': return { grip: 1.3, pace: DEEP, fx: 0, fy: 0, k: 'deep' }
-      case 'chute': return { grip: 0.4, pace: 0.8, fx: z.ax ?? 0, fy: z.ay ?? 0, k: 'chute' }
+      // the current grows from the rim inward: whoever walks up against it is held where the two are equal, and does not hop in and out of the edge
+      case 'chute': { const h = z.t === 'r' ? clamp(Math.min(z.w / 2 - Math.abs(x - z.x), z.h / 2 - Math.abs(y - z.y)) / 60, 0, 1) : 1; return { grip: 0.4, pace: 1 - 0.2 * h, fx: (z.ax ?? 0) * h, fy: (z.ay ?? 0) * h, k: 'chute' } }
       case 'spin': { const w = z.ax ?? 0; return { grip: 1, pace: 1, fx: -(y - z.y) * w, fy: (x - z.x) * w, k: 'spin' } }
       default: return PLAIN
     }

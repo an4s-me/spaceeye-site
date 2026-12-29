@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { MAPS, type MapId } from '../../shared/maps'
-import type { RoomState } from '../../shared/protocol'
+import { starterOf, type RoomState } from '../../shared/protocol'
 import type { TrackId } from '../../shared/track'
 import { RideCards, TrackCards } from '../race/Cards'
 import { TOWN } from '../../shared/war'
@@ -18,8 +18,8 @@ export const MapCards = ({ now, on, t, who, any }: { now?: Vote | ''; on: (m: Vo
 
 /** Who plays, where, and on which side. Everybody sees the same votes at the same time. */
 export const Lobby = ({ s, you, hue, t, after, ready, vote, side, mode, start, goTrain, race }: { race: { game: (g: 'war' | 'race') => void; track: (v: TrackId | 'any' | '') => void; ride: (n: number) => void; set: (p: { fill?: boolean; skill?: 0 | 1 | 2 }) => void; start: () => void }; s: RoomState; you: string; hue: (id: string) => string; t: (k: Key) => string; after?: boolean; ready: (v: boolean) => void; vote: (v: Vote | '') => void; side: (v: 0 | 1) => void; mode: (m: 'ffa' | 'team') => void; start: () => void; goTrain?: () => void }) => {
-  const me = s.members.find(m => m.id === you) ?? s.members[0], host = s.hostId === you, n = s.members.filter(m => m.ready && m.online).length, racing = s.game === 'race', least = racing && s.fill ? 1 : 2, team = s.mode === 'team' && !racing, old = s.town !== TOWN, can = canTown() && !old
-  const seat = (m: RoomState['members'][number]) => <li key={m.id} className={(m.ready ? 'yes' : '') + (m.online ? '' : ' off')} style={{ ['--hue' as string]: hue(m.id) }}><span className="face"><HeadArt m={m.man} /></span><b dir="auto">{m.name}</b><small>{t(!m.online ? 'st_off' : m.ready ? 'st_ready' : 'warNot')}</small></li>
+  const me = s.members.find(m => m.id === you) ?? s.members[0], host = starterOf(s) === you, n = s.members.filter(m => m.ready && m.online && !m.old).length, racing = s.game === 'race', least = racing && s.fill ? 1 : 2, team = s.mode === 'team' && !racing, old = s.town !== TOWN, can = canTown() && !old
+  const seat = (m: RoomState['members'][number]) => <li key={m.id} className={(m.ready ? 'yes' : '') + (m.online ? '' : ' off')} style={{ ['--hue' as string]: hue(m.id) }}><span className="face"><HeadArt m={m.man} /></span><b dir="auto">{m.name}</b><small>{t(!m.online ? 'st_off' : m.old ? 'st_old' : m.ready ? 'st_ready' : 'warNot')}</small></li>
   return <div className={'warlobby' + (after ? ' after' : '')}>
     {can ? <div className="modes games"><span>{t('gameT')}</span><div className="seg" role="group" aria-label={t('gameT')} style={{ ['--n' as string]: 2 } as CSSProperties}>{(['war', 'race'] as const).map(g => <button key={g} data-game={g} aria-pressed={(s.game ?? 'war') === g} disabled={!host} onClick={() => race.game(g)}><Ico n={g === 'war' ? 'snowball' : 'flag'} />{t(g)}</button>)}</div>{host ? null : <small>{t('modeW')}</small>}</div> : null}
     {can && racing ? <><h3>{t('rTrackT')}</h3><TrackCards any now={me.track} on={m => race.track(me.track === m ? '' : m)} t={t} who={m => s.members.filter(q => q.track === m && q.online).map(q => ({ id: q.id, hue: hue(q.id), name: q.name }))} />{after ? null : <><h3>{t('rRideT')}</h3><RideCards now={me.ride ?? 0} on={race.ride} t={t} /></>}

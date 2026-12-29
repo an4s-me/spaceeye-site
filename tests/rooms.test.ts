@@ -49,8 +49,39 @@ describe('rooms', () => {
   it('pins on a snowman belong to his owner and leave with him', () => { const { R, a, b, room } = setup(); R.op(room, b.seat, { id: 'op-p1', t: 'add', item: { ...orn('p1'), m: true, a: 20 } }); R.op(room, a.seat, { id: 'op-t1', t: 'add', item: { ...orn('t1'), t: true, a: 170 } }); expect(R.op(room, a.seat, { id: 'op-p2', t: 'set', item: 'p1', rev: 1, p: { x: 0.1 } }).ack.ok).toBe(false); expect(R.op(room, a.seat, { id: 'op-p3', t: 'del', item: 'p1' }).ack.ok).toBe(false); R.leave(room, b.seat); expect(room.items.map(i => i.id)).toEqual(['t1']) })
   it('a sealed room comes back after a restart, a forged one does not', () => {
     const A = new Rooms(CONF, undefined, 'secret-1'), h = A.create('يوسف', {}, 's1'); if (!h.ok) throw 0; A.op(h.room, h.seat, { id: 'op-s1', t: 'add', item: orn('i1') }); const token = A.seal(h.room); expect(token).not.toContain(h.key)
-    const B = new Rooms(CONF, undefined, 'secret-1'), r = B.revive(token); expect('code' in r && r.code).toBe(h.room.code); expect(B.rejoin(h.room.code, h.seat.id, h.key, 's2').ok).toBe(true); expect(B.find(h.room.code)!.items).toHaveLength(1)
+    const B = new Rooms(CONF, undefined, 'secret-1'), r = B.revive(token, h.seat.id, h.key); expect('code' in r && r.code).toBe(h.room.code); expect(B.rejoin(h.room.code, h.seat.id, h.key, 's2').ok).toBe(true); expect(B.find(h.room.code)!.items).toHaveLength(1)
     expect(B.revive(token)).toBe(B.find(h.room.code)); const C = new Rooms(CONF, undefined, 'secret-2'); expect(C.revive(token)).toMatchObject({ ok: false }); expect(C.revive('x.y')).toMatchObject({ ok: false }); expect(C.revive({})).toMatchObject({ ok: false })
+  })
+  // ---------- TH-QA-01, 02, 03 ----------
+  it('TH-QA-01: an old page can neither start a round, be drawn into one, nor steer in one it finds running', () => {
+    const R = new Rooms(), h = R.create('host', {}, 's1', false); if (!h.ok) throw 0; const r = h.room, a = R.join(r.code, 'a', {}, 's2'), b = R.join(r.code, 'b', {}, 's3'); if (!a.ok || !b.ok) throw 0
+    R.ready(r, h.seat, true); expect(h.seat.ready).toBeFalsy(); R.ready(r, a.seat, true); R.ready(r, b.seat, true)
+    for (const f of ['startWar', 'startRace'] as const) expect(R[f](r, h.seat)).toMatchObject({ err: 'old' }); expect(R.hostSet(r, h.seat, { game: 'race' })).toMatchObject({ err: 'old' }); expect(R.hostSet(r, h.seat, { bg: 'night' }).ok).toBe(true); expect(r.war).toBeNull(); expect(r.heat).toBeNull()
+    // the others are not held back by his page: the first of them whose page is new opens and starts the games, and only the games
+    expect(R.view(r).members[0].old).toBe(true); expect(R.startWar(r, b.seat)).toMatchObject({ err: 'host_only' }); expect(R.hostSet(r, a.seat, { bg: 'shan' })).toMatchObject({ err: 'host_only' }); expect(R.hostSet(r, a.seat, { mode: 'ffa' }).ok).toBe(true); expect(R.startWar(r, a.seat).ok).toBe(true); expect(r.war!.looks.map(l => l.id)).toEqual([a.seat.id, b.seat.id])
+    // the same seat taken again by an old page, then by a new one
+    expect(R.rejoin(r.code, b.seat.id, b.key, 's9', false).ok).toBe(true); expect(b.seat.old).toBe(true); expect(r.war!.f.find(f => f.id === b.seat.id)!.online).toBe(false); expect(R.rejoin(r.code, b.seat.id, b.key, 's10', true).ok).toBe(true); expect(b.seat.old).toBeUndefined(); expect(r.war!.f.find(f => f.id === b.seat.id)!.online).toBe(true)
+    // the host reloads: the games are his again
+    r.war = null; expect(R.rejoin(r.code, h.seat.id, h.key, 's11', true).ok).toBe(true); R.ready(r, h.seat, true); R.ready(r, a.seat, true); expect(R.startWar(r, a.seat)).toMatchObject({ err: 'host_only' }); expect(R.startWar(r, h.seat).ok).toBe(true)
+  })
+  it('TH-QA-02: a closed room is not opened again after a restart, by a member, a tampered copy or once a note is back; the host can bring a living one back', () => {
+    let t = 1e12; const now = () => t, mk = () => new Rooms(CONF, now, 'same-secret'), A = mk(), h = A.create('h', {}, 's1'); if (!h.ok) throw 0; const g = A.join(h.room.code, 'g', {}, 's2'); if (!g.ok) throw 0; A.op(h.room, h.seat, { id: 'op-z1', t: 'add', item: orn('z1') }); const seal = A.seal(h.room), code = h.room.code
+    // a restart with the room still open: a guest waits for the host, the host opens it, then the guest is in, and nothing is lost
+    const B = mk(); expect(B.revive(seal, g.seat.id, g.key)).toMatchObject({ err: 'wait_host' }); expect(B.rejoin(code, g.seat.id, g.key, 'x')).toMatchObject({ err: 'room_not_found' }); expect(B.revive(seal, h.seat.id, g.key)).toMatchObject({ err: 'wait_host' }); expect(B.revive(seal, h.seat.id, h.key)).toHaveProperty('code', code); expect(B.rejoin(code, g.seat.id, g.key, 'x').ok).toBe(true); expect(B.find(code)!.items).toHaveLength(1)
+    // closed, then a restart that forgets everything
+    const note = A.receipt(h.room); expect(A.end(h.room, h.seat)).toBe(true); const C = mk(); expect(C.revive(seal, g.seat.id, g.key)).toMatchObject({ ok: false }); expect(C.find(code)).toBeUndefined()
+    // anybody's note teaches the new server, and then not even the host's own seat opens it
+    expect(C.recall([note])).toEqual([]); expect(C.revive(seal, h.seat.id, h.key)).toMatchObject({ err: 'room_not_found' }); expect(C.find(code)).toBeUndefined()
+    // a note that comes late closes what was opened in between; a forged or foreign one does nothing
+    const E = mk(); E.revive(seal, h.seat.id, h.key); const [c, b, s] = note.split('.'); expect(E.recall([`${c}.${b}.${s.slice(0, -2)}xx`, `${c}.${b}`, 'x', 5, null])).toEqual([]); expect(E.recall('x')).toEqual([]); expect(new Rooms(CONF, now, 'other').receipt(h.room)).not.toBe(note); expect(E.find(code)).toBeDefined(); expect(E.recall([note]).map(r => r.code)).toEqual([code]); expect(E.find(code)).toBeUndefined()
+    // tampered copies: a guest who writes himself in as host, a flipped byte, no signature
+    const D = mk(), [body, sig] = seal.split('.'), o = JSON.parse(Buffer.from(body, 'base64url').toString()); o.hostId = g.seat.id; const bad = Buffer.from(JSON.stringify(o)).toString('base64url'); for (const x of [`${bad}.${sig}`, `${body.slice(0, -3)}AAA.${sig}`, body, `${body}.`, `${body}.${sig}.${sig}`, '', null]) expect(D.revive(x, g.seat.id, g.key)).toMatchObject({ err: 'bad' }); expect(D.rooms.size).toBe(0)
+    t += CONF.idleMs + 1; expect(mk().revive(seal, h.seat.id, h.key)).toMatchObject({ err: 'room_not_found' })
+  })
+  it('TH-QA-03: only the owner moves a pin forward or back; the shared tree stays everybody\'s', () => {
+    const { R, a, b, room } = setup(); R.op(room, a.seat, { id: 'op-m1', t: 'add', item: { ...orn('m1'), m: true, a: 20 } }); R.op(room, a.seat, { id: 'op-m2', t: 'add', item: { ...orn('m2'), m: true, a: 20 } }); R.op(room, a.seat, { id: 'op-t1', t: 'add', item: orn('t1') }); const was = room.items.map(i => i.id), rev = room.rev
+    for (const d of [1, -1, 200, 0]) { const x = R.op(room, b.seat, { id: `op-o${d + 300}`, t: 'order', item: 'm1', d }); expect(x.ack.ok).toBe(false); expect(x.ev).toBeUndefined() } expect(room.items.map(i => i.id)).toEqual(was); expect(room.rev).toBe(rev)
+    expect(R.op(room, a.seat, { id: 'op-own', t: 'order', item: 'm1', d: 1 }).ack.ok).toBe(true); expect(room.items.map(i => i.id)).toEqual(['m2', 'm1', 't1']); expect(R.op(room, b.seat, { id: 'op-tree', t: 'order', item: 't1', d: -1 }).ack.ok).toBe(true)
   })
   it('rejoin needs the secret key', () => { const { R, a, room } = setup(); expect(R.rejoin(room.code, a.seat.id, 'guess', 's9')).toMatchObject({ err: 'seat' }); expect(R.rejoin(room.code, a.seat.id, a.key, 's9').ok).toBe(true) })
   it('keys and socket ids never reach other members', () => { const { R, a, room } = setup(); const j = JSON.stringify(R.view(room)); expect(j).not.toContain(a.key); expect(j).not.toContain('"sid"'); expect(j).not.toContain('"key"') })
@@ -71,11 +102,11 @@ describe('rooms', () => {
     const { R, a, b, room } = setup(); expect(R.kick(room, b.seat, a.seat.id)).toBeNull(); expect(R.kick(room, a.seat, a.seat.id)).toBeNull(); expect(R.hostSet(room, b.seat, { shut: true })).toMatchObject({ err: 'host_only' })
     expect(R.kick(room, a.seat, b.seat.id)).toBe(b.seat); expect(room.seats).toHaveLength(1); expect(R.rejoin(room.code, b.seat.id, b.key, 's2')).toMatchObject({ err: 'seat' })
     expect(R.hostSet(room, a.seat, { shut: true }).ok).toBe(true); expect(R.join(room.code, 'سارة', {}, 's3')).toMatchObject({ err: 'shut' }); expect(R.rejoin(room.code, a.seat.id, a.key, 's1b').ok).toBe(true)
-    const S = new Rooms(CONF, () => 1e6, 'k'), T = new Rooms(CONF, () => 1e6, 'k'), r = S.create('a', {}, 's'); if (!r.ok) throw 0; S.hostSet(r.room, r.seat, { shut: true }); T.revive(S.seal(r.room)); expect(T.join(r.room.code, 'b', {}, 'x')).toMatchObject({ err: 'shut' })
+    const S = new Rooms(CONF, () => 1e6, 'k'), T = new Rooms(CONF, () => 1e6, 'k'), r = S.create('a', {}, 's'); if (!r.ok) throw 0; S.hostSet(r.room, r.seat, { shut: true }); T.revive(S.seal(r.room), r.seat.id, r.key); expect(T.join(r.room.code, 'b', {}, 'x')).toMatchObject({ err: 'shut' })
   })
   it('an old sealed copy cannot bring a quiet room back', () => {
     let t = 1e6; const S = new Rooms(CONF, () => t, 'k'), r = S.create('a', {}, 's'); if (!r.ok) throw 0; const seal = S.seal(r.room)
-    t += CONF.idleMs - 1000; expect(new Rooms(CONF, () => t, 'k').revive(seal)).toHaveProperty('code', r.room.code); t += 2000; expect(new Rooms(CONF, () => t, 'k').revive(seal)).toMatchObject({ ok: false })
+    t += CONF.idleMs - 1000; expect(new Rooms(CONF, () => t, 'k').revive(seal, r.seat.id, r.key)).toHaveProperty('code', r.room.code); t += 2000; expect(new Rooms(CONF, () => t, 'k').revive(seal, r.seat.id, r.key)).toMatchObject({ ok: false })
   })
   it('one snowman cannot use up the whole tree', () => {
     const { R, a, b, room } = setup(); for (let i = 0; i < LIMITS.pins + 3; i++) R.op(room, b.seat, { id: 'op-pin' + i, t: 'add', item: { ...orn('pin-' + i), m: true, a: 0 } })
