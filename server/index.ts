@@ -89,6 +89,7 @@ io.on('connection', s => {
   on('war:start', c => { const cb = fn(c), x = seat(); if (!x) return cb({ ok: false, err: 'seat' }); if (!ops.take(4)) return cb({ ok: false, err: 'rate' }); const a = rooms.startWar(room!, x); if (a.ok) { did.wars++; log('war.started', { room: tag(room!), war: room!.war!.id, map: room!.war!.map, mode: room!.mode, players: room!.war!.looks.length }); io.to(town(room!)).emit('war', room!.war!.info()); members(); play(room!) } cb(a) })
   on('war:in', (n, a, b, d, w) => { const x = seat(); if (x && pad.take()) room!.war?.steer(x.id, n, a, b, d, w) })
   on('war:throw', (a, hand, far) => { const x = seat(); if (x && pad.take()) room!.war?.throwAt(x.id, a, hand, far) })
+  on('war:power', n => { const x = seat(); if (x && pad.take()) room!.war?.power(x.id, n) })
   on('war:here', () => { const x = seat(); if (x && pad.take()) room!.war?.here(x.id) })
   on('war:quit', () => { const x = seat(); if (x && pad.take()) room!.war?.quit(x.id) })
   on('t', c => { if (pad.take()) fn(c)(1) })
@@ -108,7 +109,7 @@ const play = (r: Room) => {
     if (w.phase === 'done') { log('war.done', { room: tag(r), war: w.id, why: w.result?.why, s: Math.round(w.t), draw: w.result?.draw }); io.to(town(r)).emit('war:snap', w.snap()); io.to(town(r)).emit('war', w.info()); clearInterval(tick); playing.delete(w.id); return }
     if (n++ % 2) return
     // a picture may be dropped on a busy line; one that carries events may not
-    const p = w.snap(); if (p.e.length) io.to(town(r)).emit('war:snap', p); else io.to(town(r)).volatile.emit('war:snap', p)
+    const p = w.snap(), keep = p.e.length > 0; if (w.veiled) { const here = io.sockets.adapter.rooms.get(town(r)); for (const x of r.seats) if (x.sid && here?.has(x.sid)) { const to = io.to(x.sid), q = w.view(p, x.id); if (keep) to.emit('war:snap', q); else to.volatile.emit('war:snap', q) } } else if (keep) io.to(town(r)).emit('war:snap', p); else io.to(town(r)).volatile.emit('war:snap', p)
   }, 1000 / 40)
 }
 setInterval(() => {

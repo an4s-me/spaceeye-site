@@ -1,5 +1,5 @@
 import { type Land } from './land'
-import { ARM, HEART, RULES, type Fighter, type War } from './war'
+import { ARM, BOX, HEART, POWER, RULES, type Fighter, type War } from './war'
 
 /** Walks round what is in the way. One picture of the free squares for each map, and one spread of «how far from there» for each wish. */
 const S = 40
@@ -32,14 +32,16 @@ export class Bot {
   private seq = 0; private think = 0; private way: Float32Array | null = null; private side = 1; private dash = 0; private next = 0
   constructor(private w: War, private id: string, public mood: 'dummy' | 'robot' = 'robot', /** 0 clumsy to 1 sharp */ private skill = 0.35, private rnd: () => number = Math.random) {}
   step() {
-    const w = this.w, f = w.f.find(q => q.id === this.id); if (!f || f.out || w.phase !== 'play') return; const foes = w.foes(f), near = foes.sort((a, b) => Math.hypot(a.x - f.x, a.y - f.y) - Math.hypot(b.x - f.x, b.y - f.y))[0]; if (!near) { w.steer(this.id, ++this.seq, 0, 0); return }
+    const w = this.w, f = w.f.find(q => q.id === this.id); if (!f || f.out || w.phase !== 'play') return; const foes = w.foes(f).filter(q => q.pw !== 1 || q.peek > 0 || Math.hypot(q.x - f.x, q.y - f.y) < 170), near = foes.sort((a, b) => Math.hypot(a.x - f.x, a.y - f.y) - Math.hypot(b.x - f.x, b.y - f.y))[0]; if (!near) { if (w.t > this.think) { this.think = w.t + 1; this.drift = this.rnd() * 6.28 } w.steer(this.id, ++this.seq, Math.cos(this.drift) * 0.6, Math.sin(this.drift) * 0.6); return }
     if (this.mood === 'dummy') { f.face = (Math.atan2(near.y - f.y, near.x - f.x) * 180) / Math.PI; w.steer(this.id, ++this.seq, 0, 0); return }
     const P = pathsOf(w.land), d = Math.hypot(near.x - f.x, near.y - f.y), arm = ARM[f.arm], reach = (arm.self ? RULES.reach : arm.reach) * 0.82, see = w.land.clear(f, near, 12)
-    if (w.t > this.think) { this.think = w.t + 0.35 + this.rnd() * 0.3; if (this.rnd() < 0.3) this.side = -this.side; const want = f.hp < 45 ? w.picks.filter(p => p.k === HEART) : f.arm ? [] : w.picks.filter(p => p.k !== HEART), p = want.map(p => [p, Math.hypot(p.x - f.x, p.y - f.y)] as const).sort((a, b) => a[1] - b[1])[0]; this.way = P.flood(...(p && p[1] < Math.max(700, d) ? [p[0].x, p[0].y] as const : [near.x, near.y] as const)); this.goal = p && p[1] < Math.max(700, d) ? 'pick' : 'foe' }
+    if (w.t > this.think) { this.think = w.t + 0.35 + this.rnd() * 0.3; if (this.rnd() < 0.3) this.side = -this.side; const want = f.hp < 45 ? w.picks.filter(p => p.k === HEART) : w.picks.filter(p => (p.k === BOX ? !f.has : p.k !== HEART && !f.arm)), p = want.map(p => [p, Math.hypot(p.x - f.x, p.y - f.y)] as const).sort((a, b) => a[1] - b[1])[0]; this.way = P.flood(...(p && p[1] < Math.max(700, d) ? [p[0].x, p[0].y] as const : [near.x, near.y] as const)); this.goal = p && p[1] < Math.max(700, d) ? 'pick' : 'foe' }
+    // what is in the pocket: the frost up close, the shell and the leap when it gets hot, a push or a flight to get there
+    if (f.has && !f.pw && f.pcd <= 0 && this.rnd() < 0.05 + this.skill * 0.1) { const hot = f.rest < 0.8, go = f.has === 6 ? d < POWER.frost.r * 0.8 && see : f.has === 5 ? hot && d < 600 : f.has === 3 ? hot && f.hp < 55 : f.has === 1 ? d < 800 : d > 350; if (go) w.power(this.id, ++this.pow) }
     let g = P.step(this.way!, f.x, f.y); if (this.goal === 'foe' && see && d < reach * 0.8) { const a = Math.atan2(near.y - f.y, near.x - f.x) + this.side * 1.45 + (d < 190 ? this.side * 0.9 : 0); g = { x: Math.cos(a), y: Math.sin(a) }; if (!w.land.free(f.x + g.x * 70, f.y + g.y * 70, RULES.body)) this.side = -this.side }
     const l = Math.hypot(g.x, g.y) || 1; if (f.dcd <= 0 && this.rnd() < 0.004 + this.skill * 0.01) this.dash++; w.steer(this.id, ++this.seq, g.x / l, g.y / l, this.dash)
     if (w.t > this.next && (see || arm.lob) && d < reach + 60) { const lead = arm.v ? (d / arm.v) * this.skill : arm.lob ? arm.lob * this.skill : 0, a = (Math.atan2(near.y + near.vy * lead - f.y, near.x + near.vx * lead - f.x) * 180) / Math.PI + (this.rnd() - 0.5) * (30 - this.skill * 24); w.throwAt(this.id, a, 0, d); this.next = w.t + (arm.auto ? 0.1 : arm.cd * (1.15 + (1 - this.skill) * 1.4 * this.rnd())) }
   }
-  private goal: 'pick' | 'foe' = 'foe'
+  private goal: 'pick' | 'foe' = 'foe'; private pow = 0; private drift = 0
 }
 export type { Fighter }

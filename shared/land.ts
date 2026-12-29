@@ -37,8 +37,9 @@ export class Land {
   private near(x: number, y: number) { return this.grid[this.row(y) * this.gw + this.col(x)] }
   spawnsFor(n: number) { return PICKS[Math.min(6, Math.max(1, n))].map(i => this.spawns[i]) }
   /** Pushes a round body out of anything solid and back inside the map. */
-  settle(b: At, r: number) {
+  settle(b: At, r: number, /** over the low ones */ high = false) {
     for (let n = 0; n < 2; n++) for (const o of this.near(b.x, b.y)) {
+      if (high && o.low) continue
       if (o.t === 'c') { const dx = b.x - o.x, dy = b.y - o.y, m = o.r + r, d2 = dx * dx + dy * dy; if (d2 >= m * m) continue; const d = Math.sqrt(d2); if (d > 0.01) { b.x = o.x + (dx * m) / d; b.y = o.y + (dy * m) / d } else b.y = o.y + m; continue }
       const hw = o.w / 2, hh = o.h / 2, dx = b.x - o.x, dy = b.y - o.y; if (Math.abs(dx) >= hw + r || Math.abs(dy) >= hh + r) continue
       const cx = clamp(dx, -hw, hw), cy = clamp(dy, -hh, hh), ex = dx - cx, ey = dy - cy, d = Math.hypot(ex, ey)
@@ -52,6 +53,12 @@ export class Land {
   blocks(x: number, y: number, r: number) { return this.struck(x, y, r) !== null }
   /** Room for a body of this size to stand. */
   free(x: number, y: number, r: number) { const p = { x, y }; this.settle(p, r); return Math.abs(p.x - x) + Math.abs(p.y - y) < 0.5 }
+  private feet: { w: number; h: number; ok: Uint8Array } | null = null
+  /** Can feet get here from the doorsteps? Worked out once for each map. */
+  reached(x: number, y: number) {
+    const S = 40, r = 42; if (!this.feet) { const w = Math.ceil((this.x1 - this.x0) / S), h = Math.ceil((this.y1 - this.y0) / S), ok = new Uint8Array(w * h), X = (i: number) => this.x0 + (i + 0.5) * S, Y = (j: number) => this.y0 + (j + 0.5) * S, q: number[] = []; for (const p of this.spawns) { const c = Math.floor((p.y - this.y0) / S) * w + Math.floor((p.x - this.x0) / S); if (!ok[c]) { ok[c] = 1; q.push(c) } } while (q.length) { const c = q.pop()!, i = c % w, j = (c / w) | 0; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const m = i + a, n = j + b, o = n * w + m; if (m < 0 || n < 0 || m >= w || n >= h || ok[o] || !this.free(X(m), Y(n), r)) continue; ok[o] = 1; q.push(o) } } this.feet = { w, h, ok } }
+    const f = this.feet, i = Math.floor((x - this.x0) / S), j = Math.floor((y - this.y0) / S); return i >= 0 && j >= 0 && i < f.w && j < f.h && f.ok[j * f.w + i] === 1
+  }
   /** Nothing solid between two points: used for aiming help and for bursts. */
   clear(a: At, b: At, r = 10) { const d = Math.hypot(b.x - a.x, b.y - a.y), n = Math.ceil(d / 28); for (let i = 1; i < n; i++) if (this.blocks(a.x + ((b.x - a.x) * i) / n, a.y + ((b.y - a.y) * i) / n, r)) return false; return true }
   /** On a trodden way? Measured from the middle line of each. */
