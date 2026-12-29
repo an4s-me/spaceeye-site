@@ -76,7 +76,7 @@ export const drive = (T: Track, k: Kart, inp: Input, t: number, ev?: (e: RaceEve
   for (const p of T.posts) if (p.rib === k.k) hold(k, p.x, p.y, p.r, 0.3, ev)
   for (const m of T.movers) { const p = T.mover(m, t); if (Math.abs(m.h - k.z) < 160) hold(k, p.x, p.y, m.r, 0.45, ev) }
   // height: on the snow, or above it
-  const lost = free && Math.abs(k.l) > R.w[q.i] + R.edge * 0.4, h = lost ? -1e6 : T.high(k.k, k.s, k.l)
+  const lost = (free && Math.abs(k.l) > R.w[q.i] + R.edge * 0.4) || R.hole[q.i] > 0, h0 = lost ? -1e6 : T.high(k.k, k.s, k.l), /* below the lip there is no way back up */ h = !ground && k.z < h0 - 70 ? -1e6 : h0
   if (ground) { const rise = (h - k.z) / dt, fall = k.z + k.vz * dt - 0.5 * K.g * dt * dt; if (fall > h + 3) { k.air = dt; k.z = fall; k.vz -= K.g * dt } else { k.vz = clamp(rise, -1500, 1150); k.z = h; if (rise > 1500) { /* the back of a ramp is a wall */ k.vx *= 0.9; k.vy *= 0.9 } } }
   else { k.air += dt; k.vz -= K.g * dt; k.z += k.vz * dt; if (k.z <= h) { const v = -k.vz; k.z = h; k.vz = 0; if (k.air > 0.22) ev?.({ e: 'land', id: k.id, v: Math.round(v) }); k.air = 0 } }
 }
@@ -197,4 +197,25 @@ export class Race {
     for (const v of q.f) { const k = this.get(v[0] as string); if (!k) continue; const n = v as number[]; k.x = n[1]; k.y = n[2]; k.z = n[3]; k.vx = n[4]; k.vy = n[5]; k.vz = n[6]; k.a = n[7]; k.k = n[8]; k.i = n[9]; k.s = n[10]; k.l = n[11]; k.air = n[12]; k.dir = n[13] as -1; k.charge = n[14]; k.boost = n[15]; k.spin = n[16]; k.guard = n[17]; k.draft = n[18]; k.item = n[19] as Item; k.roll = n[20]; k.act = n[21] as Item; k.left = n[22]; k.back = n[23]; k.lap = n[24]; k.way = n[25]; k.place = n[26]; k.done = n[27]; k.best = n[28]; k.lapAt = n[29]; k.out = (n[30] & 1) > 0; k.online = !(n[30] & 2); k.inp = { s: n[31], b: n[32], u: n[33], h: 0 }; k.used = n[33]; k.helped = n[36]; k.inp.h = n[36]; k.ack = n[34]; k.stuck = n[35] }
   }
   state(): RaceInfo { return { id: this.info.id, phase: this.phase, looks: this.info.looks, track: this.info.track, laps: this.laps, result: this.result } }
+}
+
+/** Keeps the referee and the players' wishes in step. Every screen numbers its steps; each is used once, in order, one for each step of the referee. A line that hesitates gets its last wish repeated, a page that sends more than there is time for is cut back: nobody drives faster by sending more. */
+export class Heat {
+  private q = new Map<string, { l: [number, Input][]; idle: number; on: boolean }>(); private acc = 0
+  constructor(readonly R: Race) { R.info.looks.forEach(l => { if (!l.bot) this.q.set(l.id, { l: [], idle: 0, on: false }) }) }
+  /** `c` numbers the last of these wishes; the ones before it count down from there. */
+  push(id: string, c: unknown, list: unknown) {
+    const q = this.q.get(id), k = this.R.get(id); if (!q || !k || !Number.isInteger(c) || (c as number) < 1 || (c as number) > 1e8 || !Array.isArray(list) || list.length > 12) return; q.idle = 0; q.on = true
+    list.forEach((v, i) => { const n = (c as number) - list.length + 1 + i, last = q.l.length ? q.l[q.l.length - 1][0] : k.ack; if (!Array.isArray(v) || n <= last) return; const w = cleanInput(v[0], v[1], v[2], v[3]); if (w) q.l.push([n, w]) }); if (q.l.length > 18) q.l.splice(0, q.l.length - 6)
+  }
+  waiting(id: string) { return this.q.get(id)?.l.length ?? 0 }
+  back(id: string) { const q = this.q.get(id); if (q) { q.l = []; q.on = false; q.idle = 0 } }
+  run(dt: number) {
+    this.acc = Math.min(0.3, this.acc + dt)
+    while (this.acc >= TICK) {
+      this.acc -= TICK; const m = new Map<string, Input>()
+      for (const [id, q] of this.q) { const k = this.R.get(id)!; q.idle += TICK; if (q.l.length) { const [n, w] = q.l.shift()!; k.ack = n; m.set(id, w) } else if (q.on) { k.ack++; if (q.idle > 0.7) m.set(id, { s: 0, b: 0, u: k.used, h: k.helped }) } }
+      this.R.tick(m); if (this.R.phase === 'done') return
+    }
+  }
 }

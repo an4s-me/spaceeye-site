@@ -1,0 +1,51 @@
+import * as T3 from 'three'
+import type { Rib, Track, TrackId } from '../../shared/track'
+import type { Light } from '../war/plan'
+import { BANK, HANGS } from './decor'
+/** The road and the land under it, as one skin of snow. Each point carries what it is made of and how much lamp light reaches it, so the picture needs no live lamps. */
+const noise = (x: number, y: number) => { const f = (a: number, b: number) => { const q = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return q - Math.floor(q) }, i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, s = u * u * (3 - 2 * u), t = v * v * (3 - 2 * v); return (f(i, j) * (1 - s) + f(i + 1, j) * s) * (1 - t) + (f(i, j + 1) * (1 - s) + f(i + 1, j + 1) * s) * t }
+export type Lamp = Light
+/** Lamps in squares, so each point asks only its neighbours. */
+export class Lamps {
+  private g = new Map<string, Lamp[]>(); private S = 700
+  constructor(l: Lamp[]) { for (const q of l) { const r = q.r * 1.25; for (let i = Math.floor((q.x - r) / this.S); i <= Math.floor((q.x + r) / this.S); i++) for (let j = Math.floor((q.z - r) / this.S); j <= Math.floor((q.z + r) / this.S); j++) { const k = i + ',' + j, m = this.g.get(k); if (m) m.push(q); else this.g.set(k, [q]) } } }
+  at(x: number, y: number, z: number) { let w = 0; for (const l of this.g.get(Math.floor(x / this.S) + ',' + Math.floor(z / this.S)) ?? []) { const dx = l.x - x, dy = l.y - y, dz = l.z - z, d = Math.hypot(dx, dy, dz), r = l.r * 1.25; if (d < r) w += l.i * (0.3 + 0.7 * Math.max(0, dy / (d || 1))) * (1 - d / r) ** 2 } return Math.min(2, w * 0.9) }
+}
+type Buf = { p: number[]; n: number[]; m: number[]; u: number[]; i: number[]; l: number[] }
+const make = (b: Buf) => { const g = new T3.BufferGeometry(); g.setAttribute('position', new T3.Float32BufferAttribute(b.p, 3)); g.setAttribute('normal', new T3.Float32BufferAttribute(b.n, 3)); g.setAttribute('aM', new T3.BufferAttribute(Uint8Array.from(b.m, v => Math.round(Math.max(0, Math.min(1, v)) * 255)), 4, true)); g.setAttribute('aU', new T3.Float32BufferAttribute(b.u, 2)); g.setAttribute('aL', new T3.BufferAttribute(Uint8Array.from(b.l, v => Math.round(Math.max(0, Math.min(1, v)) * 255)), 4, true)); g.setIndex(b.i); g.computeBoundingSphere(); return g }
+export type Shade = (x: number, z: number, h: number) => number
+/** Water level of a track, or none. */
+export const WATER: Partial<Record<TrackId, number>> = { baghdad: -118 }
+export const roads = (T: Track, lamps: Lamps, shade: Shade, fine: boolean) => {
+  const out: T3.BufferGeometry[] = []
+  /** 0 where another road joins here, so no bank stands in the way */
+  const open = (k: number, x: number, y: number, h: number) => T.ribs.some((R, j) => { if (j === k) return false; for (let i = 0; i < R.n; i += 2) if (Math.abs(R.h[i] - h) < 140 && (R.x[i] - x) ** 2 + (R.y[i] - y) ** 2 < (R.w[i] + (j ? R.edge : R.edge * 0.6)) ** 2) return true; return false })
+  T.ribs.forEach((R, k) => {
+    const hang = (i: number) => HANGS.has(R.look[i]), stepI = fine ? 1 : 2, N = R.closed ? R.n : R.n - 1, idx: number[] = []; for (let i = 0; i < N; i += stepI) idx.push(i); if (!R.closed) idx.push(R.n - 1); else idx.push(R.n)
+    const bank = [-1, 1].map(sd => { const a = idx.map(q => { const i = q % R.n, l = sd * (R.w[i] + R.edge + 70), x = R.x[i] - R.ty[i] * l, y = R.y[i] + R.tx[i] * l, o = R.open[i]; return open(k, x, y, R.h[i]) || (o && (o === 2 || o === sd)) ? 0 : (BANK[R.look[i]] ?? 60) * (0.75 + 0.5 * noise(q * 0.21, sd * 7 + k)) }); for (let t = 0; t < 2; t++) for (let i = 1; i < a.length - 1; i++) a[i] = (a[i - 1] + a[i] * 2 + a[i + 1]) / 4; return a })
+    const COL = [-9, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    const cut = 56 / stepI; for (let c = 0; c < idx.length - 1; c += cut) {
+      const b: Buf = { p: [], n: [], m: [], u: [], i: [], l: [] }, end = Math.min(idx.length - 1, c + cut), rows = end - c + 1
+      const P: number[][][] = []
+      for (let a = c; a <= end; a++) { const i = idx[a] % R.n, s = idx[a] * R.step, w = R.w[i], e = R.edge, hg = hang(i), hole = R.hole[i]; P.push(COL.map(j => { const m = Math.abs(j), sg = Math.sign(j), B = bank[j < 0 ? 0 : 1][a]; let l: number, h: number
+        if (m <= 5) { l = (sg * w * m) / 5; h = 0 } else if (m === 6) { l = sg * (w + e * 0.55); h = hg ? 0 : Math.min(9, B * 0.2) } else if (m === 7) { l = sg * (w + e + 8); h = hg ? 0 : B * 0.45 } else if (m === 8) { l = sg * (w + e + (hg ? 10 : 78)); h = hg ? -46 : B } else { l = sg * (w + e + (hg ? 4 : 250)); h = hg ? -60 : B * 0.35 - 26 }
+        const x = R.x[i] - R.ty[i] * l, y = R.y[i] + R.tx[i] * l; let H = R.h[i] + h; if (hole) H -= 700; if (k && !hole) { const f = T.near(0, x, y); if (Math.abs(T.ribs[0].h[f] - R.h[i]) < 130 && Math.hypot(T.ribs[0].x[f] - x, T.ribs[0].y[f] - y) < T.ribs[0].w[f] + T.ribs[0].edge) H -= 7 } return [x, H, y, s, l, i, m] })) }
+      for (let r = 0; r < rows; r++) for (let q = 0; q < COL.length; q++) { const [x, h, y, s, l, i, m] = P[r][q], A = P[Math.max(0, r - 1)][q], B2 = P[Math.min(rows - 1, r + 1)][q], C = P[r][Math.max(0, q - 1)], D = P[r][Math.min(COL.length - 1, q + 1)], ux = B2[0] - A[0], uy = B2[1] - A[1], uz = B2[2] - A[2], vx = D[0] - C[0], vy = D[1] - C[1], vz = D[2] - C[2]; let nx = uz * vy - uy * vz, ny = ux * vz - uz * vx, nz = uy * vx - ux * vy; if (ny < 0) { nx = -nx; ny = -ny; nz = -nz } const d = Math.hypot(nx, ny, nz) || 1; b.p.push(x, h, y); b.n.push(nx / d, ny / d, nz / d); const g = R.ground[i], road = m <= 5 ? 1 : 0; b.m.push(g === 'ice' && road ? 1 : 0, g === 'tile' && road ? 1 : 0, g === 'road' || g === 'wood' ? (road ? 1 : 0) : 0, g === 'wood' ? 1 : g === 'deep' ? 0.5 : 0); b.u.push(s, l); b.l.push(Math.sqrt(lamps.at(x, h, y) / 2), shade(x, y, h), m <= 5 ? 1 : m === 6 ? 0.5 : 0, k ? 1 : 0) }
+      const W = COL.length; for (let r = 0; r < rows - 1; r++) for (let q = 0; q < W - 1; q++) { const a = r * W + q; b.i.push(a, a + 1, a + W, a + 1, a + W + 1, a + W) } out.push(make(b))
+    }
+  }); return out
+}
+/** Hills and river beds around the roads. */
+export const land = (T: Track, id: TrackId, lamps: Lamps, shade: Shade, fine: boolean) => {
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const R of T.ribs) for (let i = 0; i < R.n; i += 4) { x0 = Math.min(x0, R.x[i]); x1 = Math.max(x1, R.x[i]); y0 = Math.min(y0, R.y[i]); y1 = Math.max(y1, R.y[i]) } const M = 3000; x0 -= M; x1 += M; y0 -= M; y1 += M
+  const S = fine ? 170 : 240, nx = Math.ceil((x1 - x0) / S), ny = Math.ceil((y1 - y0) / S), pts: [number, number, number, number, boolean][] = []; for (const R of T.ribs) for (let i = 0; i < R.n; i += 3) pts.push([R.x[i], R.y[i], R.h[i], R.w[i] + R.edge, HANGS.has(R.look[i]) || (R.look[i] === 'ridge' && R.open[i] !== 0)])
+  const river = (y: number, x: number) => { const c = -330 + 260 * Math.sin(x * 0.00042), d = Math.abs(y - c); return d < 1250 ? 1 : d < 1650 ? 1 - (d - 1250) / 400 : 0 }
+  const H = new Float32Array((nx + 1) * (ny + 1)), hills = id === 'peak' ? 620 : id === 'baghdad' ? 60 : 90
+  for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const x = x0 + i * S, y = y0 + j * S; let sw = 0, sh = 0, near = 1e9, nh = 0; for (const p of pts) { if (p[4]) continue; const d = Math.hypot(p[0] - x, p[1] - y) - p[3]; if (d < near) { near = d; nh = p[2] } const w = 1 / (Math.max(20, d) ** 3); sw += w; sh += w * p[2] } const base = sh / sw, far = Math.max(0, near - 230), q = noise(x * 0.0006, y * 0.0006) * 0.7 + noise(x * 0.0017, y * 0.0017) * 0.3; let h = near < 330 ? Math.min(nh, base) - 30 - (near < 60 ? 26 : 0) : base - 34 + hills * (q - (id === 'peak' ? 0.3 : 0.42)) * Math.min(1.6, far / 900); if (id === 'peak') { const out = Math.max(0, near - 1100); h += out * 0.42 * (0.4 + q) } if (id === 'baghdad') { const v = river(y, x); if (v > 0) h = h * (1 - v) - 250 * v } for (const p of pts) if (p[4] && Math.hypot(p[0] - x, p[1] - y) < p[3] + 260) h = Math.min(h, p[2] - (id === 'peak' ? 420 : 150)); H[j * (nx + 1) + i] = h }
+  const out: T3.BufferGeometry[] = [], G = 16; for (let J = 0; J < ny; J += G) for (let I = 0; I < nx; I += G) { const b: Buf = { p: [], n: [], m: [], u: [], i: [], l: [] }, w = Math.min(G, nx - I), d = Math.min(G, ny - J); for (let j = 0; j <= d; j++) for (let i = 0; i <= w; i++) { const a = I + i, c = J + j, g = (p: number, q: number) => H[Math.max(0, Math.min(ny, q)) * (nx + 1) + Math.max(0, Math.min(nx, p))], h = g(a, c), dx = (g(a + 1, c) - g(a - 1, c)) / (2 * S), dz = (g(a, c + 1) - g(a, c - 1)) / (2 * S), n = Math.hypot(dx, 1, dz), x = x0 + a * S, z = y0 + c * S; b.p.push(x, h, z); b.n.push(-dx / n, 1 / n, -dz / n); b.m.push(0, 0, 0, 0); b.u.push(0, 9999); b.l.push(Math.sqrt(lamps.at(x, h, z) / 2), shade(x, z, h), 0, 0) } for (let j = 0; j < d; j++) for (let i = 0; i < w; i++) { const a = j * (w + 1) + i; b.i.push(a, a + w + 1, a + 1, a + 1, a + w + 1, a + w + 2) } out.push(make(b)) }
+  return { geos: out, box: { x0, x1, y0, y1 }, high: (x: number, y: number) => { const u = Math.max(0, Math.min(nx - 0.001, (x - x0) / S)), v = Math.max(0, Math.min(ny - 0.001, (y - y0) / S)), i = Math.floor(u), j = Math.floor(v), f = u - i, g = v - j, q = (a: number, b: number) => H[b * (nx + 1) + a]; return (q(i, j) * (1 - f) + q(i + 1, j) * f) * (1 - g) + (q(i, j + 1) * (1 - f) + q(i + 1, j + 1) * f) * g } }
+}
+/** A roof over a stretch: a barrel vault, or ice. */
+export const vault = (R: Rib, a: number, b: number, tall: number, lamps: Lamps, holes: boolean) => {
+  const g: Buf = { p: [], n: [], m: [], u: [], i: [], l: [] }, K = 14, rows: number[] = []; for (let i = a; i <= b; i += 3) rows.push(Math.min(b, i)); rows.forEach((i0, r) => { const i = i0 % R.n, W = R.w[i] + R.edge + 95; for (let q = 0; q <= K; q++) { const t = Math.PI * (q / K), l = -Math.cos(t) * W, h = Math.sin(t) ** 0.8 * tall * (holes ? 1 : 0.92 + 0.2 * noise(i * 0.2, q)) - 20, x = R.x[i] - R.ty[i] * l, z = R.y[i] + R.tx[i] * l, y = R.h[i] + h; g.p.push(x, y, z); const nl = Math.cos(t), nh = -Math.sin(t); g.n.push(-R.ty[i] * nl, nh, R.tx[i] * nl); g.m.push(0, 0, 0, 0); g.u.push(i0 * R.step, q * 90); g.l.push(Math.sqrt(lamps.at(x, y - 120, z) / 2), 0, holes ? 0.2 : 0.8, 1) } if (r) { const A = (r - 1) * (K + 1), B = r * (K + 1); for (let q = 0; q < K; q++) { if (holes && r % 5 === 2 && (q === 6 || q === 7)) continue; g.i.push(A + q, A + q + 1, B + q, A + q + 1, B + q + 1, B + q) } } }); return make(g)
+}

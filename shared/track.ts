@@ -18,11 +18,11 @@ export type Thing =
   | { k: 'post'; at: number; l: number; r: number; look: string }
   | { k: 'soft'; at: number; l: number; r: number; look: string }
   | { k: 'mover'; at: number; l: number; r: number; look: string; /** goes from l to l2 and back in this many seconds */ l2: number; time: number; phase?: number }
-export type Way = { nodes: Node[]; zones?: Zone[]; looks: Look[]; things: Thing[]; /** no wall here: whoever slips over the edge falls and is brought back */ open?: { a: number; b: number; side: -1 | 1 | 0 }[]; /** snow beside the road before the wall */ edge?: number; rob?: number }
+export type Way = { nodes: Node[]; zones?: Zone[]; looks: Look[]; things: Thing[]; /** no wall here: whoever slips over the edge falls and is brought back */ open?: { a: number; b: number; side: -1 | 1 | 0 }[]; /** snow beside the road before the wall */ edge?: number; /** nothing at all under the runners from here to there: only a jump gets across */ hole?: [a: number, b: number][] }
 export type Plan = { id: TrackId; main: Way; side: (Way & { /** how brave a robot must be to take it, 0 to 1 */ nerve: number })[]; start: number; laps: number }
 
 /** One sampled ribbon. */
-export type Rib = { n: number; closed: boolean; step: number; len: number; x: Float64Array; y: Float64Array; h: Float64Array; tx: Float64Array; ty: Float64Array; w: Float64Array; edge: number; slope: Float64Array; bend: Float64Array; ground: Ground[]; open: Int8Array; /** where each sample lies on the lap, in units */ s: Float64Array; ramps: { a: number; b: number; l: number; w: number; h: number }[]; look: string[]; /** the quick line, as a distance from the middle */ quick: Float64Array; /** how fast a good driver may be here */ pace: Float64Array; node: (t: number) => number }
+export type Rib = { n: number; closed: boolean; step: number; len: number; x: Float64Array; y: Float64Array; h: Float64Array; tx: Float64Array; ty: Float64Array; w: Float64Array; edge: number; slope: Float64Array; bend: Float64Array; ground: Ground[]; open: Int8Array; hole: Uint8Array; /** where each sample lies on the lap, in units */ s: Float64Array; ramps: { a: number; b: number; l: number; w: number; h: number }[]; look: string[]; /** the quick line, as a distance from the middle */ quick: Float64Array; /** how fast a good driver may be here */ pace: Float64Array; node: (t: number) => number }
 export type Spot = { x: number; y: number; h: number; rib: number; i: number; l: number }
 export const STEP = 40
 const cat = (a: number, b: number, c: number, d: number, t: number) => 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t)
@@ -32,13 +32,13 @@ const ribbon = (way: Way, closed: boolean): Rib => {
   for (let i = 0; i < segs; i++) for (let j = 0; j < K; j++) { const t = j / K, p = [at(i - 1), at(i), at(i + 1), at(i + 2)]; fine.push([0, 1, 2, 3].map(q => cat(p[0][q], p[1][q], p[2][q], p[3][q], t)).concat(i + t)) }
   fine.push(closed ? [...fine[0].slice(0, 4), segs] : [...N[m - 1], segs])
   const d = [0]; for (let i = 1; i < fine.length; i++) d.push(d[i - 1] + Math.hypot(fine[i][0] - fine[i - 1][0], fine[i][1] - fine[i - 1][1]))
-  const len = d[d.length - 1], n = Math.round(len / STEP) + (closed ? 0 : 1), step = len / (closed ? n : n - 1), F = () => new Float64Array(n), r: Rib = { n, closed, step, len, x: F(), y: F(), h: F(), tx: F(), ty: F(), w: F(), edge: way.edge ?? 110, slope: F(), bend: F(), ground: [], open: new Int8Array(n), s: F(), ramps: [], look: [], quick: F(), pace: F(), node: () => 0 }, node = F()
+  const len = d[d.length - 1], n = Math.round(len / STEP) + (closed ? 0 : 1), step = len / (closed ? n : n - 1), F = () => new Float64Array(n), r: Rib = { n, closed, step, len, x: F(), y: F(), h: F(), tx: F(), ty: F(), w: F(), edge: way.edge ?? 110, slope: F(), bend: F(), ground: [], open: new Int8Array(n), hole: new Uint8Array(n), s: F(), ramps: [], look: [], quick: F(), pace: F(), node: () => 0 }, node = F()
   for (let i = 0, j = 0; i < n; i++) { const q = Math.min(len, i * step); while (j < d.length - 2 && d[j + 1] < q) j++; const t = Math.max(0, Math.min(1, (q - d[j]) / (d[j + 1] - d[j] || 1))), a = fine[j], b = fine[j + 1], g = (k: number) => a[k] + (b[k] - a[k]) * t; r.x[i] = g(0); r.y[i] = g(1); r.h[i] = g(2); r.w[i] = g(3); node[i] = g(4); r.s[i] = q }
   const o = (i: number) => (closed ? (i + n) % n : Math.max(0, Math.min(n - 1, i)))
   for (let i = 0; i < n; i++) { const a = o(i - 1), b = o(i + 1), dx = r.x[b] - r.x[a], dy = r.y[b] - r.y[a], l = Math.hypot(dx, dy) || 1; r.tx[i] = dx / l; r.ty[i] = dy / l; r.slope[i] = (r.h[b] - r.h[a]) / l }
   for (let i = 0; i < n; i++) { const a = o(i - 2), b = o(i + 2); r.bend[i] = Math.atan2(r.tx[a] * r.ty[b] - r.ty[a] * r.tx[b], r.tx[a] * r.tx[b] + r.ty[a] * r.ty[b]) / (step * (closed ? 4 : Math.max(1, b - a))) }
   const inside = (t: number, a: number, b: number) => (a <= b ? t >= a && t < b : t >= a || t < b)
-  for (let i = 0; i < n; i++) { const t = node[i]; r.ground.push(way.zones?.find(z => inside(t, z.a, z.b))?.k ?? 'snow'); r.look.push(way.looks.find(z => inside(t, z.a, z.b))?.k ?? ''); const e = way.open?.find(z => inside(t, z.a, z.b)); r.open[i] = e ? (e.side === 0 ? 2 : e.side) : 0 }
+  for (let i = 0; i < n; i++) { const t = node[i]; r.ground.push(way.zones?.find(z => inside(t, z.a, z.b))?.k ?? 'snow'); r.look.push(way.looks.find(z => inside(t, z.a, z.b))?.k ?? ''); const e = way.open?.find(z => inside(t, z.a, z.b)); r.open[i] = e ? (e.side === 0 ? 2 : e.side) : 0; r.hole[i] = way.hole?.some(z => t >= z[0] && t < z[1]) ? 1 : 0 }
   r.node = t => { let a = 0, b = n - 1; while (a < b) { const m2 = (a + b) >> 1; if (node[m2] < t) a = m2 + 1; else b = m2 } return a * step }
   for (const q of way.things) if (q.k === 'ramp') { const a = r.node(q.at); r.ramps.push({ a, b: a + q.len, l: q.l, w: q.w, h: q.h }) }
   // the quick line: a rubber band pulled tight inside the road
@@ -92,7 +92,7 @@ const baghdad: Plan = {
     things: [...row(3.1, [-0.66, -0.22, 0.22, 0.66]), ...row(9.4, [-0.6, 0, 0.6]), ...row(14.6, [-0.6, 0, 0.6]), ...row(19.4, [-0.66, -0.22, 0.22, 0.66]), { k: 'pad', at: 2.2, l: 0.5 }, { k: 'pad', at: 7.5, l: -0.4 }, { k: 'pad', at: 7.5, l: 0.4 }, { k: 'pad', at: 16.2, l: 0 }, { k: 'pad', at: 21.9, l: 0.45 }, { k: 'ramp', at: 4.35, l: -0.45, w: 150, len: 330, h: 95 }, { k: 'mover', at: 18.3, l: -0.62, l2: 0.62, r: 78, look: 'teacart', time: 6.5 }, { k: 'soft', at: 1.7, l: -0.75, r: 60, look: 'pile' }, { k: 'soft', at: 12.4, l: 0.62, r: 58, look: 'jars' }, { k: 'soft', at: 13.6, l: -0.6, r: 58, look: 'jars' }, { k: 'post', at: 18.9, l: 0.02, r: 96, look: 'fountain' }]
   },
   side: [{ // the thin lane behind the houses: shorter, but there is barely room for one sledge and the canal has no bridge, only a jump
-    nerve: 0.62, edge: 30, nodes: [[4150, -3350, 0, 230], [3300, -3430, 0, 190], [2200, -3480, 0, 185], [1050, -3420, 0, 185], [100, -3400, 0, 200], [-900, -3420, 0, 240]], looks: [{ a: 0, b: 5, k: 'alley' }], things: [{ k: 'ramp', at: 2.35, l: 0, w: 230, len: 300, h: 90 }, { k: 'pad', at: 1.7, l: 0, w: 95 }, { k: 'box', at: 3.6, l: 0 }, { k: 'mover', at: 4.05, l: -0.75, l2: 0.75, r: 46, look: 'cat', time: 4.4 }]
+    nerve: 0.62, edge: 30, nodes: [[4150, -3350, 0, 230], [3300, -3430, 0, 190], [2200, -3480, 0, 185], [1050, -3420, 0, 185], [100, -3400, 0, 200], [-900, -3420, 0, 240]], looks: [{ a: 0, b: 5, k: 'alley' }], hole: [[2.65, 3.02]], things: [{ k: 'ramp', at: 2.35, l: 0, w: 230, len: 300, h: 90 }, { k: 'pad', at: 1.7, l: 0, w: 95 }, { k: 'box', at: 3.6, l: 0 }, { k: 'mover', at: 4.05, l: -0.75, l2: 0.75, r: 46, look: 'cat', time: 4.4 }]
   }]
 }
 // ---------- مضمار السادس: from the yard down the corridor, through the classroom and out of its window, round the pitch and the buses ----------
@@ -119,7 +119,7 @@ const peak: Plan = {
     things: [...row(2.7, [-0.66, -0.22, 0.22, 0.66]), ...row(9.6, [-0.6, 0, 0.6]), ...row(15.6, [-0.6, 0, 0.6]), ...row(22.6, [-0.66, -0.22, 0.22, 0.66]), { k: 'pad', at: 4.1, l: 0.3 }, { k: 'pad', at: 10.4, l: 0 }, { k: 'pad', at: 13.4, l: -0.35 }, { k: 'pad', at: 21.1, l: 0.4 }, { k: 'ramp', at: 20.25, l: 0, w: 280, len: 330, h: 100 }, { k: 'ramp', at: 7.4, l: -0.4, w: 160, len: 300, h: 85 }, { k: 'mover', at: 5.5, l: -0.75, l2: 0.75, r: 84, look: 'roller', time: 4.6 }, { k: 'mover', at: 22.1, l: 0.75, l2: -0.75, r: 84, look: 'roller', time: 5 }, { k: 'post', at: 14.7, l: 0.05, r: 62, look: 'crystal' }, { k: 'soft', at: 1.9, l: 0.7, r: 62, look: 'pile' }, { k: 'soft', at: 24.3, l: -0.3, r: 62, look: 'pile' }]
   },
   side: [{ // off the ridge and over the gap: whoever comes too slowly does not reach the other side
-    nerve: 0.72, edge: 30, nodes: [[-2700, -5560, 1140, 260], [-3150, -4700, 1070, 200], [-3180, -3900, 960, 200], [-3230, -3050, 800, 230], [-3480, -2350, 690, 280]], looks: [{ a: 0, b: 4, k: 'gap' }], open: [{ a: 1.2, b: 2.9, side: 0 }], things: [{ k: 'pad', at: 0.75, l: 0, w: 140 }, { k: 'ramp', at: 1.25, l: 0, w: 220, len: 300, h: 95 }]
+    nerve: 0.72, edge: 30, nodes: [[-2700, -5560, 1140, 260], [-3150, -4700, 1070, 200], [-3180, -3900, 960, 200], [-3230, -3050, 800, 230], [-3480, -2350, 690, 280]], looks: [{ a: 0, b: 4, k: 'gap' }], open: [{ a: 1.2, b: 2.9, side: 0 }], hole: [[1.58, 2.2]], things: [{ k: 'pad', at: 0.75, l: 0, w: 140 }, { k: 'ramp', at: 1.25, l: 0, w: 220, len: 300, h: 95 }]
   }]
 }
 export const PLANS: Record<TrackId, Plan> = { baghdad, sixth, peak, fair: baghdad }

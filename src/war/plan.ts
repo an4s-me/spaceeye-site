@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { BRIDGE, CITY, FORDS, FORD_W, PLAZA, POND, STREAM } from '../../shared/city'
 import type { Land, Wall } from '../../shared/land'
-import { scene } from './scenes'
+import { scene, type Draw } from './scenes'
 import { loft, mold, smooth } from '../three/kit'
 import { BRASS, cone, cube, cyl, face, ICE, icicles, IRON, K, keep, lump, noise, orb, PALE, Pile, quilt, ridge, SNOW, tube, turned, V, wall, WOOD, WOOD2, type Pic } from './model'
 
@@ -18,7 +18,7 @@ const bayPic = (from: number, n: number): Pic => [from * 128, 2, n * 128, 292]
 const BRICKS = ['#C08A5E', '#B37A50', '#CB9A6C', '#A97048'], WARM: Light['c'] = [1, 0.52, 0.18], HOT: Light['c'] = [1, 0.36, 0.09]
 const PAINT = [[WOOD, WOOD2], ['#1F5F63', '#2C7C7C'], [WOOD, WOOD2], ['#7A2B34', '#99404A'], ['#35523E', '#4C6E52']]
 
-export const makePlan = (land: Land): Plan => {
+export const makePlan = (land: Land, /** draw just this with the same pencils: single pieces for the race tracks */ only?: (d: Draw) => void): Plan => {
   const WALLS = land.walls
   const p = new Pile(), leaf = new Pile(), lights: Light[] = [], glows: Glow[] = [], puffs: Puff[] = [], cones: Plan['cones'] = [], perches: Plan['perches'] = [], wire: number[] = [], discs: Plan['discs'] = []
   const light = (x: number, y: number, z: number, i: number, r: number, c = WARM) => lights.push({ x, y, z, c, i, r })
@@ -118,7 +118,8 @@ export const makePlan = (land: Land): Plan => {
     lights.push({ x, y: 150, z: z + 150, c: [1, 0.62, 0.3], i: 1.6, r: 420 }); glows.push([x, 236, z + 74, '#FFCB7A', 90, 0]); perches.push([x, 384, z]) }
 
   // ---------- put the town together ----------
-  const kit = { land, p, leaf, light, lights, glows, puffs, cones, perches, wire, discs, gift, lantern, jar, barrel, crate, bench, cat, fire, string, house, stall, cart, sled, fort, palm, lamp, bricks }, { extra, place } = scene(kit)
+  const kit = { land, p, leaf, light, lights, glows, puffs, cones, perches, wire, discs, gift, lantern, jar, barrel, crate, bench, cat, fire, string, house, stall, cart, sled, fort, palm, lamp, bricks }, { extra, place, pine, rock } = scene(kit)
+  if (only) { only({ ...kit, extra, pine, rock }); return { solid: p, leaf, lights, glows, puffs, cones, perches, wire, discs } }
   let hn = 0, sn = 0, pn = 0
   for (const o of WALLS) switch (o.k) {
     case 'house': if (o.t === 'r') { const n = hn++; house({ x: o.x, z: o.y + o.h / 2 - 26, w: o.w, d: o.h - 26, h: o.w > 300 ? 268 : 214, n, sign: ['sign3', 'sign1', 'sign4', 'sign5', 'sign2', 'sign0'][n % 6] }) } break

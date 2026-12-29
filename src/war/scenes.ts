@@ -81,7 +81,8 @@ const extras = (b: Bag) => {
   return { extra, pine, rock, cabin }
 }
 
-export const scene = (b: Bag): { extra: (o: Wall) => void; place: () => void } => {
+export type Draw = Bag & { extra: (o: Wall) => void; pine: (x: number, z: number, s?: number, n?: number, lit?: boolean) => void; rock: (x: number, z: number, r: number, n?: number, h?: number) => void }
+export const scene = (b: Bag): { extra: (o: Wall) => void; pine: Draw['pine']; rock: Draw['rock']; place: () => void } => {
   const { land, p, light, lights, glows, puffs, perches, string, house, lamp, palm, gift } = b, x = extras(b), { x0, x1, y0, y1 } = land, X = HUB.x, Z = HUB.y
   /** Gifts and warm light at the foot of the friends' tree, wherever it stands. */
   const foot = (warm = 1) => { p.put(lump(3), SNOW, X, -6, Z, { s: [150, 34, 132], k: K.snow }); gift(X - 62, Z + 62, 0.8, '#7C3F63', '#FFE2A0', 0.4); gift(X + 58, Z + 64, 0.95, '#1F6F78', '#FFF3E0', -0.3); gift(X + 14, Z + 80, 0.66, '#C93F42', '#FFE2A0', 0.2); gift(X - 24, Z + 76, 0.5, '#E8AE45', '#C93F42', -0.5); lights.push({ x: X, y: 210, z: Z + 40, c: [1, 0.62, 0.26], i: 4 * warm, r: 760 }, { x: X - 90, y: 90, z: Z + 60, c: [1, 0.25, 0.2], i: 1.3 * warm, r: 300 }, { x: X + 90, y: 90, z: Z + 60, c: [0.2, 0.75, 0.5], i: 1.2 * warm, r: 300 }) }
@@ -151,5 +152,5 @@ export const scene = (b: Bag): { extra: (o: Wall) => void; place: () => void } =
     for (const s of [1, -1]) { const w = (v: number) => (s > 0 ? v : X * 2 - v); for (const [a, q] of [[380, 1160], [1130, 1160], [560, 760], [1080, 500], [620, 1950], [1110, 1990], [1330, 1040], [1330, 1480], [1500, 420], [1490, 2110]] as const) { p.put(tube('hook', [[0, 0, 0], [0, 96, 0], [10, 116, 0], [26, 108, 0]], 3, 12, 5), IRON, w(a), 0, q, { ry: s > 0 ? 0 : Math.PI }); b.lantern(w(a) + 26 * s, 90, q, 1.1); light(w(a) + 26 * s, 84, q + 24, 1.5, 340); p.put(lump(1), SNOW, w(a), -4, q, { s: [24, 10, 22], k: K.snow }) } b.bench(w(640), 900, 0.6 * s, 'rug0'); b.bench(w(590), 2050, 2.6 * s, 'rug1'); b.barrel(w(410), 1930); b.crate(w(600), 800, 0.4) }
     b.cat(560, 0, 930, 0.7, '#E9DCC8'); puffs.push({ x: X, y: 20, z: 240, k: 'steam' }); void lamp
   }
-  return { extra: x.extra, place: () => { if (land.id === 'school') school(); else if (land.id === 'eid') eid(); else if (land.id === 'snowy') snowy() } }
+  return { extra: x.extra, pine: x.pine, rock: x.rock, place: () => { if (land.id === 'school') school(); else if (land.id === 'eid') eid(); else if (land.id === 'snowy') snowy() } }
 }

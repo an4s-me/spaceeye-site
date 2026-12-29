@@ -51,12 +51,16 @@ uniform samplerCube uEnv; vec3 around(vec3 d, float rough){ return textureLod(uE
 #endif
 float ggx(float nh, float r){ float a = r*r, a2 = a*a, k = nh*nh*(a2-1.)+1.; return a2/(3.1416*k*k); }`
 
-export const solidMat = (a: Air, atlas: T.Texture, fx: Fx, leaf = false) => new T.ShaderMaterial({
+export const solidMat = (a: Air, atlas: T.Texture, fx: Fx, leaf = false, /** many copies turned every way: the moon is worked out on the spot */ live = false) => new T.ShaderMaterial({
   uniforms: { ...a, map: { value: atlas } }, defines: defs(fx), side: leaf ? T.DoubleSide : T.FrontSide,
   vertexShader: `${COMMON}
 attribute vec4 aCol; attribute vec3 aLit; varying vec3 vC, vL, vN, vP; varying vec2 vU; varying float vK, vD, vW, vF;
-void main(){ vec4 w = modelMatrix*vec4(position,1.); ${leaf ? 'float sw = max(0., position.y-150.)*.012; w.x += sin(uTime*1.1+w.z*.01+position.x*.02)*sw*2.4; w.y += sin(uTime*1.7+position.x*.03)*sw;' : ''}
-vP = w.xyz; vN = normalize(mat3(modelMatrix)*normal); vC = pow(aCol.rgb, vec3(2.2)); vK = aCol.a*255.; vL = aLit*aLit*2.; vU = uv; vW = lamps(w.xz); vec4 q = viewMatrix*w; vD = -q.z; vF = veil(vP, cameraPosition, vD); gl_Position = projectionMatrix*q; }`,
+void main(){ mat4 mm = modelMatrix;
+#ifdef USE_INSTANCING
+mm = mm*instanceMatrix;
+#endif
+vec4 w = mm*vec4(position,1.); ${leaf ? 'float sw = max(0., position.y-150.)*.012; w.x += sin(uTime*1.1+w.z*.01+position.x*.02)*sw*2.4; w.y += sin(uTime*1.7+position.x*.03)*sw;' : ''}
+vP = w.xyz; vN = normalize(mat3(mm)*normal); vC = pow(aCol.rgb, vec3(2.2)); vK = aCol.a*255.; vL = aLit*aLit*2.; ${live ? 'vL.y *= 1.5*max(0., dot(vN, MOONV));' : ''} vU = uv; vW = lamps(w.xz); vec4 q = viewMatrix*w; vD = -q.z; vF = veil(vP, cameraPosition, vD); gl_Position = projectionMatrix*q; }`,
   fragmentShader: `${COMMON}${HOLE}${SHADOW}${ENV}
 uniform sampler2D map, uGrain; varying vec3 vC, vL, vN, vP; varying vec2 vU; varying float vK, vD, vW, vF;
 void main(){ peek(vD); vec3 alb = vC*texture2D(map, vU).rgb, n = normalize(vN), v = normalize(cameraPosition-vP); ${leaf ? 'n *= gl_FrontFacing ? 1. : -1.;' : ''} float glow = 0., rough = .9; bool snow = vK > 46. && vK < 54., gloss = vK > 56. && vK < 70., cloth = vK > 76. && vK < 90.;
