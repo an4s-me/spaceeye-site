@@ -26,7 +26,7 @@ node tools/brand.mjs            # og.jpg and icons
 | Scene to layers, PNG card, share | `src/art/scene.ts`, `src/export.ts`, `src/text.ts` |
 | Studio, stage, layers, photo cut-out, rooms | `src/ui/`, `src/cut.ts` |
 | Rooms client / authority | `src/net.ts` / `server/rooms.ts` |
-| Snow war: rules, town map / renderer, screen, sounds | `shared/war.ts`, `shared/city.ts` / `src/war/` |
+| Snow war: rules, maps, practice robot / renderer, screen, sounds | `shared/war.ts`, `shared/maps.ts`, `shared/bot.ts` / `src/war/` |
 
 - **One scene, two renderers.** The stage is DOM and SVG moved with CSS transforms; the snowman is a real 3D model drawn by one shared WebGL context and copied into the scene and the card. Without WebGL the flat drawing takes over everywhere except the town.
 - **Depth.** Pinned things carry an angle on the tree or the body; that decides front or back. The order in `scene.items` only sorts neighbours on the same side, and that is what the layer list changes.
@@ -39,19 +39,39 @@ Private, 2–6 people, 8-character code from a 31-letter alphabet, joins rate-li
 
 ## Snow war
 
-The server runs the only match (30 steps a second). Phones send wishes: a direction and throw angles. Positions, hits, pickups and the result come back in small pictures (about 15 a second). Your own snowman moves at once with the same `walk` function and is corrected softly; the others are shown 110 ms late and interpolated. The clock starts when every screen has drawn the town, or after 9 s; the camera opens on the sleeping city and comes down to each player meanwhile. There are no computer players. `shared/city.ts` is both the collision map and the plan the town is drawn from.
+The server runs the only match (30 steps a second). Phones send wishes: a direction, throw angles, a slide. Positions, hits, pickups and the result come back in small pictures (about 15 a second). Your own snowman moves at once with the same `walk` function; when a picture arrives, everything pressed since then is played again on top of it, so a correction is rarely seen. The others are shown a little late (as late as the line needs, measured all the time) and interpolated. The clock starts when every screen has drawn the map, or after 9 s. Nobody in a room is played by the computer; the dummy and the robot exist only in **practice**, on one's own device, and are called that.
 
-**Toys and hearts.** `ARM` in `shared/war.ts` holds the four toys (pistol, bazooka, baby launcher, flamethrower): shots, speed, reach, energy taken. They lie about the town and are carried until empty; a plain snowball can always be asked for. A snowman left alone for five seconds gets three energy a second back, and a heart gives 35. Every loss of energy goes through one function, so points always equal the energy taken plus 15 for each melted snowman. The models are made in Blender by `tools/arms/models.py`; `node tools/arms/bake.mjs icons` writes `public/town/arms.bin` and the button pictures. `tests/arms-e2e.mjs` plays with fingers, mouse, keys and a pretend gamepad.
+**Maps.** `shared/maps.ts` and `shared/city.ts` hold four plots: `city` (مدينة ثلجتي), `school` (مدرسة السادس), `eid` (مدينة العيد), `snowy` (الجبل الثلجي). A plot is walls, zones (ice, warm, road), ways and six starting places, mirrored left to right so no corner is better. `Land` in `shared/land.ts` answers every question about it (may he stand here, does a throw pass, where is a free spot). Members vote in the lobby; most votes win, a tie is settled by lot, no votes draw any map but the last one. The list may only grow at its end.
 
-**How the town is lit.** `src/war/plan.ts` places every house, stall, palm and lamp. `node tools/town/bake.mjs` builds the same town, traces moonlight, sky and 618 lights with a small ray tracer (`tools/town/rt.c`) and writes `public/town`: two pictures for the ground, and one light value per vertex for everything standing on it. **Run it after any change to `plan.ts`, `model.ts` or `city.ts`** (about two minutes; needs gcc and Pillow). If the file no longer matches the model, the town falls back to a plainer light by itself. On screen there are no live lights or shadow maps. `src/war/life.ts` holds what moves without touching the match: snow, footprints, pigeons, paper lanterns, fireworks. `node tools/three/film.mjs` films a scripted round for looking at the pictures; only that tool moves snowmen by itself.
+**Sides.** The host picks everyone for himself or two teams; `Rooms.startWar` evens the teams out. Throws pass through one's own side.
 
-**How much is drawn.** `src/war/quality.ts`: Auto, Low, Medium, High (saved on the device; Auto steps down by itself when frames come late). `?tier=0|1|2` forces a level, `?fx=-relief,-env` or `?fx=+shadow` switches single effects. None of it touches the match. `public/town/surf.webp` (snow height, roughness, moon reach) is written by the same bake.
+**Toys and hearts.** `ARM` in `shared/war.ts` holds eleven cartoon toys: shots, speed, reach, energy taken. Every one has an answer to it: a notes bundle and an alarm show where they land, a tea glass can be stepped around, tears dry in two seconds, the second-round pupil can be made to roll into a wall, sharbat ends in 5.5 s, the umbrella covers only the front and slows its holder. A break (tea) cannot follow another for 3.2 s. A snowman left alone for five seconds gets three energy a second back (two seconds and seven a second beside a stove), and a heart gives 35. Every loss of energy goes through one function, so points always equal the energy taken plus 15 for each melted snowman. The models are made in Blender by `tools/arms/models.py`; `node tools/arms/bake.mjs icons` writes `public/town/arms.bin` and the button pictures.
 
-**What walking leaves.** `World.wake` lays a groove as wide as the snowman's base, powder from the back edge, a fan on a sharp turn or stop and scratches on ice. `src/war/snow.ts` keeps the groove in one picture of the town for about 25 seconds; Low uses flat marks. It is drawn on each phone from positions it already has, nothing is sent.
+**Controls.** `src/war/hands.ts` turns fingers, mouse, keys and a gamepad into the same wishes; `src/war/prefs.ts` keeps how a person likes to play (helped or free aim, stick, left hand, size, sensitivity, hold to throw, shaking, buzzing, zoom, meter) on his device. Leaving the tab, a sheet or a lost pointer lets everything go.
 
-**Sounds.** `public/town/sfx.mp3` holds every recorded sound (ElevenLabs Sound Effects v3, Starter plan); `CUTS` in `src/war/sound.ts` says where each one starts. Without the file the synthesised sounds play.
+**How a map is lit.** `src/war/scenes.ts` and `plan.ts` place every house, stall, palm and lamp. `node tools/town/bake.mjs [city school eid snowy]` builds the same scene, traces moonlight, sky and lamps with a small ray tracer (`tools/town/rt.c`) and writes `public/town/<map>`: two pictures for the ground, one for snow height and roughness, and one light value per vertex for everything standing on it. **Run it after any change to `plan.ts`, `scenes.ts`, `town.ts` or a plot** (about two minutes each; needs gcc and Pillow). If the file no longer matches the model, the map falls back to a plainer light by itself. On screen there are no live lights or shadow maps. `bash tools/play/cards.sh` photographs the maps for the lobby.
 
-**Looking at it.** `node tools/three/look.mjs <outdir> <tier>` renders six fixed views for before/after; `film.mjs` takes `AT`, `SCRIPT`, `STROLL`, `VIDEO`, `FX`.
+**How much is drawn.** `src/war/quality.ts`: Auto, Low, Medium, High (saved on the device; Auto gives up pixels by itself when frames come late). `?tier=0|1|2` forces a level, `?fx=-relief,-env` or `?fx=+shadow` switches single effects. None of it touches the match. If the phone takes the graphics away, the round is drawn again on a fresh canvas and goes on.
+
+**What walking leaves.** `World.wake` lays a groove as wide as the snowman's base, powder from the back edge, a fan on a sharp turn or stop and scratches on ice. `src/war/snow.ts` keeps the groove for about 25 seconds; Low uses flat marks. It is drawn on each phone from positions it already has, nothing is sent.
+
+**Sounds** are made in the browser by `src/war/sound.ts`; there are no recordings and no music files.
+
+## Looking at it and testing it
+
+| Command | What it does |
+| --- | --- |
+| `npx vite --port 5199`, then `/tools/play/lab.html?map=eid&n=6&auto` | A map with test robots, no server (`team`, `tier`, `seed`, `pose`) |
+| `node tools/play/look.mjs <map> <out.png> x,y,zoom` | Still pictures of a map |
+| `node tools/play/toys.mjs <map> <dir>` | Every toy at its best moment |
+| `node tools/play/film.mjs <dir> <map> <seconds>` | Frames of a film on a held clock |
+| `node tools/play/screens.mjs <dir>` | Lobby, settings and practice at every size, with overflow checks |
+| `node tests/play-e2e.mjs [maps] [players]` | Whole rounds through the real screens: vote, play, result, again, 7th refused |
+| `node tests/net-e2e.mjs` | 0, 100, 250 ms and an uneven line, a cut line, a cheating page |
+| `node tests/arms-e2e.mjs` | Every toy with a finger, mouse, keys and a pretend gamepad |
+| `node tests/perf.mjs <dir>` | Frame times, draw calls, triangles, download |
+| `bash tests/versions.sh <published folder>` | Old pages with the new server and the other way round |
+| `xvfb-run -a node tests/webkit.mjs` | A round with every toy in WebKitGTK (not Safari) |
 
 ## Environment
 
