@@ -20,7 +20,7 @@ export type Kart = {
   id: string; x: number; y: number; z: number; vx: number; vy: number; vz: number; a: number; /** ribbon, sample, along, aside */ k: number; i: number; s: number; l: number
   air: number; dir: -1 | 0 | 1; charge: number; boost: number; spin: number; guard: number; draft: number; item: Item; roll: number; act: Item; left: number; back: number
   lap: number; gate: number; /** how far he has come, in units */ way: number; best: number; lapAt: number; times: number[]; done: number; out: boolean; place: number
-  inp: Input; used: number; helped: number; ack: number; online: boolean; awayFor: number; stuck: number; soft: number
+  inp: Input; used: number; helped: number; ack: number; online: boolean; /** where he last had snow under him */ stand?: number; /** just (back) on the line: his counters start from what he says first */ fresh?: boolean; awayFor: number; stuck: number; soft: number
 }
 export type Roller = { id: number; by: string; k: number; i: number; s: number; l: number; x: number; y: number; z: number; left: number; /** lies still and waits */ lump: boolean }
 export type RaceEvent =
@@ -68,7 +68,8 @@ export const drive = (T: Track, k: Kart, inp: Input, t: number, ev?: (e: RaceEve
   k.i = q.i; k.s = q.s; k.l = q.l
   // the wall, or nothing at all
   const lim = R.w[q.i] + R.edge - K.r * 0.55, o = R.open[q.i], free = o && (o === 2 || (o === 1 ? q.l > 0 : q.l < 0))
-  if (Math.abs(q.l) > lim && !(free && k.z > T.high(k.k, q.s, 0) - 1e5)) {
+  /* off an open edge and past its end: that is a fall, not a wall */ const off = !ground && Math.abs(q.l) > lim + 150
+  if (Math.abs(q.l) > lim && !off && !(free && k.z > T.high(k.k, q.s, 0) - 1e5)) {
     const sg = q.l > 0 ? 1 : -1, ex = -R.ty[q.i] * sg, ey = R.tx[q.i] * sg, d = Math.abs(q.l) - lim; k.x -= ex * d; k.y -= ey * d; k.l = sg * lim; const n = k.vx * ex + k.vy * ey
     if (n > 0) { const sp0 = Math.hypot(k.vx, k.vy) || 1, hit = n / sp0; k.vx -= ex * n * 1.25; k.vy -= ey * n * 1.25; const m = 1 - K.wall * hit; k.vx *= m; k.vy *= m; const fwdTo = k.vx * R.tx[q.i] + k.vy * R.ty[q.i] >= 0 ? 1 : -1, want = Math.atan2(R.ty[q.i] * fwdTo, R.tx[q.i] * fwdTo); if (Math.cos(k.a - want) > 0) k.a = wrap(k.a + wrap(want - k.a) * Math.min(1, dt * 7)); if (n > 260) { ev?.({ e: 'bump', id: k.id, v: Math.round(n) }); if (hit > 0.3) { k.dir = 0; k.charge = 0 } } }
   }
@@ -76,7 +77,7 @@ export const drive = (T: Track, k: Kart, inp: Input, t: number, ev?: (e: RaceEve
   for (const p of T.posts) if (p.rib === k.k) hold(k, p.x, p.y, p.r, 0.3, ev)
   for (const m of T.movers) { const p = T.mover(m, t); if (Math.abs(m.h - k.z) < 160) hold(k, p.x, p.y, m.r, 0.45, ev) }
   // height: on the snow, or above it
-  const lost = (free && Math.abs(k.l) > R.w[q.i] + R.edge * 0.4) || R.hole[q.i] > 0, h0 = lost ? -1e6 : T.high(k.k, k.s, k.l), /* below the lip there is no way back up */ h = !ground && k.z < h0 - 70 ? -1e6 : h0
+  const lost = off || (free && Math.abs(k.l) > R.w[q.i] + R.edge * 0.4) || R.hole[q.i] > 0, h0 = lost ? -1e6 : T.high(k.k, k.s, k.l), /* below the lip there is no way back up */ h = !ground && k.z < h0 - 70 ? -1e6 : h0
   if (ground) { const rise = (h - k.z) / dt, fall = k.z + k.vz * dt - 0.5 * K.g * dt * dt; if (fall > h + 3) { k.air = dt; k.z = fall; k.vz -= K.g * dt } else { k.vz = clamp(rise, -1500, 1150); k.z = h; if (rise > 1500) { /* the back of a ramp is a wall */ k.vx *= 0.9; k.vy *= 0.9 } } }
   else { k.air += dt; k.vz -= K.g * dt; k.z += k.vz * dt; if (k.z <= h) { const v = -k.vz; k.z = h; k.vz = 0; if (k.air > 0.22) ev?.({ e: 'land', id: k.id, v: Math.round(v) }); k.air = 0 } }
 }
@@ -97,7 +98,7 @@ export class Race {
   get(id: string) { return this.f.find(k => k.id === id) }
   bot(id: string) { return !!this.info.looks.find(l => l.id === id)?.bot }
   here(id: string) { this.shown.add(id) }
-  online(id: string, v: boolean) { const k = this.get(id); if (k) { k.online = v; k.awayFor = 0; if (v) { k.ack = 0; k.used = k.helped = 0; k.inp = { ...IDLE } } } }
+  online(id: string, v: boolean) { const k = this.get(id); if (k) { k.online = v; k.awayFor = 0; if (v) { k.ack = 0; k.fresh = true; k.inp = { ...IDLE } } } }
   quit(id: string) { const k = this.get(id); if (!k || k.out || this.phase === 'done') return; k.out = true; this.ev.push({ e: 'left', id }); this.judge() }
   private say = (e: RaceEvent) => { if (!this.copy) this.ev.push(e) }
   /** The clock of the race: nought at the green light. */
@@ -112,10 +113,10 @@ export class Race {
     for (const k of this.f) {
       if (k.out) continue
       if (!k.online && !this.bot(k.id)) { k.awayFor += TICK; if (k.awayFor > KART.away) { this.quit(k.id); continue } }
-      const got = inputs?.get(k.id), robot = this.mind && (this.bot(k.id) || k.done > 0 || !k.online); if (robot) k.inp = { ...this.mind!(this, k), ...(this.bot(k.id) ? {} : { u: k.used, h: k.helped }) }; else if (got) k.inp = got
+      const got = inputs?.get(k.id), robot = this.mind && (this.bot(k.id) || k.done > 0 || !k.online); if (robot) k.inp = { ...this.mind!(this, k), ...(this.bot(k.id) ? {} : { u: k.used, h: k.helped }) }; else if (got) { k.inp = got; if (k.fresh) { /* what he had pressed before the line broke is not pressed again */ k.used = got.u; k.helped = got.h; k.fresh = false } }
       if (k.inp.u !== k.used) { if (k.inp.u > k.used) this.use(k); k.used = k.inp.u } if (k.inp.h !== k.helped) { if (k.inp.h > k.helped && !k.back) this.rescue(k); k.helped = k.inp.h }
       if (k.roll > 0) { k.roll = less(k.roll, TICK); if (!k.roll && !this.copy) { k.item = this.draw(k); this.say({ e: 'got', id: k.id, k: k.item }) } }
-      drive(T, k, k.inp, this.t, this.say); this.along(k)
+      drive(T, k, k.inp, this.t, this.say); if (k.air <= 0) k.stand = k.k ? T.join[k.k].from - 50 : k.s; this.along(k)
       // on the road again after a fall, or when nothing moves
       if (!this.copy) { if (k.z < T.ribs[k.k].h[k.i] - 420) { this.say({ e: 'fall', id: k.id }); this.rescue(k) } else if (!k.back && k.spin <= 0 && Math.hypot(k.vx, k.vy) < 70 && k.inp.b & B.gas) { k.stuck += TICK; if (k.stuck > 2.4) this.rescue(k) } else k.stuck = 0 }
       for (const p of T.pads) if (k.air <= 0 && Math.abs(k.x - p.x) < 260 && Math.abs(k.y - p.y) < 260 && Math.abs(k.z - p.h) < 90) { const dx = k.x - p.x, dy = k.y - p.y; if (Math.abs(dx * p.tx + dy * p.ty) < 125 && Math.abs(-dx * p.ty + dy * p.tx) < p.w) { if (k.boost < 0.75 && k.vx * p.tx + k.vy * p.ty > 0) this.say({ e: 'turbo', id: k.id, n: 0 }); k.boost = Math.max(k.boost, 0.85) } }
@@ -144,7 +145,7 @@ export class Race {
   /** Ends it now. Whoever is still on the road is placed by how far he came. */
   finish() { if (this.phase === 'done') return; this.order(); this.phase = 'done'; const name = (id: string) => this.info.looks.find(l => l.id === id)!; this.result = [...this.f].sort((a, b) => a.place - b.place).map(k => ({ id: k.id, name: name(k.id).name, place: k.place, time: r3(k.done), best: r3(k.best), lap: k.lap, ...(name(k.id).bot ? { bot: true } : {}), ...(k.out ? { out: true } : {}) })) }
   /** Back on the middle of the road, where he left it, looking the right way. */
-  rescue(k: Kart) { const T = this.T; let s = k.k ? T.join[k.k].from - 250 : k.s - 200; const M = T.ribs[0]; for (let q = 0; q < 40; q++) { const i = Math.round((((s % M.len) + M.len) % M.len) / M.step) % M.n; if (!T.posts.some(p => !p.rib && Math.abs(p.i - i) < 8) && !M.ramps.some(p => i * M.step > p.a - 260 && i * M.step < p.b + 80)) break; s -= 60 } const p = T.point(0, s, 0); Object.assign(k, { x: p.x, y: p.y, z: p.h, vx: 0, vy: 0, vz: 0, a: Math.atan2(p.ty, p.tx), k: 0, i: p.i, s: ((s % M.len) + M.len) % M.len, l: 0, air: 0, dir: 0, charge: 0, boost: 0, spin: 0, back: 0.9, guard: 2.2, stuck: 0 }); this.say({ e: 'back', id: k.id }) }
+  rescue(k: Kart) { const T = this.T; let s = (k.stand ?? k.s) - 200; const M = T.ribs[0]; for (let q = 0; q < 40; q++) { const i = Math.round((((s % M.len) + M.len) % M.len) / M.step) % M.n; if (!T.posts.some(p => !p.rib && Math.abs(p.i - i) < 8) && !M.ramps.some(p => i * M.step > p.a - 260 && i * M.step < p.b + 80)) break; s -= 60 } const p = T.point(0, s, 0); Object.assign(k, { x: p.x, y: p.y, z: p.h, vx: 0, vy: 0, vz: 0, a: Math.atan2(p.ty, p.tx), k: 0, i: p.i, s: ((s % M.len) + M.len) % M.len, l: 0, air: 0, dir: 0, charge: 0, boost: 0, spin: 0, back: 0.9, guard: 2.2, stuck: 0 }); this.say({ e: 'back', id: k.id }) }
   // ---------- boxes, prizes ----------
   private touch(k: Kart) {
     const T = this.T
@@ -170,7 +171,7 @@ export class Race {
         if (best) b.l += clamp(best.l - b.l, -340 * TICK, 340 * TICK); b.i = p.i; const e = T.point(b.k, b.s, b.l); b.x = e.x; b.y = e.y; b.z = e.h
       }
       for (const k of this.f) {
-        if (k.out || k.back > 0 || (k.id === b.by && (!b.lump || b.left > LAST.lump - 0.6)) || Math.abs(k.z - b.z) > 150 || Math.hypot(k.x - b.x, k.y - b.y) > BALL.r + KART.r * 0.8) continue
+        if (k.out || k.back > 0 || k.act === 4 || (k.id === b.by && (!b.lump || b.left > LAST.lump - 0.6)) || Math.abs(k.z - b.z) > 150 || Math.hypot(k.x - b.x, k.y - b.y) > BALL.r + KART.r * 0.8) continue
         if (this.copy) return false
         this.say({ e: 'burst', x: r1(b.x), y: r1(b.y), z: r1(b.z) }); this.hit(k, b.by); return false
       }
