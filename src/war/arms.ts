@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { parcel } from './frost'
 import { ARM, BABY, TOYS, type Arm } from '../../shared/war'
 import { bodyOf } from '../art/body'
 import type { Man } from '../../shared/scene'
@@ -14,7 +15,7 @@ export type Toys = Record<Toy, T.BufferGeometry>
 /** By the number each thing travels under: the toys, then the heart. */
 export const TOY = ['', 'pistol', 'bazooka', 'nursery', 'torch', 'tears', 'papers', 'tea', 'alarm', 'second', 'sharbat', 'umbrella', 'heart'] as const
 /** The colour each thing glows in while it waits in the snow. */
-export const GLOW = ['#3FB4FF', '#FF6A5E', '#5BE0A0', '#FFA3D2', '#FF8A2B', '#57C8FF', '#FFE9A8', '#E8A23A', '#FF5A66', '#FFC53A', '#D8509A', '#FF7F88', '#FF4058']
+export const GLOW = ['#3FB4FF', '#FF6A5E', '#5BE0A0', '#FFA3D2', '#FF8A2B', '#57C8FF', '#FFE9A8', '#E8A23A', '#FF5A66', '#FFC53A', '#D8509A', '#FF7F88', '#FF4058', '#7FD8FF']
 export const icon = (k: number) => `${import.meta.env.BASE_URL}town/a-${TOY[k as 1]}.webp?${ARMS_STAMP}`
 
 const plain = (): Toys => { const b = (w: number, h: number, d: number, c: string) => dyed(new T.BoxGeometry(w, h, d), c, 0.2); return { pistol: b(18, 22, 70, '#D2303C'), bazooka: b(38, 38, 180, '#D2303C'), nursery: b(56, 56, 110, '#8FDCC8'), torch: b(28, 28, 80, '#F0642B'), tank: b(44, 62, 44, '#F0642B'), rocket: dyed(new T.IcosahedronGeometry(17, 1), '#F6F9FF', 0.1), baby: dyed(new T.IcosahedronGeometry(24, 1), '#8CC4F5', 0.1), heart: dyed(new T.OctahedronGeometry(30), '#F0283F', 0.3), tears: b(46, 46, 90, '#4FBFF5'), papers: b(46, 40, 74, '#9A5F38'), tea: b(46, 46, 80, '#E9A93F'), alarm: dyed(new T.IcosahedronGeometry(28, 1), '#E1303F', 0.1), second: b(50, 54, 90, '#28508F'), sharbat: b(32, 60, 32, '#B8285E'), umbrella: dyed(new T.ConeGeometry(62, 28, 8).translate(0, 32, 0), '#E03A45', 0.1), bundle: b(36, 30, 40, '#FFFCF0'), cup: b(26, 42, 26, '#C9500F'), pupil: dyed(new T.IcosahedronGeometry(27, 1), '#F6F9FF', 0.1) } }
@@ -75,6 +76,6 @@ export class Fx {
 }
 
 /** Things thrown and things waiting, a handful of each, drawn in one go per kind. */
-export const crowd = (toys: Toys, air: Air, fx: FxSet) => { const mat = figMat(air, false, fx); mat.uniforms.uWarm.value = 0.45; const make = (k: Toy, n: number) => { const q = new T.InstancedMesh(toys[k], mat, n); q.count = 0; q.frustumCulled = false; return q }, fly = { rocket: make('rocket', 12), baby: make('baby', 16), bundle: make('bundle', 10), cup: make('cup', 10), alarm: make('alarm', 10), pupil: make('pupil', 12) }; return { mat, fly, loot: TOY.map(k => (k ? make(k, 6) : null)) as (T.InstancedMesh | null)[] } }
+export const crowd = (toys: Toys, air: Air, fx: FxSet) => { const mat = figMat(air, false, fx); mat.uniforms.uWarm.value = 0.45; const make = (k: Toy, n: number) => { const q = new T.InstancedMesh(toys[k], mat, n); q.count = 0; q.frustumCulled = false; return q }, fly = { rocket: make('rocket', 12), baby: make('baby', 16), bundle: make('bundle', 10), cup: make('cup', 10), alarm: make('alarm', 10), pupil: make('pupil', 12) }; const box = new T.InstancedMesh(parcel(), mat, 6); box.count = 0; box.frustumCulled = false; return { mat, fly, loot: [...TOY.map(k => (k ? make(k, 6) : null)), box] as (T.InstancedMesh | null)[] } }
 export type Crowd = ReturnType<typeof crowd>
 export { ARM, BABY }

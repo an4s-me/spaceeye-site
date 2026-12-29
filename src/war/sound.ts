@@ -1,6 +1,6 @@
 import { ls } from '../store'
 /** Small sounds made on the spot, so nothing has to be downloaded. Silent until the first touch, as browsers ask. */
-type K = 'throw' | 'ice' | 'hit' | 'hurt' | 'splat' | 'pick' | 'go' | 'out' | 'step' | 'beep' | 'win' | 'end' | 'wings' | 'bang' | 'pop' | 'launch' | 'boom' | 'baby' | 'fire' | 'heal' | 'arm' | 'wood' | 'glide' | 'skid' | 'dash' | 'drip' | 'paper' | 'cup' | 'tick' | 'ring' | 'cry' | 'drink' | 'shade' | 'bell' | 'bump' | 'yawn'
+type K = 'throw' | 'ice' | 'hit' | 'hurt' | 'splat' | 'pick' | 'go' | 'out' | 'step' | 'beep' | 'win' | 'end' | 'wings' | 'bang' | 'pop' | 'launch' | 'boom' | 'baby' | 'fire' | 'heal' | 'arm' | 'wood' | 'glide' | 'skid' | 'dash' | 'drip' | 'paper' | 'cup' | 'tick' | 'ring' | 'cry' | 'drink' | 'shade' | 'bell' | 'bump' | 'yawn' | 'vanish' | 'carpet' | 'crystal' | 'whoosh' | 'shell' | 'freeze' | 'powend'
 let ac: AudioContext | null = null, out: GainNode, noiseB: AudioBuffer, mute = ls.get('thaljati:mute') === '1', loud = Math.min(1, Math.max(0, Number(ls.get('thaljati:loud') ?? 1) || 0)), music = ls.get('thaljati:tune') !== '0'
 const level = () => (mute ? 0 : 0.5 * loud * loud)
 export const muted = () => mute
@@ -60,6 +60,14 @@ export const play = (k: K, near = 1) => {
     case 'bell': for (const [f, g] of [[880, 0.12], [1108, 0.07], [1760, 0.05], [2637, 0.03]] as const) for (const at of [0, 0.34]) tone(f, f * 0.998, 0.8, g * v, 'sine', at); break
     case 'bump': tone(170, 80, 0.12, 0.3 * v, 'triangle'); hiss(700, 260, 0.09, 0.22 * v, 0.8); break
     case 'yawn': tone(330, 470, 0.3, 0.09 * v, 'triangle'); tone(470, 210, 0.5, 0.09 * v, 'triangle', 0.28); break
+    // the frost powers: a breath that goes out, a cloth shaken in the wind, glass bells, a rush of air, a bubble closing, ice taking hold
+    case 'vanish': hiss(3800, 420, 0.5, 0.3 * v, 0.8); [1568, 1175, 784].forEach((f, i) => tone(f, f * 0.97, 0.22, 0.07 * v, 'sine', i * 0.08)); break
+    case 'carpet': for (let i = 0; i < 4; i++) hiss(420 + i * 90, 210, 0.09, 0.3 * v, 0.7, i * 0.085); tone(294, 587, 0.42, 0.09 * v, 'triangle', 0.05); break
+    case 'crystal': for (let i = 0; i < 7; i++) { const f = [1175, 1397, 1760, 2093, 2349, 2794, 3520][i]; tone(f, f * 1.003, 0.36, 0.055 * v, 'sine', i * 0.045) } hiss(5200, 7800, 0.4, 0.05 * v, 2); break
+    case 'whoosh': hiss(300, 3400, 0.5, 0.42 * v, 0.6); tone(180, 520, 0.4, 0.12 * v, 'triangle'); break
+    case 'shell': tone(392, 784, 0.18, 0.16 * v, 'sine'); tone(784, 1568, 0.26, 0.09 * v, 'sine', 0.06); hiss(2600, 5200, 0.22, 0.09 * v, 2.5); break
+    case 'freeze': for (let i = 0; i < 9; i++) hiss(2400 + Math.random() * 3600, 1500, 0.03 + Math.random() * 0.04, 0.2 * v, 3, i * 0.028); tone(1200, 260, 0.34, 0.14 * v, 'triangle'); tone(90, 50, 0.3, 0.3 * v); break
+    case 'powend': tone(784, 392, 0.2, 0.08 * v, 'triangle'); break
     case 'win': [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, f, 0.34, 0.17, 'triangle', i * 0.1)); break
     case 'end': [523, 440, 392].forEach((f, i) => tone(f, f, 0.3, 0.15, 'triangle', i * 0.13)); break
   }

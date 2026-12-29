@@ -1,0 +1,14 @@
+// node tools/play/powers.mjs <map> <outdir> [power numbers]  — each frost power used once, by you (who=0) or by the one opposite (who=1)
+import { chromium } from 'playwright-core'; import { mkdirSync } from 'fs'
+const [map, out, ks] = process.argv.slice(2), W = +(process.env.W ?? 800), H = +(process.env.H ?? 500), who = +(process.env.WHO ?? 0); mkdirSync(out, { recursive: true })
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: W, height: H } })
+await p.addInitScript({ path: 'tools/play/clock.js' }); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', e => e.type() === 'error' && console.log('CON', e.text().slice(0, 300))); await p.goto(`http://localhost:${process.env.LAB ?? 5200}/tools/play/lab.html?map=${map}&n=3&pose&tier=${process.env.TIER ?? 1}`)
+await p.waitForFunction(() => window.__war?.world, null, { timeout: 90000 }); await p.waitForTimeout(2500); await p.addStyleTag({ content: '.teach,.opening{display:none!important}' })
+await p.evaluate(() => window.__hold(true)); const X = +(process.env.X ?? 1330), Y = +(process.env.Y ?? 1600), run = ms => p.evaluate(ms => { for (let t = 0; t < ms - 1; t += 1000 / 30) window.__tick(1000 / 30) }, ms)
+for (const k of (ks ?? '1,2,3,4,5,6').split(',').map(Number)) {
+  await p.evaluate(([k, X, Y, who]) => { const m = window.__m; m.phase = 'play'; window.__run(true); m.balls = []; m.picks = [{ id: 900 + k, x: X - 130, y: Y + 190, k: 13 }]; m.f.forEach((f, i) => Object.assign(f, { x: X + [0, 190, 320][i], y: Y + [0, -70, 150][i], vx: 0, vy: 0, hp: 100, face: i ? 180 : 20, arm: 0, am: 0, wet: 0, numb: 0, iced: 0, boost: 0, cd: 0, calm: 0, out: '', pw: 0, pl: 0, pcd: 0, has: 0, move: { x: 0, y: 0 } })); m.f[who].has = k }, [k, X, Y, who]); await run(2400); await p.screenshot({ path: `${out}/${k}-0.jpg`, type: 'jpeg', quality: 90 })
+  const at = { 1: [120, 500, 1200, 2400, 5200], 2: [120, 500, 1100, 1900, 4100], 3: [100, 350, 560, 700, 1200], 4: [120, 400, 800, 1300, 3100], 5: [120, 500, 900, 1300, 4100], 6: [70, 170, 300, 700, 1300] }[k]; let i = 1
+  for (let t = 0; i <= 5; t += 100 / 3) { await p.evaluate(([k, t, who]) => { const m = window.__m, f = m.f[who]; if (t === 0) m.power(f.id, f.powN + 1); if (k === 1 || k === 2 || k === 4) { m.steer(f.id, f.seq + 1, Math.cos(t / 700 + who * 3), Math.sin(t / 700 + who * 3) * 0.7); f.heard = m.t; if (!who) window.__war.world.steer(Math.cos(t / 700), Math.sin(t / 700) * 0.7) } if (k === 5 && t > 250 && t < 1600) m.throwAt(who ? 'p0' : 'p1', who ? -20 : 160, 0); window.__tick(100 / 3) }, [k, t, who]); if (t + 17 >= at[i - 1]) { await p.screenshot({ path: `${out}/${k}-${i}.jpg`, type: 'jpeg', quality: 90 }); i++ } }
+  await p.evaluate(() => window.__war.world.steer(0, 0)); console.log(k, 'ok')
+}
+await b.close()

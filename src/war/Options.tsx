@@ -3,6 +3,7 @@ import type { Key } from '../i18n'
 import { HEART, TOYS } from '../../shared/war'
 import { Ico } from '../ui/bits'
 import { GLOW, icon } from './arms'
+import { TINT } from './frost'
 import type { Prefs } from './prefs'
 import type { Quality } from './quality'
 
@@ -28,7 +29,8 @@ export const Options = ({ p, set, quality, setQuality, loud, setLoud, tune, setT
 </Panel>
 
 export const Help = ({ t, onClose }: { t: T; onClose: () => void }) => <Panel title={t('help')} onClose={onClose} t={t} cls="helpw">
-  <dl>{(['Walk', 'Throw', 'Slide', 'Swap'] as const).map(k => <div key={k}><dt>{t(`h${k}` as Key)}</dt><dd><span className="touch">{t(`h${k}T` as Key)}</span><span className="keys">{t(`h${k}K` as Key)}</span></dd></div>)}</dl>
-  <p><img src={icon(HEART)} alt="" onError={e => e.currentTarget.remove()} />{t('hHeal')}</p><h3>{t('hToys')}</h3>
+  <dl>{(['Walk', 'Throw', 'Slide', 'Pow', 'Swap'] as const).map(k => <div key={k}><dt>{t(`h${k}` as Key)}</dt><dd><span className="touch">{t(`h${k}T` as Key)}</span><span className="keys">{t(`h${k}K` as Key)}</span></dd></div>)}</dl>
+  <p><img src={icon(HEART)} alt="" onError={e => e.currentTarget.remove()} />{t('hHeal')}</p><h3>{t('hPows')}</h3>
+  <ul className="pows">{([1, 2, 3, 4, 5, 6] as const).map(k => <li key={k} style={{ ['--arm' as string]: TINT[k] }}><i><Ico n={`p${k}`} /></i><div><b>{t(`pow_${k}` as Key)}</b><span>{t(`ptip_${k}` as Key)}</span></div></li>)}</ul><h3>{t('hToys')}</h3>
   <ul>{Array.from({ length: TOYS }, (_, i) => i + 1).map(k => <li key={k} style={{ ['--arm' as string]: GLOW[k] }}><img src={icon(k)} alt="" loading="lazy" /><div><b>{t(`arm_${k}` as Key)}</b><span>{t(`tip_${k}` as Key)}</span><small>{t('conT')}: {t(`con_${k}` as Key)}</small></div></li>)}</ul><p className="keys">{t('hPad')}</p>
 </Panel>

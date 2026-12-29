@@ -8,18 +8,18 @@ import type { Fx } from './quality'
 import { COMMON, defs, OUT, type Air } from './shade'
 
 /** The editor's snowman, made light enough for six of them in one street: same shapes and colours, one material, lit by the town he stands in. */
-export type FigMat = T.ShaderMaterial & { uniforms: { uWarm: { value: number }; uHurt: { value: number }; uCold: { value: number }; uOut: { value: number }; uMoon: { value: number } } }
-export const figMat = (a: Air, two: boolean, fx: Fx) => new T.ShaderMaterial({ defines: defs(fx), uniforms: { ...a, uMoon: { value: 0.8 }, uWarm: { value: 0.3 }, uHurt: { value: 0 }, uCold: { value: 0 }, uOut: { value: 0 } }, side: two ? T.DoubleSide : T.FrontSide,
+export type FigMat = T.ShaderMaterial & { uniforms: { uWarm: { value: number }; uHurt: { value: number }; uCold: { value: number }; uOut: { value: number }; uGhost: { value: number }; uMoon: { value: number } } }
+export const figMat = (a: Air, two: boolean, fx: Fx) => new T.ShaderMaterial({ defines: defs(fx), uniforms: { ...a, uMoon: { value: 0.8 }, uWarm: { value: 0.3 }, uHurt: { value: 0 }, uCold: { value: 0 }, uOut: { value: 0 }, uGhost: { value: 0 } }, side: two ? T.DoubleSide : T.FrontSide,
   vertexShader: `${COMMON} attribute vec4 aCol; varying vec3 vC, vN, vP; varying float vE, vD, vF; void main(){ mat4 m = modelMatrix;
 #ifdef USE_INSTANCING
 m = m*instanceMatrix;
 #endif
 vec4 w = m*vec4(position,1.); vP = w.xyz; vN = normalize(mat3(m)*normal); vC = aCol.rgb; vE = aCol.a; vec4 q = viewMatrix*w; vD = -q.z; vF = veil(vP, cameraPosition, vD)*.55; gl_Position = projectionMatrix*q; }`,
-  fragmentShader: `${COMMON} uniform float uWarm, uHurt, uCold, uOut, uMoon; varying vec3 vC, vN, vP; varying float vE, vD, vF;
+  fragmentShader: `${COMMON} uniform float uWarm, uHurt, uCold, uOut, uGhost, uMoon; varying vec3 vC, vN, vP; varying float vE, vD, vF;
 #ifdef FX_ENV
 uniform samplerCube uEnv;
 #endif
-void main(){ vec3 n = normalize(vN), v = normalize(cameraPosition-vP); ${two ? 'if (!gl_FrontFacing) n = -n;' : ''} float up = .5+.5*n.y, nm = dot(n, MOONV), fr = pow(1.-max(0.,dot(n,v)),2.6), key = max(0., dot(n, normalize(vec3(-.42,.62,.68)))), wrap = max(0., (nm+.45)/1.45), reach = .25+.75*uMoon;
+void main(){ if (uGhost > 0. && fract(52.9829189*fract(dot(floor(gl_FragCoord.xy), vec2(.06711056,.00583715)))) < uGhost) discard; vec3 n = normalize(vN), v = normalize(cameraPosition-vP); ${two ? 'if (!gl_FrontFacing) n = -n;' : ''} float up = .5+.5*n.y, nm = dot(n, MOONV), fr = pow(1.-max(0.,dot(n,v)),2.6), key = max(0., dot(n, normalize(vec3(-.42,.62,.68)))), wrap = max(0., (nm+.45)/1.45), reach = .25+.75*uMoon;
 vec3 fill = SKY*(1.1+1.0*up);
 #ifdef FX_ENV
 fill = mix(fill, textureLod(uEnv, n, 5.).rgb*1.35 + SKY*.55, uEnvOn*.72);
@@ -30,7 +30,7 @@ vec3 c = vC*(fill + MOO*1.5*mix(max(0.,nm), wrap*wrap, .6)*reach + vec3(.27,.31,
 c += vC*vC*(MOO*.55*max(0.,dot(-v,MOONV)+.35)*reach + vec3(.02,.05,.10))*fr*1.2;
 #endif
 c += fr*(MOO*(.45+.9*max(0.,nm))*reach + WARM*.5*uWarm*uOn)*.85;
-c = mix(c, vec3(1.35,1.4,1.5), uHurt*.75); c = mix(c, vec3(.16,.62,1.15)*(.5+dot(c,vec3(.4))), uCold*.7); c *= 1.-.25*uOut; gl_FragColor = vec4(haze(lit(c), vF), 1.); ${OUT} }` }) as FigMat
+c = mix(c, vec3(1.35,1.4,1.5), uHurt*.75); c = mix(c, vec3(.16,.62,1.15)*(.5+dot(c,vec3(.4))), uCold*.7); c *= 1.-.25*uOut; c += uGhost*vec3(.10,.22,.34); gl_FragColor = vec4(haze(lit(c), vF), 1.); ${OUT} }` }) as FigMat
 
 export const lighten = (r: Rig, a: Air, fx: Fx): { mats: FigMat[]; calls: number; free: () => void } => {
   const one = figMat(a, false, fx), two = figMat(a, true, fx); two.uniforms = one.uniforms; shadeNow(r.root, r.box.top, r.box.r, 18); const made: T.BufferGeometry[] = [], flats: T.Material[] = []; let calls = 0

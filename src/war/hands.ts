@@ -10,7 +10,7 @@ import { play, unlock } from './sound'
  */
 type Aim = { a: number; far: number } | null
 type Fire = { id: number; x: number; y: number; aim: Aim; t: number; /** a key or a mouse button: fires for as long as it is down */ key?: boolean; /** held back until the finger lifts: precious shots, and every shot of somebody who aims by hand */ wait?: boolean; /** drawn aside at least once */ drawn?: boolean; /** already thrown once in this press */ done?: boolean }
-export type Rig = { box: () => HTMLElement | null; stick: () => HTMLElement | null; toss: () => HTMLElement | null; slide: () => HTMLElement | null; world: () => World | null; prefs: () => Prefs; /** may he move and throw now? */ on: () => boolean; phase: () => string | undefined; swapped: (bare: boolean) => void; escape: () => boolean; menu: () => void }
+export type Rig = { box: () => HTMLElement | null; stick: () => HTMLElement | null; toss: () => HTMLElement | null; slide: () => HTMLElement | null; pow: () => HTMLElement | null; world: () => World | null; prefs: () => Prefs; /** may he move and throw now? */ on: () => boolean; phase: () => string | undefined; swapped: (bare: boolean) => void; escape: () => boolean; menu: () => void }
 
 const DEAD = 6, RIM = 62, KEYS: Record<string, [number, number]> = { KeyW: [0, -1], ArrowUp: [0, -1], KeyS: [0, 1], ArrowDown: [0, 1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] }
 const deg = (y: number, x: number) => ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360
@@ -19,7 +19,7 @@ const FLAT = 0.75
 
 export class Hands {
   private keys = new Set<string>(); private joy: { id: number; x: number; y: number; dx: number; dy: number; at: number; v: number } | null = null; private fire: Fire | null = null; private mouse: { x: number; y: number; at: number } | null = null
-  private late: { aim: Aim; until: number } | null = null; private lateDash = 0; private seq = 1; private last = { x: 0, y: 0, t: 0, zero: 0, dash: 0 }; private padWas = { fire: false, dash: false, swap: false, menu: false }; /** moments of the touches and keys not yet seen on the screen */ private marks: number[] = []; /** from a touch to the first picture that knows of it, in ms */ delays: number[] = []
+  private late: { aim: Aim; until: number } | null = null; private lateDash = 0; private seq = 1; private last = { x: 0, y: 0, t: 0, zero: 0, dash: 0 }; private padWas = { fire: false, dash: false, swap: false, pow: false, menu: false }; /** moments of the touches and keys not yet seen on the screen */ private marks: number[] = []; /** from a touch to the first picture that knows of it, in ms */ delays: number[] = []
   constructor(private line: WarLine, private r: Rig) {}
   /** Everything lets go: the page was left, a sheet opened, he is out. */
   drop() { this.keys.clear(); this.joy = null; this.fire = null; this.mouse = null; this.late = null; this.lateDash = 0; this.r.world()?.aim(null); const s = this.r.stick(); s?.classList.remove('on'); s?.style.setProperty('--x', '0px'); s?.style.setProperty('--y', '0px'); const b = this.r.toss(); b?.classList.remove('down'); b?.style.setProperty('--ax', '0px'); b?.style.setProperty('--ay', '0px') }
@@ -42,6 +42,8 @@ export class Hands {
     const w = this.r.world(); if (!w || !this.r.on() || this.r.phase() !== 'play') return; if (w.stuck) { this.wriggle(); return }
     const a = w.dash(); if (a === null) { this.lateDash = performance.now() + 180; return } this.lateDash = 0; this.pop(this.r.slide(), 0.8); this.buzz(12); this.send(performance.now(), this.last.x, this.last.y, a)
   }
+  /** Opens what the box gave him. */
+  power() { const w = this.r.world(); if (!w || !this.r.on() || this.r.phase() !== 'play') return; if (w.stuck) { this.wriggle(); return } this.pop(this.r.pow(), 0.8); this.buzz(14); this.line.power() }
   /** On his tea break: every push shakes a bit of it off. */
   private wriggle() { const w = this.r.world()!; w.dashes++; this.pop(this.r.slide(), 0.7); this.buzz(6); play('bump', 0.4); this.send(performance.now(), this.last.x, this.last.y, 0) }
   swap() { const w = this.r.world(); if (!w || !this.r.on() || !w.swap()) return; this.r.swapped(w.bare); this.fire = null; w.aim(null); play('pick', 0.6) }
@@ -57,7 +59,7 @@ export class Hands {
       // the mouse aims all the time; a finger aims only while it is drawn aside
       else if (!pad?.on) aim = f && !f.key ? this.help(f.aim) : this.pointed()
       w.aim(aim ? aim.a : null, aim ? aim.far : 0)
-      if (pad) { if (pad.fire && (auto || !w.arm && this.r.prefs().hold || !this.padWas.fire)) this.toss(aim, !this.padWas.fire); if (pad.dash && !this.padWas.dash) this.slide(); if (pad.swap && !this.padWas.swap) this.swap(); if (pad.menu && !this.padWas.menu) this.r.menu(); this.padWas = pad } else this.padWas = { fire: false, dash: false, swap: false, menu: false }
+      if (pad) { if (pad.fire && (auto || !w.arm && this.r.prefs().hold || !this.padWas.fire)) this.toss(aim, !this.padWas.fire); if (pad.dash && !this.padWas.dash) this.slide(); if (pad.swap && !this.padWas.swap) this.swap(); if (pad.pow && !this.padWas.pow) this.power(); if (pad.menu && !this.padWas.menu) this.r.menu(); this.padWas = pad } else this.padWas = { fire: false, dash: false, swap: false, pow: false, menu: false }
       if (f && !f.wait && now - f.t > 150 && (auto || (this.r.prefs().hold && !ARM[w.arm].lob && !ARM[w.arm].self && w.arm < 2))) { if (f.key) this.toss(this.pointed(), false); else if (!f.aim || auto) this.toss(this.help(f.aim), false) }
       if (this.late) { if (now > this.late.until) this.late = null; else if (w.ready) this.toss(this.late.aim, false) } if (this.lateDash) { if (now > this.lateDash) this.lateDash = 0; else this.slide() }
     }
@@ -74,7 +76,7 @@ export class Hands {
     for (const q of navigator.getGamepads?.() ?? []) {
       if (!q?.connected || q.axes.length < 4) continue; const st = (a: number, b: number) => { const m = Math.hypot(a, b); return m < 0.16 ? [0, 0, 0] : [a / m, b / m, Math.min(1, (m - 0.16) / 0.74) ** 1.15] }, [x, y, k] = st(q.axes[0], q.axes[1]), rx = q.axes[2], ry = q.axes[3], m = Math.min(1, Math.hypot(rx, ry)), B = (i: number) => !!q.buttons[i]?.pressed || (q.buttons[i]?.value ?? 0) > 0.4
       const w = this.r.world(), reach = w ? ARM[w.arm].reach : RULES.reach, aim: Aim = m > 0.32 ? { a: deg(ry, rx), far: reach * ((m - 0.32) / 0.68) } : null, fire = B(7) || B(0) || B(5); if (fire) unlock()
-      return { x: x * k, y: y * k, aim, fire, dash: B(1) || B(6) || B(4), swap: B(3) || B(2), menu: B(9), on: !!aim || fire }
+      return { x: x * k, y: y * k, aim, fire, dash: B(1) || B(6) || B(4), swap: B(2), pow: B(3), menu: B(9), on: !!aim || fire }
     } return null
   }
 
@@ -122,7 +124,7 @@ export class Hands {
     const kd = (e: KeyboardEvent) => {
       if ((e.target instanceof HTMLInputElement && e.target.type !== 'range') || e.ctrlKey || e.metaKey || e.altKey) return; unlock(); if (e.code === 'Escape') { if (this.r.escape()) e.preventDefault(); return } if (own() && !/^(Key|Shift)/.test(e.code)) return; this.mark(e)
       if (KEYS[e.code]) { this.keys.add(e.code); e.preventDefault() }
-      if (!e.repeat) { if (e.code === 'KeyQ') this.swap(); if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyE') this.slide(); if (e.code === 'KeyP') this.r.menu() }
+      if (!e.repeat) { if (e.code === 'KeyQ') this.swap(); if (e.code === 'KeyF' || e.code === 'KeyR') this.power(); if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyE') this.slide(); if (e.code === 'KeyP') this.r.menu() }
       if (e.code === 'Space') { e.preventDefault(); if (!e.repeat && !this.fire) { this.fire = { id: -1, x: 0, y: 0, aim: null, t: performance.now(), key: true }; this.toss(this.pointed()) } }
     }
     const ku = (e: KeyboardEvent) => { this.keys.delete(e.code); if (e.code === 'Space' && this.fire?.id === -1) { this.fire = null; e.preventDefault() } }, up = (e: PointerEvent) => { if (e.pointerType === 'mouse' && this.fire?.id === -2) this.fire = null }, off = () => this.drop(), hide = () => { if (document.hidden) this.drop() }, wheel = (e: WheelEvent) => { if (!this.r.on() || (e.target as Element).closest?.('.opts-war, .podium, [role=dialog]')) return; e.preventDefault(); if (Math.abs(e.deltaY) > 20 && e.timeStamp - this.rolled > 260) { this.rolled = e.timeStamp; this.swap() } }
