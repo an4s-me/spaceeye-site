@@ -71,8 +71,8 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
   const entered = (r: Extract<Entry, { ok: true }>, name: string) => { seat.current = { id: r.you, key: r.key, name, code: r.state.code }; keepSeat(r.state.code, { id: r.you, key: r.key, name }); void claim(r.you); You.current = r.you; setYou(r.you); stale.current = waiting.current.size > 0; set(r.state)
     // a round that ended while this phone was asleep still has its result to show
     const was = WarNow.current, same = r.state.town === TOWN, now = same ? r.state.war : null, last = same ? r.state.last : null, over = was && last?.id === was.id ? last : null
-    setWar(q => now ?? over ?? (q?.phase === 'done' ? q : null)); if (!now && !over && was && was.phase !== 'done') Say.current('warLost')
-    const rw = RaceNow.current, rn = same ? r.state.race : null, rl = same ? r.state.lastRace : null, ro = rw && rl?.id === rw.id ? rl : null; setRace(q => rn ?? ro ?? (q?.phase === 'done' ? q : null)); if (!rn && !ro && rw && rw.phase !== 'done') Say.current('warLost')
+    const live = !!now && now.phase !== 'done', going = !!same && !!r.state.race && r.state.race.phase !== 'done'; setWar(q => now ?? (going ? null : over ?? (q?.phase === 'done' ? q : null))); if (!now && !over && was && was.phase !== 'done') Say.current('warLost')
+    const rw = RaceNow.current, rn = same ? r.state.race : null, rl = same ? r.state.lastRace : null, ro = rw && rl?.id === rw.id ? rl : null; setRace(q => rn ?? (live ? null : ro ?? (q?.phase === 'done' ? q : null))); if (!rn && !ro && rw && rw.phase !== 'done') Say.current('warLost')
      setOvr({}); setStatus('in'); setErr(''); setSlow(false); seated.current = true; resend.current() }
   const syncT = useRef(0), sync = () => sock.current?.emit('sync', (r: { ok: boolean; err?: string; state?: RoomState }) => { if (r.ok && r.state) set(r.state); else if (r.err === 'rate' && !syncT.current) syncT.current = window.setTimeout(() => { syncT.current = 0; sync() }, 900) })
 
@@ -116,8 +116,9 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
     })
     s.on('cur', (c: { id: string; x: number; y: number; a?: number }) => setCursors(q => ({ ...q, [c.id]: { x: c.x, y: c.y, a: c.a, t: Date.now() } })))
     s.on('react', (r: { id: string; k: string }) => { const n = Date.now() + Math.random(); setFloats(f => [...f.slice(-10), { n, ...r }]); setTimeout(() => setFloats(f => f.filter(x => x.n !== n)), 2600) })
-    s.on('war', (w: WarInfo) => { if (St.current?.town !== TOWN) return; setWar(w); if (w.phase !== 'done' && !w.looks.some(l => l.id === You.current)) Say.current('warOn') })
-    s.on('race', (w: RaceInfo) => { if (St.current?.town !== TOWN) return; setRace(w); if (w.phase !== 'done' && !w.looks.some(l => l.id === You.current)) Say.current('raceOn') })
+    // a new round of one game puts away the finished table of the other, or that table would stay in front of it
+    s.on('war', (w: WarInfo) => { if (St.current?.town !== TOWN) return; setWar(w); if (w.phase !== 'done') setRace(null); if (w.phase !== 'done' && !w.looks.some(l => l.id === You.current)) Say.current('warOn') })
+    s.on('race', (w: RaceInfo) => { if (St.current?.town !== TOWN) return; setRace(w); if (w.phase !== 'done') setWar(null); if (w.phase !== 'done' && !w.looks.some(l => l.id === You.current)) Say.current('raceOn') })
     s.on('race:snap', (q: RaceSnap, w: number) => raceTo.current?.(q, w))
     s.on('war:snap', (q: Snap) => snapTo.current?.(q))
     s.on('gone', (n: string) => { if (typeof n === 'string') ls.set(GONE, JSON.stringify([...notes(), n].slice(-12))) })
