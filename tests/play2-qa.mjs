@@ -17,7 +17,7 @@ await up()
   }
 }
 { // ---------- TH-QA-03 ----------
-  const h = await line(NOW), g = await line(NOW), r = await h.ask('create', { name: 'H', man: {} }); await g.ask('join', { code: r.state.code, name: 'G', man: {} }); await h.ask('op', { id: 'pin-1', t: 'add', item: pin('p1', true) }); await h.ask('op', { id: 'pin-2', t: 'add', item: pin('p2', true) }); const evs = () => g.got.filter(e => e === 'ev').length, n = evs()
+  const h = await line(NOW), g = await line(NOW), r = await h.ask('create', { name: 'H', man: {} }); await g.ask('join', { code: r.state.code, name: 'G', man: {} }); await h.ask('op', { id: 'pin-1', t: 'add', item: pin('p1', true) }); await h.ask('op', { id: 'pin-2', t: 'add', item: pin('p2', true) }); await W(300); const evs = () => g.got.filter(e => e === 'ev').length, n = evs()
   const x = await g.ask('op', { id: 'ord-1', t: 'order', item: 'p1', d: 1 }); ok("reordering somebody else's pin is refused", !x.ok, x); ok('nobody is told anything', evs() === n && !h.got.includes('ev')); ok('and the order is as it was', (await h.ask('sync')).state.items.map(i => i.id).join() === 'p1,p2'); ok('the owner may', (await h.ask('op', { id: 'ord-2', t: 'order', item: 'p1', d: 1 })).ok && (await g.ask('sync')).state.items.map(i => i.id).join() === 'p2,p1'); h.disconnect(); g.disconnect()
 }
 { // ---------- TH-QA-02 ----------
