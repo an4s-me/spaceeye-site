@@ -16,7 +16,7 @@ void main(){
   if (road > .001 && l < 9000.) {
     /* packed by hundreds of runners: long soft grooves along the way */
     float w1 = fwidth(l)/26.; float gr = vn(vec2(s/760., l/34.)), gr2 = vn(vec2(s/260.+9., l/13.)); float ruts = mix(.5, gr*.65+gr2*.35, clamp(1.2-w1*1.5,0.,1.));
-    vec3 pack = mix(vec3(.60,.70,.90), vec3(.83,.89,.98), smoothstep(.25,.75,ruts)); alb = mix(alb, pack*mix(1.,.86,road), road*.95);
+    vec3 pack = mix(vec3(.60,.70,.90), vec3(.83,.89,.98), smoothstep(.25,.75,ruts)); alb = mix(alb, pack*vec3(.80,.85,.93), road*.95);
     float ice = vM.x*road, tile = vM.y*road, st = vM.z*road, wood = smoothstep(.72,.98,vM.w)*st; st -= wood;
     if (ice > .01) { float c1 = abs(vn(vP.xz/210.)-.5), c2 = abs(vn(vP.xz/77.+31.)-.5); vec3 k = mix(vec3(.16,.42,.66), vec3(.42,.72,.90), vn(vP.xz/330.)); k += vec3(.45,.5,.5)*(smoothstep(.018,.0,c1)+.5*smoothstep(.02,.0,c2)*near); alb = mix(alb, k, ice*.95); gloss = max(gloss, ice); rough = .16; }
     if (tile > .01) { vec2 q = vec2(s,l)/96., f = fract(q), w = fwidth(q)*1.2, id = floor(q); float ch = mod(id.x+id.y,2.); vec2 e = abs(f-.5); float star = smoothstep(.02,-.02, max(e.x+e.y-.34, max(e.x,e.y)-.25)); vec3 k = mix(vec3(.70,.63,.50), vec3(.15,.38,.38), ch); k = mix(k, ch > .5 ? vec3(.88,.78,.56) : vec3(.66,.24,.22), star*.9); float line = max(smoothstep(.5-.02-w.x,.5,e.x), smoothstep(.5-.02-w.y,.5,e.y)); k = mix(k, vec3(.52,.47,.42), line*.6*clamp(1.-max(w.x,w.y),0.,1.)); k = mix(k, vec3(.62,.60,.55), smoothstep(.45,1.1,max(w.x,w.y))); k = mix(k, snow, smoothstep(.62,.86,broad*.7+g.x*.4)*.35); alb = mix(alb, k, tile); gloss = max(gloss, tile*.6); rough = .28; }
