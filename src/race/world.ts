@@ -92,11 +92,11 @@ export class RaceWorld {
   // ---------- the line ----------
   /** The referee's word: take it, then drive again through everything pressed since. */
   snap(q: RaceSnap, waiting = -1) {
-    const R = this.sim, was = R.f.map(k => { const f = this.figs.get(k.id)!; return { x: k.x + f.ex, y: k.y + f.ey, z: k.z + f.ez, a: k.a + f.ea } }), first = R.n === 0, count = q.p === 'count'; R.load(q); const m = this.me(), ack = m?.ack ?? 0; this.cmds = this.cmds.filter(c => c.c > ack)
+    const R = this.sim, was = R.f.map(k => { const f = this.figs.get(k.id)!; return { x: k.x + f.ex, y: k.y + f.ey, z: k.z + f.ez, a: k.a + f.ea } }), first = R.n === 0, count = q.p === 'count'; R.load(q); const m = this.me(), ack = m?.ack ?? 0; if (ack > this.c) { /* the line stood still and the referee went on without me */ this.c = this.sent = ack + 2; this.cmds = [] } this.cmds = this.cmds.filter(c => c.c > ack)
     const n = count || q.p === 'done' ? 0 : Math.min(48, this.cmds.length); this.replay = n; const l = this.cmds.slice(-n || this.cmds.length); if (n) for (const c of l) R.tick(m ? new Map([[this.you, c.i]]) : undefined)
     R.f.forEach((k, i) => { const f = this.figs.get(k.id)!, dx = was[i].x - k.x, dy = was[i].y - k.y, d = Math.hypot(dx, dy); if (k.id === this.you) this.off = first ? 0 : d; if (first || d > 700 || k.back > 0.8) { f.ex = f.ey = f.ez = f.ea = 0 } else { f.ex = dx; f.ey = dy; f.ez = was[i].z - k.z; f.ea = wrap(was[i].a - k.a) } })
     // a little quicker or slower, so the referee always has two or three of my wishes in hand
-    if (waiting >= 0 && !count) this.rate = 1 + Math.max(-0.035, Math.min(0.035, (3 - waiting) * 0.012))
+    if (waiting >= 0 && !count) this.rate = 1 + (waiting > 9 ? -0.12 : Math.max(-0.035, Math.min(0.035, (3 - waiting) * 0.012)))
     for (const e of q.e) this.happen(e)
   }
   private near(x: number, z: number) { return Math.max(0, 1 - Math.hypot(x - this.view.x, z - this.view.z) / 2600) }
@@ -124,7 +124,7 @@ export class RaceWorld {
   frame(ms: number): { hud: RaceHud | null; tags: { id: string; x: number; y: number; k: number }[] } {
     if (this.dead) return { hud: null, tags: [] }; const dt = Math.min(0.1, ms / 1000), R = this.sim; this.clock += dt; this.air.uTime.value = this.clock
     if (R.phase !== 'done' && R.n > 0) {
-      this.acc = Math.min(0.25, this.acc + dt * this.rate); while (this.acc >= TICK) { this.acc -= TICK; if (R.phase === 'run' || R.t > KART.count - 0.6) { this.c++; const i = { ...this.input }; if (this.me()) this.cmds.push({ c: this.c, i }); if (this.cmds.length > 90) this.cmds.shift(); if (R.phase === 'run') R.tick(this.me() ? new Map([[this.you, i]]) : undefined); else R.t += TICK } else R.t += TICK }
+      this.acc = Math.min(0.3, this.acc + Math.min(0.25, ms / 1000) * this.rate); while (this.acc >= TICK) { this.acc -= TICK; if (R.phase === 'run' || R.t > KART.count - 0.6) { this.c++; const i = { ...this.input }; if (this.me()) this.cmds.push({ c: this.c, i }); if (this.cmds.length > 90) this.cmds.shift(); if (R.phase === 'run') R.tick(this.me() ? new Map([[this.you, i]]) : undefined); else R.t += TICK } else R.t += TICK }
       if (this.c - this.sent >= 2 && this.me()) { const n = Math.min(10, this.c - this.sent + 2, this.cmds.length); this.sent = this.c; this.send(this.c, this.cmds.slice(-n).map(q => [q.i.s, q.i.b, q.i.u, q.i.h])) }
     }
     const fade = Math.exp(-dt * 9); for (const k of R.f) { const f = this.figs.get(k.id)!; f.ex *= fade; f.ey *= fade; f.ez *= fade; f.ea *= fade; const u = R.phase === 'run' ? this.acc : 0; f.x = k.x + f.ex + k.vx * u; f.y = k.y + f.ey + k.vy * u; f.z = k.z + f.ez + (k.air > 0 ? k.vz * u : 0); f.a = k.a + f.ea; this.draw(k, f, dt) }
@@ -164,7 +164,7 @@ export class RaceWorld {
     const V = this.view, id = this.me() ? this.you : this.watch, k = this.sim.get(id), f = this.figs.get(id); if (!k || !f) return; const tall = this.cam.aspect < 1, sp = Math.hypot(k.vx, k.vy), R = this.T.ribs[k.k]
     if (this.sim.phase === 'count') this.tale = Math.min(1, this.tale + dt / 1.9); else this.tale = 1; const over = this.sim.phase === 'done' || k.done > 0; this.end = over ? Math.min(1, this.end + dt * 0.5) : 0
     const way = Math.atan2(R.ty[k.i], R.tx[k.i]), vel = sp > 200 ? Math.atan2(k.vy, k.vx) : k.a, want = this.back ? f.a + Math.PI : k.spin > 0 ? way : vel + wrap(f.a - vel) * 0.62; if (!V.on || now) { V.a = f.a; V.on = true } V.a = wrap(V.a + wrap(want - V.a) * Math.min(1, dt * (this.back ? 30 : 5.2)))
-    const e = this.end * this.end * (3 - 2 * this.end), spin = e * (this.calm ? 1.2 : 1.9 + Math.sin(this.clock * 0.25) * 0.5), a = V.a + spin, boost = k.boost > 0 || k.act === 1 ? 1 : 0, dist = (tall ? 470 : 440) * this.feel.far * (1 + (this.calm ? 0 : boost * 0.1)) * (1 - e * 0.18), up = (tall ? 262 : 214) * (1 - e * 0.32)
+    const e = this.end * this.end * (3 - 2 * this.end), spin = e * (this.calm ? 1.2 : 1.9 + Math.sin(this.clock * 0.25) * 0.5), a = V.a + spin, boost = k.boost > 0 || k.act === 1 ? 1 : 0, dist = (tall ? 540 : 440) * this.feel.far * (1 + (this.calm ? 0 : boost * 0.1)) * (1 - e * 0.18), up = (tall ? 312 : 218) * (1 - e * 0.32)
     let x = f.x - Math.cos(a) * dist, z = f.y - Math.sin(a) * dist, y = f.z + up - Math.sin(f.pitch) * dist * 0.55; const lx = f.x + Math.cos(V.a) * 230 * (1 - e), lz = f.y + Math.sin(V.a) * 230 * (1 - e), ly = f.z + (tall ? 104 : 92) + Math.sin(f.pitch) * 120
     { /* never under the snow */ const q = this.T.follow(k.k, k.i, x, z), r = this.T.ribs[k.k]; if (!r.hole[q.i]) y = Math.max(y, this.T.high(k.k, q.s, q.l) + 96); const lim = r.w[q.i] + r.edge + 30, look = r.look[q.i]; if ((look === 'souq' || look === 'cave' || look === 'corridor' || look === 'class' || look === 'alley' || look === 'lane') && Math.abs(q.l) > lim) { const d = (Math.abs(q.l) - lim) * Math.sign(q.l); x += r.ty[q.i] * d; z -= r.tx[q.i] * d } }
     if (this.tale < 1) { /* from in front of the line, round to his shoulder */ const u = this.tale * this.tale * (3 - 2 * this.tale), b = way + Math.PI * (1 - u) * 0.92, r = 760 - 320 * u, X = f.x + (1 - u) * R.tx[k.i] * 260, Z2 = f.y + (1 - u) * R.ty[k.i] * 260; x = X - Math.cos(b) * r; z = Z2 - Math.sin(b) * r; y = f.z + 330 - (330 - up) * u }

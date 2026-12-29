@@ -8,6 +8,7 @@ import { itemBody, layers } from '../art/scene'
 import { asset } from '../export'
 import { daysOf, T, type Lang } from '../i18n'
 import { eveNow, untilNew } from '../season'
+import { Ico } from './bits'
 import { Fire } from './Fire'
 import { fit } from './Stage'
 import { Snow, puff } from './Snow'
@@ -25,7 +26,7 @@ export const Home = ({ lang, man: sm, tree: st, go, setLang }: Props) => {
   const t = T(lang), [eve] = useState(eveNow), bg = eve ? 'eve' : 'shan', box = useRef<HTMLDivElement>(null), [vp, setVp] = useState<[number, number]>([390, 780])
   useLayoutEffect(() => { const el = box.current!, f = () => setVp([el.clientWidth, el.clientHeight]); f(); const r = new ResizeObserver(f); r.observe(el); return () => r.disconnect() }, [])
   const wide = vp[0] / vp[1] > 0.95, cam = fit(wide ? { x: -190, y: 640, w: 1460, h: 1060 } : { x: 40, y: 430, w: 1000, h: 1420 }, vp[0], vp[1])
-  const [vx0, vx1] = [-cam.tx / cam.z, (vp[0] - cam.tx) / cam.z], mid = (vx0 + vx1) / 2, span = Math.min(vx1 - vx0, 1500), low = vp[1] < 640, feet = Math.min(1580, (vp[1] - (wide ? 168 : low ? 186 : 206) - cam.ty) / cam.z)
+  const [vx0, vx1] = [-cam.tx / cam.z, (vp[0] - cam.tx) / cam.z], mid = (vx0 + vx1) / 2, span = Math.min(vx1 - vx0, 1500), low = vp[1] < 640, feet = Math.min(1580, (vp[1] - (wide ? 180 : low ? 236 : 262) - cam.ty) / cam.z)
   // the year is written just under the sign board, wherever that ends on this screen
   const plate = useRef<HTMLDivElement>(null), [under, setUnder] = useState(260); useLayoutEffect(() => { const e = plate.current; if (e) setUnder(e.offsetTop + e.offsetHeight) }, [vp, lang]); const low0 = Math.round(Math.max(0, (under + 14 - cam.ty) / cam.z + 100 - 612))
   const cap = vp[1] < 500 ? Math.max(0.2, (feet * cam.z + cam.ty - 12) / 960 / cam.z) : 9
@@ -56,7 +57,7 @@ export const Home = ({ lang, man: sm, tree: st, go, setLang }: Props) => {
         <svg className="fig" width="2" height="2" aria-hidden="true"><g transform={`scale(${B.s * cam.z})`} dangerouslySetInnerHTML={{ __html: art.t + orn + art.w }} /></svg>
         <span className="board">{t('goTree')}</span>
       </button>
-      <div className="more"><button className="felt big gold" onClick={e => door(e, 'both')}>{t('goBoth')}</button><button className="felt big" onClick={e => door(e, 'room')}>{t('goRoom')}</button></div>
+      <div className="more"><button className="felt big gold" onClick={e => door(e, 'both')}>{t('goBoth')}</button><button className="felt big" onClick={e => door(e, 'room')}>{t('goRoom')}</button><button className="felt big race" data-a="race" onClick={e => door(e, 'race')}><Ico n="flag" />{t('race')}</button></div>
       <small className="by">SPACE EYE</small>
     </main>
   )

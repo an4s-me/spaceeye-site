@@ -17,6 +17,8 @@ export const unlock = () => {
 export const still = (hidden: boolean) => { if (!ac) return; if (hidden) void ac.suspend().catch(() => undefined); else if (ac.state !== 'running') void ac.resume().catch(() => undefined) }
 const tone = (f: number, to: number, len: number, vol: number, type: OscillatorType = 'sine', at = 0) => { const t = ac!.currentTime + at, o = ac!.createOscillator(), g = ac!.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, to), t + len); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + len); o.connect(g); g.connect(out); o.start(t); o.stop(t + len + 0.02) }
 const hiss = (f: number, to: number, len: number, vol: number, q = 1, at = 0) => { const t = ac!.currentTime + at, s = ac!.createBufferSource(), b = ac!.createBiquadFilter(), g = ac!.createGain(); s.buffer = noiseB; b.type = 'bandpass'; b.Q.value = q; b.frequency.setValueAtTime(f, t); b.frequency.exponentialRampToValueAtTime(to, t + len); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + len); s.connect(b); b.connect(g); g.connect(out); s.start(t, Math.random() * 0.2); s.stop(t + len) }
+/** For other parts of the game that make sounds of their own. */
+export const synth = () => (ac && !mute && ac.state === 'running' ? { ac, out, noise: noiseB, tone, hiss } : null)
 export const play = (k: K, near = 1) => {
   if (!ac || mute || ac.state !== 'running' || near < 0.05) return; const v = near
   switch (k) {

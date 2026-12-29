@@ -19,6 +19,7 @@ import { calm } from './ui/Snow'
 
 // Rooms (and the socket code) load only when someone opens them
 const Room = part(() => import('./ui/Room').then(m => ({ default: m.Room })))
+const Solo = part(() => import('./race/Solo'))
 const Gift = part(() => import('./ui/Gift').then(m => ({ default: m.Gift })))
 const route = () => location.hash.replace(/^#\/?/, '')
 /** Every place that has been visited carries a mark, so a link that was just opened can be told from a step back. */
@@ -40,7 +41,7 @@ export const App = () => {
     setWipe(Date.now()); setTimeout(f, 330)
   }, [])
   useEffect(() => { if (!wipe) return; const k = setTimeout(() => setWipe(0), 900); return () => clearTimeout(k) }, [wipe])
-  const solo = hash === 'man' || hash === 'tree' || hash === 'both', page = solo ? hash : hash.startsWith('room') ? 'room' : hash.startsWith('g-') ? 'gift' : 'home', mode = page as Mode
+  const solo = hash === 'man' || hash === 'tree' || hash === 'both', page = solo ? hash : hash.startsWith('room') ? 'room' : hash === 'race' ? 'race' : hash.startsWith('g-') ? 'gift' : 'home', mode = page as Mode
   const scene = solo ? ctl(mode).scene : null
   useEffect(() => { setOffer(false); if (hash === 'both') { if (!pair() && stale()) setOffer(true); else seen() } }, [hash])
   const bringBoth = () => { ctl('both').patch(() => combine(ctl('man').scene, ctl('tree').scene)); seen(); setOffer(false); toast(t('bothDone')) }
@@ -51,6 +52,7 @@ export const App = () => {
   return <>
     <svg width="0" height="0" className="defs" aria-hidden="true"><defs dangerouslySetInnerHTML={{ __html: DEFS + FIR_DEFS }} /></svg>
     {page === 'home' ? <Home lang={lang} man={ctl('man').scene} tree={ctl('tree').scene} go={go} setLang={flipLang} />
+      : page === 'race' ? <Suspense fallback={<main className="lobby"><img className="back" src={asset('bg/night.webp')} alt="" /><div className="card"><h1>{t('race')}</h1><p className="note" role="status">{t('moment')}</p></div></main>}><Solo man={ctl('man').scene.man} pins={ctl('man').scene.items.filter(i => i.m && !i.h && i.k !== 'photo')} lang={lang} go={go} guard={guard} setLang={flipLang} /></Suspense>
       : page === 'gift' ? <Suspense fallback={<main className="lobby"><img className="back" src={asset('bg/night.webp')} alt="" /><div className="card"><div className="knock" aria-hidden="true"><ItemArt k="minisnow" /></div><p className="note" role="status">{t('moment')}</p></div></main>}><Gift code={hash.slice(2)} lang={lang} go={go} toast={toast} setLang={flipLang} /></Suspense>
       : page === 'room' ? <Suspense fallback={<main className="lobby"><img className="back" src={asset('bg/night.webp')} alt="" /><div className="card"><h1>{t(hash.startsWith('room-') ? 'joining' : 'roomT')}</h1><div className="knock" aria-hidden="true"><HeadArt m={ctl('man').scene.man} /><ItemArt k="fanoos" /></div><p className="note" role="status">{t('moment')}</p></div></main>}><Room code={hash.startsWith('room-') ? hash.slice(5) : ''} lang={lang} solo={ctl('man').scene.man} pins={ctl('man').scene.items.filter(i => i.m && !i.h && i.k !== 'photo')} go={go} toast={toast} guard={guard} /></Suspense>
       : <Studio key={mode} mode={mode} ctl={ctl(mode)} lang={lang} toast={toast} bring={mode === 'both' ? bringBoth : undefined} side={mode === 'both' && offer ? <div className="bothask" role="dialog" aria-label={t('bothNew')}><b>{t('bothNew')}</b><p>{t('bothFresh')}</p><div><button className="felt" data-a="bring" onClick={bringBoth}>{t('bothYes')}</button><button className="felt quiet" onClick={() => { seen(); setOffer(false) }}>{t('bothNo')}</button></div></div> : undefined} top={<><button className="rb" aria-label={t('home')} title={t('home')} onClick={() => go('')}><Ico n="home" /></button>{switcher}<button className="rb lg" onClick={flipLang} aria-label={t('lang')}>{lang === 'ar' ? 'EN' : 'ع'}</button><button className="felt go" onClick={() => setExp(true)}>{t('done')}</button></>} />}
