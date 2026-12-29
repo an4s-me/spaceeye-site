@@ -395,3 +395,5 @@ progress { width: 100%; height: 10px; border: 0; border-radius: 6px; overflow: h
 .racem .cols { grid-template-columns: minmax(0, 1fr) } @media (min-width: 760px) { .racem .cols { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) } }
 @media (max-height: 499px) { .race .brakes { left: calc(234px + env(safe-area-inset-left, 0px)); bottom: calc(38px + var(--sb)) } .race.lefty .brakes { left: auto; right: calc(234px + env(safe-area-inset-right, 0px)) } .race .rank { top: calc(107px + var(--st)) } }
 @media (max-width: 374px) { .race .lapbox { position: absolute; top: 50px; inset-inline-end: 0; display: flex; align-items: baseline; gap: 8px } .race .lapbox b { font-size: 18px } .race .lapbox .tm { min-width: 0; font-size: 15px } .race .lapbox .best { display: none } .race .order { top: calc(86px + var(--st)) } .racem .rides b { font-size: 12.5px } }
+.racem .card { grid-template-columns: minmax(0, 1fr) }
+.racem header > * { flex: none } .racem header h1 { flex: 1; min-width: 0; text-align: center }
