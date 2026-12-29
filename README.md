@@ -84,3 +84,24 @@ The server runs the only match (30 steps a second). Phones send wishes: a direct
 | `PORT`, `DIST_DIR`, `ROOM_IDLE_S`, `HOST_AWAY_S`, `MEMBER_AWAY_S` | server | Optional |
 
 Health: `GET /healthz`. Fonts: Marhey, Rakkas, Aref Ruqaa, Lalezar, Lemonada (SIL OFL, self-hosted via Fontsource).
+
+
+## The race (سباق ثلجتي)
+Three circuits (`baghdad`, `sixth`, `peak`), four rides, three laps, one to six drivers. Alone against labelled robots, alone against the clock with the ghost of your best lap, or in a room. It has no music; every sound is made in the page.
+
+**One referee.** `shared/race.ts` moves karts in steps of 1/60 s whatever the screen does. The rooms server runs it (`Heat`), the browser runs a copy a moment ahead of the line and drives again through its own unanswered steps after each picture from the server, and the solo page runs the same referee inside the page. A page only sends numbered wishes (turn, three buttons, how many gifts used); one is used per step, so sending more does not drive faster. Laps are counted by gates in order.
+**The circuits** are plans in `shared/track.ts`: a ring of nodes, side ways, pads, ramps, gaps, posts. `src/race/decor.ts` dresses each stretch by its `look`, `src/race/props.ts` holds the pieces, `src/race/ground.ts` the road and hills. Nothing is baked: change the plan and look at it with `node tools/play/tracks.mjs peak /tmp/x 5,12,20` (dev server on 5200, or set `LAB`).
+**Robots** (`shared/racer.ts`) use the same wishes as a thumb. No extra speed, no waiting for the player.
+**The menu's pictures**: `node tools/play/race-cards.mjs`, then change `src/race/stamp.ts`.
+**Kept on the device only**: best laps and totals `thaljati:laps`, ghosts `thaljati:ghost:<track>`, driving settings `thaljati:drive`, last choice `thaljati:race`.
+
+| | Keyboard | Touch | Gamepad |
+| --- | --- | --- | --- |
+| Turn | arrows, A D | drag on the left half (or two buttons) | left stick |
+| Accelerate | up, W | by itself (can be turned off) | RT, A |
+| Brake, reverse | down, S | brake button | LT, B |
+| Drift | Space, Shift | hold the right half | RB, X |
+| Gift | E, Enter | round button | LB, Y |
+| Back on the road / look behind | R / Q | by itself after a moment | Back / left stick press |
+
+Tests: `npx vitest run tests/race.test.ts`; after `npm run build`: `node tests/race-room.mjs` (rooms, slow lines, cuts), `node tests/race-touch.mjs`, `node tests/race-many.mjs 10 24` (120 races over real sockets, about 12 minutes), `node tests/race-perf.mjs`, `xvfb-run -a node tests/race-webkit.mjs`, `node tests/powers-net.mjs`; with the dev server: `node tests/race-e2e.mjs baghdad,sixth,peak bots desk`.
