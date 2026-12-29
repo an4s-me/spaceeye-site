@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Socket } from 'socket.io-client'
 import { DEFAULT_TEXT, LIMITS, type Item, type Man, type Scene } from '../shared/scene'
 import { TOWN, type Snap, type WarInfo } from '../shared/war'
+import type { MapId } from '../shared/maps'
 import type { Ack, Entry, Op, RoomItem, RoomState } from '../shared/protocol'
 import { ls, shift, type Ctl } from './store'
 import { crewStand, followMan, pinsIn, pinsOut, standAt, type Pal } from './art/scene'
@@ -34,11 +35,11 @@ export type Cursor = { x: number; y: number; a?: number; t: number }
 export type Float = { n: number; id: string; k: string }
 
 /** What the battle view needs from the line. */
-export type WarLine = { onSnap: (f: ((s: Snap) => void) | null) => void; steer: (n: number, x: number, y: number) => void; toss: (a: number, /** 1: a snowball even if he holds something */ hand?: 0 | 1) => void; quit: () => void; /** the town is drawn on this screen */ here: () => void; ping: () => number }
+export type WarLine = { onSnap: (f: ((s: Snap) => void) | null) => void; steer: (n: number, x: number, y: number, /** how many slides he has asked for so far, and which way when he stands still */ dash?: number, a?: number) => void; toss: (a: number, /** 1: a snowball even if he holds something */ hand?: 0 | 1, /** where a lobbed thing should come down */ far?: number) => void; quit: () => void; /** the town is drawn on this screen */ here: () => void; ping: () => number }
 
 export const useRoom = (say: (k: string, extra?: string) => void) => {
   const [status, setStatus] = useState<Status>('idle'), [err, setErr] = useState(''), [state, setState] = useState<RoomState | null>(null), [you, setYou] = useState(''), [slow, setSlow] = useState(false)
-  const [cursors, setCursors] = useState<Record<string, Cursor>>({}), [floats, setFloats] = useState<Float[]>([]), [undoN, setUndoN] = useState(0), [war, setWar] = useState<WarInfo | null>(null), snapTo = useRef<((s: Snap) => void) | null>(null), rtt = useRef(80), [ovr, setOvr] = useState<Record<string, Partial<Item>>>({})
+  const [cursors, setCursors] = useState<Record<string, Cursor>>({}), [floats, setFloats] = useState<Float[]>([]), [undoN, setUndoN] = useState(0), [war, setWar] = useState<WarInfo | null>(null), snapTo = useRef<((s: Snap) => void) | null>(null), rtt = useRef(80), slides = useRef(0), [ovr, setOvr] = useState<Record<string, Partial<Item>>>({})
   const sock = useRef<Socket | null>(null), seat = useRef<(Seat & { code: string }) | null>(null), St = useRef(state), WarNow = useRef<WarInfo | null>(null), You = useRef(''), Say = useRef(say), seated = useRef(false), resend = useRef(() => {}), forget = useRef(() => {})
   Say.current = say; WarNow.current = war
   // The ref is the truth and React follows it: several server events can land inside one render
@@ -226,7 +227,7 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
 
   const curT = useRef(0)
   /** One steady object, so the battle view is never rebuilt by a render. */
-  const line = useMemo<WarLine>(() => ({ onSnap: f => { snapTo.current = f }, steer: (n, x, y) => sock.current?.volatile.emit('war:in', n, x, y), toss: (a, hand = 0) => sock.current?.emit('war:throw', Math.round(a * 10) / 10, hand), quit: () => sock.current?.emit('war:quit'), here: () => sock.current?.emit('war:here'), ping: () => rtt.current }), [])
+  const line = useMemo<WarLine>(() => ({ onSnap: f => { snapTo.current = f }, steer: (n, x, y, d = 0, a = 0) => { const s = sock.current; if (!s) return; const q = [n, Math.round(x * 100) / 100, Math.round(y * 100) / 100, d, Math.round(a)] as const; if (d !== slides.current) { slides.current = d; s.emit('war:in', ...q) } else s.volatile.emit('war:in', ...q) }, toss: (a, hand = 0, far = 0) => sock.current?.emit('war:throw', Math.round(a * 10) / 10, hand, Math.round(far)), quit: () => sock.current?.emit('war:quit'), here: () => sock.current?.emit('war:here'), ping: () => rtt.current }), [])
   useEffect(() => { if (!war || war.phase === 'done') return; const f = () => { const t = performance.now(); sock.current?.volatile.emit('t', () => { rtt.current += (Math.min(900, performance.now() - t) - rtt.current) * 0.4 }) }; f(); const i = setInterval(f, 1000); return () => clearInterval(i) }, [war?.id, war?.phase])
   useEffect(() => { const t = setInterval(() => setCursors(c => { const n = Object.fromEntries(Object.entries(c).filter(([, v]) => Date.now() - v.t < 6000)); return Object.keys(n).length === Object.keys(c).length ? c : n }), 2000); return () => { clearInterval(t); sock.current?.disconnect(); sock.current = null } }, [])
   return {
@@ -239,10 +240,12 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
     end: () => sock.current?.emit('end', () => undefined),
     kick: (id: string) => new Promise<Ack>(ok => sock.current?.emit('kick', id, ok)),
     consent: (v: boolean) => want({ inCard: v }),
-    host: (p: Partial<Pick<RoomState, 'bg' | 'greet' | 'shut'>>) => new Promise<Ack>(ok => sock.current?.emit('host', p, ok)),
+    host: (p: Partial<Pick<RoomState, 'bg' | 'greet' | 'shut' | 'mode'>>) => new Promise<Ack>(ok => sock.current?.emit('host', p, ok)),
     cursor: (x: number, y: number, a?: number) => { const t = Date.now(); if (t - curT.current < 70) return; curT.current = t; sock.current?.volatile.emit('cur', { x, y, a }) },
     war, line, closeWar: () => setWar(null),
     ready: (v: boolean) => { put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, ready: v } : m)) })); tell('ready', v) },
+    vote: (v: MapId | 'any' | '') => { put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, vote: v } : m)) })); tell('vote', v) },
+    side: (v: 0 | 1) => { put(s => ({ ...s, members: s.members.map(m => (m.id === You.current ? { ...m, team: v } : m)) })); tell('side', v) },
     startWar: () => new Promise<Ack>(ok => sock.current?.emit('war:start', ok)),
     react: (k: string) => sock.current?.emit('react', k),
     /** What is pinned on my own snowman comes in with him. */

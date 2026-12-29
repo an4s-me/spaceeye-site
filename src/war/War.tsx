@@ -14,7 +14,6 @@ type Props = { info: WarInfo; you: string; line: WarLine; hue: (id: string) => s
 const SMALL = new Set(['stream', 'lamp', 'fire', 'sled', 'cart', 'mound', 'gift'])
 const DOT = ['', '#D2303C', '#17855F', '#E8669E', '#E8761A', '#E0243C']
 const CODES: Record<string, [number, number]> = { KeyW: [0, -1], ArrowUp: [0, -1], KeyS: [0, 1], ArrowDown: [0, 1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] }
-const tierOf = (): 0 | 1 | 2 => { const q = /[?&]tier=([012])/.exec(location.search); if (q) return +q[1] as 0 | 1 | 2; const n = navigator as Navigator & { deviceMemory?: number }, c = n.hardwareConcurrency ?? 4, m = n.deviceMemory ?? 4; return c <= 2 || m <= 2 ? 0 : matchMedia('(pointer: coarse)').matches ? 1 : 2 }
 
 /** The safe answer is the one under the finger. A steady function, or every redraw would pull the focus back. */
 const ask = (e: HTMLDivElement | null) => { e?.querySelector<HTMLElement>('.quiet')?.focus({ preventScroll: true }) }
@@ -40,7 +39,7 @@ export const War = ({ info, you, line, hue, tree, t, stroll, backs = 0, lost, re
     const size = () => { const b = box.current; if (b && world) world.size(b.clientWidth, b.clientHeight) }
     void (async () => {
       try {
-        const tier = tierOf(), [[{ World }, kit], art] = await Promise.all([import('./world').then(async m => [m, await m.loadKit(tier === 0)] as const), tree()]); if (!on) return
+        const tier = tierFor(quality), [[{ World }, kit], art] = await Promise.all([import('./world').then(async m => [m, await m.loadKit(tier === 0)] as const), tree()]); if (!on) return
         world = new World(cv.current!, info, you, hue, kit, art, line.ping, play, calm, tier); W.current = world; tune(true); size(); early.forEach(s => world!.snap(s)); early.length = 0
         world.onHit = e => { if (!e.d || (e.by !== you && e.to !== you)) return; const p = tagAt.get(e.to); if (!p) return; const q = { n: Date.now() + Math.random(), x: p.x, y: p.y - 30, d: e.d, mine: e.to === you }; setPops(l => [...l.slice(-5), q]); setTimeout(() => on && setPops(l => l.filter(z => z.n !== q.n)), 800) }
         world.onEvent = e => { if (e.e !== 'pick' || e.id !== you) return; if (e.k === 5) { const p = tagAt.get(you); if (p) { const q = { n: Date.now() + Math.random(), x: p.x, y: p.y - 30, d: RULES.heart, mine: false, good: true }; setPops(l => [...l.slice(-5), q]); setTimeout(() => on && setPops(l => l.filter(z => z.n !== q.n)), 900) } return } setBare(false); setGot(e.k); clearTimeout(gotT); gotT = window.setTimeout(() => on && setGot(0), 1700) }
@@ -60,7 +59,7 @@ export const War = ({ info, you, line, hue, tree, t, stroll, backs = 0, lost, re
       const r = world.frame(ms), dark = world.tale < 0.86; if (dark !== filming.current) { filming.current = dark; setFilm(dark) } for (const q of r.tags) { tagAt.set(q.id, q); const el = tags.current.get(q.id); if (!el) continue; el.style.transform = `translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`; const k = q.edge === null ? 'here' : q.id === you ? 'gone' : 'far'; if (el.dataset.k !== k) el.dataset.k = k; if (q.edge !== null) el.style.setProperty('--a', `${q.edge}deg`) }
       if (r.hud) { const was = H.current; H.current = r.hud; if (was?.phase === 'count' && Math.ceil(was.left) !== Math.ceil(r.hud.left) && r.hud.left <= 3 && r.hud.phase === 'count') play('beep'); tune(true, r.hud.phase === 'play' && r.hud.left < 22 && !stroll ? 1 : 0); if (r.hud.phase === 'play' && was && Math.ceil(was.left) !== Math.ceil(r.hud.left) && r.hud.left <= 5 && !stroll) play('beep'); btn.current?.style.setProperty('--cd', String(r.hud.cd)); for (const q of r.hud.rows) bars.current.get(q.id)?.style.setProperty('--hp', String(q.hp / RULES.energy)); if (now - hudAt > 120 || was?.phase !== r.hud.phase) { hudAt = now; setHud(r.hud); drawMini(); const p = world.at(world.watch || you); if (p) setPlace(placeOf(p.x, p.y)) } }
       // a phone that cannot keep up gets fewer pixels, never fewer rules; if fewer pixels change nothing (a browser held at 30, a phone saving power) it gets them back
-      slow += (Math.min(ms, 200) - slow) * 0.05; if (++n > 90 && slow > 30 && !capped) { if (before && slow > before * 0.9) { world.sharp(true); capped = true } else { before = slow; world.sharp(false) } n = 0 }
+      slow += (Math.min(ms, 200) - slow) * 0.05; if (++n > 90 && slow > 30 && !capped && quality === 'auto') { if (before && slow > before * 0.9) { world.sharp(); capped = true } else { before = slow; if (!world.ease()) capped = true } n = 0 }
     }
     raf = requestAnimationFrame(loop)
     // a gamepad, if one is plugged in: left stick walks, right stick aims, trigger or A throws, Y switches

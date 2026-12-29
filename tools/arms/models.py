@@ -16,7 +16,11 @@ PAL = {
   'brass': ('#E9A93F', .22, .85, 0), 'gold': ('#FFC94D', .2, .8, 0), 'wood': ('#9A5F38', .55, 0, 0), 'wood2': ('#7A4529', .6, 0, 0), 'iron': ('#33465C', .35, .5, 0), 'dark': ('#1B2636', .5, .2, 0),
   'glass': ('#86DDFF', .08, 0, .28), 'ice': ('#C4F0FF', .12, 0, .3), 'snow': ('#F6F9FF', .8, 0, .04), 'orange': ('#FF7A21', .35, 0, .1), 'carrot': ('#FF8A2B', .5, 0, .05), 'carrot2': ('#E56A14', .55, 0, 0), 'leaf': ('#3FA45C', .5, 0, 0),
   'gas': ('#F0642B', .3, .1, 0), 'gas2': ('#C2461B', .35, .1, 0), 'flame': ('#FF9A1F', .4, 0, .9), 'paint': ('#FFC23A', .35, 0, .1), 'hot': ('#FFD95C', .4, 0, 1), 'lens': ('#5FD0FF', .05, 0, .6),
-  'mint': ('#8FDCC8', .35, 0, 0), 'mint2': ('#5DBCA8', .38, 0, 0), 'pink': ('#FF9FB8', .38, 0, 0), 'pink2': ('#F0708F', .36, 0, 0), 'sky': ('#8CC4F5', .4, 0, 0), 'sky2': ('#5C9FE0', .4, 0, 0), 'milk': ('#FFFDF6', .25, 0, .08), 'rubber': ('#F2B98B', .4, 0, 0), 'cheek': ('#FF9AA5', .7, 0, 0), 'black': ('#162033', .15, 0, 0), 'shine': ('#FFFFFF', .2, 0, .6), 'heart': ('#F0283F', .15, 0, .16), 'heart2': ('#FF6B78', .15, 0, .3)}
+  'mint': ('#8FDCC8', .35, 0, 0), 'mint2': ('#5DBCA8', .38, 0, 0), 'pink': ('#FF9FB8', .38, 0, 0), 'pink2': ('#F0708F', .36, 0, 0), 'sky': ('#8CC4F5', .4, 0, 0), 'sky2': ('#5C9FE0', .4, 0, 0), 'milk': ('#FFFDF6', .25, 0, .08), 'rubber': ('#F2B98B', .4, 0, 0), 'cheek': ('#FF9AA5', .7, 0, 0), 'black': ('#162033', .15, 0, 0), 'shine': ('#FFFFFF', .2, 0, .6), 'heart': ('#F0283F', .15, 0, .16), 'heart2': ('#FF6B78', .15, 0, .3),
+  # the second box of toys
+  'tear': ('#4FBFF5', .06, 0, .34), 'tear2': ('#9FE4FF', .05, 0, .5), 'paper': ('#FFFCF0', .6, 0, .05), 'paper2': ('#EFE6CC', .65, 0, 0), 'ink': ('#2B4B9A', .5, 0, 0), 'mark': ('#E1303F', .45, 0, .05), 'tea': ('#C9500F', .08, 0, .3), 'steam': ('#FFFFFF', .7, 0, .35), 'navy': ('#28508F', .38, 0, 0), 'navy2': ('#1B3868', .42, 0, 0), 'sun': ('#FFC42E', .32, 0, .06), 'sun2': ('#E79A12', .36, 0, 0),
+  'grape': ('#B8285E', .06, 0, .3), 'orange2': ('#FF9A2E', .3, 0, .15), 'mintleaf': ('#4FB65C', .45, 0, .05), 'fabric': ('#E03A45', .6, 0, .04), 'fabric2': ('#FFF3DC', .6, 0, .04), 'teal': ('#1F8F8A', .32, 0, 0), 'steel': ('#D5DEE8', .2, .6, 0), 'lip': ('#7A2430', .5, 0, 0)
+}
 def lin(h): c = [int(h[i:i+2], 16) / 255 for i in (1, 3, 5)]; return [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in c]
 MATS = {}
 def mat(k):
@@ -25,6 +29,7 @@ def mat(k):
   b.inputs['Base Color'].default_value = C; b.inputs['Roughness'].default_value = r; b.inputs['Metallic'].default_value = m
   if g: b.inputs['Emission Color'].default_value = C; b.inputs['Emission Strength'].default_value = g * (1.1 if g > .8 else .6)
   if k in ('red', 'heart', 'mint', 'pink', 'pink2', 'gas', 'pine', 'cream'): b.inputs['Coat Weight'].default_value = .5; b.inputs['Coat Roughness'].default_value = .12
+  if k in ('sun', 'navy', 'mark', 'teal'): b.inputs['Coat Weight'].default_value = .4
   if k in ('snow', 'milk'): b.inputs['Subsurface Weight'].default_value = .25; b.inputs['Subsurface Radius'].default_value = (4, 5, 8)
   MATS[k] = M; return M
 
@@ -196,7 +201,106 @@ def heart():
   def f(x, y, z): w = .5 + .5 * max(-1, min(1, z)); X = x * (.5 + .62 * w ** .75); return (X * 1.08, y * .56 * (.62 + .5 * w ** .8), z * .92 + .46 * abs(x) ** .85 * w - .12)
   ball('heart', 34, T(), 26, 18, f); ball('heart2', 4.4, T(-17, -16.6, 18, 0, .75, 0, (.6, .35, 1.3)), 8, 6); ball('heart2', 2.2, T(-22, -13, 9, s=(.8, .4, 1)), 6, 5)
   drift(T(-15, 0, 30, 0, -.25), 13.5, 13, 7, 1, 12); drift(T(16, 0, 30.5, 0, .22), 13, 12.5, 6.4, 3, 12)
-MODELS = {'pistol': pistol, 'bazooka': bazooka, 'nursery': nursery, 'torch': torch, 'tank': tank, 'rocket': lambda: snowball_rocket(), 'baby': lambda: snowbaby(), 'heart': heart}
+def sad(M, w=7, big=1):
+  """Two brimming eyes, brows that slope, and a mouth that is trying to be brave. Looks along -Y."""
+  for s in (-1, 1):
+    ball('white', 4.6 * big, M @ T(s * w, 0, 0, s=(1, .45, 1.2)), 10, 7); ball('black', 3 * big, M @ T(s * w, -1.6, -.8, s=(1, .5, 1.15)), 8, 6); ball('shine', 1.1 * big, M @ T(s * w + 1, -3.2, 1), 6, 5)
+    box('dark', 7 * big, 1.6, 1.7, M @ T(s * w, -.6, 7.4 * big, 0, s * .42), .6, .7, seg=1); ball('tear2', 2.2 * big, M @ T(s * (w + 1.6), -2, -6.6 * big, s=(1, .6, 1.6)), 7, 6)
+  pipe('lip', [(-4 * big, 0, -10 * big), (0, -.8, -7.8 * big), (4 * big, 0, -10 * big)], 1.1 * big, 5, 4, M)
+def tears():
+  # a bottle full of what the sixth grade wept, with a watering rose for a mouth
+  turn('tear', soft([(0, -2), (17, 0), (23, 8), (24, 20), (17, 36), (8, 48), (5, 54)], 3), along(0, 30, 6), 18, cap=False, ang=80); turn('white', [(5.6, 0), (8.4, 1), (8.4, 7), (5.6, 8)], along(0, -22, 6), 14, cap=False); ring('sun', 24.2, 1.8, along(0, 14, 6), 18, 5)
+  sad(T(-23.4, 13, 13, 0, 0, -pi / 2) @ T(s=.86), 7); sad(T(23.4, 13, 13, 0, 0, pi / 2) @ T(s=.86), 7)
+  turn('navy', soft([(5.4, 0), (5.8, 8), (7, 16), (13, 26)], 2) + [(17, 30), (17, 34), (0, 36)], along(0, -26, 6), 16, cap=False); ring('sun', 17, 1.6, along(0, -57, 6), 16, 5)
+  for i in range(9): a = i * 2.399; r = 4.2 * math.sqrt(i); ball('tear2', 1.7, T(r * cos(a), -62.4, 6 + r * sin(a), s=(1, .5, 1)), 6, 5)
+  # a pump on top, a handle, and the box of tissues it cannot do without
+  turn('steel', [(0, 0), (3, 0), (3, 13), (0, 13)], T(0, 2, 27), 8); box('sun', 9, 21, 6, T(0, -2, 42, .1), 2.4)
+  box('navy', 14, 15, 31, T(0, 22, -26, .26), 5, .88); box('navy2', 16, 17, 6, T(0, 26, -41, .26), 2, seg=1); pipe('steel', [(0, 14, -15), (0, 6, -25), (0, -4, -23), (0, -8, -12)], 2, 6, 4)
+  box('fabric2', 24, 30, 13, T(0, -6, -20), 2.6); box('teal', 24.8, 30.8, 4.4, T(0, -6, -18), 1.6, seg=1); ball('paper', 8, T(0, -20, -17, .5, 0, 0, (1.1, .9, .7)), 9, 6, lambda x, y, z: (x * (1 + .3 * sin(5 * y)), y, z * (1 + .3 * sin(6 * x)))); drift(T(2, 22, 27), 9, 10, 4.4, 2)
+def notes(M, n=3, s=1):
+  """Lesson notes, rolled hard and tied with string."""
+  P = [(-9.7, 0), (9.7, 0), (0, 16)][:n]
+  for i, (x, z) in enumerate(P): turn(['paper', 'paper2', 'paper'][i % 3], [(3, -20), (9.4, -20), (9.4, 20), (3, 20)], M @ T(x * s, 0, z * s, pi / 2, 0, 0, s), 12, ang=60); ring('mark' if i % 2 else 'ink', 9.7, 1.1, M @ T(x * s, (-7 + 5 * i) * s, z * s, pi / 2, 0, 0, s), 12, 4)
+def bundle():
+  notes(T(0, 0, -4), 3)
+  for i, (x, y, z, r) in enumerate([(-15, -6, 14, .5), (14, 8, 16, -.6), (3, -16, 19, .2)]): box('paper', 19, 25, .8, T(x, y, z, .3 * (-1) ** i, r, i), .3, seg=1); [box('ink', 12, 1.2, .5, T(x, y, z, .3 * (-1) ** i, r, i) @ T(0, -6 + 4 * k, .7), .1, seg=1) for k in range(3)]; ball('mark', 3, T(x, y, z, .3 * (-1) ** i, r, i) @ T(5, 8, .8, s=(1, 1, .2)), 8, 5)
+def papers():
+  # a catapult the size of a satchel; its spoon is a ruler
+  for s in (-1, 1): box('wood', 6, 74, 9, T(s * 17, 0, -12), 2, seg=1); box('wood', 6, 7, 44, T(s * 17, -4, 9, -.2), 2, seg=1); box('wood2', 5, 6, 42, T(s * 17, 12, 8, .55), 1.6, seg=1); [(turn('wood2', [(0, -3.5), (11, -3.5), (12, 0), (11, 3.5), (0, 3.5)], at(s * 23, y, -17, SIDE), 12), ring('sun', 11.6, 1.3, at(s * 23, y, -17, SIDE), 14, 4), ball('sun', 3, T(s * 27, y, -17), 7, 5)) for y in (-24, 25)]
+  for y in (-32, 32): box('wood2', 34, 6, 7, T(0, y, -12), 1.8, seg=1)
+  turn('brass', [(0, -22), (4, -22), (4, 22), (0, 22)], at(0, -7, 29, SIDE), 10); turn('fabric', [(6, -9), (7.4, -8), (7.4, 8), (6, 9)], at(0, -7, 29, SIDE), 12)
+  A = T(0, -7, 29, .62); box('sun', 11, 70, 3.4, A @ T(0, 25, 0), 1, seg=1); [box('dark', 5 if i % 2 else 8, 1.1, .8, A @ T(1.5 - (0 if i % 2 else 1.4), -4 + i * 6, 2), .2, seg=1) for i in range(9)]
+  turn('navy', soft([(0, 0), (11, 1), (16, 6), (17, 12)], 2) + [(15.4, 12), (10, 4), (0, 3)], A @ T(0, 58, 1), 14, cap=False); notes(A @ T(0, 58, 13), 2, .8)
+  pipe('fabric', [(0, 31, -10), (0, 26, 6), (0, 12, 38)], 1.8, 5, 4); box('wood2', 13, 15, 29, T(0, 10, -34, .2), 5, .86); drift(T(0, -32, -7), 13, 6, 4, 2)
+def glassful(M=Matrix.Identity(4), s=1, sauce=True):
+  """The little waisted glass of every tea house."""
+  M = M @ T(s=s); st = len(PARTS)
+  if sauce: turn('white', soft([(0, 0), (12, 0), (20, 3), (23, 6)], 2) + [(22, 7.4), (12, 3), (0, 3)], M, 18, cap=False); ring('gold', 22.4, .9, M @ T(0, 0, 6.6), 18, 4)
+  turn('tea', soft([(0, 3), (10, 3), (9, 8), (7.4, 15), (8.6, 21), (11.6, 29), (12, 33)], 3) + [(0, 33)], M, 14, ang=80); turn('glass', [(12, 33), (12.8, 34), (13, 41), (12, 41), (11.6, 34)], M, 14, cap=False); ring('gold', 12.7, .8, M @ T(0, 0, 40.4), 14, 4)
+  pipe('steel', [(3, 0, 20), (8, 2, 44), (10, 2, 52)], 1.2, 5, 3, M); box('white', 5.6, 5.6, 5.6, M @ T(-4, -3, 35, .3, .3, .4), .8, seg=1)
+def cup(): glassful(T(0, 0, -20), 1.05)
+def teagun():
+  # a samovar that lay down and became a cannon
+  turn('brass', soft([(0, -2), (17, 0), (20, 6), (23, 18), (22, 32), (15, 44), (12, 50)], 3), along(0, 30, 0), 20, cap=False, ang=70); turn('gold', [(12, 0), (15, 1), (15, 6), (17, 14), (22, 22), (25, 26), (25, 30), (20, 28), (13, 16), (10, 2)], along(0, -18, 0), 20, cap=False)
+  for y, r in ((10, 23.6), (-4, 22.8)): ring('fabric', r, 1.8, along(0, y, 0), 20, 5)
+  for s in (-1, 1): pipe('wood', [(s * 20, 20, 4), (s * 32, 14, 9), (s * 32, 0, 9), (s * 21, -7, 4)], 2.8, 7, 5); ball('gold', 3.6, T(s * 21, 20, 4), 8, 6); ball('gold', 3.6, T(s * 21, -7, 4), 8, 6)
+  # its teapot keeps warm on top
+  turn('white', soft([(0, 0), (9, 0), (15, 6), (15, 13), (9, 20), (0, 22)], 3), T(0, 10, 21), 16, ang=80); ring('fabric', 14.8, 1.1, T(0, 10, 32), 16, 4); ball('fabric', 3.4, T(0, 10, 45), 8, 6); pipe('white', [(0, -3, 28), (0, -11, 33), (0, -15, 41)], [3.4, 2.6, 2], 7, 4); pipe('white', [(0, 23, 37), (0, 33, 36), (0, 30, 26), (0, 23, 26)], 1.9, 6, 4)
+  # a tap for a trigger, feet for a grip, and a glass ready in the barrel
+  turn('gold', [(0, 0), (4, 0), (4, 9), (0, 9)], T(0, 4, -31), 8); box('gold', 15, 3.4, 3.4, T(0, 4, -33), 1.2, seg=1); box('wood', 14, 15, 30, T(0, 18, -34, .24), 5, .88); box('wood2', 16, 17, 6, T(0, 21.6, -49, .24), 2, seg=1); box('wood', 11, 24, 9, T(0, -16, -21), 4)
+  glassful(along(0, -26, 0) @ T(0, 0, -6), .86, False); drift(T(-3, -12, 21), 8, 7, 4, 2)
+def alarm():
+  # the clock on the morning of the exam: it has not slept either
+  AXB = AX; turn('mark', soft([(22, -11), (27.5, -9), (28.4, 0), (27.5, 9), (24, 12)], 3), at(0, 0, 0, AXB), 24, cap=False, ang=70); turn('fabric', [(0, 11), (22, 11), (24, 8)], at(0, 0, 0, Matrix.Rotation(-pi / 2, 4, 'X')), 20); turn('white', [(0, 9), (24, 9), (24.4, 7)], at(0, 0, 0, AXB), 24); ring('gold', 25, 2, at(0, -10.6, 0, AXB), 24, 6)
+  for i in range(12): a = i * pi / 6; box('dark', 1.8 if i % 3 else 3, 1, 3 if i % 3 else 5, T(20.4 * sin(a), -10, 20.4 * cos(a), 0, a), .3, seg=1)
+  for s in (-1, 1): ball('white', 6.2, T(s * 7.6, -10.6, 4, s=(1, .5, 1.1)), 12, 8); ball('black', 3, T(s * 6.4, -13.6, 3.4, s=(1, .5, 1.1)), 8, 6); ball('shine', 1.1, T(s * 6.4 + 1, -15.2, 5), 6, 5); box('dark', 10, 1.8, 2.4, T(s * 8, -12.2, 12, 0, s * -.42), .8, .7, seg=1); pipe('mark', [(s * 12, -10.6, 1), (s * 13, -11, -3), (s * 11, -11, -3.4)], .5, 4, 3)
+  turn('lip', [(0, 0), (6.8, 0), (6.8, 1.6), (0, 1.8)], at(0, -9.4, -9.6, AXB) @ T(s=(1, .66, 1)), 14); box('white', 9, 1.6, 2.2, T(0, -11.4, -7.4), .5, seg=1)
+  for s in (-1, 1):
+    B = T(s * 17, 0, 27, 0, s * .55); turn('brass', soft([(13.6, 0), (13.4, 4), (9, 10), (0, 12)], 3), B, 16, cap=False, ang=80); ring('gold', 13.4, 1.3, B, 16, 4); ball('gold', 2.8, B @ T(0, 0, 12.4), 7, 5); turn('steel', [(0, -7), (1.8, -7), (1.8, 0), (0, 0)], B, 6); turn('brass', [(0, 0), (4.4, 0), (3, 13), (0, 14)], T(s * 15, 0, -23.6, pi, s * -.5, 0), 9)
+  box('steel', 3, 4, 13, T(0, 0, 32), 1, seg=1); turn('mark', [(0, -5), (4.6, -5), (4.6, 5), (0, 5)], at(0, 0, 40, SIDE), 9); drift(T(0, 0, 45.4), 4, 5, 2.4, 1)
+def pupilhead(M=Matrix.Identity(4)):
+  sad(M @ T(0, -21, 5), 8, 1.15); carrot(M @ along(0, -21, 1) @ T(s=.62), 1)
+  # cap with a badge, and the red number nobody wanted
+  turn('navy', soft([(21, 0), (22, 6), (18, 14), (9, 18.6), (0, 19)], 3), M @ T(0, 2, 13, -.16), 18, cap=False, ang=80); turn('navy2', [(22, -1), (23, 0), (23, 3), (22, 4)], M @ T(0, 2, 13, -.16), 18, cap=False); box('navy2', 25, 15, 2.4, M @ T(0, -24, 16, .2), 2, .8, seg=1); ball('sun', 3.6, M @ T(0, -21, 23, s=(1, .5, 1)), 8, 6); ball('sun', 2.8, M @ T(0, 0, 33), 7, 5)
+def pupil():
+  ball('snow', 27, T(0, 0, 0), 18, 12, lambda x, y, z: (x * (1 + .02 * sin(7 * y)), y, z)); pupilhead(T(0, -4.4, 2))
+  turn('fabric', [(26.4, -3.4), (28.6, -3), (28.6, 3), (26.4, 3.4)], T(0, 0, -11, 0, .12), 20, cap=False); box('fabric', 9, 3, 17, T(2, -26.4, -20, -.42), 1.6, .66, seg=1); box('paper', 15, 1, 19, T(-13, -23.4, -8, .1, 0, -.5), .3, seg=1); ring('mark', 4.2, 1, T(-13.4, -24.4, -7, .1, 0, -.5) @ AX, 10, 4)
+def second():
+  # a school bag with a barrel, and the next pupil already looking out of it
+  turn('sun', soft([(23, 0), (25, 5), (25, 34), (24, 40)], 2), along(0, 12, 2), 20, cap=False, ang=70); turn('dark', [(0, 0), (24, 0)], along(0, 8, 2), 20, cap=False)
+  for y in (2, -9, -20): turn('dark', [(25.1, -2.6), (25.7, -2.4), (25.7, 2.4), (25.1, 2.6)], along(0, y, 2), 20, cap=False)
+  ring('navy', 25.4, 3, along(0, -29, 2), 20, 6); box('navy', 52, 26, 54, T(0, 25, 4), 9, .94, seg=3); box('navy2', 42, 8, 26, T(0, 39, -7), 5, .94); box('fabric', 30, 2, 5, T(0, 43.6, -1), 1, seg=1); ball('gold', 2.4, T(0, 44.6, -1), 7, 5); pipe('navy2', [(-9, 27, 30), (-7, 27, 42), (7, 27, 42), (9, 27, 30)], 2.6, 7, 4)
+  for i, (x, k, h) in enumerate([(-17, 'sun', 20), (-10, 'mark', 15), (15, 'teal', 17)]): turn(k, [(0, 0), (2.8, 0), (2.8, h), (0, h + 6)], T(x, 25, 28, .1 * (i - 1), .12 * (i - 1)), 6); ball('dark', 1.2, T(x, 25, 28, .1 * (i - 1), .12 * (i - 1)) @ T(0, 0, h + 5.4), 5, 4)
+  box('sun', 7, 2.4, 34, T(4, 27, 38, 0, .16), .6, seg=1); box('wood', 13, 15, 30, T(0, 14, -38, .2), 5, .86); box('wood2', 15, 17, 5, T(0, 17, -53, .2), 2, seg=1); drift(T(-6, 26, 31), 15, 10, 5, 3)
+  st = len(PARTS); ball('snow', 21, T(0, 0, 0), 14, 10); pupilhead(T(0, 1.6, -2) @ T(s=.86))
+  for o in PARTS[st:]: o.data.transform(T(0, -26, 4))
+def sharbat():
+  # raisin sherbet, ice, a slice of orange: five minutes of summer
+  turn('grape', soft([(0, 0), (12, 0), (13, 4), (15, 26), (17.4, 46)], 2) + [(0, 47)], T(0, 0, -30), 18, ang=80); turn('glass', [(17.6, 46), (18.4, 47), (19.4, 58), (18.2, 58), (17, 47)], T(0, 0, -30), 18, cap=False); ring('white', 18.8, 1, T(0, 0, 28), 18, 4); turn('gold', [(13, 0), (14, 1), (14, 4), (13.4, 5)], T(0, 0, -31), 18, cap=False)
+  for i, (x, y, a) in enumerate([(-6, -5, .4), (6, 3, -.5), (-3, 7, 1.1)]): box('ice', 9, 9, 9, T(x, y, 18 + i, a, .3, a), 1.6, seg=1)
+  O = T(15, -4, 29, pi / 2, 0, -.5); turn('orange', [(0, -2), (12, -2), (12.8, 0), (12, 2), (0, 2)], O, 18); turn('orange2', [(0, -2.6), (10, -2.6), (10, 2.6), (0, 2.6)], O, 18)
+  for i in range(6): a = i * pi / 3; [box('cream', 9, 1, .5, O @ T(5 * cos(a), 5 * sin(a), z, 0, 0, a), .1, seg=1) for z in (-2.9, 2.9)]
+  pipe('white', [(-5, 2, 6), (-9, 3, 34), (-10, 3, 41), (-19, 3, 49)], 2.2, 7, 4)
+  for i in range(4): ring('fabric', 2.5, .8, T(-7 - i * .8, 2.6, 26 + i * 5.2, 0, -.15), 8, 4)
+  for s in (-1, 1): ball('mintleaf', 7, T(-1 + s * 5, -9, 28, .3, s * .5, s * .6, (.62, 1, .22)), 8, 6)
+  ball('grape', 3.4, T(1, 12, 26), 8, 6); ball('grape', 3, T(6, 11, 25), 8, 6)
+def umbrella():
+  # a holiday parasol under a night of snow
+  n = 8; R = 62
+  for i in range(n):
+    bm = bmesh.new(); rows = 5; a0, a1 = tau * i / n, tau * (i + 1) / n; g = []
+    for j in range(rows + 1):
+      t = j / rows; r = R * t; row = []
+      for q in range(4): u = q / 3; a = a0 + (a1 - a0) * u; sag = 1 - .07 * sin(pi * u) * t; row.append(bm.verts.new((r * cos(a) * sag, r * sin(a) * sag, 27 * (1 - t ** 2.1) + 2.6 * sin(pi * u) * t)))
+      g.append(row)
+    for j in range(rows):
+      for q in range(3): bm.faces.new((g[j][q], g[j + 1][q], g[j + 1][q + 1], g[j][q + 1]))
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.01); ex = bmesh.ops.extrude_face_region(bm, geom=list(bm.faces)); [setattr(v, 'co', v.co - Vector((0, 0, 1.6))) for v in ex['geom'] if isinstance(v, bmesh.types.BMVert)]; bmesh.ops.recalc_face_normals(bm, faces=bm.faces); obj(new(bm), 'fabric' if i % 2 else 'fabric2', 0, 2, 50, T(0, 0, 18))
+    a = a0; pipe('gold', [(0, 0, 45), (R * .55 * cos(a), R * .55 * sin(a), 37), (R * cos(a), R * sin(a), 18)], 1.2, 5, 3); ball('gold', 2.4, T(R * cos(a), R * sin(a), 17), 6, 5); ball('fabric', 3.2, T(R * .97 * cos(a + pi / n), R * .97 * sin(a + pi / n), 16), 6, 5)
+  turn('gold', [(0, 0), (4, 0), (3, 5), (1.6, 12), (0, 13)], T(0, 0, 44), 8); turn('wood', [(0, 0), (2.6, 0), (2.6, 88), (0, 88)], T(0, 0, -42), 8); pipe('wood2', [(0, 0, -40), (0, 0, -50), (0, -7, -57), (0, -14, -51), (0, -14, -46)], 3.6, 8, 5); ring('gold', 3.6, 1.2, T(0, 0, -38), 10, 4)
+  ball('snow', 1, T(0, 0, 0), 20, 8, lambda x, y, z: (x * 41 * (1 + .12 * sin(3 * math.atan2(y, x))), y * 41 * (1 + .12 * sin(3 * math.atan2(y, x))), 45 - 11 * (x * x + y * y) + (z * 7 if z > 0 else z * 3)))
+MODELS = {'pistol': pistol, 'bazooka': bazooka, 'nursery': nursery, 'torch': torch, 'tank': tank, 'rocket': lambda: snowball_rocket(), 'baby': lambda: snowbaby(), 'heart': heart,
+  'tears': tears, 'papers': papers, 'tea': teagun, 'alarm': alarm, 'second': second, 'sharbat': sharbat, 'umbrella': umbrella, 'bundle': bundle, 'cup': cup, 'pupil': pupil}
 
 def reset():
   PARTS.clear(); [bpy.data.objects.remove(o, do_unlink=True) for o in list(bpy.data.objects)]
@@ -254,7 +358,7 @@ def pack():
   for _, d in out: b += d
   open(OUT + '/arms.bin', 'wb').write(b); print('\n'.join(report)); print(f'total {len(b) / 1024:.0f} KB')
 
-VIEW = {'pistol': (-52, 16), 'bazooka': (-50, 18), 'nursery': (-40, 14), 'torch': (-52, 16), 'tank': (155, 14), 'rocket': (-48, 14), 'baby': (-24, 10), 'heart': (-14, 6)}
+VIEW = {'pistol': (-52, 16), 'bazooka': (-50, 18), 'nursery': (-40, 14), 'torch': (-52, 16), 'tank': (155, 14), 'rocket': (-48, 14), 'baby': (-24, 10), 'heart': (-14, 6), 'tears': (-50, 16), 'papers': (-46, 20), 'tea': (-50, 16), 'alarm': (-16, 6), 'second': (-42, 14), 'sharbat': (-18, 10), 'umbrella': (-20, 22), 'bundle': (-30, 30), 'cup': (-20, 24), 'pupil': (-20, 6)}
 def render():
   S = bpy.context.scene; S.render.engine = 'CYCLES'; S.cycles.samples = int(__import__('os').environ.get('SAMPLES', 48)); S.cycles.use_denoising = True; S.render.film_transparent = True; px = int(__import__('os').environ.get('PX', 360)); S.render.resolution_x = S.render.resolution_y = px; S.view_settings.view_transform = 'Standard'; S.view_settings.exposure = -.5
   w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; bg = w.node_tree.nodes['Background']; bg.inputs[0].default_value = (.42, .56, .85, 1); bg.inputs[1].default_value = .75
