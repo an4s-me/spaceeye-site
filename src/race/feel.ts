@@ -28,7 +28,7 @@ export class Aid {
   private bad(T: Track, k: Kart, i: Input, t: number, n: number) { const c = { ...k }; for (let j = 0; j < n; j++) { drive(T, c, i, t); const r = T.ribs[c.k], lim = r.w[c.i] + r.edge - KART.r * 0.55; if (c.z < r.h[c.i] - 60) return 1.4 - j / n; /* an open edge is worse than a wall, and is kept away from earlier */ const o = r.open[c.i]; if (o && (o === 2 || o * c.l > 0) && Math.abs(c.l) > r.w[c.i] + r.edge * 0.1) return 1.4 - j / n; if (c.air <= 0 && Math.abs(c.l) > lim - 6) return 1 - j / n } return 0 }
   read(T: Track, k: Kart | undefined, i: Input, t: number, ms: number): Input {
     let add = 0, lift = 0
-    if (k && !k.done && k.spin <= 0 && k.back <= 0 && k.air <= 0 && !(i.b & B.brake) && Math.hypot(k.vx, k.vy) > 420) {
+    if (k && !k.done && k.spin <= 0 && k.back <= 0 && k.air <= 0 && !(i.b & B.brake) && Math.hypot(k.vx, k.vy) > 420 && Math.cos(k.a) * T.ribs[k.k].tx[k.i] + Math.sin(k.a) * T.ribs[k.k].ty[k.i] > 0.2 /* whoever is turned across or back is turning round, and is left to it */) {
       const N = 34, was = this.bad(T, k, i, t, N)
       if (was) { const side = k.l > 0 ? -1 : 1; let best = was, at = 0; for (const a of [0.2, 0.35, 0.5]) for (const d of [side, -side]) { const s = clamp(i.s + a * d, -1, 1), b = this.bad(T, k, { ...i, s }, t, N); if (b < best - 0.02) { best = b; at = s - i.s } if (!b) break } add = at; if (best > 0.25) lift = 1 }
     }
