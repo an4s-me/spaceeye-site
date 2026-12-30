@@ -90,6 +90,9 @@ Health: `GET /healthz`. Fonts: Marhey, Rakkas, Aref Ruqaa, Lalezar, Lemonada (SI
 Three circuits (`baghdad`, `sixth`, `peak`), four rides, three laps, one to six drivers. Alone against labelled robots, alone against the clock with the ghost of your best lap, or in a room. It has no music; every sound is made in the page.
 
 **One referee.** `shared/race.ts` moves karts in steps of 1/60 s whatever the screen does. The rooms server runs it (`Heat`), the browser runs a copy a moment ahead of the line and drives again through its own unanswered steps after each picture from the server, and the solo page runs the same referee inside the page. A page only sends numbered wishes (turn, three buttons, how many gifts used); one is used per step, so sending more does not drive faster. Laps are counted by gates in order.
+**Running ahead** is `shared/ahead.ts` (no screen in it). It keeps a few wishes in the referee's hand, more on an uneven line. If the page stood still it numbers its wishes ahead of the referee again at once; if the server stood still, `Heat` makes the lost time good ten steps at a go instead of dropping what the pages sent. What a correction moves melts away, never faster than a kart could drive. After a hitch longer than 0.12 s everybody is shown where he is, not slid there.
+**From the hand to the runners** is `src/race/feel.ts` (no screen either): dead middle, curve, softening (`FEEL`), the rule of the slide (`Slide`: press and turn within 0.7 s; a thumb that only rests asks for nothing; steering the other way for 0.16 s ends it) and the helper (`Aid`: tries the next 0.57 s out with the real `drive`, adds at most half a lock, lets go of the pedal if that is not enough; it is on by default and can be turned off). `src/race/wheel.ts` always knows what is held, also before the light: only whether it counts changes.
+**Numbers before and after a change**: `node tests/lab/kart-lab.mjs <tree> <old|new|pro>` (turning, brakes, walls, posts, first-time drivers), `node tests/lab/net-lab.mjs <tree> <old|new>` (14 lines and hitches), `node tests/lab/cam-lab.mjs <tree with dist> <out.json>` (the camera at 30, 60, 120 and uneven pictures), `node tests/lab/touch-lab.mjs <tree with dist>` (fingers and keys on five screens). `old` is how it was at `faa36c8`.
 **The circuits** are plans in `shared/track.ts`: a ring of nodes, side ways, pads, ramps, gaps, posts. `src/race/decor.ts` dresses each stretch by its `look`, `src/race/props.ts` holds the pieces, `src/race/ground.ts` the road and hills. Nothing is baked: change the plan and look at it with `node tools/play/tracks.mjs peak /tmp/x 5,12,20` (dev server on 5200, or set `LAB`).
 **Robots** (`shared/racer.ts`) use the same wishes as a thumb. No extra speed, no waiting for the player.
 **The menu's pictures**: `node tools/play/race-cards.mjs`, then change `src/race/stamp.ts`.
@@ -99,8 +102,8 @@ Three circuits (`baghdad`, `sixth`, `peak`), four rides, three laps, one to six 
 | --- | --- | --- | --- |
 | Turn | arrows, A D | drag on the left half (or two buttons) | left stick |
 | Accelerate | up, W | by itself (can be turned off) | RT, A |
-| Brake, reverse | down, S | brake button | LT, B |
-| Drift | Space, Shift | hold the right half | RB, X |
+| Brake, reverse | down, S | brake button, above the drift button | LT, B |
+| Drift | Space, Shift | the drift button, and turn | RB, X |
 | Gift | E, Enter | round button | LB, Y |
 | Back on the road / look behind | R / Q | by itself after a moment | Back / left stick press |
 
