@@ -43,7 +43,8 @@ export const drive = (T: Track, k: Kart, inp: Input, t: number, ev?: (e: RaceEve
   let fwd = k.vx * cx + k.vy * cy, side = -k.vx * cy + k.vy * cx; const gas = (inp.b & B.gas) > 0, brake = (inp.b & B.brake) > 0, s = k.spin > 0 ? 0 : inp.s, deepK = Math.abs(k.l) > r.w[i] ? GRIP.deep : g, rush = k.act === 1 || k.boost > 0, top = K.top * (rush ? Math.max(deepK.top, 0.96) : deepK.top) * (rush ? K.boost : 1) * (1 + K.draft * k.draft) * (k.dir ? 1 : 1 - K.scrub * s ** 4 * Math.min(1, Math.hypot(k.vx, k.vy) / K.top))
   if (k.spin > 0) { k.spin = less(k.spin, dt); const q = Math.exp(-dt * 2.2); fwd *= q; side *= q; k.dir = 0; k.charge = 0 }
   else if (ground) {
-    if (rush) fwd += (top - fwd) * Math.min(1, K.kick * dt)
+    // the brake comes first, also in the middle of a push: he slows exactly as without one. The push's time runs on meanwhile, and what is left of it works again once he lets go
+    if (rush && !brake) fwd += (top - fwd) * Math.min(1, K.kick * dt)
     else if (brake) fwd = fwd > 0 ? Math.max(0, fwd - K.brake * dt) : Math.max(-K.back, fwd - 1000 * dt)
     else if (gas) fwd += fwd < top ? K.acc * (top * 1.04 - fwd) * dt + 140 * dt * (fwd < 500 ? 1.8 : 1) : (top - fwd) * 1.8 * dt
     else fwd -= fwd * K.coast * dt

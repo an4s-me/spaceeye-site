@@ -1,0 +1,4 @@
+// The brake against a boost, on any build:  node tests/lab/brake-lab.mjs <tree with shared/> [out.json] [tests/lab/brake-line.ts: the same over a line]
+import { execFileSync } from 'node:child_process'; import { writeFileSync } from 'node:fs'; import { resolve } from 'node:path'
+const tree = resolve(process.argv[2] ?? '.'), tmp = `/tmp/brake-lab-${process.pid}.mjs`; execFileSync('node_modules/.bin/esbuild', [process.argv[4] ?? 'tests/lab/brake-lab.ts', '--bundle', '--platform=node', '--format=esm', '--log-level=warning', `--alias:@shared=${tree}/shared`, `--outfile=${tmp}`], { stdio: ['ignore', 'ignore', 'inherit'] })
+const j = JSON.parse(execFileSync('node', [tmp], { maxBuffer: 1e8 }).toString()); if (process.argv[3]) writeFileSync(process.argv[3], JSON.stringify(j, null, 1)); for (const [k, v] of Object.entries(j)) if (k !== 'traces') { console.log('\n## ' + k); console.table(v) }
