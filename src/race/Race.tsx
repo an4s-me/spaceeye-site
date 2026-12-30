@@ -6,6 +6,7 @@ import { ls } from '../store'
 import { canTown, HeadArt, Ico } from '../ui/bits'
 import { savedQuality, saveQuality, tierFor, type Quality } from '../war/quality'
 import { muted, play, setMuted, setVolume, still, unlock, volume } from '../war/sound'
+import { Aid } from './feel'
 import type { RaceLine } from './line'
 import { FAR, loadDrive, saveDrive, SIZE, type Drive } from './prefs'
 import { RaceHelp, RaceOptions } from './Sheets'
@@ -27,7 +28,7 @@ export const Race = ({ info, you, line, hue, t, backs = 0, lost, trial, ghost, o
   const [state, setState] = useState<'load' | 'on' | 'no'>('load'), [tries, setTries] = useState(0), [hud, setHud] = useState<RaceHud | null>(null), [n3, setN3] = useState(-1), [sheet, setSheet] = useState<'' | 'opts' | 'help'>(''), [askOut, setAskOut] = useState(false), [taught, setTaught] = useState(() => ls.get(tipKey) === '1'), [news, setNews] = useState<{ n: number; a: string; b?: string; good?: boolean } | null>(null), [over, setOver] = useState(false), [watch, setWatch] = useState('')
   const [prefs, setPrefs] = useState<Drive>(loadDrive), Pf = useRef(prefs), [quality, setQ] = useState<Quality>(savedQuality), [silent, setSilent] = useState(muted), [loud, setLoud] = useState(volume), H = useRef<RaceHud | null>(null), G = useRef(ghost); G.current = ghost
   const racer = info.looks.some(l => l.id === you), calm = useMemo(() => matchMedia('(prefers-reduced-motion: reduce)').matches, []), rtl = document.documentElement.dir === 'rtl', [pointer, setPointer] = useState<'touch' | 'keys'>(() => (matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys')), home = !!line.step
-  const mine = hud?.rows.find(r => r.id === you), driving = racer && !!hud && hud.phase !== 'done' && !mine?.done && !mine?.out, stop = !!sheet || askOut, Live = useRef({ drive: false, halt: false }); Live.current = { drive: driving && hud!.phase === 'run' && !stop, halt: home && stop }
+  const mine = hud?.rows.find(r => r.id === you), driving = racer && !!hud && hud.phase !== 'done' && !mine?.done && !mine?.out, stop = !!sheet || askOut, Live = useRef({ drive: false, soon: false, halt: false }); Live.current = { drive: driving && hud!.phase === 'run' && !stop, soon: racer && !stop && (!hud || hud.phase === 'count'), halt: home && stop }
   const Cb = useRef({ onLap, onDone }); Cb.current = { onLap, onDone }
   const apply = (p: Drive) => { const w = W.current; if (w) w.feel = { shake: p.shake && !calm ? 1 : 0, far: FAR[p.far] } }, change = (q: Partial<Drive>) => { const p = { ...Pf.current, ...q }; Pf.current = p; setPrefs(p); saveDrive(p); apply(p) }
   const Esc = useRef<() => boolean>(() => false); Esc.current = () => { if (sheet) { setSheet(''); return true } if (askOut) { setAskOut(false); return true } if (driving) { setAskOut(true); return true } return false }
@@ -36,7 +37,7 @@ export const Race = ({ info, you, line, hue, t, backs = 0, lost, trial, ghost, o
     let on = true, raf = 0, world: WorldT | null = null, last = performance.now(), hudAt = 0, slow = 0, n = 0, before = 0, capped = false, newsT = 0, count = 9, overT = 0, art: ReturnType<typeof plan> | null = null, recAt = 0, rec: number[] = [], lapWas = 0; let early: [RaceSnap, number][] = []; const took: number[] = []
     const tell = (a: string, b?: string, good?: boolean, ms = 2000) => { setNews({ n: Date.now(), a, b, good }); clearTimeout(newsT); newsT = window.setTimeout(() => on && setNews(null), ms) }
     line.onSnap((s, w) => { if (world) world.snap(s, w); else { early.push([s, w]); if (early.length > 3) early.shift() } })
-    const wh = new Wheel({ box: () => box.current, pad: () => pad.current, prefs: () => Pf.current, on: () => Live.current.drive, escape: () => Esc.current(), menu: () => setSheet(s => (s ? '' : 'opts')), seen: () => { setTaught(true); ls.set(tipKey, '1') } }); wheel.current = wh; const deaf = wh.listen()
+    const wh = new Wheel({ box: () => box.current, pad: () => pad.current, prefs: () => Pf.current, on: () => Live.current.drive, soon: () => Live.current.soon, escape: () => Esc.current(), menu: () => setSheet(s => (s ? '' : 'opts')), seen: () => { setTaught(true); ls.set(tipKey, '1') } }); wheel.current = wh; const deaf = wh.listen(), aid = new Aid()
     const size = () => { const b = box.current; if (b && world) world.size(b.clientWidth, b.clientHeight) }
     void (async () => {
       try {
@@ -47,13 +48,13 @@ export const Race = ({ info, you, line, hue, t, backs = 0, lost, trial, ghost, o
           if (e.e === 'done' && e.id === you) { tell(trial ? t('rDone') : t(`rp${e.place}` as Key), clock(e.t), true, 3200); wh.buzz(60); Cb.current.onDone?.(e.t, world!.me()?.best ?? 0); overT = window.setTimeout(() => on && setOver(true), 2600) }
           if (e.e === 'spin' && e.id === you) wh.buzz(70); if (e.e === 'block' && e.id === you) tell(t('rBlock'), undefined, true, 1200); if (e.e === 'left') tell(`${info.looks.find(l => l.id === e.id)?.name ?? ''} ${t('rLeft')}`)
         }
-        setState('on'); line.here(); (window as unknown as { __race?: object }).__race = { world, hud: () => H.current, wheel: wh, frames: took, line }
+        setState('on'); line.here(); (window as unknown as { __race?: object }).__race = { world, hud: () => H.current, wheel: wh, aid, frames: took, line }
       } catch (e) { if (on) { console.warn('race', e); setState('no') } }
     })()
     const ro = new ResizeObserver(size); if (box.current) ro.observe(box.current)
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop); if (!world) return; const ms = Math.max(0, now - last); last = now; if (Live.current.halt || document.hidden) { quiet(); return }
-      world.input = wh.read(ms); world.back = wh.back; line.step?.(ms)
+      { const raw = wh.read(ms), k = world.me(); if (Live.current.drive && Pf.current.aid && k) world.input = aid.read(world.T, k, raw, world.sim.t, ms); else { aid.drop(); world.input = raw } } world.back = wh.back; line.step?.(ms)
       if (G.current?.p.length) { const k = world.me(), P = G.current.p, u = k && k.lap > 0 && !k.done ? (world.sim.t - k.lapAt) / STEP : -1, i = Math.floor(u), f = u - i, N = P.length / 4; if (i >= 0 && i < N - 1) { const q = (j: number) => P[i * 4 + j] + (P[i * 4 + 4 + j] - P[i * 4 + j]) * f; let d = P[i * 4 + 7] - P[i * 4 + 3]; if (d > 314) d -= 628; if (d < -314) d += 628; world.setGhost({ x: q(0), y: q(1), z: q(2), a: (P[i * 4 + 3] + d * f) / 100 }) } else world.setGhost(null) }
       const r = world.frame(ms); took.push(ms); if (took.length > 240) took.shift(); const k = world.me()
       if (k && Cb.current.onLap && !k.done && k.lap > 0) { if (k.lap !== lapWas) { lapWas = k.lap; recAt = k.lapAt; rec = [] } while (world.sim.t >= recAt && rec.length < 9600) { rec.push(Math.round(k.x), Math.round(k.y), Math.round(k.z), Math.round(k.a * 100)); recAt += STEP } }
@@ -90,11 +91,11 @@ export const Race = ({ info, you, line, hue, t, backs = 0, lost, trial, ghost, o
     {driving && state === 'on' ? <>
       <div className={'steer' + (prefs.steer === 'btns' ? ' off' : '')} ref={pad} aria-hidden="true"><i /></div>
       {prefs.steer === 'btns' ? <div className="arrows">{hold('l', 'chleft', t('rLeftB'))}{hold('r', 'chright', t('rRightB'))}</div> : null}
-      <div className="brakes">{hold('brake', 'brake', t('rBrake'))}</div>
-      <div className="pedals">
+      <div className={'pedals' + (prefs.gas ? '' : ' four')}>
+        {hold('brake', 'brake', t('rBrake'), 'brakeb')}
         {trial ? null : <button className={'item' + (using ? ' on' : hud!.item && !hud!.roll ? ' full' : '')} data-item={item} data-roll={hud!.roll || undefined} aria-label={item ? t(`ri_${item}` as Key) : t('rNoItem')} title={item ? t(`ri_${item}` as Key) : t('rNoItem')} aria-disabled={!hud!.item || hud!.roll} onPointerDown={e => { e.preventDefault(); e.stopPropagation(); unlock(); w()?.use() }} onClick={e => { if (!e.detail) w()?.use() }}><i ref={left} /><Ico n={hud!.roll ? 'p0' : `r${item}`} />{using ? <em dir="ltr">{Math.ceil(hud!.left)}</em> : null}</button>}
-        {prefs.gas ? null : hold('gas', 'gas', t('rGas'), 'gasb')}
         <span className="dr" data-lv={hud!.level}><svg viewBox="0 0 100 100" ref={ring} aria-hidden="true"><circle cx="50" cy="50" r="46" /><circle className="v" cx="50" cy="50" r="46" style={{ strokeDasharray: RING }} /></svg>{hold('drift', 'drift', t('rDrift'))}</span>
+        {prefs.gas ? null : hold('gas', 'gas', t('rGas'), 'gasb')}
       </div>
       <i className="speedo" ref={speed} aria-hidden="true" />
     </> : null}

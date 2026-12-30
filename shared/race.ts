@@ -3,9 +3,9 @@ import { GRIP, trackOf, type Track, type TrackId } from './track'
 /** The race itself: one kart model and one referee, the same code on the server, in the browser (which runs ahead of the line with it) and in the tests. It always moves in steps of 1/60 s, whatever the screen does. */
 export const TICK = 1 / 60
 export const KART = {
-  top: 1500, acc: 1.25, brake: 2300, back: 420, coast: 0.45, r: 62, /** gravity on slopes and in the air */ g: 2300, hill: 900,
-  yaw: 2.5, fast: 0.95, grip: 8.5, slip: 3.1, /** a drift needs this much speed */ slideFrom: 620, driftYaw: 1.62, driftSteer: 0.92, /** seconds of a real slide for each colour */ charge: [0.75, 1.6, 2.6] as const, push: [0.55, 1.0, 1.55] as const, boost: 1.27, kick: 5.5,
-  wall: 0.34, spin: 0.95, guard: 1.7, count: 4.4, patience: 9, away: 20, /** after the first one is home the others have this long */ tail: 30, limit: 330, draft: 0.05
+  top: 1500, acc: 1.25, brake: 2300, back: 520, coast: 0.45, r: 62, /** gravity on slopes and in the air */ g: 2300, hill: 900,
+  yaw: 2.35, fast: 0.72, /** turning on the spot, with a pedal down: enough to get the nose off a wall */ spot: 0.34, /** a hard turn costs this much of the top speed, so that a bend can be taken without the brake */ scrub: 0.05, /** the brake helps him round */ trail: 0.16, grip: 9, slip: 3.1, /** a drift needs this much speed */ slideFrom: 620, driftYaw: 1.55, driftSteer: 1.12, /** seconds of a real slide for each colour */ charge: [0.75, 1.6, 2.6] as const, push: [0.55, 1.0, 1.55] as const, boost: 1.27, kick: 5.5,
+  /** leaning on a wall slows by this much a second; running into one costs this much at the most, but never all of it */ rub: 0.55, wall: 0.42, keep: 0.34, spin: 0.95, guard: 1.7, count: 4.4, patience: 9, away: 20, /** after the first one is home the others have this long */ tail: 30, limit: 330, draft: 0.05
 }
 /** What a box can hold: a push, a shell, a big snowball, a way of not being seen. */
 export const ITEMS = ['', 'rush', 'shell', 'ball', 'hide'] as const
@@ -32,6 +32,7 @@ export type RacePhase = 'count' | 'run' | 'done'
 export type RaceInfo = { id: string; phase: RacePhase; looks: (Look & { ride: number })[]; track: TrackId; laps: number; result: Rank[] | null }
 export const RIDES = 4
 const PI = Math.PI, wrap = (a: number) => { let q = a % (2 * PI); if (q > PI) q -= 2 * PI; if (q < -PI) q += 2 * PI; return q }, clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v), less = (v: number, d: number) => (v > d ? v - d : 0), r1 = (v: number) => Math.round(v * 10) / 10, r3 = (v: number) => Math.round(v * 1000) / 1000
+const cos2 = (a: number, tx: number, ty: number) => Math.cos(a) * tx + Math.sin(a) * ty
 export const cleanInput = (s: unknown, b: unknown, u: unknown, h: unknown): Input | null => (typeof s === 'number' && Number.isFinite(s) && Number.isInteger(b) && Number.isInteger(u) && Number.isInteger(h) ? { s: clamp(Math.round(s * 100) / 100, -1, 1), b: (b as number) & 7, u: u as number, h: h as number } : null)
 
 /** Moves one kart one step. Everything a player feels is in here; it knows nothing about laps, prizes or other people. */
@@ -39,11 +40,11 @@ export const drive = (T: Track, k: Kart, inp: Input, t: number, ev?: (e: RaceEve
   const dt = TICK, K = KART, r = T.ribs[k.k], i = k.i, g = GRIP[r.ground[i]], ground = k.air <= 0, cx = Math.cos(k.a), cy = Math.sin(k.a)
   k.boost = less(k.boost, dt); k.guard = less(k.guard, dt); k.back = less(k.back, dt); if (k.act) { k.left = less(k.left, dt); if (!k.left) k.act = 0 }
   if (k.back > 0) { k.vx = k.vy = k.vz = 0; return }
-  let fwd = k.vx * cx + k.vy * cy, side = -k.vx * cy + k.vy * cx; const gas = (inp.b & B.gas) > 0, brake = (inp.b & B.brake) > 0, s = k.spin > 0 ? 0 : inp.s, deepK = Math.abs(k.l) > r.w[i] ? GRIP.deep : g, rush = k.act === 1 || k.boost > 0, top = K.top * (rush ? Math.max(deepK.top, 0.96) : deepK.top) * (rush ? K.boost : 1) * (1 + K.draft * k.draft)
+  let fwd = k.vx * cx + k.vy * cy, side = -k.vx * cy + k.vy * cx; const gas = (inp.b & B.gas) > 0, brake = (inp.b & B.brake) > 0, s = k.spin > 0 ? 0 : inp.s, deepK = Math.abs(k.l) > r.w[i] ? GRIP.deep : g, rush = k.act === 1 || k.boost > 0, top = K.top * (rush ? Math.max(deepK.top, 0.96) : deepK.top) * (rush ? K.boost : 1) * (1 + K.draft * k.draft) * (k.dir ? 1 : 1 - K.scrub * s ** 4 * Math.min(1, Math.hypot(k.vx, k.vy) / K.top))
   if (k.spin > 0) { k.spin = less(k.spin, dt); const q = Math.exp(-dt * 2.2); fwd *= q; side *= q; k.dir = 0; k.charge = 0 }
   else if (ground) {
     if (rush) fwd += (top - fwd) * Math.min(1, K.kick * dt)
-    else if (brake) fwd = fwd > 0 ? Math.max(0, fwd - K.brake * dt) : Math.max(-K.back, fwd - 700 * dt)
+    else if (brake) fwd = fwd > 0 ? Math.max(0, fwd - K.brake * dt) : Math.max(-K.back, fwd - 1000 * dt)
     else if (gas) fwd += fwd < top ? K.acc * (top * 1.04 - fwd) * dt + 140 * dt * (fwd < 500 ? 1.8 : 1) : (top - fwd) * 1.8 * dt
     else fwd -= fwd * K.coast * dt
     fwd -= r.slope[i] * (cx * r.tx[i] + cy * r.ty[i]) * K.hill * dt
@@ -55,7 +56,7 @@ export const drive = (T: Track, k: Kart, inp: Input, t: number, ev?: (e: RaceEve
     if (!k.dir) { if (on && Math.abs(s) > 0.25 && fwd > K.slideFrom && deepK !== GRIP.deep) { k.dir = s > 0 ? 1 : -1; k.charge = 0 } }
     else if (!on || fwd < K.slideFrom * 0.7) { const n = k.charge >= K.charge[2] ? 3 : k.charge >= K.charge[1] ? 2 : k.charge >= K.charge[0] ? 1 : 0; if (n && !on) { k.boost = Math.max(k.boost, K.push[n - 1]); ev?.({ e: 'turbo', id: k.id, n }) } k.dir = 0; k.charge = 0 }
     if (k.dir) { k.a += k.dir * (K.driftYaw + K.driftSteer * s * k.dir) * g.yaw * Math.min(1, sp / 900) * dt; if (Math.abs(side) > 110) k.charge = Math.min(3.2, k.charge + dt * (0.8 + 0.45 * s * k.dir)) }
-    else k.a += s * (K.yaw - K.fast * Math.min(1.2, f)) * g.yaw * Math.min(1, sp / 330) * (fwd < 0 ? -1 : 1) * dt * (rush ? 1.12 : 1)
+    else k.a += s * (K.yaw - K.fast * Math.min(1.27, f)) * g.yaw * Math.max(gas || brake ? K.spot : 0, Math.min(1, sp / 330)) * (fwd < -40 ? -1 : 1) * dt * (rush ? 1.1 : 1) * (brake && fwd > 300 ? 1 + K.trail : 1)
   } else if (!ground) k.a += s * 0.9 * dt
   k.a = wrap(k.a)
   if (ground) side *= Math.exp(-dt * (k.dir ? K.slip : K.grip) * (k.dir ? 0.5 + 0.5 * g.grip : g.grip))
@@ -71,7 +72,13 @@ export const drive = (T: Track, k: Kart, inp: Input, t: number, ev?: (e: RaceEve
   /* off an open edge and past its end: that is a fall, not a wall */ const off = !ground && Math.abs(q.l) > lim + 150
   if (Math.abs(q.l) > lim && !off && !(free && k.z > T.high(k.k, q.s, 0) - 1e5)) {
     const sg = q.l > 0 ? 1 : -1, ex = -R.ty[q.i] * sg, ey = R.tx[q.i] * sg, d = Math.abs(q.l) - lim; k.x -= ex * d; k.y -= ey * d; k.l = sg * lim; const n = k.vx * ex + k.vy * ey
-    if (n > 0) { const sp0 = Math.hypot(k.vx, k.vy) || 1, hit = n / sp0; k.vx -= ex * n * 1.25; k.vy -= ey * n * 1.25; const m = 1 - K.wall * hit; k.vx *= m; k.vy *= m; const fwdTo = k.vx * R.tx[q.i] + k.vy * R.ty[q.i] >= 0 ? 1 : -1, want = Math.atan2(R.ty[q.i] * fwdTo, R.tx[q.i] * fwdTo); if (Math.cos(k.a - want) > 0) k.a = wrap(k.a + wrap(want - k.a) * Math.min(1, dt * 7)); if (n > 260) { ev?.({ e: 'bump', id: k.id, v: Math.round(n) }); if (hit > 0.3) { k.dir = 0; k.charge = 0 } } }
+    if (n > 0) {
+      const sp0 = Math.hypot(k.vx, k.vy) || 1, hit = n / sp0, tx = R.tx[q.i], ty = R.ty[q.i], along = k.vx * tx + k.vy * ty, nose = cos2(k.a, tx, ty)
+      /* which way he slides on: the way he was going; straight into it, the way his nose leans; and if it leans nowhere, onwards */ const way = Math.abs(along) > 0.3 * sp0 ? Math.sign(along) : nose < -0.2 ? -1 : 1
+      const v = Math.max(Math.abs(along) * (1 - K.wall * hit * hit), n > 200 ? sp0 * K.keep : 0) * (1 - K.rub * dt * (0.4 + hit)); k.vx = tx * v * way - ex * n * 0.14; k.vy = ty * v * way - ey * n * 0.14
+      /* and the nose comes round with him */ const want = Math.atan2(ty * way, tx * way), d2 = wrap(want - k.a); if (fwd > -40) k.a = wrap(k.a + d2 * Math.min(1, dt * (Math.abs(d2) > 0.6 ? 13 : 8)))
+      if (n > 260) { ev?.({ e: 'bump', id: k.id, v: Math.round(n) }); if (hit > 0.3) { k.dir = 0; k.charge = 0 } }
+    }
   }
   // posts stand, softer things give way (the referee says when), movers push
   for (const p of T.posts) if (p.rib === k.k) hold(k, p.x, p.y, p.r, 0.3, ev)
@@ -81,7 +88,14 @@ export const drive = (T: Track, k: Kart, inp: Input, t: number, ev?: (e: RaceEve
   if (ground) { const rise = (h - k.z) / dt, fall = k.z + k.vz * dt - 0.5 * K.g * dt * dt; if (fall > h + 3) { k.air = dt; k.z = fall; k.vz -= K.g * dt } else { k.vz = clamp(rise, -1500, 1150); k.z = h; if (rise > 1500) { /* the back of a ramp is a wall */ k.vx *= 0.9; k.vy *= 0.9 } } }
   else { k.air += dt; k.vz -= K.g * dt; k.z += k.vz * dt; if (k.z <= h) { const v = -k.vz; k.z = h; k.vz = 0; if (k.air > 0.22) ev?.({ e: 'land', id: k.id, v: Math.round(v) }); k.air = 0 } }
 }
-const hold = (k: Kart, x: number, y: number, r: number, e: number, ev?: (e: RaceEvent) => void) => { const dx = k.x - x, dy = k.y - y, m = r + KART.r * 0.8, d = Math.hypot(dx, dy); if (d >= m || d === 0) return; const nx = dx / d, ny = dy / d, n = k.vx * nx + k.vy * ny; k.x = x + nx * m; k.y = y + ny * m; if (n < 0) { k.vx -= nx * n * (1 + e); k.vy -= ny * n * (1 + e); k.vx *= 0.82; k.vy *= 0.82; if (n < -260) { ev?.({ e: 'bump', id: k.id, v: Math.round(-n) }); k.dir = 0; k.charge = 0 } } }
+/** Something round in the way. It takes some speed, and it turns him past itself: nobody is left standing with his nose against it. */
+const hold = (k: Kart, x: number, y: number, r: number, e: number, ev?: (e: RaceEvent) => void) => {
+  const dx = k.x - x, dy = k.y - y, m = r + KART.r * 0.8, d = Math.hypot(dx, dy); if (d >= m || d === 0) return
+  const nx = dx / d, ny = dy / d, n = k.vx * nx + k.vy * ny; k.x = x + nx * m; k.y = y + ny * m; if (n >= 0) return
+  const sp = Math.hypot(k.vx, k.vy), t = -k.vx * ny + k.vy * nx, way = Math.abs(t) > 0.06 * sp ? Math.sign(t) : -Math.sin(k.a - Math.atan2(-ny, -nx)) <= 0 ? 1 : -1, hit = -n / (sp || 1), v = Math.max(Math.abs(t) * (1 - 0.18 * hit), -n > 200 ? sp * KART.keep : 0)
+  k.vx = -ny * way * v + nx * -n * e * 0.5; k.vy = nx * way * v + ny * -n * e * 0.5; const want = Math.atan2(nx * way, -ny * way), q = wrap(want - k.a); if (Math.abs(q) < 1.9) k.a = wrap(k.a + q * Math.min(1, 0.12 + 0.3 * hit))
+  if (n < -260) { ev?.({ e: 'bump', id: k.id, v: Math.round(-n) }); k.dir = 0; k.charge = 0 }
+}
 
 type KS = (number | string)[]
 /** A picture of the race. Arrays keep it small; the order of a kart's numbers is in pack and unpack only. */
@@ -118,7 +132,7 @@ export class Race {
       if (k.roll > 0) { k.roll = less(k.roll, TICK); if (!k.roll && !this.copy) { k.item = this.draw(k); this.say({ e: 'got', id: k.id, k: k.item }) } }
       drive(T, k, k.inp, this.t, this.say); if (k.air <= 0) k.stand = k.k ? T.join[k.k].from - 50 : k.s; this.along(k)
       // on the road again after a fall, or when nothing moves
-      if (!this.copy) { if (k.z < T.ribs[k.k].h[k.i] - 420) { this.say({ e: 'fall', id: k.id }); this.rescue(k) } else if (!k.back && k.spin <= 0 && Math.hypot(k.vx, k.vy) < 70 && k.inp.b & B.gas) { k.stuck += TICK; if (k.stuck > 2.4) this.rescue(k) } else k.stuck = 0 }
+      if (!this.copy) { if (k.z < T.ribs[k.k].h[k.i] - 420) { this.say({ e: 'fall', id: k.id }); this.rescue(k) } else if (!k.back && k.spin <= 0 && Math.hypot(k.vx, k.vy) < 70 && k.inp.b & B.gas) { k.stuck += TICK; if (k.stuck > 1.6) this.rescue(k) } else k.stuck = 0 }
       for (const p of T.pads) if (k.air <= 0 && Math.abs(k.x - p.x) < 260 && Math.abs(k.y - p.y) < 260 && Math.abs(k.z - p.h) < 90) { const dx = k.x - p.x, dy = k.y - p.y; if (Math.abs(dx * p.tx + dy * p.ty) < 125 && Math.abs(-dx * p.ty + dy * p.tx) < p.w) { if (k.boost < 0.75 && k.vx * p.tx + k.vy * p.ty > 0) this.say({ e: 'turbo', id: k.id, n: 0 }); k.boost = Math.max(k.boost, 0.85) } }
       if (!this.copy && !k.done) this.touch(k)
     }
@@ -182,7 +196,7 @@ export class Race {
   /** Karts lean on each other, and one close behind another is pulled along. */
   private crowd() {
     const l = this.f.filter(k => !k.out && k.back <= 0)
-    for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) { const a = l[i], b = l[j]; if (a.act === 4 || b.act === 4) continue; const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), m = KART.r * 2; if (d >= m || Math.abs(a.z - b.z) > 90) continue; const nx = d ? dx / d : 1, ny = d ? dy / d : 0, p = (m - d) * 0.5; a.x -= nx * p; a.y -= ny * p; b.x += nx * p; b.y += ny * p; const v = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny; if (v > 0) { const w = v * 0.72, sa = a.act === 2 ? 0.35 : 1, sb = b.act === 2 ? 0.35 : 1; a.vx -= nx * w * sa; a.vy -= ny * w * sa; b.vx += nx * w * sb; b.vy += ny * w * sb; if (v > 180) { this.say({ e: 'bump', id: a.id, v: Math.round(v) }); this.say({ e: 'bump', id: b.id, v: Math.round(v) }) } } }
+    for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) { const a = l[i], b = l[j]; if (a.act === 4 || b.act === 4) continue; const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), m = KART.r * 2; if (d >= m || Math.abs(a.z - b.z) > 90) continue; const nx = d ? dx / d : 1, ny = d ? dy / d : 0, p = (m - d) * 0.5; a.x -= nx * p; a.y -= ny * p; b.x += nx * p; b.y += ny * p; const v = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny; if (v > 0) { const w = v * 0.62, sa = a.act === 2 ? 0.35 : 1, sb = b.act === 2 ? 0.35 : 1; a.vx -= nx * w * sa; a.vy -= ny * w * sa; b.vx += nx * w * sb; b.vy += ny * w * sb; if (v > 180) { this.say({ e: 'bump', id: a.id, v: Math.round(v) }); this.say({ e: 'bump', id: b.id, v: Math.round(v) }) } } }
     for (const k of l) { let on = false; const c = Math.cos(k.a), s = Math.sin(k.a); if (Math.hypot(k.vx, k.vy) > 900) for (const q of l) if (q !== k && q.act !== 4) { const dx = q.x - k.x, dy = q.y - k.y, f = dx * c + dy * s; if (f > 120 && f < 620 && Math.abs(-dx * s + dy * c) < 80 && Math.abs(q.z - k.z) < 90) { on = true; break } } k.draft = clamp(k.draft + (on ? TICK * 1.3 : -TICK * 2.2), 0, 1) }
   }
   // ---------- on the line ----------
@@ -201,19 +215,21 @@ export class Race {
 }
 
 /** Keeps the referee and the players' wishes in step. Every screen numbers its steps; each is used once, in order, one for each step of the referee. A line that hesitates gets its last wish repeated, a page that sends more than there is time for is cut back: nobody drives faster by sending more. */
+const MAX_STEPS = 10
 export class Heat {
   private q = new Map<string, { l: [number, Input][]; idle: number; on: boolean }>(); private acc = 0
   constructor(readonly R: Race) { R.info.looks.forEach(l => { if (!l.bot) this.q.set(l.id, { l: [], idle: 0, on: false }) }) }
   /** `c` numbers the last of these wishes; the ones before it count down from there. */
   push(id: string, c: unknown, list: unknown) {
     const q = this.q.get(id), k = this.R.get(id); if (!q || !k || !Number.isInteger(c) || (c as number) < 1 || (c as number) > 1e8 || !Array.isArray(list) || list.length > 12) return; q.idle = 0; q.on = true
-    list.forEach((v, i) => { const n = (c as number) - list.length + 1 + i, last = q.l.length ? q.l[q.l.length - 1][0] : k.ack; if (!Array.isArray(v) || n <= last) return; const w = cleanInput(v[0], v[1], v[2], v[3]); if (w) q.l.push([n, w]) }); if (q.l.length > 18) q.l.splice(0, q.l.length - 6)
+    list.forEach((v, i) => { const n = (c as number) - list.length + 1 + i, last = q.l.length ? q.l[q.l.length - 1][0] : k.ack; if (!Array.isArray(v) || n <= last) return; const w = cleanInput(v[0], v[1], v[2], v[3]); if (w) q.l.push([n, w]) }); /* three quarters of a second in hand is more than any line needs; what is older than that is dropped */ if (q.l.length > 45) q.l.splice(0, q.l.length - 45)
   }
   waiting(id: string) { return this.q.get(id)?.l.length ?? 0 }
   back(id: string) { const q = this.q.get(id); if (q) { q.l = []; q.on = false; q.idle = 0 } }
   run(dt: number) {
-    this.acc = Math.min(0.3, this.acc + dt)
-    while (this.acc >= TICK) {
+    // a machine that was held up makes good the time it lost, a few steps at a go: the players' pages went on meanwhile, and would all be put back otherwise
+    this.acc = Math.min(1, this.acc + dt); let n = 0
+    while (this.acc >= TICK && n++ < MAX_STEPS) {
       this.acc -= TICK; const m = new Map<string, Input>()
       for (const [id, q] of this.q) { const k = this.R.get(id)!; q.idle += TICK; if (q.l.length) { const [n, w] = q.l.shift()!; k.ack = n; m.set(id, w) } else if (q.on) { k.ack++; if (q.idle > 0.7) m.set(id, { s: 0, b: 0, u: k.used, h: k.helped }) } }
       this.R.tick(m); if (this.R.phase === 'done') return

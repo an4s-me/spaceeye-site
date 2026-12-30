@@ -1,0 +1,3 @@
+// How src/race/wheel.ts at faa36c8 turned a thumb or a key into steering, and the right half of the glass into a slide.
+import { B, TICK, type Input, type Kart, type Race } from '@shared/race'
+export const hand = () => { let s = 0; return (_: Race, __: Kart, i: { key: number | null; thumb: number; right: boolean }): Input => { let q: number; if (i.key !== null) { const k = TICK * (i.key === 0 || i.key * s < 0 ? 11 : 6.5); s += Math.max(-k, Math.min(k, i.key - s)); q = s } else q = Math.sign(i.thumb) * Math.min(1, Math.max(0, Math.abs(i.thumb) - 0.05) / 0.95) ** 1.12; return { s: Math.round(q * 100) / 100, b: B.gas | (i.right ? B.drift : 0), u: 0, h: 0 } } }

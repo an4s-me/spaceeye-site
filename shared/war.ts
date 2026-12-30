@@ -7,7 +7,7 @@ import { HUB, type At, type Land } from './land'
 import { landOf, type MapId } from './maps'
 
 /** Goes up whenever a map or the rules change. A page and a server that do not agree on it never share a round: one would draw walls where the other has streets. */
-export const TOWN = 4
+export const TOWN = 5
 export const RULES = {
   energy: 100, snow: 10, ice: 25, cooldown: 0.55, round: 120, countdown: 5.4, patience: 9,
   speed: 330, body: 44, ball: 15, snowV: 700, iceV: 860, reach: 560,

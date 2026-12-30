@@ -5,7 +5,7 @@ import type { Quality } from '../war/quality'
 import type { Drive } from './prefs'
 type T = (k: Key) => string
 export const RaceOptions = ({ p, set, quality, setQuality, loud, setLoud, t, onClose }: { p: Drive; set: (q: Partial<Drive>) => void; quality: Quality; setQuality: (q: Quality) => void; loud: number; setLoud: (v: number) => void; t: T; onClose: () => void }) => <Panel title={t('opts')} onClose={onClose} t={t}>
-  <h3>{t('grpDrive')}</h3><Tick id="gas" label={t('optGas')} now={p.gas} on={gas => set({ gas })} />
+  <h3>{t('grpDrive')}</h3><Pick label={t('optAid')} now={p.aid ? 'on' : 'off'} of={[['on', t('aidOn')], ['off', t('aidOff')]]} on={v => set({ aid: v === 'on' })} note={t(p.aid ? 'aidOnB' : 'aidOffB')} /><Tick id="gas" label={t('optGas')} now={p.gas} on={gas => set({ gas })} />
   <div className="touchy"><Pick label={t('optSteer')} now={p.steer} of={[['pad', t('stePad')], ['btns', t('steBtn')]]} on={steer => set({ steer })} /><Pick label={t('optHandR')} now={p.hand} of={[['right', t('haR')], ['left', t('haL')]]} on={hand => set({ hand })} /><Pick label={t('optSize')} now={p.size} of={[['s', t('szS')], ['m', t('szM')], ['l', t('szL')]]} on={size => set({ size })} /></div>
   <Slide id="sens" label={t('optSensR')} now={p.sens} min={0.6} max={1.6} on={sens => set({ sens })} />{'vibrate' in navigator ? <div className="touchy"><Tick id="buzz" label={t('optBuzz')} now={p.buzz} on={buzz => set({ buzz })} /></div> : null}
   <h3>{t('grpLook')}</h3><Slide id="loud" label={t('optLoud')} now={loud} min={0} max={1} on={setLoud} />

@@ -1,0 +1,4 @@
+// node tests/lab/kart-lab.mjs <tree with shared/> <old|new|pro> [out.json]
+import { execFileSync } from 'node:child_process'; import { writeFileSync } from 'node:fs'; import { resolve } from 'node:path'
+const tree = resolve(process.argv[2] ?? '.'), tmp = `/tmp/kart-lab-${process.pid}.mjs`; execFileSync('node_modules/.bin/esbuild', ['tests/lab/kart-lab.ts', '--bundle', '--platform=node', '--format=esm', '--log-level=warning', `--alias:@shared=${tree}/shared`, `--alias:@hand=${resolve(`tests/lab/hand-${process.argv[3] ?? 'new'}.ts`)}`, `--outfile=${tmp}`], { stdio: ['ignore', 'ignore', 'inherit'] })
+const j = JSON.parse(execFileSync('node', [tmp], { maxBuffer: 1e8 }).toString()); if (process.argv[4]) writeFileSync(process.argv[4], JSON.stringify(j, null, 1)); for (const [k, v] of Object.entries(j)) { console.log('\n## ' + k); if (Array.isArray(v) && !Array.isArray(v[0])) console.table(v); else console.log(JSON.stringify(v)) }

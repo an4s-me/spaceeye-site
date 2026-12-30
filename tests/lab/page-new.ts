@@ -1,0 +1,3 @@
+import { Ahead } from '@shared/ahead'
+import type { Input, RaceInfo, RaceSnap } from '@shared/race'
+export class Page { a: Ahead; srvCap = 1; constructor(info: { id: string; looks: RaceInfo['looks']; track: RaceInfo['track'] }, private you: string, send: (c: number, l: [number, number, number, number][]) => void) { this.a = new Ahead(info, you, send) } get sim() { return this.a.sim } get raw() { return this.a.off } get replay() { return this.a.replay } me() { return this.a.me() } running() { return this.a.sim.phase === 'run' } snap(q: RaceSnap, w?: number) { this.a.snap(q, w) } frame(ms: number, i: Input) { this.a.run(ms, i); this.a.melt(Math.min(0.1, ms / 1000)); return this.a.at(this.you) } rejoin?: () => void }
