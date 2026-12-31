@@ -11082,7 +11082,8 @@ ${x}
   // src/ui/app.js
   if (self.VBS_RASTER) setRasterURL((id) => self.VBS_RASTER[id] || `raster/${id}.webp`);
   else setThumbURL((id) => `raster/t/${id}.webp`);
-  var BUILD = false ? "dev" : "986b6ee";
+  var VERSION2 = false ? "dev" : "0.5.1";
+  var BUILD = false ? "dev" : "e70d190";
   var styleThumb = (id) => {
     const k2 = V.g === "m" ? id + "-m" : id;
     return self.VBS_THUMBS ? self.VBS_THUMBS[k2] || self.VBS_THUMBS[id] : `styles/${k2}.webp`;
@@ -12203,7 +12204,7 @@ ${x}
       setVoice(g2);
       if (!S13.picked) S13.areas = null;
       home();
-    } }, n)))) : "", h("p", {}, t("بدون حساب. لوحاتك وصورك تبقى على هذا الجهاز، وتنحذف إذا مسحتي بيانات المتصفح. نزّلي نسخة من المشروع للاحتياط.", "No account. Your boards and photos stay on this device and are lost if you clear browser data. Download a project copy as a backup.")), h("p", {}, t(`رسوم وبطاقات من إنتاج SPACE EYE. الصور مولّدة بالذكاء الاصطناعي، والأشخاص بيها خياليين. نسخة 0.4.5، بناء ${BUILD}.`, `Drawings and cards by SPACE EYE. Pictures are AI-generated and the people in them are fictional. Version 0.4.5, build ${BUILD}.`)), h("div", { class: "own", "data-act": "own" }, spaceEye(), h("b", {}, t("⁦© 2026 SPACE EYE⁩. جميع الحقوق محفوظة.", "© 2026 SPACE EYE. All rights reserved.")), h("span", {}, t("إنتاج: المهندس أنس محمود", "By Anas Mahmood"))), h("div", { class: "row lg2" }, h("button", { type: "button", class: "lnk", "data-act": "credits", onclick: credits }, t("مصادر الصور والحقوق", "Picture sources and rights")), h("button", { type: "button", class: "lnk", "data-act": "privacy", onclick: privacy }, t("الخصوصية", "Privacy")))))));
+    } }, n)))) : "", h("p", {}, t("بدون حساب. لوحاتك وصورك تبقى على هذا الجهاز، وتنحذف إذا مسحتي بيانات المتصفح. نزّلي نسخة من المشروع للاحتياط.", "No account. Your boards and photos stay on this device and are lost if you clear browser data. Download a project copy as a backup.")), h("p", {}, t(`رسوم وبطاقات من إنتاج SPACE EYE. الصور مولّدة بالذكاء الاصطناعي، والأشخاص بيها خياليين. نسخة ${VERSION2}، بناء ${BUILD}.`, `Drawings and cards by SPACE EYE. Pictures are AI-generated and the people in them are fictional. Version ${VERSION2}, build ${BUILD}.`)), h("div", { class: "own", "data-act": "own" }, spaceEye(), h("b", {}, t("⁦© 2026 SPACE EYE⁩. جميع الحقوق محفوظة.", "© 2026 SPACE EYE. All rights reserved.")), h("span", {}, t("إنتاج: المهندس أنس محمود", "By Anas Mahmood"))), h("div", { class: "row lg2" }, h("button", { type: "button", class: "lnk", "data-act": "credits", onclick: credits }, t("مصادر الصور والحقوق", "Picture sources and rights")), h("button", { type: "button", class: "lnk", "data-act": "privacy", onclick: privacy }, t("الخصوصية", "Privacy")))))));
     const projs = async () => {
       const L22 = (await all("projects")).sort((a, b2) => b2.updated - a.updated);
       plist.replaceChildren(...L22.length ? L22.map((p2) => h("div", { class: "proj" }, h("button", { type: "button", class: "pj", "data-project": p2.id, onclick: async () => {
