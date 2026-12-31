@@ -7,10 +7,10 @@
 
   // src/core/voice.js
   var V = { g: "f" };
-  var W = Object.fromEntries(`أضيفي أضيف|ابدي ابدأ|إنتِ إنت|اختاري اختار|ارجعي ارجع|ارسمي ارسم|ارفعي ارفع|استعملي استعمل|اسحبي اسحب|اضغطي اضغط|اطبعي اطبع|اطبعيه اطبعه|افتحي افتح|افحصي افحص|اكتبي اكتب|اكتبيها اكتبها|المسي المس|المسيها المسها|انشري انشر|بدّلي بدّل|بدّليها بدّلها|تجمعين تجمع|تحذفين تحذف|تحذفينها تحذفها|تختارين تختار|تراجعي تراجع|تريدين تريد|تريدينها تريدها|تستعملينها تستعملها|تسحبين تسحب|تسوين تسوي|تضيفين تضيف|تطبعين تطبع|تطلعين تطلع|تعدلينها تعدلها|تعدّلينه تعدّله|تقصدين تقصد|تكتبيها تكتبها|تكدرين تكدر|تلصقين تلصق|تلكينها تلكاها|توصلين توصل|جرّبي جرّب|حطي حط|حطيها حطها|حوّليها حوّلها|خلّي خلّ|دوّري دوّر|رتّبي رتّب|رجّعيها رجّعها|زيدي زيد|سدي سد|شاركي شارك|شوفي شوف|شيلي شيل|صدّري صدّر|صغّري صغّر|صلّحي صلّح|طلبتِ طلبت|قسّميه قسّمه|قصي قص|قصّريه قصّره|قلّلي قلّل|قيسي قيس|كبّري كبّر|كمّلي كمّل|مسحتي مسحت|نزّلي نزّل|نشرتي نشرت|احذفي احذف|الصقي الصق|عدّليها عدّلها|فنانتك فنانك|غيّري غيّر|صلّحيها صلّحها|اطلبي اطلب|حدديها حددها|حددي حدد|صفّري صفّر|تفتحين تفتح|تشاركين تشارك|تختارينه تختاره|تدوسين تدوس|تسدين تسد|ترسلين ترسل|أنتِ أنت|خلّيه خلّه|صلّحيه صلّحه|الصقيه الصقه|انسخيه انسخه|تأكدي تأكد|أرفقيه أرفقه|أرفقي أرفق|نزّليه نزّله|أرسلي أرسل|راسلي راسل`.split("|").map((p2) => p2.split(" ")));
-  var LABEL = { "حفلة مغنيتي": "حفلة أحلامي", صديقاتي: "أصدقائي", "صديقات وذكريات": "أصدقاء وذكريات", "يوم البنات": "يوم الشباب" };
-  var OWN = { "صاحبة المشروع": "صاحب المشروع", "عروس 2027": "عريس 2027", "صديقات العمر": "أصدقاء العمر", "مهندسة قريباً": "مهندس قريباً", "أنام مرتاحة": "أنام مرتاح", "ممتنّة على كل شي": "ممتنّ على كل شي", "bride to be": "groom to be", "حفلة بنات": "حفلة شباب", "ويه البنات": "ويه الشباب", "يوم البنات": "يوم الشباب", "ارتاحي، سويتي اللي تگدرين عليه": "ارتاح، سويت اللي تگدر عليه", "فخورة بيك، وصلتي أبعد، كمّلي": "فخور بيك، وصلت أبعد، كمّل", "أول سيارة، وين نروح؟، أغاني الطريق، مفتاحي بجنطتي": "أول سيارة، وين نروح؟، أغاني الطريق، مفتاحي بجيبي", "الفستان، القاعة، المصورة، المسكة، الدعوات، شهر العسل": "البدلة، القاعة، المصور، المحابس، الدعوات، شهر العسل", "اسم المشروع، أول منتج، صور المنتجات، صفحة البيع، أول زبونة": "اسم المشروع، أول منتج، صور المنتجات، صفحة البيع، أول زبون", "قطع أقل، ألوان أهدأ، جنطة حلمي، كعب واحد مريح": "قطع أقل، ألوان أهدأ، ساعة حلمي، حذاء واحد مريح" };
-  var word = (w) => W[w] || (w[0] === "و" && W[w.slice(1)] ? "و" + W[w.slice(1)] : w);
+  var W = Object.fromEntries(`أضيفي أضيف|ابدي ابدأ|إنتِ إنت|اختاري اختار|ارجعي ارجع|ارسمي ارسم|ارفعي ارفع|استعملي استعمل|اسحبي اسحب|اضغطي اضغط|اطبعي اطبع|اطبعيه اطبعه|افتحي افتح|افحصي افحص|اكتبي اكتب|اكتبيها اكتبها|المسي المس|المسيها المسها|انشري انشر|بدّلي بدّل|بدّليها بدّلها|تجمعين تجمع|تحذفين تحذف|تحذفينها تحذفها|تختارين تختار|تراجعي تراجع|تريدين تريد|تريدينها تريدها|تستعملينها تستعملها|تسحبين تسحب|تسوين تسوي|تضيفين تضيف|تطبعين تطبع|تطلعين تطلع|تعدلينها تعدلها|تعدّلينه تعدّله|تقصدين تقصد|تكتبيها تكتبها|تكدرين تكدر|تلصقين تلصق|تلكينها تلكاها|توصلين توصل|جرّبي جرّب|حطي حط|حطيها حطها|حوّليها حوّلها|خلّي خلّ|دوّري دوّر|رتّبي رتّب|رجّعيها رجّعها|زيدي زيد|سدي سد|شاركي شارك|شوفي شوف|شيلي شيل|صدّري صدّر|صغّري صغّر|صلّحي صلّح|طلبتِ طلبت|قسّميه قسّمه|قصي قص|قصّريه قصّره|قلّلي قلّل|قيسي قيس|كبّري كبّر|كمّلي كمّل|مسحتي مسحت|نزّلي نزّل|نشرتي نشرت|احذفي احذف|الصقي الصق|عدّليها عدّلها|فنانتك فنانك|غيّري غيّر|صلّحيها صلّحها|اطلبي اطلب|حدديها حددها|حددي حدد|صفّري صفّر|تفتحين تفتح|تشاركين تشارك|تختارينه تختاره|تدوسين تدوس|تسدين تسد|ترسلين ترسل|أنتِ أنت|خلّيه خلّه|صلّحيه صلّحه|الصقيه الصقه|انسخيه انسخه|تأكدي تأكد|أرفقيه أرفقه|أرفقي أرفق|نزّليه نزّله|أرسلي أرسل|راسلي راسل|خطّي خطّ|نعّمي نعّم|حوّلي حوّل|حوّليه حوّله|تلمسين تلمس|تشوفين تشوف|سوّي سوّ|دوسي دوس|ضغطتي ضغطت|ارفعيها ارفعها`.split("|").map((p2) => p2.split(" ")));
+  var LABEL = { "حفلة مغنيتي": "حفلة أحلامي", صديقاتي: "أصدقائي", "صديقات وذكريات": "أصدقاء وذكريات", "يوم البنات": "يوم الشباب", "جمال وعناية": "عناية رجالية", "مكياج وعناية": "عطور وعناية" };
+  var OWN = { "طالبة جامعة": "طالب جامعة", "دكتورة المستقبل": "دكتور المستقبل", "طبيبة أسنان قريباً": "طبيب أسنان قريباً", "صيدلانية قريباً": "صيدلاني قريباً", "مهندسة مدني قريباً": "مهندس مدني قريباً", "مهندسة معمارية": "مهندس معماري", "مهندسة حاسبات": "مهندس حاسبات", "مبرمجة": "مبرمج", "مهندسة نفط": "مهندس نفط", "مهندسة ليزر": "مهندس ليزر", "محامية قريباً": "محامي قريباً", "ممرضة وأفتخر": "ممرض وأفتخر", "أول طبيبة بالعائلة": "أول طبيب بالعائلة", "صاحبة المشروع": "صاحب المشروع", "عروس 2027": "عريس 2027", "صديقات العمر": "أصدقاء العمر", "مهندسة قريباً": "مهندس قريباً", "أنام مرتاحة": "أنام مرتاح", "ممتنّة على كل شي": "ممتنّ على كل شي", "bride to be": "groom to be", "حفلة بنات": "حفلة شباب", "ويه البنات": "ويه الشباب", "يوم البنات": "يوم الشباب", "ارتاحي، سويتي اللي تگدرين عليه": "ارتاح، سويت اللي تگدر عليه", "فخورة بيك، وصلتي أبعد، كمّلي": "فخور بيك، وصلت أبعد، كمّل", "أول سيارة، وين نروح؟، أغاني الطريق، مفتاحي بجنطتي": "أول سيارة، وين نروح؟، أغاني الطريق، مفتاحي بجيبي", "الفستان، القاعة، المصورة، المسكة، الدعوات، شهر العسل": "البدلة، القاعة، المصور، المحابس، الدعوات، شهر العسل", "اسم المشروع، أول منتج، صور المنتجات، صفحة البيع، أول زبونة": "اسم المشروع، أول منتج، صور المنتجات، صفحة البيع، أول زبون", "قطع أقل، ألوان أهدأ، جنطة حلمي، كعب واحد مريح": "قطع أقل، ألوان أهدأ، ساعة حلمي، حذاء واحد مريح" };
+  var word = (w2) => W[w2] || (w2[0] === "و" && W[w2.slice(1)] ? "و" + W[w2.slice(1)] : w2);
   var ui = (s) => V.g !== "m" || typeof s !== "string" ? s : LABEL[s] || s.replace(/[\u0621-\u0652\u0670]+/g, word);
   var own = (s) => V.g !== "m" ? s : OWN[s] || s;
 
@@ -32,6 +32,8 @@
     return e;
   };
   var I = {
+    upload: "M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3",
+    next: "M19 12H5M11 6l-6 6 6 6",
     undo: "M8 5L3 10l5 5M3 10h10a6 6 0 0 1 0 12H9",
     redo: "M16 5l5 5-5 5M21 10H11a6 6 0 0 0 0 12h4",
     home: "M4 11l8-7 8 7v9h-5v-6H9v6H4z",
@@ -201,9 +203,9 @@
   };
 
   // src/render/canvas.js
-  var mk = (w, h2) => {
+  var mk = (w2, h2) => {
     const c2 = document.createElement("canvas");
-    c2.width = Math.max(1, Math.round(w));
+    c2.width = Math.max(1, Math.round(w2));
     c2.height = Math.max(1, Math.round(h2));
     return c2;
   };
@@ -218,14 +220,14 @@
     return ((t3 ^ t3 >>> 14) >>> 0) / 4294967296;
   };
   function alphaBox(c2, thr = 8) {
-    const { width: w, height: h2 } = c2, d = c2.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, w, h2).data;
-    let x0 = w, y0 = h2, x1 = -1, y1 = -1;
+    const { width: w2, height: h2 } = c2, d = c2.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, w2, h2).data;
+    let x0 = w2, y0 = h2, x1 = -1, y1 = -1;
     for (let y = 0; y < h2; y++) {
-      const r = y * w * 4 + 3;
+      const r = y * w2 * 4 + 3;
       let a = 0;
-      while (a < w && d[r + a * 4] <= thr) a++;
-      if (a === w) continue;
-      let b2 = w - 1;
+      while (a < w2 && d[r + a * 4] <= thr) a++;
+      if (a === w2) continue;
+      let b2 = w2 - 1;
       while (d[r + b2 * 4] <= thr) b2--;
       if (a < x0) x0 = a;
       if (b2 > x1) x1 = b2;
@@ -264,15 +266,20 @@
     free(t3);
   }
   function dilate(c2, r, color, pad = Math.ceil(r)) {
-    const o = mk(c2.width + pad * 2, c2.height + pad * 2), x = o.getContext("2d"), n = Math.min(64, Math.max(16, Math.round(r * 2.2)));
+    const W3 = c2.width + pad * 2, H = c2.height + pad * 2, steps = r < 14 ? 1 : 3, q = r / steps, N6 = steps === 1 ? Math.max(16, Math.round(r * 2.2)) : 12;
+    let o = mk(W3, H), x = o.getContext("2d");
     x.drawImage(c2, pad, pad);
     x.drawImage(c2, pad, pad);
-    for (let k2 = 1; k2 <= Math.max(1, Math.ceil(r / 14)); k2++) {
-      const q = r * k2 / Math.max(1, Math.ceil(r / 14));
-      for (let i = 0; i < n; i++) {
-        const a = i / n * Math.PI * 2;
-        x.drawImage(c2, pad + Math.cos(a) * q, pad + Math.sin(a) * q);
+    for (let k2 = 0; k2 < steps; k2++) {
+      const p2 = o;
+      o = mk(W3, H);
+      x = o.getContext("2d");
+      x.drawImage(p2, 0, 0);
+      for (let i = 0; i < N6; i++) {
+        const a = (i + k2 / 3) / N6 * Math.PI * 2;
+        x.drawImage(p2, Math.cos(a) * q, Math.sin(a) * q);
       }
+      free(p2);
     }
     if (color) {
       x.globalCompositeOperation = "source-in";
@@ -317,7 +324,7 @@
       return Math.max(m.width, (m.actualBoundingBoxRight || 0) + (m.actualBoundingBoxLeft || 0));
     }
     const gap = ls * px, sp2 = q.ar ? x.measureText(" ").width : 0;
-    return q.p.reduce((a, w) => a + x.measureText(w).width, 0) + (q.p.length - 1) * (gap * (q.ar ? 2 : 1) + sp2);
+    return q.p.reduce((a, w2) => a + x.measureText(w2).width, 0) + (q.p.length - 1) * (gap * (q.ar ? 2 : 1) + sp2);
   };
   function layout(i) {
     const s = digits(i.text || " ", i.digits), dir = dirOf(s), x = M(), px = 100, wrap2 = i.wrap ? i.wrap / i.size * px : 0;
@@ -327,11 +334,11 @@
     const lines = [];
     for (const para of s.split("\n")) {
       let cur = "";
-      for (const w2 of para.split(" ")) {
-        const t3 = cur ? cur + " " + w2 : w2;
+      for (const w3 of para.split(" ")) {
+        const t3 = cur ? cur + " " + w3 : w3;
         if (wrap2 && cur && lineWidth(x, t3, i.ls, px) > wrap2) {
           lines.push(cur);
-          cur = w2;
+          cur = w3;
         } else cur = t3;
       }
       lines.push(cur);
@@ -345,21 +352,21 @@
     const ws = lines.map((l) => lineWidth(x, l, i.ls, px) / px), tw = Math.max(0.4, ...ws), ex = (i.sw || 0) + ({ soft: 0.16, hard: 0.1, glow: 0.3, echo: 0.2 }[i.fx] || 0), pad = PAD[i.treat] || PAD.plain, ph = pad[0] + ex, pv = pad[1] + ex, tail = i.treat === "bubble" ? 0.55 : 0;
     const strip = i.treat === "strip" || i.treat === "marker" || i.treat === "dymo", lh = strip ? Math.max(i.lh, asc + desc + 0.3) : Math.max(i.lh, (asc + desc) * 0.86);
     const th = asc + desc + (lines.length - 1) * lh;
-    let w = tw + ph * 2, h2 = th + pv * 2 + tail;
-    if (i.treat === "sticky") h2 = Math.max(h2, w * 0.82);
-    const flat2 = { dir, lines, ws, asc, desc, lh, tw, th, w, h: h2, ph, pv, tail };
+    let w2 = tw + ph * 2, h2 = th + pv * 2 + tail;
+    if (i.treat === "sticky") h2 = Math.max(h2, w2 * 0.82);
+    const flat2 = { dir, lines, ws, asc, desc, lh, tw, th, w: w2, h: h2, ph, pv, tail };
     if (!i.cv || i.treat !== "plain") return flat2;
-    const th2 = Math.max(0.12, Math.abs(i.cv) / 100 * Math.PI * 1.15), up = i.cv > 0, r = Math.max(w / th2, h2 * 0.75), a = w / r / 2, o = r + h2 / 2, n = r - h2 / 2, wide = a >= Math.PI / 2 ? 2 * o : 2 * o * Math.sin(a), low = Math.cos(a) > 0 ? n * Math.cos(a) : o * Math.cos(a);
-    return { ...flat2, w: wide, h: o - low, arc: { r, a, o, up, sw: w, sh: h2 } };
+    const th2 = Math.max(0.12, Math.abs(i.cv) / 100 * Math.PI * 1.15), up = i.cv > 0, r = Math.max(w2 / th2, h2 * 0.75), a = w2 / r / 2, o = r + h2 / 2, n = r - h2 / 2, wide = a >= Math.PI / 2 ? 2 * o : 2 * o * Math.sin(a), low = Math.cos(a) > 0 ? n * Math.cos(a) : o * Math.cos(a);
+    return { ...flat2, w: wide, h: o - low, arc: { r, a, o, up, sw: w2, sh: h2 } };
   }
   function magazine(i, s, dir, wrap2) {
     const x = M(), r = rng(i.seed * 97 + 13), toks = [];
     for (const para of s.split("\n")) {
       const a = [];
-      for (const w2 of para.split(" ").filter(Boolean)) {
-        const d = RTL.test(w2) ? "rtl" : LTR.test(w2) ? "ltr" : dir, l = a[a.length - 1];
-        if (l && d !== dir && l.d === d) l.t += " " + w2;
-        else a.push({ t: w2, d });
+      for (const w3 of para.split(" ").filter(Boolean)) {
+        const d = RTL.test(w3) ? "rtl" : LTR.test(w3) ? "ltr" : dir, l = a[a.length - 1];
+        if (l && d !== dir && l.d === d) l.t += " " + w3;
+        else a.push({ t: w3, d });
       }
       toks.push(a);
     }
@@ -373,35 +380,35 @@
         const f3 = i.font && r() < 0.45 && t3.d === "rtl" === RTL.test(s) ? i.font : MF[t3.d][Math.floor(r() * 5)], sz = 0.88 + r() * 0.34;
         x.font = css(f3, 100);
         x.direction = t3.d;
-        const m = x.measureText(t3.t), as = Math.max(0.62, (m.actualBoundingBoxAscent || 70) / 100), ds = Math.max(0.12, (m.actualBoundingBoxDescent || 10) / 100), w2 = Math.max(m.width / 100, 0.3) * sz + 0.34, h3 = (as + ds) * sz + 0.3;
+        const m = x.measureText(t3.t), as = Math.max(0.62, (m.actualBoundingBoxAscent || 70) / 100), ds = Math.max(0.12, (m.actualBoundingBoxDescent || 10) / 100), w3 = Math.max(m.width / 100, 0.3) * sz + 0.34, h3 = (as + ds) * sz + 0.3;
         k2 = (k2 + 1 + Math.floor(r() * 3)) % PAPERS.length;
-        const chip = { ...t3, f: f3, sz, as, ds, w: w2, h: h3, tw: m.width / 100 * sz, c: PAPERS[k2], a: (r() - 0.5) * 9, dy: (r() - 0.5) * 0.12, seed: Math.floor(r() * 1e5), pat: r() };
-        if (wrap2 && row.length && (rw + w2) * 100 > wrap2) {
+        const chip = { ...t3, f: f3, sz, as, ds, w: w3, h: h3, tw: m.width / 100 * sz, c: PAPERS[k2], a: (r() - 0.5) * 9, dy: (r() - 0.5) * 0.12, seed: Math.floor(r() * 1e5), pat: r() };
+        if (wrap2 && row.length && (rw + w3) * 100 > wrap2) {
           rows.push([row, rw]);
           row = [];
           rw = 0;
         }
         row.push(chip);
-        rw += w2 + 0.03;
+        rw += w3 + 0.03;
       }
       if (row.length) rows.push([row, rw]);
     }
     if (!rows.length) return layout({ ...i, treat: "plain", text: " " });
-    const hs = rows.map(([row]) => Math.max(...row.map((c2) => c2.h))), w = Math.max(...rows.map((q) => q[1])) + 0.3, h2 = hs.reduce((a, b2) => a + b2 * 0.93, 0) + 0.34;
-    return { dir, rows, hs, w, h: h2, magazine: true };
+    const hs = rows.map(([row]) => Math.max(...row.map((c2) => c2.h))), w2 = Math.max(...rows.map((q) => q[1])) + 0.3, h2 = hs.reduce((a, b2) => a + b2 * 0.93, 0) + 0.34;
+    return { dir, rows, hs, w: w2, h: h2, magazine: true };
   }
-  var jag = (x, x0, y0, w, h2, r, amp, st, sides = "trbl") => {
+  var jag = (x, x0, y0, w2, h2, r, amp, st4, sides = "trbl") => {
     const e = (a, b2, c2, d, q) => {
-      const l = Math.hypot(c2 - a, d - b2), n = q ? Math.max(2, Math.round(l / st)) : 1;
+      const l = Math.hypot(c2 - a, d - b2), n = q ? Math.max(2, Math.round(l / st4)) : 1;
       for (let i = 0; i < n; i++) {
         const t3 = i / n, j = q && i ? (r() - 0.5) * 2 * amp : 0;
         x.lineTo(a + (c2 - a) * t3 - (d - b2) / l * j, b2 + (d - b2) * t3 + (c2 - a) / l * j);
       }
     };
     x.beginPath();
-    e(x0, y0, x0 + w, y0, sides.includes("t"));
-    e(x0 + w, y0, x0 + w, y0 + h2, sides.includes("r"));
-    e(x0 + w, y0 + h2, x0, y0 + h2, sides.includes("b"));
+    e(x0, y0, x0 + w2, y0, sides.includes("t"));
+    e(x0 + w2, y0, x0 + w2, y0 + h2, sides.includes("r"));
+    e(x0 + w2, y0 + h2, x0, y0 + h2, sides.includes("b"));
     e(x0, y0 + h2, x0, y0, sides.includes("l"));
     x.closePath();
   };
@@ -427,9 +434,9 @@
           x.save();
           x.translate((bx + q.w / 2) * e, (by + q.h / 2) * e);
           x.rotate(q.a * Math.PI / 180);
-          const qr = rng(q.seed), w = q.w * e, h2 = q.h * e;
+          const qr = rng(q.seed), w2 = q.w * e, h2 = q.h * e;
           shadow(x, e);
-          jag(x, -w / 2, -h2 / 2, w, h2, qr, e * 0.018, e * 0.09, q.pat > 0.5 ? "trbl" : "");
+          jag(x, -w2 / 2, -h2 / 2, w2, h2, qr, e * 0.018, e * 0.09, q.pat > 0.5 ? "trbl" : "");
           x.fillStyle = q.c[0];
           x.fill();
           shadow(x, e, false);
@@ -437,12 +444,12 @@
           x.clip();
           x.globalAlpha = 0.16;
           x.fillStyle = q.c[1];
-          if (q.pat < 0.22) for (let a = -w; a < w; a += e * 0.12) for (let b2 = -h2; b2 < h2; b2 += e * 0.12) {
+          if (q.pat < 0.22) for (let a = -w2; a < w2; a += e * 0.12) for (let b2 = -h2; b2 < h2; b2 += e * 0.12) {
             x.beginPath();
             x.arc(a + b2 / e * 3, b2, e * 0.022, 0, 7);
             x.fill();
           }
-          else if (q.pat > 0.82) for (let a = -w; a < w; a += e * 0.13) x.fillRect(a, -h2, e * 0.045, h2 * 2);
+          else if (q.pat > 0.82) for (let a = -w2; a < w2; a += e * 0.13) x.fillRect(a, -h2, e * 0.045, h2 * 2);
           x.restore();
           x.font = css(q.f, q.sz * e);
           x.direction = q.d;
@@ -477,12 +484,12 @@
         break;
       case "strip":
         l.lines.forEach((t3, n) => {
-          const w = l.ws[n] * e + l.ph * 2 * e * 0.8, cy = (y0 + l.asc + n * l.lh + (l.desc - l.asc) / 2) * e, h2 = (l.asc + l.desc + 0.2) * e;
+          const w2 = l.ws[n] * e + l.ph * 2 * e * 0.8, cy = (y0 + l.asc + n * l.lh + (l.desc - l.asc) / 2) * e, h2 = (l.asc + l.desc + 0.2) * e;
           x.save();
           x.translate(lineX(n), cy);
           x.rotate((r() - 0.5) * 2.4 * Math.PI / 180);
           shadow(x, e);
-          jag(x, -w / 2, -h2 / 2, w, h2, r, e * 0.03, e * 0.12, "rl");
+          jag(x, -w2 / 2, -h2 / 2, w2, h2, r, e * 0.03, e * 0.12, "rl");
           x.fillStyle = P3;
           x.fill();
           x.restore();
@@ -491,14 +498,14 @@
       case "marker":
         x.globalAlpha = 0.92;
         l.lines.forEach((t3, n) => {
-          const w = l.ws[n] * e + l.ph * 1.7 * e, cx = lineX(n), cy = (y0 + l.asc + n * l.lh - 0.18) * e, h2 = 0.62 * e;
+          const w2 = l.ws[n] * e + l.ph * 1.7 * e, cx = lineX(n), cy = (y0 + l.asc + n * l.lh - 0.18) * e, h2 = 0.62 * e;
           x.beginPath();
-          const N3 = 5;
-          x.moveTo(cx - w / 2, cy - h2 / 2 + r() * h2 * 0.2);
-          x.lineTo(cx + w / 2 - r() * h2 * 0.2, cy - h2 / 2 - h2 * 0.08);
-          for (let k2 = 1; k2 <= N3; k2++) x.lineTo(cx + w / 2 - (k2 % 2 ? 0 : h2 * 0.18), cy - h2 / 2 + h2 * k2 / N3);
-          x.lineTo(cx - w / 2 + h2 * 0.15, cy + h2 / 2 + h2 * 0.06);
-          for (let k2 = N3 - 1; k2 > 0; k2--) x.lineTo(cx - w / 2 + (k2 % 2 ? 0 : h2 * 0.18), cy - h2 / 2 + h2 * k2 / N3);
+          const N6 = 5;
+          x.moveTo(cx - w2 / 2, cy - h2 / 2 + r() * h2 * 0.2);
+          x.lineTo(cx + w2 / 2 - r() * h2 * 0.2, cy - h2 / 2 - h2 * 0.08);
+          for (let k2 = 1; k2 <= N6; k2++) x.lineTo(cx + w2 / 2 - (k2 % 2 ? 0 : h2 * 0.18), cy - h2 / 2 + h2 * k2 / N6);
+          x.lineTo(cx - w2 / 2 + h2 * 0.15, cy + h2 / 2 + h2 * 0.06);
+          for (let k2 = N6 - 1; k2 > 0; k2--) x.lineTo(cx - w2 / 2 + (k2 % 2 ? 0 : h2 * 0.18), cy - h2 / 2 + h2 * k2 / N6);
           x.closePath();
           x.fillStyle = P3;
           x.fill();
@@ -507,17 +514,17 @@
         break;
       case "dymo":
         l.lines.forEach((t3, n) => {
-          const w = l.ws[n] * e + l.ph * 2 * e * 0.86, cy = (y0 + l.asc + n * l.lh + (l.desc - l.asc) / 2) * e, h2 = (l.asc + l.desc + 0.18) * e, cx = lineX(n);
+          const w2 = l.ws[n] * e + l.ph * 2 * e * 0.86, cy = (y0 + l.asc + n * l.lh + (l.desc - l.asc) / 2) * e, h2 = (l.asc + l.desc + 0.18) * e, cx = lineX(n);
           shadow(x, e);
           x.fillStyle = P3;
           x.beginPath();
-          x.rect(cx - w / 2, cy - h2 / 2, w, h2);
+          x.rect(cx - w2 / 2, cy - h2 / 2, w2, h2);
           x.fill();
           shadow(x, e, false);
           x.fillStyle = "rgba(255,255,255,.22)";
-          x.fillRect(cx - w / 2, cy - h2 / 2, w, h2 * 0.09);
+          x.fillRect(cx - w2 / 2, cy - h2 / 2, w2, h2 * 0.09);
           x.fillStyle = "rgba(0,0,0,.18)";
-          x.fillRect(cx - w / 2, cy + h2 / 2 - h2 * 0.07, w, h2 * 0.07);
+          x.fillRect(cx - w2 / 2, cy + h2 / 2 - h2 * 0.07, w2, h2 * 0.07);
         });
         break;
       case "kraft": {
@@ -619,8 +626,8 @@
       }
       case "stamp": {
         x.strokeStyle = i.ink;
-        const q = (o, w) => {
-          x.lineWidth = w;
+        const q = (o, w2) => {
+          x.lineWidth = w2;
           x.beginPath();
           x.roundRect ? x.roundRect(m + o, m + o, W3 - 2 * m - 2 * o, H - 2 * m - 2 * o, e * 0.16) : x.rect(m + o, m + o, W3 - 2 * m - 2 * o, H - 2 * m - 2 * o);
           x.stroke();
@@ -712,8 +719,8 @@
     shadow(x, e, false);
     if (i.treat === "stamp") {
       x.globalCompositeOperation = "destination-out";
-      const q = rng(i.seed + 3), N3 = Math.min(900, Math.round(l.w * l.h * 42));
-      for (let k2 = 0; k2 < N3; k2++) {
+      const q = rng(i.seed + 3), N6 = Math.min(900, Math.round(l.w * l.h * 42));
+      for (let k2 = 0; k2 < N6; k2++) {
         x.globalAlpha = 0.35 + q() * 0.5;
         x.beginPath();
         x.arc(q() * W3, q() * H, e * (6e-3 + q() * 0.022), 0, 7);
@@ -724,13 +731,13 @@
     }
     return c2;
   }
-  function run(x, how, s, cx, y, ls, w, e) {
+  function run(x, how, s, cx, y, ls, w2, e) {
     const q = pieces(s, ls);
     if (!q) return x[how](s, cx, y);
     const al = x.textAlign;
     x.textAlign = "left";
     const gap = ls * e * (q.ar ? 2 : 1) + (q.ar ? x.measureText(" ").width : 0);
-    let p2 = q.ar ? cx + w / 2 : cx - w / 2;
+    let p2 = q.ar ? cx + w2 / 2 : cx - w2 / 2;
     for (const t3 of q.p) {
       const m = x.measureText(t3).width;
       if (q.ar) {
@@ -745,10 +752,10 @@
     x.textAlign = al;
   }
   function bend(s, l, e) {
-    const { r, a, o, up, sw } = l.arc, c2 = mk(l.w * e, l.h * e), x = c2.getContext("2d"), W3 = s.width, st = Math.max(1, Math.min(3, Math.round(e / 60))), cx = c2.width / 2, cy = up ? o * e : c2.height - o * e;
+    const { r, a, o, up, sw } = l.arc, c2 = mk(l.w * e, l.h * e), x = c2.getContext("2d"), W3 = s.width, st4 = Math.max(1, Math.min(3, Math.round(e / 60))), cx = c2.width / 2, cy = up ? o * e : c2.height - o * e;
     x.imageSmoothingQuality = "high";
-    for (let u = 0; u < W3; u += st) {
-      const t3 = ((u + st / 2) / W3 - 0.5) * 2 * a, k2 = Math.min(st, W3 - u);
+    for (let u = 0; u < W3; u += st4) {
+      const t3 = ((u + st4 / 2) / W3 - 0.5) * 2 * a, k2 = Math.min(st4, W3 - u);
       x.save();
       x.translate(cx, cy);
       x.rotate(up ? t3 : -t3);
@@ -764,7 +771,7 @@
   var CARD_FIELDS = { ticket: [["a", "العنوان", "Title"], ["b", "السطر الثاني", "Second line"], ["c", "التاريخ والمكان", "Date and place"]], playlist: [["a", "اسم القائمة", "List name"], ["b", "الوصف", "Description"], ["c", "الأغاني، بين كل وحدة فارزة", "Songs, separated by commas"]], cover: [["a", "اسم المجلة", "Magazine name"], ["b", "العنوان الكبير", "Headline"], ["c", "عناوين صغيرة بفارزة", "Small lines, separated by commas"]], day: [["a", "الشهر", "Month"], ["b", "اليوم", "Day"], ["c", "شنو بيه؟", "What happens?"]], saving: [["a", "شنو تجمعين إله؟", "Saving for"], ["b", "المبلغ أو الهدف", "Amount or goal"], ["n", "وين وصلت؟", "Progress"]], boarding: [["a", "من", "From"], ["b", "إلى", "To"], ["c", "التفاصيل", "Details"]], note: [["a", "العنوان", "Title"], ["b", "النص", "Text"], ["c", "الوقت", "Time"]], list: [["a", "العنوان", "Title"], ["c", "الخطوات بين كل وحدة فارزة", "Steps, separated by commas"], ["n", "نسبة الإنجاز", "Done"]], invite: [["a", "العنوان", "Title"], ["b", "الأسماء", "Names"], ["c", "التاريخ", "Date"]], booth: [["a", "كتابة تحت", "Caption"]], postcard: [["a", "العنوان", "Title"], ["b", "الرسالة", "Message"], ["c", "من وين", "From"]], pin: [["a", "المكان", "Place"], ["b", "الوصف", "Description"]], sign: [["a", "الاسم", "Name"], ["b", "السطر الصغير", "Small line"]], scarf: [["a", "الاسم", "Name"], ["b", "الطرفين", "Ends"]] };
   var split = (s) => String(s || "").split(/[،,;\n]/).map((q) => q.trim()).filter(Boolean);
   function drawCard(i, W3, H, art = null) {
-    const c2 = mk(W3, H), x = c2.getContext("2d"), u = c2.width / 100, P3 = i.paper, K3 = i.ink, A7 = i.acc, w = c2.width, h2 = c2.height, r = rng((i.a || "").length * 17 + 5);
+    const c2 = mk(W3, H), x = c2.getContext("2d"), u = c2.width / 100, P3 = i.paper, K4 = i.ink, A11 = i.acc, w2 = c2.width, h2 = c2.height, r = rng((i.a || "").length * 17 + 5);
     x.textBaseline = "middle";
     x.lineCap = "round";
     const T6 = (s, px, py, size, font, col, mw = 100, al2 = 0.5, side = 0) => {
@@ -796,9 +803,9 @@
       x.lineWidth = lw * u;
       x.stroke();
       x.restore();
-    }, rtl = dirOf(i.a + i.b + i.c) === "rtl", hh = h2 / u, HF = rtl ? "El Messiri" : "Playfair Display", BF = rtl ? "Readex Pro" : "IBM Plex Sans Arabic", S7 = (m) => rtl ? 100 - m : m, al = 0, sd = rtl ? 1 : 0;
+    }, rtl = dirOf(i.a + i.b + i.c) === "rtl", hh = h2 / u, HF = rtl ? "El Messiri" : "Playfair Display", BF = rtl ? "Readex Pro" : "IBM Plex Sans Arabic", S11 = (m) => rtl ? 100 - m : m, al = 0, sd = rtl ? 1 : 0;
     const code = (a, b2, cc, d) => {
-      x.fillStyle = K3;
+      x.fillStyle = K4;
       let q = a;
       while (q < a + cc) {
         const t3 = 0.35 + r() * 0.9;
@@ -817,7 +824,7 @@
         x.save();
         box(a, b2, cc, d);
         x.clip();
-        fill(A7);
+        fill(A11);
         x.globalAlpha = 0.16;
         x.beginPath();
         x.arc((a + cc / 2) * u, (b2 + d / 2) * u, Math.min(cc, d) * 0.47 * u, 0, 7);
@@ -834,7 +841,7 @@
       x.save();
       box(a, b2, cc, d);
       x.clip();
-      fill(A7);
+      fill(A11);
       x.beginPath();
       x.arc((a + cc * (0.32 + 0.36 * (k2 % 2))) * u, (b2 + d * 0.42) * u, Math.min(cc, d) * 0.24 * u, 0, 7);
       fill(P3);
@@ -845,7 +852,7 @@
       x.quadraticCurveTo((a + cc * 0.3) * u, (b2 + d * (0.5 + 0.1 * (k2 % 3))) * u, (a + cc * 0.6) * u, (b2 + d * 0.74) * u);
       x.quadraticCurveTo((a + cc * 0.8) * u, (b2 + d * 0.86) * u, (a + cc) * u, (b2 + d * 0.6) * u);
       x.lineTo((a + cc) * u, (b2 + d) * u);
-      fill(K3);
+      fill(K4);
       x.restore();
     };
     switch (i.tpl) {
@@ -855,21 +862,21 @@
         x.moveTo(0, 0);
         x.lineTo(70 * u - n * u, 0);
         x.arc(70 * u, 0, n * u, Math.PI, 0, true);
-        x.lineTo(w, 0);
-        x.lineTo(w, h2);
+        x.lineTo(w2, 0);
+        x.lineTo(w2, h2);
         x.lineTo((70 + n) * u, h2);
         x.arc(70 * u, h2, n * u, 0, Math.PI, true);
         x.lineTo(0, h2);
         x.closePath();
         fill(P3);
-        line2(70, 5, 70, hh - 5, K3, 0.35, [1.2, 1.4]);
+        line2(70, 5, 70, hh - 5, K4, 0.35, [1.2, 1.4]);
         box(2.2, 2.2, 65.6, hh - 4.4);
-        x.strokeStyle = A7;
+        x.strokeStyle = A11;
         x.lineWidth = 0.35 * u;
         x.stroke();
-        T6(i.a, 35, hh * 0.38, 11.5, HF, K3, 58);
-        T6(i.b, 35, hh * 0.64, 5, BF, A7, 56);
-        T6(i.c, 35, hh * 0.82, 3.6, BF, K3, 56);
+        T6(i.a, 35, hh * 0.38, 11.5, HF, K4, 58);
+        T6(i.b, 35, hh * 0.64, 5, BF, A11, 56);
+        T6(i.c, 35, hh * 0.82, 3.6, BF, K4, 56);
         x.save();
         x.translate(80 * u, h2 / 2);
         x.rotate(-Math.PI / 2);
@@ -879,7 +886,7 @@
         x.save();
         x.translate(92.5 * u, h2 / 2);
         x.rotate(-Math.PI / 2);
-        T6("2027", 0, 0, 7, "Bebas Neue", A7, hh - 6);
+        T6("2027", 0, 0, 7, "Bebas Neue", A11, hh - 6);
         x.restore();
         break;
       }
@@ -887,14 +894,14 @@
         box(0, 0, 100, hh, 5);
         fill(P3);
         scenery(9, 9, 82, 52);
-        T6(i.a, S7(9), 71, 9, HF, K3, 80, al, sd);
-        T6(i.b, S7(9), 80, 4.6, BF, A7, 80, al, sd);
-        const L3 = split(i.c).slice(0, 4), y0 = 90, st = (hh - y0 - 3) / Math.max(1, L3.length);
+        T6(i.a, S11(9), 71, 9, HF, K4, 80, al, sd);
+        T6(i.b, S11(9), 80, 4.6, BF, A11, 80, al, sd);
+        const L3 = split(i.c).slice(0, 4), y0 = 90, st4 = (hh - y0 - 3) / Math.max(1, L3.length);
         L3.forEach((q, n) => {
-          const y = y0 + st * (n + 0.35);
-          T6(String(n + 1), S7(11), y, 4.6, "Bebas Neue", A7, 6, al, sd);
-          T6(q, S7(18), y, 4.8, BF, K3, 60, al, sd);
-          x.fillStyle = K3;
+          const y = y0 + st4 * (n + 0.35);
+          T6(String(n + 1), S11(11), y, 4.6, "Bebas Neue", A11, 6, al, sd);
+          T6(q, S11(18), y, 4.8, BF, K4, 60, al, sd);
+          x.fillStyle = K4;
           for (const k2 of [0, 1, 2]) x.fillRect((rtl ? 10 + k2 * 1.8 : 86 + k2 * 1.8) * u, (y - 1 - (k2 + n) % 3 * 0.9) * u, 0.9 * u, (2 + (k2 + n) % 3 * 1.8) * u);
         });
         break;
@@ -905,14 +912,14 @@
         fill(P3);
         scenery(0, 26, 100, hh * 0.66 - 26, 1);
         x.globalAlpha = 1;
-        T6(i.a, 50, 15, 21, HF, A7, 86);
+        T6(i.a, 50, 15, 21, HF, A11, 86);
         const L3 = split(i.c).slice(0, 4);
         box(0, hh * 0.66, 100, hh * 0.34);
         fill(P3);
-        T6(i.b, 50, hh * 0.735, 11, HF, K3, 88);
-        L3.forEach((q, n) => T6(q, n % 2 === (rtl ? 0 : 1) ? 74 : 26, hh * (0.83 + 0.07 * Math.floor(n / 2)), 4.6, BF, n % 3 ? K3 : A7, 42));
+        T6(i.b, 50, hh * 0.735, 11, HF, K4, 88);
+        L3.forEach((q, n) => T6(q, n % 2 === (rtl ? 0 : 1) ? 74 : 26, hh * (0.83 + 0.07 * Math.floor(n / 2)), 4.6, BF, n % 3 ? K4 : A11, 42));
         code(rtl ? 6 : 78, hh * 0.945, 16, 4);
-        T6("2027", rtl ? 90 : 10, hh * 0.967, 5, "Bebas Neue", A7, 20);
+        T6("2027", rtl ? 90 : 10, hh * 0.967, 5, "Bebas Neue", A11, 20);
         break;
       }
       case "day": {
@@ -921,37 +928,37 @@
         x.save();
         box(0, 3, 100, hh - 3, 5);
         x.clip();
-        x.fillStyle = A7;
-        x.fillRect(0, 0, w, 27 * u);
+        x.fillStyle = A11;
+        x.fillRect(0, 0, w2, 27 * u);
         x.restore();
         for (const q of [24, 76]) {
           box(q - 2, 0, 4, 11, 2);
-          fill(K3);
+          fill(K4);
         }
         T6(i.a, 50, 18, 11, BF, P3, 80);
-        T6(i.b, 50, 60, 50, "Abril Fatface", K3, 80);
-        line2(16, 88, 84, 88, A7, 0.6);
-        T6(i.c, 50, hh - 13, 9, HF, A7, 84);
+        T6(i.b, 50, 60, 50, "Abril Fatface", K4, 80);
+        line2(16, 88, 84, 88, A11, 0.6);
+        T6(i.c, 50, hh - 13, 9, HF, A11, 84);
         break;
       }
       case "saving": {
         box(0, 0, 100, hh, 5);
         fill(P3);
-        T6(i.a, S7(7), 12, 9, HF, K3, 62, al, sd);
-        T6(i.b, S7(7), 24, 5.4, BF, A7, 62, al, sd);
-        T6(Math.round(i.n) + "%", rtl ? 7 : 93, 17, 15, "Bebas Neue", A7, 28, 0, rtl ? 0 : 1);
-        const N3 = 10, cw = 86 / N3, on = Math.round(i.n / 100 * N3);
-        for (let k2 = 0; k2 < N3; k2++) {
+        T6(i.a, S11(7), 12, 9, HF, K4, 62, al, sd);
+        T6(i.b, S11(7), 24, 5.4, BF, A11, 62, al, sd);
+        T6(Math.round(i.n) + "%", rtl ? 7 : 93, 17, 15, "Bebas Neue", A11, 28, 0, rtl ? 0 : 1);
+        const N6 = 10, cw = 86 / N6, on = Math.round(i.n / 100 * N6);
+        for (let k2 = 0; k2 < N6; k2++) {
           const cx = rtl ? 93 - cw * (k2 + 0.5) : 7 + cw * (k2 + 0.5);
           x.beginPath();
           x.arc(cx * u, 41 * u, 3.4 * u, 0, 7);
           x.lineWidth = 0.5 * u;
-          x.strokeStyle = A7;
-          if (k2 < on) fill(A7);
+          x.strokeStyle = A11;
+          if (k2 < on) fill(A11);
           x.stroke();
           if (k2 < on) heart2(cx, 41, 1.5, P3);
         }
-        line2(7, 50, 93, 50, K3, 0.25, [1, 1.4]);
+        line2(7, 50, 93, 50, K4, 0.25, [1, 1.4]);
         break;
       }
       case "boarding": {
@@ -960,46 +967,46 @@
         x.save();
         box(0, 0, 100, hh, 3);
         x.clip();
-        x.fillStyle = A7;
-        x.fillRect(0, 0, w, 9 * u);
+        x.fillStyle = A11;
+        x.fillRect(0, 0, w2, 9 * u);
         x.restore();
-        T6(rtl ? "بطاقة صعود" : "BOARDING PASS", S7(5), 4.8, 3.8, BF, P3, 50, al, sd);
-        T6(i.a, rtl ? 60 : 17, 21, 10, HF, K3, 24);
-        T6(i.b, rtl ? 17 : 60, 21, 10, HF, K3, 28);
+        T6(rtl ? "بطاقة صعود" : "BOARDING PASS", S11(5), 4.8, 3.8, BF, P3, 50, al, sd);
+        T6(i.a, rtl ? 60 : 17, 21, 10, HF, K4, 24);
+        T6(i.b, rtl ? 17 : 60, 21, 10, HF, K4, 28);
         const d = rtl ? -1 : 1, mx = 38.5;
-        line2(mx - 7 * d, 21, mx + 6 * d, 21, A7, 0.6, [1.4, 1.4]);
+        line2(mx - 7 * d, 21, mx + 6 * d, 21, A11, 0.6, [1.4, 1.4]);
         x.beginPath();
         x.moveTo((mx + 8 * d) * u, 21 * u);
         x.lineTo((mx + 4 * d) * u, 18.6 * u);
         x.lineTo((mx + 4 * d) * u, 23.4 * u);
-        fill(A7);
-        T6(i.c, 38.5, 34.5, 4, BF, K3, 66);
-        line2(76, 11, 76, hh - 2, K3, 0.35, [1.2, 1.4]);
+        fill(A11);
+        T6(i.c, 38.5, 34.5, 4, BF, K4, 66);
+        line2(76, 11, 76, hh - 2, K4, 0.35, [1.2, 1.4]);
         code(80, 13, 15, 18);
-        T6("2027", 87.5, 37, 5.4, "Bebas Neue", A7, 15);
+        T6("2027", 87.5, 37, 5.4, "Bebas Neue", A11, 15);
         break;
       }
       case "note": {
         box(0, 0, 100, hh, 6);
         fill(P3);
         box(rtl ? 82 : 4, hh / 2 - 7, 14, 14, 4);
-        fill(A7);
+        fill(A11);
         heart2(rtl ? 89 : 11, hh / 2 - 0.2, 3.4, P3);
-        T6(i.a, rtl ? 78 : 22, hh * 0.36, 6, HF, K3, 56, 0, sd);
-        T6(i.b, rtl ? 78 : 22, hh * 0.67, 4.6, BF, K3, 70, 0, sd);
-        T6(i.c, rtl ? 5 : 95, hh * 0.34, 3.6, BF, A7, 16, 0, rtl ? 0 : 1);
+        T6(i.a, rtl ? 78 : 22, hh * 0.36, 6, HF, K4, 56, 0, sd);
+        T6(i.b, rtl ? 78 : 22, hh * 0.67, 4.6, BF, K4, 70, 0, sd);
+        T6(i.c, rtl ? 5 : 95, hh * 0.34, 3.6, BF, A11, 16, 0, rtl ? 0 : 1);
         break;
       }
       case "list": {
         box(0, 0, 100, hh, 2);
         fill(P3);
-        T6(i.a, 50, 15, 11, HF, A7, 84);
-        line2(12, 24, 88, 24, K3, 0.4);
-        const L3 = split(i.c).slice(0, 7), st = Math.min(16, (hh - 34) / Math.max(1, L3.length)), on = Math.round(i.n / 100 * L3.length);
+        T6(i.a, 50, 15, 11, HF, A11, 84);
+        line2(12, 24, 88, 24, K4, 0.4);
+        const L3 = split(i.c).slice(0, 7), st4 = Math.min(16, (hh - 34) / Math.max(1, L3.length)), on = Math.round(i.n / 100 * L3.length);
         L3.forEach((q, n) => {
-          const y = 34 + st * n, bx = rtl ? 82 : 11;
+          const y = 34 + st4 * n, bx = rtl ? 82 : 11;
           box(bx, y - 3.4, 7, 7, 1.2);
-          x.strokeStyle = A7;
+          x.strokeStyle = A11;
           x.lineWidth = 0.7 * u;
           x.stroke();
           if (n < on) {
@@ -1010,8 +1017,8 @@
             x.lineWidth = 1.1 * u;
             x.stroke();
           }
-          T6(q, rtl ? 77 : 23, y, 6.4, rtl ? "Playpen Sans Arabic" : "Caveat", K3, 66, 0, sd);
-          line2(rtl ? 11 : 23, y + 5.4, rtl ? 77 : 89, y + 5.4, K3 + "55", 0.25);
+          T6(q, rtl ? 77 : 23, y, 6.4, rtl ? "Playpen Sans Arabic" : "Caveat", K4, 66, 0, sd);
+          line2(rtl ? 11 : 23, y + 5.4, rtl ? 77 : 89, y + 5.4, K4 + "55", 0.25);
         });
         break;
       }
@@ -1024,7 +1031,7 @@
         x.arc(50 * u, 50 * u, 38 * u, Math.PI, 0);
         x.lineTo(88 * u, (hh - 9) * u);
         x.closePath();
-        x.strokeStyle = A7;
+        x.strokeStyle = A11;
         x.lineWidth = 0.6 * u;
         x.stroke();
         for (let k2 = 0; k2 < 11; k2++) {
@@ -1035,17 +1042,17 @@
           x.beginPath();
           x.ellipse(0, 0, s * 1.6 * u, s * 0.7 * u, k2, 0, 7);
           x.globalAlpha = 0.75;
-          fill(k2 % 2 ? A7 : K3);
+          fill(k2 % 2 ? A11 : K4);
           x.restore();
         }
         x.globalAlpha = 1;
-        T6(i.a, 50, 48, 7, BF, K3, 60);
-        T6(i.b, 50, 73, 14, rtl ? "Aref Ruqaa" : "Dancing Script", A7, 68);
+        T6(i.a, 50, 48, 7, BF, K4, 60);
+        T6(i.b, 50, 73, 14, rtl ? "Aref Ruqaa" : "Dancing Script", A11, 68);
         if (art) {
           const aw = art.naturalWidth || art.width, ah = art.naturalHeight || art.height, q = Math.min(30 / aw, 26 / ah);
           x.drawImage(art, (50 - aw * q / 2) * u, (99 - ah * q / 2) * u, aw * q * u, ah * q * u);
-        } else heart2(50, 92, 2.4, A7);
-        T6(i.c, 50, art ? 121 : 108, 6, BF, K3, 62);
+        } else heart2(50, 92, 2.4, A11);
+        T6(i.c, 50, art ? 121 : 108, 6, BF, K4, 62);
         break;
       }
       case "booth": {
@@ -1053,18 +1060,18 @@
         fill(P3);
         const n = 4, gh = (hh - 40) / n;
         for (let k2 = 0; k2 < n; k2++) scenery(8, 8 + k2 * gh, 84, gh - 6, k2);
-        T6(i.a, 50, hh - 17, 15, rtl ? "Playpen Sans Arabic" : "Caveat", K3, 86);
+        T6(i.a, 50, hh - 17, 15, rtl ? "Playpen Sans Arabic" : "Caveat", K4, 86);
         break;
       }
       case "postcard": {
         box(0, 0, 100, hh);
         fill(P3);
         scenery(4, 4, 50, hh - 8, 2);
-        T6(i.a, 77, 17, 8.5, HF, A7, 38);
-        line2(60, 25, 94, 25, K3, 0.25);
+        T6(i.a, 77, 17, 8.5, HF, A11, 38);
+        line2(60, 25, 94, 25, K4, 0.25);
         const L3 = split(i.b).slice(0, 3);
-        L3.forEach((q, n) => T6(q, 77, 33 + n * 8, 5, rtl ? "Playpen Sans Arabic" : "Caveat", K3, 38));
-        T6(i.c, 77, hh - 7, 4, BF, A7, 38);
+        L3.forEach((q, n) => T6(q, 77, 33 + n * 8, 5, rtl ? "Playpen Sans Arabic" : "Caveat", K4, 38));
+        T6(i.c, 77, hh - 7, 4, BF, A11, 38);
         break;
       }
       case "pin": {
@@ -1073,7 +1080,7 @@
         x.save();
         box(0, 0, 100, hh, 5);
         x.clip();
-        x.strokeStyle = K3;
+        x.strokeStyle = K4;
         x.globalAlpha = 0.16;
         x.lineWidth = 2.4 * u;
         for (const [a, b2, cc, d] of [[-5, 12, 105, 30], [30, -5, 18, 60], [62, -5, 74, 60], [-5, 44, 105, 40]]) {
@@ -1088,10 +1095,10 @@
         x.arc(px * u, 19 * u, 9 * u, Math.PI * 0.85, Math.PI * 0.15);
         x.lineTo(px * u, 40 * u);
         x.closePath();
-        fill(A7);
+        fill(A11);
         heart2(px, 18.4, 3.6, P3);
-        T6(i.a, rtl ? 68 : 32, 19, 11, HF, K3, 60, 0, sd);
-        T6(i.b, rtl ? 68 : 32, 33, 5.4, BF, A7, 60, 0, sd);
+        T6(i.a, rtl ? 68 : 32, 19, 11, HF, K4, 60, 0, sd);
+        T6(i.b, rtl ? 68 : 32, 33, 5.4, BF, A11, 60, 0, sd);
         break;
       }
       case "sign": {
@@ -1099,13 +1106,13 @@
         box(X0, Y0, W0, H0, 7);
         fill(P3);
         box(X0 + 6.5, Y0 + 6.5, W0 - 13, H0 - 13, 3);
-        x.strokeStyle = A7;
+        x.strokeStyle = A11;
         x.lineWidth = 0.6 * u;
         x.stroke();
         const n = 15, m = Math.round(n * (H0 - 7) / (W0 - 7)), dot = (a, b2) => {
           x.beginPath();
           x.arc(a * u, b2 * u, 1.35 * u, 0, 7);
-          fill(A7);
+          fill(A11);
         };
         for (let k2 = 0; k2 <= n; k2++) {
           const a = X0 + 3.5 + (W0 - 7) * k2 / n;
@@ -1117,21 +1124,21 @@
           dot(X0 + 3.4, b2);
           dot(X0 + W0 - 3.4, b2);
         }
-        const L3 = String(i.a || "").trim().split(/\s+/), two = L3.length > 1 && String(i.a).length > 8, h22 = Math.ceil(L3.length / 2), F2 = rtl ? "Lalezar" : "Bebas Neue", y = hh * 0.44;
-        if (two) {
-          T6(L3.slice(0, h22).join(" "), 50, y - 7.5, 16, F2, K3, 74);
-          T6(L3.slice(h22).join(" "), 50, y + 8.5, 16, F2, K3, 74);
-        } else T6(i.a, 50, y, 25, F2, K3, 74);
-        T6(i.b, 50, hh - 13.5, 5.2, BF, A7, 70);
+        const L3 = String(i.a || "").trim().split(/\s+/), two2 = L3.length > 1 && String(i.a).length > 8, h22 = Math.ceil(L3.length / 2), F2 = rtl ? "Lalezar" : "Bebas Neue", y = hh * 0.44;
+        if (two2) {
+          T6(L3.slice(0, h22).join(" "), 50, y - 7.5, 16, F2, K4, 74);
+          T6(L3.slice(h22).join(" "), 50, y + 8.5, 16, F2, K4, 74);
+        } else T6(i.a, 50, y, 25, F2, K4, 74);
+        T6(i.b, 50, hh - 13.5, 5.2, BF, A11, 70);
         break;
       }
       case "scarf": {
         box(5, 0, 90, hh);
         fill(P3);
         for (const e of [0, 1]) {
-          const S22 = (a, w2) => {
-            x.fillStyle = A7;
-            x.fillRect((e ? 100 - a - w2 : a) * u, 0, w2 * u, h2);
+          const S22 = (a, w22) => {
+            x.fillStyle = A11;
+            x.fillRect((e ? 100 - a - w22 : a) * u, 0, w22 * u, h2);
           };
           S22(9, 2.2);
           S22(12.6, 1);
@@ -1141,10 +1148,10 @@
           x.save();
           x.translate((e ? 81 : 19) * u, h2 / 2);
           x.rotate(e ? Math.PI / 2 : -Math.PI / 2);
-          T6(i.b, 0, 0, 6.4, rtl && dirOf(i.b) === "rtl" ? "Lalezar" : "Bebas Neue", A7, hh - 4);
+          T6(i.b, 0, 0, 6.4, rtl && dirOf(i.b) === "rtl" ? "Lalezar" : "Bebas Neue", A11, hh - 4);
           x.restore();
         }
-        T6(i.a, 50, hh * 0.5, 13.5, rtl ? "Lalezar" : "Bebas Neue", K3, 46);
+        T6(i.a, 50, hh * 0.5, 13.5, rtl ? "Lalezar" : "Bebas Neue", K4, 46);
         break;
       }
     }
@@ -1184,7 +1191,7 @@
   };
   var f1 = (n) => Math.round(n * 10) / 10;
   var uid = 0;
-  var R = (x, y, w, h2, r = 0) => r ? `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h2 - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(w - 2 * r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(h2 - 2 * r)}a${r} ${r} 0 0 1 ${r} ${-r}z` : `M${x} ${y}h${w}v${h2}h${-w}z`;
+  var R = (x, y, w2, h2, r = 0) => r ? `M${x + r} ${y}h${w2 - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h2 - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(w2 - 2 * r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(h2 - 2 * r)}a${r} ${r} 0 0 1 ${r} ${-r}z` : `M${x} ${y}h${w2}v${h2}h${-w2}z`;
   var O = (cx, cy, rx, ry = rx) => `M${cx - rx} ${cy}a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0z`;
   var L2 = (...n) => "M" + n.map((v, i) => (i ? i % 2 ? " " : "L" : "") + v).join("") + "z";
   var star = (cx, cy, r, q = r * 0.45, n = 5, a0 = -90) => {
@@ -1219,7 +1226,7 @@
     t3 = t3 + Math.imul(t3 ^ t3 >>> 7, 61 | t3) ^ t3;
     return ((t3 ^ t3 >>> 14) >>> 0) / 4294967296;
   };
-  var torn = (x, y, w, h2, seed = 1, sides = "trbl", amp = 3) => {
+  var torn = (x, y, w2, h2, seed = 1, sides = "trbl", amp = 3) => {
     const r = rng2(seed), o = [], step = 5;
     const edge = (x0, y0, x1, y1, rough) => {
       const len = Math.hypot(x1 - x0, y1 - y0), n = rough ? Math.max(2, Math.round(len / step)) : 1;
@@ -1228,24 +1235,24 @@
         o.push(f1(x0 + (x1 - x0) * t3 + nx * j), f1(y0 + (y1 - y0) * t3 + ny * j));
       }
     };
-    edge(x, y, x + w, y, sides.includes("t"));
-    edge(x + w, y, x + w, y + h2, sides.includes("r"));
-    edge(x + w, y + h2, x, y + h2, sides.includes("b"));
+    edge(x, y, x + w2, y, sides.includes("t"));
+    edge(x + w2, y, x + w2, y + h2, sides.includes("r"));
+    edge(x + w2, y + h2, x, y + h2, sides.includes("b"));
     edge(x, y + h2, x, y, sides.includes("l"));
     return L2(...o);
   };
   var p = (d, f3, x = "") => `<path d="${d}" fill="${f3}" ${x}/>`;
-  var ln = (d, s, w = 3, x = "") => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+  var ln = (d, s, w2 = 3, x = "") => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w2}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
   var c = (d, f3, x = "") => `<g ${x}><path d="${d}" fill="#140d2b" opacity=".13" transform="translate(2.2 3.6)"/><path d="${d}" fill="#140d2b" opacity=".17" transform="translate(1 1.7)"/><path d="${d}" fill="${f3}"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1"/></g>`;
-  var pat = (d, w, h2, inner, tr = "", op = 1) => {
+  var pat = (d, w2, h2, inner, tr = "", op = 1) => {
     const id = "p" + ++uid;
-    return `<defs><pattern id="${id}" width="${w}" height="${h2}" patternUnits="userSpaceOnUse" patternTransform="${tr}">${inner}</pattern></defs><path d="${d}" fill="url(#${id})" opacity="${op}"/>`;
+    return `<defs><pattern id="${id}" width="${w2}" height="${h2}" patternUnits="userSpaceOnUse" patternTransform="${tr}">${inner}</pattern></defs><path d="${d}" fill="url(#${id})" opacity="${op}"/>`;
   };
   var ht = (d, col = "#000", s = 5, op = 0.18, r = 0.3) => pat(d, s, s, `<circle cx="${s / 2}" cy="${s / 2}" r="${s * r}" fill="${col}"/>`, "rotate(38)", op);
   var sp = (d, col, s = 10, a = 45, op = 1, k2 = 0.5) => pat(d, s, s, `<rect width="${s * k2}" height="${s}" fill="${col}"/>`, `rotate(${a})`, op);
   var gg = (d, col, s = 14, a = 0, op = 1) => pat(d, s, s, `<rect width="${s / 2}" height="${s}" fill="${col}" opacity=".5"/><rect width="${s}" height="${s / 2}" fill="${col}" opacity=".5"/>`, `rotate(${a})`, op);
-  var gr = (d, col, s = 10, op = 0.6, w = 0.8) => pat(d, s, s, `<path d="M0 0H${s}M0 0V${s}" stroke="${col}" stroke-width="${w}" fill="none"/>`, "", op);
-  var ru = (d, col, s = 10, op = 0.7, w = 0.9) => pat(d, s, s, `<path d="M0 ${s - 1}H${s}" stroke="${col}" stroke-width="${w}"/>`, "", op);
+  var gr = (d, col, s = 10, op = 0.6, w2 = 0.8) => pat(d, s, s, `<path d="M0 0H${s}M0 0V${s}" stroke="${col}" stroke-width="${w2}" fill="none"/>`, "", op);
+  var ru = (d, col, s = 10, op = 0.7, w2 = 0.9) => pat(d, s, s, `<path d="M0 ${s - 1}H${s}" stroke="${col}" stroke-width="${w2}"/>`, "", op);
   var nw = (d, col = "#3c3a38", op = 0.55) => pat(d, 46, 21, `<path d="M1 3H40M1 7H44M1 11H31M1 15H42M1 19H37" stroke="${col}" stroke-width="1.5" stroke-dasharray="7 1.6 11 1.4 4 1.7 9 1.5"/>`, "", op);
   var sh = (d, col = "#140d2b", op = 0.12) => p(d, col, `opacity="${op}"`);
   var g = (tr, ...s) => `<g transform="${tr}">${s.flat(9).join("")}</g>`;
@@ -1256,28 +1263,28 @@
   };
   var T = (str2, font, size, x, y, fill, o = {}) => {
     const F2 = glyphs_default[font], k2 = size / 1e3;
-    let w = 0;
+    let w2 = 0;
     const out = [], sp2 = (o.sp || 0) / k2;
     for (const ch of str2) {
       if (ch === " ") {
-        w += 260;
+        w2 += 260;
         continue;
       }
       const q = F2[ch];
       if (!q) continue;
-      out.push(`<path transform="translate(${w} 0)" d="${q[1]}"/>`);
-      w += q[0] + sp2;
+      out.push(`<path transform="translate(${w2} 0)" d="${q[1]}"/>`);
+      w2 += q[0] + sp2;
     }
-    const ax = o.a === "l" ? 0 : o.a === "r" ? -w * k2 : -w * k2 / 2;
+    const ax = o.a === "l" ? 0 : o.a === "r" ? -w2 * k2 : -w2 * k2 / 2;
     return `<g transform="translate(${f1(x + ax)} ${y}) scale(${k2})" fill="${fill}" ${o.x || ""}>${out.join("")}</g>`;
   };
-  var petals = (cx, cy, r, n, w, col, cut2 = c) => {
+  var petals = (cx, cy, r, n, w2, col, cut2 = c) => {
     let s = "";
-    for (let i = 0; i < n; i++) s += g(`rotate(${i * 360 / n} ${cx} ${cy})`, cut2(O(cx, cy - r * 0.62, w, r * 0.42), col));
+    for (let i = 0; i < n; i++) s += g(`rotate(${i * 360 / n} ${cx} ${cy})`, cut2(O(cx, cy - r * 0.62, w2, r * 0.42), col));
     return s;
   };
-  var leaf = (x, y, l, w, a, col, vein = "#ffffff66") => g(`translate(${x} ${y}) rotate(${a})`, c(`M0 0C${w} ${-l * 0.3} ${w} ${-l * 0.75} 0 ${-l}C${-w} ${-l * 0.75} ${-w} ${-l * 0.3} 0 0z`, col), ln(`M0 ${-l * 0.08}V${-l * 0.86}`, vein, 1.2));
-  var wrap = (w, h2, body, x = 0, y = 0) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h2}" width="${w}" height="${h2}">${body.flat(9).join("")}</svg>`;
+  var leaf = (x, y, l, w2, a, col, vein = "#ffffff66") => g(`translate(${x} ${y}) rotate(${a})`, c(`M0 0C${w2} ${-l * 0.3} ${w2} ${-l * 0.75} 0 ${-l}C${-w2} ${-l * 0.75} ${-w2} ${-l * 0.3} 0 0z`, col), ln(`M0 ${-l * 0.08}V${-l * 0.86}`, vein, 1.2));
+  var wrap = (w2, h2, body, x = 0, y = 0) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w2} ${h2}" width="${w2}" height="${h2}">${body.flat(9).join("")}</svg>`;
 
   // src/render/shapes.js
   var dark = (h2) => {
@@ -1291,30 +1298,30 @@
     const pt = { none: "", dots: ht(d, ink, 15, 0.75, 0.2), stripes: sp(d, ink, 15, 45, 0.35), gingham: gg(d, ink, 15, 0, 0.7), grid: gr(d, ink, 10, 0.55, 0.9), ruled: ru(d, ink, 13, 0.6, 1), news: nw(d, dark(i.color) ? "#fff" : "#3c3a38", 0.45) }[i.pat];
     return wrap(W3, H, [i.shape === "torn" ? p(torn(m - 2, m - 2, W3 - 2 * m + 4, H - 2 * m + 4, (i.seed || 1) + 50, "trbl", 2.4), dark(i.color) ? "#efeae0" : "#ffffff") : "", c(d, i.color), pt]);
   }
-  function framePath(kind, w, h2, seed = 3) {
+  function framePath(kind, w2, h2, seed = 3) {
     const q = new Path2D();
-    if (kind === "round") q.roundRect ? q.roundRect(0, 0, w, h2, Math.min(w, h2) * 0.09) : q.rect(0, 0, w, h2);
-    else if (kind === "circle") q.ellipse(w / 2, h2 / 2, w / 2, h2 / 2, 0, 0, 7);
+    if (kind === "round") q.roundRect ? q.roundRect(0, 0, w2, h2, Math.min(w2, h2) * 0.09) : q.rect(0, 0, w2, h2);
+    else if (kind === "circle") q.ellipse(w2 / 2, h2 / 2, w2 / 2, h2 / 2, 0, 0, 7);
     else if (kind === "arch") {
-      const r = Math.min(w / 2, h2);
+      const r = Math.min(w2 / 2, h2);
       q.moveTo(0, h2);
       q.lineTo(0, r);
-      q.ellipse(w / 2, r, w / 2, r, 0, Math.PI, 0);
-      q.lineTo(w, h2);
+      q.ellipse(w2 / 2, r, w2 / 2, r, 0, Math.PI, 0);
+      q.lineTo(w2, h2);
       q.closePath();
     } else if (kind === "heart") {
-      const s = 100, m = new DOMMatrix().scale(w / 176, h2 / 160).translate(-12, -18);
+      const s = 100, m = new DOMMatrix().scale(w2 / 176, h2 / 160).translate(-12, -18);
       q.addPath(new Path2D(heart(100, 98, s * 0.86)), m);
     } else if (kind === "torn") {
-      const k2 = 200 / w;
+      const k2 = 200 / w2;
       q.addPath(new Path2D(torn(2, 2, 196, h2 * k2 - 4, seed, "trbl", 2.6)), new DOMMatrix().scale(1 / k2));
-    } else q.rect(0, 0, w, h2);
+    } else q.rect(0, 0, w2, h2);
     return q;
   }
 
   // src/library/goals.js
   var A = [];
-  var S = (id, ar, en, cat, kw, st, art, size = [200, 200]) => A.push({ id, ar, en, cat, kw, st, art, w: size[0], h: size[1] });
+  var S = (id, ar, en, cat, kw, st4, art, size = [200, 200]) => A.push({ id, ar, en, cat, kw, st: st4, art, w: size[0], h: size[1] });
   S("gradcap", "قبعة تخرج", "Graduation cap", "study", "تخرج جامعة نجاح شهادة خريج حفل graduate university", "student,magazine,luxe", () => [
     c("M52 104v44c14 20 82 20 96 0v-44z", C.navy),
     ht("M52 104v44c14 20 82 20 96 0v-44z", "#000", 5, 0.3),
@@ -1817,7 +1824,7 @@
   ]);
   S("malwiya", "ملوية سامراء", "Samarra Malwiya", "iraq", "ملوية سامراء العراق اثار تراث minaret heritage iraq", "vintage,kraft,magazine", () => [
     c(R(22, 160, 156, 24, 2), "#b98a55"),
-    [[34, 132, 132, 30], [48, 104, 104, 30], [62, 76, 76, 30], [74, 50, 52, 28], [84, 30, 32, 22]].map(([x, y, w, h2], i) => [c(L2(x, y + h2, x + 5, y + 4, x + w - 5, y, x + w, y + h2), i % 2 ? "#d8ab6e" : "#e2ba80"), ln(`M${x + 6} ${y + 9}L${x + w - 6} ${y + 5}`, "#a4713c", 3), ht(L2(x + w * 0.6, y + h2, x + w * 0.62, y + 2, x + w - 5, y, x + w, y + h2), "#5b3410", 5, 0.3)]),
+    [[34, 132, 132, 30], [48, 104, 104, 30], [62, 76, 76, 30], [74, 50, 52, 28], [84, 30, 32, 22]].map(([x, y, w2, h2], i) => [c(L2(x, y + h2, x + 5, y + 4, x + w2 - 5, y, x + w2, y + h2), i % 2 ? "#d8ab6e" : "#e2ba80"), ln(`M${x + 6} ${y + 9}L${x + w2 - 6} ${y + 5}`, "#a4713c", 3), ht(L2(x + w2 * 0.6, y + h2, x + w2 * 0.62, y + 2, x + w2 - 5, y, x + w2, y + h2), "#5b3410", 5, 0.3)]),
     c("M90 30v-10a10 10 0 0 1 20 0v10z", "#d8ab6e"),
     c("M92 184v-14a8 8 0 0 1 16 0v14z", C.brown)
   ]);
@@ -2021,7 +2028,7 @@
 
   // src/library/decor.js
   var A2 = [];
-  var S2 = (id, ar, en, kw, st, art, size = [200, 200], cat = "decor") => A2.push({ id, ar, en, cat, kw, st, art, w: size[0], h: size[1] });
+  var S2 = (id, ar, en, kw, st4, art, size = [200, 200], cat = "decor") => A2.push({ id, ar, en, cat, kw, st: st4, art, w: size[0], h: size[1] });
   var W2 = (...a) => S2(...a.slice(0, 6), a[6] || [260, 56], "tape");
   var N = (...a) => S2(...a.slice(0, 6), a[6] || [200, 200], "paper");
   var bow = (k2, k22, k3, tex) => {
@@ -2115,9 +2122,9 @@
     const d = "M10 12H230V46a14 14 0 0 0 0 28V108H10V74a14 14 0 0 0 0 -28z";
     return [c(d, C.blush), ln("M22 22H218M22 98H218", C.rose, 2), ln("M58 18V102", C.rose, 2, 'stroke-dasharray="5 5"'), c(heart(36, 58, 11), C.rose)];
   }, [240, 120]);
-  var stampEdge = (x, y, w, h2, r = 5) => {
+  var stampEdge = (x, y, w2, h2, r = 5) => {
     let d = `M${x} ${y}`;
-    const n = Math.round(w / (r * 3)), m = Math.round(h2 / (r * 3)), a = w / n, b2 = h2 / m;
+    const n = Math.round(w2 / (r * 3)), m = Math.round(h2 / (r * 3)), a = w2 / n, b2 = h2 / m;
     for (let i = 0; i < n; i++) d += `h${a / 2 - r}a${r} ${r} 0 0 0 ${2 * r} 0h${a / 2 - r}`;
     for (let i = 0; i < m; i++) d += `v${b2 / 2 - r}a${r} ${r} 0 0 0 0 ${2 * r}v${b2 / 2 - r}`;
     for (let i = 0; i < n; i++) d += `h${-(a / 2 - r)}a${r} ${r} 0 0 0 ${-2 * r} 0h${-(a / 2 - r)}`;
@@ -2141,10 +2148,10 @@
 
   // src/library/marks.js
   var A3 = [];
-  var S3 = (id, ar, en, cat, kw, st, art, size = [200, 200]) => A3.push({ id, ar, en, cat, kw, st, art, w: size[0], h: size[1] });
+  var S3 = (id, ar, en, cat, kw, st4, art, size = [200, 200]) => A3.push({ id, ar, en, cat, kw, st: st4, art, w: size[0], h: size[1] });
   var F = R(0, 0, 240, 180);
   var card = (...x) => clip(F, ...x, ht(F, "#1a1030", 5, 0.07));
-  var scene = (id, ar, en, kw, st, art) => S3(id, ar, en, "scene", kw, st, () => card(...art()), [240, 180]);
+  var scene = (id, ar, en, kw, st4, art) => S3(id, ar, en, "scene", kw, st4, () => card(...art()), [240, 180]);
   var stars = (n, seed, h2) => {
     const r = rng2(seed);
     return Array.from({ length: n }, () => p(O(Math.round(r() * 240), Math.round(r() * h2), r() * 1.4 + 0.7), "#fff"));
@@ -2155,9 +2162,9 @@
   scene("sc-kurdistan", "بحيرة الجبل", "Mountain lake", "جبل كردستان دوكان بحيرة طبيعة lake", "minimal,editorial,pastel", () => [p(F, "#a9d6ef"), p("M0 96L40 40L70 78L110 22L160 84L196 50L240 92V120H0z", "#6d86b5"), p(L2(110, 22, 128, 45, 114, 42, 104, 50, 95, 43), "#fff"), p(L2(40, 40, 52, 55, 40, 54, 30, 54), "#fff"), p("M0 116C40 92 80 108 120 100S200 92 240 108V130H0z", "#3f7d5c"), p(R(0, 124, 240, 56), "#4b8fc4"), [134, 146, 160].map((y, i) => ln(`M${20 + i * 40} ${y}h70`, "#cfe9f7", 2.5, 'opacity=".8"')), [18, 34, 206, 222].map((x, i) => [p(L2(x, 74 + i % 2 * 14, x + 14, 130, x - 14, 130), "#1f4d3c"), p(R(x - 2, 128, 4, 8), C.brown)])]);
   scene("sc-beach", "شاطئ أزرق", "Blue beach", "بحر شاطئ عطلة صيف beach", "coquette,pastel,bold", () => [p(F, "#8fd4ee"), c(O(196, 38, 18), C.butter), p(R(0, 64, 240, 60), "#2f9fc4"), p("M0 104C30 94 60 112 92 104S160 94 190 106S230 102 240 100V180H0z", "#fff"), p("M0 114C30 104 60 122 92 114S160 104 190 116S230 112 240 110V180H0z", C.sand), c("M46 150C50 112 116 112 120 150C108 142 100 142 94 150C88 142 78 142 72 150C66 142 58 142 46 150z", C.red), ln("M83 120V176", C.brown, 4), c(L2(138, 156, 190, 146, 204, 154, 152, 166), C.pink), c(star(214, 168, 9, 4), C.coral), c("M150 74L150 46L172 72z", "#fff"), c("M138 78H178L170 88H146z", C.red)]);
   scene("sc-airplane", "من شباك الطيارة", "Airplane window", "طيارة شباك سفر غيوم window seat", "editorial,magazine,minimal", () => [p(F, "#dfe4ec"), c(R(62, 8, 116, 164, 56), "#f7f9fc"), clip(R(76, 22, 88, 136, 42), p(R(70, 20, 100, 140), "#7fbfe8"), p(R(70, 20, 100, 40), "#5aa4d8"), c(O(92, 132, 26, 18), "#fff"), c(O(130, 142, 34, 20), "#fff"), c(O(160, 126, 20, 14), "#fff"), c(L2(164, 96, 90, 118, 96, 124, 170, 122), "#e9eef6"), c(L2(92, 116, 86, 100, 94, 98, 102, 114), C.red)), ln(R(76, 22, 88, 136, 42), "#b6c0d0", 4)]);
-  scene("sc-city", "مدينة بالليل", "City at night", "مدينة ليل ابراج شغل city night", "luxe,bold,editorial", () => [p(F, "#1c1f4a"), stars(26, 4, 70), c(O(196, 36, 15), C.butter), [[0, 70, 34], [38, 46, 28], [70, 84, 30], [104, 30, 30], [138, 62, 36], [178, 78, 26], [206, 52, 34]].map(([x, y, w], i) => [p(R(x, y, w, 120), ["#34387a", "#2a2d64", "#41468f"][i % 3]), Array.from({ length: 24 }, (_, j) => (i * 7 + j * 5) % 3 ? p(R(x + 5 + j % 3 * (w / 3.4), y + 8 + Math.floor(j / 3) * 13, 5, 6), j % 4 ? C.butter : C.coral) : "")]), p(R(0, 160, 240, 20), "#12132f"), ln("M10 170H230", C.butter, 2, 'stroke-dasharray="14 12"')]);
+  scene("sc-city", "مدينة بالليل", "City at night", "مدينة ليل ابراج شغل city night", "luxe,bold,editorial", () => [p(F, "#1c1f4a"), stars(26, 4, 70), c(O(196, 36, 15), C.butter), [[0, 70, 34], [38, 46, 28], [70, 84, 30], [104, 30, 30], [138, 62, 36], [178, 78, 26], [206, 52, 34]].map(([x, y, w2], i) => [p(R(x, y, w2, 120), ["#34387a", "#2a2d64", "#41468f"][i % 3]), Array.from({ length: 24 }, (_, j) => (i * 7 + j * 5) % 3 ? p(R(x + 5 + j % 3 * (w2 / 3.4), y + 8 + Math.floor(j / 3) * 13, 5, 6), j % 4 ? C.butter : C.coral) : "")]), p(R(0, 160, 240, 20), "#12132f"), ln("M10 170H230", C.butter, 2, 'stroke-dasharray="14 12"')]);
   scene("sc-desk", "زاوية الدراسة", "Study corner", "مكتب دراسة غرفة لابتوب كتب desk", "student,pastel,coquette", () => [p(F, "#f6cfd6"), p(R(0, 128, 240, 52), "#b97b4d"), c(R(150, 16, 70, 60, 2), C.white), p(R(156, 22, 58, 48), C.sky), ln("M185 22V70M156 46h58", C.white, 3), c(R(20, 34, 86, 7, 2), C.brown), [[24, C.red, 24], [33, C.blue, 28], [42, C.mus, 22], [51, C.green, 27], [60, C.plum, 24]].map(([x, k2, h2]) => c(R(x, 34 - h2, 8, h2), k2)), c(O(88, 24, 9, 9), C.green), c(R(82, 28, 13, 7), C.coral), c(R(70, 82, 82, 50, 4), C.ink), p(R(76, 88, 70, 38), "#e8f3ff"), ln("M84 98h30M84 106h42M84 114h24", C.blue, 3), c(R(60, 130, 102, 7, 3), C.gray), c("M178 108h22v16q0 8 -11 8t-11 -8z", C.white), ln("M200 112q9 0 0 12", C.white, 3), c(R(22, 118, 34, 12, 2), C.mus), c(R(26, 107, 28, 11, 2), C.red)]);
-  scene("sc-road", "طريق مفتوح", "Open road", "طريق سفر سيارة مغامرة road trip", "vintage,magazine,kraft", () => [p(F, "#ffd08a"), c(O(120, 76, 32), "#fff0c0"), p("M0 96L46 62L84 90L128 58L176 92L212 66L240 88V180H0z", "#d9784e"), p("M0 104C60 90 180 90 240 104V180H0z", "#a8562f"), p(L2(112, 98, 128, 98, 196, 180, 44, 180), "#3a3450"), [[118.5, 104, 3, 8], [117.5, 120, 5, 13], [116, 142, 8, 20]].map(([x, y, w, h2]) => p(R(x, y, w, h2), C.butter)), [[22, 118], [214, 126]].map(([x, y]) => ln(`M${x} ${y + 26}V${y - 14}M${x} ${y + 6}h-9v-10M${x} ${y + 12}h9v-12`, "#2f6b4a", 6))]);
+  scene("sc-road", "طريق مفتوح", "Open road", "طريق سفر سيارة مغامرة road trip", "vintage,magazine,kraft", () => [p(F, "#ffd08a"), c(O(120, 76, 32), "#fff0c0"), p("M0 96L46 62L84 90L128 58L176 92L212 66L240 88V180H0z", "#d9784e"), p("M0 104C60 90 180 90 240 104V180H0z", "#a8562f"), p(L2(112, 98, 128, 98, 196, 180, 44, 180), "#3a3450"), [[118.5, 104, 3, 8], [117.5, 120, 5, 13], [116, 142, 8, 20]].map(([x, y, w2, h2]) => p(R(x, y, w2, h2), C.butter)), [[22, 118], [214, 126]].map(([x, y]) => ln(`M${x} ${y + 26}V${y - 14}M${x} ${y + 6}h-9v-10M${x} ${y + 12}h9v-12`, "#2f6b4a", 6))]);
   scene("sc-room", "غرفة أحلامي", "Dream room", "غرفة ديكور بيت راحة room", "minimal,coquette,pastel", () => [p(F, "#cfe0d6"), p(R(0, 132, 240, 48), "#e2c49b"), c(R(26, 28, 44, 56, 2), C.white), p(R(31, 33, 34, 46), C.coral), p(O(48, 52, 9), C.butter), c(R(78, 38, 34, 42, 2), C.white), leaf(95, 74, 28, 8, 0, C.green), c(R(60, 94, 124, 40, 12), "#f3efe6"), c(R(48, 108, 22, 38, 8), "#e7e0d2"), c(R(174, 108, 22, 38, 8), "#e7e0d2"), c(R(64, 122, 116, 22, 6), "#faf7f0"), ro(-10, 92, 112, c(R(80, 98, 26, 26, 4), C.mus)), ro(8, 154, 112, c(R(142, 98, 26, 26, 4), C.rose)), ln("M212 146V62", C.ink, 3), c(L2(198, 66, 226, 66, 219, 44, 205, 44), C.butter), c(O(120, 164, 76, 10), "#c46a58")]);
   scene("sc-stars", "ليلة صافية", "Starry night", "نجوم ليل صحراء امنية desert wish", "luxe,pastel,vintage", () => [p(F, "#251e52"), p(R(0, 60, 240, 60), "#3f2f77"), p("M20 0C70 40 120 60 240 74V40C160 34 110 20 70 0z", "#6a55a8", 'opacity=".6"'), stars(60, 9, 110), ln("M170 18L132 40", "#fff", 2.5), p(star(172, 17, 6, 2, 4), "#fff"), p("M0 128C60 104 120 134 170 116S220 118 240 122V180H0z", "#8a4a6b"), p("M0 146C50 130 100 158 150 142S220 140 240 148V180H0z", "#5c2f52"), c(L2(70, 118, 98, 152, 42, 152), C.coral), p(L2(70, 126, 80, 152, 60, 152), C.butter)]);
   scene("sc-garden", "حديقة البيت", "Home garden", "حديقة ورد بيت عائلة garden", "coquette,vintage,kraft", () => [p(F, "#cdeaf4"), c(R(130, 48, 90, 80), C.cream), c(L2(175, 16, 232, 56, 118, 56), C.red), c(R(164, 88, 24, 42, 2), C.blue), c(R(138, 74, 18, 20), C.sky), c(R(196, 74, 18, 20), C.sky), p("M0 118C80 104 160 122 240 112V180H0z", "#79bd7a"), Array.from({ length: 12 }, (_, i) => c(L2(4 + i * 20, 118, 10 + i * 20, 110, 16 + i * 20, 118, 16 + i * 20, 146, 4 + i * 20, 146), C.white)), ln("M0 126H240", C.white, 5), [[20, 158, C.red], [48, 164, C.mus], [78, 156, C.pink], [110, 166, C.red], [142, 158, C.lilac], [172, 164, C.mus], [204, 156, C.pink], [228, 166, C.red]].map(([x, y, k2]) => [petals(x, y, 13, 6, 4, k2, p), p(O(x, y, 3.4), C.white)]), c(O(54, 76, 30, 26), C.green), c(R(50, 96, 8, 26), C.brown)]);
@@ -2179,7 +2186,7 @@
   badge("study", "ساعة تركيز", "Focus hour", "تركيز دراسة ساعة مؤقت focus", C.red, "#fdeae5", () => [c(R(66, 48, 68, 9, 3), C.brown), c(R(66, 143, 68, 9, 3), C.brown), c("M72 57H128C128 84 108 90 108 100C108 110 128 116 128 143H72C72 116 92 110 92 100C92 90 72 84 72 57z", "#fff"), p("M80 74H120C116 86 104 90 100 98C96 90 84 86 80 74zM78 143C80 126 96 126 100 112C104 126 120 126 122 143z", C.mus)]);
   badge("clean", "أرتب غرفتي", "Tidy up", "ترتيب تنظيف غرفة clean", C.mint, "#eaf8f2", () => [ro(28, 100, 96, c(R(96, 34, 8, 74, 3), C.brown), c(R(80, 104, 40, 14, 4), C.red), c(L2(80, 118, 120, 118, 130, 158, 70, 158), C.mus), ln("M84 126L78 154M96 126L94 154M108 126L110 154M116 126L122 154", "#b87408", 2.6)), c(star(62, 72, 13, 4, 4), C.green)]);
   badge("kind", "أساعد شخص", "Help someone", "مساعدة عطاء صدقة خير kindness", C.coral, "#ffefe9", () => [c("M44 118C60 104 80 106 94 114H116q8 4 2 12H96C114 128 128 116 146 106C156 104 158 112 152 118C136 136 118 146 98 146C80 146 66 138 44 138z", C.skin), c(heart(104, 78, 26), C.red)]);
-  var DT = (id, ar, en, kw, st, art, size) => S3(id, ar, en, "date", kw, st, art, size);
+  var DT = (id, ar, en, kw, st4, art, size) => S3(id, ar, en, "date", kw, st4, art, size);
   DT("y27-magazine", "2027 قص مجلة", "2027 magazine cut", "2027 سنة جديدة راس السنة new year", "magazine,bold,editorial", () => [["2", "A", C.red, C.white, -6], ["0", "F", C.butter, C.ink, 5], ["2", "P", C.blue, C.white, -3], ["7", "A", C.ink, C.butter, 7]].map(([t3, f3, k2, k22, a], i) => ro(a, 38 + i * 62, 62, c(torn(10 + i * 62, 14 + i % 2 * 5, 58, 88, 100 + i, "trbl", 2.4), k2), i === 1 ? sp(torn(10 + i * 62, 19, 58, 88, 101, "trbl", 2.4), C.mus, 9, 45, 0.5) : i === 2 ? ht(torn(10 + i * 62, 14, 58, 88, 102, "trbl", 2.4), "#000", 5, 0.2) : "", T(t3, f3, 74, 39 + i * 62, 86 + i % 2 * 5, k22))), [264, 122]);
   DT("y27-balloon", "2027 بالونات", "2027 balloons", "2027 بالون حفلة party", "coquette,pastel", () => [..."2027"].map((t3, i) => [ln(`M${38 + i * 62} 96C${30 + i * 62} 116 ${46 + i * 62} 128 ${38 + i * 62} 146`, C.gray, 1.8), T(t3, "P", 96, 38 + i * 62, 92 - i % 2 * 8, "#c94f78", { x: 'stroke="#c94f78" stroke-width="120" stroke-linejoin="round"' }), T(t3, "P", 96, 38 + i * 62, 90 - i % 2 * 8, i % 2 ? "#ffc2d5" : C.pink, { x: `stroke="${i % 2 ? "#ffc2d5" : C.pink}" stroke-width="80" stroke-linejoin="round"` }), p(O(26 + i * 62, 36 - i % 2 * 8, 4, 8), "#fff", 'opacity=".9"')]), [262, 150]);
   DT("y27-gold", "2027 ذهبي", "2027 gold", "2027 ذهب فخم luxe", "luxe,vintage", () => [c(R(8, 8, 244, 104, 4), "#17152b"), ln(R(16, 16, 228, 88, 2), C.gold, 2), T("2027", "F", 84, 130, 88, "#8a5a14", { sp: 4 }), T("2027", "F", 84, 128, 85, C.mus, { sp: 4 }), [[30, 30], [230, 30], [30, 90], [230, 90]].map(([x, y]) => p(star(x, y, 9, 2.6, 4), C.butter))], [260, 120]);
@@ -2195,7 +2202,7 @@
     return [ln(O(x, y, 11), C.green, 2.2), T(String(i + 1), "A", 11, x, y + 4, C.gray)];
   })], [240, 200]);
   DT("month-strip", "شريط أشهر السنة", "Twelve-month strip", "اشهر السنة خطة year plan", "editorial,student", () => [c(R(6, 8, 308, 60, 3), C.white), ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"].map((m, i) => [p(R(8 + i * 25.4, 10, 24.4, 56), [C.sky, C.mint, C.butter, C.coral, C.pink, C.lilac][i % 6]), T(m, "A", 11, 20.4 + i * 25.4, 28, C.ink), ln(R(13 + i * 25.4, 38, 15, 15, 2), C.ink, 1.8)])], [320, 76]);
-  var num = (n, k2, k22, st) => DT("num-" + n, "رقم " + n, "Number " + n, "رقم هدف ترتيب number goal " + n, st, () => [n % 2 ? c(scallop(70, 70, 56, 14), k2) : ro(-6, 70, 70, c(torn(14, 14, 112, 112, n * 7, "trbl", 3), k2)), n % 2 ? ln(O(70, 70, 46), k22, 2, 'stroke-dasharray="5 5"') : "", T(String(n), "F", 84, 70, 99, k22)], [140, 140]);
+  var num = (n, k2, k22, st4) => DT("num-" + n, "رقم " + n, "Number " + n, "رقم هدف ترتيب number goal " + n, st4, () => [n % 2 ? c(scallop(70, 70, 56, 14), k2) : ro(-6, 70, 70, c(torn(14, 14, 112, 112, n * 7, "trbl", 3), k2)), n % 2 ? ln(O(70, 70, 46), k22, 2, 'stroke-dasharray="5 5"') : "", T(String(n), "F", 84, 70, 99, k22)], [140, 140]);
   num(1, C.red, C.white, "bold,student");
   num(2, C.blue, C.butter, "magazine,student");
   num(3, C.mus, C.ink, "pastel,student");
@@ -2203,7 +2210,8 @@
 
   // src/library/ink.js
   var A4 = [];
-  var S4 = (id, ar, en, cat, c2, st, art, size = [200, 220]) => A4.push({ id: "i-" + id, ar, en, cat, c: c2, kw: "", st, art, w: size[0], h: size[1], look: "ink" });
+  var inkMaker = (A11) => (id, ar, en, cat, c2, st4, art, size = [200, 220]) => A11.push({ id: "i-" + id, ar, en, cat, c: c2, kw: "", st: st4, art, w: size[0], h: size[1], look: "ink" });
+  var S4 = inkMaker(A4);
   var K = "#221a1e";
   var RO = "#d98a8f";
   var TE = "#c4634a";
@@ -2218,10 +2226,10 @@
   var WO = "#b98a5e";
   var GO = "#d6a549";
   var b = (d, col) => `<path d="${d}" fill="${col}" transform="translate(-4 4)"/>`;
-  var k = (d, w = 2.6) => `<path d="${d}" fill="none" stroke="${K}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  var k = (d, w2 = 2.6) => `<path d="${d}" fill="none" stroke="${K}" stroke-width="${w2}" stroke-linecap="round" stroke-linejoin="round"/>`;
   var f = (d, col = K) => `<path d="${d}" fill="${col}"/>`;
-  var bk = (d, col, w) => b(d, col) + k(d, w);
-  var dots = (n, x, y, w, h2, r = 1.6) => Array.from({ length: n }, (_, i) => f(O(x + i * 47 % 100 / 100 * w, y + i * 71 % 100 / 100 * h2, r))).join("");
+  var bk = (d, col, w2) => b(d, col) + k(d, w2);
+  var dots = (n, x, y, w2, h2, r = 1.6) => Array.from({ length: n }, (_, i) => f(O(x + i * 47 % 100 / 100 * w2, y + i * 71 % 100 / 100 * h2, r))).join("");
   var flower = (x, y, r, col) => g(`translate(${x} ${y}) scale(${r / 20})`, b("M0-20C14-22 22-8 18 4 14 18-6 22-16 12-26 0-16-20 0-20z", col), k("M0-20C14-22 22-8 18 4 14 18-6 22-16 12-26 0-16-20 0-20zM-2-10c8-3 13 4 9 10-5 7-16 4-15-4 1-6 8-7 10-2 1 4-4 5-5 2M-12 6c4 8 16 9 22 2", 2.4));
   var lf = (x, y, a, s = 1, col = SA) => g(`translate(${x} ${y}) rotate(${a}) scale(${s})`, b("M0 0C10-8 11-26 0-38-11-26-10-8 0 0z", col), k("M0 0C10-8 11-26 0-38-11-26-10-8 0 0zM0 6V-30", 2));
   var wheel = (x, y, r) => f(O(x, y, r)) + f(O(x, y, r * 0.58), CR) + k(O(x, y, r * 0.58), 2) + k(`M${x} ${y - r * 0.5}V${y + r * 0.5}M${x - r * 0.5} ${y}H${x + r * 0.5}`, 2);
@@ -2276,7 +2284,7 @@
   S4("ringlight", "زاوية المحتوى", "Content corner", "business", "content onlineshop podcast", "clean,coquette,collage", () => [bk("M100 14a56 56 0 1 0 .1 0zM100 30a40 40 0 1 1-.1 0z", BU), bk(R(84, 42, 32, 58, 5), CR), f("M94 60l16 10-16 10z", WI), k("M100 126v44M100 160l-34 44M100 160l34 44M100 160v46", 3.4), k("M30 24l-12-8M28 70H12M170 24l12-8M172 70h16", 2.6)], [200, 212]);
   S4("design", "لوحة تصميم", "Swatches", "business", "design art project", "collage,editorial,bold", () => [...[[-40, TE], [-20, BU], [0, SA], [20, PE], [40, WI]].map(([a, q]) => ro(a, 100, 190, bk(R(78, 24, 44, 172, 4), CR), b(R(78, 24, 44, 100, 4), q), k(R(78, 24, 44, 100, 4), 2))), f(O(100, 184, 5))], [200, 206]);
   S4("gradcap", "قبعة تخرج", "Graduation cap", "study", "graduation study", "academia,editorial,clean", () => [bk("M58 92v44c16 22 68 22 84 0V92z", "#4a4458"), bk(L2(100, 40, 188, 82, 100, 124, 12, 82), "#4a4458"), k("M100 82c30 4 58 6 62 14v40", 2.8), bk("M154 134h16l6 34c-8 4-20 4-28 0z", GO), k("M162 140v26", 1.6), f(star(40, 32, 12, 3, 4), GO), f(star(170, 30, 9, 2, 4), GO)], [200, 176]);
-  S4("books", "كتب وچاي", "Books and tea", "study", "study reading library tea", "academia,scrapbook,vintage", () => [...[[24, 160, 150, WI], [34, 132, 132, PE], [20, 104, 146, BU]].flatMap(([x, y, w, q]) => [bk(R(x, y, w, 28, 3), q), b(R(x + w - 26, y + 6, 24, 16), CR), k(`M${x + w - 26} ${y + 6}h26M${x + w - 26} ${y + 22}h26M${x + w - 24} ${y + 14}h22M${x + 14} ${y}v28M${x + 24} ${y}v28`, 1.8)]), bk("M72 58h40c0 14-6 20-8 28l4 14H76l4-14c-2-8-8-14-8-28z", TE), k("M60 102h64", 3), k("M84 46c-6-8 6-12 0-22M100 46c-6-8 6-12 0-22", 2.2)], [196, 194]);
+  S4("books", "كتب وچاي", "Books and tea", "study", "study reading library tea", "academia,scrapbook,vintage", () => [...[[24, 160, 150, WI], [34, 132, 132, PE], [20, 104, 146, BU]].flatMap(([x, y, w2, q]) => [bk(R(x, y, w2, 28, 3), q), b(R(x + w2 - 26, y + 6, 24, 16), CR), k(`M${x + w2 - 26} ${y + 6}h26M${x + w2 - 26} ${y + 22}h26M${x + w2 - 24} ${y + 14}h22M${x + 14} ${y}v28M${x + 24} ${y}v28`, 1.8)]), bk("M72 58h40c0 14-6 20-8 28l4 14H76l4-14c-2-8-8-14-8-28z", TE), k("M60 102h64", 3), k("M84 46c-6-8 6-12 0-22M100 46c-6-8 6-12 0-22", 2.2)], [196, 194]);
   S4("stetho", "سماعة طبية", "Stethoscope", "study", "medicine study", "clean,editorial,academia", () => [k("M58 14c-20 10-8 50 0 74 8 20 38 20 46 0 8-24 20-64 0-74", 5), k("M81 104v34c0 40 66 40 66 0v-20", 5), bk(O(147, 98, 22), WI), bk(O(147, 98, 11), CR), f(O(58, 14, 6)), f(O(104, 14, 6)), k("M20 150h20l8-18 12 40 10-22h14", 2.4)], [190, 184]);
   S4("blueprint", "هندسة", "Engineering", "study", "engineering study design", "clean,academia,editorial", () => [bk(L2(18, 60, 168, 40, 184, 160, 34, 180), PE), `<path d="M50 80l50-7 6 44-50 7zM100 73l44-6 10 72-88 12-4-32M76 77l3 22M118 98l30-4" fill="none" stroke="#f6ead9" stroke-width="2.4"/>`, bk("M92 44c0-40 74-44 78 0l12 2v10H80V46z", BU), k("M122 14v26M140 12v26", 2.4), ro(30, 40, 150, bk(R(34, 100, 10, 80), GO, 2), f("M34 180h10l-5 14z"))], [200, 200]);
   S4("plane", "طيارة", "Plane", "travel", "travel", "film,clean,vintage", () => [k("M8 160c40 10 70-4 92-34", 2), `<path d="M8 160c40 10 70-4 92-34" stroke="#f6ead9" stroke-width="2" stroke-dasharray="2 8" fill="none"/>`, bk("M188 24c8 8-4 24-14 34l-26 26 12 64-12 10-26-50-24 24 2 22-10 8-14-26-26-14 8-10 22 2 24-24-50-26 10-12 64 12 26-26c10-10 26-22 34-14z", CR), k("M158 46l10 10M118 84l12 12", 2), b("M20 40c4-14 22-14 26-4 12-4 20 14 8 18H22c-12 0-12-14-2-14z", SK), k("M20 40c4-14 22-14 26-4 12-4 20 14 8 18H22c-12 0-12-14-2-14z", 2)], [200, 180]);
@@ -2325,12 +2333,23 @@
   S4("desk-setup", "مكتب بشاشة كبيرة", "Desk with a big screen", "tech", "monitor office laptop decor content", "clean,editorial,film", () => [bk(R(54, 22, 142, 88, 6), K === "" ? K : PE), f(R(62, 30, 126, 72, 2), BL), b("M62 102l34-38 24 24 20-18 48 32z", SA), k("M62 102l34-38 24 24 20-18 48 32", 2), f(O(160, 48, 9), BU), k(R(62, 30, 126, 72, 2), 1.8), bk("M116 110h18l4 26h-26z", CR, 2.2), k("M98 136h54", 4), bk("M12 138h228v12H12z", WO), k("M30 150v46M222 150v46", 4), bk("M206 104h20l-3 34h-14z", TE, 2.2), lf(214, 104, -24, 0.8), lf(220, 104, 22, 0.9), bk(R(86, 128, 50, 8, 2), CR, 1.8), bk("M22 138c0-6 4-9 9-9s9 3 9 9z", LI, 2), k("M31 129V74l20-14", 3), bk("M42 50l22 10-14 14z", BU, 2.2)], [250, 200]);
   S4("speaker", "سبيكر صغير", "Little speaker", "tech", "speaker music party picnic", "vintage,film,scrapbook", () => [k("M66 56c0-34 70-34 70 0", 5), bk(R(28, 54, 146, 122, 22), TE), f(R(42, 68, 118, 94, 12), CR), k(R(42, 68, 118, 94, 12), 2), f(O(101, 115, 35)), k(O(101, 115, 35), 2), f(O(101, 115, 23), BU), f(O(101, 115, 8)), dots(18, 50, 76, 100, 78, 1.8), bk(O(46, 48, 7), BU, 2), k("M184 82c10 12 10 34 0 48M194 70c18 22 18 56 0 76", 2.6)], [214, 186]);
   S4("ereader", "قارئ كتب", "E-reader", "tech", "tablet reading", "academia,vintage,clean", () => [ro(8, 90, 110, bk(R(30, 20, 122, 170, 10), SA), f(R(42, 34, 98, 128, 2), CR), k(R(42, 34, 98, 128, 2), 1.8), k("M54 52h48M54 66h74M54 78h74M54 90h60M54 108h74M54 120h74M54 132h42", 2.2), k("M80 176h22", 3)), bk("M150 142h34v24c0 10-7 16-17 16s-17-6-17-16z", TE), k("M184 148c14-2 14 18 0 18M158 134c-4-6 4-8 0-14M170 134c-4-6 4-8 0-14", 2.2)], [212, 206]);
+  var SKN = "#d9a27e";
+  var hd = (x, y, r = 14) => [f(R(x - r * 0.42, y + r * 0.6, r * 0.84, r * 1.1, 2), SKN), f(O(x - r * 0.98, y + 2, r * 0.2, r * 0.3), SKN), f(O(x + r * 0.98, y + 2, r * 0.2, r * 0.3), SKN), f(`M${x - r} ${y + 4}C${x - r * 1.15} ${y - r * 1.5} ${x + r * 1.15} ${y - r * 1.5} ${x + r} ${y + 4}C${x + r * 0.9} ${y + r * 0.95} ${x + r * 0.45} ${y + r * 1.02} ${x} ${y + r * 1.02}S${x - r * 0.9} ${y + r * 0.95} ${x - r} ${y + 4}z`)];
+  S4("groom", "عريس من الخلف", "Groom from behind", "wedding", "suit wedding engagement", "editorial,film,luxury", () => [b(O(100, 92, 78), BU), hd(100, 40), f("M94 54h12l3 9-9 5-9-5z", "#fffaf2"), f("M72 72c8-7 18-10 28-10s20 3 28 10c10 6 13 16 14 30l3 38c1 8-5 12-12 13l-1 57H68l-1-57c-7-1-13-5-12-13l3-38c1-14 4-24 14-30z", "#2b2833"), k("M100 68v78M80 84c-4 18-4 34 0 48M120 84c4 18 4 34 0 48M92 146h16v64", 1.6), f(O(90, 132, 7, 5.5), SKN), f(O(110, 132, 7, 5.5), SKN), ...[0, 1, 2, 3].map((i) => flower(90 + i * 7, 122 - i % 2 * 5, 6, i % 2 ? CR : RO)), k("M96 134l-3 14M102 134l3 14", 2), k("M12 208c60-7 120-7 176 0", 2)], [200, 216]);
+  S4("traveller", "مسافر وجبال", "Traveller and mountains", "travel", "travel camping snow nature", "film,scrapbook,vintage", () => [b("M0 170L52 66l28 44 34-66 86 126z", SK), k("M0 170L52 66l28 44 34-66 86 126"), f("M114 44l20 30-10 5-10-9-10 10-5-7z", "#fff"), hd(98, 72), f("M72 102c6-9 16-12 26-12s20 3 26 12l8 44c1 8-8 10-11 3l-5-20-2 34H82l-2-34-5 20c-3 7-12 5-11-3z", TE), bk("M80 98c0-6 8-9 18-9s18 3 18 9v46c0 6-6 9-18 9s-18-3-18-9z", "#6f7c4e"), bk("M84 120h28v22H84z", BU, 2), k("M82 110h32M98 89v8M88 126h20", 2), bk("M82 84h32v9H82z", PE, 2), f("M80 158h36l-2 52h-13l-3-32-3 32H82z", "#3f5a76"), k("M10 210h180", 2.4), f(star(30, 34, 9, 2.5, 4))], [200, 216]);
+  S4("lifter", "رفع أثقال", "Overhead lift", "health", "gym strong", "collage,film,clean", () => [b(O(100, 104, 74), CR), k("M8 40h184", 5), ...[[14, 30], [26, 38], [174, 38], [186, 30]].map(([x, h2]) => bk(R(x - 5, 40 - h2 / 1, 10, h2 * 2, 3), h2 > 32 ? TE : PE, 2.4)), f("M64 44l10-3 8 46-14 8z", SKN), f("M136 44l-10-3-8 46 14 8z", SKN), f(O(69, 41, 7), SKN), f(O(131, 41, 7), SKN), hd(100, 66), f("M68 92c8-8 20-10 32-10s24 2 32 10l-9 58H77z", PE), k("M100 88v52M84 96c0 16 2 28 6 40M116 96c0 16-2 28-6 40", 1.6), f("M77 148h46l3 24-20 4-6-10-6 10-20-4z", K), f("M75 170l20 5-4 34H79zM125 170l-20 5 4 34h12z", SKN), f("M76 204h18v8H74zM106 204h18l2 8h-20z", WI)], [200, 216]);
+  S4("player", "لاعب رقم 27", "Player number 27", "health", "football gym", "collage,bold,film", () => [b("M0 178h200v34H0z", SA), hd(96, 34), f("M58 78c4-14 20-20 38-20s34 6 38 20l8 24-15 6-6-14-2 46H73l-2-46-6 14-15-6z", WI), `<g transform="translate(77 92) scale(.19 .23)" fill="${CR}"><path d="M0 34C0 10 18 0 46 0S92 10 92 36C92 62 70 76 38 98H92V128H0V98C40 70 60 56 60 40 60 32 54 28 46 28S32 32 32 40V46H0z"/><path transform="translate(108 0)" d="M0 0H92V24L46 128H14L58 30H26V48H0z"/></g>`, k("M74 82h44", 2), f("M52 100l13 6-4 34-9-2zM140 100l-13 6 4 34 9-2z", SKN), f("M73 138h46l4 30H99l-3-10-3 10H69z", CR), k("M73 138h46l4 30H99l-3-10-3 10H69z", 2.2), f("M73 166h18l-1 18H75zM101 166h18l-1 18h-15z", SKN), f("M75 182h16l1 24H74zM102 182h16l1 24h-18z", WI), f("M70 204h23v7H68zM101 204h22l3 7h-25z"), b(O(158, 194, 17), CR), k(O(158, 194, 17), 2.4), f(L2(158, 187, 165, 192, 162, 200, 154, 200, 151, 192)), k("M158 187v-10M165 192l9-3M162 200l5 8M154 200l-5 8M151 192l-9-3", 1.8)], [200, 216]);
+  S4("graduate", "خريج يرفع شهادته", "Graduate with a diploma", "study", "graduation", "academia,film,editorial", () => [b(O(100, 96, 78), BU), f("M132 44l14-26 10 5-10 54-20 8z", "#26303f"), f(O(150, 22, 7), SKN), ro(-24, 156, 16, bk(R(130, 8, 52, 15, 7), CR, 2.4), f(R(151, 7, 8, 17, 1), WI)), hd(100, 54), f(L2(100, 18, 142, 34, 100, 50, 58, 34)), f("M82 42v12c10 6 26 6 36 0V42l-18 7z"), k("M132 36v24", 2), f("M129 58h6l2 12h-10z", BU), f("M66 88c8-9 22-13 34-13s26 4 34 13c8 10 12 30 14 58l8 60c-36 8-76 8-112 0l8-60c2-28 6-48 14-58z", "#26303f"), f("M80 80c6 20 14 34 20 44 6-10 14-24 20-44l-8-4-12 22-12-22z", WI), k("M100 124v84M72 120c-4 28-6 56-6 84M128 120c4 28 6 56 6 84", 1.4), k("M14 210c60-6 116-6 172 0", 2)], [200, 216]);
+  S4("founder", "شاب يشتغل على مشروعه", "Working on his project", "business", "project freelance laptop office study", "editorial,clean,film", () => [b(R(24, 16, 152, 96, 4), BL), k(R(24, 16, 152, 96, 4), 2), b(R(36, 28, 30, 22), BU), k(R(36, 28, 30, 22), 1.6), b(R(36, 58, 30, 40), SA), k(R(36, 58, 30, 40), 1.6), b(R(134, 28, 30, 34), TE), k(R(134, 28, 30, 34), 1.6), k("M134 72h30M134 80h30M134 88h20", 1.8), bk(R(68, 92, 64, 44, 3), SK), hd(100, 78, 15), f("M58 150c2-26 16-38 42-38s40 12 42 38l2 26H56z", PE), k("M100 116v54M74 134c-4 12-4 24-2 40M126 134c4 12 4 24 2 40", 1.6), bk("M6 168h188v10H6z", WO), bk("M150 146h20v22h-20z", CR, 2.2), k("M170 150c10-1 10 13 0 12M156 140c-3-5 3-6 0-11M164 140c-3-5 3-6 0-11", 1.8), k("M70 178l-6 34M130 178l6 34M78 178v14h44v-14", 3)], [200, 216]);
+  S4("mates", "ربع من الخلف", "Friends from behind", "friends", "friends memories family", "film,scrapbook,editorial", () => [b(O(100, 74, 60), TE), hd(48, 66, 13), hd(100, 54, 13), hd(152, 68, 13), f("M26 98c6-8 14-11 22-11s18 3 24 11l2 60H24z", PE), f("M128 100c6-8 14-11 24-11s18 3 24 11l2 58h-52z", "#6f7c4e"), f("M74 86c6-8 16-11 26-11s20 3 26 11l1 70H73z", CR), k("M74 86c6-8 16-11 26-11s20 3 26 11l1 70H73z", 2.4), k("M74 92C62 88 50 90 36 100M126 92c12-4 26-2 38 8", 11), `<path d="M74 92C62 88 50 90 36 100M126 92c12-4 26-2 38 8" fill="none" stroke="${CR}" stroke-width="6.5" stroke-linecap="round"/>`, f(O(33, 102, 6), SKN), f(O(167, 102, 6), SKN), f("M26 156h46l-3 54H54l-4-34-5 34H29zM128 156h48l-3 54h-15l-6-34-5 34h-16z", "#3a4660"), f("M75 154h50l-3 56h-16l-6-36-6 36H78z", "#2b2833"), k("M8 210c62-6 122-6 184 0", 2)], [200, 216]);
+  S4("barista", "كوب قهوة بإيده", "Coffee in hand", "business", "cafe project", "film,vintage,clean", () => [b(O(100, 100, 74), SA), hd(92, 46), f("M56 92c6-14 20-20 36-20s30 6 36 20l4 42-14 2-3-14v42H67v-42l-4 24-14-2z", CR), k("M56 92c6-14 20-20 36-20s30 6 36 20l4 42-14 2-3-14v42H67v-42l-4 24-14-2z", 2.4), f("M67 118h48v80c-14 5-34 5-48 0z", "#4a3a2c"), k("M70 118L84 76M112 118L100 76M91 118v80", 3), k("M84 128c4 5 10 5 14 0", 2.4), f("M128 130l22-18 6 8-22 22z", SKN), bk("M148 92h26l-3 30h-20z", TE, 2.4), bk("M146 86h30v8h-30z", CR, 2.2), k("M156 78c-4-6 4-8 0-14M166 78c-4-6 4-8 0-14", 2.2)], [200, 210]);
+  S4("motorbike", "ماطور", "Motorbike", "car", "motorbike drive", "vintage,film,collage", () => [wheel(48, 146, 36), wheel(192, 146, 36), k("M48 146L84 112h66l42 34M84 112l22 40h34l14-44M154 108L170 66", 5), bk("M92 78c12-14 44-14 58 2 6 8 4 22-6 26H100c-12-2-16-18-8-28z", TE), k("M104 84c12-6 26-6 36 0", 2), bk("M36 96c14-10 40-12 58-6l4 14H48c-8 0-14-4-12-8z", K === "" ? K : "#4a3a2c"), bk("M100 116h40v32c0 6-6 10-20 10s-20-4-20-10z", SK), k("M100 126h40M100 134h40M100 142h40", 1.8), k("M140 152c-20 14-60 14-100 12", 6), bk(O(170, 78, 11), BU), k("M170 66l-18-10M156 52l-12 4", 5), k("M8 184h228", 2.4)], [242, 190]);
   var ink_default = A4;
 
   // src/library/gloss.js
   var A5 = [];
   var f12 = (n) => Math.round(n * 10) / 10;
-  var S5 = (id, ar, en, c2, st, w, h2, art) => A5.push({ id: "g-" + id, ar, en, cat: "tech", c: c2, kw: "واقعي realistic real", st, w, h: h2, look: "gloss", art: () => {
+  var maker = (A11, cat) => (id, ar, en, c2, st4, w2, h2, art, own2 = cat) => A11.push({ id: "g-" + id, ar, en, cat: own2, c: c2, kw: "واقعي realistic real", st: st4, w: w2, h: h2, look: "gloss", art: () => {
     const p2 = "g" + id.replace(/\W/g, "") + "-", defs = [], u = (n) => `url(#${p2}${n})`, stops = (s) => s.map(([o, c3, a]) => `<stop offset="${o}" stop-color="${c3}"${a === void 0 ? "" : ` stop-opacity="${a}"`}/>`).join("");
     const k2 = { u, lg: (n, x1, y1, x2, y2, s) => {
       defs.push(`<linearGradient id="${p2}${n}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${stops(s)}</linearGradient>`);
@@ -2348,26 +2367,27 @@
     const body = art(k2).flat(9).join("");
     return [`<defs>${defs.join("")}</defs>`, body];
   } });
+  var S5 = maker(A5, "tech");
   var P = (d, fill, x = "") => `<path d="${d}" fill="${fill}" ${x}/>`;
-  var K2 = (d, s, w, x = "") => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+  var K2 = (d, s, w2, x = "") => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w2}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
   var G = (t3, ...c2) => `<g ${t3}>${c2.flat(9).join("")}</g>`;
-  var T2 = (x, y, s, t3, fill, w = 300) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-weight="${w}" font-size="${s}" fill="${fill}">${t3}</text>`;
+  var T2 = (x, y, s, t3, fill, w2 = 300) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-weight="${w2}" font-size="${s}" fill="${fill}">${t3}</text>`;
   var STEEL = [[0, "#6f7480"], [0.12, "#f3f5f8"], [0.3, "#a9aeb9"], [0.55, "#e4e7ec"], [0.8, "#8d929e"], [1, "#d5d8de"]];
   var GOLD = [[0, "#8d7762"], [0.12, "#fdf4e9"], [0.3, "#c4ad95"], [0.55, "#efe2d2"], [0.8, "#a38c75"], [1, "#e2d2bf"]];
-  var dusk = (k2, n, x, y, w, h2, clip2, o = {}) => {
-    const Y = (v) => f12(y + h2 * v), X = (v) => f12(x + w * v), b2 = k2.blur(n + "b", w * 0.035);
+  var dusk = (k2, n, x, y, w2, h2, clip2, o = {}) => {
+    const Y = (v) => f12(y + h2 * v), X = (v) => f12(x + w2 * v), b2 = k2.blur(n + "b", w2 * 0.035);
     return G(
       `clip-path="${clip2}"`,
-      P(R(x, y, w, h2), k2.lg(n + "sky", x, y, x, y + h2, o.sky || [[0, "#2c3566"], [0.28, "#7a5c95"], [0.48, "#e58f8b"], [0.62, "#ffd0a0"], [1, "#ffe7c4"]])),
-      P(O(X(0.66), Y(0.5), w * 0.09), "#fff3d6", `filter="${b2}"`),
-      P(O(X(0.66), Y(0.5), w * 0.055), "#fffaf0"),
-      G(`filter="${b2}" opacity=".5"`, P(O(X(0.25), Y(0.33), w * 0.3, h2 * 0.02), "#ffd9cf"), P(O(X(0.8), Y(0.25), w * 0.26, h2 * 0.015), "#f7c1c4")),
+      P(R(x, y, w2, h2), k2.lg(n + "sky", x, y, x, y + h2, o.sky || [[0, "#2c3566"], [0.28, "#7a5c95"], [0.48, "#e58f8b"], [0.62, "#ffd0a0"], [1, "#ffe7c4"]])),
+      P(O(X(0.66), Y(0.5), w2 * 0.09), "#fff3d6", `filter="${b2}"`),
+      P(O(X(0.66), Y(0.5), w2 * 0.055), "#fffaf0"),
+      G(`filter="${b2}" opacity=".5"`, P(O(X(0.25), Y(0.33), w2 * 0.3, h2 * 0.02), "#ffd9cf"), P(O(X(0.8), Y(0.25), w2 * 0.26, h2 * 0.015), "#f7c1c4")),
       P(`M${x} ${Y(0.6)}C${X(0.15)} ${Y(0.52)} ${X(0.24)} ${Y(0.56)} ${X(0.36)} ${Y(0.61)}S${X(0.62)} ${Y(0.55)} ${X(0.76)} ${Y(0.6)} ${X(0.92)} ${Y(0.57)} ${X(1)} ${Y(0.59)}V${Y(1)}H${x}z`, k2.lg(n + "h1", x, Y(0.54), x, Y(0.75), [[0, "#b87f9c"], [1, "#e8b3a5"]])),
       P(`M${x} ${Y(0.71)}C${X(0.2)} ${Y(0.62)} ${X(0.4)} ${Y(0.7)} ${X(0.55)} ${Y(0.73)}S${X(0.85)} ${Y(0.65)} ${X(1)} ${Y(0.69)}V${Y(1)}H${x}z`, k2.lg(n + "h2", x, Y(0.64), x, Y(0.9), [[0, "#80567f"], [1, "#b9788d"]])),
       P(`M${x} ${Y(0.82)}C${X(0.25)} ${Y(0.75)} ${X(0.45)} ${Y(0.86)} ${X(0.65)} ${Y(0.83)}S${X(0.9)} ${Y(0.76)} ${X(1)} ${Y(0.8)}V${Y(1)}H${x}z`, k2.lg(n + "h3", x, Y(0.77), x, Y(1), [[0, "#4a3560"], [1, "#2c2145"]]))
     );
   };
-  var glare = (k2, n, clip2, x, y, w, h2, a = 0.2) => G(`clip-path="${clip2}"`, P(L2(f12(x + w * 0.42), y, x + w, y, x + w, f12(y + h2 * 0.5), f12(x + w * 0.1), y + h2, x, y + h2, x, f12(y + h2 * 0.86)), k2.lg(n, x, y, x + w, y + h2, [[0, "#fff", a * 0.2], [0.45, "#fff", a], [0.72, "#fff", a * 0.35], [1, "#fff", 0]])));
+  var glare = (k2, n, clip2, x, y, w2, h2, a = 0.2) => G(`clip-path="${clip2}"`, P(L2(f12(x + w2 * 0.42), y, x + w2, y, x + w2, f12(y + h2 * 0.5), f12(x + w2 * 0.1), y + h2, x, y + h2, x, f12(y + h2 * 0.86)), k2.lg(n, x, y, x + w2, y + h2, [[0, "#fff", a * 0.2], [0.45, "#fff", a], [0.72, "#fff", a * 0.35], [1, "#fff", 0]])));
   var lens = (k2, n, x, y, r) => [P(O(x, y, r * 1.16), k2.lg(n + "r", x - r, y - r, x + r, y + r, [[0, "#f8f9fb"], [0.5, "#8b909b"], [1, "#e9ebef"]])), P(O(x, y, r), "#0d0f16"), P(O(x, y, r * 0.78), k2.rg(n + "g", x, y, r * 0.78, [[0, "#050609"], [0.35, "#10182e"], [0.62, "#27407a"], [0.8, "#141a30"], [1, "#07080d"]])), P(O(x, y, r * 0.3), "#030306"), P(O(x - r * 0.3, y - r * 0.34, r * 0.17), "#fff", 'opacity=".85"'), P(O(x + r * 0.28, y + r * 0.3, r * 0.1), "#9db8ff", 'opacity=".6"'), K2(`M${f12(x - r * 0.6)} ${f12(y + r * 0.1)}A${f12(r * 0.62)} ${f12(r * 0.62)} 0 0 1 ${f12(x)} ${f12(y - r * 0.61)}`, "#8fb0ff", r * 0.07, 'opacity=".5"')];
   S5("phone", "تلفون واقعي", "Phone, realistic", "phone content", "clean,luxury,editorial", 300, 560, (k2) => {
     const c2 = k2.clip("s", R(27, 25, 236, 502, 30));
@@ -2379,8 +2399,8 @@
   }));
   S5("laptop", "لابتوب واقعي", "Laptop, realistic", "laptop office freelance", "clean,editorial,luxury", 760, 500, (k2) => {
     const c2 = k2.clip("s", R(124, 36, 512, 318, 6)), B = (u, v) => {
-      const w = v ** 1.18, l = 92 - 72 * w, r = 668 + 72 * w;
-      return [f12(l + (r - l) * u), f12(376 + 82 * w)];
+      const w2 = v ** 1.18, l = 92 - 72 * w2, r = 668 + 72 * w2;
+      return [f12(l + (r - l) * u), f12(376 + 82 * w2)];
     }, quad = (u0, v0, u1, v1) => L2(...B(u0, v0), ...B(u1, v0), ...B(u1, v1), ...B(u0, v1)), keys2 = [];
     for (let r = 0; r < 5; r++) {
       const n = 14, v0 = 0.07 + r * 0.108, v1 = v0 + 0.088;
@@ -2415,12 +2435,12 @@
   });
   S5("watch", "ساعة ذكية واقعية", "Smart watch, realistic", "watch health gym calendar", "luxury,clean,editorial", 320, 560, (k2) => {
     const strap = [[0, "#6e3f2a"], [0.12, "#a9694a"], [0.5, "#c98a66"], [0.85, "#9a5c3f"], [1, "#5c3321"]];
-    const st = (d, y0, y1, n) => [P(d, k2.lg("s" + n, 98, 0, 222, 0, strap)), P(d, k2.lg("v" + n, 0, y0, 0, y1, [[0, "#2c140a", 0.55], [0.35, "#2c140a", 0], [1, "#2c140a", 0.1]]))];
+    const st4 = (d, y0, y1, n) => [P(d, k2.lg("s" + n, 98, 0, 222, 0, strap)), P(d, k2.lg("v" + n, 0, y0, 0, y1, [[0, "#2c140a", 0.55], [0.35, "#2c140a", 0], [1, "#2c140a", 0.1]]))];
     const tick = Array.from({ length: 60 }, (_, i) => {
       const a = i * Math.PI / 30, q = i % 5 ? 101 : 97;
       return K2(`M${f12(160 + Math.sin(a) * q)} ${f12(280 - Math.cos(a) * q)}L${f12(160 + Math.sin(a) * 105)} ${f12(280 - Math.cos(a) * 105)}`, i % 5 ? "#6d7080" : "#e9e6df", i % 5 ? 0.9 : 1.9);
     });
-    return [st("M104 190L112 22C112 14 118 10 126 10H194C202 10 208 14 208 22L216 190z", 190, 10, "a"), st("M104 370L112 530C113 544 126 552 160 552S207 544 208 530L216 370z", 370, 552, "b"), K2("M120 26L113 172M200 26L207 172M113 388L120 526M207 388L200 526", "#f0d3bd", 1.8, 'stroke-dasharray="6 5" opacity=".85"'), [60, 88, 116].map((y) => P(O(160, y, 6, 4.6), "#3a1d10") + K2(`M155 ${y + 4}a6 4.600 0 0 0 10 0`.replace("4.600", "4.6"), "#d9a184", 0.9)), P(R(272, 262, 18, 36, 6), k2.lg("cr", 0, 262, 0, 298, STEEL)), K2("M276 268v24M280 268v24M284 268v24", "#6b707c", 1.1), G(`clip-path="${k2.clip("sc", "M104 190L112 22C112 14 118 10 126 10H194C202 10 208 14 208 22L216 190z", "M104 370L112 530C113 544 126 552 160 552S207 544 208 530L216 370z")}"`, P(O(160, 284, 126), "#1a0f0a", `opacity=".55" filter="${k2.blur("sh", 7)}"`)), P(O(160, 280, 122), k2.lg("cs", 60, 170, 260, 390, STEEL)), P(O(160, 280, 116), k2.lg("c2", 260, 170, 60, 390, STEEL)), P(O(160, 280, 110), "#08090d"), tick, K2(O(160, 280, 78), "#232532", 14), K2(`M160 202A78 78 0 1 1 ${f12(160 - 78 * Math.sin(1.1))} ${f12(280 - 78 * Math.cos(1.1))}`, k2.lg("rn", 82, 200, 238, 360, [[0, "#ffd27a"], [0.5, "#ff9d7a"], [1, "#e8668c"]]), 14), T2(160, 290, 48, "10:10", "#fff", 300), T2(160, 314, 13, "7 420", "#ffb59a", 500), P(O(160, 280, 110), k2.rg("gl", 160, 280, 230, [[0, "#fff", 0.34], [0.42, "#fff", 0.06], [0.6, "#fff", 0]], 100, 190))];
+    return [st4("M104 190L112 22C112 14 118 10 126 10H194C202 10 208 14 208 22L216 190z", 190, 10, "a"), st4("M104 370L112 530C113 544 126 552 160 552S207 544 208 530L216 370z", 370, 552, "b"), K2("M120 26L113 172M200 26L207 172M113 388L120 526M207 388L200 526", "#f0d3bd", 1.8, 'stroke-dasharray="6 5" opacity=".85"'), [60, 88, 116].map((y) => P(O(160, y, 6, 4.6), "#3a1d10") + K2(`M155 ${y + 4}a6 4.600 0 0 0 10 0`.replace("4.600", "4.6"), "#d9a184", 0.9)), P(R(272, 262, 18, 36, 6), k2.lg("cr", 0, 262, 0, 298, STEEL)), K2("M276 268v24M280 268v24M284 268v24", "#6b707c", 1.1), G(`clip-path="${k2.clip("sc", "M104 190L112 22C112 14 118 10 126 10H194C202 10 208 14 208 22L216 190z", "M104 370L112 530C113 544 126 552 160 552S207 544 208 530L216 370z")}"`, P(O(160, 284, 126), "#1a0f0a", `opacity=".55" filter="${k2.blur("sh", 7)}"`)), P(O(160, 280, 122), k2.lg("cs", 60, 170, 260, 390, STEEL)), P(O(160, 280, 116), k2.lg("c2", 260, 170, 60, 390, STEEL)), P(O(160, 280, 110), "#08090d"), tick, K2(O(160, 280, 78), "#232532", 14), K2(`M160 202A78 78 0 1 1 ${f12(160 - 78 * Math.sin(1.1))} ${f12(280 - 78 * Math.cos(1.1))}`, k2.lg("rn", 82, 200, 238, 360, [[0, "#ffd27a"], [0.5, "#ff9d7a"], [1, "#e8668c"]]), 14), T2(160, 290, 48, "10:10", "#fff", 300), T2(160, 314, 13, "7 420", "#ffb59a", 500), P(O(160, 280, 110), k2.rg("gl", 160, 280, 230, [[0, "#fff", 0.34], [0.42, "#fff", 0.06], [0.6, "#fff", 0]], 100, 190))];
   });
   S5("earbuds", "سماعات لاسلكية واقعية", "Wireless earbuds, realistic", "earbuds music", "coquette,clean,pastel", 460, 460, (k2) => {
     const pearl = (n, x0, y0, x1, y1) => k2.lg(n, x0, y0, x1, y1, [[0, "#fff6f5"], [0.3, "#f6d9dc"], [0.65, "#e6b3bc"], [1, "#c48693"]]);
@@ -2461,9 +2481,9 @@
     ];
   });
   S5("speaker", "سبيكر واقعي", "Speaker, realistic", "speaker music party picnic", "vintage,film,clean", 520, 440, (k2) => {
-    const face = R(40, 112, 440, 280, 44), c2 = k2.clip("f", R(58, 130, 404, 244, 30)), w = [];
-    for (let y = 0; y < 41; y++) for (let x = 0; x < 68; x++) w.push(`M${61 + x * 6 + y % 2 * 3} ${133 + y * 6}h.1`);
-    return [K2("M136 120C136 36 384 36 384 120", k2.lg("h", 0, 50, 0, 120, [[0, "#d09a74"], [0.5, "#9d6443"], [1, "#6a3d26"]]), 20), K2("M140 112C146 48 374 48 380 112", "#f3c8a8", 2, 'opacity=".7" stroke-dasharray="7 6"'), P(R(122, 106, 30, 22, 5), k2.lg("m1", 0, 106, 0, 128, STEEL)), P(R(368, 106, 30, 22, 5), k2.lg("m2", 0, 106, 0, 128, STEEL)), P(face, k2.lg("bd", 40, 112, 480, 392, [[0, "#e6cdb4"], [0.25, "#c9a27e"], [0.7, "#9b704d"], [1, "#6a472d"]])), K2(R(42, 114, 436, 276, 42), "#fff", 2, 'opacity=".4"'), P(R(58, 130, 404, 244, 30), k2.lg("cl", 58, 130, 462, 374, [[0, "#efe6d8"], [0.5, "#d9ccb8"], [1, "#b3a288"]])), G(`clip-path="${c2}"`, `<path d="${w.join("")}" stroke="#7d6c54" stroke-width="2.300" stroke-linecap="round" opacity=".55"/>`.replace("2.300", "2.3"), P(O(200, 170, 190, 60), "#fff", `opacity=".45" filter="${k2.blur("g1", 26)}"`), P(O(260, 252, 86), "#4d3d2a", `opacity=".22" filter="${k2.blur("g2", 12)}"`), P("M58 300H462V374H58z", "#4d3b26", `opacity=".22" filter="${k2.blur("g3", 16)}"`)), P(O(260, 252, 34), k2.lg("kn", 228, 220, 292, 286, STEEL)), P(O(260, 252, 28), k2.rg("k2", 260, 252, 28, [[0, "#f8f4ec"], [0.7, "#d9d3c7"], [1, "#a39b8c"]], 250, 240)), K2("M260 232v10", "#b4543c", 3.4), P(R(108, 384, 48, 12, 5), "#2a2320"), P(R(364, 384, 48, 12, 5), "#2a2320"), P(O(424, 156, 3.2), "#8ff0b0")];
+    const face = R(40, 112, 440, 280, 44), c2 = k2.clip("f", R(58, 130, 404, 244, 30)), w2 = [];
+    for (let y = 0; y < 41; y++) for (let x = 0; x < 68; x++) w2.push(`M${61 + x * 6 + y % 2 * 3} ${133 + y * 6}h.1`);
+    return [K2("M136 120C136 36 384 36 384 120", k2.lg("h", 0, 50, 0, 120, [[0, "#d09a74"], [0.5, "#9d6443"], [1, "#6a3d26"]]), 20), K2("M140 112C146 48 374 48 380 112", "#f3c8a8", 2, 'opacity=".7" stroke-dasharray="7 6"'), P(R(122, 106, 30, 22, 5), k2.lg("m1", 0, 106, 0, 128, STEEL)), P(R(368, 106, 30, 22, 5), k2.lg("m2", 0, 106, 0, 128, STEEL)), P(face, k2.lg("bd", 40, 112, 480, 392, [[0, "#e6cdb4"], [0.25, "#c9a27e"], [0.7, "#9b704d"], [1, "#6a472d"]])), K2(R(42, 114, 436, 276, 42), "#fff", 2, 'opacity=".4"'), P(R(58, 130, 404, 244, 30), k2.lg("cl", 58, 130, 462, 374, [[0, "#efe6d8"], [0.5, "#d9ccb8"], [1, "#b3a288"]])), G(`clip-path="${c2}"`, `<path d="${w2.join("")}" stroke="#7d6c54" stroke-width="2.300" stroke-linecap="round" opacity=".55"/>`.replace("2.300", "2.3"), P(O(200, 170, 190, 60), "#fff", `opacity=".45" filter="${k2.blur("g1", 26)}"`), P(O(260, 252, 86), "#4d3d2a", `opacity=".22" filter="${k2.blur("g2", 12)}"`), P("M58 300H462V374H58z", "#4d3b26", `opacity=".22" filter="${k2.blur("g3", 16)}"`)), P(O(260, 252, 34), k2.lg("kn", 228, 220, 292, 286, STEEL)), P(O(260, 252, 28), k2.rg("k2", 260, 252, 28, [[0, "#f8f4ec"], [0.7, "#d9d3c7"], [1, "#a39b8c"]], 250, 240)), K2("M260 232v10", "#b4543c", 3.4), P(R(108, 384, 48, 12, 5), "#2a2320"), P(R(364, 384, 48, 12, 5), "#2a2320"), P(O(424, 156, 3.2), "#8ff0b0")];
   });
   S5("ereader", "قارئ كتب واقعي", "E-reader, realistic", "tablet reading", "academia,clean,film", 380, 520, (k2) => {
     const r = rng2(9), rows = [];
@@ -2472,22 +2492,476 @@
       let x = i === 7 || i === 14 ? 76 : 62;
       const end = i === 5 || i === 12 ? 190 : 318;
       while (x < end - 8) {
-        const w = Math.min(end - x, 10 + r() * 30);
-        rows.push(P(R(f12(x), 108 + i * 17, f12(w), 5.4, 1.4), "#4b4a46"));
-        x += w + 5.5;
+        const w2 = Math.min(end - x, 10 + r() * 30);
+        rows.push(P(R(f12(x), 108 + i * 17, f12(w2), 5.4, 1.4), "#4b4a46"));
+        x += w2 + 5.5;
       }
     }
     return [P(R(18, 12, 344, 492, 26), k2.lg("sd", 18, 0, 362, 0, [[0, "#3a4a40"], [0.03, "#a9bbae"], [0.5, "#6d8375"], [0.97, "#9fb2a4"], [1, "#2f3d34"]])), P(R(21, 15, 338, 484, 24), k2.lg("bz", 21, 15, 359, 499, [[0, "#8da294"], [0.4, "#74897b"], [1, "#56695d"]])), P(R(43, 40, 294, 396, 5), "#33413a"), P(R(45, 42, 290, 392, 4), k2.lg("pg", 45, 42, 335, 434, [[0, "#f3f0e8"], [1, "#e2ded3"]])), `<g opacity=".88">${rows.join("")}</g>`, P(R(134, 72, 112, 9, 2), "#2e2d2a"), P(R(62, 418, 256, 2, 1), "#b8b4a8"), P(R(62, 417, 110, 4, 2), "#4b4a46"), P(O(190, 468, 14), k2.lg("bt", 176, 454, 204, 482, [[0, "#566a5e"], [1, "#93a799"]])), P(O(190, 468, 11), "#6d8375"), K2(R(22, 16, 336, 482, 23), "#fff", 1.4, 'opacity=".35"')];
   });
   var gloss_default = A5;
 
+  // src/library/men.js
+  var A6 = [];
+  var S6 = maker(A6, "style");
+  var flip = (w2, ...c2) => G(`transform="translate(${w2} 0) scale(-1 1)"`, ...c2);
+  var soft = (k2, n, d, fill, blur, o) => P(d, fill, `opacity="${o}" filter="${k2.blur(n, blur)}"`);
+  var inside = (k2, n, d, ...c2) => G(`clip-path="${k2.clip(n, ...[d].flat())}"`, ...c2);
+  var stitch = (d, c2 = "#e8c9a4", w2 = 1.8, o = 0.8) => K2(d, c2, w2, `stroke-dasharray="6 5" opacity="${o}"`);
+  S6("suit", "بدلة عريس واقعية", "Groom’s suit, realistic", "suit wedding engagement fashion", "luxury,editorial,film", 480, 600, (k2) => {
+    const cloth = [[0, "#12131a"], [0.35, "#2b2e3b"], [0.6, "#1f212b"], [1, "#0c0d12"]], sl = "M112 98C78 112 62 150 56 214L34 452C33 462 40 466 50 468L88 474C96 475 101 471 102 462L134 236z", body = "M190 58C160 76 128 88 108 100 116 150 126 190 126 240L118 400 104 566C150 584 200 588 236 582L240 340 244 582C282 588 330 584 376 566L362 400 354 240C354 190 364 150 372 100 352 88 320 76 290 58z", lap = "M190 54C172 82 162 96 150 112L122 182 160 188 146 214 236 346 240 330C222 250 204 150 200 66z";
+    const arm = (n) => [P(sl, k2.lg("sl" + n, 40, 0, 130, 0, cloth)), inside(k2, "sc" + n, sl, soft(k2, "sh" + n, "M78 130C64 220 54 330 52 460L66 460C66 340 78 230 96 140z", "#6d7288", 8, 0.5), soft(k2, "ss" + n, "M134 230L100 470H120L150 230z", "#000", 8, 0.7)), P("M34 446L103 456 102 474C80 478 52 474 34 466z", "#f6f4f0"), P("M35 440L104 450 103 462C80 466 52 462 34 454z", k2.lg("cu" + n, 34, 0, 104, 0, cloth)), [0, 1, 2].map((i) => P(O(94 - i, 412 + i * 14, 3.4), k2.rg("cb" + n + i, 94, 411 + i * 14, 4, [[0, "#7c8093"], [1, "#0a0b10"]])))];
+    return [
+      arm("a"),
+      flip(480, arm("b")),
+      P(body, k2.lg("bd", 104, 0, 376, 0, [[0, "#0e0f15"], [0.18, "#2c2f3c"], [0.42, "#1c1e28"], [0.58, "#1c1e28"], [0.82, "#30333f"], [1, "#0e0f15"]])),
+      inside(k2, "bc", body, soft(k2, "b1", "M150 230C146 340 136 460 130 580H160C164 460 170 340 176 250z", "#5f647a", 12, 0.35), soft(k2, "b2", "M330 230C334 340 344 460 350 580H320C316 460 310 340 304 250z", "#5f647a", 12, 0.35), soft(k2, "b3", "M100 200C130 230 130 300 120 400H90z", "#000", 12, 0.6), soft(k2, "b4", "M380 200C350 230 350 300 360 400H390z", "#000", 12, 0.6)),
+      P("M196 52C206 66 272 66 284 52L280 130 240 340 200 130z", k2.lg("st", 200, 0, 280, 0, [[0, "#cfd2da"], [0.3, "#ffffff"], [0.7, "#fbfbfc"], [1, "#d4d6de"]])),
+      [214, 222, 230, 250, 258, 266].map((x) => K2(`M${x} 112L${f12(240 + (x - 240) * 0.35)} 290`, "#c4c8d2", 1, 'opacity=".8"')),
+      [150, 190, 230].map((y, i) => P(O(240, y, 3.6), k2.rg("sd" + i, 239, y - 1, 4, [[0, "#5b5f70"], [1, "#07080c"]]))),
+      K2("M240 116V320", "#c9ccd6", 1.2),
+      P("M196 50L188 62 222 104 240 86zM284 50L292 62 258 104 240 86z", k2.lg("cl", 0, 50, 0, 104, [[0, "#ffffff"], [1, "#d9dce4"]])),
+      P(lap, k2.lg("lp", 130, 90, 230, 300, [[0, "#3b3f52"], [0.3, "#15161e"], [0.55, "#4a4f66"], [0.8, "#171820"], [1, "#2b2e3c"]])),
+      flip(480, P(lap, k2.lg("lq", 130, 90, 230, 300, [[0, "#4a4f66"], [0.35, "#1a1b24"], [0.6, "#3f4458"], [1, "#15161e"]]))),
+      K2("M150 112L122 182 160 188 146 214 236 346", "#676c84", 1.3, 'opacity=".7"'),
+      flip(480, K2("M150 112L122 182 160 188 146 214 236 346", "#676c84", 1.3, 'opacity=".7"')),
+      K2("M240 346C240 430 238 520 236 580", "#05060a", 2.4),
+      K2("M244 350C244 430 246 520 248 580", "#565b70", 1, 'opacity=".6"'),
+      P("M236 92C220 76 196 70 186 74 182 88 182 108 186 120 198 124 222 116 236 104zM244 92C260 76 284 70 294 74 298 88 298 108 294 120 282 124 258 116 244 104z", k2.lg("bw", 186, 72, 294, 122, [[0, "#4d526b"], [0.3, "#14151c"], [0.5, "#363a4b"], [0.7, "#101116"], [1, "#474c62"]])),
+      P(R(230, 86, 20, 24, 5), k2.lg("kn", 230, 0, 250, 0, [[0, "#14151c"], [0.5, "#565b74"], [1, "#101116"]])),
+      K2("M190 90C206 90 220 94 230 98M290 90C274 90 260 94 250 98", "#6c718b", 1, 'opacity=".7"'),
+      P(O(240, 366, 7), k2.rg("b0", 238, 363, 8, [[0, "#868aa0"], [0.6, "#262833"], [1, "#07080c"]])),
+      P("M136 432L198 438 196 454 134 448z", k2.lg("pk", 0, 432, 0, 454, [[0, "#3a3d4d"], [1, "#101117"]])),
+      P("M344 432L282 438 284 454 346 448z", k2.lg("pl", 0, 432, 0, 454, [[0, "#3a3d4d"], [1, "#101117"]])),
+      P("M306 262L344 256 340 236 330 246 324 230 316 246 304 240z", k2.lg("sq", 0, 230, 0, 262, [[0, "#ffffff"], [1, "#d5d9e4"]])),
+      P("M302 262L346 255 347 266 303 273z", k2.lg("sp", 0, 255, 0, 273, [[0, "#3f4354"], [1, "#14151c"]])),
+      P("M318 178C314 196 312 206 308 214M322 178C324 196 324 206 322 212", "none", 'stroke="#51714f" stroke-width="3" stroke-linecap="round"'),
+      P("M304 176C292 180 288 190 290 198 302 198 310 190 312 180zM334 174C346 176 352 186 350 194 338 196 330 188 328 180z", "#5d7f58"),
+      P(O(319, 166, 17), k2.rg("ro", 316, 161, 19, [[0, "#fffdf8"], [0.6, "#f6e9dc"], [1, "#d8bfae"]])),
+      K2("M308 166C310 156 326 154 330 164 332 174 318 180 312 172 310 166 318 162 322 167M306 172C312 184 330 182 334 170", "#cbab98", 1.3)
+    ];
+  }, "wedding");
+  S6("bands", "محابس زواج واقعية", "Wedding bands, realistic", "ring wedding engagement jewelry", "luxury,editorial,clean", 520, 400, (k2) => {
+    const band = (cx, cy, rx, ry, w2, m, n, a) => {
+      const out = O(cx, cy, rx, ry), inn = O(cx, cy + w2 * 0.12, rx - w2 * 0.42, ry - w2 * 0.5);
+      return G(`transform="rotate(${a} ${cx} ${cy})"`, `<path d="${out}${inn}" fill="${k2.lg("in" + n, cx - rx, cy, cx + rx, cy, [[0, m[2]], [0.3, m[0]], [0.5, m[1]], [0.75, m[0]], [1, m[2]]])}" fill-rule="evenodd"/>`, P(`M${cx - rx} ${cy}C${cx - rx} ${cy + ry * 1.33} ${cx + rx} ${cy + ry * 1.33} ${cx + rx} ${cy}V${cy + w2}C${cx + rx} ${cy + w2 + ry * 1.33} ${cx - rx} ${cy + w2 + ry * 1.33} ${cx - rx} ${cy + w2}z`, k2.lg("ot" + n, cx - rx, 0, cx + rx, 0, [[0, m[2]], [0.1, m[1]], [0.22, m[0]], [0.4, m[1]], [0.52, "#ffffff"], [0.62, m[1]], [0.84, m[0]], [0.94, m[1]], [1, m[2]]])), K2(`M${cx - rx + 1} ${cy + 1}C${cx - rx + 1} ${cy + ry * 1.33} ${cx + rx - 1} ${cy + ry * 1.33} ${cx + rx - 1} ${cy + 1}`, "#fff", 2, 'opacity=".75"'), K2(`M${cx - rx + 2} ${cy + w2 * 0.78}C${cx - rx + 2} ${cy + w2 * 0.78 + ry * 1.33} ${cx + rx - 2} ${cy + w2 * 0.78 + ry * 1.33} ${cx + rx - 2} ${cy + w2 * 0.78}`, m[2], 2, 'opacity=".6"'));
+    };
+    return [band(330, 170, 150, 92, 58, ["#c79a4f", "#f7e0a6", "#6d4a1b"], "g", -14), band(190, 188, 156, 94, 66, ["#9aa0ad", "#eef1f5", "#4a4e5a"], "s", 10), G('transform="rotate(10 190 188)"', K2("M46 232C62 330 318 330 334 232", "#5b606d", 2.2, 'opacity=".55"'), K2("M44 222C60 318 320 318 336 222", "#fff", 1.6, 'opacity=".6"'))];
+  }, "wedding");
+  S6("dumbbell", "دمبلص واقعي", "Dumbbells, realistic", "gym health", "clean,bold,film", 620, 420, (k2) => {
+    const head = (x, n, w2 = 96) => {
+      const y = 0, h2 = 150, q = h2 / 2;
+      return [P(`M${x} ${-q + 30}L${x + 8} ${-q}H${x + w2 - 8}L${x + w2} ${-q + 30}V${q - 30}L${x + w2 - 8} ${q}H${x + 8}L${x} ${q - 30}z`, k2.lg("h" + n, 0, -q, 0, q, [[0, "#6a6d78"], [0.19, "#3f424c"], [0.2, "#565965"], [0.24, "#2a2c34"], [0.5, "#1c1d24"], [0.78, "#121318"], [0.8, "#2b2d35"], [0.83, "#0d0e12"], [1, "#050609"]])), K2(`M${x + 9} ${-q + 2}H${x + w2 - 9}`, "#a8adba", 2, 'opacity=".9"'), K2(`M${x + 2} ${-q + 31}H${x + w2 - 2}`, "#7b7f8c", 1.4, 'opacity=".7"'), soft(k2, "hh" + n, R(x + 14, -q + 10, w2 - 34, 12, 6), "#fff", 4, 0.35), K2(`M${x + w2 * 0.16} ${-q + 34}V${q - 34}M${x + w2 * 0.84} ${-q + 34}V${q - 34}`, "#050609", 1.6, 'opacity=".7"'), T2(x + w2 / 2, 14, 40, "20", "#c9ccd6", 700)];
+    };
+    const bell = (n) => [P(R(-80, -19, 160, 38, 6), k2.lg("hd" + n, 0, -19, 0, 19, [[0, "#8b909c"], [0.2, "#fdfdfe"], [0.45, "#aeb3be"], [0.75, "#6b707d"], [1, "#c9cdd6"]])), P(R(-58, -20, 116, 40, 3), k2.lg("kn" + n, 0, -20, 0, 20, [[0, "#6b6f7a"], [0.25, "#d9dce2"], [0.6, "#7b808c"], [1, "#494d58"]])), K2(Array.from({ length: 21 }, (_, i) => `M${-56 + i * 5.4} -19l6 38M${-50 + i * 5.4} -19l-6 38`).join(""), "#3c3f49", 0.7, 'opacity=".6"'), P(R(-94, -27, 18, 54, 4), k2.lg("c1" + n, 0, -27, 0, 27, STEEL)), P(R(76, -27, 18, 54, 4), k2.lg("c2" + n, 0, -27, 0, 27, STEEL)), head(-190, n + "l"), head(94, n + "r")];
+    return [G('transform="translate(336 142) rotate(16)"', bell("a")), G('transform="translate(286 272) rotate(-13)"', bell("b"))];
+  }, "health");
+  S6("gloves", "كفوف ملاكمة واقعية", "Boxing gloves, realistic", "gym boxing", "bold,film,clean", 560, 500, (k2) => {
+    const g2 = "M84 330C70 296 40 262 34 206 26 128 70 46 160 40 240 36 278 88 272 160 268 214 246 250 238 290L236 332C190 348 128 348 84 330z", th = "M210 130C246 116 282 136 286 178 290 222 262 256 226 262 206 264 196 248 204 232 218 212 196 150 210 130z", cuff = "M82 326C130 346 190 346 238 328L244 424C200 446 122 446 76 424z";
+    const one2 = (n) => [P(cuff, k2.lg("cf" + n, 76, 0, 244, 0, [[0, "#5f0f18"], [0.25, "#c62f38"], [0.55, "#a11d28"], [1, "#4b0a12"]])), P(R(74, 356, 172, 42, 5), k2.lg("bn" + n, 74, 0, 246, 0, [[0, "#b8ab97"], [0.3, "#fffaf0"], [0.7, "#eadfcb"], [1, "#a3957f"]])), K2("M80 361H240M80 393H240", "#a8997f", 1.3, 'stroke-dasharray="5 4"'), P(g2, k2.rg("gl" + n, 120, 120, 250, [[0, "#f0626a"], [0.3, "#cf2b36"], [0.7, "#9c1622"], [1, "#560a13"]])), inside(k2, "gc" + n, g2, soft(k2, "g1" + n, O(112, 100, 46, 26), "#fff", 13, 0.75), soft(k2, "g2" + n, "M60 260C90 320 200 330 250 270V350H60z", "#2c0308", 14, 0.55), K2("M52 232C100 262 180 264 214 236", "#5c0a13", 2.4, 'opacity=".7"'), K2("M54 236C100 266 180 268 214 241", "#f0838a", 1.2, 'opacity=".6"'), soft(k2, "g3" + n, th, "#30040a", 9, 0.6)), P(th, k2.rg("tm" + n, 232, 168, 110, [[0, "#ee5d66"], [0.45, "#c62631"], [1, "#650d17"]])), inside(k2, "tc" + n, th, soft(k2, "t1" + n, O(236, 162, 12, 24), "#fff", 7, 0.7)), K2("M214 138C230 170 230 214 216 244", "#6a0e18", 1.6, 'opacity=".7"')];
+    return [flip(560, G('transform="rotate(-9 160 250)"', one2("a"))), G('transform="translate(0 28) rotate(8 160 250)"', one2("b"))];
+  }, "health");
+  var SHOE = "M60 110C58 92 70 82 84 88 102 98 118 118 148 114 172 110 182 84 194 62 202 50 222 50 232 60 262 90 318 130 372 150 430 168 500 172 534 202 556 222 558 246 552 268H58C48 220 56 160 60 110z";
+  var LINING = "M80 88C110 66 160 54 206 54L196 92C176 120 124 124 98 100z";
+  var seven = "M0 0H92V24L46 128H14L58 30H26V48H0z";
+  var two = "M0 34C0 10 18 0 46 0S92 10 92 36C92 62 70 76 38 98H92V128H0V98C40 70 60 56 60 40 60 32 54 28 46 28S32 32 32 40V46H0z";
+  S6("sneaker", "سنيكرز واقعي", "Sneaker, realistic", "shoes running gym fashion", "clean,bold,scrapbook", 610, 350, (k2) => {
+    return [
+      P(LINING, k2.lg("ln", 0, 54, 0, 116, [[0, "#1c3a6d"], [1, "#0a1730"]])),
+      P(SHOE, k2.lg("up", 60, 70, 500, 280, [[0, "#ffffff"], [0.5, "#eceae6"], [1, "#c9c5be"]])),
+      inside(k2, "c", SHOE, P("M40 60H170C156 130 158 210 176 280H40z", k2.lg("hl", 50, 0, 176, 0, [[0, "#17305a"], [0.4, "#2d5596"], [1, "#1c3a6d"]])), soft(k2, "h1", "M74 112C68 150 68 200 78 260H98C90 200 88 150 92 116z", "#9dbbe8", 7, 0.6), P("M430 170C500 184 556 220 556 270H400C396 232 404 196 430 170z", k2.lg("to", 400, 0, 556, 0, [[0, "#2d5596"], [0.6, "#24487f"], [1, "#132a50"]])), soft(k2, "h2", O(486, 208, 40, 12), "#cfe0fa", 7, 0.6), P("M196 262C250 240 330 176 344 150L372 160C356 200 300 262 270 280H196z", k2.lg("st", 200, 0, 372, 0, [[0, "#d9552f"], [1, "#f08a55"]])), K2(Array.from({ length: 60 }, (_, i) => `M${184 + i % 15 * 7 + Math.floor(i / 15) * 3} ${170 + Math.floor(i / 15) * 9}h.1`).join(""), "#a9a59c", 2.6), soft(k2, "h3", "M60 240H556V280H60z", "#5b564d", 10, 0.35), K2("M166 110C156 160 160 220 178 268M430 172C404 200 398 236 402 268", "#8d8981", 1.6, 'opacity=".7"')),
+      P("M196 60C204 50 222 50 232 60 258 86 306 122 352 142L338 168C286 150 226 112 196 60z", k2.lg("tg", 196, 50, 352, 160, [[0, "#f6f4f0"], [1, "#cfccc5"]])),
+      [0, 1, 2, 3, 4].map((i) => {
+        const x = 236 + i * 25, y = 72 + i * 16.5;
+        return [K2(`M${x + 12} ${y - 6}C${x + 12} ${y + 14} ${x - 4} ${y + 26} ${x - 18} ${y + 28}`, "#a9a59c", 9), K2(`M${x + 12} ${y - 8}C${x + 12} ${y + 12} ${x - 4} ${y + 24} ${x - 18} ${y + 26}`, "#ffffff", 7)];
+      }),
+      P("M46 254C110 262 200 266 300 262 400 260 480 252 562 250 572 262 572 286 556 300 536 316 480 318 420 318H110C72 318 44 312 38 292 36 276 38 262 46 254z", k2.lg("so", 0, 250, 0, 318, [[0, "#ffffff"], [0.5, "#f0eeea"], [0.8, "#cbc7bf"], [1, "#9d988f"]])),
+      K2("M44 290C160 300 440 300 566 284", "#d9552f", 4),
+      K2("M52 304C160 310 440 310 548 302", "#a9a49a", 1.4),
+      P("M44 304C60 318 90 320 110 320H420C480 320 536 318 556 302L552 314C530 328 480 328 420 328H110C76 328 52 324 44 304z", "#2b2c33")
+    ];
+  });
+  S6("boots", "حذاء كرة قدم واقعي", "Football boot, realistic", "football shoes gym", "bold,film,collage", 610, 340, (k2) => {
+    const up = "M60 110C58 92 70 82 84 88 102 98 118 118 148 114 172 110 182 84 194 62 202 50 222 50 232 60 262 90 318 130 372 150 430 168 500 172 534 202 556 222 562 246 556 260 550 272 540 276 520 276H88C62 276 52 262 50 238 46 190 54 140 60 110z";
+    return [
+      [96, 150, 214, 372, 436, 500].map((x, i) => P(`M${x - 13} 276H${x + 13}L${x + 8} 312C${x + 6} 318 ${x - 6} 318 ${x - 8} 312z`, k2.lg("s" + i, x - 13, 0, x + 13, 0, [[0, "#8b909c"], [0.35, "#fff"], [0.7, "#aeb3be"], [1, "#5d626e"]]))),
+      P("M54 252C130 266 220 258 300 266S480 272 556 252C558 276 540 288 516 288H100C70 288 54 276 54 252z", k2.lg("sl", 0, 252, 0, 288, [[0, "#f2c14e"], [0.5, "#d79a27"], [1, "#8d5f0f"]])),
+      P(LINING, k2.lg("ln", 0, 54, 0, 116, [[0, "#8d5f0f"], [1, "#2e1e04"]])),
+      P(up, k2.lg("up", 60, 60, 480, 280, [[0, "#2b2d36"], [0.4, "#15161c"], [1, "#08090c"]])),
+      inside(k2, "c", up, soft(k2, "h1", "M70 90C62 140 64 200 74 250H94C84 200 84 140 96 92z", "#8a90a6", 8, 0.5), soft(k2, "h2", "M330 150C400 170 480 186 536 226 490 214 400 200 320 176z", "#aab1c8", 8, 0.65), P("M236 274C284 240 330 200 344 150L368 158C358 210 312 250 284 274zM300 274C346 244 382 210 396 166L416 170C404 218 372 250 344 274z", k2.lg("st", 0, 150, 0, 274, [[0, "#ffd978"], [1, "#d79a27"]])), soft(k2, "h3", "M52 236H556V280H52z", "#000", 8, 0.5), K2("M176 112C168 160 176 220 192 272", "#4b4f5e", 1.6)),
+      P("M196 60C204 50 222 50 232 60 258 86 306 122 352 142L338 168C286 150 226 112 196 60z", k2.lg("tg", 196, 50, 352, 160, [[0, "#3f4250"], [1, "#1b1c23"]])),
+      [0, 1, 2, 3, 4].map((i) => {
+        const x = 236 + i * 25, y = 72 + i * 16.5;
+        return [K2(`M${x + 12} ${y - 5}L${x - 16} ${y + 27}`, "#8d5f0f", 8), K2(`M${x + 12} ${y - 7}L${x - 16} ${y + 25}`, "#ffd978", 6)];
+      })
+    ];
+  }, "health");
+  S6("backpack", "حقيبة ظهر واقعية", "Travel backpack, realistic", "travel camping", "scrapbook,film,clean", 440, 580, (k2) => {
+    const b2 = "M84 168C84 86 140 52 220 52S356 86 356 168L372 470C374 516 348 540 300 540H140C92 540 66 516 68 470z", pk = R(104, 318, 232, 186, 26), canvas = [[0, "#3f4a30"], [0.2, "#75845a"], [0.5, "#66744c"], [0.8, "#55623e"], [1, "#2f3823"]], lea = [[0, "#6b3b22"], [0.3, "#b87a50"], [1, "#7a4527"]];
+    return [
+      K2("M176 58C176 14 264 14 264 58", "#5c331d", 17),
+      K2("M178 54C180 22 260 22 262 54", "#b87a50", 7),
+      P("M70 260C44 280 34 340 40 420L68 440 78 270zM370 260C396 280 406 340 400 420L372 440 362 270z", k2.lg("sd", 34, 0, 406, 0, [[0, "#2b3320"], [0.1, "#66744c"], [0.5, "#66744c"], [0.9, "#5a6843"], [1, "#262e1c"]])),
+      P(b2, k2.lg("bd", 68, 0, 372, 0, canvas)),
+      inside(k2, "c", b2, soft(k2, "h1", O(150, 150, 60, 34), "#e8efd2", 22, 0.6), soft(k2, "h2", "M68 480H372V560H68z", "#141a0c", 18, 0.6), soft(k2, "h3", pk, "#141a0c", 10, 0.6)),
+      K2("M96 214C140 236 300 236 344 214", "#2c3520", 7),
+      K2("M96 212C140 234 300 234 344 212", "#c8a15a", 2.4, 'stroke-dasharray="3 2.4"'),
+      P(pk, k2.lg("pk", 104, 0, 336, 0, canvas)),
+      inside(k2, "pc", pk, soft(k2, "p1", O(160, 350, 50, 20), "#e8efd2", 14, 0.5), soft(k2, "p2", "M104 470H336V510H104z", "#141a0c", 12, 0.5)),
+      P("M96 308H344C350 308 352 314 350 322L336 372C300 392 140 392 104 372L90 322C88 314 90 308 96 308z", k2.lg("fl", 0, 308, 0, 388, [[0, "#7f8e62"], [0.6, "#697850"], [1, "#4c5837"]])),
+      stitch("M100 318H340L328 366C296 384 144 384 112 366z", "#cdd6b2", 1.6, 0.6),
+      [158, 258].map((x, i) => [P(R(x, 300, 24, 116, 5), k2.lg("st" + i, x, 0, x + 24, 0, lea)), stitch(`M${x + 5} 306V410M${x + 19} 306V410`, "#efd0ab", 1.2, 0.8), P(R(x - 5, 372, 34, 26, 5), k2.lg("bk" + i, x, 372, x, 398, GOLD)), P(R(x + 1, 378, 22, 14, 2), "#5c331d"), K2(`M${x + 12} 372v18`, "#fff3d8", 3)]),
+      P(R(172, 120, 96, 62, 6), k2.lg("pt", 172, 120, 268, 182, lea)),
+      stitch(R(177, 125, 86, 52, 4), "#efd0ab", 1.4),
+      K2("M190 164L208 138 220 152 232 134 250 164z", "#f3dcc0", 3),
+      stitch("M92 470C88 380 92 260 104 180M348 470C352 380 348 260 336 180", "#cdd6b2", 1.4, 0.4)
+    ];
+  }, "travel");
+  S6("passport", "جواز وبطاقة صعود واقعية", "Passport and boarding pass, realistic", "travel ticket", "film,luxury,scrapbook", 490, 620, (k2) => {
+    const c2 = R(56, 96, 316, 416, 16);
+    return [G('transform="translate(10 84)"', G('transform="translate(18 -78) rotate(9 300 160)"', P(R(150, 26, 210, 380, 12), k2.lg("bp", 150, 26, 360, 406, [[0, "#fffdf8"], [1, "#e9e3d8"]])), P("M150 38a12 12 0 0 1 12-12H348a12 12 0 0 1 12 12V78H150z", k2.lg("bh", 150, 0, 360, 0, [[0, "#2d5596"], [1, "#17305a"]])), T2(255, 59, 21, "BOARDING PASS", "#fff", 700), T2(190, 116, 26, "BGW", "#1d2238", 700), T2(320, 116, 26, "2027", "#1d2238", 700), P("M244 106l22-3 8-13 5 0-3 13 11-1 4-5 4 0-3 8 3 8-4 0-4-5-11-1 3 13-5 0-8-13z", "#d9552f", 'transform="translate(52 25) scale(.8)"')), G(`clip-path="${k2.clip("pc", c2)}"`, P(c2, k2.lg("cv", 56, 96, 372, 512, [[0, "#2c4a7e"], [0.35, "#1b3157"], [1, "#0d1930"]])), soft(k2, "h1", L2(70, 90, 210, 90, 60, 420, 20, 420), "#8fb0ea", 22, 0.4), P(R(56, 96, 18, 416), k2.lg("sp", 56, 0, 78, 0, [[0, "#0a1328"], [0.6, "#29457a"], [1, "#14264a"]]))), K2(R(58, 98, 312, 412, 14), "#6f8fc9", 1.6, 'opacity=".5"'), ...(() => {
+      const g2 = k2.lg("gd", 130, 200, 310, 380, [[0, "#fbe7b2"], [0.45, "#cfa14f"], [0.7, "#f5d995"], [1, "#a87a30"]]);
+      return [K2(O(220, 284, 72), g2, 4), K2(O(220, 284, 30, 72), g2, 3), K2("M148 284H292M158 248H282M158 320H282M220 212V356", g2, 3), P("M164 330C190 372 250 372 276 330 262 386 178 386 164 330z", g2), `<text x="220" y="168" text-anchor="middle" font-family="Tajawal,Arial,sans-serif" font-weight="700" font-size="34" fill="${g2}">جواز سفر</text>`, `<text x="220" y="438" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="29" letter-spacing="5" fill="${g2}">PASSPORT</text>`, K2(R(205, 462, 30, 19, 3), g2, 2.4), P(O(220, 471.5, 5), g2)];
+    })())];
+  }, "travel");
+  S6("chrono", "ساعة رجالية ستيل واقعية", "Steel watch, realistic", "watches lux fashion", "luxury,editorial,clean", 360, 640, (k2) => {
+    const link2 = (y, w2, n) => {
+      const x = 180 - w2 / 2, h2 = 27, a = w2 * 0.3;
+      return [P(R(f12(x), y, f12(a), h2, 5), k2.lg("l" + n, x, 0, x + a, 0, [[0, "#5e636f"], [0.35, "#e8ebf0"], [1, "#8a8f9b"]])), P(R(f12(x + a + 1.4), y - 5, f12(w2 - 2 * a - 2.8), h2, 5), k2.lg("m" + n, x + a, 0, x + w2 - a, 0, [[0, "#9ea3ae"], [0.4, "#ffffff"], [0.7, "#c9cdd6"], [1, "#7d828e"]])), P(R(f12(x + w2 - a), y, f12(a), h2, 5), k2.lg("r" + n, x + w2 - a, 0, x + w2, 0, [[0, "#8a8f9b"], [0.65, "#e8ebf0"], [1, "#5e636f"]])), K2(`M${f12(x + 3)} ${y + h2 - 1.5}H${f12(x + w2 - 3)}`, "#30333c", 1.6, 'opacity=".5"')];
+    };
+    const top = [0, 1, 2, 3, 4, 5].map((i) => link2(22 + i * 28.5, 104 + i * 6, "t" + i)), bot = [0, 1, 2, 3, 4, 5].map((i) => link2(462 + i * 28.5, 134 - i * 6, "b" + i)), at = (r, a) => [f12(180 + Math.sin(a) * r), f12(320 - Math.cos(a) * r)], sub = (x, y, n, q) => [P(O(x, y, 27), k2.lg("sb" + n, 0, y - 27, 0, y + 27, [[0, "#0a1630"], [1, "#24457d"]])), K2(O(x, y, 27), "#aeb8cc", 1.2), K2(Array.from({ length: 12 }, (_, i) => {
+      const a = i * Math.PI / 6;
+      return `M${f12(x + Math.sin(a) * 21)} ${f12(y - Math.cos(a) * 21)}L${f12(x + Math.sin(a) * 25)} ${f12(y - Math.cos(a) * 25)}`;
+    }).join(""), "#e9edf5", 1.2), K2(`M${x} ${y}L${f12(x + Math.sin(q) * 18)} ${f12(y - Math.cos(q) * 18)}`, "#fff", 2.2), P(O(x, y, 2.6), "#fff")];
+    return [
+      top,
+      bot,
+      P("M92 214C96 196 112 186 126 184H234C248 186 264 196 268 214L286 262H74zM92 426C96 444 112 454 126 456H234C248 454 264 444 268 426L286 378H74z", k2.lg("lg", 74, 0, 286, 0, STEEL)),
+      P(R(312, 300, 24, 40, 5), k2.lg("cr", 0, 300, 0, 340, STEEL)),
+      K2("M316 306v28M321 306v28M326 306v28M331 306v28", "#5e636f", 1.2),
+      P(R(300, 246, 22, 22, 5), k2.lg("p1", 0, 246, 0, 268, STEEL), 'transform="rotate(-28 311 257)"'),
+      P(R(300, 372, 22, 22, 5), k2.lg("p2", 0, 372, 0, 394, STEEL), 'transform="rotate(28 311 383)"'),
+      P(O(180, 320, 134), k2.lg("cs", 60, 200, 300, 440, STEEL)),
+      P(O(180, 320, 126), k2.lg("bz", 300, 200, 60, 440, [[0, "#3a3d47"], [0.3, "#14151b"], [0.6, "#33363f"], [1, "#0a0b0f"]])),
+      K2(Array.from({ length: 60 }, (_, i) => {
+        const a = i * Math.PI / 30;
+        return `M${at(i % 5 ? 115 : 111, a)}L${at(121, a)}`;
+      }).join(""), "#e9ebef", 1.8, 'opacity=".9"'),
+      P(O(180, 320, 106), k2.rg("dl", 180, 320, 130, [[0, "#3f6fb8"], [0.55, "#1f3f78"], [1, "#0a1630"]], 130, 260)),
+      K2(O(180, 320, 105.5), "#c9cdd6", 2),
+      Array.from({ length: 12 }, (_, i) => {
+        const a = i * Math.PI / 6;
+        if ([3, 6, 9].includes(i)) return "";
+        const [x, y] = at(86, a);
+        return G(`transform="rotate(${i * 30} ${x} ${y})"`, P(R(x - 4, y - 11, 8, 22, 1.5), k2.lg("ix" + i, x - 4, 0, x + 4, 0, [[0, "#fff"], [0.5, "#c4c9d3"], [1, "#fff"]])));
+      }),
+      sub(180, 374, "a", 2.2),
+      sub(126, 320, "b", -0.8),
+      sub(234, 320, "c", 0.9),
+      G('transform="rotate(-54 180 320)"', P("M175 326L177 256 180 250 183 256 185 326z", k2.lg("h1", 175, 0, 185, 0, [[0, "#fff"], [0.5, "#fff"], [0.52, "#a4aab6"], [1, "#d9dce3"]]))),
+      G('transform="rotate(54 180 320)"', P("M176 330L178 230 180 222 182 230 184 330z", k2.lg("h2", 176, 0, 184, 0, [[0, "#fff"], [0.5, "#fff"], [0.52, "#a4aab6"], [1, "#d9dce3"]]))),
+      K2("M180 348L180 222", "#e0603a", 2, 'transform="rotate(172 180 320)"'),
+      P(O(180, 320, 7), k2.rg("ct", 178, 318, 8, [[0, "#fff"], [1, "#7d828e"]])),
+      inside(k2, "gc", O(180, 320, 106), P("M70 260C120 200 230 190 290 250 230 230 140 250 80 340z", "#fff", 'opacity=".13"'))
+    ];
+  });
+  S6("wallet", "محفظة جلد واقعية", "Leather wallet, realistic", "money savings", "luxury,film,clean", 520, 400, (k2) => {
+    const w2 = R(36, 118, 440, 262, 20), note = (x, y, c2, n, a) => G(`transform="rotate(${a} 256 200)"`, P(R(x, y, 372, 150, 5), k2.lg("n" + n, x, 0, x + 372, 0, c2)), K2(R(x + 9, y + 9, 354, 132, 3), "#ffffff", 2, 'opacity=".55"'), K2(O(x + 186, y + 62, 34, 26), "#ffffff", 2, 'opacity=".6"'), K2(`M${x + 24} ${y + 26}h80M${x + 24} ${y + 38}h56M${x + 268} ${y + 26}h80`, "#ffffff", 3, 'opacity=".55"'));
+    return [note(66, 44, [[0, "#6f9b86"], [0.5, "#a9cbb8"], [1, "#6f9b86"]], "a", -3), note(76, 62, [[0, "#a4806b"], [0.5, "#dcbda9"], [1, "#a4806b"]], "b", 1.5), P(w2, k2.lg("w", 36, 118, 476, 380, [[0, "#8a5232"], [0.3, "#a9683f"], [0.65, "#7b4426"], [1, "#4c2713"]])), inside(k2, "c", w2, soft(k2, "h1", O(150, 170, 120, 34), "#ffd9b5", 26, 0.55), soft(k2, "h2", "M36 330H476V390H36z", "#210d04", 18, 0.6), K2(Array.from({ length: 150 }, (_, i) => `M${44 + i * 67 % 426} ${126 + i * 41 % 246}l2 .8`).join(""), "#3e1e0e", 1.1, 'opacity=".35"')), stitch(R(47, 129, 418, 240, 12), "#f0c9a0", 2.2, 0.85), P("M476 208H392C372 208 360 226 360 248S372 288 392 288H476z", k2.lg("tb", 360, 208, 476, 288, [[0, "#b2714a"], [0.5, "#8a5030"], [1, "#5a2f18"]])), stitch("M470 218H394C380 218 370 230 370 248S380 278 394 278H470", "#f0c9a0", 1.8), P(O(396, 248, 14), k2.lg("sn", 382, 234, 410, 262, GOLD)), P(O(396, 248, 8.5), k2.rg("s2", 394, 245, 10, [[0, "#fff8ea"], [1, "#b8976f"]])), K2("M38 138C40 126 48 120 58 120H454C464 120 472 126 474 138", "#e8b48a", 2, 'opacity=".7"')];
+  }, "money");
+  S6("groomkit", "عدة حلاقة ولحية واقعية", "Shaving and beard kit, realistic", "grooming beauty perfume", "luxury,film,clean", 540, 520, (k2) => {
+    const br = "M66 206C40 150 44 84 74 50 100 28 156 28 182 50 212 84 216 150 190 206z", wood = [[0, "#3d2113"], [0.25, "#9a623e"], [0.5, "#7c4727"], [1, "#2e170b"]], bt = "M326 246C326 226 340 216 352 210V178H424V210C436 216 450 226 450 246V470C450 486 440 494 426 494H350C336 494 326 486 326 470z";
+    return [
+      P(br, k2.lg("br", 44, 0, 212, 0, [[0, "#a68c6d"], [0.35, "#f7ead6"], [0.65, "#e5d0b2"], [1, "#8a7052"]])),
+      inside(k2, "bc", br, K2(Array.from({ length: 46 }, (_, i) => {
+        const x = 70 + i * 2.6;
+        return `M${f12(x)} 208L${f12(128 + (x - 128) * 1.5)} 24`;
+      }).join(""), "#7b6146", 1, 'opacity=".45"'), soft(k2, "b1", "M30 20H226V74H30z", "#fff", 14, 0.7), soft(k2, "b2", "M50 170H206V214H50z", "#3b2716", 12, 0.7)),
+      P(R(64, 200, 128, 24, 6), k2.lg("fr", 64, 0, 192, 0, GOLD)),
+      P("M70 222H186C184 262 166 280 164 312 164 350 196 372 200 420 202 458 178 494 128 494S54 458 56 420C60 372 92 350 92 312 90 280 72 262 70 222z", k2.lg("hd", 56, 0, 200, 0, wood)),
+      soft(k2, "h1", "M84 236C92 280 104 300 102 330 98 370 76 390 76 430L88 440C90 396 116 370 116 326 114 290 104 270 100 236z", "#ffdcb8", 5, 0.55),
+      P(bt, k2.lg("gl", 326, 0, 450, 0, [[0, "#4a2308"], [0.15, "#b0651f"], [0.5, "#8a4712"], [0.85, "#a75c1a"], [1, "#371803"]])),
+      inside(k2, "gc", bt, soft(k2, "g1", R(338, 236, 14, 240, 7), "#ffe2b0", 4, 0.8), soft(k2, "g2", R(432, 236, 9, 240, 5), "#ffc978", 4, 0.5)),
+      P(R(338, 284, 100, 140, 4), k2.lg("lb", 338, 0, 438, 0, [[0, "#d8cdb8"], [0.3, "#fffaf0"], [1, "#cdc0a8"]])),
+      K2(R(344, 290, 88, 128, 2), "#8a6a3c", 1.4),
+      P("M366 344C372 332 384 334 388 342 392 334 404 332 410 344 418 342 424 336 426 330 426 352 408 362 388 354 368 362 350 352 350 330 352 336 358 342 366 344z", "#3d2113"),
+      T2(388, 392, 14.5, "BEARD OIL", "#3d2113", 700),
+      T2(388, 409, 10, "30 ml", "#6b4a2c", 500),
+      P(R(346, 132, 84, 52, 6), k2.lg("cp", 346, 0, 430, 0, [[0, "#0d0e12"], [0.3, "#4c505c"], [0.6, "#1d1f26"], [1, "#07080b"]])),
+      K2(Array.from({ length: 13 }, (_, i) => `M${352 + i * 6} 138V178`).join(""), "#000", 1.4, 'opacity=".5"'),
+      P("M364 134C360 104 360 72 372 58 378 50 398 50 404 58 416 72 416 104 412 134z", k2.lg("bb", 360, 0, 416, 0, [[0, "#14151a"], [0.35, "#5a5f6d"], [1, "#0a0b0e"]])),
+      G('transform="rotate(16 260 330)"', P(R(247, 150, 26, 320, 9), k2.lg("rz", 247, 0, 273, 0, STEEL)), K2(Array.from({ length: 26 }, (_, i) => `M248 ${272 + i * 7}l24 5M272 ${272 + i * 7}l-24 5`).join(""), "#555a66", 0.9, 'opacity=".55"'), P(R(202, 118, 116, 16, 5), k2.lg("r1", 0, 118, 0, 134, STEEL)), P(R(196, 132, 128, 6, 2), "#e9ecf1", 'stroke="#7d828e" stroke-width=".8"'), P(R(202, 137, 116, 18, 6), k2.lg("r2", 0, 137, 0, 155, STEEL)), P(R(242, 456, 36, 20, 7), k2.lg("r3", 242, 0, 278, 0, STEEL)))
+    ];
+  }, "beauty");
+  S6("oud", "عطر عود رجالي واقعي", "Oud cologne, realistic", "perfume grooming beauty lux", "luxury,film,editorial", 330, 480, (k2) => {
+    const b2 = R(34, 150, 262, 304, 22), i = R(52, 170, 226, 262, 12);
+    return [P(R(104, 24, 122, 98, 8), k2.lg("cp", 104, 0, 226, 0, [[0, "#120a06"], [0.2, "#6b4327"], [0.45, "#3e2312"], [0.8, "#5a361e"], [1, "#0f0804"]])), K2("M110 40C150 46 180 38 220 44M110 66C140 60 190 72 220 64M110 92C150 98 176 88 220 94", "#1e0f07", 1.4, 'opacity=".6"'), P(R(126, 120, 78, 32, 4), k2.lg("nk", 126, 0, 204, 0, GOLD)), P(b2, k2.lg("gl", 34, 0, 296, 0, [[0, "#1a1d26"], [0.08, "#5b6072"], [0.16, "#20232e"], [0.85, "#1a1c25"], [0.93, "#555a6b"], [1, "#101218"]])), P(i, k2.lg("lq", 0, 170, 0, 432, [[0, "#2a1710"], [0.18, "#5e2f14"], [0.7, "#a2571c"], [1, "#d08730"]])), inside(k2, "ic", i, soft(k2, "l1", R(62, 180, 20, 250, 10), "#ffe1ad", 6, 0.55), soft(k2, "l2", O(200, 420, 90, 24), "#ffcf7a", 14, 0.7), P("M52 170H278V206C220 214 120 198 52 208z", "#15171f", 'opacity=".55"')), P(R(92, 244, 146, 118, 4), k2.lg("lb", 92, 244, 238, 362, [[0, "#f6dfa8"], [0.35, "#c99a48"], [0.6, "#f3d898"], [1, "#a5762c"]])), K2(R(99, 251, 132, 104, 2), "#5b3a10", 1.4), `<text x="165" y="312" text-anchor="middle" font-family="Tajawal,Arial,sans-serif" font-weight="700" font-size="50" fill="#3c2408">عود</text>`, T2(165, 341, 14, "OUD 2027", "#3c2408", 700), K2(R(37, 153, 256, 298, 20), "#fff", 2, 'opacity=".35"')];
+  }, "beauty");
+  S6("jersey", "فانيلة كرة رقم 27", "Football shirt 27, realistic", "football fashion gym", "bold,film,scrapbook", 560, 560, (k2) => {
+    const b2 = "M206 46C160 62 118 74 92 96L24 226C20 236 22 242 30 246L104 282C112 286 118 282 122 274L142 236 134 512C134 522 140 526 150 528 230 540 330 540 410 528 420 526 426 522 426 512L418 236 438 274C442 282 448 286 456 282L530 246C538 242 540 236 536 226L468 96C442 74 400 62 354 46 330 84 230 84 206 46z";
+    return [P(b2, k2.lg("bd", 60, 60, 480, 520, [[0, "#9c2440"], [0.4, "#7c1832"], [1, "#4d0c1e"]])), inside(k2, "c", b2, P("M20 224L110 268 124 286 20 260zM540 224L450 268 436 286 540 260z", "#f3e7d2"), K2(Array.from({ length: 38 }, (_, i) => `M0 ${50 + i * 13}H560`).join(""), "#fff", 0.7, 'opacity=".07"'), soft(k2, "f1", "M150 240C170 330 160 420 150 530H180C190 420 196 330 180 250z", "#2b040f", 11, 0.55), soft(k2, "f2", "M410 240C390 330 400 420 410 530H380C370 420 364 330 380 250z", "#2b040f", 11, 0.55), soft(k2, "f3", "M200 110C230 180 220 260 210 340L240 330C250 250 250 170 226 110z", "#f0899c", 14, 0.4), soft(k2, "f4", "M92 96C130 130 146 180 142 240L120 270C124 200 110 150 80 120z", "#1d020a", 7, 0.6), soft(k2, "f5", "M468 96C430 130 414 180 418 240L440 270C436 200 450 150 480 120z", "#1d020a", 7, 0.6), soft(k2, "f6", "M70 130L44 210 62 220 96 140z", "#f0899c", 8, 0.5), P("M120 484H440V545H120z", k2.lg("he", 134, 0, 426, 0, [[0, "#cdbd9f"], [0.3, "#fff6e4"], [0.7, "#f3e7d2"], [1, "#b9a888"]]))), P("M206 46C230 92 330 92 354 46L372 52C344 114 216 114 188 52z", k2.lg("cl", 188, 0, 372, 0, [[0, "#cdbd9f"], [0.4, "#fff6e4"], [1, "#c4b392"]])), P("M206 46C230 60 330 60 354 46 330 92 230 92 206 46z", "#3b0917"), G('transform="translate(170 196) scale(1.12 1.36)"', P(two, "#f3e7d2")), G('transform="translate(290 196) scale(1.12 1.36)"', P(seven, "#f3e7d2")), G(`clip-path="${k2.clip("nc", R(150, 180, 260, 210))}"`, soft(k2, "n1", "M150 300C240 270 320 330 410 290V310C320 350 240 290 150 322z", "#4d0c1e", 7, 0.35)), stitch("M138 478C230 490 330 490 422 478", "#4d0c1e", 1.4, 0.8)];
+  }, "health");
+  S6("jacket", "جاكيت جلد واقعي", "Leather jacket, realistic", "menswear fashion", "film,bold,editorial", 540, 580, (k2) => {
+    const lea = [[0, "#23140c"], [0.25, "#6b4127"], [0.5, "#4a2a17"], [0.8, "#5d371f"], [1, "#1b0e07"]], sl = "M128 92C88 108 70 150 62 214L36 460 100 474 142 244z", b2 = "M206 58C176 74 150 84 126 94 134 150 142 196 142 250L132 496H408L398 250C398 196 406 150 414 94 390 84 364 74 334 58z", arm = (n) => [P(sl, k2.lg("a" + n, 40, 0, 142, 0, lea)), inside(k2, "ac" + n, sl, soft(k2, "a1" + n, "M96 120C80 220 66 330 58 460L76 464C84 340 98 230 116 130z", "#d79a6b", 7, 0.6), soft(k2, "a2" + n, "M142 236L104 476H126L160 236z", "#0b0402", 9, 0.8), K2("M64 250C84 262 110 262 136 256M58 300C80 312 104 312 128 304", "#1b0e07", 2, 'opacity=".6"')), P("M35 452L103 466 98 508C76 512 48 508 30 498z", k2.lg("cu" + n, 30, 0, 103, 0, [[0, "#17181d"], [0.4, "#3d404b"], [1, "#0f1014"]])), K2(Array.from({ length: 11 }, (_, i) => `M${f12(41 + i * 5.6)} ${f12(455 + i * 1.2)}l-4.500 44`).join(""), "#07080a", 1.5, 'opacity=".7"')];
+    return [
+      arm("a"),
+      flip(540, arm("b")),
+      P(b2, k2.lg("bd", 126, 0, 414, 0, [[0, "#24140c"], [0.2, "#6a4026"], [0.44, "#40230f"], [0.56, "#40230f"], [0.8, "#704529"], [1, "#24140c"]])),
+      inside(k2, "bc", b2, soft(k2, "b1", "M176 130C170 250 164 380 158 500H190C196 380 204 250 212 140z", "#dba274", 13, 0.45), soft(k2, "b2", "M364 130C370 250 376 380 382 500H350C344 380 336 250 328 140z", "#dba274", 13, 0.45), soft(k2, "b3", "M120 460H420V500H120z", "#0b0402", 10, 0.6)),
+      P("M130 488H410L406 548C360 558 180 558 134 548z", k2.lg("hm", 130, 0, 410, 0, [[0, "#0f1014"], [0.25, "#3a3d48"], [0.5, "#1c1d24"], [0.75, "#3a3d48"], [1, "#0f1014"]])),
+      K2(Array.from({ length: 39 }, (_, i) => `M${138 + i * 6.9} 490V552`).join(""), "#07080a", 1.6, 'opacity=".7"'),
+      P("M206 58C230 74 310 74 334 58L324 150 272 196 268 196 216 150z", "#e9e5dd"),
+      P("M206 58C230 74 310 74 334 58L326 96C300 112 240 112 214 96z", "#cfcac0"),
+      P("M206 52C186 70 176 90 172 112L236 178 262 208 268 184C240 150 218 110 214 60z", k2.lg("l1", 172, 60, 262, 200, [[0, "#8a5836"], [0.5, "#5a341d"], [1, "#371c0c"]])),
+      P("M334 52C354 70 364 90 368 112L304 178 278 208 272 184C300 150 322 110 326 60z", k2.lg("l2", 368, 60, 278, 200, [[0, "#8a5836"], [0.5, "#5a341d"], [1, "#371c0c"]])),
+      stitch("M178 110L238 172 260 198M362 110L302 172 280 198", "#d9a87c", 1.6, 0.8),
+      K2("M270 204V550", "#0d0603", 8),
+      K2("M270 206V550", "#c9cdd6", 4, 'stroke-dasharray="2.4 2.2"'),
+      P(R(264, 204, 12, 20, 3), k2.lg("zp", 264, 0, 276, 0, STEEL)),
+      P(R(266, 222, 8, 26, 3), k2.lg("zq", 266, 0, 274, 0, STEEL)),
+      [["M160 380L214 356", "a"], ["M380 380L326 356", "b"]].map(([d]) => [K2(d, "#0d0603", 9), K2(d, "#c9cdd6", 3.6, 'stroke-dasharray="2.4 2.2"')]),
+      stitch("M150 116C176 128 200 130 210 128M390 116C364 128 340 130 330 128", "#d9a87c", 1.5, 0.7)
+    ];
+  });
+  S6("motorbike", "ماطور واقعي", "Motorbike, realistic", "motorbike car drive", "film,bold,luxury", 800, 500, (k2) => {
+    const whl = (x, n) => {
+      const y = 356, r = 122;
+      return [`<path d="${O(x, y, r)}${O(x, y, r - 27)}" fill="${k2.rg("ty" + n, x, y, r, [[0.76, "#2f3138"], [0.84, "#1a1b20"], [0.93, "#34363e"], [1, "#0b0c0f"]])}" fill-rule="evenodd"/>`, K2(O(x, y, r - 3), "#4b4e59", 1.4, 'opacity=".6"'), K2(O(x, y, r - 32), k2.lg("rm" + n, x - 90, y - 90, x + 90, y + 90, STEEL), 8), K2(Array.from({ length: 36 }, (_, i) => {
+        const a = i * Math.PI / 18, b2 = a + (i % 2 ? 0.42 : -0.42);
+        return `M${f12(x + Math.cos(a) * 20)} ${f12(y + Math.sin(a) * 20)}L${f12(x + Math.cos(b2) * (r - 34))} ${f12(y + Math.sin(b2) * (r - 34))}`;
+      }).join(""), "#aab0bc", 1.7), `<path d="${O(x, y, 48)}${O(x, y, 30)}" fill="${k2.lg("dk" + n, x - 48, y - 48, x + 48, y + 48, STEEL)}" fill-rule="evenodd"/>`, K2(Array.from({ length: 14 }, (_, i) => `M${f12(x + Math.cos(i * 0.449) * 39)} ${f12(y + Math.sin(i * 0.449) * 39)}h.1`).join(""), "#3c3f49", 5), P(O(x, y, 22), k2.lg("hb" + n, x - 22, y - 22, x + 22, y + 22, STEEL)), P(O(x, y, 9), "#23252c")];
+    };
+    const tank = "M300 178C312 134 372 116 430 122 476 126 500 146 508 176 510 194 500 204 484 206L330 214C306 214 296 198 300 178z", seat = "M128 176C150 162 196 166 236 172 268 176 292 178 304 184L306 214C260 222 190 222 152 214 126 208 116 188 128 176z", chr = STEEL;
+    return [
+      whl(150, "a"),
+      whl(650, "b"),
+      P("M52 268C74 212 142 196 206 226L200 240C146 218 88 230 68 276z", k2.lg("fd", 52, 0, 206, 0, [[0, "#0d0e12"], [0.5, "#4a4d58"], [1, "#121318"]])),
+      P("M560 262C590 214 670 206 728 250L720 262C668 224 600 232 574 272z", k2.lg("fe", 560, 0, 728, 0, [[0, "#0d0e12"], [0.5, "#4a4d58"], [1, "#121318"]])),
+      K2("M150 356L300 316 340 214", "#15161b", 15),
+      K2("M150 354L300 314 340 214", "#4b4e59", 4),
+      K2("M176 210L160 342", "#15161b", 12),
+      K2(Array.from({ length: 11 }, (_, i) => `M${f12(163 + i * 1.3)} ${f12(330 - i * 11)}l18 3`).join(""), "#c9cdd6", 4),
+      K2("M520 164L650 356", k2.lg("fk", 520, 0, 650, 0, STEEL), 17),
+      K2("M524 162L654 354", "#fff", 3, 'opacity=".7"'),
+      K2("M590 266L650 356", "#1d1f26", 24),
+      K2("M594 264L654 354", "#5a5e6a", 4),
+      K2("M330 212L300 330 330 404H470L540 214", "#17181d", 13),
+      K2("M330 210L302 326", "#4b4e59", 3),
+      P("M330 306H474L490 344 470 404C466 414 456 418 446 418H346C334 418 326 410 322 400L312 344z", k2.lg("en", 312, 306, 490, 418, [[0, "#8b909c"], [0.3, "#e4e7ec"], [0.6, "#8d929e"], [1, "#494d58"]])),
+      P(O(372, 366, 37), k2.lg("e1", 335, 329, 409, 403, STEEL)),
+      K2(O(372, 366, 29), "#5e636f", 2),
+      P(O(444, 370, 27), k2.lg("e2", 417, 343, 471, 397, STEEL)),
+      K2(O(444, 370, 19), "#5e636f", 2),
+      P("M352 218H458L464 306H344z", "#23252c"),
+      Array.from({ length: 9 }, (_, i) => P(R(340 - i % 2 * 3, 222 + i * 9.4, 130 + i % 2 * 6, 5.6, 2.6), k2.lg("fn" + i, 338, 0, 474, 0, [[0, "#6b707c"], [0.3, "#f1f3f6"], [0.7, "#a4a9b5"], [1, "#5a5f6b"]]))),
+      K2("M456 246C520 256 524 330 506 380 494 420 440 430 380 430L92 424", k2.lg("ex", 0, 410, 0, 440, chr), 20),
+      K2("M456 242C526 254 530 330 512 380", "#fff", 3, 'opacity=".7"'),
+      P(R(54, 402, 190, 42, 19), k2.lg("mf", 0, 402, 0, 444, chr)),
+      P(O(62, 423, 10, 16), "#14151a"),
+      K2("M92 413H224", "#fff", 4, 'opacity=".8"'),
+      P(tank, k2.lg("tk", 0, 118, 0, 214, [[0, "#d64a3a"], [0.25, "#b3261d"], [0.7, "#7e130f"], [1, "#430806"]])),
+      inside(k2, "tc", tank, soft(k2, "t1", "M326 160C350 132 430 126 482 148 440 144 372 146 334 176z", "#fff", 5, 0.85), P("M296 188C360 176 440 176 512 186V196C440 188 360 188 296 200z", "#f3e2c4")),
+      P(O(410, 124, 18, 6), k2.lg("cp", 392, 0, 428, 0, STEEL)),
+      P(seat, k2.lg("st", 0, 164, 0, 220, [[0, "#a9683f"], [0.4, "#7b4426"], [1, "#3c1d0d"]])),
+      inside(k2, "sc", seat, soft(k2, "s1", O(190, 178, 60, 7), "#ffd9b5", 5, 0.7), K2("M160 164V220M190 164V222M220 166V222M250 168V222M280 170V222", "#3c1d0d", 2, 'opacity=".7"')),
+      P(R(104, 184, 24, 18, 6), "#c22a22"),
+      K2("M520 168L506 118 462 104", "#16171c", 10),
+      K2("M506 118L470 100", "#16171c", 14),
+      K2("M520 160L522 120", k2.lg("ym", 0, 120, 0, 160, STEEL), 7),
+      P(O(560, 176, 33), k2.lg("lh", 527, 143, 593, 209, [[0, "#5a5f6d"], [0.4, "#1d1f26"], [1, "#07080b"]])),
+      P(O(573, 178, 23, 30), k2.lg("lr", 550, 148, 596, 208, STEEL)),
+      P(O(576, 178, 18, 25), k2.rg("lg", 574, 174, 26, [[0, "#fffdf2"], [0.5, "#ffe9b0"], [1, "#d9b36a"]])),
+      K2("M568 164C574 158 582 160 586 168", "#fff", 3, 'opacity=".9"'),
+      P(O(530, 130, 16), k2.lg("gg", 514, 114, 546, 146, STEEL)),
+      P(O(530, 130, 11.5), "#0c0d11"),
+      K2("M530 130l6-6", "#e0603a", 2)
+    ];
+  }, "car");
+  var men_default = A6.map((a) => ({ ...a, kw: a.kw + " رجالي شباب men" }));
+
+  // src/library/pro.js
+  var A7 = [];
+  var S7 = maker(A7, "study");
+  var st = "academia,clean,editorial";
+  var soft2 = (k2, n, d, fill, blur, o) => P(d, fill, `opacity="${o}" filter="${k2.blur(n, blur)}"`);
+  var inside2 = (k2, n, d, ...c2) => G(`clip-path="${k2.clip(n, d)}"`, ...c2);
+  S7("hardhat", "خوذة مهندس واقعية", "Engineer’s helmet, realistic", "engineering civil university", st, 520, 360, (k2) => {
+    const d = "M70 262C60 130 140 44 262 40 390 42 462 134 452 262z", br = "M40 256C120 236 404 236 482 256 506 266 510 292 488 300 360 318 160 318 34 300 14 290 16 266 40 256z";
+    return [P(d, k2.rg("d", 210, 120, 300, [[0, "#ffe88a"], [0.35, "#fbc52d"], [0.75, "#e09a0c"], [1, "#9a6204"]])), inside2(k2, "c", d, soft2(k2, "h1", O(176, 108, 52, 26), "#fff", 14, 0.8), soft2(k2, "h2", "M60 220H460V270H60z", "#6e4200", 14, 0.45), P("M226 40C206 90 200 170 204 262H232C228 170 232 90 246 40zM280 40C296 90 300 170 296 262H324C326 170 318 90 300 40z", "#a86f06", 'opacity=".55"'), P("M238 40C222 90 220 170 222 262H306C308 170 304 90 288 40z", k2.lg("rb", 222, 0, 306, 0, [[0, "#ffe07a"], [0.4, "#fbc52d"], [1, "#d58f08"]])), soft2(k2, "h3", "M246 60C240 110 240 170 242 240H254C252 170 252 110 258 60z", "#fff", 5, 0.7), K2("M112 210C120 150 146 108 178 84M410 210C402 150 376 108 348 84", "#9a6204", 5, 'opacity=".5"')), P(br, k2.lg("br", 0, 244, 0, 314, [[0, "#ffe17c"], [0.35, "#f4b81f"], [1, "#9a6204"]])), K2("M44 262C130 244 394 244 478 262", "#fff2bf", 3, 'opacity=".8"'), P(R(236, 208, 56, 34, 6), k2.lg("pl", 0, 208, 0, 242, [[0, "#fffdf6"], [1, "#d9d2c0"]])), K2("M246 220h36M246 230h24", "#8a8578", 3)];
+  });
+  S7("stetho", "سماعة طبيب واقعية", "Stethoscope, realistic", "medicine nursing university", st, 440, 540, (k2) => {
+    const t3 = "M120 60C70 90 74 190 122 246 150 282 160 300 160 330 160 420 210 500 290 490 370 478 384 400 350 356M200 60C250 90 246 190 198 246 172 282 160 300 160 330", c2 = k2.lg("tb", 70, 60, 380, 490, [[0, "#8f2f49"], [0.5, "#b8405f"], [1, "#6b1f35"]]);
+    return [K2("M120 62C96 74 88 96 86 124M200 62C224 74 232 96 234 124", k2.lg("mt", 80, 0, 240, 0, STEEL), 13), K2("M120 62C96 74 88 96 86 124M200 62C224 74 232 96 234 124", "#fff", 3, 'opacity=".6"'), K2(t3.replace("M120 60C70 90", "M88 118C80 160").replace("M200 60C250 90", "M232 118C240 160").replace("74 190 122 246", "96 214 122 246").replace("246 190 198 246", "224 214 198 246"), "#4a1224", 23), K2(t3.replace("M120 60C70 90", "M88 118C80 160").replace("M200 60C250 90", "M232 118C240 160").replace("74 190 122 246", "96 214 122 246").replace("246 190 198 246", "224 214 198 246"), c2, 19), G('transform="translate(-4 -4)"', K2("M156 340C158 420 208 492 286 482 356 470 372 402 346 362", "#f3a9bd", 3.5, 'opacity=".65"')), ...[[122, 60, -30], [198, 60, 30]].map(([x, y, a]) => P(O(x, y, 12, 17), k2.rg("e" + x, x - 4, y - 5, 18, [[0, "#6b6f7c"], [1, "#14151b"]]), `transform="rotate(${a} ${x} ${y})"`)), P(R(146, 296, 28, 34, 6), k2.lg("yk", 146, 0, 174, 0, STEEL)), P(O(338, 318, 60), k2.lg("ch", 280, 260, 396, 376, STEEL)), P(O(338, 318, 52), k2.lg("c2", 396, 260, 280, 376, STEEL)), P(O(338, 318, 43), k2.rg("c3", 338, 318, 46, [[0, "#ffffff"], [0.7, "#e4e7ec"], [1, "#b7bcc7"]], 322, 300)), K2(O(338, 318, 47), "#6f7480", 1.6), P("M308 292C318 280 336 274 352 278 336 284 322 294 314 308z", "#fff", 'opacity=".9"')];
+  });
+  S7("gears", "مسننات ستيل واقعية", "Steel gears, realistic", "engineering mechanical university", st, 520, 480, (k2) => {
+    const gear2 = (cx, cy, r, n, a0) => {
+      let d = "";
+      for (let i = 0; i < n; i++) for (const [t3, q] of [[-0.31, 0.84], [-0.17, 1], [0.17, 1], [0.31, 0.84]]) {
+        const a = (i + t3) * 2 * Math.PI / n + a0;
+        d += `${d ? "L" : "M"}${f12(cx + Math.cos(a) * r * q)} ${f12(cy + Math.sin(a) * r * q)}`;
+      }
+      return d + "z";
+    }, one2 = (cx, cy, r, n, a0, m, q) => [P(gear2(cx, cy + 7, r, n, a0), m[3]), P(gear2(cx, cy, r, n, a0), k2.lg("a" + q, cx - r, cy - r, cx + r, cy + r, [[0, m[0]], [0.3, m[1]], [0.52, m[2]], [0.7, m[1]], [1, m[0]]])), K2(gear2(cx, cy, r, n, a0), "#fff", 1.6, 'opacity=".5"'), P(O(cx, cy, r * 0.68), k2.lg("b" + q, cx + r, cy - r, cx - r, cy + r, [[0, m[1]], [0.5, m[0]], [1, m[2]]])), ...Array.from({ length: 6 }, (_, i) => {
+      const a = i * Math.PI / 3;
+      return P(O(f12(cx + Math.cos(a) * r * 0.45), f12(cy + Math.sin(a) * r * 0.45), r * 0.13), m[3]);
+    }), P(O(cx, cy, r * 0.25), k2.lg("c" + q, cx - r / 4, cy - r / 4, cx + r / 4, cy + r / 4, STEEL)), P(O(cx, cy, r * 0.13), "#23252c"), P(R(cx - r * 0.04, cy - r * 0.2, r * 0.08, r * 0.1), "#23252c")];
+    return [one2(190, 200, 170, 18, 0, ["#8b919d", "#dfe3e9", "#ffffff", "#4a4e5a"], "x"), one2(392, 344, 108, 12, 0.1, ["#a9793a", "#efcf8e", "#fff3d2", "#5e3f16"], "y")];
+  });
+  S7("heart", "قلب تشريحي واقعي", "Anatomical heart, realistic", "medicine anatomy university", st, 440, 520, (k2) => {
+    const h2 = "M130 196C74 236 58 320 96 394 136 462 210 500 272 494 348 474 398 370 386 280 372 208 320 178 262 184 214 172 172 172 130 196z", ao = "M196 200C176 116 188 46 246 40 316 38 328 100 316 190L276 196C282 130 276 92 252 92 226 92 232 140 244 196z", vc = "M128 212C106 140 88 90 104 30H150C146 90 158 140 178 194z", pa = "M300 186C330 156 366 152 400 128L420 164C392 188 362 194 342 216z";
+    const v = (d, n, a, b2, c2) => [P(d, k2.lg(n, 90, 30, 330, 220, [[0, a], [0.45, b2], [1, c2]])), inside2(k2, n + "c", d, soft2(k2, n + "s", "M196 60C190 110 196 150 206 200H220C208 150 206 110 214 60zM110 30C104 90 118 150 140 210H152C134 150 124 90 128 30z", "#fff", 5, 0.6))];
+    return [v(pa, "pa", "#e98a86", "#c8504f", "#8a2529"), P(R(222, 14, 22, 40, 6), "#c8504f"), P(R(256, 10, 22, 40, 6), "#b84144"), P(R(288, 22, 20, 38, 6), "#a83539", 'transform="rotate(24 298 40)"'), v(vc, "vc", "#9bb8dc", "#4f7db4", "#24467a"), v(ao, "ao", "#f1a19b", "#d15a57", "#8a2529"), P(h2, k2.rg("h", 190, 270, 270, [[0, "#ee8377"], [0.35, "#c9443f"], [0.75, "#93211f"], [1, "#560d10"]])), inside2(k2, "hc", h2, soft2(k2, "h1", O(158, 258, 38, 20), "#ffd9d0", 12, 0.75), soft2(k2, "h2", "M96 380C150 470 260 500 360 420V510H90z", "#33060a", 18, 0.55), P("M262 184C330 178 380 214 386 290 340 262 292 240 236 214z", "#7d1a1c", 'opacity=".45"'), K2("M230 206C190 270 216 360 286 440M244 262C286 262 326 292 346 340M222 288C186 306 160 344 156 396M246 340C240 380 226 410 204 440", "#5d0f14", 7, 'opacity=".55"'), K2("M230 204C190 268 216 358 286 438M244 260C286 260 326 290 346 338M222 286C186 304 160 342 156 394M246 338C240 378 226 408 204 438", "#f3b08e", 3.4))];
+  });
+  S7("micro", "مجهر واقعي", "Microscope, realistic", "medicine laboratory university", st, 420, 540, (k2) => {
+    const wh = [[0, "#b9bec9"], [0.25, "#ffffff"], [0.6, "#e6e9ee"], [1, "#9aa0ad"]];
+    return [P("M250 150C340 176 372 300 318 440H262C304 330 290 236 226 206z", k2.lg("arm", 226, 150, 350, 300, wh)), P(R(70, 440, 280, 54, 16), k2.lg("bs", 0, 440, 0, 494, [[0, "#ffffff"], [0.4, "#dfe3ea"], [1, "#8d93a1"]])), P(R(86, 490, 60, 14, 5), "#2a2c35"), P(R(276, 490, 60, 14, 5), "#2a2c35"), P(R(96, 340, 176, 18, 4), k2.lg("sg", 0, 340, 0, 358, [[0, "#5a5e6b"], [1, "#17181e"]])), P(R(150, 333, 80, 7, 2), "#bfe0ee", 'opacity=".9"'), P(R(176, 334, 26, 5, 1), "#c8566d"), P(R(162, 358, 48, 22, 4), k2.lg("cd", 162, 0, 210, 0, STEEL)), P(O(186, 432, 34, 12), k2.lg("lp", 152, 0, 220, 0, STEEL)), P(O(186, 429, 22, 7), "#fff6d5"), P(L2(170, 424, 202, 424, 214, 382, 158, 382), "#fff1b8", 'opacity=".5"'), G('transform="rotate(-24 210 190)"', P(R(178, 40, 64, 40, 6), k2.lg("ey", 178, 0, 242, 0, [[0, "#0c0d11"], [0.35, "#5a5e6b"], [1, "#0a0b0e"]])), P(R(184, 78, 52, 60, 3), k2.lg("tb", 184, 0, 236, 0, STEEL)), P(R(168, 134, 84, 108, 10), k2.lg("bd", 168, 0, 252, 0, wh)), P(R(168, 176, 84, 10), "#8f2f49"), P(R(180, 240, 60, 16, 4), "#23252c"), P(R(190, 256, 40, 34, 4), k2.lg("o1", 190, 0, 230, 0, STEEL)), P(R(190, 266, 40, 5), "#e0a53d"), P(R(197, 290, 26, 18, 3), k2.lg("o2", 197, 0, 223, 0, STEEL))), P(O(330, 372, 30), k2.lg("k1", 300, 342, 360, 402, STEEL)), P(O(330, 372, 23), k2.rg("k2", 324, 364, 28, [[0, "#6b6f7c"], [1, "#17181e"]])), P(O(330, 372, 9), k2.lg("k3", 321, 363, 339, 381, STEEL))];
+  });
+  var pro_default = A7;
+
+  // src/library/uni.js
+  var A8 = [];
+  var S8 = inkMaker(A8);
+  var N2 = (n, q) => Array.from({ length: n }, (_, i) => q(i)).join("");
+  var f13 = (v) => Math.round(v * 10) / 10;
+  var st2 = "academia,clean,editorial";
+  var arch = (x, y, w2, h2) => `M${x} ${y}v${-(h2 - w2 / 2)}a${w2 / 2} ${w2 / 2} 0 0 1 ${w2} 0v${h2 - w2 / 2}`;
+  var gear = (cx, cy, r, n, a0 = 0) => {
+    let d = "";
+    for (let i = 0; i < n; i++) for (const [t3, q] of [[-0.3, 0.8], [-0.2, 1], [0.2, 1], [0.3, 0.8]]) {
+      const a = (i + t3) * 2 * Math.PI / n + a0;
+      d += `${d ? "L" : "M"}${f13(cx + Math.cos(a) * r * q)} ${f13(cy + Math.sin(a) * r * q)}`;
+    }
+    return d + "z";
+  };
+  S8("campus", "جامعتي", "My university", "study", "university", st2, () => [b(O(110, 60, 44), BU), bk(R(14, 100, 192, 84), CR), bk(L2(60, 100, 110, 58, 160, 100), GO), k(L2(76, 95, 110, 67, 144, 95), 1.8), f(O(110, 84, 6), WI), bk(R(66, 100, 88, 84), "#fffaf0"), ...[72, 92, 118, 138].map((x) => bk(R(x, 106, 9, 72, 2), CR, 2)), k(arch(101, 184, 18, 44), 2.6), k(N2(2, (i) => R(24 + i * 18, 114, 10, 16) + R(24 + i * 18, 146, 10, 16) + R(166 + i * 18, 114, 10, 16) + R(166 + i * 18, 146, 10, 16)), 2), k("M110 58V24", 2.6), f("M110 24h26l-6 8 6 8h-26z", TE), k("M50 184h120M42 194h136M2 184h48M170 184h48", 2.4)], [220, 202]);
+  S8("student-id", "هوية الطالب", "Student ID", "study", "university study", st2, () => [ro(-6, 100, 110, [bk(R(20, 48, 160, 112, 10), CR), f(R(20, 48, 160, 26, 10), PE), f(R(20, 62, 160, 14), PE), k(R(20, 48, 160, 112, 10)), k(R(86, 54, 28, 8, 4), 2.2), b(R(34, 88, 44, 54, 4), SK), f("M56 98c-10 0-12 16-4 22-10 4-14 10-14 20h36c0-10-4-16-14-20 8-6 6-22-4-22z"), k(R(34, 88, 44, 54, 4), 2.2), k("M92 92h70M92 106h54M92 120h62", 3), k("M92 134v10M97 134v10M101 134v10M107 134v10M110 134v10M116 134v10M121 134v10M124 134v10M131 134v10M136 134v10M140 134v10", 2)]), k("M92 50C80 30 60 14 40 6M102 50C114 30 134 14 154 4", 5)], [200, 180]);
+  S8("lecture", "قاعة المحاضرات", "Lecture hall", "study", "university study", st2, () => [bk(R(30, 14, 160, 82, 4), "#2f5a4a"), k(R(30, 14, 160, 82, 4), 4), `<path d="M48 76l22-30 18 18 24-32M108 32h-10M112 32v10M130 40h42M130 54h34M130 68h40M46 34h22" fill="none" stroke="#f6ead9" stroke-width="2.600" stroke-linecap="round"/>`.replace("2.600", "2.6"), ...[0, 1, 2].map((r) => [bk(`M${28 - r * 12} ${116 + r * 26}h${164 + r * 24}v10H${28 - r * 12}z`, WO, 2.2), ...Array.from({ length: 5 }, (_, i) => {
+    const x = 46 - r * 9 + i * (32 + r * 4.6), y = 106 + r * 26;
+    return [f(O(x, y - 4, 7)), f(`M${x - 11} ${y + 10}c0-12 22-12 22 0z`, [TE, PE, GO, WI, SA][(i + r) % 5])];
+  })])], [220, 184]);
+  S8("grade", "امتياز بالامتحان", "Top marks", "study", "university study graduation", st2, () => [ro(5, 90, 100, [bk(R(24, 12, 132, 176, 3), "#fffaf0"), k("M40 84h100M40 100h92M40 116h100M40 132h70M40 148h96M40 164h54", 2), k("M40 30h46M40 44h34", 2.4), `<path d="M92 66l16-44 16 44M97 52h22M132 40h16M140 32v16" fill="none" stroke="${WI}" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"/>`.replace("5.500", "5.5"), `<path d="M86 24C70 40 84 76 114 78s52-18 46-42-56-34-80-10" fill="none" stroke="${WI}" stroke-width="2.6" stroke-linecap="round"/>`]), f(star(22, 40, 11, 3, 4), GO), ro(-30, 150, 176, [bk(R(140, 136, 11, 62, 2), BU, 2.2), f(L2(140, 198, 151, 198, 145.5, 212))])], [190, 212]);
+  S8("capstoss", "قبعات التخرج بالهوا", "Caps in the air", "study", "graduation university party", st2, () => {
+    const cap = (x, y, s, a, c2) => g(`translate(${x} ${y}) rotate(${a}) scale(${s})`, bk("M-26 6v18c8 10 44 10 52 0V6z", c2, 3), bk(L2(0, -20, 50, 0, 0, 20, -50, 0), c2, 3), k("M0 0c14 2 32 4 34 8v18", 2.6), f(O(34, 30, 5, 7), GO));
+    return [b(O(100, 90, 70), BU), cap(100, 38, 1, -12, "#4a4458"), cap(42, 88, 0.72, 16, WI), cap(160, 92, 0.76, 22, PE), cap(104, 122, 0.6, -24, "#4a4458"), f(star(22, 30, 9, 2.5, 4), GO), f(star(182, 36, 11, 3, 4), GO), dots(9, 20, 20, 160, 130, 2)];
+  }, [204, 210]);
+  S8("thesis", "مشروع تخرجي", "My graduation project", "study", "university graduation study", st2, () => [bk(R(40, 22, 118, 160, 5), WI), b(R(40, 22, 16, 160), "#5f1f30"), k("M56 22v160", 2.4), k(R(40, 22, 118, 160, 5)), `<path d="M74 58h66M74 72h50" stroke="${GO}" stroke-width="4" stroke-linecap="round"/>`, `<path d="${L2(107, 92, 138, 106, 107, 120, 76, 106)}M90 114v14c8 7 26 7 34 0v-14M138 106v18" fill="none" stroke="${GO}" stroke-width="3" stroke-linejoin="round"/>`, `<path d="M84 152h46M92 164h30" stroke="${GO}" stroke-width="3" stroke-linecap="round"/>`, bk("M134 14v56l9-8 9 8V14z", BU, 2.2), k("M40 182c-8 0-8 12 0 12h118v-12", 2.6)], [180, 202]);
+  S8("eng-civil", "هندسة مدني", "Civil engineering", "study", "civil engineering university", st2, () => [bk(R(22, 92, 62, 112), CR), k("M22 114h62M22 136h62M22 158h62M22 180h62M42 92v112M63 92v112", 2.4), k("M22 92V74M42 92V80M63 92V72M84 92V82", 2.4), bk(R(126, 40, 14, 164), BU), k(N2(10, (i) => `M126 ${56 + i * 15}l14 14M140 ${56 + i * 15}l-14 14`), 1.6), bk(L2(30, 34, 194, 34, 194, 44, 30, 44), BU, 2.4), k(N2(10, (i) => `M${36 + i * 16} 44l8-10 8 10`), 1.6), k("M133 40V10L40 34M133 10l52 24", 2.2), bk(R(174, 44, 20, 20), "#4a4458", 2.2), k("M54 44v22", 2), k("M46 74h16l-8-8z", 2), bk(R(120, 48, 26, 18, 3), SK, 2.2), k("M4 204h194", 2.4)], [202, 212]);
+  S8("eng-mech", "هندسة ميكانيك", "Mechanical engineering", "study", "mechanical engineering university", st2, () => [bk(gear(78, 82, 60, 12), TE), bk(O(78, 82, 27), CR), k(O(78, 82, 10), 2.4), k("M78 92v18M69 77l-15-9M87 77l15-9", 3), bk(gear(150, 146, 42, 9, 0.2), PE), bk(O(150, 146, 17), CR), f(O(150, 146, 5)), ro(-42, 60, 178, [bk("M18 170h74v14H18c-4 10-18 10-24 4l10-5v-12l-10-5c6-6 20-6 24 4zM92 166h12v22H92z", SK, 2.4)])], [204, 226]);
+  S8("eng-elec", "هندسة كهرباء", "Electrical engineering", "study", "electrical engineering university", st2, () => [bk(L2(112, 6, 48, 112, 92, 112, 74, 200, 152, 84, 106, 84, 128, 6), BU), k("M0 150h34l8-10 8 20 8-20 6 10M136 150h20v-30h18M156 150v26h20M20 60h26v-22h16", 2.6), f(O(178, 120, 6), TE), k(O(178, 120, 6), 2.2), f(O(180, 176, 6), PE), k(O(180, 176, 6), 2.2), f(O(18, 60, 6), TE), k(O(18, 60, 6), 2.2), k("M150 30h14M157 23v14M176 44h12", 2.4)], [192, 206]);
+  S8("eng-petrol", "هندسة نفط", "Petroleum engineering", "study", "petroleum engineering university", st2, () => [b(O(54, 50, 32), BU), bk(L2(92, 190, 116, 86, 124, 86, 150, 190), WO), k("M100 158h42M106 130h28M100 158l28-28M142 158l-34-28M96 186l44-28", 2), ro(-12, 120, 82, [bk(R(44, 72, 146, 15, 3), TE), bk("M42 60c-16 4-22 24-16 44l18-6V62z", "#4a4458"), bk(R(172, 66, 26, 34, 3), PE)]), f(O(120, 84, 8)), k("M34 126v64M24 190h22M28 176h12", 3), k("M186 88l-10 52", 4), bk(O(174, 152, 20), PE), f(O(174, 152, 6)), bk(R(154, 172, 46, 18), CR, 2.2), k("M2 190h206", 2.4), bk("M66 190c-10-14 0-22 6-32 6 10 16 18 6 32z", "#3a333c", 2)], [212, 198]);
+  S8("eng-arch", "هندسة معمارية", "Architecture", "study", "architecture engineering design university", st2, () => [bk(L2(14, 184, 14, 40, 158, 184), BU), k(L2(38, 160, 38, 98, 100, 160), 2.4), k(N2(9, (i) => `M14 ${168 - i * 14}h${i % 2 ? 7 : 11}`), 1.8), k("M132 24L92 150M132 24l44 122", 6), k("M132 24L92 150M132 24l44 122", 2).replace(K, "#f6ead9"), bk(O(132, 22, 10), TE), k("M132 12V2M110 96c14 8 32 8 48-2", 2.6), f(L2(92, 150, 86, 168, 97, 152)), k("M172 146l10 18", 3), k("M86 168C110 196 160 196 186 164", 1.8), k("M6 192h186", 2)], [196, 200]);
+  S8("eng-comp", "هندسة حاسبات وبرمجة", "Computer engineering", "study", "programming engineering laptop university", st2, () => [bk(R(30, 24, 148, 100, 7), "#2f2b3a"), `<g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M66 54L48 72l18 18M142 54l18 18-18 18" stroke="${BU}"/><path d="M114 46L94 98" stroke="${RO}"/></g>`, `<path d="M42 36h.1M52 36h.1M62 36h.1" stroke="${TE}" stroke-width="6" stroke-linecap="round"/>`, bk("M12 128h184l-14 28H26z", CR), k("M34 136h140M31 144h146M84 156h40", 2), bk(R(150, 96, 46, 46, 5), SA, 2.4), bk(R(162, 108, 22, 22, 2), "#4a4458", 2), k("M158 96v-9M168 96v-9M178 96v-9M188 96v-9M158 142v9M168 142v9M178 142v9M188 142v9M196 106h9M196 119h9M196 132h9", 2.2)], [208, 164]);
+  S8("eng-laser", "هندسة ليزر وبصريات", "Laser and optics engineering", "study", "laser engineering university", st2, () => [`<path d="M66 96H118" stroke="${TE}" stroke-width="7" stroke-linecap="round"/><path d="M66 96H118" stroke="#fff" stroke-width="2"/>`, ro(0, 0, 0, bk(R(4, 74, 62, 44, 6), "#4a4458")), f(O(20, 88, 4), TE), k("M34 84h22M34 92h22M20 118v18M50 118v18M10 136h52", 2.4), bk(L2(116, 136, 142, 62, 168, 136), SK), k(L2(116, 136, 142, 62, 168, 136) + "M126 118l24 0", 1.8), ...["#c4634a", "#e08a4a", "#eccb7d", "#9fae8f", "#5f93c4", "#8a6fb0"].map((c2, i) => `<path d="M152 ${88 + i * 5}L212 ${72 + i * 16}" stroke="${c2}" stroke-width="7"/>`), k("M150 84L214 66M160 116L214 160", 1.8), k("M106 150h72M142 136v14", 2.4), f(star(92, 60, 14, 3, 4), GO), k("M92 40v-10M74 60H64M80 46l-7-7", 2)], [218, 160]);
+  S8("eng-bio", "هندسة طب حياتي", "Biomedical engineering", "study", "biomedical engineering medicine university", st2, () => [bk("M66 190c-2-30-8-46-8-70 0-10 12-10 13 0l3 20V46c0-10 14-10 14 0v52-66c0-10 15-10 15 0v66-58c0-10 14-10 14 0v62-44c0-10 14-10 14 0v72c0 24-12 34-14 60z", SK), k("M74 82h14M89 72h14M103 76h14M117 88h14M58 128l13-4M70 172h50", 2), f(O(96, 136, 18), CR), k(O(96, 136, 18), 2.4), k("M80 136h8l4-10 7 20 5-12h9", 2.6).replace(K, WI), k("M150 40h22v26h18M150 90h34M150 130h20v24h20", 2.4), f(O(192, 66, 5), TE), f(O(188, 90, 5), PE), f(O(192, 154, 5), TE)], [200, 198]);
+  S8("eng-chem", "هندسة كيمياوية", "Chemical engineering", "study", "chemistry engineering university", st2, () => [bk("M68 20v52L26 160c-6 14 2 24 16 24h84c14 0 22-10 16-24L100 72V20z", "#fffaf0"), f("M50 116h68l22 46c5 12-2 20-14 20H42c-12 0-19-8-14-20z", SA), k("M68 20v52L26 160c-6 14 2 24 16 24h84c14 0 22-10 16-24L100 72V20M60 20h48M50 116c20-6 44 6 68 0", 2.6), f(O(66, 146, 7), "#fffaf0"), f(O(96, 160, 9), "#fffaf0"), f(O(100, 134, 5), "#fffaf0"), k(O(66, 146, 7) + O(96, 160, 9) + O(100, 134, 5), 1.8), k("M100 40h44c14 0 14 14 14 24v20", 5), bk("M146 92h26v78c0 18-26 18-26 0z", "#fffaf0", 2.4), f("M147 130h24v40c0 16-24 16-24 0z", TE), k("M146 92h26v78c0 18-26 18-26 0zM140 92h38", 2.4), k("M74 10c-4-4 2-8 0-10M88 10c-4-4 2-8 0-10", 2)], [186, 200]);
+  S8("eng-aero", "هندسة طيران وفضاء", "Aerospace engineering", "study", "aerospace space engineering university", st2, () => [b(O(100, 110, 76), PE), f(star(36, 60, 8, 2, 4), GO), f(star(166, 50, 11, 3, 4), GO), f(star(170, 150, 7, 2, 4), GO), dots(12, 30, 40, 140, 130, 1.8).replaceAll(K, "#f6ead9"), ro(28, 100, 100, [bk("M100 14c24 24 30 60 24 104H76C70 74 76 38 100 14z", CR), bk("M76 96c-18 8-22 28-20 46l22-16zM124 96c18 8 22 28 20 46l-22-16z", TE), bk(O(100, 72, 13), SK), k("M82 42c12 5 24 5 36 0", 2.4), bk(R(84, 118, 32, 10, 2), "#4a4458", 2.2), f("M86 130c-4 24 8 30 14 50 6-20 18-26 14-50z", GO), f("M92 130c-2 14 4 18 8 30 4-12 10-16 8-30z", TE)])], [200, 204]);
+  S8("eng-comm", "هندسة اتصالات", "Communications engineering", "study", "communications engineering university", st2, () => [bk("M34 30C10 80 40 150 108 156z", CR), k("M34 30l74 126M40 60c16 40 36 62 62 80", 2), k("M70 94l44-34", 4), f(O(118, 56, 8), TE), k(O(118, 56, 8), 2.2), bk(L2(62, 196, 74, 134, 92, 146, 104, 196), WO), k("M50 196h68", 3), k("M134 44c6 8 6 18 0 26M146 34c12 14 12 32 0 46M158 24c18 20 18 44 0 66", 3.4)], [186, 202]);
+  S8("eng-robot", "ميكاترونكس وروبوتات", "Mechatronics", "study", "robotics mechanical engineering university", st2, () => [bk(R(30, 172, 84, 20, 4), "#4a4458"), bk("M54 172c0-26 36-26 36 0z", PE), k("M72 150L50 84", 20), k("M72 150L50 84", 14).replace(K, BU), k("M50 84l74-40", 17), k("M50 84l74-40", 11).replace(K, BU), bk(O(72, 150, 13), TE), bk(O(50, 84, 14), TE), bk(O(126, 44, 11), TE), k("M126 44l10 32", 8), k("M124 82h28M126 82l-4 22 8 6M150 82l4 22-8 6", 4), bk(gear(140, 132, 18, 8), SA, 2.2), f(O(140, 132, 5)), k("M4 192h176", 2.4)], [184, 200]);
+  S8("eng-survey", "مساحة وطرق", "Surveying and roads", "study", "civil engineering university", st2, () => [k("M92 96L52 200M92 96l42 104M92 96v96", 5), k("M92 96L52 200M92 96l42 104M92 96v96", 2).replaceAll(K, BU), bk(R(68, 38, 50, 42, 6), BU), bk(R(118, 48, 20, 20, 3), "#4a4458"), f(O(132, 58, 5), SK), k("M76 80v12h34V80M78 38V28h28v10", 2.6), k(R(76, 48, 22, 14, 2), 2), k("M142 58h50", 2).replace("stroke-width", 'stroke-dasharray="6 6" stroke-width'), bk(R(188, 30, 10, 168), CR, 2.2), f(R(188, 30, 10, 24), TE), f(R(188, 78, 10, 24), TE), f(R(188, 126, 10, 24), TE), k(R(188, 30, 10, 168), 2.2), k("M20 200h184", 2.4)], [206, 206]);
+  S8("med-heart", "قلب تشريحي", "Anatomical heart", "study", "anatomy medicine university", st2, () => [bk("M58 74C30 92 22 128 40 158c16 26 44 40 66 38 28-6 52-44 50-82-2-28-20-46-46-46-18 0-34-6-52 6z", TE), bk("M84 72C76 40 82 22 104 20c26-2 30 18 28 46l-14 2c0-18 0-30-12-30-10 0-8 16-4 32z", RO), bk("M58 78C50 52 48 34 52 14h16c-2 20 2 38 12 58z", "#5f93c4"), bk("M128 64c10-8 22-8 32-14l6 12c-10 8-18 10-26 16z", RO, 2.4), k("M104 20l2-14h12l-2 14M120 26l10-12 8 8-10 12", 2.4), k("M92 88c-8 26 0 46 20 62M100 116c14 0 26 6 32 16M96 104c-14 8-22 20-24 36M112 150c-2 12-8 22-16 30", 2.4), k("M52 104c-6 14-6 28 0 42", 2)], [182, 204]);
+  S8("med-tooth", "طب أسنان", "Dentistry", "study", "dentistry medicine university", st2, () => [b(O(92, 98, 70), SK), bk("M48 40c16-14 30-2 44-2s28-12 44 2c18 16 14 46 4 66-8 18-8 76-24 80-14 2-10-54-24-54s-10 56-24 54c-16-4-16-62-24-80-10-20-14-50 4-66z", "#fffaf0"), k("M60 54c-6 10-6 20-2 30M78 52c8 5 20 5 28 0", 2.4), f(star(150, 34, 14, 3.5, 4), GO), f(star(28, 134, 9, 2.5, 4), GO), ro(24, 160, 130, [k("M160 92v82", 5), k("M160 92v82", 1.6).replace(K, SK), bk(O(160, 82, 12), SK, 2.4)])], [190, 196]);
+  S8("med-pharma", "صيدلة", "Pharmacy", "study", "pharmacy medicine university", st2, () => [ro(32, 110, 60, [bk(R(102, 2, 17, 88, 8), WO)]), bk("M28 82h136c0 44-20 74-46 78v14h24v12H50v-12h24v-14c-26-4-46-34-46-78z", CR), k("M22 82h148", 5), lfs(74, 132), ro(-28, 172, 60, [bk(R(150, 48, 50, 22, 11), "#fffaf0", 2.4), f("M175 48h14a11 11 0 0 1 0 22h-14z", TE), k(R(150, 48, 50, 22, 11) + "M175 48v22", 2.4)]), bk(O(30, 48, 13), SK, 2.4), k("M22 54l16-12", 2.2)], [206, 192]);
+  S8("med-lab", "تحليلات مرضية", "Medical laboratory", "study", "laboratory medicine university", st2, () => [bk(R(14, 92, 172, 16, 3), WO), bk(R(14, 158, 172, 14, 3), WO), k("M22 108v50M178 108v50", 4), ...[34, 70, 106, 142].map((x, i) => [bk(`M${x} 34h24v104c0 16-24 16-24 0z`, "#fffaf0", 2.4), f(`M${x + 1} ${[78, 60, 92, 70][i]}h22v${[60, 78, 46, 68][i]}c0 15-22 15-22 0z`, [WI, BU, SK, SA][i]), k(`M${x} 34h24v104c0 16-24 16-24 0zM${x - 4} 34h32M${x + 5} 48v36`, 2.4)]), bk(R(14, 92, 172, 16, 3), WO), k("M46 24c-4-4 2-8 0-14M118 24c-4-4 2-8 0-14", 2)], [200, 180]);
+  S8("med-micro", "مجهر المختبر", "Microscope", "study", "laboratory medicine study university", st2, () => [bk("M42 178h112v14H42z", "#4a4458"), k("M120 178c34-22 38-80 0-104", 12), k("M120 178c34-22 38-80 0-104", 6.5).replace(K, PE), ro(-28, 92, 70, [bk(R(78, 24, 28, 74, 4), PE), bk(R(82, 8, 20, 16, 2), "#4a4458", 2.2), bk(R(84, 98, 16, 20, 2), GO, 2.2), k("M78 44h28M78 80h28", 2.2)]), bk(R(58, 136, 68, 9, 2), WO, 2.2), f(R(84, 130, 26, 5), SK), k(R(84, 130, 26, 5), 1.8), bk(O(146, 118, 10), GO, 2.2), k("M76 145v14h30v-14", 2.4), k("M20 192h152", 2.4)], [176, 200]);
+  S8("med-scrubs", "ملابس الطبيب والسماعة", "Scrubs and stethoscope", "study", "nursing medicine university", st2, () => [bk("M74 24L30 46 10 104l28 12 10-24-4 104h112l-4-104 10 24 28-12-20-58-44-22-26 34z", PE), k("M74 24l26 34 26-34M48 92l4-22M152 92l-4-22M44 184h112", 2.4), bk(R(116, 114, 30, 32, 2), "#4d8590", 2.2), k("M122 106v24M130 104v26", 3), k("M66 30C56 70 74 92 74 112M134 30c8 34-2 52-10 62", 4.6), bk(O(74, 122, 11), CR), f(O(74, 122, 4)), bk(O(124, 96, 5), GO, 2), f(heart(62, 158, 11), TE)], [200, 204]);
+  S8("med-dna", "وراثة وDNA", "Genetics", "study", "biology laboratory medicine university", st2, () => {
+    const X = (y, s) => 90 + s * 40 * Math.cos(y / 196 * Math.PI * 2.6), row = Array.from({ length: 15 }, (_, i) => 12 + i * 13), path = (s) => "M" + Array.from({ length: 50 }, (_, i) => {
+      const y = 4 + i * 4;
+      return `${f13(X(y, s))} ${y}`;
+    }).join("L");
+    return [b(O(90, 100, 66), BL), ...row.map((y, i) => `<path d="M${f13(X(y, 1))} ${y}L${f13(X(y, -1))} ${y}" stroke="${[TE, GO, PE, SA][i % 4]}" stroke-width="6" stroke-linecap="round"/>`), k(path(1), 9), k(path(1), 4.5).replace(K, WI), k(path(-1), 9), k(path(-1), 4.5).replace(K, SK)];
+  }, [180, 206]);
+  S8("med-brain", "علم النفس والأعصاب", "Psychology and neuroscience", "study", "psychology medicine university", st2, () => [bk("M98 38C82 18 54 26 50 46 28 46 16 68 28 86 12 98 18 126 40 130c2 22 34 32 50 16 4 6 8 8 12 8V44z", RO), bk("M102 38c16-20 44-12 48 8 22 0 34 22 22 40 16 12 10 40-12 44-2 22-34 32-50 16-2 4-4 8-8 8z", "#e7b3a9"), k("M100 40v114M50 46c4 12 16 14 26 8M28 86c14 0 22 8 22 20M40 130c10-2 18-8 18-18M72 66c12 0 14 14 6 22M66 124c10-10 24-4 24 6M150 46c-4 12-16 14-26 8M172 86c-14 0-22 8-22 20M160 130c-10-2-18-8-18-18M128 66c-12 0-14 14-6 22M134 124c-10-10-24-4-24 6", 2.4), k("M96 154c0 14 4 20 12 28", 4)], [202, 188]);
+  S8("med-syringe", "تمريض", "Nursing", "study", "nursing medicine university", st2, () => [b(O(100, 100, 66), BL), ro(45, 100, 100, [bk(R(84, 48, 32, 86, 4), "#fffaf0"), f(R(85, 82, 30, 51, 3), SK), k(R(84, 48, 32, 86, 4) + "M84 82h32M84 66h10M84 96h10M84 110h10M84 124h10"), k("M78 48h44M100 48V22M86 22h28M100 134v12", 4), bk(R(94, 144, 12, 10, 1), GO, 2), k("M100 154v36", 2)]), f(heart(48, 58, 15), TE), k(heart(48, 58, 15), 2.4), ro(-24, 150, 150, [bk(R(118, 140, 64, 22, 11), "#e3b48f", 2.2), f(R(140, 140, 20, 22), CR), f(O(146, 147, 1.5) + O(154, 147, 1.5) + O(146, 155, 1.5) + O(154, 155, 1.5))])], [204, 200]);
+  S8("med-xray", "أشعة وسونار", "Radiology", "study", "radiology medicine university", st2, () => [bk(R(22, 14, 150, 182, 8), "#22344a"), `<g fill="none" stroke="#d5e6ee" stroke-linecap="round"><path d="M97 40v132" stroke-width="9" stroke-dasharray="9 5"/><path d="M92 62C60 54 44 70 40 92M92 82C62 76 48 90 44 112M92 102C66 98 54 110 50 130M92 122C70 120 62 128 58 144M102 62c32-8 48 8 52 30M102 82c30-6 44 8 48 30M102 102c26-4 38 8 42 28M102 122c22-2 30 6 34 22" stroke-width="5.500"/></g>`.replace("5.500", "5.5"), f(heart(114, 104, 17), TE), k(R(22, 14, 150, 182, 8)), `<path d="M34 30h16M144 30h16" stroke="#f6ead9" stroke-width="3"/>`], [196, 206]);
+  S8("med-vet", "طب بيطري", "Veterinary medicine", "study", "veterinary pet medicine university", st2, () => [b(O(96, 100, 72), SA), bk("M96 98c26 0 44 28 40 48-4 18-24 10-40 10s-36 8-40-10c-4-20 14-48 40-48z", WI), bk(O(50, 92, 14, 19), WI), bk(O(80, 62, 14, 20), WI), bk(O(114, 62, 14, 20), WI), bk(O(144, 92, 14, 19), WI), `<path d="M96 120v24M84 132h24" stroke="${CR}" stroke-width="8" stroke-linecap="round"/>`], [192, 190]);
+  S8("fac-business", "إدارة واقتصاد", "Business and economics", "business", "office money university", st2, () => [bk(R(24, 120, 28, 64), SK), bk(R(64, 92, 28, 92), SA), bk(R(104, 70, 28, 114), BU), bk(R(144, 40, 28, 144), TE), k("M20 96C60 90 110 60 164 16M146 14l20 0-4 20", 4), k("M10 184h176M10 184V20", 2.6), bk(O(44, 46, 20), GO), k("M44 34v24M50 38c-4-4-14-3-13 3 1 6 14 3 14 10 0 6-10 7-15 2", 2.4)], [190, 192]);
+  S8("fac-lang", "لغات وترجمة", "Languages and translation", "study", "language university", st2, () => [bk("M16 22h100c8 0 12 4 12 12v54c0 8-4 12-12 12H62l-26 22v-22H16C8 100 6 96 6 88V34c0-8 2-12 10-12z", PE), `<path d="M44 82l22-46 22 46M52 66h28" fill="none" stroke="${CR}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`, bk("M92 78h88c8 0 12 4 12 12v52c0 8-4 12-12 12h-14v22l-26-22H92c-8 0-12-4-12-12V90c0-8 4-12 12-12z", BU), `<path d="M156 98c-10-6-22 0-22 10 0 8 8 10 16 10-14 2-26 8-26 20 0 8 10 10 24 8" fill="none" stroke="${WI}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`], [198, 182]);
+  S8("fac-teach", "تربية وتدريس", "Education", "study", "study university", st2, () => [bk(R(14, 20, 172, 104, 4), "#2f5a4a"), k(R(14, 20, 172, 104, 4), 4.5), `<path d="M34 50h44M34 66h58M34 82h36M120 92V54h34v38z M120 54l17-14 17 14" fill="none" stroke="#f6ead9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`, k("M50 124L34 182M150 124l16 58", 4), bk("M96 178c-22-8-24-44 0-44 6 0 8 4 10 4s6-4 12-4c22 0 20 36 0 44-6 2-8-2-12-2s-6 4-10 2z", TE), k("M106 138c0-8 2-12 8-16", 2.6), bk(R(56, 170, 30, 12, 2), BU, 2.2)], [200, 190]);
+  function lfs(x, y) {
+    return `<path d="M${x} ${y}c6-18 26-24 44-20-2 20-18 32-38 28M${x - 6} ${y + 10}c10-14 20-20 34-22" fill="none" stroke="#5f7f58" stroke-width="3.600" stroke-linecap="round"/>`.replace("3.600", "3.6");
+  }
+  var uni_default = A8;
+
+  // src/library/places.js
+  var A9 = [];
+  var S9 = inkMaker(A9);
+  var N3 = (n, q) => Array.from({ length: n }, (_, i) => q(i)).join("");
+  var base = (y = 204, x0 = 6, x1 = 194) => k(`M${x0} ${y}H${x1}`, 2.4);
+  var arch2 = (x, y, w2, h2) => `M${x} ${y}v${-(h2 - w2 / 2)}a${w2 / 2} ${w2 / 2} 0 0 1 ${w2} 0v${h2 - w2 / 2}`;
+  var st3 = "film,vintage,scrapbook";
+  S9("malwiya", "ملوية سامراء", "Malwiya of Samarra", "landmark", "landmark c-iq iraq travel", st3, () => [b(O(128, 60, 34), BU), bk("M30 204L52 158 58 158 66 122 72 122 80 88 85 88 91 58H109L115 88 120 88 128 122 134 122 142 158 148 158 170 204z", WO), bk("M90 58V40h20v18z", CR), k(arch2(96, 58, 8, 13), 2), k("M36 194C80 176 130 172 162 190M54 160C86 146 122 144 146 156M68 124C90 114 114 112 132 120M81 90C94 84 108 83 119 87", 3), k("M34 200C80 184 130 180 166 197M60 154l10 6M130 150l8 8M76 118l8 5", 1.4), k("M4 204h192", 2.4), k("M150 30c5-7 9-5 12 0 3-5 7-7 12 0", 2)]);
+  S9("ishtar", "بوابة عشتار، بابل", "Ishtar Gate, Babylon", "landmark", "landmark c-iq iraq travel", st3, () => {
+    const tw = (x) => [bk(`M${x} 204V44h52v160z`, "#3f6fa3"), bk(`M${x - 4} 44V28h10v8h10V28h10v8h8V28h10v8h6V28h10v16z`, "#5f93c4", 2.4), k(`M${x} 58h52M${x} 190h52`, 2), f(R(x, 60, 52, 5), GO), f(R(x, 182, 52, 5), GO), ...[84, 116, 148].map((y, i) => f(`M${x + 12} ${y + 14}c0-10 6-12 14-12h10l6-6 2 6-4 4v8l2 6h-4l-3-6h-9l-2 6h-4l1-7c-4 0-6 2-6 6z`, i % 2 ? CR : GO))];
+    return [b("M62 204V92c0-40 76-40 76 0v112z", "#5f93c4"), k("M62 204V70h76v134", 2.6), bk("M72 204v-92c0-36 56-36 56 0v92z", "#fbf0da"), k("M72 112c0-36 56-36 56 0", 5), bk(L2(60, 70, 60, 56, 70, 56, 70, 63, 82, 63, 82, 56, 94, 56, 94, 63, 106, 63, 106, 56, 118, 56, 118, 63, 130, 63, 130, 56, 140, 56, 140, 70), GO, 2.2), tw(10), tw(138), base(204, 0, 202)];
+  }, [204, 212]);
+  S9("ctesiphon", "طاق كسرى", "Arch of Ctesiphon", "landmark", "landmark c-iq iraq travel", st3, () => [b(O(156, 40, 26), BU), bk("M10 180V44c20-6 36 2 56-4s46 4 66 0 28 2 38 6v134h-28V120C142 62 62 62 62 120v60z", WO), k("M62 180v-60c0-58 80-58 80 0v60", 4), k("M52 180v-62c0-74 100-74 100 0v62", 1.6), ...[62, 92, 122, 152].map((y) => k(`M12 ${y}h${y < 80 ? 156 : 38}${y < 80 ? "" : `M156 ${y}h14`}`, 1.6)), ...[[16, 92], [30, 92], [16, 122], [30, 122], [16, 152], [30, 152], [16, 62], [34, 62]].map(([x, y]) => k(arch2(x, y, 9, 18), 1.6)), dots(16, 14, 50, 36, 120, 1.3), k("M0 180h188", 2.4)], [190, 190]);
+  S9("ziggurat", "زقورة أور", "Ziggurat of Ur", "landmark", "landmark c-iq iraq travel", st3, () => [b(O(44, 40, 26), TE), bk(L2(4, 164, 22, 112, 202, 112, 220, 164), WO), bk(L2(48, 112, 60, 76, 164, 76, 176, 112), GO), bk(L2(84, 76, 90, 50, 134, 50, 140, 76), WO), bk(L2(96, 164, 104, 58, 120, 58, 128, 164), CR), k(N3(12, (i) => `M${98 - i * 0.3} ${156 - i * 8.4}h${28 - i * 1}`), 1.6), k(L2(20, 164, 98, 112, 104, 112, 60, 164) + L2(204, 164, 126, 112, 120, 112, 164, 164), 2), k(N3(5, (i) => `M${30 + i * 13} 118v14M${150 + i * 12} 118v14`), 1.8), k("M0 164h224", 2.4)], [226, 172]);
+  S9("citadel", "قلعة أربيل", "Erbil Citadel", "landmark", "landmark c-iq iraq travel", st3, () => [b(O(164, 44, 28), BU), bk("M6 168C24 126 34 112 52 100H172c18 12 28 26 46 68z", WO), ...[[50, 66, 22], [72, 58, 26], [98, 50, 28], [126, 60, 24], [150, 68, 24]].map(([x, y, w2], i) => bk(R(x, y, w2, 104 - y), [CR, GO, CR, BL, CR][i], 2.2)), ...[[56, 86], [79, 80], [105, 74], [115, 74], [133, 82], [157, 88]].map(([x, y]) => k(arch2(x, y, 6, 11), 1.8)), k("M98 50l14-8 14 8M112 42v-14", 2.2), f("M112 28h16l-4 5 4 5h-16z", TE), k("M98 100v-18a14 14 0 0 1 28 0v18", 2.6), k("M112 102C104 128 122 140 108 168", 2.4), k("M30 150l10-6M48 132l10-5M160 130l10 6M180 150l12 6", 1.8), k("M0 168h224", 2.4)], [226, 176]);
+  S9("pyramids", "الأهرامات وأبو الهول", "Pyramids and Sphinx", "landmark", "landmark c-eg travel", st3, () => [b(O(164, 42, 28), BU), bk(L2(8, 160, 84, 46, 160, 160), GO), f(L2(84, 46, 160, 160, 104, 160), WO), k(L2(8, 160, 84, 46, 160, 160) + "M84 46L104 160"), bk(L2(120, 160, 172, 84, 224, 160), GO), f(L2(172, 84, 224, 160, 186, 160), WO), k("M172 84L186 160"), k("M44 120h20M60 96h14M34 140h26M66 134h16M150 128h16", 1.6), bk("M22 178c4-20 20-26 40-26h28l4-12c-6-22 6-34 20-34s26 12 20 34l6 16c8 4 10 12 10 22z", CR), k("M100 140c8 5 20 5 28 0M104 118c-4 12-10 22-14 30M124 118c4 12 10 22 14 30", 1.8), f(O(109, 124, 2)), f(O(119, 124, 2)), k("M110 132h8", 1.8), k("M0 178h228", 2.4)], [230, 186]);
+  S9("petra", "البتراء", "Petra", "landmark", "landmark c-jo travel", st3, () => [bk("M10 206C14 130 4 70 24 10c50-10 110-8 154 0 16 60 8 130 12 196z", TE), bk(R(48, 118, 104, 88), BL), bk(L2(44, 118, 100, 94, 156, 118), CR), ...[52, 70, 88, 104, 122, 140].map((x) => bk(R(x, 124, 8, 78, 2), CR, 1.8)), k(R(90, 150, 20, 54), 2.4), f(R(91, 151, 18, 53), "#5a2a20"), bk("M82 92V58h36v34z", BL), bk("M78 58C80 38 120 38 122 58z", CR), bk(O(100, 34, 6, 7), GO), bk(L2(48, 92, 48, 62, 70, 52, 70, 92), CR), bk(L2(152, 92, 152, 62, 130, 52, 130, 92), CR), k(arch2(94, 90, 12, 24), 2), k("M56 90V66M64 90V62M136 90V62M144 90V66", 1.6), k("M22 40c8 10 6 30 2 50M176 60c-6 20-2 40 2 60", 1.8)], [200, 214]);
+  S9("hegra", "قصر الفريد، العلا", "Hegra, AlUla", "landmark", "landmark c-sa travel", st3, () => [b(O(48, 44, 26), BU), bk("M34 190C40 150 24 120 34 84 40 52 62 26 104 18c40-4 70 24 74 60 6 40-8 70 0 112z", WO), bk(L2(62, 190, 66, 66, 150, 66, 154, 190), GO), k("M60 78h96M61 92h95", 3), k("M66 66l0-14h10v-8h10v-8h8v30M150 66V52h-10v-8h-10v-8h-8v30", 2), k("M74 96v94M142 96v94M94 96v94M122 96v94", 2.2), k(L2(92, 150, 108, 138, 124, 150), 2.2), f(R(100, 152, 16, 38), "#4a2c1a"), k("M44 100c6 6 4 20 0 30M172 110c-6 8-2 22 2 32", 1.8), k("M4 190h200", 2.4)], [208, 198]);
+  S9("domerock", "قبة الصخرة، القدس", "Dome of the Rock, Jerusalem", "landmark", "landmark c-ps faith travel", st3, () => [bk("M56 92C54 40 84 22 105 18c21 4 51 22 49 74z", GO), k("M105 18V6M101 8c4 3 8 0 8-5M80 34c-8 16-10 36-9 58M130 34c8 16 10 36 9 58M105 18v74", 1.8), bk(R(54, 92, 102, 22), PE), k(N3(9, (i) => arch2(60 + i * 10.4, 111, 7, 14)), 1.6), bk(L2(14, 122, 58, 114, 152, 114, 196, 122, 196, 186, 14, 186), "#6fa3b5"), f(L2(14, 156, 196, 156, 196, 186, 14, 186), CR), k(L2(14, 122, 58, 114, 152, 114, 196, 122, 196, 186, 14, 186) + "M58 114v72M152 114v72M14 156h182"), ...[22, 40, 68, 84, 118, 134, 160, 178].map((x) => k(arch2(x, 152, 11, 24), 2)), bk(arch2(94, 186, 22, 48) + "z", WI, 2.4), k("M4 186h202M0 196h210", 2.4)], [212, 204]);
+  S9("baalbek", "بعلبك", "Baalbek", "landmark", "landmark c-lb travel", st3, () => [b(O(150, 60, 34), BL), ...[24, 56, 88, 120, 152].map((x) => [bk(R(x, 62, 18, 116, 2), CR), k(`M${x + 6} 70v104M${x + 12} 70v104`, 1.4), bk(R(x - 4, 52, 26, 10, 2), GO, 2), bk(R(x - 4, 176, 26, 10, 1), GO, 2)]), bk("M14 52V28h12l4-8 10 8h134l6 8-4 16z", WO), k("M14 40h162", 2), dots(12, 22, 28, 148, 10, 1.4), lf(186, 190, 20, 0.7), lf(178, 190, -24, 0.6), k("M4 188h196", 2.4)], [204, 196]);
+  S9("arcdt", "قوس النصر، باريس", "Arc de Triomphe, Paris", "landmark", "landmark paris c-fr travel", st3, () => [bk("M16 190V62h168v128h-52v-62a32 32 0 0 0-64 0v62z", CR), bk(R(8, 44, 184, 18), GO), bk(R(18, 22, 164, 22), CR), k(N3(9, (i) => R(26 + i * 17, 28, 10, 10)), 1.6), k("M16 88h40M144 88h40M16 150h52M132 150h52", 2), k(R(26, 98, 28, 42) + R(146, 98, 28, 42), 2), k("M68 128a32 32 0 0 1 64 0M60 128a40 40 0 0 1 80 0", 1.8), k("M32 134c4-16 8-20 12-30M152 134c4-16 8-20 12-30", 2), k("M2 190h196", 2.4)], [200, 198]);
+  S9("bigben", "ساعة بيغ بن، لندن", "Big Ben, London", "landmark", "landmark c-gb travel", st3, () => [b(O(94, 80, 60), SK), bk(R(60, 78, 44, 130), GO), k("M71 126v80M82 126v80M93 126v80M60 150h44M60 178h44", 1.8), bk(R(54, 72, 56, 50), CR), k(O(82, 97, 19), 3), k("M82 84v13l9 5", 2.6), k(N3(12, (i) => {
+    const a = i * Math.PI / 6;
+    return `M${82 + Math.sin(a) * 15} ${97 - Math.cos(a) * 15}l.1 0`;
+  }), 2.4), bk(L2(56, 72, 62, 54, 102, 54, 108, 72), PE), bk(R(66, 40, 32, 14), GO, 2), bk(L2(66, 40, 82, 8, 98, 40), PE), k("M82 8V0M74 40V28M90 40V28", 2), bk(R(110, 158, 74, 50), CR), k("M120 158l5-16 5 16M146 158l5-16 5 16M170 158l5-16 5 16", 2.2), k(N3(6, (i) => arch2(116 + i * 11, 200, 6, 26)), 1.8), k("M10 208h180", 2.4)], [194, 214]);
+  S9("towerbridge", "جسر البرج، لندن", "Tower Bridge, London", "landmark", "landmark c-gb travel", st3, () => {
+    const t3 = (x) => [bk(R(x, 60, 34, 116), CR), bk(L2(x - 3, 60, x + 17, 28, x + 37, 60), PE), k(`M${x + 17} 28v-12M${x - 1} 60V44M${x + 35} 60V44M${x} 92h34M${x} 124h34`, 2), k(arch2(x + 6, 88, 8, 18) + arch2(x + 20, 88, 8, 18) + arch2(x + 6, 118, 8, 16) + arch2(x + 20, 118, 8, 16), 1.8), k(arch2(x + 7, 158, 20, 28), 2.4)];
+    return [b(O(120, 70, 44), BU), bk(R(94, 84, 52, 10), SK), k("M60 94C44 130 24 146 4 150M180 94c16 36 36 52 56 56", 3.4), k("M4 160h232", 5), k("M94 154l26-8 26 8", 3), t3(60), t3(146), k(N3(6, (i) => `M${12 + i * 8} ${150 - i * 5}v${8 + i * 5}M${228 - i * 8} ${150 - i * 5}v${8 + i * 5}`), 1.6), b("M0 176h240v26H0z", SK), k("M0 180c20-7 30 7 50 0s30 7 50 0 30 7 50 0 30 7 50 0 30 6 40 0M20 194c20-6 30 6 50 0s80 6 120 0", 2.2)];
+  }, [240, 206]);
+  S9("colosseum", "الكولوسيوم، روما", "Colosseum, Rome", "landmark", "landmark c-it travel", st3, () => [b(O(44, 40, 26), BU), bk("M8 176V92l26-10V62l22-10V32C100 18 160 22 200 40l8 34 14 8v94z", CR), f("M8 116c60 14 150 14 214 0v60H8z", GO), k("M8 176V92l26-10V62l22-10V32C100 18 160 22 200 40l8 34 14 8v94z"), k("M56 52c44-14 104-12 148 6M34 82c56-16 128-16 178-4M8 116c60 14 150 14 214 0M8 148c60 12 150 12 214 0", 2.4), k(N3(9, (i) => arch2(16 + i * 22.4, 174, 13, 21)), 2.4), k(N3(9, (i) => arch2(16 + i * 22.4, 143 + (i > 1 && i < 7 ? 5 : 2), 13, 20)), 2.4), k(N3(7, (i) => arch2(42 + i * 23, 110 + (i > 0 && i < 6 ? 3 : 0), 12, 20)), 2.2), k(N3(6, (i) => R(68 + i * 22, 38, 7, 8)), 1.8), k("M0 176h230", 2.4)], [232, 184]);
+  S9("pisa", "برج بيزا", "Tower of Pisa", "landmark", "landmark c-it travel", st3, () => [b(O(92, 110, 66), SK), ro(7, 90, 200, [bk(R(58, 158, 66, 42), CR), ...[0, 1, 2, 3, 4].map((i) => [bk(R(60, 132 - i * 25, 62, 25), i % 2 ? CR : "#fbf3e4", 2.2), k(N3(6, (q) => arch2(64 + q * 9.6, 156 - i * 25, 6, 17)), 1.6)]), bk(R(68, 12, 46, 20), CR), k(N3(4, (q) => arch2(73 + q * 10, 31, 6, 14)), 1.6), k("M56 158h70M58 32h66M91 12V2", 2.6), k(N3(5, (q) => arch2(64 + q * 12, 198, 8, 28)), 2)]), b("M10 200c40-8 110-8 160 0v8H10z", SA), k("M6 204c50-6 110-6 168 0", 2.4)], [180, 212]);
+  S9("parthenon", "البارثينون، أثينا", "Parthenon, Athens", "landmark", "landmark c-gr travel", st3, () => [b(O(170, 40, 24), BU), bk(L2(10, 60, 110, 18, 210, 60), CR), k(L2(34, 54, 110, 26, 186, 54), 1.8), bk(R(12, 60, 196, 16), GO), k(N3(12, (i) => `M${22 + i * 16} 62v12M${26 + i * 16} 62v12`), 1.6), ...Array.from({ length: 8 }, (_, i) => [bk(R(18 + i * 24.4, 82, 14, 80, 2), CR, 2.2), k(`M${23 + i * 24.4} 86v74M${28 + i * 24.4} 86v74`, 1.2), k(`M${15 + i * 24.4} 80h20`, 3)]), bk(R(8, 162, 204, 9), WO, 2), bk(R(2, 171, 216, 9), GO, 2), k("M90 48c6-10 14-14 20-14s14 4 20 14", 2)], [220, 186]);
+  S9("taj", "تاج محل", "Taj Mahal", "landmark", "landmark c-in travel", st3, () => {
+    const m = (x) => [bk(R(x, 64, 10, 116), CR, 2.2), bk(`M${x - 2} 64c0-12 14-12 14 0z`, SK, 2), k(`M${x + 5} 55v-8M${x - 1} 98h12M${x - 1} 138h12`, 2)];
+    return [b(O(115, 74, 62), BL), bk("M84 78C76 54 92 38 115 22c23 16 39 32 31 56z", CR), k("M115 22V8M111 10c4 3 8 0 8-4M84 78h62", 2.4), bk(R(82, 78, 66, 12), CR, 2), bk("M56 98c-2-14 8-20 14-26 6 6 16 12 14 26zM146 98c-2-14 8-20 14-26 6 6 16 12 14 26z", CR, 2.2), bk(R(44, 98, 142, 82), CR), bk(R(86, 88, 58, 92), "#fff8ea"), k("M97 180v-46c0-18 12-24 18-30 6 6 18 12 18 30v46", 2.8), f("M104 180v-40c0-12 7-17 11-21 4 4 11 9 11 21v40z", SK), k(N3(2, (i) => arch2(52 + i * 17, 134, 11, 26) + arch2(52 + i * 17, 174, 11, 28) + arch2(150 + i * 17, 134, 11, 26) + arch2(150 + i * 17, 174, 11, 28)), 1.8), m(14), m(206), bk(R(4, 180, 222, 10), GO, 2), b("M70 194h90v8H70z", SK)];
+  }, [230, 204]);
+  S9("liberty", "تمثال الحرية، نيويورك", "Statue of Liberty, New York", "landmark", "landmark c-us travel", st3, () => [b(O(100, 74, 60), BU), bk("M60 212l6-52h72l6 52z", WO), k("M62 196h80M66 176h74", 1.8), bk("M76 160c2-34 6-58 14-76 8-8 22-8 30 0 8 20 12 44 12 76z", SA), k("M92 92c-6 24-8 46-8 66M104 94c0 24 2 42 0 64M116 92c6 22 6 44 6 66", 1.8), bk("M90 88C80 72 74 52 70 34l10-4c6 16 14 30 24 42z", SA), bk("M66 34h18l-4-10H70z", GO, 2.2), f("M75 24c-8-8 0-12 0-20 8 6 10 14 2 20z", TE), k("M75 24c-8-8 0-12 0-20 8 6 10 14 2 20", 1.8), bk("M116 96l18 10-2 26-18-8z", CR, 2.2), bk(O(106, 68, 11, 13), SA, 2.4), k("M94 58l-10-8M98 54l-5-13M105 52l0-14M112 54l6-13M116 59l11-8", 2.6), k("M95 60c6-5 16-5 22 0", 3), k("M20 212h164", 2.4)], [200, 220]);
+  S9("fuji", "جبل فوجي وبوابة توري", "Mount Fuji and torii", "landmark", "landmark c-jp travel nature", st3, () => [b(O(150, 54, 30), TE), bk("M0 170C50 140 66 90 88 58h32c22 32 38 82 88 112z", SK), bk("M88 58h32c6 10 12 22 18 34l-12-6-10 12-12-10-12 12-10-14-10 8c6-12 10-26 16-36z", "#fffaf0", 2.4), g("translate(6 72) scale(.62)", bk("M40 78c40 10 88 10 128 0l4 14c-40 8-96 8-136 0z", WI), k("M52 110h104", 5), f(R(60, 92, 11, 96), WI), f(R(137, 92, 11, 96), WI), k(R(60, 92, 11, 96) + R(137, 92, 11, 96), 2.4), k("M98 92h12v18H98z", 2.2)), b("M0 176h208v22H0z", PE), k("M0 184c20-7 30 7 50 0s30 7 50 0 30 7 50 0 40 7 58 0", 2.2), flower(24, 60, 9, RO), flower(40, 44, 7, RO), k("M4 70c14 0 28-12 44-34", 2.4)], [210, 202]);
+  S9("greatwall", "سور الصين العظيم", "Great Wall of China", "landmark", "landmark c-cn travel", st3, () => [b(O(48, 38, 24), BU), bk("M0 190C20 130 60 110 90 96s60-60 110-52v146z", SA), bk("M200 62c-40-2-50 38-84 50S60 130 44 190h34c10-40 40-48 62-58s34-44 60-44z", CR), k("M194 62c-34 2-46 38-78 50S64 132 48 188", 1.6), k(N3(9, (i) => `M${50 + i * 9 + (i > 4 ? (i - 4) * 8 : 0)} ${172 - i * 11}l7-4`), 3), bk(R(98, 76, 34, 40), WO), bk("M94 76V66h8v5h8v-5h8v5h8v-5h10v10z", WO, 2.2), k(arch2(108, 104, 12, 18), 2.2), bk(R(168, 40, 22, 28), WO, 2.2), bk("M165 40v-7h6v4h6v-4h6v4h6v-4h4v7z", WO, 1.8), k(arch2(175, 60, 8, 12), 1.8), lf(20, 184, -14, 0.6), lf(32, 186, 14, 0.5), lf(176, 176, 8, 0.7)], [202, 196]);
+  S9("windmill", "طاحونة هولندا", "Dutch windmill", "landmark", "landmark c-nl travel nature", st3, () => [b(O(104, 84, 60), SK), bk(L2(74, 176, 86, 82, 122, 82, 134, 176), WO), bk("M82 82c2-24 42-24 44 0z", WI), k("M78 140h52M82 110h44", 2), k(arch2(96, 176, 16, 28), 2.4), k(R(98, 118, 12, 14), 2), ro(18, 104, 74, [0, 90, 180, 270].map((a) => ro(a, 104, 74, [bk(R(106, 6, 18, 58), CR, 2), k("M104 74V4M106 18h18M106 30h18M106 42h18M106 54h18M115 6v58", 1.6)]))), f(O(104, 74, 6)), ...[14, 32, 50, 152, 170, 188].map((x, i) => [k(`M${x} 196v-20`, 2.2), bk(`M${x - 7} 178c-2-12 2-14 3-16l4 5 4-5c2 3 5 6 3 16z`, [TE, BU, RO][i % 3], 2)]), k("M2 196h204", 2.4)], [208, 204]);
+  S9("brandenburg", "بوابة براندنبورغ، برلين", "Brandenburg Gate, Berlin", "landmark", "landmark c-de travel", st3, () => [b(O(110, 50, 40), BU), bk(R(14, 78, 192, 20), CR), bk(R(50, 58, 120, 20), GO), k(N3(10, (i) => `M${22 + i * 19} 80v16`), 1.6), ...[18, 50, 82, 124, 156, 188].map((x) => [bk(R(x, 98, 14, 78), CR, 2.2), k(`M${x + 5} 100v74M${x + 9} 100v74`, 1.2)]), k("M8 98h204M8 176h204", 3), bk("M92 58V44h36v14z", PE, 2), k("M96 44c-4-10-10-12-16-10M104 44c-4-12-12-16-18-14M112 44c-2-12-8-18-14-18M120 44c0-12-4-18-10-20M122 42l8-20M130 22l6 4M130 22v-10", 2.6), k("M0 184h220", 2.4)], [220, 190]);
+  S9("stbasil", "كاتدرائية القديس باسيل، موسكو", "Saint Basil’s, Moscow", "landmark", "landmark c-ru travel", st3, () => {
+    const on = (x, y, r, c1, c2) => [bk(`M${x} ${y - r * 1.9}C${x + r * 0.3} ${y - r * 1.3} ${x + r * 1.5} ${y - r} ${x + r * 0.7} ${y}H${x - r * 0.7}C${x - r * 1.5} ${y - r} ${x - r * 0.3} ${y - r * 1.3} ${x} ${y - r * 1.9}z`, c1, 2.2), k(`M${x} ${y - r * 1.8}C${x - r * 0.7} ${y - r} ${x - r * 0.5} ${y - r * 0.4} ${x - r * 0.3} ${y}M${x} ${y - r * 1.8}C${x + r * 0.7} ${y - r} ${x + r * 0.5} ${y - r * 0.4} ${x + r * 0.3} ${y}`, 1.8), f(O(x, y - r * 2, 2.4), c2)];
+    return [bk(R(26, 148, 150, 52), WI), bk(L2(86, 148, 100, 62, 114, 148), TE), k("M90 124h20M94 100h12", 1.8), on(100, 62, 15, BU, GO), bk(R(38, 104, 24, 44), CR, 2.2), on(50, 104, 17, PE, GO), bk(R(140, 104, 24, 44), CR, 2.2), on(152, 104, 17, SA, GO), bk(R(66, 122, 20, 28), CR, 2.2), on(76, 122, 13, WI, GO), bk(R(116, 122, 20, 28), CR, 2.2), on(126, 122, 13, SK, GO), k(N3(6, (i) => arch2(34 + i * 24, 200, 14, 32)), 2.4), k("M44 116h12M146 116h12M44 128h12M146 128h12M26 160h150", 1.8), k("M6 200h190", 2.4)];
+  }, [202, 208]);
+  S9("goldengate", "الجسر الذهبي، سان فرانسيسكو", "Golden Gate, San Francisco", "landmark", "landmark c-us travel city", st3, () => [b(O(180, 46, 28), BU), b("M0 136c30-24 60-26 90-8v30H0z", SA), k("M0 134c30-24 60-26 90-6", 2.2), k("M0 110C30 108 48 70 62 26 90 110 158 110 186 26c12 40 28 78 54 84", 4), k(N3(9, (i) => `M${74 + i * 12.5} ${[54, 72, 82, 88, 90, 88, 82, 72, 54][i] + 6}V122`) + N3(3, (i) => `M${16 + i * 14} ${[104, 92, 72][i]}V122M${200 + i * 14} ${[72, 92, 104][i]}V122`), 1.4), bk(R(56, 18, 12, 134), TE), bk(R(180, 18, 12, 134), TE), k("M56 44h12M56 72h12M56 100h12M180 44h12M180 72h12M180 100h12", 2), bk(R(0, 122, 240, 9), TE, 2.2), b("M0 152h240v32H0z", SK), k("M0 158c20-7 30 7 50 0s30 7 50 0 30 7 50 0 30 7 50 0 30 6 40 0M20 174c20-6 30 6 50 0s80 6 120 0", 2.2)], [240, 188]);
+  S9("santorini", "سانتوريني", "Santorini", "landmark", "landmark c-gr beach travel", st3, () => [b(O(170, 40, 24), BU), b("M110 110h100v84H110z", SK), bk("M8 194V122h46v72zM54 194v-54h50v54zM104 194v-34h44v34z", "#fffaf0"), bk("M16 122c0-44 60-44 60 0z", "#3f6fa3"), bk("M80 140c0-30 44-30 44 0z", "#5f93c4"), k("M46 88V72M40 78h12M102 117v-10", 2.6), bk(R(120, 128, 24, 32), "#fffaf0", 2.2), k("M126 128v-10a6 6 0 0 1 12 0v10", 2.2), k(arch2(22, 194, 16, 34) + arch2(70, 194, 14, 28) + arch2(118, 194, 12, 22), 2.4), f(arch2(22, 194, 16, 34) + "z", "#3f6fa3"), k("M150 150c16-5 24 5 40 0M154 170c14-5 22 5 40 0", 2), ...[[150, 188], [162, 192], [140, 190], [8, 118]].map(([x, y], i) => flower(x, y, 8, i % 2 ? RO : WI)), k("M0 194h206", 2.4)], [210, 202]);
+  S9("galata", "برج غلطة، إسطنبول", "Galata Tower, Istanbul", "landmark", "landmark istanbul c-tr travel", st3, () => [b(O(110, 80, 60), BL), bk(L2(54, 86, 90, 14, 126, 86), PE), k("M90 14V2M72 86L90 14 108 86", 2), bk(R(56, 86, 68, 20), CR), k(N3(6, (i) => arch2(60 + i * 10.6, 105, 7, 15)), 1.8), bk(R(50, 106, 80, 9), GO, 2.2), bk("M60 115h60l4 89H56z", CR), k(arch2(68, 146, 9, 18) + arch2(86, 146, 9, 18) + arch2(104, 146, 9, 18) + arch2(82, 204, 16, 28), 2.2), k("M64 160h12M96 168h16M70 182h8M106 188h12M62 130h8", 1.6), bk("M0 204v-34l18-12 18 12v34zM150 204v-44l18-12 18 12v44z", TE, 2.2), k(R(12, 178, 10, 10) + R(162, 172, 10, 10) + R(162, 188, 10, 10), 1.8), k("M144 40c5-7 9-5 12 0 3-5 7-7 12 0M20 60c5-7 9-5 12 0 3-5 7-7 12 0", 2), k("M0 204h192", 2.4)], [194, 212]);
+  S9("castle", "قلعة نويشفانشتاين", "Neuschwanstein Castle", "landmark", "landmark c-de travel nature", st3, () => {
+    const t3 = (x, y, w2, h2) => [bk(R(x, y, w2, h2), CR, 2.2), bk(L2(x - 3, y, x + w2 / 2, y - w2 * 1.7, x + w2 + 3, y), "#3f6fa3", 2.2)];
+    return [bk("M0 170L50 90l30 34 40-70 36 60 24-30 40 86z", SA), bk(R(56, 104, 96, 74), CR), bk(L2(52, 104, 70, 80, 140, 80, 156, 104), "#3f6fa3", 2.4), t3(44, 72, 18, 106), t3(144, 60, 20, 118), t3(94, 50, 14, 40), k(N3(5, (i) => arch2(66 + i * 16, 130, 7, 14) + arch2(66 + i * 16, 156, 7, 14)), 1.8), k(arch2(96, 178, 18, 24), 2.4), k(arch2(50, 92, 6, 12) + arch2(151, 82, 7, 13) + arch2(151, 110, 7, 13), 1.8), b("M0 176c60-10 160-10 218 0v22H0z", PE), k("M0 178c60-10 160-10 218 0", 2.4), ...[10, 26, 186, 202].map((x, i) => [k(`M${x} 196v-10`, 2), bk(L2(x - 10, 188, x, 156 + i * 2, x + 10, 188), SA, 2)])];
+  }, [220, 202]);
+  S9("chichen", "هرم تشيتشن إيتزا", "Chichén Itzá", "landmark", "landmark c-mx travel", st3, () => [b(O(48, 44, 26), TE), ...[0, 1, 2, 3, 4, 5].map((i) => bk(R(10 + i * 14, 152 - i * 18, 190 - i * 28, 18), i % 2 ? CR : GO, 2.2)), bk(R(82, 38, 46, 24), CR), k("M78 38h54", 3.4), k(R(98, 44, 14, 18), 2.2), bk(L2(84, 170, 94, 62, 116, 62, 126, 170), CR), k(N3(13, (i) => `M${86 + i * 0.6} ${164 - i * 8}h${38 - i * 1.2}`), 1.4), k("M0 170h210", 2.4), lf(14, 170, -10, 0.6), lf(196, 170, 12, 0.6)], [212, 178]);
+  var places_default = A9;
+
+  // src/library/world.data.js
+  var world_data_default = [["f-iq", "علم العراق", "Flag of Iraq", 320, 240, "iq", "عراق عراقي عراقيه بغداد بصره اربيل iraqi baghdad"], ["m-iq", "خريطة العراق", "Map of Iraq", 206.6, 232, "iq", "عراق عراقي عراقيه بغداد بصره اربيل iraqi baghdad بغداد"], ["f-sa", "علم السعودية", "Flag of Saudi Arabia", 320, 240, "sa", "سعودي الرياض جده مكه العلا ksa riyadh jeddah"], ["m-sa", "خريطة السعودية", "Map of Saudi Arabia", 210, 197, "sa", "سعودي الرياض جده مكه العلا ksa riyadh jeddah الرياض"], ["f-ae", "علم الإمارات", "Flag of UAE", 320, 240, "ae", "امارات اماراتي ابوظبي دبي emirates dubai abu dhabi"], ["m-ae", "خريطة الإمارات", "Map of UAE", 210, 189.2, "ae", "امارات اماراتي ابوظبي دبي emirates dubai abu dhabi أبوظبي"], ["f-kw", "علم الكويت", "Flag of Kuwait", 320, 240, "kw", "كويت كويتي"], ["m-kw", "خريطة الكويت", "Map of Kuwait", 210, 219.8, "kw", "كويت كويتي الكويت"], ["f-qa", "علم قطر", "Flag of Qatar", 320, 240, "qa", "قطري الدوحه doha"], ["m-qa", "خريطة قطر", "Map of Qatar", 107.1, 232, "qa", "قطري الدوحه doha الدوحة"], ["f-bh", "علم البحرين", "Flag of Bahrain", 320, 240, "bh", "بحرين بحريني المنامه manama"], ["m-bh", "خريطة البحرين", "Map of Bahrain", 123.8, 232, "bh", "بحرين بحريني المنامه manama المنامة"], ["f-om", "علم عُمان", "Flag of Oman", 320, 240, "om", "عمان عماني مسقط صلاله muscat"], ["m-om", "خريطة عُمان", "Map of Oman", 182.9, 232, "om", "عمان عماني مسقط صلاله muscat مسقط"], ["f-ye", "علم اليمن", "Flag of Yemen", 320, 240, "ye", "يمن يمني صنعاء عدن sanaa"], ["m-ye", "خريطة اليمن", "Map of Yemen", 210, 159.1, "ye", "يمن يمني صنعاء عدن sanaa صنعاء"], ["f-jo", "علم الأردن", "Flag of Jordan", 320, 240, "jo", "اردن اردني عمان البتراء amman petra"], ["m-jo", "خريطة الأردن", "Map of Jordan", 186.2, 232, "jo", "اردن اردني عمان البتراء amman petra عمّان"], ["f-ps", "علم فلسطين", "Flag of Palestine", 320, 240, "ps", "فلسطيني القدس غزه jerusalem gaza"], ["f-lb", "علم لبنان", "Flag of Lebanon", 320, 240, "lb", "لبناني بيروت beirut"], ["m-lb", "خريطة لبنان", "Map of Lebanon", 162.8, 232, "lb", "لبناني بيروت beirut بيروت"], ["f-sy", "علم سوريا", "Flag of Syria", 320, 240, "sy", "سوري سوريه الشام دمشق حلب damascus"], ["f-eg", "علم مصر", "Flag of Egypt", 320, 240, "eg", "مصري القاهره شرم الشيخ اسكندريه cairo"], ["m-eg", "خريطة مصر", "Map of Egypt", 210, 215.4, "eg", "مصري القاهره شرم الشيخ اسكندريه cairo القاهرة"], ["f-sd", "علم السودان", "Flag of Sudan", 320, 240, "sd", "سودان سوداني khartoum"], ["m-sd", "خريطة السودان", "Map of Sudan", 210, 199.4, "sd", "سودان سوداني khartoum الخرطوم"], ["f-ly", "علم ليبيا", "Flag of Libya", 320, 240, "ly", "ليبي طرابلس tripoli"], ["m-ly", "خريطة ليبيا", "Map of Libya", 204.4, 232, "ly", "ليبي طرابلس tripoli طرابلس"], ["f-tn", "علم تونس", "Flag of Tunisia", 320, 240, "tn", "تونسي سوسه tunis"], ["m-tn", "خريطة تونس", "Map of Tunisia", 107.6, 232, "tn", "تونسي سوسه tunis تونس"], ["f-dz", "علم الجزائر", "Flag of Algeria", 320, 240, "dz", "جزائر جزائري algiers"], ["m-dz", "خريطة الجزائر", "Map of Algeria", 192.8, 232, "dz", "جزائر جزائري algiers الجزائر"], ["f-ma", "علم المغرب", "Flag of Morocco", 320, 240, "ma", "مغرب مغربي مراكش الرباط كازابلانكا rabat marrakech casablanca"], ["f-mr", "علم موريتانيا", "Flag of Mauritania", 320, 240, "mr", "موريتاني"], ["m-mr", "خريطة موريتانيا", "Map of Mauritania", 195.6, 232, "mr", "موريتاني نواكشوط"], ["f-so", "علم الصومال", "Flag of Somalia", 320, 240, "so", "صومال صومالي"], ["f-dj", "علم جيبوتي", "Flag of Djibouti", 320, 240, "dj", "جيبوتي"], ["m-dj", "خريطة جيبوتي", "Map of Djibouti", 192.4, 232, "dj", "جيبوتي جيبوتي"], ["f-km", "علم جزر القمر", "Flag of Comoros", 320, 240, "km", "القمر"], ["f-tr", "علم تركيا", "Flag of Türkiye", 320, 240, "tr", "تركي تركيه اسطنبول انقره طرابزون انطاليا turkey istanbul ankara trabzon antalya"], ["m-tr", "خريطة تركيا", "Map of Türkiye", 210, 119, "tr", "تركي تركيه اسطنبول انقره طرابزون انطاليا turkey istanbul ankara trabzon antalya أنقرة"], ["f-ir", "علم إيران", "Flag of Iran", 320, 240, "ir", "ايران ايراني طهران مشهد tehran"], ["m-ir", "خريطة إيران", "Map of Iran", 210, 219.3, "ir", "ايران ايراني طهران مشهد tehran طهران"], ["f-fr", "علم فرنسا", "Flag of France", 320, 240, "fr", "فرنسي باريس نيس paris french"], ["m-fr", "خريطة فرنسا", "Map of France", 204, 232, "fr", "فرنسي باريس نيس paris french باريس"], ["f-it", "علم إيطاليا", "Flag of Italy", 320, 240, "it", "ايطالي روما ميلانو فينيسيا rome milan venice italian"], ["m-it", "خريطة إيطاليا", "Map of Italy", 179.8, 232, "it", "ايطالي روما ميلانو فينيسيا rome milan venice italian روما"], ["f-es", "علم إسبانيا", "Flag of Spain", 320, 240, "es", "اسباني مدريد برشلونه madrid barcelona spanish"], ["m-es", "خريطة إسبانيا", "Map of Spain", 210, 194.1, "es", "اسباني مدريد برشلونه madrid barcelona spanish مدريد"], ["f-gb", "علم بريطانيا", "Flag of United Kingdom", 320, 240, "gb", "بريطاني انكلترا انجلترا لندن uk england london british"], ["m-gb", "خريطة بريطانيا", "Map of United Kingdom", 130, 232, "gb", "بريطاني انكلترا انجلترا لندن uk england london british لندن"], ["f-de", "علم ألمانيا", "Flag of Germany", 320, 240, "de", "الماني برلين ميونخ berlin munich german"], ["m-de", "خريطة ألمانيا", "Map of Germany", 156.2, 232, "de", "الماني برلين ميونخ berlin munich german برلين"], ["f-ch", "علم سويسرا", "Flag of Switzerland", 320, 240, "ch", "سويسري زيورخ جنيف zurich geneva swiss"], ["m-ch", "خريطة سويسرا", "Map of Switzerland", 210, 159.1, "ch", "سويسري زيورخ جنيف zurich geneva swiss برن"], ["f-at", "علم النمسا", "Flag of Austria", 320, 240, "at", "نمسا نمساوي فيينا vienna"], ["m-at", "خريطة النمسا", "Map of Austria", 210, 134.4, "at", "نمسا نمساوي فيينا vienna فيينا"], ["f-nl", "علم هولندا", "Flag of Netherlands", 320, 240, "nl", "هولندي امستردام amsterdam holland dutch"], ["m-nl", "خريطة هولندا", "Map of Netherlands", 184.6, 232, "nl", "هولندي امستردام amsterdam holland dutch أمستردام"], ["f-be", "علم بلجيكا", "Flag of Belgium", 320, 240, "be", "بلجيكي بروكسل brussels"], ["m-be", "خريطة بلجيكا", "Map of Belgium", 210, 195.4, "be", "بلجيكي بروكسل brussels بروكسل"], ["f-gr", "علم اليونان", "Flag of Greece", 320, 240, "gr", "يونان يوناني اثينا سانتوريني athens santorini greek"], ["m-gr", "خريطة اليونان", "Map of Greece", 208.7, 232, "gr", "يونان يوناني اثينا سانتوريني athens santorini greek أثينا"], ["f-pt", "علم البرتغال", "Flag of Portugal", 320, 240, "pt", "برتغال برتغالي لشبونه lisbon"], ["m-pt", "خريطة البرتغال", "Map of Portugal", 131.9, 232, "pt", "برتغال برتغالي لشبونه lisbon لشبونة"], ["f-se", "علم السويد", "Flag of Sweden", 320, 240, "se", "سويد سويدي stockholm swedish"], ["m-se", "خريطة السويد", "Map of Sweden", 121, 232, "se", "سويد سويدي stockholm swedish ستوكهولم"], ["f-no", "علم النرويج", "Flag of Norway", 320, 240, "no", "نرويج نرويجي oslo"], ["m-no", "خريطة النرويج", "Map of Norway", 209.9, 232, "no", "نرويج نرويجي oslo أوسلو"], ["f-dk", "علم الدنمارك", "Flag of Denmark", 320, 240, "dk", "دنمارك copenhagen"], ["m-dk", "خريطة الدنمارك", "Map of Denmark", 172.9, 232, "dk", "دنمارك copenhagen كوبنهاغن"], ["f-fi", "علم فنلندا", "Flag of Finland", 320, 240, "fi", "فنلندي helsinki"], ["m-fi", "خريطة فنلندا", "Map of Finland", 116, 232, "fi", "فنلندي helsinki هلسنكي"], ["f-ie", "علم أيرلندا", "Flag of Ireland", 320, 240, "ie", "ايرلندا dublin"], ["m-ie", "خريطة أيرلندا", "Map of Ireland", 143.8, 232, "ie", "ايرلندا dublin دبلن"], ["f-pl", "علم بولندا", "Flag of Poland", 320, 240, "pl", "بولندي warsaw"], ["m-pl", "خريطة بولندا", "Map of Poland", 210, 222.4, "pl", "بولندي warsaw وارسو"], ["f-cz", "علم التشيك", "Flag of Czechia", 320, 240, "cz", "تشيك براغ prague czech"], ["m-cz", "خريطة التشيك", "Map of Czechia", 210, 145.8, "cz", "تشيك براغ prague czech براغ"], ["f-hu", "علم هنغاريا", "Flag of Hungary", 320, 240, "hu", "المجر بودابست budapest"], ["m-hu", "خريطة هنغاريا", "Map of Hungary", 210, 154.2, "hu", "المجر بودابست budapest بودابست"], ["f-hr", "علم كرواتيا", "Flag of Croatia", 320, 240, "hr", "كرواتي dubrovnik"], ["m-hr", "خريطة كرواتيا", "Map of Croatia", 210, 231.9, "hr", "كرواتي dubrovnik زغرب"], ["f-ro", "علم رومانيا", "Flag of Romania", 320, 240, "ro", "روماني bucharest"], ["m-ro", "خريطة رومانيا", "Map of Romania", 210, 167.9, "ro", "روماني bucharest بوخارست"], ["f-ru", "علم روسيا", "Flag of Russia", 320, 240, "ru", "روسي موسكو moscow russian"], ["f-ua", "علم أوكرانيا", "Flag of Ukraine", 320, 240, "ua", "اوكرانيا كييف kyiv"], ["f-ge", "علم جورجيا", "Flag of Georgia", 320, 240, "ge", "جورجي تبليسي باتومي tbilisi batumi"], ["f-az", "علم أذربيجان", "Flag of Azerbaijan", 320, 240, "az", "اذربيجان باكو baku"], ["f-am", "علم أرمينيا", "Flag of Armenia", 320, 240, "am", "ارمينيا yerevan"], ["f-us", "علم أمريكا", "Flag of USA", 320, 240, "us", "امريكا اميركا الولايات المتحده نيويورك united states america new york"], ["m-us", "خريطة أمريكا", "Map of USA", 210, 139.9, "us", "امريكا اميركا الولايات المتحده نيويورك united states america new york واشنطن"], ["f-ca", "علم كندا", "Flag of Canada", 320, 240, "ca", "كندي تورنتو toronto canadian"], ["m-ca", "خريطة كندا", "Map of Canada", 210, 165.7, "ca", "كندي تورنتو toronto canadian أوتاوا"], ["f-mx", "علم المكسيك", "Flag of Mexico", 320, 240, "mx", "مكسيك مكسيكي كانكون cancun"], ["m-mx", "خريطة المكسيك", "Map of Mexico", 210, 158.9, "mx", "مكسيك مكسيكي كانكون cancun مكسيكو"], ["f-br", "علم البرازيل", "Flag of Brazil", 320, 240, "br", "برازيل برازيلي ريو rio"], ["m-br", "خريطة البرازيل", "Map of Brazil", 203.4, 232, "br", "برازيل برازيلي ريو rio برازيليا"], ["f-ar", "علم الأرجنتين", "Flag of Argentina", 320, 240, "ar", "ارجنتين ارجنتيني buenos aires"], ["f-co", "علم كولومبيا", "Flag of Colombia", 320, 240, "co", "كولومبي bogota"], ["m-co", "خريطة كولومبيا", "Map of Colombia", 155.3, 232, "co", "كولومبي bogota بوغوتا"], ["f-jp", "علم اليابان", "Flag of Japan", 320, 240, "jp", "يابان ياباني طوكيو كيوتو tokyo kyoto japanese"], ["f-kr", "علم كوريا الجنوبية", "Flag of South Korea", 320, 240, "kr", "كوريا كوري سيول korea seoul korean"], ["m-kr", "خريطة كوريا الجنوبية", "Map of South Korea", 195.4, 232, "kr", "كوريا كوري سيول korea seoul korean سيول"], ["f-cn", "علم الصين", "Flag of China", 320, 240, "cn", "صين صيني بكين شنغهاي beijing shanghai chinese"], ["f-in", "علم الهند", "Flag of India", 320, 240, "in", "هند هندي مومباي delhi mumbai indian"], ["f-pk", "علم باكستان", "Flag of Pakistan", 320, 240, "pk", "باكستاني كراجي karachi"], ["f-th", "علم تايلند", "Flag of Thailand", 320, 240, "th", "تايلاند بانكوك بوكيت bangkok phuket"], ["m-th", "خريطة تايلند", "Map of Thailand", 118.6, 232, "th", "تايلاند بانكوك بوكيت bangkok phuket بانكوك"], ["f-my", "علم ماليزيا", "Flag of Malaysia", 320, 240, "my", "ماليزي كوالالمبور kuala lumpur"], ["m-my", "خريطة ماليزيا", "Map of Malaysia", 210, 96.1, "my", "ماليزي كوالالمبور kuala lumpur كوالالمبور"], ["f-id", "علم إندونيسيا", "Flag of Indonesia", 320, 240, "id", "اندونيسيا بالي جاكرتا bali jakarta"], ["m-id", "خريطة إندونيسيا", "Map of Indonesia", 210, 102.2, "id", "اندونيسيا بالي جاكرتا bali jakarta جاكرتا"], ["f-sg", "علم سنغافورة", "Flag of Singapore", 320, 240, "sg", "سنغافوره"], ["f-vn", "علم فيتنام", "Flag of Vietnam", 320, 240, "vn", "فيتنام hanoi"], ["m-vn", "خريطة فيتنام", "Map of Vietnam", 108.6, 232, "vn", "فيتنام hanoi هانوي"], ["f-ph", "علم الفلبين", "Flag of Philippines", 320, 240, "ph", "فلبين manila"], ["m-ph", "خريطة الفلبين", "Map of Philippines", 149.4, 232, "ph", "فلبين manila مانيلا"], ["f-mv", "علم المالديف", "Flag of Maldives", 320, 240, "mv", "مالديف جزر المالديف"], ["f-lk", "علم سريلانكا", "Flag of Sri Lanka", 320, 240, "lk", "سيلان colombo"], ["m-lk", "خريطة سريلانكا", "Map of Sri Lanka", 139.3, 232, "lk", "سيلان colombo كولومبو"], ["f-au", "علم أستراليا", "Flag of Australia", 320, 240, "au", "استراليا سدني sydney australian"], ["m-au", "خريطة أستراليا", "Map of Australia", 210, 231.4, "au", "استراليا سدني sydney australian كانبرا"], ["f-nz", "علم نيوزيلندا", "Flag of New Zealand", 320, 240, "nz", "نيوزلندا auckland"], ["m-nz", "خريطة نيوزيلندا", "Map of New Zealand", 151.2, 232, "nz", "نيوزلندا auckland ويلينغتون"], ["f-za", "علم جنوب أفريقيا", "Flag of South Africa", 320, 240, "za", "جنوب افريقيا cape town"], ["m-za", "خريطة جنوب أفريقيا", "Map of South Africa", 210, 217.3, "za", "جنوب افريقيا cape town كيب تاون"], ["f-ke", "علم كينيا", "Flag of Kenya", 320, 240, "ke", "كيني سفاري nairobi safari"], ["m-ke", "خريطة كينيا", "Map of Kenya", 166.8, 232, "ke", "كيني سفاري nairobi safari نيروبي"], ["f-tz", "علم تنزانيا", "Flag of Tanzania", 320, 240, "tz", "زنجبار zanzibar"], ["m-tz", "خريطة تنزانيا", "Map of Tanzania", 210, 225.6, "tz", "زنجبار zanzibar دودوما"], ["f-et", "علم إثيوبيا", "Flag of Ethiopia", 320, 240, "et", "اثيوبيا addis"], ["m-et", "خريطة إثيوبيا", "Map of Ethiopia", 210, 186.1, "et", "اثيوبيا addis أديس أبابا"], ["f-ng", "علم نيجيريا", "Flag of Nigeria", 320, 240, "ng", "نيجيري"], ["m-ng", "خريطة نيجيريا", "Map of Nigeria", 210, 194.7, "ng", "نيجيري أبوجا"], ["f-is", "علم آيسلندا", "Flag of Iceland", 320, 240, "is", "ايسلندا"], ["m-is", "خريطة آيسلندا", "Map of Iceland", 210, 163.1, "is", "ايسلندا ريكيافيك"], ["f-cu", "علم كوبا", "Flag of Cuba", 320, 240, "cu", "هافانا havana"], ["m-cu", "خريطة كوبا", "Map of Cuba", 210, 99.5, "cu", "هافانا havana هافانا"], ["f-cy", "علم قبرص", "Flag of Cyprus", 320, 240, "cy", "قبرصي nicosia"], ["f-al", "علم ألبانيا", "Flag of Albania", 320, 240, "al", "البانيا tirana"], ["m-al", "خريطة ألبانيا", "Map of Albania", 102.1, 232, "al", "البانيا tirana تيرانا"], ["f-ba", "علم البوسنة", "Flag of Bosnia", 320, 240, "ba", "بوسنه سراييفو sarajevo"], ["m-ba", "خريطة البوسنة", "Map of Bosnia", 210, 228, "ba", "بوسنه سراييفو sarajevo سراييفو"], ["f-kz", "علم كازاخستان", "Flag of Kazakhstan", 320, 240, "kz", "كازاخستان almaty"], ["m-kz", "خريطة كازاخستان", "Map of Kazakhstan", 210, 147.8, "kz", "كازاخستان almaty أستانا"], ["f-uz", "علم أوزبكستان", "Flag of Uzbekistan", 320, 240, "uz", "اوزبكستان سمرقند samarkand tashkent"], ["m-uz", "خريطة أوزبكستان", "Map of Uzbekistan", 210, 162, "uz", "اوزبكستان سمرقند samarkand tashkent طشقند"]];
+
+  // src/library/his.js
+  var w = (s) => new Set(s.trim().split(/\s+/));
+  var HERS = w(`cg-bridal-gown-photo_cutout cg-beauty-brand-photo_cutout cg-boutique-front-photo_cutout cg-bridal-bouquet-photo_cutout cg-perfume-photo_cutout cg-iced-latte-photo_cutout cg-singer-female-film_scrapbook cg-birthday-friends-film_scrapbook cg-bedroom-film_scrapbook cg-bride-back-film_scrapbook cg-boutique-interior-film_scrapbook cg-jewelry-studio-film_scrapbook cg-graduation-film_scrapbook cg-makeup-vanity-film_scrapbook cg-garden-picnic-film_scrapbook
+cg-grad-bouquet-study_selfcare cg-cafe-study-study_selfcare cg-journal-study_selfcare cg-reading-study_selfcare cg-pilates-study_selfcare cg-shoes-study_selfcare cg-strength-study_selfcare cg-makeup-study_selfcare cg-woman-laptop-business_clean cg-boutique-business_clean cg-jewelry-atelier-business_clean cg-skincare-business-business_clean cg-content-creator-business_clean cg-home-bakery-business_clean cg-ecommerce-pack-business_clean cg-designer-business_clean cg-ceramics-business_clean cg-meeting-business_clean
+cg-modest-bride-wedding_coquette cg-gown-lace-wedding_coquette cg-invitation-wedding_coquette cg-white-roses-wedding_coquette cg-pearls-wedding_coquette cg-henna-wedding_coquette cg-engagement-table-wedding_coquette cg-car-pink-coupe-luxe_cars cg-car-key-luxe_cars cg-birthday-social_y2k cg-dinner-friends-social_y2k cg-tulips-social_y2k cg-shopping-social_y2k cg-makeup-kit-social_y2k cg-digital-camera-social_y2k cg-pastel-bag-social_y2k cg-cat-social_y2k cg-butterfly-social_y2k cg-hearts-stars-social_y2k cg-heart-frame-social_y2k
+cg-closet-home_editorial cg-dressing-mirror-home_editorial cg-female-stage-concert_neon cg-festival-front-concert_neon cg-glitter-mic-concert_neon cg-recording-concert_neon cg-friends-show-concert_neon cg-airport-travel_film cg-creative-desk-photo_cutout cg-concert-tickets-photo_cutout cg-ticket-concert_neon
+i-singer i-friends i-gown i-dress-day i-abaya i-hijab i-heels i-handbag i-lipstick i-palette i-nails i-mirror i-hair i-serum i-perfume i-bride i-bouquet i-convertible i-bags i-scarves i-goldset i-flowers i-lightstick i-ringlight i-yoga
+r-suitcase r-tulips r-pearls r-satin-bow r-heart-balloon r-perfume bow-satin bow-gingham heart-doily lace scallop-label shoppingbag yarn c-beauty c-beauty-cover c-calm c-order`);
+  var HIS = w("i-groom i-traveller i-lifter i-player i-graduate i-founder i-mates i-barista g-suit g-jacket g-groomkit g-oud g-boots g-jersey g-wallet g-chrono");
+  var CARD_ART = { "i-convertible": "i-sedan", "i-bouquet": "r-rings", "i-mirror": "i-coffee", "i-gown": "g-jacket", "i-shop": "i-shop", "i-friends": "i-mates", "i-flowers": "i-books", "i-disco": "i-disco" };
+  var COVER = { concert: "cg-phone-crowd-concert_neon", car: "cg-car-offroad-luxe_cars", project: "i-founder", wedding: "g-suit", home: "cg-villa-exterior-home_editorial", travel: "i-traveller", graduation: "i-graduate", fashion: "g-jacket", beauty: "g-groomkit", friends: "i-mates", gym: "i-lifter", savings: "g-wallet", engagement: "g-bands", paris: "i-arcdt", apartment: "cg-living-sofa-home_editorial", cafe: "i-barista", content: "cg-camera-photo_cutout", freelance: "g-laptop", gold: "i-coins", birthday: "i-cake", reading: "cg-reading-corner-home_editorial", calm: "cg-mountain-road-travel_film", art: "g-tablet", football: "g-jersey", party: "cg-stage-lights-concert_neon" };
+  var ORDER = "car project travel wedding home graduation gym football friends concert university engineering study hobbygame motorbike fashion savings camping cafe engagement medicine freelance content apartment istanbul dubai paris beach family faith reading birthday calm health art gold beauty makeup".split(" ");
+  var SHELF = { car: "cg-car-offroad-luxe_cars", wedding: "g-suit", business: "i-founder", style: "g-jacket", beauty: "g-groomkit", study: "i-graduate", health: "g-dumbbell", friends: "i-mates", calm: "cg-reading-corner-home_editorial", art: "g-gamepad", travel: "i-traveller", decor: "paperclip" };
+
   // src/library/cards.js
   var PAL = { wine: ["#2b1b2e", "#fbf3ec", "#9b2347"], night: ["#f6ead0", "#241a2c", "#d6a549"], sage: ["#2f3a30", "#eef0e4", "#5f7b58"], petrol: ["#1f3338", "#e6eff0", "#3f6f78"], rose: ["#5a2338", "#fae5e6", "#c2577a"], butter: ["#3b2f1c", "#f8edc9", "#b4642d"], noir: ["#1d1a20", "#f4f2f0", "#1d1a20"], lilac: ["#33284a", "#ece6f5", "#7a5fa0"] };
   var ART = { playlist: "vinyl", "party-inv": "disco", "car-cover": "convertible", "home-cover": "armchair", wedding: "bouquet", "shop-cover": "shop", opening: "shop", "beauty-cover": "mirror", fashion: "gown", "grad-inv": "gradcap", "travel-post": "beach", friends: "friends", love: "flowers" };
-  var A6 = [];
-  var D2 = (id, ar, en, cat, c2, st, tpl, pal, a, b2, cc, n = 0) => {
+  var A10 = [];
+  var D2 = (id, ar, en, cat, c2, st4, tpl, pal, a, b2, cc, n = 0) => {
     const [ink, paper, acc] = PAL[pal];
-    A6.push({ id: "c-" + id, ar, en, cat, c: c2, kw: "", st, look: "card", make: { tpl, ink, paper, acc, a, b: b2, c: cc, n, art: ART[id] ? "i-" + ART[id] : "" } });
+    A10.push({ id: "c-" + id, ar, en, cat, c: c2, kw: "", st: st4, look: "card", make: { tpl, ink, paper, acc, a, b: b2, c: cc, n, art: ART[id] ? "i-" + ART[id] : "" } });
   };
   D2("concert", "تذكرة حفلة", "Concert ticket", "party", "ticket concert singer party", "film,luxury,collage", "ticket", "night", "ليلة العمر", "الصف الأول", "صيف 2027، بغداد");
   D2("concert-en", "تذكرة فرونت رو", "Front row ticket", "party", "ticket concert singer party", "editorial,film,clean", "ticket", "rose", "Front Row", "one night only", "summer 2027");
@@ -2527,10 +3001,32 @@
   D2("love", "رسالة لنفسي", "Letter to me", "friends", "letters love memories calm", "vintage,coquette,academia", "postcard", "rose", "إلى أنا", "فخورة بيك، وصلتي أبعد، كمّلي", "كانون 2027");
   D2("calm", "تذكير لطيف", "Gentle reminder", "calm", "calm sleep journal beauty", "pastel,clean,film", "note", "lilac", "تذكير", "ارتاحي، سويتي اللي تگدرين عليه", "10:00");
   D2("habits", "عاداتي", "My habits", "calm", "journal calendar health sleep reading calm", "scrapbook,clean,pastel", "list", "rose", "عاداتي", "", "ماء، قراءة، مشي، نوم بدري، بلا موبايل", 60);
-  var cards_default = A6;
+  var cards_default = A10;
 
   // src/library/phrases.js
   var P2 = [
+    // university, degrees, hobbies (0.4.0)
+    ["uni-day", "أول يوم جامعة", "strip", "El Messiri", "#ffffff", "#3f6f78", "university study"],
+    ["uni-stu", "طالبة جامعة", "label", "Katibeh", "#33241a", "#efe2c6", "university study"],
+    ["uni-accept", "انقبلت بالكلية اللي أريدها", "torn", "El Messiri", "#8a2f43", "#fbf3ec", "university study"],
+    ["uni-90", "معدل فوق الـ90", "dymo", "Lalezar", "#fffdf8", "#8a2f43", "university study"],
+    ["uni-proj", "مشروع تخرجي", "sticky", "Playpen Sans Arabic", "#2b1b2e", "#e8cf72", "university study engineering"],
+    ["med-dr", "دكتورة المستقبل", "strip", "El Messiri", "#ffffff", "#3f6f78", "medicine"],
+    ["med-first", "أول طبيبة بالعائلة", "torn", "Mirza", "#3f4a3a", "#eef0e4", "medicine"],
+    ["med-dent", "طبيبة أسنان قريباً", "label", "El Messiri", "#1f3338", "#e6eff0", "medicine dentistry"],
+    ["med-ph", "صيدلانية قريباً", "label", "El Messiri", "#2f3a30", "#eef0e4", "medicine pharmacy"],
+    ["med-nurse", "ممرضة وأفتخر", "marker", "Lalezar", "#2b1b2e", "#a5dcc4", "medicine nursing"],
+    ["eng-civ", "مهندسة مدني قريباً", "dymo", "Lalezar", "#fffdf8", "#2b1b2e", "engineering civil"],
+    ["eng-ar", "مهندسة معمارية", "label", "Katibeh", "#6e4c1e", "#f6ead0", "engineering architecture"],
+    ["eng-cs", "مهندسة حاسبات", "strip", "Readex Pro", "#ffffff", "#2b1b2e", "engineering programming"],
+    ["eng-oil", "مهندسة نفط", "strip", "Readex Pro", "#ffffff", "#b4642d", "engineering petroleum"],
+    ["eng-las", "مهندسة ليزر", "strip", "Readex Pro", "#ffffff", "#8a2f43", "engineering laser"],
+    ["eng-code", "مبرمجة", "dymo", "Lalezar", "#fffdf8", "#3f6f78", "engineering programming"],
+    ["law", "محامية قريباً", "label", "Katibeh", "#33241a", "#efe2c6", "university"],
+    ["goal27", "موسمي 2027", "strip", "Lalezar", "#fffaf0", "#8a2f43", "football health"],
+    ["gg", "تايم أوت ولعب", "dymo", "Lalezar", "#fffdf8", "#3f6f78", "hobbygame"],
+    ["camp", "نار وچاي وسما", "kraft", "El Messiri", "#5b2d14", "#d9b28c", "camping travel"],
+    ["moto", "عالطريق", "marker", "Lalezar", "#2b1b2e", "#e8cf72", "motorbike car"],
     // Arabic — original wording
     ["hafla", "ليلة ما تنّسي", "ticket", "El Messiri", "#f6ead0", "#2b1b2e", "party"],
     ["first-row", "أول صف إلي", "strip", "Readex Pro", "#ffffff", "#9b2347", "party"],
@@ -2681,10 +3177,10 @@
   var photos_default = [{ "id": "cg-car-suv-photo_cutout", "w": 298, "h": 180, "ar": "سيارة دفع رباعي بيضاء", "en": "White luxury SUV", "kw": "سيارة سياره عربية دفع رباعي SUV white luxury جيب", "c": "suv car", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-villa-modern-photo_cutout", "w": 316, "h": 285, "ar": "فيلا عصرية وحديقة", "en": "Modern villa and garden", "kw": "بيت منزل دار فيلا حديقة عقار house villa", "c": "villa home garden", "cat": "photo", "kind2": "pic", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-bridal-gown-photo_cutout", "w": 317, "h": 289, "ar": "فستان زفاف", "en": "Wedding gown", "kw": "عرس زواج عروس فستان طرحة dress wedding", "c": "wdress wedding dress", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-engagement-ring-photo_cutout", "w": 216, "h": 275, "ar": "خاتم خطوبة ألماس", "en": "Diamond engagement ring", "kw": "زواج خطوبة محبس خاتم ذهب diamond ring engagement", "c": "ring engagement wedding jewelry", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-concert-stage-photo_cutout", "w": 313, "h": 238, "ar": "حفلة موسيقية ومسرح", "en": "Concert stage and audience", "kw": "حفلة حفلات موسيقى مهرجان مسرح جمهور كونسر트 concert festival", "c": "concert party", "cat": "photo", "kind2": "pic", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-microphone-photo_cutout", "w": 204, "h": 257, "ar": "مايكروفون الحفلات", "en": "Stage microphone", "kw": "مايك ميكروفون مغني مطرب مطربة غناء microphone singer", "c": "mic singer concert podcast", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-concert-tickets-photo_cutout", "w": 303, "h": 238, "ar": "تذاكر حفلات", "en": "Concert tickets", "kw": "تذكرة تكت حفلة حفلات مهرجان ticket concert", "c": "ticket concert", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-vinyl-headphones-photo_cutout", "w": 311, "h": 254, "ar": "أسطوانة وسماعات", "en": "Vinyl record and headphones", "kw": "اغاني أغنية مغني موسيقى اسطوانة سماعات vinyl headphones", "c": "music", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-beauty-brand-photo_cutout", "w": 312, "h": 253, "ar": "منتجات مشروع العناية والجمال", "en": "Beauty brand products", "kw": "مشروع بزنس متجر سكين كير عناية مكياج beauty skincare brand", "c": "skincare packaging onlineshop beauty makeupbiz", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-creative-desk-photo_cutout", "w": 307, "h": 283, "ar": "مكتب عمل ومخطط", "en": "Creative business workspace", "kw": "مكتب شغل مشروع لابتوب فريلانسر تنظيم planner laptop freelance", "c": "office laptop freelance project", "cat": "photo", "kind2": "pic", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-boutique-front-photo_cutout", "w": 316, "h": 259, "ar": "واجهة بوتيك أزياء", "en": "Fashion boutique storefront", "kw": "بوتيك متجر ملابس ازياء مشروع boutique clothing fashion", "c": "boutique project fashion", "cat": "photo", "kind2": "pic", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-camera-photo_cutout", "w": 314, "h": 225, "ar": "كاميرا تصوير", "en": "Vintage camera", "kw": "تصوير كامرة كاميرا مصورة photography camera", "c": "photography content", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-travel-luggage-photo_cutout", "w": 260, "h": 308, "ar": "حقيبة سفر وجواز", "en": "Suitcase and passport", "kw": "سفر جنطة حقيبة جواز سياحة passport suitcase travel", "c": "travel", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-bridal-bouquet-photo_cutout", "w": 310, "h": 307, "ar": "باقة زفاف وردية", "en": "Bridal bouquet", "kw": "ورد ورود بوكيه باقة عروس زفاف engagement bouquet flowers", "c": "bouquet wedding flowers", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-perfume-photo_cutout", "w": 243, "h": 279, "ar": "عطر فاخر", "en": "Luxury perfume", "kw": "عطر عطور برفان مكياج هدية perfume fragrance", "c": "perfume beauty lux", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-iced-latte-photo_cutout", "w": 216, "h": 306, "ar": "آيس لاتيه بالفيونكة", "en": "Iced latte with ribbon", "kw": "قهوة كهوة كافيه كوڤي ستايل آيس لاتيه coffee cafe latte", "c": "cafe drink", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-singer-female-film_scrapbook", "w": 293, "h": 292, "ar": "مغنية خيالية على المسرح", "en": "Fictional woman singer on stage", "kw": "مطربة مغنية فنانة حفلة فن غناء singer concert show artist", "c": "singer concert mic", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-singer-male-film_scrapbook", "w": 287, "h": 286, "ar": "مغنٍ خيالي مع غيتار", "en": "Fictional male singer with guitar", "kw": "مغني مطرب فنان حفلة غيتار singer musician concert", "c": "singer concert music", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-birthday-friends-film_scrapbook", "w": 294, "h": 288, "ar": "عيد ميلاد مع الصديقات", "en": "Birthday dinner with friends", "kw": "حفلة عيد ميلاد صديقات بنات تجمع birthday friends party", "c": "birthday friends party memories", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-interior-film_scrapbook", "w": 296, "h": 287, "ar": "داخلية سيارة فاخرة", "en": "Luxury car interior", "kw": "سيارة سياره عربية ستيرن سياقة داخلية car interior driving", "c": "drive car luxcar", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-villa-pool-film_scrapbook", "w": 294, "h": 290, "ar": "فيلا بمسبح وحديقة", "en": "Villa with pool and garden", "kw": "فيلا بيت دار شقة بيت العمر منزل مسبح house villa pool", "c": "villa home garden lux", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-bedroom-film_scrapbook", "w": 293, "h": 289, "ar": "غرفة نوم هادئة", "en": "Cozy bedroom", "kw": "غرفة نوم ترتيب بيت ديكور bedroom interior home", "c": "bedroom decor sleep", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-wedding-venue-film_scrapbook", "w": 297, "h": 288, "ar": "قاعة زفاف بالزهور", "en": "Wedding venue", "kw": "عرس زواج قاعة حفله كوشة زفاف engage wedding venue", "c": "hall wedding", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-bride-back-film_scrapbook", "w": 296, "h": 290, "ar": "عروس بإطلالة محتشمة", "en": "Bride with elegant modest gown", "kw": "عروس عرس زواج فستان طرحة bride wedding", "c": "wedding wdress bouquet", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-boutique-interior-film_scrapbook", "w": 289, "h": 289, "ar": "بوتيك أزياء أنيق", "en": "Fashion boutique", "kw": "مشروع بوتيك ملابس متجر business boutique fashion", "c": "boutique project fashion shopping", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-jewelry-studio-film_scrapbook", "w": 289, "h": 293, "ar": "ورشة صناعة المجوهرات", "en": "Handmade jewelry studio", "kw": "مشروع خاص اكسسوارات مجوهرات خرز صنع يدوي jewelry business handmade", "c": "jewelry project art", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-cafe-business-film_scrapbook", "w": 300, "h": 288, "ar": "مشروع كافيه", "en": "Cafe business", "kw": "مشروع كافيه مقهى قهوة كهوة coffee cafe startup business", "c": "cafe project", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-graduation-film_scrapbook", "w": 298, "h": 290, "ar": "تخرج جامعي", "en": "University graduation", "kw": "تخرج جامعة نجاح قبعة شهادة كلية graduation university", "c": "graduation study", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-paris-cafe-film_scrapbook", "w": 294, "h": 282, "ar": "مقهى في باريس وبرج إيفل", "en": "Paris Eiffel Tower cafe", "kw": "باريس فرنسا برج ايفل سفر Paris France Eiffel", "c": "paris travel cafe", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-istanbul-film_scrapbook", "w": 289, "h": 281, "ar": "اسطنبول والبوسفور", "en": "Istanbul Bosphorus", "kw": "اسطنبول تركيا البوسفور رحلة بحر سفر Istanbul Turkey", "c": "istanbul travel city", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-makeup-vanity-film_scrapbook", "w": 302, "h": 282, "ar": "ركن المكياج والعطور", "en": "Makeup vanity and perfume", "kw": "مكياج عطر ميكب تسريحة تجميل makeup vanity perfume", "c": "makeup beauty perfume", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-garden-picnic-film_scrapbook", "w": 299, "h": 283, "ar": "نزهة في الحديقة", "en": "Garden picnic", "kw": "نزهة طلعة صديقات حديقة سفرة picnic garden friends", "c": "picnic friends nature", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-grad-bouquet-study_selfcare", "w": 343, "h": 349, "ar": "تخرج جامعي وباقة ورد", "en": "University graduation bouquet", "kw": "تخرج جامعة قبعة طالبات شهادة graduation", "c": "graduation study", "cat": "photo", "kind2": "cut", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-library-desk-study_selfcare", "w": 343, "h": 309, "ar": "مكتب دراسة في مكتبة", "en": "Sunlit study library", "kw": "دراسة كتب مكتبة مذاكرة study books", "c": "library study reading", "cat": "photo", "kind2": "pic", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-acceptance-study_selfcare", "w": 351, "h": 282, "ar": "ظرف قبول جامعي", "en": "Blank university acceptance envelope", "kw": "قبول جامعة دراسة كلية acceptance", "c": "study letters language", "cat": "photo", "kind2": "cut", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-cafe-study-study_selfcare", "w": 339, "h": 338, "ar": "دراسة في مقهى", "en": "Studying at cafe", "kw": "دراسة قهوة كافيه لابتوب مذاكرة cafe study", "c": "study cafe laptop", "cat": "photo", "kind2": "pic", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-journal-study_selfcare", "w": 345, "h": 347, "ar": "دفتر يوميات وشاي", "en": "Morning journal and tea", "kw": "دفتر يوميات عادات شاي راحة journal", "c": "journal tea calm", "cat": "photo", "kind2": "pic", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-reading-study_selfcare", "w": 349, "h": 341, "ar": "قراءة بجوار النافذة", "en": "Reading at window", "kw": "قراءة كتب رواية book read", "c": "reading calm", "cat": "photo", "kind2": "pic", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-pilates-study_selfcare", "w": 340, "h": 340, "ar": "استوديو بيلاتس", "en": "Pilates reformer studio", "kw": "رياضة بيلاتس يوغا pilates", "c": "yoga gym", "cat": "photo", "kind2": "cut", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-shoes-study_selfcare", "w": 355, "h": 282, "ar": "حذاء رياضي وقنينة ماء", "en": "Running shoes and water", "kw": "رياضة جري مشي running fitness", "c": "running shoes gym health", "cat": "photo", "kind2": "cut", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-strength-study_selfcare", "w": 347, "h": 340, "ar": "تمارين قوة في النادي", "en": "Woman strength training", "kw": "رياضة جيم حديد gym workout", "c": "gym", "cat": "photo", "kind2": "pic", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-makeup-study_selfcare", "w": 345, "h": 332, "ar": "عناية ومكياج", "en": "Skincare and makeup vanity", "kw": "مكياج ميكب عناية سكين كير skincare makeup", "c": "skincare makeup beauty", "cat": "photo", "kind2": "cut", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-breakfast-study_selfcare", "w": 324, "h": 339, "ar": "فطور متوازن", "en": "Healthy balanced breakfast", "kw": "طعام فطور اكل صحي breakfast", "c": "health", "cat": "photo", "kind2": "cut", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-prayer-study_selfcare", "w": 348, "h": 323, "ar": "سجادة صلاة وضوء النافذة", "en": "Prayer mat with sunlight", "kw": "صلاة قرآن دعاء سجادة روحانيات prayer", "c": "faith calm", "cat": "photo", "kind2": "pic", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-woman-laptop-business_clean", "w": 346, "h": 335, "ar": "صاحبة مشروع تعمل من المنزل", "en": "Woman entrepreneur working from home", "kw": "مشروع عمل شغل لابتوب بزنس business freelance", "c": "project freelance laptop office", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-boutique-business_clean", "w": 348, "h": 342, "ar": "بوتيك أزياء", "en": "Chic fashion boutique", "kw": "مشروع ملابس بوتيك متجر ازياء boutique", "c": "boutique project fashion", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-jewelry-atelier-business_clean", "w": 354, "h": 338, "ar": "ورشة مجوهرات صغيرة", "en": "Jewelry atelier", "kw": "اكسسوارات مجوهرات حرفة مشروع handmade jewelry", "c": "project jewelry art", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-skincare-business-business_clean", "w": 346, "h": 340, "ar": "مشروع منتجات العناية", "en": "Skin-care brand founder", "kw": "سكن كير عناية تجميل مكياج packaging skincare", "c": "project skincare onlineshop packaging", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-coffee-counter-business_clean", "w": 350, "h": 344, "ar": "كونتر مشروع كافيه", "en": "Cafe coffee counter", "kw": "مشروع كافيه مقهى قهوة coffee shop", "c": "cafe project", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-content-creator-business_clean", "w": 353, "h": 334, "ar": "صانعة محتوى مع كاميرا", "en": "Creative content studio", "kw": "تصوير كاميرا صانعة محتوى مونتاج creator", "c": "content photography project", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-home-bakery-business_clean", "w": 349, "h": 344, "ar": "مشروع مخبوزات منزلي", "en": "Home bakery packaging", "kw": "كيك حلويات كب كيك مشروع bakery", "c": "kitchen project packaging", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-ecommerce-pack-business_clean", "w": 348, "h": 348, "ar": "تجهيز طلبات متجر إلكتروني", "en": "E-commerce parcel packaging", "kw": "متجر الكتروني اونلاين تغليف طلبات package", "c": "onlineshop packaging project", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-designer-business_clean", "w": 352, "h": 340, "ar": "مصممة تعمل على تابلت", "en": "Creative design workspace", "kw": "تصميم ديزاين تابلت مصممة designer", "c": "design freelance office art", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-ceramics-business_clean", "w": 345, "h": 340, "ar": "صناعة أكواب فخار", "en": "Ceramics craft studio", "kw": "فخار خزف صناعة يدوية مشروع ceramics", "c": "art project", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-meeting-business_clean", "w": 350, "h": 339, "ar": "فريق سيدات في اجتماع", "en": "Women brainstorming teamwork", "kw": "اجتماع فريق مشروع عمل meeting", "c": "office project", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-savings-desk-business_clean", "w": 352, "h": 344, "ar": "دفتر ادخار ونقود", "en": "Savings planner and cash", "kw": "فلوس نقود ادخار ميزانية راتب savings money", "c": "savings money journal", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-modest-bride-wedding_coquette", "w": 350, "h": 352, "ar": "عروس بإطلالة محتشمة", "en": "Modest elegant bride", "kw": "عروس زواج عرس فستان طرحة bride", "c": "wedding wdress bouquet", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-silk-rings-wedding_coquette", "w": 352, "h": 273, "ar": "خاتمان على حرير", "en": "Wedding rings on silk", "kw": "خطوبة زواج محبس خاتم rings", "c": "ring wedding engagement jewelry", "cat": "photo", "kind2": "pic", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-gown-lace-wedding_coquette", "w": 346, "h": 348, "ar": "فستان عرس دانتيل", "en": "Lace wedding gown", "kw": "فستان عروس عرس طرحة wedding dress", "c": "wdress wedding dress", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-floral-venue-wedding_coquette", "w": 344, "h": 346, "ar": "قاعة عرس بالزهور", "en": "Candlelit floral wedding venue", "kw": "عرس قاعة كوشة زفاف wedding venue", "c": "hall wedding flowers", "cat": "photo", "kind2": "pic", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-arch-wedding_coquette", "w": 355, "h": 353, "ar": "قوس زفاف في الحديقة", "en": "Outdoor wedding arch", "kw": "زفاف حديقة ورد كوشة arch", "c": "hall wedding garden", "cat": "photo", "kind2": "pic", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-wedding-couple-wedding_coquette", "w": 348, "h": 351, "ar": "ثنائي في حفل الزفاف", "en": "Wedding couple", "kw": "حب زواج عرس ثنائي couple", "c": "wedding love", "cat": "photo", "kind2": "pic", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-invitation-wedding_coquette", "w": 334, "h": 344, "ar": "دعوة عرس فارغة", "en": "Blank wedding invitation", "kw": "بطاقة دعوة عرس خطوبة invitation", "c": "hall wedding letters", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-white-roses-wedding_coquette", "w": 344, "h": 344, "ar": "باقة ورد أبيض", "en": "White bridal bouquet", "kw": "ورد باقة بوكيه عروس flowers bouquet", "c": "bouquet flowers wedding", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-pearls-wedding_coquette", "w": 351, "h": 334, "ar": "لؤلؤ واكسسوارات شعر", "en": "Pearl bridal hair accessory", "kw": "لؤلؤ اكسسوارات شعر عروس jewelry", "c": "jewelry wedding hair", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-henna-wedding_coquette", "w": 353, "h": 353, "ar": "نقش حناء وخاتم", "en": "Henna decorated hands and ring", "kw": "حنة حناء عروس خطوبة henna", "c": "engagement wedding ring", "cat": "photo", "kind2": "pic", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-wedding-cake-wedding_coquette", "w": 314, "h": 360, "ar": "كيكة زفاف", "en": "Wedding cake", "kw": "كيكة كيك عرس عيد حفلة cake", "c": "weddingcake wedding", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-engagement-table-wedding_coquette", "w": 355, "h": 348, "ar": "طاولة حفلة خطوبة", "en": "Engagement flower table", "kw": "خطوبة حفلة محبس ورد engagement", "c": "engagement hall love", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-suv-pearl-luxe_cars", "w": 339, "h": 214, "ar": "سيارة SUV لؤلؤية", "en": "White pearl luxury SUV", "kw": "سيارة سياره دفع رباعي جيب SUV luxury white", "c": "suv car", "cat": "photo", "kind2": "cut", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-pink-coupe-luxe_cars", "w": 345, "h": 167, "ar": "سيارة كوبيه وردية", "en": "Pink sports coupe", "kw": "سيارة سياره وردية رياضية coupe pink", "c": "luxcar car", "cat": "photo", "kind2": "cut", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-black-sedan-luxe_cars", "w": 352, "h": 172, "ar": "سيارة سيدان سوداء", "en": "Black luxury sedan", "kw": "سيارة سيدان سوداء sedan black", "c": "car luxcar", "cat": "photo", "kind2": "cut", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-offroad-luxe_cars", "w": 343, "h": 230, "ar": "سيارة أوف رود كريمية", "en": "Cream off-road SUV", "kw": "سيارة جيب اوف رود رنج دفع رباعي offroad", "c": "suv car", "cat": "photo", "kind2": "cut", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-blue-sport-luxe_cars", "w": 352, "h": 167, "ar": "سيارة رياضية زرقاء", "en": "Blue metallic sports car", "kw": "سيارة سبورت رياضية زرقاء sports", "c": "luxcar car", "cat": "photo", "kind2": "cut", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-convertible-luxe_cars", "w": 359, "h": 177, "ar": "سيارة كشف حمراء", "en": "Red convertible car", "kw": "سيارة كشف مكشوفة حمراء convertible", "c": "luxcar car", "cat": "photo", "kind2": "cut", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-beige-interior-luxe_cars", "w": 358, "h": 334, "ar": "داخلية سيارة بيج", "en": "Beige luxury car interior", "kw": "داخلية سيارة جلد ستيرن مقود interior", "c": "drive car luxcar", "cat": "photo", "kind2": "pic", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-night-interior-luxe_cars", "w": 339, "h": 339, "ar": "داخل سيارة في الليل", "en": "Night car interior", "kw": "داخلية ليل سيارة luxury night driving", "c": "drive luxcar car city", "cat": "photo", "kind2": "pic", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-key-luxe_cars", "w": 327, "h": 338, "ar": "مفتاح سيارة", "en": "Car key", "kw": "مفتاح سيارة سياقة رخصة key fob", "c": "carkey car", "cat": "photo", "kind2": "cut", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-green-crossover-luxe_cars", "w": 349, "h": 216, "ar": "سيارة كروس أوفر خضراء", "en": "Green crossover", "kw": "سيارة خضراء كروس اوفر crossover", "c": "suv car", "cat": "photo", "kind2": "cut", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-electric-luxe_cars", "w": 355, "h": 206, "ar": "سيارة كهربائية بيضاء", "en": "White electric car", "kw": "سيارة كهربائية electric EV", "c": "car luxcar", "cat": "photo", "kind2": "cut", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-roadtrip-luxe_cars", "w": 351, "h": 309, "ar": "رحلة سيارة عند الغروب", "en": "Sunset road trip", "kw": "سيارة طريق سفر رحلة road trip", "c": "drive travel car", "cat": "photo", "kind2": "pic", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-birthday-social_y2k", "w": 341, "h": 314, "ar": "كيكة عيد ميلاد", "en": "Birthday cake", "kw": "عيد ميلاد حفلة كيكة birthday party", "c": "birthday party", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-dinner-friends-social_y2k", "w": 413, "h": 295, "ar": "عشاء مع الصديقات", "en": "Girlfriends candlelit dinner", "kw": "صديقات بنات طلعة عشاء friends girls night", "c": "friends party memories", "cat": "photo", "kind2": "pic", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-disco-social_y2k", "w": 327, "h": 317, "ar": "كرة ديسكو عاكسة", "en": "Mirrored disco ball", "kw": "حفلة ديسكو زينة party disco", "c": "disco party concert", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-tulips-social_y2k", "w": 340, "h": 327, "ar": "باقة تيوليب وردي", "en": "Pink tulip bouquet", "kw": "ورد باقة تيوليب flowers", "c": "flowers", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-shopping-social_y2k", "w": 386, "h": 327, "ar": "أكياس تسوق", "en": "Shopping bags", "kw": "تسوق شوبنغ ملابس shopping", "c": "shopping handbag fashion", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-makeup-kit-social_y2k", "w": 378, "h": 319, "ar": "مجموعة مكياج وعطر", "en": "Makeup kit and perfume", "kw": "مكياج عطر ميكب makeup perfume", "c": "makeup perfume beauty", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-digital-camera-social_y2k", "w": 353, "h": 283, "ar": "كاميرا رقمية فضية", "en": "Silver digital camera", "kw": "كاميرا كامرة تصوير digital camera", "c": "photography memories content", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-pastel-bag-social_y2k", "w": 369, "h": 294, "ar": "حقيبة باستيل أنيقة", "en": "Pastel fashion bag", "kw": "شنطة جنطة حقيبة موضة bag fashion", "c": "handbag fashion", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-cat-social_y2k", "w": 370, "h": 300, "ar": "قط لطيف بفيونكة", "en": "Cat with ribbon", "kw": "قط قطة بزون حيوان اليف cat pet", "c": "pet", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-butterfly-social_y2k", "w": 365, "h": 336, "ar": "فراشة فويل", "en": "Foil butterfly charm", "kw": "فراشة زينة ستيكر butterfly", "c": "nature halfyear", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-hearts-stars-social_y2k", "w": 391, "h": 316, "ar": "قلوب ونجوم كروم", "en": "Chrome hearts and stars", "kw": "قلوب نجوم زينة لامع hearts stars", "c": "love halfyear", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-heart-frame-social_y2k", "w": 379, "h": 346, "ar": "إطار صورة بشكل قلب", "en": "Heart photo frame", "kw": "إطار فريم صورة قلب heart frame", "c": "love memories halfyear", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-villa-exterior-home_editorial", "w": 340, "h": 342, "ar": "واجهة فيلا حديثة", "en": "Modern villa exterior", "kw": "بيت دار فيلا منزل villa house", "c": "villa home", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-apartment-balcony-home_editorial", "w": 341, "h": 333, "ar": "بلكونة شقة أنيقة", "en": "Chic apartment balcony", "kw": "شقة بلكونة بيت سكن apartment balcony", "c": "apartment garden home city", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-villa-pool-home_editorial", "w": 346, "h": 345, "ar": "فيلا بمسبح وحديقة", "en": "Villa pool and garden", "kw": "فيلا منزل مسبح حديقة pool garden", "c": "villa home garden lux", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-cream-bedroom-home_editorial", "w": 342, "h": 335, "ar": "غرفة نوم كريمية", "en": "Cream linen bedroom", "kw": "بيت غرفة نوم ديكور bedroom", "c": "bedroom decor home", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-living-sofa-home_editorial", "w": 342, "h": 336, "ar": "غرفة معيشة وقنفة", "en": "Cozy living room", "kw": "صالة معيشة قنفة ديكور living room", "c": "living decor home", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-kitchen-marble-home_editorial", "w": 346, "h": 339, "ar": "مطبخ رخامي حديث", "en": "Modern marble kitchen", "kw": "مطبخ بيت طبخ kitchen", "c": "kitchen home decor", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-home-office-home_editorial", "w": 343, "h": 336, "ar": "مكتب منزلي أنيق", "en": "Home office", "kw": "مكتب بيت لابتوب شغل دراسة home office", "c": "office laptop decor home", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-closet-home_editorial", "w": 342, "h": 341, "ar": "غرفة ملابس", "en": "Wardrobe walk-in closet", "kw": "ملابس دولاب خزانة wardrobe closet", "c": "fashion decor home lux", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-dressing-mirror-home_editorial", "w": 345, "h": 341, "ar": "تسريحة ومراية", "en": "Dressing vanity mirror", "kw": "تسريحة مراية غرفة ديكور vanity", "c": "decor beauty makeup bedroom", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-plant-balcony-home_editorial", "w": 345, "h": 339, "ar": "شرفة نباتات", "en": "Plant balcony", "kw": "بلكونة شرفة نباتات حديقة plants", "c": "garden plant home", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-reading-corner-home_editorial", "w": 346, "h": 341, "ar": "ركن قراءة هادئ", "en": "Cozy reading corner", "kw": "قراءة مكتبة كتب كرسي reading", "c": "reading living decor", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-house-keys-home_editorial", "w": 350, "h": 344, "ar": "مفاتيح البيت الجديد", "en": "New home keys", "kw": "مفتاح مفاتيح بيت دار شراء شقة keys", "c": "housekey home apartment", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-female-stage-concert_neon", "w": 352, "h": 323, "ar": "مطربة خيالية على المسرح", "en": "Fictional pop performer on stage", "kw": "مطربة مغنية فنانة حفلات مسرح singer performer concert", "c": "singer concert mic", "cat": "photo", "kind2": "cut", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-male-stage-concert_neon", "w": 342, "h": 342, "ar": "مغنٍ خيالي مع مايك", "en": "Fictional male vocalist", "kw": "مغني مطرب فنان حفلة singer artist", "c": "singer concert mic", "cat": "photo", "kind2": "cut", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-phone-crowd-concert_neon", "w": 355, "h": 323, "ar": "جمهور الحفلة واضواء الهاتف", "en": "Concert crowd phone lights", "kw": "حفلات جمهور موسيقى مهرجان concert festival", "c": "concert party", "cat": "photo", "kind2": "pic", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-orchestra-concert_neon", "w": 353, "h": 329, "ar": "مسرح أوركسترا", "en": "Live orchestra stage", "kw": "موسيقى حفلة مسرح أوركسترا orchestra", "c": "concert music", "cat": "photo", "kind2": "pic", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-festival-front-concert_neon", "w": 345, "h": 332, "ar": "الصف الأول للحفلة", "en": "Front row music festival", "kw": "حفلة حضور مهرجان جمهور front row", "c": "concert friends party", "cat": "photo", "kind2": "pic", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-ticket-concert_neon", "w": 345, "h": 269, "ar": "تذاكر حفلة فارغة", "en": "Blank concert tickets", "kw": "تذكرة تكت حفلات حجز ticket concert", "c": "ticket concert", "cat": "photo", "kind2": "cut", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-vinyl-concert_neon", "w": 359, "h": 256, "ar": "أسطوانة موسيقية", "en": "Vinyl record and blank sleeve", "kw": "اسطوانة موسيقى اغاني غلاف vinyl", "c": "music", "cat": "photo", "kind2": "cut", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-glitter-mic-concert_neon", "w": 281, "h": 361, "ar": "مايكروفون لامع", "en": "Glitter stage microphone", "kw": "مايك ميكروفون مغنية غناء microphone", "c": "mic singer concert", "cat": "photo", "kind2": "cut", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-earphones-concert_neon", "w": 338, "h": 345, "ar": "سماعات ومشغل أغاني", "en": "Headphones and music player", "kw": "سماعات اغاني موسيقى مشغل headphones", "c": "music", "cat": "photo", "kind2": "cut", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-recording-concert_neon", "w": 352, "h": 329, "ar": "مغنية خيالية في الاستوديو", "en": "Fictional singer recording", "kw": "مطربة مغنية استوديو تسجيل recording singer", "c": "singer mic music podcast", "cat": "photo", "kind2": "pic", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-friends-show-concert_neon", "w": 346, "h": 330, "ar": "صديقات في حفلة", "en": "Friends at concert", "kw": "صديقات حفلة طلعة كونسر트 friends concert", "c": "concert friends memories", "cat": "photo", "kind2": "pic", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-stage-lights-concert_neon", "w": 357, "h": 346, "ar": "إضاءة المسرح وأيادي الجمهور", "en": "Stage lights and audience", "kw": "حفلة أضواء مسرح جمهور lights stage", "c": "concert party disco", "cat": "photo", "kind2": "pic", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-paris-travel_film", "w": 338, "h": 338, "ar": "باريس وبرج إيفل", "en": "Paris Eiffel Tower travel", "kw": "باريس فرنسا برج ايفل باريس Paris France Eiffel", "c": "paris travel cafe", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-istanbul-travel_film", "w": 337, "h": 338, "ar": "إسطنبول والبوسفور", "en": "Istanbul Bosphorus", "kw": "اسطنبول تركيا غلاطة سياحة Istanbul Turkey", "c": "istanbul travel city", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-dubai-travel_film", "w": 337, "h": 338, "ar": "دبي من السطح", "en": "Dubai skyline", "kw": "دبي الامارات سفر برج Dubai UAE", "c": "dubai travel city lux", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-london-travel_film", "w": 338, "h": 336, "ar": "شارع لندن", "en": "London street travel", "kw": "لندن بريطانيا سفر London UK", "c": "city travel", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-santorini-travel_film", "w": 337, "h": 336, "ar": "سانتوريني والبحر", "en": "Santorini seaside", "kw": "اليونان سانتوريني بحر سفر Greece Santorini", "c": "city beach travel sun", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-maldives-travel_film", "w": 338, "h": 337, "ar": "فيلا شاطئية المالديف", "en": "Maldives beach villa", "kw": "مالديف المالديف بحر جزيرة سفر Maldives", "c": "beach honeymoon travel sun", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-switzerland-travel_film", "w": 337, "h": 336, "ar": "جبال سويسرا والقطار", "en": "Swiss mountains and train", "kw": "سويسرا جبال ثلج قطار Switzerland", "c": "snow travel nature", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-rome-travel_film", "w": 337, "h": 338, "ar": "ساحة روما", "en": "Rome piazza", "kw": "روما ايطاليا سفر Rome Italy", "c": "city travel", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-japan-travel_film", "w": 336, "h": 338, "ar": "زهر الكرز الياباني", "en": "Japan cherry blossom street", "kw": "اليابان طوكيو ساكورا سفر Japan Tokyo", "c": "city travel nature flowers", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-airplane-window-travel_film", "w": 338, "h": 335, "ar": "شباك الطائرة فوق الغيوم", "en": "Airplane window", "kw": "طيارة طائرة سفر غيم airplane window", "c": "travel", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-airport-travel_film", "w": 338, "h": 336, "ar": "صالة مطار وسفر", "en": "Airport departures", "kw": "مطار سفر حقيبة رحلة airport", "c": "travel", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-mountain-road-travel_film", "w": 336, "h": 334, "ar": "طريق رحلة جبلي", "en": "Mountain road trip", "kw": "جبال طريق سفر رحلة road trip", "c": "drive travel nature", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }];
 
   // src/library/colors.js
-  var colors_default = { "cg-car-suv-photo_cutout": "dark", "cg-villa-modern-photo_cutout": "brown", "cg-bridal-gown-photo_cutout": "brown", "cg-engagement-ring-photo_cutout": "red", "cg-concert-stage-photo_cutout": "dark", "cg-microphone-photo_cutout": "brown", "cg-concert-tickets-photo_cutout": "light", "cg-vinyl-headphones-photo_cutout": "dark", "cg-beauty-brand-photo_cutout": "brown", "cg-creative-desk-photo_cutout": "brown", "cg-boutique-front-photo_cutout": "brown", "cg-camera-photo_cutout": "dark", "cg-travel-luggage-photo_cutout": "brown", "cg-bridal-bouquet-photo_cutout": "brown", "cg-perfume-photo_cutout": "brown", "cg-iced-latte-photo_cutout": "brown", "cg-singer-female-film_scrapbook": "dark", "cg-singer-male-film_scrapbook": "blue", "cg-birthday-friends-film_scrapbook": "brown", "cg-car-interior-film_scrapbook": "brown", "cg-villa-pool-film_scrapbook": "brown", "cg-bedroom-film_scrapbook": "brown", "cg-wedding-venue-film_scrapbook": "brown", "cg-bride-back-film_scrapbook": "brown", "cg-boutique-interior-film_scrapbook": "brown", "cg-jewelry-studio-film_scrapbook": "brown", "cg-cafe-business-film_scrapbook": "brown", "cg-graduation-film_scrapbook": "brown", "cg-paris-cafe-film_scrapbook": "brown", "cg-istanbul-film_scrapbook": "red", "cg-makeup-vanity-film_scrapbook": "brown", "cg-garden-picnic-film_scrapbook": "brown", "cg-grad-bouquet-study_selfcare": "dark", "cg-library-desk-study_selfcare": "brown", "cg-acceptance-study_selfcare": "light", "cg-cafe-study-study_selfcare": "light", "cg-journal-study_selfcare": "brown", "cg-reading-study_selfcare": "brown", "cg-pilates-study_selfcare": "brown", "cg-shoes-study_selfcare": "brown", "cg-strength-study_selfcare": "dark", "cg-makeup-study_selfcare": "brown", "cg-breakfast-study_selfcare": "brown", "cg-prayer-study_selfcare": "brown", "cg-woman-laptop-business_clean": "brown", "cg-boutique-business_clean": "brown", "cg-jewelry-atelier-business_clean": "brown", "cg-skincare-business-business_clean": "brown", "cg-coffee-counter-business_clean": "brown", "cg-content-creator-business_clean": "light", "cg-home-bakery-business_clean": "brown", "cg-ecommerce-pack-business_clean": "brown", "cg-designer-business_clean": "brown", "cg-ceramics-business_clean": "brown", "cg-meeting-business_clean": "brown", "cg-savings-desk-business_clean": "brown", "cg-modest-bride-wedding_coquette": "brown", "cg-silk-rings-wedding_coquette": "brown", "cg-gown-lace-wedding_coquette": "brown", "cg-floral-venue-wedding_coquette": "brown", "cg-arch-wedding_coquette": "brown", "cg-wedding-couple-wedding_coquette": "brown", "cg-invitation-wedding_coquette": "brown", "cg-white-roses-wedding_coquette": "brown", "cg-pearls-wedding_coquette": "brown", "cg-henna-wedding_coquette": "brown", "cg-wedding-cake-wedding_coquette": "brown", "cg-engagement-table-wedding_coquette": "brown", "cg-car-suv-pearl-luxe_cars": "dark", "cg-car-pink-coupe-luxe_cars": "red", "cg-car-black-sedan-luxe_cars": "dark", "cg-car-offroad-luxe_cars": "dark", "cg-car-blue-sport-luxe_cars": "dark", "cg-car-convertible-luxe_cars": "red", "cg-car-beige-interior-luxe_cars": "brown", "cg-car-night-interior-luxe_cars": "dark", "cg-car-key-luxe_cars": "brown", "cg-car-green-crossover-luxe_cars": "dark", "cg-car-electric-luxe_cars": "light", "cg-car-roadtrip-luxe_cars": "brown", "cg-birthday-social_y2k": "brown", "cg-dinner-friends-social_y2k": "brown", "cg-disco-social_y2k": "light", "cg-tulips-social_y2k": "pink", "cg-shopping-social_y2k": "light", "cg-makeup-kit-social_y2k": "red", "cg-digital-camera-social_y2k": "light", "cg-pastel-bag-social_y2k": "red", "cg-cat-social_y2k": "light", "cg-butterfly-social_y2k": "light", "cg-hearts-stars-social_y2k": "red", "cg-heart-frame-social_y2k": "red", "cg-villa-exterior-home_editorial": "brown", "cg-apartment-balcony-home_editorial": "brown", "cg-villa-pool-home_editorial": "brown", "cg-cream-bedroom-home_editorial": "brown", "cg-living-sofa-home_editorial": "brown", "cg-kitchen-marble-home_editorial": "brown", "cg-home-office-home_editorial": "brown", "cg-closet-home_editorial": "brown", "cg-dressing-mirror-home_editorial": "brown", "cg-plant-balcony-home_editorial": "brown", "cg-reading-corner-home_editorial": "brown", "cg-house-keys-home_editorial": "brown", "cg-female-stage-concert_neon": "pink", "cg-male-stage-concert_neon": "dark", "cg-phone-crowd-concert_neon": "dark", "cg-orchestra-concert_neon": "dark", "cg-festival-front-concert_neon": "dark", "cg-ticket-concert_neon": "pink", "cg-vinyl-concert_neon": "pink", "cg-glitter-mic-concert_neon": "pink", "cg-earphones-concert_neon": "pink", "cg-recording-concert_neon": "red", "cg-friends-show-concert_neon": "dark", "cg-stage-lights-concert_neon": "pink", "cg-paris-travel_film": "brown", "cg-istanbul-travel_film": "light", "cg-dubai-travel_film": "light", "cg-london-travel_film": "brown", "cg-santorini-travel_film": "blue", "cg-maldives-travel_film": "blue", "cg-switzerland-travel_film": "blue", "cg-rome-travel_film": "brown", "cg-japan-travel_film": "pink", "cg-airplane-window-travel_film": "brown", "cg-airport-travel_film": "brown", "cg-mountain-road-travel_film": "light", "g-phone": "pink", "g-phones": "light", "g-laptop": "pink", "g-tablet": "light", "g-watch": "brown", "g-earbuds": "pink", "g-headphones": "brown", "g-gamepad": "light", "g-screen": "brown", "g-speaker": "brown", "g-ereader": "light", "i-singer": "red", "i-mic": "blue", "i-guitar": "brown", "i-vinyl": "red", "i-disco": "blue", "i-toast": "yellow", "i-cake": "pink", "i-balloons": "pink", "i-gift": "light", "i-friends": "blue", "i-gown": "red", "i-dress-day": "light", "i-abaya": "dark", "i-hijab": "blue", "i-heels": "red", "i-handbag": "red", "i-shades": "dark", "i-lipstick": "dark", "i-palette": "light", "i-perfume": "yellow", "i-serum": "pink", "i-nails": "pink", "i-mirror": "blue", "i-hair": "brown", "i-suv": "light", "i-sedan": "blue", "i-convertible": "pink", "i-carkey": "dark", "i-steering": "yellow", "i-villa": "light", "i-apartment": "pink", "i-armchair": "light", "i-lamp": "yellow", "i-pot": "red", "i-window": "blue", "i-housekey": "brown", "i-bride": "pink", "i-ring": "brown", "i-bouquet": "dark", "i-wcake": "light", "i-couple": "yellow", "i-invite": "pink", "i-shop": "light", "i-bags": "pink", "i-parcel": "brown", "i-laptop": "blue", "i-coffee": "light", "i-camera": "dark", "i-ringlight": "yellow", "i-design": "red", "i-gradcap": "dark", "i-books": "red", "i-stetho": "dark", "i-blueprint": "blue", "i-plane": "light", "i-suitcase": "brown", "i-paris": "pink", "i-istanbul": "blue", "i-tower-city": "pink", "i-beach": "blue", "i-mountain": "blue", "i-coins": "blue", "i-goldset": "brown", "i-dumbbell": "pink", "i-yoga": "yellow", "i-sneaker": "light", "i-padel": "blue", "i-bowl": "light", "i-tea": "red", "i-journal": "light", "i-lantern": "yellow", "i-sleep": "purple", "i-polaroids": "pink", "i-letter": "pink", "i-flowers": "blue", "i-cat": "brown", "i-telescope": "blue", "i-saturn": "yellow", "i-football": "light", "i-medal": "yellow", "i-tent": "blue", "i-scales": "red", "i-sprout": "brown", "i-lightstick": "purple", "i-scarves": "blue", "i-quill": "light", "i-phone": "pink", "i-phones": "purple", "i-notebook-pc": "light", "i-tablet-pen": "light", "i-smartwatch": "red", "i-earbuds": "purple", "i-overear": "pink", "i-gamepad": "light", "i-desk-setup": "pink", "i-speaker": "red", "i-ereader": "light", "c-concert": "dark", "c-concert-en": "light", "c-playlist": "light", "c-birthday": "light", "c-party-inv": "dark", "c-car-saving": "light", "c-car-day": "light", "c-car-cover": "brown", "c-home-list": "light", "c-home-pin": "light", "c-home-cover": "light", "c-wedding": "light", "c-wedding-day": "light", "c-wedding-list": "light", "c-shop-cover": "light", "c-order": "light", "c-opening": "light", "c-biz-list": "light", "c-beauty": "light", "c-beauty-cover": "pink", "c-fashion": "brown", "c-grad": "light", "c-grad-inv": "light", "c-study-list": "light", "c-exam": "light", "c-paris": "light", "c-istanbul": "light", "c-dubai": "dark", "c-travel-post": "brown", "c-travel-pin": "light", "c-saving": "light", "c-money-list": "light", "c-gym": "light", "c-friends": "dark", "c-friends-day": "light", "c-love": "pink", "c-calm": "light", "c-habits": "light", "r-key": "brown", "r-rings": "brown", "r-istikan": "red", "r-coffee": "light", "r-books": "brown", "r-y27-foil": "brown", "r-y27-blocks": "brown", "r-heart-balloon": "red", "r-star": "yellow", "r-pearls": "light", "r-gift": "light", "r-suitcase": "red", "r-coins": "brown", "r-piggy": "pink", "r-candle": "light", "r-succulent": "brown", "r-tulips": "pink", "r-rose": "red", "r-gradcap": "light", "r-diploma": "brown", "r-camera": "dark", "r-dumbbell": "dark", "r-headphones": "brown", "r-car": "red", "r-house": "red", "r-plane": "blue", "r-lantern": "brown", "r-misbaha": "brown", "r-dallah": "brown", "r-pushpins": "blue", "r-clips": "brown", "r-pencils": "red", "r-bulb": "dark", "r-dates": "brown", "r-apple": "brown", "r-football": "light", "r-alarm": "light", "r-perfume": "red", "r-sunglasses": "dark", "r-satin-bow": "pink", "r-moon-cloud": "light", "gradcap": "dark", "diploma": "light", "books": "light", "notebook": "blue", "pencilcup": "red", "flask": "green", "microscope": "blue", "laptop": "blue", "lamp": "green", "backpack": "red", "globe": "blue", "compassset": "yellow", "stethoscope": "dark", "hardhat": "yellow", "labcoat": "light", "briefcase": "brown", "growth": "light", "trophy": "yellow", "medal": "yellow", "coffee": "light", "bulb": "yellow", "piggy": "pink", "coins": "brown", "wallet": "brown", "jar": "yellow", "shoppingbag": "pink", "house": "red", "key": "brown", "sofa": "green", "plantpot": "green", "bed": "purple", "window": "pink", "kitchen": "red", "car": "red", "steering": "dark", "license": "blue", "bicycle": "red", "plane": "blue", "suitcase": "yellow", "passport": "green", "camera": "light", "mappin": "light", "boarding": "light", "balloon": "red", "beach": "red", "tent": "brown", "malwiya": "brown", "ishtar": "blue", "shanasheel": "brown", "mudhif": "brown", "palm": "green", "istikan": "brown", "dallah": "brown", "mashhoof": "brown", "samoon": "brown", "oud": "brown", "fanous": "brown", "shoe": "blue", "dumbbell": "red", "water": "blue", "salad": "red", "apple": "red", "sleep": "yellow", "lotus": "pink", "heartbeat": "red", "family": "brown", "rings": "light", "gift": "pink", "letter": "pink", "picnic": "brown", "hands": "brown", "palette": "brown", "headphones": "purple", "gamepad": "light", "mic": "light", "clapper": "dark", "football": "light", "yarn": "purple", "chess": "dark", "gardening": "green", "kaaba": "dark", "mosque": "blue", "prayerrug": "red", "misbaha": "blue", "mushaf": "brown", "crescent": "brown", "sun": "yellow", "wave": "blue", "mountain": "blue", "sunflower": "yellow", "rainbow": "red", "tree": "green", "sc-tigris": "red", "sc-marsh": "blue", "sc-kurdistan": "blue", "sc-beach": "blue", "sc-airplane": "light", "sc-city": "blue", "sc-desk": "pink", "sc-road": "brown", "sc-room": "light", "sc-stars": "blue", "sc-garden": "blue", "sc-cap": "yellow", "hb-water": "blue", "hb-read": "purple", "hb-sleep": "blue", "hb-walk": "green", "hb-phone": "red", "hb-save": "brown", "hb-pray": "blue", "hb-family": "pink", "hb-gym": "light", "hb-food": "green", "hb-language": "blue", "hb-journal": "brown", "hb-wake": "yellow", "hb-study": "red", "hb-clean": "green", "hb-kind": "red", "y27-magazine": "yellow", "y27-balloon": "pink", "y27-gold": "dark", "y27-stamp": "red", "y27-varsity": "blue", "cal-jan": "light", "tracker30": "light", "month-strip": "blue", "num-1": "red", "num-2": "blue", "num-3": "yellow", "bow-satin": "pink", "bow-gingham": "pink", "bow-velvet": "dark", "banner": "red", "rosette": "blue", "daisy": "light", "rose": "red", "tulips": "brown", "lavender": "purple", "poppy": "red", "jasmine": "green", "eucalyptus": "green", "fern": "green", "star-gold": "brown", "stars-garland": "pink", "sparkles": "yellow", "heart-stitched": "red", "heart-doily": "pink", "hearts-trio": "pink", "butterfly-blue": "blue", "butterfly-monarch": "yellow", "dove": "light", "paperclip": "blue", "binderclip": "dark", "clothespin": "brown", "pushpin": "red", "pearl-pin": "light", "pearls": "light", "button-trio": "blue", "waxseal": "red", "crown": "yellow", "washi-corner": "dark", "lace": "light", "arrow-loop": "dark", "arrow-brush": "red", "arrow-dashed": "blue", "check": "green", "scribble-circle": "red", "underline": "yellow", "highlight": "yellow", "burst": "red", "squiggle": "red", "cloud": "light", "bubble": "light", "bolt": "brown", "smile": "yellow", "tape-gingham": "pink", "tape-dots": "green", "tape-stripes": "yellow", "tape-floral": "pink", "tape-gold": "brown", "tape-kilim": "red", "tape-kraft": "brown", "tape-ruler": "light", "torn-ruled": "light", "torn-news": "light", "torn-kraft": "brown", "torn-graph": "light", "torn-pink": "pink", "sticky": "yellow", "tag-kraft": "brown", "ticket": "red", "ticket-blank": "pink", "stamp-palm": "red", "stamp-moon": "blue", "postmark": "dark", "polaroid": "blue", "filmstrip": "blue", "envelope": "brown", "index-card": "light", "label-vintage": "light", "scallop-label": "light", "book-page": "brown" };
+  var colors_default = { "cg-car-suv-photo_cutout": "dark", "cg-villa-modern-photo_cutout": "brown", "cg-bridal-gown-photo_cutout": "brown", "cg-engagement-ring-photo_cutout": "red", "cg-concert-stage-photo_cutout": "dark", "cg-microphone-photo_cutout": "brown", "cg-concert-tickets-photo_cutout": "light", "cg-vinyl-headphones-photo_cutout": "dark", "cg-beauty-brand-photo_cutout": "brown", "cg-creative-desk-photo_cutout": "brown", "cg-boutique-front-photo_cutout": "brown", "cg-camera-photo_cutout": "dark", "cg-travel-luggage-photo_cutout": "brown", "cg-bridal-bouquet-photo_cutout": "brown", "cg-perfume-photo_cutout": "brown", "cg-iced-latte-photo_cutout": "brown", "cg-singer-female-film_scrapbook": "dark", "cg-singer-male-film_scrapbook": "blue", "cg-birthday-friends-film_scrapbook": "brown", "cg-car-interior-film_scrapbook": "brown", "cg-villa-pool-film_scrapbook": "brown", "cg-bedroom-film_scrapbook": "brown", "cg-wedding-venue-film_scrapbook": "brown", "cg-bride-back-film_scrapbook": "brown", "cg-boutique-interior-film_scrapbook": "brown", "cg-jewelry-studio-film_scrapbook": "brown", "cg-cafe-business-film_scrapbook": "brown", "cg-graduation-film_scrapbook": "brown", "cg-paris-cafe-film_scrapbook": "brown", "cg-istanbul-film_scrapbook": "red", "cg-makeup-vanity-film_scrapbook": "brown", "cg-garden-picnic-film_scrapbook": "brown", "cg-grad-bouquet-study_selfcare": "dark", "cg-library-desk-study_selfcare": "brown", "cg-acceptance-study_selfcare": "light", "cg-cafe-study-study_selfcare": "light", "cg-journal-study_selfcare": "brown", "cg-reading-study_selfcare": "brown", "cg-pilates-study_selfcare": "brown", "cg-shoes-study_selfcare": "brown", "cg-strength-study_selfcare": "dark", "cg-makeup-study_selfcare": "brown", "cg-breakfast-study_selfcare": "brown", "cg-prayer-study_selfcare": "brown", "cg-woman-laptop-business_clean": "brown", "cg-boutique-business_clean": "brown", "cg-jewelry-atelier-business_clean": "brown", "cg-skincare-business-business_clean": "brown", "cg-coffee-counter-business_clean": "brown", "cg-content-creator-business_clean": "light", "cg-home-bakery-business_clean": "brown", "cg-ecommerce-pack-business_clean": "brown", "cg-designer-business_clean": "brown", "cg-ceramics-business_clean": "brown", "cg-meeting-business_clean": "brown", "cg-savings-desk-business_clean": "brown", "cg-modest-bride-wedding_coquette": "brown", "cg-silk-rings-wedding_coquette": "brown", "cg-gown-lace-wedding_coquette": "brown", "cg-floral-venue-wedding_coquette": "brown", "cg-arch-wedding_coquette": "brown", "cg-wedding-couple-wedding_coquette": "brown", "cg-invitation-wedding_coquette": "brown", "cg-white-roses-wedding_coquette": "brown", "cg-pearls-wedding_coquette": "brown", "cg-henna-wedding_coquette": "brown", "cg-wedding-cake-wedding_coquette": "brown", "cg-engagement-table-wedding_coquette": "brown", "cg-car-suv-pearl-luxe_cars": "dark", "cg-car-pink-coupe-luxe_cars": "red", "cg-car-black-sedan-luxe_cars": "dark", "cg-car-offroad-luxe_cars": "dark", "cg-car-blue-sport-luxe_cars": "dark", "cg-car-convertible-luxe_cars": "red", "cg-car-beige-interior-luxe_cars": "brown", "cg-car-night-interior-luxe_cars": "dark", "cg-car-key-luxe_cars": "brown", "cg-car-green-crossover-luxe_cars": "dark", "cg-car-electric-luxe_cars": "light", "cg-car-roadtrip-luxe_cars": "brown", "cg-birthday-social_y2k": "brown", "cg-dinner-friends-social_y2k": "brown", "cg-disco-social_y2k": "light", "cg-tulips-social_y2k": "pink", "cg-shopping-social_y2k": "light", "cg-makeup-kit-social_y2k": "red", "cg-digital-camera-social_y2k": "light", "cg-pastel-bag-social_y2k": "red", "cg-cat-social_y2k": "light", "cg-butterfly-social_y2k": "light", "cg-hearts-stars-social_y2k": "red", "cg-heart-frame-social_y2k": "red", "cg-villa-exterior-home_editorial": "brown", "cg-apartment-balcony-home_editorial": "brown", "cg-villa-pool-home_editorial": "brown", "cg-cream-bedroom-home_editorial": "brown", "cg-living-sofa-home_editorial": "brown", "cg-kitchen-marble-home_editorial": "brown", "cg-home-office-home_editorial": "brown", "cg-closet-home_editorial": "brown", "cg-dressing-mirror-home_editorial": "brown", "cg-plant-balcony-home_editorial": "brown", "cg-reading-corner-home_editorial": "brown", "cg-house-keys-home_editorial": "brown", "cg-female-stage-concert_neon": "pink", "cg-male-stage-concert_neon": "dark", "cg-phone-crowd-concert_neon": "dark", "cg-orchestra-concert_neon": "dark", "cg-festival-front-concert_neon": "dark", "cg-ticket-concert_neon": "pink", "cg-vinyl-concert_neon": "pink", "cg-glitter-mic-concert_neon": "pink", "cg-earphones-concert_neon": "pink", "cg-recording-concert_neon": "red", "cg-friends-show-concert_neon": "dark", "cg-stage-lights-concert_neon": "pink", "cg-paris-travel_film": "brown", "cg-istanbul-travel_film": "light", "cg-dubai-travel_film": "light", "cg-london-travel_film": "brown", "cg-santorini-travel_film": "blue", "cg-maldives-travel_film": "blue", "cg-switzerland-travel_film": "blue", "cg-rome-travel_film": "brown", "cg-japan-travel_film": "pink", "cg-airplane-window-travel_film": "brown", "cg-airport-travel_film": "brown", "cg-mountain-road-travel_film": "light", "g-phone": "pink", "g-phones": "light", "g-laptop": "pink", "g-tablet": "light", "g-watch": "brown", "g-earbuds": "pink", "g-headphones": "brown", "g-gamepad": "light", "g-screen": "brown", "g-speaker": "brown", "g-ereader": "light", "g-suit": "dark", "g-bands": "light", "g-dumbbell": "dark", "g-gloves": "red", "g-sneaker": "light", "g-boots": "dark", "g-backpack": "green", "g-passport": "blue", "g-chrono": "blue", "g-wallet": "brown", "g-groomkit": "brown", "g-oud": "brown", "g-jersey": "pink", "g-jacket": "brown", "g-motorbike": "light", "g-hardhat": "yellow", "g-stetho": "pink", "g-gears": "light", "g-heart": "red", "g-micro": "light", "i-singer": "red", "i-mic": "blue", "i-guitar": "brown", "i-vinyl": "red", "i-disco": "blue", "i-toast": "yellow", "i-cake": "pink", "i-balloons": "pink", "i-gift": "light", "i-friends": "blue", "i-gown": "red", "i-dress-day": "light", "i-abaya": "dark", "i-hijab": "blue", "i-heels": "red", "i-handbag": "red", "i-shades": "dark", "i-lipstick": "dark", "i-palette": "light", "i-perfume": "yellow", "i-serum": "pink", "i-nails": "pink", "i-mirror": "blue", "i-hair": "brown", "i-suv": "light", "i-sedan": "blue", "i-convertible": "pink", "i-carkey": "dark", "i-steering": "yellow", "i-villa": "light", "i-apartment": "pink", "i-armchair": "light", "i-lamp": "yellow", "i-pot": "red", "i-window": "blue", "i-housekey": "brown", "i-bride": "pink", "i-ring": "brown", "i-bouquet": "dark", "i-wcake": "light", "i-couple": "yellow", "i-invite": "pink", "i-shop": "light", "i-bags": "pink", "i-parcel": "brown", "i-laptop": "blue", "i-coffee": "light", "i-camera": "dark", "i-ringlight": "yellow", "i-design": "red", "i-gradcap": "dark", "i-books": "red", "i-stetho": "dark", "i-blueprint": "blue", "i-plane": "light", "i-suitcase": "brown", "i-paris": "pink", "i-istanbul": "blue", "i-tower-city": "pink", "i-beach": "blue", "i-mountain": "blue", "i-coins": "blue", "i-goldset": "brown", "i-dumbbell": "pink", "i-yoga": "yellow", "i-sneaker": "light", "i-padel": "blue", "i-bowl": "light", "i-tea": "red", "i-journal": "light", "i-lantern": "yellow", "i-sleep": "purple", "i-polaroids": "pink", "i-letter": "pink", "i-flowers": "blue", "i-cat": "brown", "i-telescope": "blue", "i-saturn": "yellow", "i-football": "light", "i-medal": "yellow", "i-tent": "blue", "i-scales": "red", "i-sprout": "brown", "i-lightstick": "purple", "i-scarves": "blue", "i-quill": "light", "i-phone": "pink", "i-phones": "purple", "i-notebook-pc": "light", "i-tablet-pen": "light", "i-smartwatch": "red", "i-earbuds": "purple", "i-overear": "pink", "i-gamepad": "light", "i-desk-setup": "pink", "i-speaker": "red", "i-ereader": "light", "i-groom": "yellow", "i-traveller": "blue", "i-lifter": "light", "i-player": "red", "i-graduate": "dark", "i-founder": "pink", "i-mates": "blue", "i-barista": "light", "i-motorbike": "dark", "i-campus": "light", "i-student-id": "light", "i-lecture": "green", "i-grade": "light", "i-capstoss": "yellow", "i-thesis": "red", "i-eng-civil": "light", "i-eng-mech": "red", "i-eng-elec": "yellow", "i-eng-petrol": "yellow", "i-eng-arch": "yellow", "i-eng-comp": "dark", "i-eng-laser": "dark", "i-eng-bio": "blue", "i-eng-chem": "light", "i-eng-aero": "blue", "i-eng-comm": "light", "i-eng-robot": "dark", "i-eng-survey": "yellow", "i-med-heart": "red", "i-med-tooth": "light", "i-med-pharma": "light", "i-med-lab": "brown", "i-med-micro": "blue", "i-med-scrubs": "blue", "i-med-dna": "pink", "i-med-brain": "pink", "i-med-syringe": "pink", "i-med-xray": "dark", "i-med-vet": "red", "i-fac-business": "red", "i-fac-lang": "blue", "i-fac-teach": "green", "i-malwiya": "brown", "i-ishtar": "blue", "i-ctesiphon": "brown", "i-ziggurat": "brown", "i-citadel": "brown", "i-pyramids": "brown", "i-petra": "red", "i-hegra": "brown", "i-domerock": "blue", "i-baalbek": "brown", "i-arcdt": "light", "i-bigben": "blue", "i-towerbridge": "blue", "i-colosseum": "brown", "i-pisa": "light", "i-parthenon": "brown", "i-taj": "light", "i-liberty": "yellow", "i-fuji": "blue", "i-greatwall": "light", "i-windmill": "blue", "i-brandenburg": "light", "i-stbasil": "red", "i-goldengate": "blue", "i-santorini": "blue", "i-galata": "pink", "i-castle": "blue", "i-chichen": "brown", "f-iq": "red", "m-iq": "red", "f-sa": "green", "m-sa": "blue", "f-ae": "green", "m-ae": "yellow", "f-kw": "red", "m-kw": "red", "f-qa": "pink", "m-qa": "green", "f-bh": "red", "m-bh": "blue", "f-om": "red", "m-om": "red", "f-ye": "red", "m-ye": "blue", "f-jo": "red", "m-jo": "yellow", "f-ps": "green", "f-lb": "red", "m-lb": "red", "f-sy": "green", "f-eg": "red", "m-eg": "green", "f-sd": "red", "m-sd": "blue", "f-ly": "dark", "m-ly": "red", "f-tn": "red", "m-tn": "blue", "f-dz": "green", "m-dz": "yellow", "f-ma": "red", "f-mr": "green", "m-mr": "red", "f-so": "blue", "f-dj": "green", "m-dj": "green", "f-km": "green", "f-tr": "red", "m-tr": "blue", "f-ir": "green", "m-ir": "red", "f-fr": "red", "m-fr": "blue", "f-it": "green", "m-it": "yellow", "f-es": "red", "m-es": "red", "f-gb": "red", "m-gb": "green", "f-de": "red", "m-de": "blue", "f-ch": "red", "m-ch": "red", "f-at": "red", "m-at": "blue", "f-nl": "red", "m-nl": "yellow", "f-be": "yellow", "m-be": "red", "f-gr": "blue", "m-gr": "green", "f-pt": "red", "m-pt": "blue", "f-se": "blue", "m-se": "red", "f-no": "red", "m-no": "blue", "f-dk": "red", "m-dk": "yellow", "f-fi": "blue", "m-fi": "red", "f-ie": "green", "m-ie": "green", "f-pl": "red", "m-pl": "blue", "f-cz": "red", "m-cz": "red", "f-hu": "red", "m-hu": "blue", "f-hr": "blue", "m-hr": "yellow", "f-ro": "yellow", "m-ro": "red", "f-ru": "blue", "f-ua": "blue", "f-ge": "red", "f-az": "blue", "f-am": "blue", "f-us": "red", "m-us": "green", "f-ca": "red", "m-ca": "blue", "f-mx": "green", "m-mx": "red", "f-br": "green", "m-br": "blue", "f-ar": "blue", "f-co": "yellow", "m-co": "yellow", "f-jp": "light", "f-kr": "light", "m-kr": "red", "f-cn": "red", "f-in": "green", "f-pk": "dark", "f-th": "red", "m-th": "green", "f-my": "red", "m-my": "blue", "f-id": "red", "m-id": "red", "f-sg": "red", "f-vn": "red", "m-vn": "blue", "f-ph": "blue", "m-ph": "yellow", "f-mv": "red", "f-lk": "yellow", "m-lk": "red", "f-au": "blue", "m-au": "green", "f-nz": "blue", "m-nz": "blue", "f-za": "green", "m-za": "red", "f-ke": "green", "m-ke": "blue", "f-tz": "green", "m-tz": "yellow", "f-et": "green", "m-et": "red", "f-ng": "green", "m-ng": "green", "f-is": "blue", "m-is": "blue", "f-cu": "blue", "m-cu": "red", "f-cy": "light", "f-al": "red", "m-al": "blue", "f-ba": "blue", "m-ba": "yellow", "f-kz": "blue", "m-kz": "red", "f-uz": "green", "m-uz": "green", "c-concert": "dark", "c-concert-en": "light", "c-playlist": "light", "c-birthday": "light", "c-party-inv": "dark", "c-car-saving": "light", "c-car-day": "light", "c-car-cover": "brown", "c-home-list": "light", "c-home-pin": "light", "c-home-cover": "light", "c-wedding": "light", "c-wedding-day": "light", "c-wedding-list": "light", "c-shop-cover": "light", "c-order": "light", "c-opening": "light", "c-biz-list": "light", "c-beauty": "light", "c-beauty-cover": "pink", "c-fashion": "brown", "c-grad": "light", "c-grad-inv": "light", "c-study-list": "light", "c-exam": "light", "c-paris": "light", "c-istanbul": "light", "c-dubai": "dark", "c-travel-post": "brown", "c-travel-pin": "light", "c-saving": "light", "c-money-list": "light", "c-gym": "light", "c-friends": "dark", "c-friends-day": "light", "c-love": "pink", "c-calm": "light", "c-habits": "light", "r-key": "brown", "r-rings": "brown", "r-istikan": "red", "r-coffee": "light", "r-books": "brown", "r-y27-foil": "brown", "r-y27-blocks": "brown", "r-heart-balloon": "red", "r-star": "yellow", "r-pearls": "light", "r-gift": "light", "r-suitcase": "red", "r-coins": "brown", "r-piggy": "pink", "r-candle": "light", "r-succulent": "brown", "r-tulips": "pink", "r-rose": "red", "r-gradcap": "light", "r-diploma": "brown", "r-camera": "dark", "r-dumbbell": "dark", "r-headphones": "brown", "r-car": "red", "r-house": "red", "r-plane": "blue", "r-lantern": "brown", "r-misbaha": "brown", "r-dallah": "brown", "r-pushpins": "blue", "r-clips": "brown", "r-pencils": "red", "r-bulb": "dark", "r-dates": "brown", "r-apple": "brown", "r-football": "light", "r-alarm": "light", "r-perfume": "red", "r-sunglasses": "dark", "r-satin-bow": "pink", "r-moon-cloud": "light", "gradcap": "dark", "diploma": "light", "books": "light", "notebook": "blue", "pencilcup": "red", "flask": "green", "microscope": "blue", "laptop": "blue", "lamp": "green", "backpack": "red", "globe": "blue", "compassset": "yellow", "stethoscope": "dark", "hardhat": "yellow", "labcoat": "light", "briefcase": "brown", "growth": "light", "trophy": "yellow", "medal": "yellow", "coffee": "light", "bulb": "yellow", "piggy": "pink", "coins": "brown", "wallet": "brown", "jar": "yellow", "shoppingbag": "pink", "house": "red", "key": "brown", "sofa": "green", "plantpot": "green", "bed": "purple", "window": "pink", "kitchen": "red", "car": "red", "steering": "dark", "license": "blue", "bicycle": "red", "plane": "blue", "suitcase": "yellow", "passport": "green", "camera": "light", "mappin": "light", "boarding": "light", "balloon": "red", "beach": "red", "tent": "brown", "malwiya": "brown", "ishtar": "blue", "shanasheel": "brown", "mudhif": "brown", "palm": "green", "istikan": "brown", "dallah": "brown", "mashhoof": "brown", "samoon": "brown", "oud": "brown", "fanous": "brown", "shoe": "blue", "dumbbell": "red", "water": "blue", "salad": "red", "apple": "red", "sleep": "yellow", "lotus": "pink", "heartbeat": "red", "family": "brown", "rings": "light", "gift": "pink", "letter": "pink", "picnic": "brown", "hands": "brown", "palette": "brown", "headphones": "purple", "gamepad": "light", "mic": "light", "clapper": "dark", "football": "light", "yarn": "purple", "chess": "dark", "gardening": "green", "kaaba": "dark", "mosque": "blue", "prayerrug": "red", "misbaha": "blue", "mushaf": "brown", "crescent": "brown", "sun": "yellow", "wave": "blue", "mountain": "blue", "sunflower": "yellow", "rainbow": "red", "tree": "green", "sc-tigris": "red", "sc-marsh": "blue", "sc-kurdistan": "blue", "sc-beach": "blue", "sc-airplane": "light", "sc-city": "blue", "sc-desk": "pink", "sc-road": "brown", "sc-room": "light", "sc-stars": "blue", "sc-garden": "blue", "sc-cap": "yellow", "hb-water": "blue", "hb-read": "purple", "hb-sleep": "blue", "hb-walk": "green", "hb-phone": "red", "hb-save": "brown", "hb-pray": "blue", "hb-family": "pink", "hb-gym": "light", "hb-food": "green", "hb-language": "blue", "hb-journal": "brown", "hb-wake": "yellow", "hb-study": "red", "hb-clean": "green", "hb-kind": "red", "y27-magazine": "yellow", "y27-balloon": "pink", "y27-gold": "dark", "y27-stamp": "red", "y27-varsity": "blue", "cal-jan": "light", "tracker30": "light", "month-strip": "blue", "num-1": "red", "num-2": "blue", "num-3": "yellow", "bow-satin": "pink", "bow-gingham": "pink", "bow-velvet": "dark", "banner": "red", "rosette": "blue", "daisy": "light", "rose": "red", "tulips": "brown", "lavender": "purple", "poppy": "red", "jasmine": "green", "eucalyptus": "green", "fern": "green", "star-gold": "brown", "stars-garland": "pink", "sparkles": "yellow", "heart-stitched": "red", "heart-doily": "pink", "hearts-trio": "pink", "butterfly-blue": "blue", "butterfly-monarch": "yellow", "dove": "light", "paperclip": "blue", "binderclip": "dark", "clothespin": "brown", "pushpin": "red", "pearl-pin": "light", "pearls": "light", "button-trio": "blue", "waxseal": "red", "crown": "yellow", "washi-corner": "dark", "lace": "light", "arrow-loop": "dark", "arrow-brush": "red", "arrow-dashed": "blue", "check": "green", "scribble-circle": "red", "underline": "yellow", "highlight": "yellow", "burst": "red", "squiggle": "red", "cloud": "light", "bubble": "light", "bolt": "brown", "smile": "yellow", "tape-gingham": "pink", "tape-dots": "green", "tape-stripes": "yellow", "tape-floral": "pink", "tape-gold": "brown", "tape-kilim": "red", "tape-kraft": "brown", "tape-ruler": "light", "torn-ruled": "light", "torn-news": "light", "torn-kraft": "brown", "torn-graph": "light", "torn-pink": "pink", "sticky": "yellow", "tag-kraft": "brown", "ticket": "red", "ticket-blank": "pink", "stamp-palm": "red", "stamp-moon": "blue", "postmark": "dark", "polaroid": "blue", "filmstrip": "blue", "envelope": "brown", "index-card": "light", "label-vintage": "light", "scallop-label": "light", "book-page": "brown" };
 
   // src/library/bounds.js
-  var bounds_default = { "gradcap": [9, 47.5, 182, 128.33], "diploma": [11.5, 44.83, 176.83, 114.17], "books": [25.5, 36.83, 152.67, 141], "notebook": [21.5, 16.33, 150.33, 170.5], "pencilcup": [48.5, 3.5, 141.67, 186.33], "flask": [35.33, 17.5, 131, 170], "microscope": [35.5, 8.5, 129.5, 177.33], "laptop": [13.17, 43.5, 173.67, 120.33], "lamp": [18, 22.67, 161, 167.17], "backpack": [29.5, 16.5, 141.5, 167.33], "globe": [33.5, 27.5, 152, 162.33], "compassset": [22.33, 7.5, 170.67, 177], "stethoscope": [41, 17.5, 129, 153.83], "hardhat": [13, 37.5, 174.5, 118.33], "labcoat": [15.5, 23.5, 169.5, 162.33], "briefcase": [19.5, 31.5, 162.67, 142.33], "growth": [19.5, 23.5, 161.5, 154.33], "trophy": [29.17, 25.5, 141.67, 158.33], "medal": [47.83, 13.5, 104.83, 169.83], "coffee": [19.5, 5.5, 159.17, 180.33], "bulb": [5, -11, 190, 190.17], "piggy": [14.83, 12.5, 169.17, 163.33], "coins": [19.5, 20.67, 168.67, 168.17], "wallet": [21.5, 26.33, 158.67, 151.5], "jar": [31.5, 29.5, 137.5, 154.33], "shoppingbag": [21.5, 46, 155.5, 139.83], "house": [10.67, 19.33, 178.67, 169.83], "key": [20, 41, 162.5, 146.17], "sofa": [13.5, 59.5, 173.5, 118.33], "plantpot": [35.17, 31.5, 129.67, 154.33], "bed": [23.5, 46, 154.67, 135.83], "window": [18.5, 17.5, 163, 162.33], "kitchen": [11.5, 9.5, 177.5, 168.33], "car": [7.5, 47.5, 187.5, 115.17], "steering": [13.5, 13.5, 173.5, 174.33], "license": [6, 8.67, 188.83, 125.83], "bicycle": [9, 36.5, 182, 118.5], "plane": [-3.67, 49.33, 194.67, 133.67], "suitcase": [29.5, 14, 141.5, 172.83], "passport": [33.33, 8.17, 140.5, 184.17], "camera": [15.5, 27.5, 170.67, 136.33], "mappin": [13.5, 13.5, 173.5, 178.17], "boarding": [3.33, -1, 214, 112.83], "balloon": [31.83, 11.5, 136.83, 176.33], "beach": [13.5, 17.67, 173.67, 174.17], "tent": [11.17, 12, 177.83, 167], "malwiya": [21.5, 9.5, 157.5, 178], "ishtar": [17.5, 39.5, 165.5, 146], "shanasheel": [19.5, 13.5, 161.5, 174], "mudhif": [7.5, 19, 185.5, 166.83], "palm": [20.17, -1.83, 159.83, 189.67], "istikan": [25.5, 5.5, 155.67, 181.33], "dallah": [19, 4.5, 157.83, 179.33], "mashhoof": [3.5, 27.5, 213.5, 124.33], "samoon": [11, 63.5, 175.33, 104.33], "oud": [28.17, 13, 140.83, 172.5], "fanous": [50, 7, 100, 174.83], "shoe": [9.5, 39.5, 185.67, 104.33], "dumbbell": [6.83, 30.67, 187.5, 139.33], "water": [32.83, 11.5, 130.5, 176], "salad": [16.67, 29.83, 167, 144], "apple": [29.5, 19, 141.5, 163], "sleep": [31.17, 20.17, 147, 154.17], "lotus": [15.33, 31.33, 169.33, 142], "heartbeat": [24, 36.17, 152, 135.33], "family": [27.5, 25.5, 155.5, 159.5], "rings": [23, 11.5, 161.5, 165.5], "gift": [23.5, 26.67, 153.5, 158.83], "letter": [16, 12.5, 174.67, 157.33], "picnic": [19.5, 28.5, 161.5, 149.33], "hands": [3.5, 24.5, 193.5, 120.67], "palette": [13.5, 25.5, 176, 156.33], "headphones": [17.5, 38, 165.5, 135.83], "gamepad": [13, 57.17, 174.5, 112.83], "mic": [51, 20.17, 107.67, 167], "clapper": [16.33, 14.17, 163.83, 165.67], "football": [17.5, 17.5, 165.5, 166.33], "yarn": [37.33, 12.17, 142.5, 181.83], "chess": [41.5, 13, 117.5, 172.83], "gardening": [2.33, 25.67, 158.67, 146.17], "kaaba": [11.5, 29.33, 177.5, 158.5], "mosque": [21.5, 14.17, 154.5, 171.33], "prayerrug": [39.5, 6.67, 121.5, 224.67], "misbaha": [29.5, 13.5, 141.5, 180.33], "mushaf": [23.5, 33.33, 153.5, 152.5], "crescent": [33.5, 3, 137.67, 172.17], "sun": [7.83, 7.67, 184.33, 184.67], "wave": [9.5, 22.5, 182.67, 161.33], "mountain": [2.5, 27, 193.5, 148.67], "sunflower": [16.17, -1.83, 167.67, 220.33], "rainbow": [-2.5, 43.5, 210.5, 109.33], "tree": [27.5, 13.5, 145.5, 174], "bow-satin": [15.17, 37.83, 170.33, 151.83], "bow-gingham": [15.17, 37.83, 170.33, 151.83], "bow-velvet": [15.17, 37.83, 170.33, 151.83], "banner": [3.17, 15.5, 253.67, 68.33], "rosette": [28.67, 10.17, 143.17, 185.5], "daisy": [5.83, 6, 188.17, 188], "rose": [39.5, 12.5, 121.5, 187], "tulips": [14.5, 11, 171, 186.83], "lavender": [-3, 9.5, 120.33, 188.17], "poppy": [19, 13, 122.5, 189], "jasmine": [12, 19.5, 196, 121.17], "eucalyptus": [18.33, 1.5, 79.33, 210.33], "fern": [6.67, 14.17, 86.67, 193.67], "star-gold": [7.67, 9, 184.67, 176.33], "stars-garland": [2.67, 12.67, 254.67, 89.83], "sparkles": [4, 6, 192.33, 173], "heart-stitched": [20.5, 40.5, 159.5, 138.33], "heart-doily": [9.83, 24.5, 180.83, 169.5], "hearts-trio": [14, 34.67, 171, 149], "butterfly-blue": [8.83, 25.83, 182.33, 144], "butterfly-monarch": [8.83, 25.83, 182.33, 144], "dove": [8.5, 7.17, 217.67, 137], "paperclip": [17.5, 11.5, 63, 176], "binderclip": [3.5, 9, 133.5, 139.83], "clothespin": [3.5, 7.5, 57.5, 172.33], "pushpin": [27.33, 15.67, 62.5, 103.33], "pearl-pin": [11.5, 9.5, 78.5, 142.5], "pearls": [4.5, 10.5, 253.17, 64.17], "button-trio": [11.5, 19.5, 171.5, 166.33], "waxseal": [11.5, 10.33, 179.33, 180.67], "crown": [2.5, 4.5, 195.5, 129.33], "washi-corner": [9.5, 9.5, 181.5, 182.33], "lace": [5.5, 9.5, 250.5, 45.33], "arrow-loop": [8.5, 31, 191, 68.5], "arrow-brush": [7.5, 13, 199.33, 84.5], "arrow-dashed": [4.5, 6.5, 194.5, 110.33], "check": [9.5, 5.17, 138, 131.33], "scribble-circle": [11, 10.33, 207.5, 108.83], "underline": [4, 3, 232, 31], "highlight": [2, 8, 250, 46], "burst": [3.5, 19.67, 193, 89.33], "squiggle": [7, 6.5, 204, 55], "cloud": [15.17, 20.5, 151.67, 85.67], "bubble": [9.5, 9.5, 181.5, 131.83], "bolt": [13.17, 5.5, 103.67, 185.67], "smile": [7.33, 7.17, 145.67, 146.67], "tape-gingham": [2.67, 6, 255, 44], "tape-dots": [2.17, 6, 255.17, 44], "tape-stripes": [3.17, 6, 254.83, 44], "tape-floral": [3, 6, 253.83, 44], "tape-gold": [3.33, 6, 254.17, 44], "tape-kilim": [3.33, 6, 254.67, 44], "tape-kraft": [2.17, 6, 254, 44], "tape-ruler": [3.5, 5, 253.83, 45], "torn-ruled": [9.5, 9.5, 225.83, 157.17], "torn-news": [5, 4.5, 230.33, 152], "torn-kraft": [2.17, 3.33, 236.33, 144], "torn-graph": [9.5, 9.5, 201.5, 167.83], "torn-pink": [1.5, 3.5, 236.67, 138.17], "sticky": [11.5, 11.5, 177.5, 178.33], "tag-kraft": [0.5, 8.5, 196.5, 111.33], "ticket": [9.5, 11.5, 221.5, 98.33], "ticket-blank": [9.5, 11.5, 221.5, 98.33], "stamp-palm": [7.5, 7.5, 145.5, 182.33], "stamp-moon": [7.5, 7.5, 181.5, 146.33], "postmark": [10, 9.83, 231.83, 128.33], "polaroid": [9.5, 9.5, 161.5, 194.33], "filmstrip": [7.5, 7.5, 265.5, 94.33], "envelope": [8.67, 19.5, 203.5, 130], "index-card": [6.83, 7.5, 226.5, 138.33], "label-vintage": [9.5, 9.5, 221.5, 102.33], "scallop-label": [7.67, 7.67, 185.33, 186], "book-page": [9.5, 9.5, 157.33, 202.33], "sc-tigris": [0, 0, 240, 180], "sc-marsh": [0, 0, 240, 180], "sc-kurdistan": [0, 0, 240, 180], "sc-beach": [0, 0, 240, 180], "sc-airplane": [0, 0, 240, 180], "sc-city": [0, 0, 240, 180], "sc-desk": [0, 0, 240, 180], "sc-road": [0, 0, 240, 180], "sc-room": [0, 0, 240, 180], "sc-stars": [0, 0, 240, 180], "sc-garden": [0, 0, 240, 180], "sc-cap": [0, 0, 240, 180], "hb-water": [9, 9, 182.5, 183.17], "hb-read": [9, 9, 182.5, 183.17], "hb-sleep": [9, 9, 182.5, 183.17], "hb-walk": [9, 9, 182.5, 183.17], "hb-phone": [9, 9, 182.5, 183.17], "hb-save": [9, 9, 182.5, 183.17], "hb-pray": [9, 9, 182.5, 183.17], "hb-family": [9, 9, 182.5, 183.17], "hb-gym": [9, 9, 182.5, 183.17], "hb-food": [9, 9, 182.5, 183.17], "hb-language": [9, 9, 182.5, 183.17], "hb-journal": [9, 9, 182.5, 183.17], "hb-wake": [9, 9, 182.5, 183.17], "hb-study": [9, 9, 182.5, 183.17], "hb-clean": [9, 9, 182.5, 183.17], "hb-kind": [9, 9, 182.5, 183.17], "y27-magazine": [3.17, 10.5, 258, 103.17], "y27-balloon": [9.67, 20, 246, 127], "y27-gold": [7.5, 7.5, 245.5, 106.33], "y27-stamp": [4.67, -1.83, 210.67, 113.67], "y27-varsity": [19.5, 12, 221.5, 110.83], "cal-jan": [7.5, 2, 186.67, 193.83], "tracker30": [7.5, 7.5, 226.67, 186.33], "month-strip": [5.5, 7.5, 309.5, 62.33], "num-1": [8.17, 6.83, 124.17, 127.67], "num-2": [7.83, 6.83, 125, 126.17], "num-3": [8.17, 6.83, 124.17, 127.67], "i-singer": [18, 18, 162, 199.5], "i-mic": [25.83, 16.33, 145.17, 189], "i-guitar": [29, 7.5, 128.33, 183.33], "i-vinyl": [18, 38.67, 168, 137.33], "i-disco": [17.17, -1.33, 168.67, 180.17], "i-toast": [20.17, 6.67, 161.67, 174], "i-cake": [18.67, 36.5, 162.67, 174.83], "i-balloons": [31.67, 0.67, 140, 214.33], "i-gift": [22, 27.5, 153.33, 172.5], "i-friends": [13, 18, 174, 183], "i-gown": [24, 16.67, 149.33, 198.33], "i-dress-day": [44, 14.67, 109.33, 188.33], "i-abaya": [22, 18.67, 153.33, 197.33], "i-hijab": [22, 26, 160, 164], "i-heels": [18, 44.67, 155.5, 117.33], "i-handbag": [18, 33.5, 161.33, 153.5], "i-shades": [10, 30, 176, 70], "i-lipstick": [20, 10.67, 159, 197.33], "i-palette": [16.33, 17.67, 175.5, 170.17], "i-perfume": [32, 15, 151, 185], "i-serum": [42, 18.67, 146.67, 177.83], "i-nails": [40, 28.17, 125.33, 163.33], "i-mirror": [40, 12.67, 117.33, 201.33], "i-hair": [40.5, 14, 118.83, 198.5], "i-suv": [-1, 16.83, 264, 144.17], "i-sedan": [-1, 34.67, 268, 106.33], "i-convertible": [-1, 32.5, 268, 102.5], "i-carkey": [26.67, 12, 141.67, 171.67], "i-steering": [-4, 28.83, 245.5, 211.17], "i-villa": [-1.17, 20.67, 268.5, 163.83], "i-apartment": [18.83, 16.5, 164.33, 189.5], "i-armchair": [29.83, 34.67, 177.5, 162.83], "i-lamp": [7, 22.83, 170.33, 183], "i-pot": [18.67, 24.67, 178.67, 165.33], "i-window": [22, 14.5, 153.33, 157.5], "i-housekey": [38.33, 26, 144.33, 165.83], "i-bride": [10, 21.5, 174.83, 197], "i-ring": [38, -1.33, 121.33, 199.33], "i-bouquet": [-10.67, 13.83, 222.67, 197.67], "i-wcake": [16.5, 9, 167, 198.5], "i-couple": [9, 20, 182, 189], "i-invite": [16, 28.67, 165.33, 161.33], "i-shop": [6.83, 16.67, 208.33, 181.33], "i-bags": [20, 33.5, 159.33, 170.5], "i-parcel": [20, 8.67, 157.33, 197.33], "i-laptop": [0, 34.67, 233.33, 133.33], "i-coffee": [16, 20.67, 153.33, 169.33], "i-camera": [12, 8.33, 173.33, 163.67], "i-ringlight": [10.67, 12.67, 178.67, 195], "i-design": [-12, 22.67, 224, 190.17], "i-gradcap": [8, 20.17, 181.33, 154.83], "i-books": [16, 22.83, 159.33, 169.17], "i-stetho": [18.83, 8, 151.5, 165.33], "i-blueprint": [14, 10.67, 171.33, 177], "i-plane": [7, 20, 185, 146], "i-suitcase": [24, 19.5, 149.33, 158.5], "i-paris": [22, 4.5, 149.33, 200.83], "i-istanbul": [-4, 15, 215.17, 183], "i-tower-city": [7, -0.83, 186, 202.83], "i-beach": [-4, 0, 215.17, 208], "i-mountain": [2.83, 48.67, 198.33, 128.33], "i-coins": [40, -0.33, 117.33, 196.33], "i-goldset": [14, 12.5, 169, 183], "i-dumbbell": [17.33, 14.67, 184.17, 140.83], "i-yoga": [6, 18, 185.33, 174], "i-sneaker": [-12, 46.67, 193.33, 105.33], "i-padel": [13, 14.33, 154.83, 181], "i-bowl": [20, 33.67, 165.33, 132.33], "i-tea": [20, 2.67, 166, 180.83], "i-journal": [18, 27.83, 188, 159.33], "i-lantern": [8.67, 0.5, 182.5, 177.5], "i-sleep": [10, 12.67, 181.33, 170.5], "i-polaroids": [8.67, 27, 180.33, 165.67], "i-letter": [18, 13.5, 161.33, 168.5], "i-flowers": [36.67, 11.33, 124.67, 188.67], "i-cat": [22.83, 40.67, 164.67, 140.83], "i-telescope": [17.17, 18.17, 167.67, 187.83], "i-saturn": [7.5, 18.33, 189.5, 175.5], "i-football": [4.83, 24.5, 171.17, 168.67], "i-medal": [48, 4.67, 101.33, 185.33], "i-tent": [0, 18.17, 197.33, 175.83], "i-scales": [4, 13.67, 191.33, 192.33], "i-sprout": [8, 21, 183.33, 169], "i-lightstick": [12.83, 12.5, 174.33, 189.5], "i-scarves": [6, 34.67, 181.33, 160.33], "i-quill": [12.5, 16.33, 188.5, 186.5], "i-phone": [13.17, 11.67, 176.67, 219.83], "i-phones": [8.5, 21.17, 191.17, 169.67], "i-notebook-pc": [7.17, 30.67, 223, 145.33], "i-tablet-pen": [10, 18.67, 204.5, 176.67], "i-smartwatch": [42, 6.67, 122, 199.33], "i-earbuds": [16.17, 16, 170.83, 178], "i-overear": [7.5, 15.5, 184.17, 164.83], "i-gamepad": [3.83, 41.17, 205.67, 112.67], "i-desk-setup": [8, 20.67, 233.33, 177.33], "i-speaker": [24, 28, 184.83, 152], "i-ereader": [16.17, 12.5, 179.5, 187.5] };
+  var bounds_default = { "gradcap": [9, 47.5, 182, 128.33], "diploma": [11.5, 44.83, 176.83, 114.17], "books": [25.5, 36.83, 152.67, 141], "notebook": [21.5, 16.33, 150.33, 170.5], "pencilcup": [48.5, 3.5, 141.67, 186.33], "flask": [35.33, 17.5, 131, 170], "microscope": [35.5, 8.5, 129.5, 177.33], "laptop": [13.17, 43.5, 173.67, 120.33], "lamp": [18, 22.67, 161, 167.17], "backpack": [29.5, 16.5, 141.5, 167.33], "globe": [33.5, 27.5, 152, 162.33], "compassset": [22.33, 7.5, 170.67, 177], "stethoscope": [41, 17.5, 129, 153.83], "hardhat": [13, 37.5, 174.5, 118.33], "labcoat": [15.5, 23.5, 169.5, 162.33], "briefcase": [19.5, 31.5, 162.67, 142.33], "growth": [19.5, 23.5, 161.5, 154.33], "trophy": [29.17, 25.5, 141.67, 158.33], "medal": [47.83, 13.5, 104.83, 169.83], "coffee": [19.5, 5.5, 159.17, 180.33], "bulb": [5, -11, 190, 190.17], "piggy": [14.83, 12.5, 169.17, 163.33], "coins": [19.5, 20.67, 168.67, 168.17], "wallet": [21.5, 26.33, 158.67, 151.5], "jar": [31.5, 29.5, 137.5, 154.33], "shoppingbag": [21.5, 46, 155.5, 139.83], "house": [10.67, 19.33, 178.67, 169.83], "key": [20, 41, 162.5, 146.17], "sofa": [13.5, 59.5, 173.5, 118.33], "plantpot": [35.17, 31.5, 129.67, 154.33], "bed": [23.5, 46, 154.67, 135.83], "window": [18.5, 17.5, 163, 162.33], "kitchen": [11.5, 9.5, 177.5, 168.33], "car": [7.5, 47.5, 187.5, 115.17], "steering": [13.5, 13.5, 173.5, 174.33], "license": [6, 8.67, 188.83, 125.83], "bicycle": [9, 36.5, 182, 118.5], "plane": [-3.67, 49.33, 194.67, 133.67], "suitcase": [29.5, 14, 141.5, 172.83], "passport": [33.33, 8.17, 140.5, 184.17], "camera": [15.5, 27.5, 170.67, 136.33], "mappin": [13.5, 13.5, 173.5, 178.17], "boarding": [3.33, -1, 214, 112.83], "balloon": [31.83, 11.5, 136.83, 176.33], "beach": [13.5, 17.67, 173.67, 174.17], "tent": [11.17, 12, 177.83, 167], "malwiya": [21.5, 9.5, 157.5, 178], "ishtar": [17.5, 39.5, 165.5, 146], "shanasheel": [19.5, 13.5, 161.5, 174], "mudhif": [7.5, 19, 185.5, 166.83], "palm": [20.17, -1.83, 159.83, 189.67], "istikan": [25.5, 5.5, 155.67, 181.33], "dallah": [19, 4.5, 157.83, 179.33], "mashhoof": [3.5, 27.5, 213.5, 124.33], "samoon": [11, 63.5, 175.33, 104.33], "oud": [28.17, 13, 140.83, 172.5], "fanous": [50, 7, 100, 174.83], "shoe": [9.5, 39.5, 185.67, 104.33], "dumbbell": [6.83, 30.67, 187.5, 139.33], "water": [32.83, 11.5, 130.5, 176], "salad": [16.67, 29.83, 167, 144], "apple": [29.5, 19, 141.5, 163], "sleep": [31.17, 20.17, 147, 154.17], "lotus": [15.33, 31.33, 169.33, 142], "heartbeat": [24, 36.17, 152, 135.33], "family": [27.5, 25.5, 155.5, 159.5], "rings": [23, 11.5, 161.5, 165.5], "gift": [23.5, 26.67, 153.5, 158.83], "letter": [16, 12.5, 174.67, 157.33], "picnic": [19.5, 28.5, 161.5, 149.33], "hands": [3.5, 24.5, 193.5, 120.67], "palette": [13.5, 25.5, 176, 156.33], "headphones": [17.5, 38, 165.5, 135.83], "gamepad": [13, 57.17, 174.5, 112.83], "mic": [51, 20.17, 107.67, 167], "clapper": [16.33, 14.17, 163.83, 165.67], "football": [17.5, 17.5, 165.5, 166.33], "yarn": [37.33, 12.17, 142.5, 181.83], "chess": [41.5, 13, 117.5, 172.83], "gardening": [2.33, 25.67, 158.67, 146.17], "kaaba": [11.5, 29.33, 177.5, 158.5], "mosque": [21.5, 14.17, 154.5, 171.33], "prayerrug": [39.5, 6.67, 121.5, 224.67], "misbaha": [29.5, 13.5, 141.5, 180.33], "mushaf": [23.5, 33.33, 153.5, 152.5], "crescent": [33.5, 3, 137.67, 172.17], "sun": [7.83, 7.67, 184.33, 184.67], "wave": [9.5, 22.5, 182.67, 161.33], "mountain": [2.5, 27, 193.5, 148.67], "sunflower": [16.17, -1.83, 167.67, 220.33], "rainbow": [-2.5, 43.5, 210.5, 109.33], "tree": [27.5, 13.5, 145.5, 174], "bow-satin": [15.17, 37.83, 170.33, 151.83], "bow-gingham": [15.17, 37.83, 170.33, 151.83], "bow-velvet": [15.17, 37.83, 170.33, 151.83], "banner": [3.17, 15.5, 253.67, 68.33], "rosette": [28.67, 10.17, 143.17, 185.5], "daisy": [5.83, 6, 188.17, 188], "rose": [39.5, 12.5, 121.5, 187], "tulips": [14.5, 11, 171, 186.83], "lavender": [-3, 9.5, 120.33, 188.17], "poppy": [19, 13, 122.5, 189], "jasmine": [12, 19.5, 196, 121.17], "eucalyptus": [18.33, 1.5, 79.33, 210.33], "fern": [6.67, 14.17, 86.67, 193.67], "star-gold": [7.67, 9, 184.67, 176.33], "stars-garland": [2.67, 12.67, 254.67, 89.83], "sparkles": [4, 6, 192.33, 173], "heart-stitched": [20.5, 40.5, 159.5, 138.33], "heart-doily": [9.83, 24.5, 180.83, 169.5], "hearts-trio": [14, 34.67, 171, 149], "butterfly-blue": [8.83, 25.83, 182.33, 144], "butterfly-monarch": [8.83, 25.83, 182.33, 144], "dove": [8.5, 7.17, 217.67, 137], "paperclip": [17.5, 11.5, 63, 176], "binderclip": [3.5, 9, 133.5, 139.83], "clothespin": [3.5, 7.5, 57.5, 172.33], "pushpin": [27.33, 15.67, 62.5, 103.33], "pearl-pin": [11.5, 9.5, 78.5, 142.5], "pearls": [4.5, 10.5, 253.17, 64.17], "button-trio": [11.5, 19.5, 171.5, 166.33], "waxseal": [11.5, 10.33, 179.33, 180.67], "crown": [2.5, 4.5, 195.5, 129.33], "washi-corner": [9.5, 9.5, 181.5, 182.33], "lace": [5.5, 9.5, 250.5, 45.33], "arrow-loop": [8.5, 31, 191, 68.5], "arrow-brush": [7.5, 13, 199.33, 84.5], "arrow-dashed": [4.5, 6.5, 194.5, 110.33], "check": [9.5, 5.17, 138, 131.33], "scribble-circle": [11, 10.33, 207.5, 108.83], "underline": [4, 3, 232, 31], "highlight": [2, 8, 250, 46], "burst": [3.5, 19.67, 193, 89.33], "squiggle": [7, 6.5, 204, 55], "cloud": [15.17, 20.5, 151.67, 85.67], "bubble": [9.5, 9.5, 181.5, 131.83], "bolt": [13.17, 5.5, 103.67, 185.67], "smile": [7.33, 7.17, 145.67, 146.67], "tape-gingham": [2.67, 6, 255, 44], "tape-dots": [2.17, 6, 255.17, 44], "tape-stripes": [3.17, 6, 254.83, 44], "tape-floral": [3, 6, 253.83, 44], "tape-gold": [3.33, 6, 254.17, 44], "tape-kilim": [3.33, 6, 254.67, 44], "tape-kraft": [2.17, 6, 254, 44], "tape-ruler": [3.5, 5, 253.83, 45], "torn-ruled": [9.5, 9.5, 225.83, 157.17], "torn-news": [5, 4.5, 230.33, 152], "torn-kraft": [2.17, 3.33, 236.33, 144], "torn-graph": [9.5, 9.5, 201.5, 167.83], "torn-pink": [1.5, 3.5, 236.67, 138.17], "sticky": [11.5, 11.5, 177.5, 178.33], "tag-kraft": [0.5, 8.5, 196.5, 111.33], "ticket": [9.5, 11.5, 221.5, 98.33], "ticket-blank": [9.5, 11.5, 221.5, 98.33], "stamp-palm": [7.5, 7.5, 145.5, 182.33], "stamp-moon": [7.5, 7.5, 181.5, 146.33], "postmark": [10, 9.83, 231.83, 128.33], "polaroid": [9.5, 9.5, 161.5, 194.33], "filmstrip": [7.5, 7.5, 265.5, 94.33], "envelope": [8.67, 19.5, 203.5, 130], "index-card": [6.83, 7.5, 226.5, 138.33], "label-vintage": [9.5, 9.5, 221.5, 102.33], "scallop-label": [7.67, 7.67, 185.33, 186], "book-page": [9.5, 9.5, 157.33, 202.33], "sc-tigris": [0, 0, 240, 180], "sc-marsh": [0, 0, 240, 180], "sc-kurdistan": [0, 0, 240, 180], "sc-beach": [0, 0, 240, 180], "sc-airplane": [0, 0, 240, 180], "sc-city": [0, 0, 240, 180], "sc-desk": [0, 0, 240, 180], "sc-road": [0, 0, 240, 180], "sc-room": [0, 0, 240, 180], "sc-stars": [0, 0, 240, 180], "sc-garden": [0, 0, 240, 180], "sc-cap": [0, 0, 240, 180], "hb-water": [9, 9, 182.5, 183.17], "hb-read": [9, 9, 182.5, 183.17], "hb-sleep": [9, 9, 182.5, 183.17], "hb-walk": [9, 9, 182.5, 183.17], "hb-phone": [9, 9, 182.5, 183.17], "hb-save": [9, 9, 182.5, 183.17], "hb-pray": [9, 9, 182.5, 183.17], "hb-family": [9, 9, 182.5, 183.17], "hb-gym": [9, 9, 182.5, 183.17], "hb-food": [9, 9, 182.5, 183.17], "hb-language": [9, 9, 182.5, 183.17], "hb-journal": [9, 9, 182.5, 183.17], "hb-wake": [9, 9, 182.5, 183.17], "hb-study": [9, 9, 182.5, 183.17], "hb-clean": [9, 9, 182.5, 183.17], "hb-kind": [9, 9, 182.5, 183.17], "y27-magazine": [3.17, 10.5, 258, 103.17], "y27-balloon": [9.67, 20, 246, 127], "y27-gold": [7.5, 7.5, 245.5, 106.33], "y27-stamp": [4.67, -1.83, 210.67, 113.67], "y27-varsity": [19.5, 12, 221.5, 110.83], "cal-jan": [7.5, 2, 186.67, 193.83], "tracker30": [7.5, 7.5, 226.67, 186.33], "month-strip": [5.5, 7.5, 309.5, 62.33], "num-1": [8.17, 6.83, 124.17, 127.67], "num-2": [7.83, 6.83, 125, 126.17], "num-3": [8.17, 6.83, 124.17, 127.67], "i-singer": [18, 18, 162, 199.5], "i-mic": [25.83, 16.33, 145.17, 189], "i-guitar": [29, 7.5, 128.33, 183.33], "i-vinyl": [18, 38.67, 168, 137.33], "i-disco": [17.17, -1.33, 168.67, 180.17], "i-toast": [20.17, 6.67, 161.67, 174], "i-cake": [18.67, 36.5, 162.67, 174.83], "i-balloons": [31.67, 0.67, 140, 214.33], "i-gift": [22, 27.5, 153.33, 172.5], "i-friends": [13, 18, 174, 183], "i-gown": [24, 16.67, 149.33, 198.33], "i-dress-day": [44, 14.67, 109.33, 188.33], "i-abaya": [22, 18.67, 153.33, 197.33], "i-hijab": [22, 26, 160, 164], "i-heels": [18, 44.67, 155.5, 117.33], "i-handbag": [18, 33.5, 161.33, 153.5], "i-shades": [10, 30, 176, 70], "i-lipstick": [20, 10.67, 159, 197.33], "i-palette": [16.33, 17.67, 175.5, 170.17], "i-perfume": [32, 15, 151, 185], "i-serum": [42, 18.67, 146.67, 177.83], "i-nails": [40, 28.17, 125.33, 163.33], "i-mirror": [40, 12.67, 117.33, 201.33], "i-hair": [40.5, 14, 118.83, 198.5], "i-suv": [-1, 16.83, 264, 144.17], "i-sedan": [-1, 34.67, 268, 106.33], "i-convertible": [-1, 32.5, 268, 102.5], "i-carkey": [26.67, 12, 141.67, 171.67], "i-steering": [-4, 28.83, 245.5, 211.17], "i-villa": [-1.17, 20.67, 268.5, 163.83], "i-apartment": [18.83, 16.5, 164.33, 189.5], "i-armchair": [29.83, 34.67, 177.5, 162.83], "i-lamp": [7, 22.83, 170.33, 183], "i-pot": [18.67, 24.67, 178.67, 165.33], "i-window": [22, 14.5, 153.33, 157.5], "i-housekey": [38.33, 26, 144.33, 165.83], "i-bride": [10, 21.5, 174.83, 197], "i-ring": [38, -1.33, 121.33, 199.33], "i-bouquet": [-10.67, 13.83, 222.67, 197.67], "i-wcake": [16.5, 9, 167, 198.5], "i-couple": [9, 20, 182, 189], "i-invite": [16, 28.67, 165.33, 161.33], "i-shop": [6.83, 16.67, 208.33, 181.33], "i-bags": [20, 33.5, 159.33, 170.5], "i-parcel": [20, 8.67, 157.33, 197.33], "i-laptop": [0, 34.67, 233.33, 133.33], "i-coffee": [16, 20.67, 153.33, 169.33], "i-camera": [12, 8.33, 173.33, 163.67], "i-ringlight": [10.67, 12.67, 178.67, 195], "i-design": [-12, 22.67, 224, 190.17], "i-gradcap": [8, 20.17, 181.33, 154.83], "i-books": [16, 22.83, 159.33, 169.17], "i-stetho": [18.83, 8, 151.5, 165.33], "i-blueprint": [14, 10.67, 171.33, 177], "i-plane": [7, 20, 185, 146], "i-suitcase": [24, 19.5, 149.33, 158.5], "i-paris": [22, 4.5, 149.33, 200.83], "i-istanbul": [-4, 15, 215.17, 183], "i-tower-city": [7, -0.83, 186, 202.83], "i-beach": [-4, 0, 215.17, 208], "i-mountain": [2.83, 48.67, 198.33, 128.33], "i-coins": [40, -0.33, 117.33, 196.33], "i-goldset": [14, 12.5, 169, 183], "i-dumbbell": [17.33, 14.67, 184.17, 140.83], "i-yoga": [6, 18, 185.33, 174], "i-sneaker": [-12, 46.67, 193.33, 105.33], "i-padel": [13, 14.33, 154.83, 181], "i-bowl": [20, 33.67, 165.33, 132.33], "i-tea": [20, 2.67, 166, 180.83], "i-journal": [18, 27.83, 188, 159.33], "i-lantern": [8.67, 0.5, 182.5, 177.5], "i-sleep": [10, 12.67, 181.33, 170.5], "i-polaroids": [8.67, 27, 180.33, 165.67], "i-letter": [18, 13.5, 161.33, 168.5], "i-flowers": [36.67, 11.33, 124.67, 188.67], "i-cat": [22.83, 40.67, 164.67, 140.83], "i-telescope": [17.17, 18.17, 167.67, 187.83], "i-saturn": [7.5, 18.33, 189.5, 175.5], "i-football": [4.83, 24.5, 171.17, 168.67], "i-medal": [48, 4.67, 101.33, 185.33], "i-tent": [0, 18.17, 197.33, 175.83], "i-scales": [4, 13.67, 191.33, 192.33], "i-sprout": [8, 21, 183.33, 169], "i-lightstick": [12.83, 12.5, 174.33, 189.5], "i-scarves": [6, 34.67, 181.33, 160.33], "i-quill": [12.5, 16.33, 188.5, 186.5], "i-phone": [13.17, 11.67, 176.67, 219.83], "i-phones": [8.5, 21.17, 191.17, 169.67], "i-notebook-pc": [7.17, 30.67, 223, 145.33], "i-tablet-pen": [10, 18.67, 204.5, 176.67], "i-smartwatch": [42, 6.67, 122, 199.33], "i-earbuds": [16.17, 16, 170.83, 178], "i-overear": [7.5, 15.5, 184.17, 164.83], "i-gamepad": [3.83, 41.17, 205.67, 112.67], "i-desk-setup": [8, 20.67, 233.33, 177.33], "i-speaker": [24, 28, 184.83, 152], "i-ereader": [16.17, 12.5, 179.5, 187.5], "i-groom": [11, 18, 178, 192.83], "i-traveller": [-4, 25.17, 205.33, 186.17], "i-lifter": [5, 0.67, 189.5, 211.33], "i-player": [-4, 19.17, 200, 196.83], "i-graduate": [13, -1, 174, 213], "i-founder": [2, 15, 193.33, 198.5], "i-mates": [7, 18, 186, 193], "i-barista": [22, 30, 155.17, 171.83], "i-motorbike": [6.83, 49.5, 230.33, 135.83], "i-campus": [0.83, 20, 218.33, 175.33], "i-student-id": [11.33, 1.5, 173.83, 170], "i-lecture": [0, 12, 217.17, 170], "i-grade": [11.17, 5.5, 155.83, 203.83], "i-capstoss": [3.83, 16.83, 192.67, 147.17], "i-thesis": [32.67, 12.83, 126.67, 182.5], "i-eng-civil": [2.83, 8.83, 196.33, 199.17], "i-eng-mech": [1.67, 21, 191.67, 214.33], "i-eng-elec": [-1.33, 4.67, 190.5, 199.33], "i-eng-petrol": [0.83, 22, 208.33, 172], "i-eng-arch": [5, 0.67, 188, 192.33], "i-eng-comp": [8, 22.67, 198.17, 137.33], "i-eng-laser": [0, 29, 215, 132], "i-eng-bio": [54, 23.17, 143, 170.83], "i-eng-chem": [20, -1, 159.17, 189], "i-eng-aero": [20, 22.67, 156.83, 167.33], "i-eng-comm": [21.83, 22.17, 151.5, 177.83], "i-eng-robot": [2.83, 31.67, 178.33, 164.33], "i-eng-survey": [18.83, 26.67, 186.33, 175.83], "i-med-heart": [26.33, 4.67, 141, 195.67], "i-med-tooth": [18, 20.17, 174.83, 170], "i-med-pharma": [13, 8.17, 185.83, 181.83], "i-med-lab": [10, 9, 177.33, 167], "i-med-micro": [18.83, 10.17, 154.33, 185.83], "i-med-scrubs": [6, 22.67, 185.33, 177.33], "i-med-dna": [20, -0.5, 132, 205], "i-med-brain": [14.83, 25, 167.5, 159], "i-med-syringe": [30, 32.83, 151.83, 143], "i-med-xray": [18, 12.67, 155.33, 187.33], "i-med-vet": [20, 31.83, 144, 144.33], "i-fac-business": [8.67, 12, 178.67, 176], "i-fac-lang": [2, 20.67, 191.33, 159.33], "i-fac-teach": [10, 17.67, 178.33, 168.33], "i-malwiya": [2.83, 24.33, 194.33, 183.67], "i-ishtar": [-1.17, 26.67, 204.33, 181.33], "i-ctesiphon": [-1.17, 18, 190.33, 166], "i-ziggurat": [-1.17, 18, 226.33, 150], "i-citadel": [-1.17, 20, 226.33, 152], "i-pyramids": [-1.17, 18, 230.33, 164], "i-petra": [6, 1.83, 185.33, 208.17], "i-hegra": [2.83, 16.33, 202.33, 177.67], "i-domerock": [-1.17, 2, 212.33, 195.33], "i-baalbek": [2.83, 18.67, 198.33, 176], "i-arcdt": [0.83, 20.67, 198.33, 173.33], "i-bigben": [8.83, -1, 182.33, 213], "i-towerbridge": [-4, 15, 245.17, 191], "i-colosseum": [-1.17, 18, 232.33, 162], "i-pisa": [4.83, 2.17, 170.33, 209.83], "i-parthenon": [-2, 16.67, 221, 167.33], "i-taj": [0, 4.67, 227, 201.33], "i-liberty": [18.83, 3, 166.33, 213], "i-fuji": [-4, 28, 213.33, 174], "i-greatwall": [-4, 18, 205.33, 176], "i-windmill": [0.83, 6.5, 206.33, 190.83], "i-brandenburg": [-1.17, 10.67, 222.33, 174.67], "i-stbasil": [4.83, 29.5, 192.33, 174.5], "i-goldengate": [-4, 16.67, 246, 171.33], "i-santorini": [-1.67, 20, 208.83, 180.67], "i-galata": [-4, 1, 197.17, 207], "i-castle": [-4, 24.83, 225.33, 177.17], "i-chichen": [-1.17, 22, 212.33, 152.17], "g-suit": [33.83, 50, 412.33, 534.67], "g-bands": [23.83, 73.5, 467.83, 276.17], "g-dumbbell": [90.67, 19.67, 441, 366.33], "g-gloves": [41.17, 39.17, 496, 430.17], "g-sneaker": [37.17, 52.5, 531.67, 275.5], "g-boots": [48.83, 52.5, 509.33, 264], "g-backpack": [38.17, 16.5, 363.5, 523.5], "g-passport": [66, 11.83, 340.5, 584.17], "g-chrono": [46, 17, 290, 614.5], "g-wallet": [36, 34.83, 440, 345.17], "g-groomkit": [48.67, 33.5, 401.33, 460.5], "g-oud": [34, 24, 262, 430], "g-jersey": [22, 46, 516, 491], "g-jacket": [30, 52, 480, 503.5], "g-motorbike": [28, 93, 744, 385], "g-hardhat": [20.33, 40, 482.17, 273.5], "g-stetho": [74.33, 44, 323.67, 458.5], "g-gears": [19.5, 30.33, 481.33, 428.67], "g-heart": [75.17, 10, 344.83, 484.67], "g-micro": [70, 41.83, 290, 462.17] };
 
   // src/library/tags.js
   var t2 = `mic mic singer concert podcast|headphones music podcast|r-headphones music podcast|oud music iraq|rings ring wedding engagement|r-rings ring wedding engagement|gift gift birthday|r-gift gift birthday|r-heart-balloon balloon love party birthday|r-y27-foil newyear balloon party|y27-balloon newyear balloon|y27-magazine newyear|y27-gold newyear|y27-stamp newyear|y27-varsity newyear|num-1 calendar|num-2 calendar|num-3 calendar|cal-jan calendar newyear|tracker30 journal calendar|month-strip calendar newyear
@@ -2755,7 +3251,7 @@ ticket ticket|ticket-blank ticket|ticket-pink ticket|envelope letters|polaroid p
     tea: ["چاي", "Tea", "چاي, جاي, شاي, استكان, قوري, tea, teacup, iraqi tea", { cafe: 0.3, iraq: 0.3 }],
     makeup: ["مكياج", "Makeup", "مكياج, ميكاج, ميك اب, مكياجي, حمره, روج, احمر شفاه, ايشادو, ظلال, كحل, فرش مكياج, فاونديشن, makeup, make up, lipstick, eyeshadow, blush, mascara, cosmetics, sephora, سيفورا, huda beauty, هدى بيوتي, fenty, mac, dior, ديور", { beauty: 0.55, makeupbiz: 0.85, skincare: 0.35 }],
     makeupbiz: ["خبيرة تجميل", "Makeup artist", "خبيره تجميل, مكياج ارتست, ميك اب ارتست, ارتست, صالون, صالون تجميل, سنتر تجميل, makeup artist, mua, beauty salon, salon", { makeup: 0.85, beauty: 0.5, project: 0.35 }],
-    beauty: ["عناية وجمال", "Beauty", "جمال, عنايه, عنايه بنفسي, عنايه بالجمال, تجميل, كلو, جلو, beauty, glow, glow up, self care, selfcare, pamper", { skincare: 0.9, makeup: 0.7, nails: 0.75, hair: 0.7, spa: 0.8, perfume: 0.5 }],
+    beauty: ["عناية وجمال", "Beauty", "جمال, عنايه, عنايه بنفسي, عنايه بالجمال, تجميل, كلو, جلو, beauty, glow, glow up, self care, selfcare, pamper", { skincare: 0.9, grooming: 0.8, makeup: 0.7, nails: 0.75, hair: 0.7, spa: 0.8, perfume: 0.5 }],
     skincare: ["عناية بالبشرة", "Skincare", "بشره, عنايه بالبشره, روتين, كريم, سيروم, سكن كير, غسول, واقي شمس, skincare, skin care, serum, cream, moisturizer, sunscreen, routine", { beauty: 0.5, makeup: 0.35, spa: 0.45 }],
     nails: ["أظافر", "Nails", "اظافر, اضافر, مناكير, منكير, بديكير, صبغ اظافر, nails, manicure, nail polish, pedicure", { beauty: 0.4, makeup: 0.3 }],
     hair: ["شعر", "Hair", "شعر, شعري, شعر طويل, صبغ شعر, سشوار, hair, long hair, hairstyle, haircut, haircare", { beauty: 0.45 }],
@@ -2774,15 +3270,15 @@ ticket ticket|ticket-blank ticket|ticket-pink ticket|envelope letters|polaroid p
     design: ["تصميم", "Design", "تصميم, مصمم, مصممه, كرافيك, كرافك, جرافيك, لوكو, هويه بصريه, ديزاين, design, designer, graphic design, graphic designer, logo, illustrator, canva, كانفا", { art: 0.5, laptop: 0.6, freelance: 0.45, office: 0.35 }],
     art: ["رسم وفن", "Art", "رسم, رسامه, رسام, فن, فنون, لوحه, لوحات, الوان, صبغ, فرشاه, art, painting, paint, drawing, artist palette, canvas, sketch, crochet, كروشيه, حياكه, خياطه, هوايه, هوايات, hobby, hobbies", { design: 0.3 }],
     freelance: ["فريلانسر", "Freelance", "فريلانسر, فريلانس, عمل عن بعد, شغل من البيت, اونلاين جوب, freelance, freelancer, remote, remote work, work from home, digital nomad", { laptop: 0.9, office: 0.75, design: 0.4, cafe: 0.25 }],
-    laptop: ["لابتوب", "Laptop", "لابتوب, لابتوبات, حاسبه, حاسبات, كومبيوتر, ماك بوك, ماكبوك, ماك, ماك بوك برو, ماك بوك اير, laptop, laptops, computer, pc, macbook, macbook pro, macbook air, mac, notebook computer, programming, برمجه, coding", { office: 0.55, freelance: 0.35, monitor: 0.6 }],
+    laptop: ["لابتوب", "Laptop", "لابتوب, لابتوبات, حاسبه, كومبيوتر, ماك بوك, ماكبوك, ماك, ماك بوك برو, ماك بوك اير, laptop, laptops, computer, pc, macbook, macbook pro, macbook air, mac, notebook computer", { office: 0.55, freelance: 0.35, monitor: 0.6, programming: 0.55 }],
     office: ["مكتب ووظيفة", "Office & job", "مكتب, مكتبي, شغل, وظيفه, وظيفتي, تعيين, دوام, ترقيه, راتب, موظفه, مديره, نجاح, انجاز, هدف, كارير, office, desk, job, work, career, promotion, dream job, boss, success, goal, goals, achievement, meeting, تدريب, تدريب صيفي, متدربه, متدرب, مقابله, internship, intern, interview, promotion", { laptop: 0.7, trophy: 0.6, freelance: 0.35 }],
     trophy: ["فوز وإنجاز", "Awards", "كاس, ميداليه, جائزه, فوز, تكريم, الاولى, الاول, trophy, medal, award, win, winner, first place", { office: 0.2 }],
-    study: ["دراسة", "Study", "دراسه, ادرس, قرايه, مذاكره, كتاب, كتب, ملزمه, ملازم, سادس, السادس, بكالوريا, وزاري, معدل, امتحان, امتحانات, درجات, تفوق, جامعه, كليه, قبول, دوره, كورس, study, studying, school, university, college, exam, exams, grades, books, book, notes, student, a+, gpa", { graduation: 0.6, library: 0.75, reading: 0.4, language: 0.45, medicine: 0.3 }],
+    study: ["دراسة", "Study", "دراسه, ادرس, قرايه, مذاكره, كتاب, كتب, ملزمه, ملازم, سادس, السادس, بكالوريا, وزاري, معدل, امتحان, امتحانات, درجات, تفوق, دوره, كورس, study, studying, school, exam, exams, grades, books, book, notes, student, a+, gpa", { graduation: 0.6, library: 0.75, reading: 0.4, language: 0.45, medicine: 0.3, university: 0.6 }],
     graduation: ["تخرج", "Graduation", "تخرج, تخرجي, حفله تخرج, خريجه, خريج, شهاده, شهادتي, قبعه تخرج, روب تخرج, graduation, graduate, grad, diploma, degree, certificate, class of, مشروع تخرج, ماجستير, دكتوراه, دراسات عليا, باجلر, master, masters, phd, thesis", { study: 0.35, trophy: 0.35 }],
     library: ["مكتبة", "Library", "مكتبه, رفوف كتب, library, bookshelf, dark academia", { reading: 0.7, study: 0.5 }],
     reading: ["قراءة", "Reading", "قراءه, اقره, اقرا, روايه, روايات, مطالعه, reading, read, novel, novels, read more, bookworm, goodreads, تاليف, كاتبه, كاتب", { library: 0.7, study: 0.35, calm: 0.25 }],
-    medicine: ["طب", "Medicine", "طب, طبيبه, طبيب, دكتوره, دكتور, كليه الطب, طب اسنان, صيدله, تمريض, سماعه طبيه, doctor, medicine, medical, med school, nurse, dentist, pharmacy, stethoscope", { study: 0.3 }],
-    engineering: ["هندسة", "Engineering", "هندسه, مهندسه, مهندس, معماري, معماريه, خوذه, مخططات, engineering, engineer, architect, architecture, blueprint, hard hat", { study: 0.3 }],
+    medicine: ["طب", "Medicine", "طب, طبيبه, طبيب, دكتوره, دكتور, كليه الطب, سماعه طبيه, طب بشري, doctor, medicine, medical, med school, stethoscope", { study: 0.3, anatomy: 0.7, dentistry: 0.65, pharmacy: 0.65, nursing: 0.65, laboratory: 0.65, radiology: 0.65 }],
+    engineering: ["هندسة", "Engineering", "هندسه, مهندسه, مهندس, خوذه, مخططات, engineering, engineer, blueprint, hard hat", { study: 0.3, civil: 0.75, mechanical: 0.75, electrical: 0.75, petroleum: 0.7, architecture: 0.7, programming: 0.65, laser: 0.7, biomedical: 0.65, aerospace: 0.65, communications: 0.65, robotics: 0.65 }],
     language: ["لغات", "Languages", "لغه, لغات, انكليزي, انجليزي, الماني, تركي, فرنسي, ايلتس, توفل, دولينجو, language, languages, english, german, turkish, ielts, toefl, duolingo", { study: 0.3, travel: 0.25 }],
     travel: ["سفر", "Travel", "سفر, اسافر, سفره, سفرات, رحله, رحلات, سياحه, مطار, طياره, طائره, جنطه سفر, حقيبه سفر, جواز, جواز سفر, فيزا, هجره, خارج, travel, trip, trips, travelling, vacation, holiday, plane, flight, airport, passport, suitcase, visa, wanderlust, abroad, world, explore, اجازه, عطله, vacation, holiday, holidays, getaway", { paris: 0.65, istanbul: 0.65, dubai: 0.6, beach: 0.6, honeymoon: 0.3, snow: 0.4, city: 0.55 }],
     paris: ["باريس", "Paris", "باريس, فرنسا, برج ايفل, ايفل, paris, france, eiffel, eiffel tower", { travel: 0.36, city: 0.4 }],
@@ -2826,17 +3322,51 @@ ticket ticket|ticket-blank ticket|ticket-pink ticket|envelope letters|polaroid p
     earbuds: ["سماعات", "Earphones", "سماعات, سماعه, سماعات لاسلكيه, سماعات بلوتوث, هيدفون, ايربودز, اير بودز, earbuds, earphones, headphones, headset, airpods, airpods max, wireless earbuds, bluetooth", { music: 0.6, speaker: 0.45, podcast: 0.3 }],
     speaker: ["سبيكر", "Speaker", "سبيكر, سبيكرات, مكبر صوت, speaker, bluetooth speaker, soundbar", { music: 0.5, party: 0.4, earbuds: 0.3 }],
     monitor: ["شاشة ومكتب", "Screen and desk", "شاشه, شاشات, تلفزيون, سيت اب, اي ماك, screen, monitor, tv, television, imac, desk setup, setup", { office: 0.6, laptop: 0.55, decor: 0.4 }],
-    halfyear: ["زينة وإطارات", "Decoration", "زينه, ستيكر, فيونكه, فيونكات, شريطه, شريط, واشي, اطار, اطارات, ورق, قصاصات, نجمه, sticker, stickers, bow, bows, ribbon, washi, tape, frame, paper, scrap, star, sparkle, decoration, aesthetic", { love: 0.15 }]
+    halfyear: ["زينة وإطارات", "Decoration", "زينه, ستيكر, فيونكه, فيونكات, شريطه, شريط, واشي, اطار, اطارات, ورق, قصاصات, نجمه, sticker, stickers, bow, bows, ribbon, washi, tape, frame, paper, scrap, star, sparkle, decoration, aesthetic", { love: 0.15 }],
+    suit: ["بدلة عريس", "Suit", "بدله, بدلات, بدله عريس, بدله رسميه, قاط, طقم رجالي, ربطه عنق, بابيون, suit, tuxedo, groom suit, bow tie, tie", { wedding: 0.75, menswear: 0.7 }],
+    menswear: ["ملابس رجالية", "Menswear", "ملابس رجاليه, ستايل رجالي, جاكيت, جاكيت جلد, قميص, رجالي, شباب, menswear, mens fashion, jacket, leather jacket, shirt", { suit: 0.7, shoes: 0.5, watches: 0.5, fashion: 0.5 }],
+    watches: ["ساعات", "Watches", "ساعه, ساعات, ساعه رجاليه, ساعه يد, رولكس, watches, wristwatch, rolex, chronograph", { lux: 0.5, watch: 0.5, menswear: 0.4 }],
+    boxing: ["ملاكمة", "Boxing", "ملاكمه, كفوف ملاكمه, بوكس, فنون قتاليه, boxing, boxer, mma, martial arts, karate", { gym: 0.8 }],
+    grooming: ["عناية رجالية", "Grooming", "حلاقه, لحيه, شارب, زيت لحيه, عنايه رجاليه, حلاق, grooming, beard, shaving, barber, mustache", { perfume: 0.5 }],
+    motorbike: ["ماطورات", "Motorbikes", "ماطور, ماطورات, دراجه ناريه, موتور, هارلي, motorbike, motorcycle, bike, harley, scooter", { drive: 0.45 }],
+    university: ["جامعة وتخصصات", "University", "جامعه, جامعتي, كليه, كليات, تخصص, تخصصات, قسم, محاضره, محاضرات, هويه طالب, قبول, قبول مركزي, دكتوراه, ماجستير, بكالوريوس, university, college, campus, degree, major, faculty, lecture, masters, phd, bachelor", { graduation: 0.7, study: 0.62, engineering: 0.62, medicine: 0.62 }],
+    civil: ["هندسة مدني", "Civil engineering", "مدني, هندسه مدني, هندسه مدنيه, بناء, رافعه, مقاول, مقاولات, مساحه, طرق, جسور, civil, civil engineering, construction, crane, surveying", { engineering: 0.8 }],
+    mechanical: ["هندسة ميكانيك", "Mechanical engineering", "ميكانيك, هندسه ميكانيك, مسنن, مسننات, تروس, مكائن, انتاج, mechanical, mechanical engineering, gears, machine", { engineering: 0.8 }],
+    electrical: ["هندسة كهرباء", "Electrical engineering", "كهرباء, كهربائيه, هندسه كهرباء, الكترونيك, الكترون, دائره كهربائيه, electrical, electronics, electrical engineering, circuit, electricity", { engineering: 0.8 }],
+    petroleum: ["هندسة نفط", "Petroleum engineering", "نفط, هندسه نفط, بترول, حقل نفط, غاز, petroleum, oil, oil field, gas, oil engineering", { engineering: 0.8 }],
+    architecture: ["هندسة معمارية", "Architecture", "معماري, معماريه, هندسه معماريه, عماره داخليه, فرجار, مخطط, architecture, architect, blueprint", { engineering: 0.75, design: 0.5, decor: 0.3 }],
+    programming: ["برمجة وحاسبات", "Programming", "برمجه, مبرمج, مبرمجه, حاسبات, هندسه حاسبات, علوم حاسبات, كود, ذكاء اصطناعي, امن سيبراني, programming, coding, code, developer, software, computer science, computer engineering, ai, cyber security", { laptop: 0.7, engineering: 0.6, freelance: 0.4 }],
+    laser: ["ليزر وبصريات", "Laser and optics", "ليزر, هندسه ليزر, بصريات, هندسه بصريات, منشور, كهروبصريات, laser, optics, optoelectronics, photonics, prism", { engineering: 0.8 }],
+    biomedical: ["طب حياتي", "Biomedical engineering", "طب حياتي, هندسه طب حياتي, اطراف صناعيه, اجهزه طبيه, biomedical, biomedical engineering, prosthetic", { engineering: 0.8, medicine: 0.5 }],
+    chemistry: ["كيمياء", "Chemistry", "كيمياء, كيمياوي, كيميائي, هندسه كيمياويه, دورق, تفاعل, chemistry, chemical, chemical engineering, flask", { laboratory: 0.6, engineering: 0.4, study: 0.4 }],
+    aerospace: ["طيران وفضاء", "Aerospace", "هندسه طيران, طيران, صاروخ, طيار, هندسه فضاء, aerospace, aviation, rocket, pilot", { engineering: 0.7, space: 0.7 }],
+    communications: ["اتصالات", "Communications", "اتصالات, هندسه اتصالات, شبكات, ستلايت, telecom, communications engineering, telecommunications, network, satellite", { engineering: 0.8 }],
+    robotics: ["روبوتات", "Robotics", "روبوت, روبوتات, ميكاترونكس, سيطره ونظم, robot, robotics, mechatronics, automation", { engineering: 0.8, mechanical: 0.5 }],
+    anatomy: ["تشريح", "Anatomy", "تشريح, قلب تشريحي, قلب بشري, جراحه, جراح, anatomy, anatomical heart, surgeon, surgery, cardiology", { medicine: 0.85 }],
+    dentistry: ["طب أسنان", "Dentistry", "اسنان, طب اسنان, طبيب اسنان, طبيبه اسنان, دكتور اسنان, سن, dentist, dentistry, dental, tooth, teeth", { medicine: 0.6 }],
+    pharmacy: ["صيدلة", "Pharmacy", "صيدله, صيدلاني, صيدلانيه, صيدليه, ادويه, دواء, pharmacy, pharmacist, medicine pills, pills", { medicine: 0.6 }],
+    nursing: ["تمريض", "Nursing", "تمريض, ممرض, ممرضه, سستر, تخدير, مستشفى, nurse, nursing, anesthesia, hospital, scrubs", { medicine: 0.75 }],
+    laboratory: ["مختبر وتحليلات", "Laboratory", "تحليلات, تحليلات مرضيه, مختبر, مجهر, عينات, laboratory, lab, microscope, medical laboratory, test tubes", { medicine: 0.6, biology: 0.6, chemistry: 0.5 }],
+    biology: ["أحياء ووراثة", "Biology", "احياء, بايولوجي, بيولوجي, علوم حياه, وراثه, جينات, تقنيات احيائيه, dna, biology, genetics, biotechnology", { laboratory: 0.6, medicine: 0.4 }],
+    psychology: ["علم نفس وأعصاب", "Psychology", "علم نفس, علم النفس, نفسي, دماغ, مخ, اعصاب, psychology, brain, neuroscience, psychologist, mind", { medicine: 0.4 }],
+    radiology: ["أشعة وسونار", "Radiology", "اشعه, سونار, رنين, تقنيات اشعه, radiology, xray, x ray, ultrasound", { medicine: 0.7 }],
+    veterinary: ["طب بيطري", "Veterinary", "بيطري, بيطريه, بيطره, طب بيطري, veterinary, vet, animal doctor", { pet: 0.6, medicine: 0.4 }],
+    landmark: ["معالم مشهورة", "Landmarks", "معلم, معالم, معالم سياحيه, اثار, اثري, اماكن سياحيه, landmark, landmarks, monument, monuments, sightseeing, ancient", { travel: 0.35 }],
+    flag: ["أعلام الدول", "Flags", "علم دوله, اعلام, اعلام الدول, رايه, flag, flags, country flag", {}],
+    map: ["خرائط الدول", "Maps", "خريطه, خرائط, خارطه, خرايط, حدود, map, maps, country map, world map", { travel: 0.35 }]
   };
+  var CITY = { fr: "paris", tr: "istanbul", ae: "dubai", iq: "iraq" };
+  for (const [id, ar, en, , , cc, kw] of world_data_default) if (id[0] === "f") CONCEPTS["c-" + cc] = [ar.replace("علم ", ""), en.replace("Flag of ", ""), [ar.replace("علم ", ""), en.replace("Flag of ", "").toLowerCase(), ...kw.split(" ").filter((x) => x.length > 2)].join(", "), CITY[cc] ? { [CITY[cc]]: 0.7 } : {}];
   var STOP = new Set("اريد اريده اريدها احب اشتري عندي الي اللي في من على عن الى مع و او هذا هذه هاي هذي صوره صور ستكر ستكرات ملصق ملصقات جديد جديده حلو حلوه حلم احلام احلامي حلمي هدف هدفي my the a an of in to for and or with i want dream new some picture pictures photo sticker stickers get have be own ال يا سوي اسوي افتح ازور اروح اتعلم تعلم learn go visit open buy".split(" "));
-  var POPULAR = ["حفلة", "فستان", "سيارة", "مشروعي", "زواج", "شقة", "باريس", "مكياج", "تخرج", "جم", "ادخار", "صديقاتي"];
+  var POPULAR = ["حفلة", "فستان", "سيارة", "مشروعي", "زواج", "شقة", "باريس", "مكياج", "تخرج", "طب", "هندسة", "علم العراق", "معالم", "جم", "ادخار", "صديقاتي"];
+  var POPULAR_M = ["سيارة", "ماطور", "بدلة عريس", "سفر", "جم", "كرة قدم", "هندسة", "مشروعي", "بيت", "خريطة العراق", "تخرج", "ألعاب"];
   var POPULAR_EN = ["concert", "dress", "car", "my business", "wedding", "apartment", "paris", "makeup", "graduation", "gym", "savings", "friends"];
 
   // src/library/search.js
   var fold = (s) => String(s).toLowerCase().normalize("NFKD").replace(/[\u064b-\u065f\u0670\u0640\u0300-\u036f]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ء/g, "").replace(/[گ]/g, "ك").replace(/چ/g, "ج").replace(/پ/g, "ب").replace(/ڤ/g, "ف").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^\p{L}\p{N}+]+/gu, " ").trim();
-  var stem = (w) => {
-    if (/^[a-z]/.test(w)) return w.length > 4 ? w.replace(/ies$/, "y").replace(/(ches|shes|sses|xes)$/, (m) => m.slice(0, -2)).replace(/([^s])s$/, "$1").replace(/ing$/, (m, o) => o > 3 ? "" : m) : w.length === 4 ? w.replace(/([^s])s$/, "$1") : w;
-    let s = w;
+  var stem = (w2) => {
+    if (/^[a-z]/.test(w2)) return w2.length > 4 ? w2.replace(/ies$/, "y").replace(/(ches|shes|sses|xes)$/, (m) => m.slice(0, -2)).replace(/([^s])s$/, "$1").replace(/ing$/, (m, o) => o > 3 ? "" : m) : w2.length === 4 ? w2.replace(/([^s])s$/, "$1") : w2;
+    let s = w2;
     const cut2 = (re) => {
       const q = s.replace(re, "");
       if (q.length >= 3) s = q;
@@ -2877,33 +3407,33 @@ ticket ticket|ticket-blank ticket|ticket-pink ticket|envelope letters|polaroid p
     add(p2.includes(" ") ? PHR : WORDS, p2, id);
   }
   var STEMS = /* @__PURE__ */ new Map();
-  for (const [w, s] of WORDS) for (const id of s) add(STEMS, stem(w), id);
+  for (const [w2, s] of WORDS) for (const id of s) add(STEMS, stem(w2), id);
   var PSTEM = /* @__PURE__ */ new Map();
   for (const [p2, s] of PHR) for (const id of s) add(PSTEM, p2.split(" ").map(stem).join(" "), id);
   var KEYS = [...WORDS.keys()];
-  function wordConcepts(w) {
+  function wordConcepts(w2) {
     const out = /* @__PURE__ */ new Map(), put3 = (ids, v) => ids?.forEach((i) => out.set(i, Math.max(out.get(i) || 0, v)));
-    put3(WORDS.get(w), 1);
-    put3(STEMS.get(stem(w)), 0.94);
+    put3(WORDS.get(w2), 1);
+    put3(STEMS.get(stem(w2)), 0.94);
     if (out.size) return { m: out, how: "word" };
-    if (w.length >= 3) {
-      for (const k2 of KEYS) if (k2.length > w.length && k2.startsWith(w)) put3(WORDS.get(k2), 0.8);
+    if (w2.length >= 3) {
+      for (const k2 of KEYS) if (k2.length > w2.length && k2.startsWith(w2)) put3(WORDS.get(k2), 0.8);
     }
     if (out.size) return { m: out, how: "prefix" };
-    if (w.length >= 4) {
-      const max = w.length >= 7 ? 2 : 1;
+    if (w2.length >= 4) {
+      const max = w2.length >= 7 ? 2 : 1;
       let best = 9;
       const c2 = [];
       for (const k2 of KEYS) {
         if (k2.length < 4) continue;
-        const d = dist(w, k2, max);
+        const d = dist(w2, k2, max);
         if (d <= max) {
           c2.push([d, k2]);
           best = Math.min(best, d);
         }
       }
-      const slip = c2.some(([d, k2]) => d === best && k2.length !== w.length);
-      for (const [d, k2] of c2) if (d === best && !(slip && k2.length === w.length && d === 1 && [...k2].sort().join() !== [...w].sort().join())) put3(WORDS.get(k2), d === 1 ? 0.72 : 0.55);
+      const slip = c2.some(([d, k2]) => d === best && k2.length !== w2.length);
+      for (const [d, k2] of c2) if (d === best && !(slip && k2.length === w2.length && d === 1 && [...k2].sort().join() !== [...w2].sort().join())) put3(WORDS.get(k2), d === 1 ? 0.72 : 0.55);
     }
     return { m: out, how: out.size ? "typo" : "none" };
   }
@@ -2921,14 +3451,14 @@ ticket ticket|ticket-blank ticket|ticket-pink ticket|envelope letters|polaroid p
         }
       }
       if (hit) continue;
-      const w = all2[i++];
-      if (STOP.has(w) && all2.length > 1) continue;
-      if (STOP.has(w) && !WORDS.has(w)) {
-        units.push({ t: w, w: [w], c: /* @__PURE__ */ new Map(), how: "stop" });
+      const w2 = all2[i++];
+      if (STOP.has(w2) && all2.length > 1) continue;
+      if (STOP.has(w2) && !WORDS.has(w2)) {
+        units.push({ t: w2, w: [w2], c: /* @__PURE__ */ new Map(), how: "stop" });
         continue;
       }
-      const r = wordConcepts(w);
-      units.push({ t: w, w: [w], c: r.m, how: r.how });
+      const r = wordConcepts(w2);
+      units.push({ t: w2, w: [w2], c: r.m, how: r.how });
     }
     return units;
   }
@@ -2939,10 +3469,10 @@ ticket ticket|ticket-blank ticket|ticket-pink ticket|envelope letters|polaroid p
   };
   function makeIndex(list) {
     const rows = list.map((a) => {
-      const T6 = /* @__PURE__ */ new Map(), tok = (s, v) => fold(s || "").split(" ").forEach((w) => {
-        if (w.length > 1) {
-          T6.set(w, Math.max(T6.get(w) || 0, v));
-          const s2 = stem(w);
+      const T6 = /* @__PURE__ */ new Map(), tok = (s, v) => fold(s || "").split(" ").forEach((w2) => {
+        if (w2.length > 1) {
+          T6.set(w2, Math.max(T6.get(w2) || 0, v));
+          const s2 = stem(w2);
           T6.set(s2, Math.max(T6.get(s2) || 0, v * 0.96));
         }
       });
@@ -2957,9 +3487,9 @@ ticket ticket|ticket-blank ticket|ticket-pink ticket|envelope letters|polaroid p
         for (const s of [a.ar, a.kw]) {
           const f3 = fold(s || "");
           for (const [p2, ids] of PHR) if (` ${f3} `.includes(` ${p2} `)) ids.forEach((i) => seen.push([i, s === a.ar ? 0.95 : 0.8]));
-          f3.split(" ").forEach((w) => {
-            if (STOP.has(w)) return;
-            (WORDS.get(w) || STEMS.get(stem(w)))?.forEach((i) => seen.push([i, s === a.ar ? 0.9 : 0.68]));
+          f3.split(" ").forEach((w2) => {
+            if (STOP.has(w2)) return;
+            (WORDS.get(w2) || STEMS.get(stem(w2)))?.forEach((i) => seen.push([i, s === a.ar ? 0.9 : 0.68]));
           });
         }
         seen.forEach(([i, v]) => C2.set(i, Math.max(C2.get(i) || 0, v)));
@@ -2979,17 +3509,17 @@ ticket ticket|ticket-blank ticket|ticket-pink ticket|envelope letters|polaroid p
           const s = U2.map((u) => {
             let v = 0;
             for (const [id, k2] of u.x) {
-              const w = r.C.get(id);
-              if (w) v = Math.max(v, k2 * w);
+              const w2 = r.C.get(id);
+              if (w2) v = Math.max(v, k2 * w2);
             }
             let t3 = 1;
-            for (const w of u.w) {
-              let b2 = r.T.get(w) || (r.T.get(stem(w)) || 0) * 0.98;
-              if (!b2 && w.length >= 3) {
-                for (const [k2, z] of r.T) if (k2.startsWith(w)) b2 = Math.max(b2, z * 0.8);
+            for (const w2 of u.w) {
+              let b2 = r.T.get(w2) || (r.T.get(stem(w2)) || 0) * 0.98;
+              if (!b2 && w2.length >= 3) {
+                for (const [k2, z] of r.T) if (k2.startsWith(w2)) b2 = Math.max(b2, z * 0.8);
               }
-              if (!b2 && !u.c.size && w.length >= 4) {
-                for (const [k2, z] of r.T) if (k2.length >= 4 && dist(w, k2, 1) === 1) b2 = Math.max(b2, z * 0.6);
+              if (!b2 && !u.c.size && w2.length >= 4) {
+                for (const [k2, z] of r.T) if (k2.length >= 4 && dist(w2, k2, 1) === 1) b2 = Math.max(b2, z * 0.6);
               }
               t3 = Math.min(t3, b2);
             }
@@ -3008,8 +3538,8 @@ ticket ticket|ticket-blank ticket|ticket-pink ticket|envelope letters|polaroid p
     };
   }
   function suggest(q) {
-    const w = fold(q).split(" ").filter((x) => x.length > 2), out = [];
-    for (const x of w) for (const k2 of KEYS) {
+    const w2 = fold(q).split(" ").filter((x) => x.length > 2), out = [];
+    for (const x of w2) for (const k2 of KEYS) {
       if (x.length < 4 || k2.length < 4) continue;
       const d = dist(x, k2, x.length >= 6 ? 2 : 1);
       if (d <= (x.length >= 6 ? 2 : 1)) out.push([d - Math.min(k2.length, 9) * 0.05, k2]);
@@ -3081,14 +3611,14 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   // src/library/artists.js
   var BY = new Map(artists_data_default.map((a) => [a.id, a]));
   var artist = (id) => BY.get(id);
-  var word2 = (w) => {
-    w = w.replace(/ض/g, "ظ").replace(/ذ/g, "د").replace(/([a-z])\1+/g, "$1");
-    return /^ال.{3}/.test(w) ? w.slice(2) : w;
+  var word2 = (w2) => {
+    w2 = w2.replace(/ض/g, "ظ").replace(/ذ/g, "د").replace(/([a-z])\1+/g, "$1");
+    return /^ال.{3}/.test(w2) ? w2.slice(2) : w2;
   };
-  var words = (s) => fold(s).split(" ").filter((w) => w && !["ال", "al", "el", "the"].includes(w)).map(word2);
+  var words = (s) => fold(s).split(" ").filter((w2) => w2 && !["ال", "al", "el", "the"].includes(w2)).map(word2);
   var key = (s) => words(s).join("");
-  var FAN = new Set("فنان فنانه مطرب مطربه مغني مغنيه فرقه نجم نجمه حفله حفلات كونسرت كونسيرت تذكره تذاكر تكت اغنيه اغاني البوم جمهور فان معجبه singer artist band concert concerts gig show ticket tickets song songs album fan fans tour".split(" ").map((w) => word2(fold(w))));
-  var FILL = new Set([..."صوره صور ستكر ستكرات بوستر اسم خلفيه photo photos picture pictures pic poster sticker name wallpaper".split(" "), ...STOP].map((w) => word2(fold(w))));
+  var FAN = new Set("فنان فنانه مطرب مطربه مغني مغنيه فرقه نجم نجمه حفله حفلات كونسرت كونسيرت تذكره تذاكر تكت اغنيه اغاني البوم جمهور فان معجبه singer artist band concert concerts gig show ticket tickets song songs album fan fans tour".split(" ").map((w2) => word2(fold(w2))));
+  var FILL = new Set([..."صوره صور ستكر ستكرات بوستر اسم خلفيه photo photos picture pictures pic poster sticker name wallpaper".split(" "), ...STOP].map((w2) => word2(fold(w2))));
   var put = (m, k2, a) => {
     if (!k2) return;
     if (!m.has(k2)) m.set(k2, []);
@@ -3113,13 +3643,13 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     if (SURE.has(whole)) return { hits: SURE.get(whole), sure: true, how: "exact" };
     if (EVERYDAY.has(whole)) return { hits: LOOSE.get(whole), sure: false, how: "loose" };
     let fan = false;
-    const w = raw.filter((x) => {
+    const w2 = raw.filter((x) => {
       if (FAN.has(x)) {
         fan = true;
         return false;
       }
       return !FILL.has(x);
-    }), kept = w.length ? w : raw.filter((x) => EVERYDAY.has(x)), s = kept.join("");
+    }), kept = w2.length ? w2 : raw.filter((x) => EVERYDAY.has(x)), s = kept.join("");
     if (!s) return none;
     const bare = raw.filter((x) => !FAN.has(x)).join("");
     if (SURE.has(bare)) return { hits: SURE.get(bare), sure: true, how: "exact" };
@@ -3182,7 +3712,8 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   });
   var flat = (x) => ({ ...x, kind: "sticker", src: "card", w: 100, h: 100 / CARD_AR[x.make.tpl], text: [x.make.a, x.make.b].join(" ") });
   var deck = cards_default.map(flat);
-  var ASSETS = [...photos_default.filter((a) => !a.artist).map((a) => ({ ...a, kind: "sticker", look: "photo", src: "raster" })), ...vec(gloss_default, "gloss"), ...vec(ink_default, "ink"), ...deck, ...raster_default, ...vec(goals_default, "paper"), ...vec(marks_default, "paper"), ...vec(decor_default, "paper")].map((a) => ({ ...a, cat: OLD[a.cat] || a.cat, st: styles(a.st), c: a.c || tags_default[a.id] || (["decor", "tape", "doodle", "paper"].includes(a.cat) ? UNTAGGED : ""), color: colors_default[a.id] || "", kwv: tags_default[a.id] || a.look === "photo" && a.c ? 0.34 : 0.72 }));
+  var world = world_data_default.map(([id, ar, en, w2, h2, cc, kw]) => ({ id, ar, en, w: w2, h: h2, cat: id[0] === "f" ? "flag" : "map", c: `${id[0] === "f" ? "flag" : "map"} c-${cc}${id[0] === "m" ? " travel" : ""}`, kw, st: "scrapbook,film,academia", look: id[0] === "f" ? "gloss" : "ink", kind: "sticker", src: "svg", file: id, origin: id[0] === "f" ? "flag-icons 7.10.0" : "Natural Earth 1:50m via world-atlas", license: id[0] === "f" ? "MIT" : "Public domain" }));
+  var ASSETS = [...photos_default.filter((a) => !a.artist).map((a) => ({ ...a, kind: "sticker", look: "photo", src: "raster" })), ...vec([...gloss_default, ...men_default, ...pro_default], "gloss"), ...vec([...ink_default, ...uni_default, ...places_default], "ink"), ...world, ...deck, ...raster_default, ...vec(goals_default, "paper"), ...vec(marks_default, "paper"), ...vec(decor_default, "paper")].map((a) => ({ ...a, cat: OLD[a.cat] || a.cat, st: styles(a.st), c: a.c || tags_default[a.id] || (["decor", "tape", "doodle", "paper"].includes(a.cat) ? UNTAGGED : ""), color: colors_default[a.id] || "", kwv: tags_default[a.id] || a.look === "photo" && a.c ? 0.34 : 0.72 }));
   var PHRASES = phrases_default.map((p2) => ({ ...p2, cat: "phrase" }));
   var ARTIST_ASSETS = [...photos_default.filter((a) => a.artist && artist(a.artist) && a.credit).map((a) => ({ ...a, kind: "sticker", look: "photo", src: "raster", cat: "artists", st: a.st || [], c: "", kw: "", color: "" })), ...ARTIST_CARDS.map(flat)];
   var FIGURES = /* @__PURE__ */ new Set(["cg-singer-female-film_scrapbook", "cg-singer-male-film_scrapbook", "cg-female-stage-concert_neon", "cg-male-stage-concert_neon", "cg-recording-concert_neon", "cg-orchestra-concert_neon", "i-singer", "p-singer-back"]);
@@ -3199,17 +3730,21 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   var CATS = [
     ["artists", "فنانين بالاسم", "Artists by name", "a-kadim-sign", ""],
     ["party", "حفلات وأجواء", "Concerts and parties", "cg-phone-crowd-concert_neon", "concert singer mic ticket music party disco birthday balloon newyear drink"],
-    ["car", "سيارات", "Cars", "cg-car-suv-pearl-luxe_cars", "car suv luxcar carkey drive"],
+    ["car", "سيارات", "Cars", "cg-car-suv-pearl-luxe_cars", "car suv luxcar carkey drive motorbike"],
     ["home", "بيت وديكور", "Homes", "cg-villa-exterior-home_editorial", "home villa apartment housekey living bedroom kitchen decor garden plant"],
     ["wedding", "خطوبة وزواج", "Wedding", "cg-bride-back-film_scrapbook", "wedding engagement ring wdress bouquet hall weddingcake honeymoon"],
     ["business", "مشروعي وشغلي", "My business", "cg-boutique-business_clean", "project boutique onlineshop packaging cafe makeupbiz content podcast design freelance laptop office trophy photography"],
-    ["style", "ستايل وملابس", "Fashion", "cg-pastel-bag-social_y2k", "fashion dress abaya shoes handbag shopping jewelry lux"],
+    ["style", "ستايل وملابس", "Fashion", "cg-pastel-bag-social_y2k", "fashion dress abaya shoes handbag shopping jewelry lux suit menswear watches"],
     ["tech", "أجهزة", "Devices", "g-phone", "phone laptop tablet watch earbuds speaker monitor"],
-    ["beauty", "مكياج وعناية", "Beauty", "cg-makeup-kit-social_y2k", "makeup beauty skincare nails hair spa perfume makeupbiz"],
+    ["beauty", "مكياج وعناية", "Beauty", "cg-makeup-kit-social_y2k", "makeup beauty skincare nails hair spa perfume makeupbiz grooming"],
     ["study", "دراسة وتخرج", "Study", "cg-graduation-film_scrapbook", "study graduation library reading medicine engineering language"],
+    ["uni", "جامعة وتخصصات", "University and degrees", "g-stetho", "university engineering medicine civil mechanical electrical petroleum architecture programming laser biomedical chemistry aerospace communications robotics anatomy dentistry pharmacy nursing laboratory biology psychology radiology veterinary"],
     ["travel", "سفر ومدن", "Travel", "cg-paris-travel_film", "travel paris istanbul dubai city beach sun snow honeymoon"],
+    ["landmark", "معالم مشهورة", "Landmarks", "i-colosseum", "landmark"],
+    ["flag", "أعلام الدول", "Flags", "f-iq", "flag"],
+    ["map", "خرائط", "Maps", "m-iq", "map"],
     ["money", "فلوس وذهب", "Money and gold", "cg-savings-desk-business_clean", "savings money gold"],
-    ["health", "رياضة وصحة", "Health", "cg-pilates-study_selfcare", "gym yoga running padel health"],
+    ["health", "رياضة وصحة", "Health", "cg-pilates-study_selfcare", "gym yoga running padel health football boxing"],
     ["friends", "صديقات وذكريات", "Friends and memories", "cg-dinner-friends-social_y2k", "friends memories polaroid letters love family picnic gift"],
     ["calm", "راحة وروحانيات", "Calm and faith", "cg-reading-study_selfcare", "calm sleep journal faith tea spa reading"],
     ["iraq", "عراقي وطبيعة", "Iraq and nature", "palm", "iraq nature flowers plant pet snow"],
@@ -3230,46 +3765,48 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     if (cat === "date") return a.cat === "date";
     if (["decor", "tape", "doodle", "paper", "habit", "date"].includes(a.cat)) return false;
     if (a.cat === cat) return true;
-    for (const [c2, w] of conceptsOf(a.id)) if (w >= 0.72 && MEM[cat]?.has(c2)) return true;
+    for (const [c2, w2] of conceptsOf(a.id)) if (w2 >= 0.72 && MEM[cat]?.has(c2)) return true;
     return false;
   };
   var MEMBERS = Object.fromEntries(CATS.map(([id]) => [id, (id === "artists" ? ARTIST_ASSETS : ASSETS).filter((a) => inCat(a, id))]));
   var members = (cat) => MEMBERS[cat] || [];
-  var LOOKS = [["photo", "صور", "Pictures"], ["gloss", "أجهزة واقعية", "Realistic devices"], ["ink", "رسم أزياء", "Fashion sketch"], ["card", "بطاقات", "Cards"], ["real", "مجسّم 3D", "3D"], ["paper", "ورق مقصوص", "Cut paper"]].filter(([id]) => ASSETS.some((a) => a.look === id));
+  var LOOKS = [["photo", "صور", "Pictures"], ["gloss", "رسم واقعي", "Realistic drawings"], ["ink", "رسم أزياء", "Fashion sketch"], ["card", "بطاقات", "Cards"], ["real", "مجسّم 3D", "3D"], ["paper", "ورق مقصوص", "Cut paper"]].filter(([id]) => ASSETS.some((a) => a.look === id));
+  var lean = (id) => V.g === "m" ? HIS.has(id) ? 0.3 : HERS.has(id) ? -0.45 : 0 : HIS.has(id) ? -0.12 : 0;
+  var offhand = (id) => (V.g === "m" ? HERS : HIS).has(id);
   var RANK = { photo: 0.16, gloss: 0.3, ink: 0.06, card: 0.03, real: 0.02, paper: 0 };
   var DEC = /* @__PURE__ */ new Set(["decor", "tape", "doodle", "paper", "habit", "date", "scene"]);
   function search(q, { scope = "all", cat = "", color = "", look = "", style = "", fav = [], recent = [], mine = [] } = {}) {
-    const S7 = scope === "fav" ? new Set(fav) : scope === "recent" ? new Set(recent) : null, words3 = fold(q || "");
+    const S11 = scope === "fav" ? new Set(fav) : scope === "recent" ? new Set(recent) : null, words3 = fold(q || "");
     if (scope === "mine") {
       const I2 = makeIndex(mine.map((m) => ({ ...m, ar: m.ar || "", en: m.en || "", kw: [m.kw, ...artist(m.artist)?.sure || []].filter(Boolean).join(" ") }))), r2 = words3 ? I2.find(q) : { list: mine };
       return { list: r2.list, partial: !!r2.partial, tips: [], outside: words3 && !r2.list.length ? search(q, { cat }).list.length : 0 };
     }
     const stage = !words3 || parse(q).some((u) => ["word", "prefix"].includes(u.how) && ["singer", "mic", "concert", "music", "podcast"].some((c2) => u.c.has(c2)));
-    const keep2 = (a) => (stage || S7 || !FIGURES.has(a.id)) && (!S7 || S7.has(a.id)) && (!cat || inCat(a, cat)) && (!look || a.look === look) && (!color || a.color === color) && (!style || a.st.includes(style));
-    const A7 = words3 ? matchArtist(q) : { hits: [], sure: false };
+    const keep2 = (a) => (stage || S11 || !FIGURES.has(a.id)) && (!S11 || S11.has(a.id)) && (!cat || inCat(a, cat)) && (!look || a.look === look) && (!color || a.color === color) && (!style || a.st.includes(style));
+    const A11 = words3 ? matchArtist(q) : { hits: [], sure: false };
     const named = () => {
-      const ids = new Set(A7.hits.map((a) => a.id)), own2 = A7.hits.flatMap((a) => artistAssets(a.id)).filter((a) => (!S7 || S7.has(a.id)) && (!look || a.look === look)), general = S7 || look ? [] : IDX.find("concert", { keep: (a) => !FIGURES.has(a.id) && !DEC.has(a.cat) && a.look !== "card" && (!color || a.color === color) && (!style || a.st.includes(style)), floor: 0.7, boost: (a) => RANK[a.look] }).list.slice(0, 9);
-      return { list: own2, partial: false, tips: [], outside: S7 && !own2.length ? A7.hits.flatMap((a) => artistAssets(a.id)).length : 0, artists: A7.hits, sure: true, general, photos: S7 ? [] : mine.filter((m) => ids.has(m.artist)) };
+      const ids = new Set(A11.hits.map((a) => a.id)), own2 = A11.hits.flatMap((a) => artistAssets(a.id)).filter((a) => (!S11 || S11.has(a.id)) && (!look || a.look === look)), general = S11 || look ? [] : IDX.find("concert", { keep: (a) => !FIGURES.has(a.id) && !DEC.has(a.cat) && a.look !== "card" && (!color || a.color === color) && (!style || a.st.includes(style)), floor: 0.7, boost: (a) => RANK[a.look] }).list.slice(0, 9);
+      return { list: own2, partial: false, tips: [], outside: S11 && !own2.length ? A11.hits.flatMap((a) => artistAssets(a.id)).length : 0, artists: A11.hits, sure: true, general, photos: S11 ? [] : mine.filter((m) => ids.has(m.artist)) };
     };
-    if (A7.sure && (!cat || cat === "artists" || cat === "party")) return named();
+    if (A11.sure && (!cat || cat === "artists" || cat === "party")) return named();
     if (!words3) {
-      let l = S7 ? [...S7].map(asset).filter((a) => a && a.kind !== "phrase" && keep2(a)) : (cat ? members(cat) : ASSETS).filter(cat === "artists" ? (a) => !look || a.look === look : keep2);
-      if (!S7) l = [...l].sort((a, b2) => DEC.has(a.cat) - DEC.has(b2.cat) || RANK[b2.look] - RANK[a.look]);
+      let l = S11 ? [...S11].map(asset).filter((a) => a && a.kind !== "phrase" && keep2(a)) : (cat ? members(cat) : ASSETS).filter(cat === "artists" ? (a) => !look || a.look === look : keep2);
+      if (!S11) l = [...l].sort((a, b2) => DEC.has(a.cat) - DEC.has(b2.cat) || RANK[b2.look] + 2 * lean(b2.id) - RANK[a.look] - 2 * lean(a.id));
       return { list: l, partial: false, tips: [], outside: 0 };
     }
-    const r = IDX.find(q, { keep: keep2, boost: (a) => RANK[a.look] + (DEC.has(a.cat) ? -0.12 : 0) - (FIGURES.has(a.id) ? 0.6 : 0) });
+    const r = IDX.find(q, { keep: keep2, boost: (a) => (a.look === "gloss" && a.cat !== "tech" ? 0.08 : RANK[a.look]) + lean(a.id) + (DEC.has(a.cat) ? -0.12 : 0) - (FIGURES.has(a.id) ? 0.6 : 0) });
     let tips = [], outside2 = 0;
     if (!r.list.length) {
-      if (S7 || cat || look || color || style) outside2 = IDX.find(q).list.length;
-      if (!outside2 && A7.hits.length && ["loose", "typing", "typo"].includes(A7.how)) return named();
+      if (S11 || cat || look || color || style) outside2 = IDX.find(q).list.length;
+      if (!outside2 && A11.hits.length && ["loose", "typing", "typo"].includes(A11.how)) return named();
       if (!outside2) tips = suggest(q).map((id) => ({ id, ar: CONCEPTS[id][0], en: CONCEPTS[id][1] }));
     }
-    return { list: r.list, partial: r.partial, tips, outside: outside2, device: words3 && parse(q).some((u) => ["word", "prefix"].includes(u.how) && ["phone", "laptop", "tablet", "watch", "earbuds", "hobbygame"].some((c2) => u.c.get(c2) >= 0.9)), artists: S7 || look || color || style ? [] : A7.hits };
+    return { list: r.list, partial: r.partial, tips, outside: outside2, device: words3 && parse(q).some((u) => ["word", "prefix"].includes(u.how) && ["phone", "laptop", "tablet", "watch", "earbuds", "hobbygame"].some((c2) => u.c.get(c2) >= 0.9)), artists: S11 || look || color || style ? [] : A11.hits };
   }
   var searchPhrases = (q, lang = "all") => {
-    const l = PHRASES.filter((p2) => lang === "all" || p2.lang === lang), w = fold(q || "");
-    if (!w) return l;
-    const plain = l.filter((p2) => fold(p2.text).includes(w)), ids = new Set(PIDX.find(q).list.map((p2) => p2.id));
+    const l = PHRASES.filter((p2) => lang === "all" || p2.lang === lang), w2 = fold(q || "");
+    if (!w2) return l;
+    const plain = l.filter((p2) => fold(p2.text).includes(w2)), ids = new Set(PIDX.find(q).list.map((p2) => p2.id));
     return [...plain, ...l.filter((p2) => ids.has(p2.id) && !plain.includes(p2))];
   };
   var catsFor = (q) => {
@@ -3306,11 +3843,20 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     ["calm", "هدوء وراحة", "Calm", "cg-journal-study_selfcare"],
     ["faith", "روحانيات", "Faith", "cg-prayer-study_selfcare"],
     ["family", "عائلتي", "Family", "family"],
-    ["medicine", "طب", "Medicine", "i-stetho"],
+    ["medicine", "طب", "Medicine", "g-stetho"],
     ["art", "رسم وفن", "Art", "cg-designer-business_clean"],
-    ["health", "أكل صحي", "Healthy food", "cg-breakfast-study_selfcare"]
+    ["health", "أكل صحي", "Healthy food", "cg-breakfast-study_selfcare"],
+    ["university", "جامعتي", "My university", "i-campus"],
+    ["engineering", "هندسة", "Engineering", "g-hardhat"],
+    ["football", "كرة قدم", "Football", "i-football"],
+    ["camping", "تخييم", "Camping", "i-tent"],
+    ["hobbygame", "ألعاب", "Gaming", "g-gamepad"],
+    ["motorbike", "ماطور", "Motorbike", "g-motorbike"]
   ].filter((g2) => asset(g2[3]));
   var AREA_ALIAS = { work: "office", hobby: "art", nature: "nature" };
+  var goalsFor = () => V.g !== "m" ? GOALS : GOALS.filter((g2) => g2[0] !== "makeup").sort((a, b2) => (ORDER.indexOf(a[0]) + 99) % 99 - (ORDER.indexOf(b2[0]) + 99) % 99).map((g2) => asset(COVER[g2[0]]) ? [g2[0], g2[1], g2[2], COVER[g2[0]]] : g2);
+  var shelfCover = (id, cover2) => V.g === "m" && asset(SHELF[id]) ? SHELF[id] : cover2;
+  var firstGoals = () => V.g === "m" ? ["car", "project", "travel"] : ["concert", "car", "project"];
 
   // src/core/store.js
   var store_exports = {};
@@ -3391,8 +3937,8 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       setTimeout(() => URL.revokeObjectURL(u), 2e3);
     }
   }
-  async function saveBlob(id, blob, w, h2) {
-    await put2("blobs", id, { id, type: blob.type, buf: await blob.arrayBuffer(), w, h: h2, at: Date.now() });
+  async function saveBlob(id, blob, w2, h2) {
+    await put2("blobs", id, { id, type: blob.type, buf: await blob.arrayBuffer(), w: w2, h: h2, at: Date.now() });
     return id;
   }
   async function dropProject(id, docIds, keep2) {
@@ -3421,6 +3967,21 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     const s = wrap(a.w, a.h, [a.art()], a.bx, a.by);
     return px ? s.replace(/width="[^"]+" height="[^"]+"/, `width="${Math.round(px)}" height="${Math.round(px * a.h / a.w)}"`) : s;
   };
+  var files = /* @__PURE__ */ new Map();
+  var fileURL = (id) => self.VBS_WORLD?.[id] ? url(self.VBS_WORLD[id]) : `world/${id}.svg`;
+  var fileSvg = (a, px) => {
+    if (!files.has(a.file)) {
+      const own2 = self.VBS_WORLD?.[a.file], p2 = (own2 ? Promise.resolve(own2) : fetch(fileURL(a.file)).then((r) => {
+        if (!r.ok) throw new Error(r.status);
+        return r.text();
+      })).catch((e) => {
+        files.delete(a.file);
+        throw Object.assign(new Error("picture not available: " + a.id), { name: "PictureError", cause: e });
+      });
+      files.set(a.file, p2);
+    }
+    return files.get(a.file).then((s) => s.replace(/ width="[^"]+" height="[^"]+"/, ` width="${Math.round(px)}" height="${Math.round(px * a.h / a.w)}"`));
+  };
   var url = (svg) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   var cached = (k2, f3) => {
     if (!svgCache.has(k2)) {
@@ -3434,14 +3995,14 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   var assetImage = (a, px, full = false) => a.src === "raster" ? cached(a.id, () => loadImg(rasterURL(a.id))).catch((e) => {
     if (full || small(a.id) === rasterURL(a.id)) throw Object.assign(new Error("picture not available: " + a.id), { name: "PictureError", cause: e });
     return loadImg(small(a.id));
-  }) : (px = Math.min(2600, Math.ceil(Math.max(64, px) / 160) * 160), cached(a.id + "@" + px, () => loadImg(url(svgOf(a, px)))));
+  }) : (px = Math.min(2600, Math.ceil(Math.max(64, px) / 160) * 160), cached(a.id + "@" + px, async () => loadImg(url(a.file ? await fileSvg(a, px) : svgOf(a, px)))));
   var small = (id) => rasterURL(id);
   var setThumbURL = (f3) => small = f3;
   var cardThumbs = /* @__PURE__ */ new Map();
-  var thumbURL = (a) => a.src === "raster" ? small(a.id) : a.src === "card" ? cardThumbs.get(V.g + a.id) || "" : url(svgOf(a));
+  var thumbURL = (a) => a.src === "raster" ? small(a.id) : a.src === "card" ? cardThumbs.get(V.g + a.id) || "" : a.file ? fileURL(a.file) : url(svgOf(a));
   async function thumb(a) {
     if (a.src !== "card" || cardThumbs.has(V.g + a.id)) return thumbURL(a);
-    const w = CARD_AR[a.make.tpl] >= 1 ? 260 : 190, p2 = a.make.art && asset(a.make.art), c2 = drawCard({ ...a.make, a: own(a.make.a), b: own(a.make.b), c: own(a.make.c) }, w, w / CARD_AR[a.make.tpl], p2 ? await assetImage(p2, w) : null);
+    const w2 = CARD_AR[a.make.tpl] >= 1 ? 260 : 190, p2 = a.make.art && asset(a.make.art), c2 = drawCard({ ...a.make, a: own(a.make.a), b: own(a.make.b), c: own(a.make.c) }, w2, w2 / CARD_AR[a.make.tpl], p2 ? await assetImage(p2, w2) : null);
     cardThumbs.set(V.g + a.id, c2.toDataURL("image/webp", 0.85));
     free(c2);
     return cardThumbs.get(V.g + a.id);
@@ -3535,7 +4096,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       x.fillStyle = i.framec;
       x.fillRect(0, 0, W3, H);
       x.globalCompositeOperation = "destination-out";
-      const r = W3 * 0.018, st = W3 * 0.058, a = Math.round(W3 / st), b2 = Math.round(H / st);
+      const r = W3 * 0.018, st4 = W3 * 0.058, a = Math.round(W3 / st4), b2 = Math.round(H / st4);
       for (let k2 = 0; k2 <= a; k2++) for (const y of [0, H]) {
         x.beginPath();
         x.arc(k2 * W3 / a, y, r, 0, 7);
@@ -3721,7 +4282,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     return o;
   }
   var lookKey = (i) => {
-    const { x, y, op, lock, group, id, hidden, pw, role, name, base, fs, hand, cutok, apart, was, ...r } = i;
+    const { x, y, op, lock: lock2, group, id, hidden, pw, role, name, base: base2, fs, hand, cutok, apart, was, ...r } = i;
     r.rot = Math.round(i.rot / 12);
     return JSON.stringify(r);
   };
@@ -3760,7 +4321,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     const c2 = mk(T4, T4), x = c2.getContext("2d"), r = rng(kind.length * 77 + 3);
     x.fillStyle = col;
     x.fillRect(0, 0, T4, T4);
-    const d = "#000000", w = "#ffffff";
+    const d = "#000000", w2 = "#ffffff";
     if (kind === "cork") {
       for (let i = 0; i < 5200; i++) {
         x.fillStyle = [mix(col, "#5a3312", 0.55), mix(col, "#f7d9a4", 0.6), mix(col, "#8a5526", 0.5), mix(col, "#3d200a", 0.6)][i % 4];
@@ -3771,7 +4332,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     if (kind === "kraft") {
       x.lineWidth = 1.1;
       for (let i = 0; i < 3400; i++) {
-        x.strokeStyle = i % 2 ? mix(col, "#4a2a0d", 0.7) : mix(col, w, 0.7);
+        x.strokeStyle = i % 2 ? mix(col, "#4a2a0d", 0.7) : mix(col, w2, 0.7);
         x.globalAlpha = 0.13 + r() * 0.16;
         const a = r() * T4, b2 = r() * T4, q = r() * 6.28, l = 5 + r() * 18;
         x.beginPath();
@@ -3783,10 +4344,10 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     if (kind === "linen" || kind === "velvet") {
       for (let i = 0; i < T4; i += 4) {
         x.globalAlpha = 0.05 + r() * (kind === "linen" ? 0.1 : 0.05);
-        x.fillStyle = r() > 0.5 ? d : w;
+        x.fillStyle = r() > 0.5 ? d : w2;
         x.fillRect(i, 0, 2, T4);
         x.globalAlpha = 0.05 + r() * (kind === "linen" ? 0.1 : 0.05);
-        x.fillStyle = r() > 0.5 ? d : w;
+        x.fillStyle = r() > 0.5 ? d : w2;
         x.fillRect(0, i, T4, 2);
       }
     }
@@ -3794,7 +4355,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       for (let p2 = 0; p2 < 4; p2++) {
         const y0 = p2 * 256;
         x.globalAlpha = 0.12;
-        x.fillStyle = p2 % 2 ? d : w;
+        x.fillStyle = p2 % 2 ? d : w2;
         x.fillRect(0, y0, T4, 256);
         for (let i = 0; i < 46; i++) {
           x.globalAlpha = 0.07 + r() * 0.13;
@@ -3813,7 +4374,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     if (kind === "chalk") {
       for (let i = 0; i < 60; i++) {
         x.globalAlpha = 0.012 + r() * 0.02;
-        x.fillStyle = w;
+        x.fillStyle = w2;
         wrapDot(x, r() * T4, r() * T4, 60 + r() * 150);
       }
     }
@@ -4031,7 +4592,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       real: r.real && typeof r.real === "object" ? { w: num2(r.real.w, 5, 300, 50), h: num2(r.real.h, 5, 300, 70) } : null,
       items: r.items.slice(0, 600).map(sanitizeItem).filter(Boolean),
       goals: { word: str(g2.word, 40), list: (Array.isArray(g2.list) ? g2.list : []).slice(0, 3).map((q) => ({ t: str(q?.t, 120), step: str(q?.step, 160), date: /^\d{4}-\d\d-\d\d$/.test(q?.date) ? q.date : "" })) },
-      areas: (Array.isArray(r.areas) ? r.areas : []).filter((x) => typeof x === "string").slice(0, 12),
+      areas: (Array.isArray(r.areas) ? r.areas : []).filter((x) => typeof x === "string").slice(0, 200),
       style: str(r.style, 20),
       created: num2(r.created, 0, 1e14, Date.now()),
       updated: num2(r.updated, 0, 1e14, Date.now())
@@ -4043,9 +4604,9 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     return !p2 || p2[6];
   };
   var blobIds = (doc) => [...new Set(doc.items.flatMap((i) => i.type === "image" ? [i.img, i.orig, i.mask] : []).filter(Boolean))];
-  var aabb = (w, h2, deg) => {
+  var aabb = (w2, h2, deg) => {
     const a = deg * Math.PI / 180, c2 = Math.abs(Math.cos(a)), s = Math.abs(Math.sin(a));
-    return [w * c2 + h2 * s, w * s + h2 * c2];
+    return [w2 * c2 + h2 * s, w2 * s + h2 * c2];
   };
   var History = class {
     constructor(limit = 120) {
@@ -4240,7 +4801,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         const i = this.doc.items.find((q) => q.id === id), n = this.nodes.get(id);
         if (!i || !n) continue;
         this.busy++;
-        const w = i.w, res = +key2.slice(key2.lastIndexOf("@") + 1);
+        const w2 = i.w, res = +key2.slice(key2.lastIndexOf("@") + 1);
         render({ ...i }, res, { max: 1800 }).then((s) => {
           if (n.want !== key2 || !n.el.isConnected) return free(s.canvas);
           const k2 = U / s.ppc, c2 = s.canvas;
@@ -4249,7 +4810,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
           n.el.replaceChildren(c2);
           free(old);
           n.cv = c2;
-          n.w = w;
+          n.w = w2;
           n.key = key2;
           const m = 56 / Math.max(c2.width, c2.height), q = mk(c2.width * m, c2.height * m);
           q.getContext("2d").drawImage(c2, 0, 0, q.width, q.height);
@@ -4270,12 +4831,12 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       return !this.busy && !this.queue.size ? Promise.resolve() : new Promise((r) => (this.idle ||= []).push(r));
     }
     /** is this item painted at the point? soft: its box is enough */
-    touches(i, px, py, pad = 0, soft = false) {
+    touches(i, px, py, pad = 0, soft3 = false) {
       const [x, y] = this.toCm(px, py), n = this.nodes.get(i.id);
       if (!n) return false;
       const a = -i.rot * Math.PI / 180, dx = x - i.x, dy = y - i.y, lx = dx * Math.cos(a) - dy * Math.sin(a), ly = dx * Math.sin(a) + dy * Math.cos(a), g2 = pad / (U * this.v.z);
       if (Math.abs(lx) > i.w / 2 + i.out + g2 || Math.abs(ly) > i.h / 2 + i.out + g2 + (i.tape && i.tape !== "none" ? 1 : 0)) return false;
-      if (soft || !n.hit || Math.min(i.w, i.h) * U * this.v.z < 34) return true;
+      if (soft3 || !n.hit || Math.min(i.w, i.h) * U * this.v.z < 34) return true;
       const s = n.w / i.w, m = n.hit, u = Math.round(m.ax + lx * s * m.k), v = Math.round(m.ay + ly * s * m.k);
       for (let b2 = -1; b2 <= 1; b2++) for (let c2 = -1; c2 <= 1; c2++) if ((m.d[((v + b2) * m.w + u + c2) * 4 + 3] || 0) > 110) return true;
       return false;
@@ -4317,9 +4878,9 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       }
       let a = 1e9, b2 = 1e9, c2 = -1e9, d = -1e9;
       for (const i of list) {
-        const [w, q] = aabb(i.w, i.h, i.rot);
-        a = Math.min(a, i.x - w / 2);
-        c2 = Math.max(c2, i.x + w / 2);
+        const [w2, q] = aabb(i.w, i.h, i.rot);
+        a = Math.min(a, i.x - w2 / 2);
+        c2 = Math.max(c2, i.x + w2 / 2);
         b2 = Math.min(b2, i.y - q / 2);
         d = Math.max(d, i.y + q / 2);
       }
@@ -4329,10 +4890,10 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       const s = this.doc ? this.selected() : [], b2 = this.bounds(s);
       this.box.hidden = !b2;
       if (!b2) return;
-      const k2 = U * this.v.z, w = Math.max(b2.w * k2, 26), q = Math.max(b2.h * k2, 26);
-      this.box.style.cssText = `width:${w}px;height:${q}px;transform:translate(${b2.x * k2 + this.v.x - w / 2}px,${b2.y * k2 + this.v.y - q / 2}px) rotate(${b2.rot + (this.g?.spin || 0)}deg)`;
+      const k2 = U * this.v.z, w2 = Math.max(b2.w * k2, 26), q = Math.max(b2.h * k2, 26);
+      this.box.style.cssText = `width:${w2}px;height:${q}px;transform:translate(${b2.x * k2 + this.v.x - w2 / 2}px,${b2.y * k2 + this.v.y - q / 2}px) rotate(${b2.rot + (this.g?.spin || 0)}deg)`;
       this.box.classList.toggle("locked", s.every((i) => i.lock));
-      this.box.classList.toggle("tiny", Math.min(w, q) < 70);
+      this.box.classList.toggle("tiny", Math.min(w2, q) < 70);
       this.box.classList.toggle("low", b2.y * k2 + this.v.y + q / 2 > this.host.clientHeight - 64);
     }
     /** the part of the board on screen, cm */
@@ -4352,8 +4913,8 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       return this.selected().filter((i) => !i.lock).map((i) => ({ i, s: { x: i.x, y: i.y, w: i.w, h: i.h, rot: i.rot, size: i.size, wrap: i.wrap } }));
     }
     begin(type, extra) {
-      const st = this.snapState(), b2 = this.bounds();
-      this.g = { type, st, b: b2, t0: performance.now(), ...extra };
+      const st4 = this.snapState(), b2 = this.bounds();
+      this.g = { type, st: st4, b: b2, t0: performance.now(), ...extra };
       this.last = 0;
     }
     down(e) {
@@ -4381,10 +4942,10 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         return;
       }
       if (this.pts.size > 2) return;
-      const hd = e.target.closest?.("[data-h]")?.dataset.h;
-      if (hd && this.selected().some((i2) => !i2.lock)) {
+      const hd2 = e.target.closest?.("[data-h]")?.dataset.h;
+      if (hd2 && this.selected().some((i2) => !i2.lock)) {
         const b2 = this.bounds(), k2 = U * this.v.z, cx = b2.x * k2 + this.v.x, cy = b2.y * k2 + this.v.y;
-        return this.begin(hd === "rot" ? "rotate" : "scale", { cx, cy, r0: Math.hypot(x - cx, y - cy) || 1, a0: Math.atan2(y - cy, x - cx) });
+        return this.begin(hd2 === "rot" ? "rotate" : "scale", { cx, cy, r0: Math.hypot(x - cx, y - cy) || 1, a0: Math.atan2(y - cy, x - cx) });
       }
       this.tap = { x, y };
       this.held = new Set(this.sel);
@@ -4461,9 +5022,9 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       } else if (g2.type === "scale") this.xform(clamp(Math.hypot(p2.x - g2.cx, p2.y - g2.cy) / g2.r0, 0.05, 20), 0, 0, 0);
       else if (g2.type === "rotate") {
         let a = (Math.atan2(p2.y - g2.cy, p2.x - g2.cx) - g2.a0) * 180 / Math.PI;
-        const base = g2.b.rot + a, near = Math.round(base / 45) * 45;
-        if (e.shiftKey) a = Math.round(base / 15) * 15 - g2.b.rot;
-        else if (Math.abs(base - near) < 3) a = near - g2.b.rot;
+        const base2 = g2.b.rot + a, near2 = Math.round(base2 / 45) * 45;
+        if (e.shiftKey) a = Math.round(base2 / 15) * 15 - g2.b.rot;
+        else if (Math.abs(base2 - near2) < 3) a = near2 - g2.b.rot;
         this.xform(1, a, 0, 0);
       } else if (g2.type === "pinch" && P3[1]) {
         g2.moved = true;
@@ -4480,10 +5041,10 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         this.auto = false;
         this.apply();
       } else if (g2.type === "marquee") {
-        const a = Math.min(g2.x, p2.x), b2 = Math.min(g2.y, p2.y), w = Math.abs(p2.x - g2.x), q = Math.abs(p2.y - g2.y);
+        const a = Math.min(g2.x, p2.x), b2 = Math.min(g2.y, p2.y), w2 = Math.abs(p2.x - g2.x), q = Math.abs(p2.y - g2.y);
         this.mq.hidden = false;
-        this.mq.style.cssText = `transform:translate(${a}px,${b2}px);width:${w}px;height:${q}px`;
-        const [x0, y0] = this.toCm(a, b2), [x1, y1] = this.toCm(a + w, b2 + q);
+        this.mq.style.cssText = `transform:translate(${a}px,${b2}px);width:${w2}px;height:${q}px`;
+        const [x0, y0] = this.toCm(a, b2), [x1, y1] = this.toCm(a + w2, b2 + q);
         this.select([...g2.base, ...this.doc.items.filter((i) => !i.lock && !i.hidden && i.x > x0 && i.x < x1 && i.y > y0 && i.y < y1).map((i) => i.id)], true);
       }
       this.drawSel();
@@ -4511,7 +5072,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       }
     }
     snapTo(x, y, b2, tol) {
-      const [w, q] = aabb(b2.w, b2.h, b2.rot), B = this.doc.board, ids = this.sel, xs = [0, B.w / 2, B.w], ys = [0, B.h / 2, B.h];
+      const [w2, q] = aabb(b2.w, b2.h, b2.rot), B = this.doc.board, ids = this.sel, xs = [0, B.w / 2, B.w], ys = [0, B.h / 2, B.h];
       for (const i of this.doc.items) if (!ids.has(i.id) && !i.hidden) {
         xs.push(i.x);
         ys.push(i.y);
@@ -4523,7 +5084,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
           if (Math.abs(d) < tol && (!r || Math.abs(d) < Math.abs(r.d))) r = { d, l };
         }
         return r;
-      }, a = best(x, w / 2, xs), c2 = best(y, q / 2, ys);
+      }, a = best(x, w2 / 2, xs), c2 = best(y, q / 2, ys);
       return { dx: a?.d || 0, dy: c2?.d || 0, gx: a?.l, gy: c2?.l };
     }
     guides(s) {
@@ -4638,7 +5199,8 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     const a = asset(id), dec2 = ["decor", "tape", "paper", "doodle"].includes(a.cat);
     if (a.src === "card") {
       const { out, fin, frame, tape, outc, ...q } = o;
-      return mkItem({ type: "card", ...a.make, a: own(a.make.a), b: own(a.make.b), c: own(a.make.c), sh: 0.45, ...q });
+      const art = V.g === "m" && CARD_ART[a.make.art];
+      return mkItem({ type: "card", ...a.make, ...art ? { art } : {}, a: own(a.make.a), b: own(a.make.b), c: own(a.make.c), sh: 0.45, ...q });
     }
     return mkItem({ type: "sticker", asset: id, role: dec2 ? "decor" : "", sh: a.cat === "doodle" ? 0.2 : 0.5, ...o });
   };
@@ -4661,7 +5223,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   }
   var DEC2 = /* @__PURE__ */ new Set(["decor", "tape", "doodle", "paper", "habit", "date"]);
   var isPic = (a) => a.kind2 === "pic" || a.cat === "scene";
-  var PHRASE_AREA = { concert: "party", singer: "party", birthday: "party", party: "party", project: "business", cafe: "business", content: "business", freelance: "business", office: "business", engagement: "wedding", apartment: "home", villa: "home", paris: "travel", istanbul: "travel", dubai: "travel", beach: "travel", graduation: "study", reading: "study", medicine: "study", makeup: "beauty", gym: "health", savings: "money", gold: "money" };
+  var PHRASE_AREA = { concert: "party", singer: "party", birthday: "party", party: "party", project: "business", cafe: "business", content: "business", freelance: "business", office: "business", engagement: "wedding", apartment: "home", villa: "home", paris: "travel", istanbul: "travel", dubai: "travel", beach: "travel", graduation: "study", reading: "study", medicine: "medicine", engineering: "engineering", university: "university", football: "football", hobbygame: "hobbygame", camping: "camping", motorbike: "motorbike", makeup: "beauty", gym: "health", savings: "money", gold: "money" };
   var serves = (id, goal) => {
     const C2 = conceptsOf(id);
     let v = C2.get(goal) || 0;
@@ -4670,35 +5232,35 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   };
   var FILL2 = ["i-flowers", "i-coffee", "i-camera", "i-polaroids", "i-books", "i-lamp", "i-tea", "r-candle", "r-coffee", "r-tulips", "r-succulent", "i-perfume", "r-sunglasses", "i-window"];
   function pools(areas, style, r, lang = "ar") {
-    const S7 = styleOf(style), A7 = (areas.length ? areas : ["concert", "car", "project"]).map((x) => AREA_ALIAS[x] || x).filter((x) => CONCEPTS[x]), score = (a, g2) => {
-      const v = serves(a.id, g2), f3 = S7.fam[a.look] ?? 0;
-      return v < 0.33 || !f3 ? 0 : v * 2 + f3 * 0.7 + (a.st.includes(S7.id) ? 0.9 : 0) + r() * 0.7;
+    const S11 = styleOf(style), A0 = (areas.length ? areas : firstGoals()).map((x) => AREA_ALIAS[x] || x).filter((x) => CONCEPTS[x]), k0 = A0.length > 6 ? Math.floor(r() * A0.length) : 0, A11 = [...A0.slice(k0), ...A0.slice(0, k0)], fam = V.g === "m" ? { gloss: 2.4, ...S11.fam } : S11.fam, score = (a, g2) => {
+      const v = serves(a.id, g2), f3 = fam[a.look] ?? 0;
+      return v < 0.33 || !f3 ? 0 : v * 2 + f3 * 0.7 + (a.st.includes(S11.id) ? 0.9 : 0) + r() * 0.7;
     };
-    const pick = (test) => A7.map((g2) => {
-      const l = ASSETS.filter((a) => !DEC2.has(a.cat) && !FIGURES.has(a.id) && test(a)).map((a) => [score(a, g2), a]).filter((q) => q[0] > 0).sort((x, y) => y[0] - x[0]), o = [], seen = {};
+    const pick = (test) => A11.map((g2) => {
+      const l = ASSETS.filter((a) => !DEC2.has(a.cat) && !FIGURES.has(a.id) && !a.file && !offhand(a.id) && test(a)).map((a) => [score(a, g2), a]).filter((q) => q[0] > 0).sort((x, y) => y[0] - x[0]), o = [], seen = {};
       while (l.length) {
         let n = l.findIndex(([, a2]) => (seen[a2.look] || 0) <= Math.min(...Object.values({ x: 9, ...Object.fromEntries([...new Set(l.map((q) => q[1].look))].map((k2) => [k2, seen[k2] || 0])) })));
         if (n < 0) n = 0;
         const [, a] = l.splice(n, 1)[0];
-        seen[a.look] = (seen[a.look] || 0) + (a.look === "photo" ? 0.28 : S7.fam[a.look] >= 2 ? 0.7 : 1);
+        seen[a.look] = (seen[a.look] || 0) + (a.look === "photo" ? 0.28 : fam[a.look] >= 2 ? 0.7 : 1);
         o.push(a.id);
       }
       return o;
     });
     const twin = /* @__PURE__ */ new Set(), once = (id) => {
-      const k0 = id.replace(/^(r|i|p|c)-/, ""), k2 = { stethoscope: "stetho", shopping: "bags", rings: "ring", cup: "coffee", gift2: "gift", sneaker: "shoe", palette: "paints", house: "villa", "heart-balloon": "balloons", piggy: "coins", jar: "coins", suitcase2: "suitcase", plane: "airplane", istikan: "tea", candle: "candle" }[k0] || k0;
+      const k02 = id.replace(/^(r|i|p|c)-/, ""), k2 = { stethoscope: "stetho", shopping: "bags", rings: "ring", cup: "coffee", gift2: "gift", sneaker: "shoe", palette: "paints", house: "villa", "heart-balloon": "balloons", piggy: "coins", jar: "coins", suitcase2: "suitcase", plane: "airplane", istikan: "tea", candle: "candle" }[k02] || k02;
       if (twin.has(k2)) return false;
       twin.add(k2);
       return true;
     };
-    const pics = turn(pick(isPic)), cards = turn(pick((a) => a.src === "card")).filter(once), drawn = cards.slice(0, 2).map((c2) => asset(c2).make.art).filter(Boolean).forEach(once), goals2 = turn(pick((a) => a.src !== "card" && !isPic(a))).filter(once), P22 = A7.map((x) => PHRASE_AREA[x] || x);
-    const have = /* @__PURE__ */ new Set([...goals2, ...cards]), calm = shuffle(FILL2.filter((x) => asset(x) && !have.has(x) && (S7.fam[asset(x).look] ?? 0) > 0), r);
+    const pics = turn(pick(isPic)), cards = turn(pick((a) => a.src === "card")).filter(once), drawn = cards.slice(0, 2).map((c2) => asset(c2).make.art).filter(Boolean).forEach(once), goals2 = turn(pick((a) => a.src !== "card" && !isPic(a))).filter(once), P22 = A11.map((x) => PHRASE_AREA[x] || x);
+    const have = /* @__PURE__ */ new Set([...goals2, ...cards]), calm = shuffle(FILL2.filter((x) => asset(x) && !offhand(x) && !have.has(x) && (S11.fam[asset(x).look] ?? 0) > 0), r);
     for (const x of calm) if (goals2.length < 9 && once(x)) goals2.push(x);
     const ph = turn(P22.map((x) => shuffle(PHRASES.filter((p2) => p2.lang === lang && p2.areas.includes(x)), r))), gen = shuffle(PHRASES.filter((p2) => p2.lang === lang && !p2.areas.length), r);
-    return { S: S7, goals: goals2, cards, pics, scenes: pics, phrases: turn([ph, gen]), decor: shuffle(S7.decor, r) };
+    return { S: S11, goals: goals2, cards, pics, scenes: pics, phrases: turn([ph, gen]), decor: shuffle(S11.decor.filter((x) => !offhand(x)), r) };
   }
   function honest(items, board, P3) {
-    const doc = { board }, spare = [.../* @__PURE__ */ new Set([...P3.goals, ...P3.cards, ...FILL2])].filter((id) => asset(id).look !== "photo" && widest(asset(id), doc) > board.w * 0.4 && !items.some((q) => q.asset === id || q.art && q.art === id));
+    const doc = { board }, spare = [.../* @__PURE__ */ new Set([...P3.goals, ...P3.cards, ...FILL2])].filter((id) => !offhand(id) && asset(id).look !== "photo" && widest(asset(id), doc) > board.w * 0.4 && !items.some((q) => q.asset === id || q.art && q.art === id));
     return items.map((i) => {
       const a = i.type === "sticker" && asset(i.asset), m = a ? widest(a, doc) : Infinity;
       if (i.w <= m) return i;
@@ -4713,38 +5275,38 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   }
   var compose = (o) => honest(arrange(o), { preset: "custom", ...o.board }, pools(o.areas || [], o.style || "editorial", rng((o.seed || 1) * 7919 + 11), o.lang || "ar"));
   function arrange({ areas = [], style = "editorial", board, word: word3 = "", lang = "ar", seed = 1, photos: photos2 = [] }) {
-    const r = rng(seed * 7919 + 11), P3 = pools(areas, style, r, lang), { S: S7 } = P3, W3 = board.w, H = board.h, u = Math.sqrt(W3 * H) / 24.97, items = [], ar = W3 / H, j = (v) => (r() - 0.5) * 2 * v, out = S7.out * u;
-    const pics = [...P3.pics], cset = [...P3.cards], card2 = (id, o = {}) => stickerItem(id, { ink: S7.card[0], paper: S7.card[1], acc: S7.card[2], ...o });
+    const r = rng(seed * 7919 + 11), P3 = pools(areas, style, r, lang), { S: S11 } = P3, W3 = board.w, H = board.h, u = Math.sqrt(W3 * H) / 24.97, items = [], ar = W3 / H, j = (v) => (r() - 0.5) * 2 * v, out = S11.out * u;
+    const pics = [...P3.pics], cset = [...P3.cards], card2 = (id, o = {}) => stickerItem(id, { ink: S11.card[0], paper: S11.card[1], acc: S11.card[2], ...o });
     const pic = (n, extra = {}) => {
-      const f3 = S7.frames[n % S7.frames.length], t3 = S7.tapes[n % S7.tapes.length], o = { frame: f3, tape: t3, out: f3 === "none" && S7.outpic ? S7.outpic * u : f3 === "round" || f3 === "arch" || f3 === "circle" || f3 === "heart" ? S7.mode === "gallery" ? 0 : out : 0, fin: S7.fin === "vintage" ? "vintage" : "auto", ...extra };
+      const f3 = S11.frames[n % S11.frames.length], t3 = S11.tapes[n % S11.tapes.length], o = { frame: f3, tape: t3, out: f3 === "none" && S11.outpic ? S11.outpic * u : f3 === "round" || f3 === "arch" || f3 === "circle" || f3 === "heart" ? S11.mode === "gallery" ? 0 : out : 0, fin: S11.fin === "vintage" ? "vintage" : "auto", ...extra };
       if (photos2[n]) return mkItem({ type: "image", img: photos2[n].id, ar: photos2[n].w / photos2[n].h, ...o });
       const id = pics.shift();
       if (id) return stickerItem(id, asset(id).look === "photo" && asset(id).grp !== "astra" ? { ...o, frame: "none", tape: "none", out: 0, fin: "auto" } : o);
       const k3 = n % 2 === 0 || n < 2 ? cset.shift() : null;
       return k3 ? card2(k3) : stk(next() || "eucalyptus");
     };
-    const stk = (id, o = {}) => asset(id).src === "card" ? card2(id) : stickerItem(id, { out: asset(id).cat === "scene" ? 0 : out, outc: S7.outc || "#ffffff", fin: S7.fin === "print" && asset(id).look !== "real" ? "print" : "auto", ...o });
+    const stk = (id, o = {}) => asset(id).src === "card" ? card2(id) : stickerItem(id, { out: asset(id).cat === "scene" ? 0 : out, outc: S11.outc || "#ffffff", fin: S11.fin === "print" && asset(id).look !== "real" ? "print" : "auto", ...o });
     let tn = 0;
     const say = (p2, o = {}) => {
-      const t3 = S7.treats[tn % S7.treats.length], [ink, paper] = S7.recolor ? S7.recolor[tn % S7.recolor.length] : [p2.ink, p2.paper];
+      const t3 = S11.treats[tn % S11.treats.length], [ink, paper] = S11.recolor ? S11.recolor[tn % S11.recolor.length] : [p2.ink, p2.paper];
       tn++;
       const mk1 = t3 === "marker" && !["#ffe08a", "#fbd3de", "#a5dcc4", "#ffd9e6", "#cdeefb"].includes(paper);
-      return phraseItem(p2, { treat: t3, ink: t3 === "marker" ? "#1d2238" : ink, paper: mk1 ? "#ffe08a" : paper, ...S7.mode === "gallery" ? { font: S7.title[1] } : {}, ...o });
+      return phraseItem(p2, { treat: t3, ink: t3 === "marker" ? "#1d2238" : ink, paper: mk1 ? "#ffe08a" : paper, ...S11.mode === "gallery" ? { font: S11.title[1] } : {}, ...o });
     };
-    const sh2 = (n, x, y, w, h2, rot = 0) => {
-      const [c2, pat2] = S7.shapes[n % S7.shapes.length];
-      items.push(mkItem({ type: "shape", shape: S7.shape && n % 2 ? S7.shape : S7.mode === "gallery" ? S7.shape : S7.shape === "rect" ? "rect" : "torn", color: c2, pat: pat2, x, y, w, h: h2, rot, sh: 0.35, seed: seed * 10 + n, role: "decor" }));
+    const sh2 = (n, x, y, w2, h2, rot = 0) => {
+      const [c2, pat2] = S11.shapes[n % S11.shapes.length];
+      items.push(mkItem({ type: "shape", shape: S11.shape && n % 2 ? S11.shape : S11.mode === "gallery" ? S11.shape : S11.shape === "rect" ? "rect" : "torn", color: c2, pat: pat2, x, y, w: w2, h: h2, rot, sh: 0.35, seed: seed * 10 + n, role: "decor" }));
     };
-    const T6 = lang === "ar" ? word3 || { editorial: "سنتي 2027", coquette: "أحلامي الحلوة", clean: "سنة أهدأ", luxury: "سنة تليق بي", film: "حكاية سنتي", scrapbook: "خطة 2027", pastel: "أحلم وأوصل", academia: "فصل جديد", collage: "هاي سنتي" }[S7.id] : word3 || { editorial: "My 2027", coquette: "my sweet year", clean: "a calmer year", luxury: "a golden year", film: "the story of my year", scrapbook: "the 2027 plan", pastel: "dream it, do it", academia: "a new chapter", collage: "THIS IS MY YEAR" }[S7.id];
-    const EN = { editorial: "Playfair Display", coquette: "Dancing Script", clean: "Cormorant Garamond", luxury: "Playfair Display", film: "Abril Fatface", scrapbook: "Special Elite", pastel: "Pacifico", academia: "Playfair Display", collage: "Bebas Neue" }, title = (o = {}) => mkItem({ type: "text", text: T6, treat: S7.title[0], font: lang === "ar" ? S7.title[1] : EN[S7.id], ink: S7.title[2] || "#1d2238", paper: S7.title[3] || "#fffdf8", size: 2.6 * u, seed: seed + 4, sh: 0.55, ...S7.fx || {}, ...o });
+    const T6 = lang === "ar" ? word3 || { editorial: "سنتي 2027", coquette: "أحلامي الحلوة", clean: "سنة أهدأ", luxury: "سنة تليق بي", film: "حكاية سنتي", scrapbook: "خطة 2027", pastel: "أحلم وأوصل", academia: "فصل جديد", collage: "هاي سنتي" }[S11.id] : word3 || { editorial: "My 2027", coquette: "my sweet year", clean: "a calmer year", luxury: "a golden year", film: "the story of my year", scrapbook: "the 2027 plan", pastel: "dream it, do it", academia: "a new chapter", collage: "THIS IS MY YEAR" }[S11.id];
+    const EN = { editorial: "Playfair Display", coquette: "Dancing Script", clean: "Cormorant Garamond", luxury: "Playfair Display", film: "Abril Fatface", scrapbook: "Special Elite", pastel: "Pacifico", academia: "Playfair Display", collage: "Bebas Neue" }, title = (o = {}) => mkItem({ type: "text", text: T6, treat: S11.title[0], font: lang === "ar" ? S11.title[1] : EN[S11.id], ink: S11.title[2] || "#1d2238", paper: S11.title[3] || "#fffdf8", size: 2.6 * u, seed: seed + 4, sh: 0.55, ...S11.fx || {}, ...o });
     const gset = [...P3.goals];
     let gn = 0;
     const next = () => ++gn % 5 === 0 && cset.length ? cset.shift() : gset.shift() || cset.shift(), nextPh = () => P3.phrases.shift(), dc = () => P3.decor.shift();
-    const rect = (x, y, w, h2, col, pat2 = "none") => mkItem({ type: "shape", shape: "rect", color: col, pat: pat2, x, y, w, h: h2, sh: 0, seed: 3, role: "decor" });
-    if (S7.mode === "mag") {
+    const rect = (x, y, w2, h2, col, pat2 = "none") => mkItem({ type: "shape", shape: "rect", color: col, pat: pat2, x, y, w: w2, h: h2, sh: 0, seed: 3, role: "decor" });
+    if (S11.mode === "mag") {
       const pf = { cover: 0, playlist: 1, invite: 2, day: 3 };
       cset.sort((a, b2) => (pf[asset(a).make.tpl] ?? 9) - (pf[asset(b2).make.tpl] ?? 9));
-      const tight = pics[0] && widest(asset(pics[0]), { board: { preset: "custom", ...board } }) < W3 * 0.45, wide2 = ar > 1.05, X = (a) => a * W3, Y = (b2) => b2 * H, [c0, c1, c2] = S7.shapes.map((q2) => q2[0]), put3 = (i, x, y, w, h2, rot = 0) => i && items.push(place(i, X(x), Y(y), X(w), Y(h2), rot)), T1 = (o) => title({ sh: 0, ...o }), big = photos2.length || pics.length && !tight, hero = () => photos2.length || !tight ? pic(0, { frame: "none" }) : cset.length ? (() => {
+      const tight = pics[0] && widest(asset(pics[0]), { board: { preset: "custom", ...board } }) < W3 * 0.45, wide2 = ar > 1.05, X = (a) => a * W3, Y = (b2) => b2 * H, [c0, c1, c2] = S11.shapes.map((q2) => q2[0]), put3 = (i, x, y, w2, h2, rot = 0) => i && items.push(place(i, X(x), Y(y), X(w2), Y(h2), rot)), T1 = (o) => title({ sh: 0, ...o }), big = photos2.length || pics.length && !tight, hero = () => photos2.length || !tight ? pic(0, { frame: "none" }) : cset.length ? (() => {
         const c3 = cset.shift(), art = asset(c3).make.art, at = gset.indexOf(art);
         if (at >= 0) gset.splice(at, 1);
         return card2(c3);
@@ -4762,7 +5324,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         put3(stk(next()), 0.88, 0.76, 0.17, 0.36);
         put3(mkItem({ type: "text", text: "2027", font: "Playfair Display", ink: "#ffffff", treat: "plain", size: 3, ls: 0.04, sh: 0 }), 0.93, 0.27, 0.2, 0.12, 90);
         const p3 = nextPh();
-        if (p3) put3(say(p3, { font: S7.title[1] }), 0.79, 0.475, 0.2, 0.06);
+        if (p3) put3(say(p3, { font: S11.title[1] }), 0.79, 0.475, 0.2, 0.06);
         return items;
       }
       items.push(rect(X(0.36), Y(0.4), X(0.76), Y(0.5), c0), rect(X(0.84), Y(0.72), X(0.34), Y(0.3), c1), rect(X(0.5), Y(0.965), W3 * 1.02, Y(0.075), c2));
@@ -4779,7 +5341,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       if (q) put3(say(q, { font: lang === "ar" ? "El Messiri" : "Cormorant Garamond" }), 0.5, 0.668, 0.3, 0.034);
       return items;
     }
-    if (S7.mode === "mosaic") {
+    if (S11.mode === "mosaic") {
       const wide2 = ar > 1.05, cols2 = wide2 ? 4 : 3, g2 = 0.012 * Math.min(W3, H), cw2 = (W3 - g2 * (cols2 + 1)) / cols2, plan = wide2 ? [[0.62, 0.38], [0.4, 0.6], [0.6, 0.4], [0.45, 0.55]] : ar < 0.62 ? [[0.24, 0.3, 0.2, 0.26], [0.32, 0.18, 0.28, 0.22], [0.2, 0.3, 0.26, 0.24]] : [[0.3, 0.42, 0.28], [0.44, 0.22, 0.34], [0.26, 0.36, 0.38]];
       let n = 0, pn2 = 0;
       const tc = wide2 ? 1 : 1, tr2 = wide2 ? 0 : 1;
@@ -4789,7 +5351,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         col.forEach((f3, y) => {
           const h0 = total * f3, cx = g2 + cw2 / 2 + x * (cw2 + g2), cy = y0 + h0 / 2;
           y0 += h0 + g2;
-          const colr = S7.shapes[n % S7.shapes.length][0];
+          const colr = S11.shapes[n % S11.shapes.length][0];
           items.push(rect(cx, cy, cw2, h0, x === tc && y === tr2 ? "#3b443c" : colr));
           if (x === tc && y === tr2) {
             items.push(place(title({ ink: "#ffffff", sh: 0, wrap: 0 }), cx, cy - h0 * 0.08, cw2 * 0.86, h0 * 0.5));
@@ -4807,14 +5369,14 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       });
       return items;
     }
-    if (S7.mode === "gallery") {
+    if (S11.mode === "gallery") {
       const wide2 = ar > 1.05, m = 0.052 * Math.min(W3, H), cols2 = wide2 ? 4 : 2, rows2 = wide2 ? 2 : ar < 0.62 ? 4 : 3, th2 = wide2 ? H * 0.2 : H * 0.17, cw2 = (W3 - m * (cols2 + 1)) / cols2, ch = (H - th2 - m * (rows2 + 1)) / rows2;
-      items.push(place(title(), W3 / 2, m * 0.6 + th2 * (wide2 || !S7.y27.length ? 0.5 : 0.4), W3 * 0.86, th2 * (wide2 || !S7.y27.length ? 0.86 : 0.7)));
+      items.push(place(title(), W3 / 2, m * 0.6 + th2 * (wide2 || !S11.y27.length ? 0.5 : 0.4), W3 * 0.86, th2 * (wide2 || !S11.y27.length ? 0.86 : 0.7)));
       let n = 0, pn2 = 0;
       for (let y2 = 0; y2 < rows2; y2++) for (let x = 0; x < cols2; x++, n++) {
         const cx = m + cw2 / 2 + x * (cw2 + m), cy = th2 + m + ch / 2 + y2 * (ch + m) - m * 0.3, q = (x + y2) % 2;
         if (q === 0) {
-          const f3 = pic(pn2, { frame: S7.frames[pn2 % S7.frames.length], sh: 0.3 });
+          const f3 = pic(pn2, { frame: S11.frames[pn2 % S11.frames.length], sh: 0.3 });
           pn2++;
           items.push(place(f3, cx, cy - ch * 0.08, cw2, ch * 0.8));
           const p2 = nextPh();
@@ -4825,17 +5387,17 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
           if (a) items.push(place(stk(a, { sh: 0.55 }), cx, cy + ch * 0.05, cw2 * 0.78, ch * 0.7));
         }
       }
-      const y = S7.y27[0];
+      const y = S11.y27[0];
       if (y) items.push(place(stk(y), W3 * (wide2 ? 0.13 : 0.5), m * 0.6 + th2 * (wide2 ? 0.5 : 0.92), W3 * (wide2 ? 0.17 : 0.3), th2 * (wide2 ? 0.6 : 0.36)));
       const d = dc();
       if (d && wide2) items.push(place(stk(d), W3 * 0.9, m * 0.6 + th2 / 2, W3 * 0.12, th2 * 0.7));
       return items;
     }
-    if (S7.mode === "type") {
+    if (S11.mode === "type") {
       const words3 = T6.split(" "), big = words3.length > 3 ? [words3.slice(0, 2).join(" "), words3.slice(2).join(" ")] : words3, wide2 = ar > 1.05, zone = wide2 ? { x: 0, y: 0, w: W3 * 0.52, h: H } : { x: 0, y: 0, w: W3, h: H * 0.42 };
       sh2(0, zone.w * 0.5, zone.h * 0.52, zone.w * 0.9, zone.h * 0.86, -2.5);
       sh2(2, wide2 ? W3 * 0.78 : W3 * 0.5, wide2 ? H * 0.5 : H * 0.73, wide2 ? W3 * 0.38 : W3 * 0.9, wide2 ? H * 0.84 : H * 0.44, 2);
-      big.forEach((w, n2) => items.push(place(title({ text: w, seed: n2 + 2, ink: n2 % 2 ? S7.shapes[1][0] === "#241a2c" ? "#e6b93f" : "#1d2238" : "#fffdf8", sh: 0 }), zone.w * 0.5, zone.h * (0.14 + (n2 + 0.5) * 0.74 / big.length), zone.w * 0.86, zone.h * 0.74 / big.length * 1.45, -2.5)));
+      big.forEach((w2, n2) => items.push(place(title({ text: w2, seed: n2 + 2, ink: n2 % 2 ? S11.shapes[1][0] === "#241a2c" ? "#e6b93f" : "#1d2238" : "#fffdf8", sh: 0 }), zone.w * 0.5, zone.h * (0.14 + (n2 + 0.5) * 0.74 / big.length), zone.w * 0.86, zone.h * 0.74 / big.length * 1.45, -2.5)));
       const box = wide2 ? [W3 * 0.56, 0, W3 * 0.44, H] : [0, H * 0.46, W3, H * 0.54], C2 = wide2 ? 2 : 3, Rr = wide2 ? 3 : ar < 0.62 ? 3 : 2;
       let n = 0;
       for (let y2 = 0; y2 < Rr; y2++) for (let x = 0; x < C2; x++, n++) {
@@ -4850,7 +5412,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         const p2 = nextPh();
         if (p2) items.push(place(say(p2, { font: lang === "ar" ? "Lalezar" : "Anton" }), W3 * x, H * y2, W3 * (wide2 ? 0.24 : 0.46), H * 0.06, j(3)));
       }
-      const y = S7.y27[0];
+      const y = S11.y27[0];
       if (y) items.push(place(stk(y), W3 * (wide2 ? 0.5 : 0.8), H * (wide2 ? 0.1 : 0.427), W3 * (wide2 ? 0.2 : 0.3), H * (wide2 ? 0.13 : 0.08), 5));
       [[0.93, 0.05], [0.06, 0.44]].forEach(([x, y2]) => {
         const d = dc();
@@ -4858,12 +5420,12 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       });
       return items;
     }
-    const cols = ar < 0.9 ? 3 : ar < 1.25 ? 4 : 5, rows = Math.max(2, Math.round(cols / ar * (ar < 0.62 ? 0.72 : 0.94))), tr = Math.floor(rows / 2) - (rows % 2 ? 0 : 1) + (ar > 1.05 ? 1 : 0), th = H * (ar > 1.05 ? 0.24 : ar < 0.62 ? 0.14 : 0.17), mg = 0.022 * Math.min(W3, H), chh = (H - th - 2 * mg) / rows, cw = (W3 - 2 * mg) / cols, k2 = 0.93, low = [], mid = [], top = [];
+    const cols = (ar < 0.9 ? 3 : ar < 1.25 ? 4 : 5) + (areas.length > 9 && Math.min(W3, H) > 18 ? 1 : 0), rows = Math.max(2, Math.round(cols / ar * (ar < 0.62 ? 0.72 : 0.94))), tr = Math.floor(rows / 2) - (rows % 2 ? 0 : 1) + (ar > 1.05 ? 1 : 0), th = H * (ar > 1.05 ? 0.24 : ar < 0.62 ? 0.14 : 0.17), mg = 0.022 * Math.min(W3, H), chh = (H - th - 2 * mg) / rows, cw = (W3 - 2 * mg) / cols, k2 = 0.93, low = [], mid = [], top = [];
     let pn = 0, sn = 0;
     const yOf = (row) => mg + (row < tr ? row * chh : row * chh + th) + chh / 2;
-    if (S7.mode === "collage") {
+    if (S11.mode === "collage") {
       sh2(0, W3 * 0.24, H * 0.2, W3 * 0.5, H * 0.3, -5);
-      sh2(1, W3 * 0.8, H * 0.78, W3 * 0.44, S7.shape === "circle" || S7.shape === "scallop" ? W3 * 0.44 : H * 0.3, 6);
+      sh2(1, W3 * 0.8, H * 0.78, W3 * 0.44, S11.shape === "circle" || S11.shape === "scallop" ? W3 * 0.44 : H * 0.3, 6);
       sh2(2, W3 * 0.22, H * 0.83, W3 * 0.42, H * 0.22, 4);
       sh2(3, W3 * 0.8, H * 0.2, W3 * 0.4, H * 0.2, -3);
     } else {
@@ -4882,31 +5444,31 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       if (y * cols + x === quote && !small2) {
         const p2 = nextPh();
         if (p2) {
-          mid.push(fitIn(place(say(p2, { wrap: 0 }), cx, cy, cw * 1, chh * 0.62, j(S7.tilt))));
+          mid.push(fitIn(place(say(p2, { wrap: 0 }), cx, cy, cw * 1, chh * 0.62, j(S11.tilt))));
           continue;
         }
       }
       if (isPic2) {
         const i = pic(pn++);
-        low.push(fitIn(place(i, cx, cy, cw * k2, chh * k2, S7.tilt ? j(S7.tilt * 0.6) : 0)));
-        if (S7.mode === "pinned" && i.tape === "none") top.push(place(stk("pushpin", { out: 0 }), i.x + 0.1 * u, i.y - i.h * 0.46, 1.5 * u, 1.7 * u, 0));
+        low.push(fitIn(place(i, cx, cy, cw * k2, chh * k2, S11.tilt ? j(S11.tilt * 0.6) : 0)));
+        if (S11.mode === "pinned" && i.tape === "none") top.push(place(stk("pushpin", { out: 0 }), i.x + 0.1 * u, i.y - i.h * 0.46, 1.5 * u, 1.7 * u, 0));
       } else {
         const a = next();
         sn++;
         if (!a) {
           const p2 = nextPh();
-          if (p2) mid.push(fitIn(place(say(p2), cx, cy, cw * 0.95, chh * 0.6, j(S7.tilt))));
-        } else mid.push(fitIn(place(stk(a), cx, cy, cw * 0.92, chh * 0.92, j(S7.tilt * 0.8))));
+          if (p2) mid.push(fitIn(place(say(p2), cx, cy, cw * 0.95, chh * 0.6, j(S11.tilt))));
+        } else mid.push(fitIn(place(stk(a), cx, cy, cw * 0.92, chh * 0.92, j(S11.tilt * 0.8))));
       }
     }
-    const ty = mg + tr * chh + th / 2, y27 = S7.y27[Math.floor(r() * S7.y27.length)], wide = ar > 1.05, side = lang === "ar" ? 1 : -1;
-    top.push(place(title(), W3 * (0.5 + (y27 ? side * (wide ? 0.09 : 0.16) : 0)), ty, W3 * (y27 ? wide ? 0.5 : 0.6 : 0.84), th * 0.84, S7.title[0] === "magazine" ? 0 : -2));
+    const ty = mg + tr * chh + th / 2, y27 = S11.y27[Math.floor(r() * S11.y27.length)], wide = ar > 1.05, side = lang === "ar" ? 1 : -1;
+    top.push(place(title(), W3 * (0.5 + (y27 ? side * (wide ? 0.09 : 0.16) : 0)), ty, W3 * (y27 ? wide ? 0.5 : 0.6 : 0.84), th * 0.84, S11.title[0] === "magazine" ? 0 : -2));
     if (y27) top.push(place(stk(y27), W3 * (0.5 - side * (wide ? 0.31 : 0.325)), ty, W3 * (wide ? 0.24 : 0.3), th * 0.8, side * -4));
     const inBand = (y, hh) => y + hh / 2 > ty - th * 0.42 && y - hh / 2 < ty + th * 0.42;
     low.filter((i) => i.type === "image" || i.type === "sticker" && !["card"].includes(asset(i.asset)?.src)).slice(0, 2).forEach((q, n) => {
       const p2 = nextPh();
       if (!p2) return;
-      const i = place(say(p2), q.x + (n % 2 ? -1 : 1) * cw * 0.12, q.y + q.h * 0.42, cw * 0.96, chh * (p2.treat && S7.treats[(tn - 1) % S7.treats.length] === "sticky" ? 0.5 : 0.38), j(S7.tilt * 0.6));
+      const i = place(say(p2), q.x + (n % 2 ? -1 : 1) * cw * 0.12, q.y + q.h * 0.42, cw * 0.96, chh * (p2.treat && S11.treats[(tn - 1) % S11.treats.length] === "sticky" ? 0.5 : 0.38), j(S11.tilt * 0.6));
       if (inBand(i.y, i.h)) i.y = q.y - q.h * 0.36;
       i.x = Math.min(W3 - i.w * 0.5 - 0.02 * W3, Math.max(i.w * 0.5 + 0.02 * W3, i.x));
       i.y = Math.max(i.h * 0.6, Math.min(H - i.h * 0.62, i.y));
@@ -4926,20 +5488,20 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     return [...items, ...low, ...mid, ...top];
   }
   function freeSpot(doc, it, view) {
-    const { w: W3, h: H } = doc.board, N3 = 30, c2 = W3 / N3, M2 = Math.max(4, Math.round(H / c2)), occ = new Float32Array(N3 * M2), L3 = doc.items.filter((i) => !i.hidden);
+    const { w: W3, h: H } = doc.board, N6 = 30, c2 = W3 / N6, M2 = Math.max(4, Math.round(H / c2)), occ = new Float32Array(N6 * M2), L3 = doc.items.filter((i) => !i.hidden);
     if (!L3.length) return null;
     for (const i of L3) {
       const [a, b2] = aabb(i.w, i.h, i.rot), v = i.type === "shape" ? i.w * i.h > W3 * H * 0.06 ? 0.08 : 0.3 : i.type === "text" ? 1.7 : i.role === "decor" ? 0.5 : 1;
-      for (let y = Math.max(0, Math.floor((i.y - b2 / 2) / c2)); y < Math.min(M2, (i.y + b2 / 2) / c2); y++) for (let x = Math.max(0, Math.floor((i.x - a / 2) / c2)); x < Math.min(N3, (i.x + a / 2) / c2); x++) occ[y * N3 + x] += v;
+      for (let y = Math.max(0, Math.floor((i.y - b2 / 2) / c2)); y < Math.min(M2, (i.y + b2 / 2) / c2); y++) for (let x = Math.max(0, Math.floor((i.x - a / 2) / c2)); x < Math.min(N6, (i.x + a / 2) / c2); x++) occ[y * N6 + x] += v;
     }
-    const [aw, ah] = aabb(it.w, it.h, it.rot), bw = Math.min(N3, Math.max(1, Math.round(aw / c2))), bh = Math.min(M2, Math.max(1, Math.round(ah / c2))), cost = (x, y) => {
+    const [aw, ah] = aabb(it.w, it.h, it.rot), bw = Math.min(N6, Math.max(1, Math.round(aw / c2))), bh = Math.min(M2, Math.max(1, Math.round(ah / c2))), cost = (x, y) => {
       let s = 0;
-      for (let b2 = 0; b2 < bh; b2++) for (let a = 0; a < bw; a++) s += occ[(y + b2) * N3 + x + a];
+      for (let b2 = 0; b2 < bh; b2++) for (let a = 0; a < bw; a++) s += occ[(y + b2) * N6 + x + a];
       return s / (bw * bh);
     }, V2 = view || { x0: 0, y0: 0, x1: W3, y1: H }, mx = Math.round(it.x / c2 - bw / 2), my = Math.round(it.y / c2 - bh / 2), cl = (v, hi) => Math.max(0, Math.min(hi, v));
-    if (cost(cl(mx, N3 - bw), cl(my, M2 - bh)) < 0.22) return null;
+    if (cost(cl(mx, N6 - bw), cl(my, M2 - bh)) < 0.22) return null;
     let best = null;
-    for (let y = 0; y <= M2 - bh; y++) for (let x = 0; x <= N3 - bw; x++) {
+    for (let y = 0; y <= M2 - bh; y++) for (let x = 0; x <= N6 - bw; x++) {
       const px = (x + bw / 2) * c2, py = (y + bh / 2) * c2;
       if (px < V2.x0 || px > V2.x1 || py < V2.y0 || py > V2.y1) continue;
       const s = cost(x, y) + 0.12 * Math.hypot((px - it.x) / W3, (py - it.y) / H);
@@ -4948,23 +5510,23 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     return best && { x: Math.min(W3 - Math.min(W3, aw) / 2, Math.max(Math.min(W3, aw) / 2, best.x)), y: Math.min(H - Math.min(H, ah) / 2, Math.max(Math.min(H, ah) / 2, best.y)) };
   }
   function inspire(doc, { n = 3, lang = "ar", seed = Date.now() % 1e6 } = {}) {
-    const r = rng(seed), P3 = pools(doc.areas, doc.style || "editorial", r, lang), used = new Set(doc.items.map((i) => i.asset || i.text)), { w: W3, h: H } = doc.board, N3 = 26, M2 = Math.max(4, Math.round(N3 * H / W3)), occ = new Float32Array(N3 * M2), c2 = W3 / N3;
+    const r = rng(seed), P3 = pools(doc.areas, doc.style || "editorial", r, lang), used = new Set(doc.items.map((i) => i.asset || i.text)), { w: W3, h: H } = doc.board, N6 = 26, M2 = Math.max(4, Math.round(N6 * H / W3)), occ = new Float32Array(N6 * M2), c2 = W3 / N6;
     const mark = (i, v) => {
       const [aw, ah] = aabb(i.w, i.h, i.rot);
-      for (let y = 0; y < M2; y++) for (let x = 0; x < N3; x++) if (Math.abs((x + 0.5) * c2 - i.x) < aw / 2 && Math.abs((y + 0.5) * c2 - i.y) < ah / 2) occ[y * N3 + x] += v;
+      for (let y = 0; y < M2; y++) for (let x = 0; x < N6; x++) if (Math.abs((x + 0.5) * c2 - i.x) < aw / 2 && Math.abs((y + 0.5) * c2 - i.y) < ah / 2) occ[y * N6 + x] += v;
     };
     doc.items.forEach((i) => !i.hidden && mark(i, i.type === "shape" ? 0.25 : i.type === "text" ? 1.6 : 1));
-    const u = Math.sqrt(W3 * H) / 24.97, S7 = P3.S, cand = turn([turn([P3.goals, P3.cards]).filter((g2) => !used.has(g2)).map((g2) => ["s", g2]), P3.phrases.filter((p2) => !used.has(p2.text)).map((p2) => ["p", p2]), P3.goals.filter((g2) => !used.has(g2)).slice(6).map((g2) => ["s", g2]), P3.decor.filter((d) => !used.has(d)).map((d) => ["s", d])]), out = [];
+    const u = Math.sqrt(W3 * H) / 24.97, S11 = P3.S, cand = turn([turn([P3.goals, P3.cards]).filter((g2) => !used.has(g2)).map((g2) => ["s", g2]), P3.phrases.filter((p2) => !used.has(p2.text)).map((p2) => ["p", p2]), P3.goals.filter((g2) => !used.has(g2)).slice(6).map((g2) => ["s", g2]), P3.decor.filter((d) => !used.has(d)).map((d) => ["s", d])]), out = [];
     for (const [t3, v] of cand.slice(0, n)) {
       let best = null;
       const bw = Math.max(3, Math.round(5 * u / c2));
-      for (let y = 0; y <= M2 - bw; y++) for (let x = 0; x <= N3 - bw; x++) {
+      for (let y = 0; y <= M2 - bw; y++) for (let x = 0; x <= N6 - bw; x++) {
         let s = 0;
-        for (let b2 = 0; b2 < bw; b2++) for (let a = 0; a < bw; a++) s += occ[(y + b2) * N3 + x + a];
+        for (let b2 = 0; b2 < bw; b2++) for (let a = 0; a < bw; a++) s += occ[(y + b2) * N6 + x + a];
         s += r() * 0.4;
         if (!best || s < best[0]) best = [s, x, y];
       }
-      const cx = (best[1] + bw / 2) * c2, cy = (best[2] + bw / 2) * c2, sz = bw * c2 * 0.92, i = t3 === "s" ? place(stickerItem(v, { out: S7.out * u, outc: S7.outc || "#ffffff" }), cx, cy, sz, sz, (r() - 0.5) * S7.tilt) : place(phraseItem(v, { treat: S7.treats[0], ...S7.recolor ? { ink: S7.recolor[0][0], paper: S7.recolor[0][1] } : {} }), cx, cy, sz, sz * 0.5, (r() - 0.5) * S7.tilt);
+      const cx = (best[1] + bw / 2) * c2, cy = (best[2] + bw / 2) * c2, sz = bw * c2 * 0.92, i = t3 === "s" ? place(stickerItem(v, { out: S11.out * u, outc: S11.outc || "#ffffff" }), cx, cy, sz, sz, (r() - 0.5) * S11.tilt) : place(phraseItem(v, { treat: S11.treats[0], ...S11.recolor ? { ink: S11.recolor[0][0], paper: S11.recolor[0][1] } : {} }), cx, cy, sz, sz * 0.5, (r() - 0.5) * S11.tilt);
       mark(i, 2);
       out.push(i);
     }
@@ -5005,9 +5567,9 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     } catch {
       throw new PhotoError(kind === "heic" ? "heic" : "broken");
     }
-    const w = src.width || src.naturalWidth, h2 = src.height || src.naturalHeight;
-    if (!w || !h2) throw new PhotoError("broken");
-    const k2 = Math.min(1, maxSide() / Math.max(w, h2)), c2 = mk(w * k2, h2 * k2), x = c2.getContext("2d", { willReadFrequently: true });
+    const w2 = src.width || src.naturalWidth, h2 = src.height || src.naturalHeight;
+    if (!w2 || !h2) throw new PhotoError("broken");
+    const k2 = Math.min(1, maxSide() / Math.max(w2, h2)), c2 = mk(w2 * k2, h2 * k2), x = c2.getContext("2d", { willReadFrequently: true });
     x.imageSmoothingQuality = "high";
     x.drawImage(src, 0, 0, c2.width, c2.height);
     src.close?.();
@@ -5033,22 +5595,22 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     free(p2.canvas);
     return { ...r, alpha: p2.alpha };
   }
-  function floodErase(px, mask, w, h2, tol, from = null) {
-    const seen = new Uint8Array(w * h2), st = [], T6 = tol * tol * 3, push = (i) => {
+  function floodErase(px, mask, w2, h2, tol, from = null) {
+    const seen = new Uint8Array(w2 * h2), st4 = [], T6 = tol * tol * 3, push = (i) => {
       if (!seen[i]) {
         seen[i] = 1;
-        st.push(i);
+        st4.push(i);
       }
     };
     let refs;
     if (from) {
-      const i = from.y * w + from.x;
+      const i = from.y * w2 + from.x;
       refs = [[px[i * 4], px[i * 4 + 1], px[i * 4 + 2]]];
       push(i);
     } else {
       const b2 = [];
-      for (let x = 0; x < w; x += 3) b2.push(x, (h2 - 1) * w + x);
-      for (let y = 0; y < h2; y += 3) b2.push(y * w, y * w + w - 1);
+      for (let x = 0; x < w2; x += 3) b2.push(x, (h2 - 1) * w2 + x);
+      for (let y = 0; y < h2; y += 3) b2.push(y * w2, y * w2 + w2 - 1);
       const bins = /* @__PURE__ */ new Map();
       for (const i of b2) {
         if (px[i * 4 + 3] < 20) continue;
@@ -5074,81 +5636,81 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     }
     let n = 0;
     const grow = () => {
-      while (st.length) {
-        const i = st.pop();
+      while (st4.length) {
+        const i = st4.pop();
         if (!ok(i)) continue;
         mask[i] = 0;
         n++;
-        const x = i % w;
+        const x = i % w2;
         if (x) push(i - 1);
-        if (x < w - 1) push(i + 1);
-        if (i >= w) push(i - w);
-        if (i < w * (h2 - 1)) push(i + w);
+        if (x < w2 - 1) push(i + 1);
+        if (i >= w2) push(i - w2);
+        if (i < w2 * (h2 - 1)) push(i + w2);
       }
     };
     grow();
-    if (!from && n > w * h2 * 0.05) {
-      const no = new Uint8Array(w * h2);
-      for (let s = 0; s < w * h2; s += 1) {
+    if (!from && n > w2 * h2 * 0.05) {
+      const no = new Uint8Array(w2 * h2);
+      for (let s = 0; s < w2 * h2; s += 1) {
         if (seen[s] || no[s] || !ok(s)) continue;
         const q = [s], r = [];
         no[s] = 1;
         while (q.length) {
           const i = q.pop();
           r.push(i);
-          const x = i % w;
-          for (const k2 of [x ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) if (k2 >= 0 && k2 < w * h2 && !no[k2] && !seen[k2] && ok(k2)) {
+          const x = i % w2;
+          for (const k2 of [x ? i - 1 : -1, x < w2 - 1 ? i + 1 : -1, i - w2, i + w2]) if (k2 >= 0 && k2 < w2 * h2 && !no[k2] && !seen[k2] && ok(k2)) {
             no[k2] = 1;
             q.push(k2);
           }
         }
-        if (r.length > w * h2 * 4e-3) for (const i of r) {
+        if (r.length > w2 * h2 * 4e-3) for (const i of r) {
           mask[i] = 0;
           seen[i] = 1;
           n++;
         }
       }
-      shade(px, mask, w, h2, refs[0]);
+      shade(px, mask, w2, h2, refs[0]);
     }
     return n;
   }
-  function shade(px, mask, w, h2, g2) {
-    const L3 = new Uint8ClampedArray(w * h2);
-    for (let i = 0; i < w * h2; i++) L3[i] = px[i * 4] * 0.3 + px[i * 4 + 1] * 0.59 + px[i * 4 + 2] * 0.11;
-    const B = blurMask(L3, w, h2, 2), lg = g2[0] * 0.3 + g2[1] * 0.59 + g2[2] * 0.11;
+  function shade(px, mask, w2, h2, g2) {
+    const L3 = new Uint8ClampedArray(w2 * h2);
+    for (let i = 0; i < w2 * h2; i++) L3[i] = px[i * 4] * 0.3 + px[i * 4 + 1] * 0.59 + px[i * 4 + 2] * 0.11;
+    const B = blurMask(L3, w2, h2, 2), lg = g2[0] * 0.3 + g2[1] * 0.59 + g2[2] * 0.11;
     if (lg < 150) return;
-    const st = [], hue = (i) => {
+    const st4 = [], hue = (i) => {
       const o = i * 4, k2 = L3[i] / lg || 1;
       return Math.max(Math.abs(px[o] - g2[0] * k2), Math.abs(px[o + 1] - g2[1] * k2), Math.abs(px[o + 2] - g2[2] * k2));
     };
-    for (let i = w; i < w * (h2 - 1); i++) if (!mask[i] && (mask[i - 1] || mask[i + 1] || mask[i - w] || mask[i + w])) st.push(i);
-    const cap = w * h2 * 0.12, done = [];
-    while (st.length && done.length < cap) {
-      const i = st.pop(), x = i % w;
-      for (const k2 of [x ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) {
-        if (k2 < 0 || k2 >= w * h2 || !mask[k2]) continue;
+    for (let i = w2; i < w2 * (h2 - 1); i++) if (!mask[i] && (mask[i - 1] || mask[i + 1] || mask[i - w2] || mask[i + w2])) st4.push(i);
+    const cap = w2 * h2 * 0.12, done = [];
+    while (st4.length && done.length < cap) {
+      const i = st4.pop(), x = i % w2;
+      for (const k2 of [x ? i - 1 : -1, x < w2 - 1 ? i + 1 : -1, i - w2, i + w2]) {
+        if (k2 < 0 || k2 >= w2 * h2 || !mask[k2]) continue;
         if (B[k2] < lg * 0.55 || Math.abs(B[k2] - B[i]) > 3 || Math.abs(L3[k2] - B[k2]) > 9 || hue(k2) > 13) continue;
         mask[k2] = 0;
         done.push(k2);
-        st.push(k2);
+        st4.push(k2);
       }
     }
     if (done.length >= cap) for (const i of done) mask[i] = 255;
   }
-  function tidy(mask, w, h2, share = 2e-3) {
+  function tidy(mask, w2, h2, share = 2e-3) {
     const run3 = (on) => {
-      const lab2 = new Int32Array(w * h2), size2 = [0];
-      for (let s = 0; s < w * h2; s++) {
+      const lab2 = new Int32Array(w2 * h2), size2 = [0];
+      for (let s = 0; s < w2 * h2; s++) {
         if (lab2[s] || mask[s] > 127 !== on) continue;
-        const id = size2.length, st = [s];
+        const id = size2.length, st4 = [s];
         let n = 0;
         lab2[s] = id;
-        while (st.length) {
-          const i = st.pop(), x = i % w;
+        while (st4.length) {
+          const i = st4.pop(), x = i % w2;
           n++;
-          for (const k2 of [x ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) if (k2 >= 0 && k2 < w * h2 && !lab2[k2] && mask[k2] > 127 === on) {
+          for (const k2 of [x ? i - 1 : -1, x < w2 - 1 ? i + 1 : -1, i - w2, i + w2]) if (k2 >= 0 && k2 < w2 * h2 && !lab2[k2] && mask[k2] > 127 === on) {
             lab2[k2] = id;
-            st.push(k2);
+            st4.push(k2);
           }
         }
         size2.push(n);
@@ -5161,21 +5723,21 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     const crumb = size.map((n) => n < big * share), parts = size.filter((n) => n >= big * share).length;
     let crumbs = 0;
     size.forEach((n, k2) => k2 && crumb[k2] && crumbs++);
-    for (let i = 0; i < w * h2; i++) if (lab[i] && crumb[lab[i]]) mask[i] = 0;
+    for (let i = 0; i < w2 * h2; i++) if (lab[i] && crumb[lab[i]]) mask[i] = 0;
     [lab, size] = run3(false);
     const pin = size.map((n) => n < big * share * 0.25);
-    for (let i = 0; i < w * h2; i++) if (lab[i] && pin[lab[i]]) mask[i] = 255;
+    for (let i = 0; i < w2 * h2; i++) if (lab[i] && pin[lab[i]]) mask[i] = 255;
     return { parts, crumbs };
   }
-  function cleanEdge(px, mask, w, h2) {
-    const R2 = Math.max(2, Math.round(Math.max(w, h2) / 240)), ch = [0, 1, 2].map((c2) => {
-      const a = new Uint8ClampedArray(w * h2);
-      for (let i = 0; i < w * h2; i++) a[i] = mask[i] > 246 ? px[i * 4 + c2] : 0;
+  function cleanEdge(px, mask, w2, h2) {
+    const R2 = Math.max(2, Math.round(Math.max(w2, h2) / 240)), ch = [0, 1, 2].map((c2) => {
+      const a = new Uint8ClampedArray(w2 * h2);
+      for (let i = 0; i < w2 * h2; i++) a[i] = mask[i] > 246 ? px[i * 4 + c2] : 0;
       return a;
-    }), on = new Uint8ClampedArray(w * h2);
-    for (let i = 0; i < w * h2; i++) on[i] = mask[i] > 246 ? 255 : 0;
-    const W3 = blurMask(on, w, h2, R2), C2 = ch.map((a) => blurMask(a, w, h2, R2)), o = mk(w, h2), y = o.getContext("2d"), d = y.createImageData(w, h2);
-    for (let i = 0; i < w * h2; i++) {
+    }), on = new Uint8ClampedArray(w2 * h2);
+    for (let i = 0; i < w2 * h2; i++) on[i] = mask[i] > 246 ? 255 : 0;
+    const W3 = blurMask(on, w2, h2, R2), C2 = ch.map((a) => blurMask(a, w2, h2, R2)), o = mk(w2, h2), y = o.getContext("2d"), d = y.createImageData(w2, h2);
+    for (let i = 0; i < w2 * h2; i++) {
       const a = mask[i];
       if (a > 246 || a < 6 || W3[i] < 6) continue;
       for (let c2 = 0; c2 < 3; c2++) d.data[i * 4 + c2] = Math.min(255, C2[c2][i] * 255 / W3[i]);
@@ -5184,7 +5746,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     y.putImageData(d, 0, 0);
     return o;
   }
-  function blurMask(m, w, h2, r) {
+  function blurMask(m, w2, h2, r) {
     if (r < 1) return m;
     r = Math.round(r);
     const pass = (a, W3, H, sx, sy) => {
@@ -5200,10 +5762,82 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       }
       return o;
     };
-    return pass(pass(pass(pass(m, w, h2, 1, w), h2, w, w, 1), w, h2, 1, w), h2, w, w, 1);
+    return pass(pass(pass(pass(m, w2, h2, 1, w2), h2, w2, w2, 1), w2, h2, 1, w2), h2, w2, w2, 1);
   }
-  function guided(px, m, w, h2, r = 8, eps = 1e-3) {
-    const n = w * h2, I2 = new Float32Array(n), p2 = new Float32Array(n);
+  function distance(m, w2, h2) {
+    const one2 = (on) => {
+      const n = w2 * h2, f3 = new Float32Array(n), L3 = Math.max(w2, h2), v = new Int32Array(L3), z = new Float32Array(L3 + 1), g2 = new Float32Array(L3), o = new Float32Array(L3);
+      for (let i = 0; i < n; i++) f3[i] = m[i] > 127 === on ? 1e9 : 0;
+      const line2 = (N6) => {
+        let k2 = 0;
+        v[0] = 0;
+        z[0] = -1e20;
+        z[1] = 1e20;
+        for (let q = 1; q < N6; q++) {
+          let s;
+          do {
+            const r = v[k2];
+            s = (g2[q] + q * q - g2[r] - r * r) / (2 * q - 2 * r);
+          } while (s <= z[k2] && --k2 >= 0);
+          k2++;
+          v[k2] = q;
+          z[k2] = s;
+          z[k2 + 1] = 1e20;
+        }
+        k2 = 0;
+        for (let q = 0; q < N6; q++) {
+          while (z[k2 + 1] < q) k2++;
+          const r = v[k2];
+          o[q] = (q - r) * (q - r) + g2[r];
+        }
+      };
+      for (let x = 0; x < w2; x++) {
+        for (let y = 0; y < h2; y++) g2[y] = f3[y * w2 + x];
+        line2(h2);
+        for (let y = 0; y < h2; y++) f3[y * w2 + x] = o[y];
+      }
+      for (let y = 0; y < h2; y++) {
+        for (let x = 0; x < w2; x++) g2[x] = f3[y * w2 + x];
+        line2(w2);
+        for (let x = 0; x < w2; x++) f3[y * w2 + x] = o[x];
+      }
+      return f3;
+    };
+    const a = one2(true), b2 = one2(false), d = new Float32Array(w2 * h2), C2 = 60;
+    for (let i = 0; i < d.length; i++) d[i] = m[i] > 127 ? Math.min(C2, Math.sqrt(a[i]) - 0.5) : -Math.min(C2, Math.sqrt(b2[i]) - 0.5);
+    return d;
+  }
+  function outline(mask, w2, h2, { round = 0, grow = 0, soft: soft3 = 0 } = {}) {
+    if (!round && !grow) {
+      if (!soft3) return mask;
+      const b2 = blurMask(mask, w2, h2, soft3), o2 = new Uint8ClampedArray(mask.length);
+      for (let i = 0; i < o2.length; i++) o2[i] = (b2[i] - 64) * 1.34;
+      return o2;
+    }
+    let d = distance(mask, w2, h2);
+    const R2 = Math.round(round);
+    if (R2 > 0) {
+      const box = (a, W3, H, sx, sy) => {
+        const o2 = new Float32Array(a.length), n = 2 * R2 + 1;
+        for (let y = 0; y < H; y++) {
+          const b2 = y * sy;
+          let s = 0;
+          for (let x = -R2; x <= R2; x++) s += a[b2 + Math.min(W3 - 1, Math.max(0, x)) * sx];
+          for (let x = 0; x < W3; x++) {
+            o2[b2 + x * sx] = s / n;
+            s += a[b2 + Math.min(W3 - 1, x + R2 + 1) * sx] - a[b2 + Math.max(0, x - R2) * sx];
+          }
+        }
+        return o2;
+      };
+      for (let k2 = 0; k2 < 2; k2++) d = box(box(d, w2, h2, 1, w2), h2, w2, w2, 1);
+    }
+    const o = new Uint8ClampedArray(mask.length), f3 = 255 / (1.4 + soft3 * 1.8);
+    for (let i = 0; i < o.length; i++) o[i] = 127.5 + (d[i] + grow) * f3;
+    return o;
+  }
+  function guided(px, m, w2, h2, r = 8, eps = 1e-3) {
+    const n = w2 * h2, I2 = new Float32Array(n), p2 = new Float32Array(n);
     for (let i = 0; i < n; i++) {
       I2[i] = (px[i * 4] * 0.3 + px[i * 4 + 1] * 0.59 + px[i * 4 + 2] * 0.11) / 255;
       p2[i] = m[i] / 255;
@@ -5212,22 +5846,22 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       const t3 = new Float32Array(n), o2 = new Float32Array(n);
       for (let y = 0; y < h2; y++) {
         let s = 0;
-        for (let x = 0; x <= Math.min(r, w - 1); x++) s += a2[y * w + x];
-        for (let x = 0; x < w; x++) {
-          const lo = Math.max(0, x - r), hi = Math.min(w - 1, x + r);
-          t3[y * w + x] = s / (hi - lo + 1);
-          if (x + r + 1 < w) s += a2[y * w + x + r + 1];
-          if (x - r >= 0) s -= a2[y * w + x - r];
+        for (let x = 0; x <= Math.min(r, w2 - 1); x++) s += a2[y * w2 + x];
+        for (let x = 0; x < w2; x++) {
+          const lo = Math.max(0, x - r), hi = Math.min(w2 - 1, x + r);
+          t3[y * w2 + x] = s / (hi - lo + 1);
+          if (x + r + 1 < w2) s += a2[y * w2 + x + r + 1];
+          if (x - r >= 0) s -= a2[y * w2 + x - r];
         }
       }
-      for (let x = 0; x < w; x++) {
+      for (let x = 0; x < w2; x++) {
         let s = 0;
-        for (let y = 0; y <= Math.min(r, h2 - 1); y++) s += t3[y * w + x];
+        for (let y = 0; y <= Math.min(r, h2 - 1); y++) s += t3[y * w2 + x];
         for (let y = 0; y < h2; y++) {
           const lo = Math.max(0, y - r), hi = Math.min(h2 - 1, y + r);
-          o2[y * w + x] = s / (hi - lo + 1);
-          if (y + r + 1 < h2) s += t3[(y + r + 1) * w + x];
-          if (y - r >= 0) s -= t3[(y - r) * w + x];
+          o2[y * w2 + x] = s / (hi - lo + 1);
+          if (y + r + 1 < h2) s += t3[(y + r + 1) * w2 + x];
+          if (y - r >= 0) s -= t3[(y - r) * w2 + x];
         }
       }
       return o2;
@@ -5237,50 +5871,50 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       a[i] = (cp[i] - mI[i] * mp[i]) / (cI[i] - mI[i] * mI[i] + eps);
       b2[i] = mp[i] - a[i] * mI[i];
     }
-    const A7 = box(a), B = box(b2), o = new Uint8ClampedArray(n);
+    const A11 = box(a), B = box(b2), o = new Uint8ClampedArray(n);
     for (let i = 0; i < n; i++) {
-      const v = A7[i] * I2[i] + B[i];
+      const v = A11[i] * I2[i] + B[i];
       o[i] = Math.min(1, Math.max(0, (v - 0.12) / 0.76)) * 255;
     }
     return o;
   }
   function splitSheet(c2, { tol = 26, gap = 8e-3, min = 12e-4 } = {}) {
-    const w = c2.width, h2 = c2.height, x = c2.getContext("2d", { willReadFrequently: true }), im = x.getImageData(0, 0, w, h2), px = im.data, m = new Uint8ClampedArray(w * h2).fill(255);
+    const w2 = c2.width, h2 = c2.height, x = c2.getContext("2d", { willReadFrequently: true }), im = x.getImageData(0, 0, w2, h2), px = im.data, m = new Uint8ClampedArray(w2 * h2).fill(255);
     let clear = 0;
-    for (let i = 0; i < w * h2; i++) if (px[i * 4 + 3] < 20) {
+    for (let i = 0; i < w2 * h2; i++) if (px[i * 4 + 3] < 20) {
       m[i] = 0;
       clear++;
     }
-    if (clear < w * h2 * 0.02) floodErase(px, m, w, h2, tol);
-    const k2 = Math.min(1, 700 / Math.max(w, h2)), W3 = Math.ceil(w * k2), H = Math.ceil(h2 * k2), s = new Uint8Array(W3 * H);
-    for (let i = 0; i < w * h2; i++) if (m[i] > 127) s[Math.min(H - 1, Math.floor((i / w | 0) * k2)) * W3 + Math.min(W3 - 1, Math.floor(i % w * k2))] = 1;
+    if (clear < w2 * h2 * 0.02) floodErase(px, m, w2, h2, tol);
+    const k2 = Math.min(1, 700 / Math.max(w2, h2)), W3 = Math.ceil(w2 * k2), H = Math.ceil(h2 * k2), s = new Uint8Array(W3 * H);
+    for (let i = 0; i < w2 * h2; i++) if (m[i] > 127) s[Math.min(H - 1, Math.floor((i / w2 | 0) * k2)) * W3 + Math.min(W3 - 1, Math.floor(i % w2 * k2))] = 1;
     const g2 = Math.max(1, Math.round(gap * Math.max(W3, H))), fat = blurMask(Uint8ClampedArray.from(s, (v) => v * 255), W3, H, g2).map((v) => v > 6 ? 1 : 0), lab = new Int32Array(W3 * H), boxes = [null];
     for (let i = 0; i < W3 * H; i++) {
       if (!fat[i] || lab[i]) continue;
-      const id = boxes.length, b2 = { a: 0 }, st = [i];
+      const id = boxes.length, b2 = { a: 0 }, st4 = [i];
       lab[i] = id;
-      while (st.length) {
-        const q = st.pop(), X = q % W3;
+      while (st4.length) {
+        const q = st4.pop(), X = q % W3;
         if (s[q]) b2.a++;
         for (const n of [X ? q - 1 : -1, X < W3 - 1 ? q + 1 : -1, q - W3, q + W3]) if (n >= 0 && n < W3 * H && fat[n] && !lab[n]) {
           lab[n] = id;
-          st.push(n);
+          st4.push(n);
         }
       }
       boxes.push(b2);
     }
-    const soft = blurMask(m, w, h2, 1), out = [];
+    const soft3 = blurMask(m, w2, h2, 1), out = [];
     for (let id = 1; id < boxes.length; id++) {
       if (boxes[id].a < min * W3 * H) continue;
-      const o = mk(w, h2), y = o.getContext("2d", { willReadFrequently: true }), d = y.createImageData(w, h2);
-      for (let i = 0; i < w * h2; i++) {
-        const l = lab[Math.min(H - 1, Math.floor((i / w | 0) * k2)) * W3 + Math.min(W3 - 1, Math.floor(i % w * k2))];
+      const o = mk(w2, h2), y = o.getContext("2d", { willReadFrequently: true }), d = y.createImageData(w2, h2);
+      for (let i = 0; i < w2 * h2; i++) {
+        const l = lab[Math.min(H - 1, Math.floor((i / w2 | 0) * k2)) * W3 + Math.min(W3 - 1, Math.floor(i % w2 * k2))];
         if (l !== id) continue;
         const a = i * 4;
         d.data[a] = px[a];
         d.data[a + 1] = px[a + 1];
         d.data[a + 2] = px[a + 2];
-        d.data[a + 3] = Math.min(px[a + 3], Math.max(0, (soft[i] - 90) * 1.55));
+        d.data[a + 3] = Math.min(px[a + 3], Math.max(0, (soft3[i] - 90) * 1.55));
       }
       y.putImageData(d, 0, 0);
       const b2 = alphaBox(o, 30);
@@ -5297,9 +5931,337 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     return out.sort((a, b2) => a._y - b2._y || a._x - b2._x);
   }
 
+  // src/ai/refine.js
+  var K3 = 5;
+  function mixture(px, idx, seed = 7) {
+    const n = idx.length;
+    if (n < K3 * 12) return null;
+    const at = (j, c2) => px[idx[j] * 4 + c2] / 255, C2 = [];
+    let r = seed;
+    const rnd = () => (r = r * 16807 % 2147483647) / 2147483647;
+    C2.push([0, 1, 2].map((c2) => at(Math.floor(rnd() * n), c2)));
+    while (C2.length < K3) {
+      let far = -1, k2 = 0;
+      for (let t3 = 0; t3 < 400; t3++) {
+        const j = Math.floor(rnd() * n), d = Math.min(...C2.map((q) => (at(j, 0) - q[0]) ** 2 + (at(j, 1) - q[1]) ** 2 + (at(j, 2) - q[2]) ** 2)) * (0.3 + rnd());
+        if (d > far) {
+          far = d;
+          k2 = j;
+        }
+      }
+      C2.push([0, 1, 2].map((c2) => at(k2, c2)));
+    }
+    const lab = new Uint8Array(n);
+    for (let it = 0; it < 8; it++) {
+      const S11 = C2.map(() => [0, 0, 0, 0]);
+      for (let j = 0; j < n; j++) {
+        const a = at(j, 0), b2 = at(j, 1), c2 = at(j, 2);
+        let m = 9, k2 = 0;
+        for (let q = 0; q < K3; q++) {
+          const d = (a - C2[q][0]) ** 2 + (b2 - C2[q][1]) ** 2 + (c2 - C2[q][2]) ** 2;
+          if (d < m) {
+            m = d;
+            k2 = q;
+          }
+        }
+        lab[j] = k2;
+        const s = S11[k2];
+        s[0] += a;
+        s[1] += b2;
+        s[2] += c2;
+        s[3]++;
+      }
+      S11.forEach((s, k2) => {
+        if (s[3]) C2[k2] = [s[0] / s[3], s[1] / s[3], s[2] / s[3]];
+      });
+    }
+    const G2 = C2.map((m, k2) => {
+      let w2 = 0;
+      const V2 = [0, 0, 0, 0, 0, 0];
+      for (let j = 0; j < n; j++) if (lab[j] === k2) {
+        const a2 = at(j, 0) - m[0], b3 = at(j, 1) - m[1], c3 = at(j, 2) - m[2];
+        V2[0] += a2 * a2;
+        V2[1] += a2 * b3;
+        V2[2] += a2 * c3;
+        V2[3] += b3 * b3;
+        V2[4] += b3 * c3;
+        V2[5] += c3 * c3;
+        w2++;
+      }
+      if (w2 < 6) return null;
+      for (let i = 0; i < 6; i++) V2[i] /= w2;
+      const e = 6e-4;
+      V2[0] += e;
+      V2[3] += e;
+      V2[5] += e;
+      const [a, b2, c2, d, f3, g2] = V2, A11 = d * g2 - f3 * f3, B = c2 * f3 - b2 * g2, D3 = b2 * f3 - c2 * d, det = a * A11 + b2 * B + c2 * D3;
+      if (!(det > 1e-14)) return null;
+      return { m, l: Math.log(w2 / n) - 0.5 * Math.log(det), i: [A11 / det, B / det, D3 / det, (a * g2 - c2 * c2) / det, (b2 * c2 - a * f3) / det, (a * d - b2 * b2) / det] };
+    }).filter(Boolean);
+    if (!G2.length) return null;
+    return (R2, Gg, B) => {
+      let best = -1e9;
+      for (const { m, l, i } of G2) {
+        const a = R2 - m[0], b2 = Gg - m[1], c2 = B - m[2], v = l - 0.5 * (a * a * i[0] + 2 * a * b2 * i[1] + 2 * a * c2 * i[2] + b2 * b2 * i[3] + 2 * b2 * c2 * i[4] + c2 * c2 * i[5]);
+        if (v > best) best = v;
+      }
+      return best;
+    };
+  }
+  function gridCut(n, src, snk, E) {
+    const head = new Int32Array(n + 2).fill(-1), next = new Int32Array(E.length * 2 + n * 4), to = new Int32Array(next.length), cap = new Float32Array(next.length);
+    let m = 0;
+    const S11 = n, T6 = n + 1, add2 = (a, b2, c2, d) => {
+      to[m] = b2;
+      cap[m] = c2;
+      next[m] = head[a];
+      head[a] = m++;
+      to[m] = a;
+      cap[m] = d;
+      next[m] = head[b2];
+      head[b2] = m++;
+    };
+    for (const [a, b2, c2] of E) add2(a, b2, c2, c2);
+    for (let i = 0; i < n; i++) {
+      const f3 = Math.min(src[i], snk[i]), s = src[i] - f3, t3 = snk[i] - f3;
+      if (s > 0) add2(S11, i, s, 0);
+      if (t3 > 0) add2(i, T6, t3, 0);
+    }
+    const lev = new Int32Array(n + 2), it = new Int32Array(n + 2), Q = new Int32Array(n + 2), path = new Int32Array(n + 2);
+    const eps = 1e-4;
+    for (; ; ) {
+      lev.fill(-1);
+      lev[S11] = 0;
+      let h2 = 0, q = 0;
+      Q[q++] = S11;
+      while (h2 < q) {
+        const u2 = Q[h2++];
+        for (let e = head[u2]; e >= 0; e = next[e]) if (cap[e] > eps && lev[to[e]] < 0) {
+          lev[to[e]] = lev[u2] + 1;
+          Q[q++] = to[e];
+        }
+      }
+      if (lev[T6] < 0) break;
+      it.set(head);
+      let d = 0, u = S11;
+      for (; ; ) {
+        if (u === T6) {
+          let f3 = Infinity, k2 = 0;
+          for (let i = 0; i < d; i++) if (cap[path[i]] < f3) {
+            f3 = cap[path[i]];
+            k2 = i;
+          }
+          for (let i = 0; i < d; i++) {
+            cap[path[i]] -= f3;
+            cap[path[i] ^ 1] += f3;
+          }
+          d = k2;
+          u = to[path[k2] ^ 1];
+          continue;
+        }
+        let e = it[u];
+        while (e >= 0 && !(cap[e] > eps && lev[to[e]] === lev[u] + 1)) e = next[e];
+        it[u] = e;
+        if (e >= 0) {
+          path[d++] = e;
+          u = to[e];
+        } else {
+          if (u === S11) break;
+          lev[u] = -1;
+          u = to[path[--d] ^ 1];
+        }
+      }
+    }
+    const o = new Uint8Array(n);
+    for (let i = 0; i < n; i++) o[i] = lev[i] >= 0 ? 1 : 0;
+    return o;
+  }
+  function follow(px, p2, w2, h2, marks) {
+    const n = w2 * h2, q = p2.slice(), reach = (sign) => {
+      const d = new Float32Array(n).fill(1e9);
+      let any = false;
+      for (let i = 0; i < n; i++) if (marks[i] === sign) {
+        d[i] = 0;
+        any = true;
+      }
+      if (!any) return null;
+      const step = (a, b2, z) => {
+        let s = 0;
+        for (let k2 = 0; k2 < 3; k2++) {
+          const v = (px[a * 4 + k2] - px[b2 * 4 + k2]) / 255;
+          s += v * v;
+        }
+        return z * 22e-4 + Math.sqrt(s) * 0.55;
+      };
+      for (let pass = 0; pass < 3; pass++) {
+        for (let y = 0; y < h2; y++) for (let x = 0; x < w2; x++) {
+          const i = y * w2 + x;
+          let m = d[i];
+          if (x) m = Math.min(m, d[i - 1] + step(i, i - 1, 1));
+          if (y) {
+            m = Math.min(m, d[i - w2] + step(i, i - w2, 1));
+            if (x) m = Math.min(m, d[i - w2 - 1] + step(i, i - w2 - 1, 1.4));
+            if (x < w2 - 1) m = Math.min(m, d[i - w2 + 1] + step(i, i - w2 + 1, 1.4));
+          }
+          d[i] = m;
+        }
+        for (let y = h2 - 1; y >= 0; y--) for (let x = w2 - 1; x >= 0; x--) {
+          const i = y * w2 + x;
+          let m = d[i];
+          if (x < w2 - 1) m = Math.min(m, d[i + 1] + step(i, i + 1, 1));
+          if (y < h2 - 1) {
+            m = Math.min(m, d[i + w2] + step(i, i + w2, 1));
+            if (x) m = Math.min(m, d[i + w2 - 1] + step(i, i + w2 - 1, 1.4));
+            if (x < w2 - 1) m = Math.min(m, d[i + w2 + 1] + step(i, i + w2 + 1, 1.4));
+          }
+          d[i] = m;
+        }
+      }
+      return d;
+    };
+    const K1 = reach(1), D1 = reach(-1), T6 = 0.42;
+    for (let i = 0; i < n; i++) {
+      const a = K1 ? K1[i] : 1e9, b2 = D1 ? D1[i] : 1e9;
+      if (a < T6 && a <= b2) q[i] = Math.max(q[i], 0.99 - 0.42 * a / T6);
+      else if (b2 < T6 && b2 < a) q[i] = Math.min(q[i], 0.01 + 0.42 * b2 / T6);
+    }
+    if (D1) {
+      const lab = new Int32Array(n), size = [0], hit = /* @__PURE__ */ new Set();
+      for (let s = 0; s < n; s++) {
+        if (lab[s] || p2[s] <= 0.5) continue;
+        const id = size.length, st4 = [s];
+        let c2 = 0;
+        lab[s] = id;
+        while (st4.length) {
+          const i = st4.pop(), x = i % w2;
+          c2++;
+          if (marks[i] < 0) hit.add(id);
+          for (const k2 of [x ? i - 1 : -1, x < w2 - 1 ? i + 1 : -1, i - w2, i + w2]) if (k2 >= 0 && k2 < n && !lab[k2] && p2[k2] > 0.5) {
+            lab[k2] = id;
+            st4.push(k2);
+          }
+        }
+        size.push(c2);
+      }
+      const big = Math.max(...size);
+      for (let i = 0; i < n; i++) if (lab[i] && hit.has(lab[i]) && size[lab[i]] < big && !(marks[i] > 0)) q[i] = 0.01;
+    }
+    for (let i = 0; i < n; i++) if (marks[i]) q[i] = marks[i] > 0 ? 1 : 0;
+    return q;
+  }
+  function refine(px, p2, w2, h2, { colour = 0.55, smooth: smooth2 = 5, band = 0.03, marks = null, touched = null } = {}) {
+    if (marks) {
+      const q = follow(px, p2, w2, h2, marks);
+      if (touched) for (let i = 0; i < q.length; i++) touched[i] = Math.abs(q[i] - p2[i]) > 0.02 || marks[i] ? 1 : 0;
+      p2 = q;
+    }
+    const n = w2 * h2, out = (f3) => {
+      const o = new Uint8Array(n);
+      for (let i = 0; i < n; i++) o[i] = f3(i) ? 255 : 0;
+      return o;
+    }, plain = () => out((i) => p2[i] > 0.5), R2 = Math.max(3, Math.round(Math.max(w2, h2) * band));
+    let lab = new Uint8Array(n);
+    for (let i = 0; i < n; i++) lab[i] = p2[i] > 0.5 ? 1 : 0;
+    const near2 = (L3, r) => {
+      const d = new Int16Array(n).fill(999);
+      for (let y = 0; y < h2; y++) for (let x = 0; x < w2; x++) {
+        const i = y * w2 + x;
+        if (x && L3[i] !== L3[i - 1] || x < w2 - 1 && L3[i] !== L3[i + 1] || y && L3[i] !== L3[i - w2] || y < h2 - 1 && L3[i] !== L3[i + w2]) d[i] = 0;
+        else d[i] = Math.min(999, x ? d[i - 1] + 1 : 999, y ? d[i - w2] + 1 : 999);
+      }
+      for (let i = n - 1; i >= 0; i--) {
+        const x = i % w2;
+        if (x < w2 - 1) d[i] = Math.min(d[i], d[i + 1] + 1);
+        if (i + w2 < n) d[i] = Math.min(d[i], d[i + w2] + 1);
+      }
+      return d;
+    };
+    let sum = 0, c2 = 0;
+    const D22 = (a, b2) => {
+      let s = 0;
+      for (let k2 = 0; k2 < 3; k2++) {
+        const v = (px[a * 4 + k2] - px[b2 * 4 + k2]) / 255;
+        s += v * v;
+      }
+      return s;
+    };
+    for (let i = 0; i < n; i += 3) {
+      if (i % w2 < w2 - 1) {
+        sum += D22(i, i + 1);
+        c2++;
+      }
+      if (i + w2 < n) {
+        sum += D22(i, i + w2);
+        c2++;
+      }
+    }
+    const beta = 1 / (2 * (sum / c2) + 1e-6);
+    for (let round = 0; round < 2; round++) {
+      const d = near2(lab, R2), F2 = [], B = [];
+      for (let i = 0; i < n; i++) {
+        if (lab[i] ? p2[i] > 0.75 && d[i] > 1 : false) F2.push(i);
+        if (!lab[i] && p2[i] < 0.25 && d[i] > 1 && (d[i] < R2 * 5 || i % 5 === 0)) B.push(i);
+      }
+      const f3 = mixture(px, F2), b2 = mixture(px, B);
+      if (!f3 || !b2) return plain();
+      const L3 = new Float32Array(n), ask2 = (i) => f3(px[i * 4] / 255, px[i * 4 + 1] / 255, px[i * 4 + 2] / 255) - b2(px[i * 4] / 255, px[i * 4 + 1] / 255, px[i * 4 + 2] / 255);
+      let hit = 0, all2 = 0;
+      for (let j = 0; j < F2.length; j += 7) {
+        hit += ask2(F2[j]) > 0;
+        all2++;
+      }
+      for (let j = 0; j < B.length; j += 7) {
+        hit += ask2(B[j]) < 0;
+        all2++;
+      }
+      const trust = Math.max(0, hit / all2 - 0.6) / 0.4;
+      const node = new Int32Array(n).fill(-1), rev = [];
+      for (let i = 0; i < n; i++) if (d[i] <= R2 * 1.6 || p2[i] > 0.06 && p2[i] < 0.94) {
+        node[i] = rev.length;
+        rev.push(i);
+      }
+      if (!rev.length) return plain();
+      const src = new Float32Array(rev.length), snk = new Float32Array(rev.length), E = [], HARD = 60;
+      rev.forEach((i, a) => {
+        const q = Math.min(0.98, Math.max(0.02, p2[i])), v = marks?.[i] ? marks[i] * HARD : Math.log(q / (1 - q)) * 0.9 + colour * trust * Math.max(-7, Math.min(7, ask2(i)));
+        if (v > 0) src[a] = v;
+        else snk[a] = -v;
+      });
+      rev.forEach((i, a) => {
+        const x = i % w2, y = i / w2 | 0;
+        for (const [dx, dy, z] of [[1, 0, 1], [0, 1, 1], [1, 1, 0.707], [-1, 1, 0.707], [-1, 0, 0], [0, -1, 0]]) {
+          const X = x + dx, Y = y + dy;
+          if (X < 0 || Y < 0 || X >= w2 || Y >= h2) continue;
+          const j = Y * w2 + X;
+          if (node[j] >= 0) {
+            if (z) E.push([a, node[j], smooth2 * z * Math.exp(-beta * D22(i, j)) + 0.15 * z]);
+          } else if (lab[j]) src[a] += HARD;
+          else snk[a] += HARD;
+        }
+      });
+      const o = gridCut(rev.length, src, snk, E);
+      lab = lab.slice();
+      rev.forEach((i, a) => lab[i] = o[a]);
+    }
+    let was = 0, now = 0;
+    for (let i = 0; i < n; i++) {
+      was += p2[i] > 0.5;
+      now += lab[i];
+    }
+    return !marks && was && (now < was * 0.6 || now > was * 1.5) ? plain() : out((i) => lab[i]);
+  }
+
   // src/ai/smart.js
   var cfg = () => self.VBS_AI || null;
-  var cache = null;
+  var cache = {};
+  var slow = () => {
+    const n = navigator.connection;
+    return !!n && (n.saveData || /2g|3g/.test(n.effectiveType || ""));
+  };
+  var kinds = () => {
+    const c2 = cfg() || {};
+    return { both: !!c2.lite, best: Math.round(((c2.modelSize || 0) + (c2.wasmSize || 0)) / 1e6), lite: Math.round(((c2.liteSize || 0) + (c2.wasmSize || 0)) / 1e6) };
+  };
   var available = () => !!cfg() && typeof Worker !== "undefined" && typeof WebAssembly !== "undefined" && (!cfg().gz || typeof DecompressionStream !== "undefined");
   var builtIn = () => !!cfg()?.inline;
   var gunzip = async (u) => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
@@ -5364,75 +6326,182 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     }
     return o;
   }
-  async function segment(canvas, { signal, onProgress }) {
-    const c2 = cfg();
-    if (!c2) throw new Error("unavailable");
-    if (!cache) {
-      const m2 = await grab(c2, "model", (v) => onProgress("load", v * 0.3), signal), w = await grab(c2, "wasm", (v) => onProgress("load", 0.3 + v * 0.7), signal), js = c2.inline ? document.getElementById(c2.worker).textContent.replace(/<\\\/script/gi, "<\/script") : await bytes(c2.worker, 1e6, () => {
-      }, signal);
-      cache = { m: m2, w, u: URL.createObjectURL(new Blob([js], { type: "text/javascript" })) };
-    }
-    const N3 = 320, s = mk(N3, N3), x = s.getContext("2d", { willReadFrequently: true });
-    x.fillStyle = "#fff";
-    x.fillRect(0, 0, N3, N3);
-    x.imageSmoothingQuality = "high";
-    x.drawImage(canvas, 0, 0, N3, N3);
-    const rgb = x.getImageData(0, 0, N3, N3).data;
-    free(s);
-    const mask = await new Promise((ok, no) => {
-      const w = new Worker(cache.u), stop = () => {
-        w.terminate();
-        no(new DOMException("aborted", "AbortError"));
-      };
-      if (signal?.aborted) return stop();
-      signal?.addEventListener("abort", stop, { once: true });
-      w.onmessage = ({ data }) => {
-        if (data.step) return onProgress(data.step, 1);
-        signal?.removeEventListener("abort", stop);
-        w.terminate();
-        data.error ? no(new Error(data.error)) : ok(data.mask);
-      };
-      w.onerror = (e) => {
-        w.terminate();
-        no(new Error(e.message || "worker"));
-      };
-      w.postMessage({ base: "https://localhost/", rgb, model: cache.m.slice(), wasm: cache.w.slice() });
-    });
-    const a = mk(N3, N3), y = a.getContext("2d"), d = y.createImageData(N3, N3);
-    for (let i = 0; i < N3 * N3; i++) {
-      d.data[i * 4] = d.data[i * 4 + 1] = d.data[i * 4 + 2] = mask[i];
-      d.data[i * 4 + 3] = 255;
-    }
-    y.putImageData(d, 0, 0);
-    const W3 = canvas.width, H = canvas.height, b2 = mk(W3, H), z = b2.getContext("2d", { willReadFrequently: true });
-    z.imageSmoothingQuality = "high";
-    z.drawImage(a, 0, 0, W3, H);
-    const q = z.getImageData(0, 0, W3, H).data, m = new Uint8ClampedArray(W3 * H);
-    for (let i = 0; i < m.length; i++) m[i] = q[i * 4];
-    free(a);
-    free(b2);
-    const G2 = guided(canvas.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, W3, H).data, m, W3, H, Math.max(4, Math.round(Math.max(W3, H) / 130)));
-    for (let i = 0; i < G2.length; i++) G2[i] = Math.max(0, Math.min(255, (G2[i] - 84) * 2.2));
-    return G2;
+  var N4 = 320;
+  var ctx = (c2) => c2.getContext("2d", { willReadFrequently: true });
+  function engine(signal, onProgress) {
+    const w2 = new Worker(cache.u);
+    let wait = null;
+    const stop = () => {
+      w2.terminate();
+      wait?.no(new DOMException("aborted", "AbortError"));
+    };
+    signal?.addEventListener("abort", stop, { once: true });
+    w2.onmessage = ({ data }) => {
+      if (data.step) return onProgress(data.step, 1);
+      const q = wait;
+      wait = null;
+      data.error ? q.no(new Error(data.error)) : q.ok(data.mask);
+    };
+    w2.onerror = (e) => wait?.no(new Error(e.message || "worker"));
+    return { ask: (m) => new Promise((ok, no) => {
+      if (signal?.aborted) return no(new DOMException("aborted", "AbortError"));
+      wait = { ok, no };
+      w2.postMessage(m);
+    }), end: () => {
+      signal?.removeEventListener("abort", stop);
+      w2.terminate();
+    } };
   }
+  var shrink = (canvas, r, w2, h2) => {
+    const s = mk(w2, h2), x = ctx(s);
+    x.fillStyle = "#fff";
+    x.fillRect(0, 0, w2, h2);
+    x.imageSmoothingQuality = "high";
+    x.drawImage(canvas, r.x, r.y, r.w, r.h, 0, 0, w2, h2);
+    const d = x.getImageData(0, 0, w2, h2).data;
+    free(s);
+    return d;
+  };
+  var stretch = (a, w2, h2, W3, H) => {
+    const o = new Float32Array(W3 * H);
+    for (let y = 0; y < H; y++) {
+      const v = Math.max(0, Math.min(h2 - 1, (y + 0.5) * h2 / H - 0.5)), y0 = Math.floor(v), y1 = Math.min(h2 - 1, y0 + 1), fy = v - y0;
+      for (let x = 0; x < W3; x++) {
+        const u = Math.max(0, Math.min(w2 - 1, (x + 0.5) * w2 / W3 - 0.5)), x0 = Math.floor(u), x1 = Math.min(w2 - 1, x0 + 1), fx = u - x0;
+        o[y * W3 + x] = (a[y0 * w2 + x0] * (1 - fx) + a[y0 * w2 + x1] * fx) * (1 - fy) + (a[y1 * w2 + x0] * (1 - fx) + a[y1 * w2 + x1] * fx) * fy;
+      }
+    }
+    return o;
+  };
+  async function load(kind, signal, on) {
+    const c2 = cfg(), k2 = c2.lite && kind === "lite" ? "lite" : "model";
+    if (!cache.w) cache.w = await grab(c2, "wasm", (v) => on("load", v * 0.25), signal);
+    if (!cache[k2]) cache[k2] = await grab(c2, k2, (v) => on("load", 0.25 + v * 0.75), signal);
+    if (!cache.u) {
+      const js = c2.inline ? document.getElementById(c2.worker).textContent.replace(/<\\\/script/gi, "<\/script") : await bytes(c2.worker, 1e6, () => {
+      }, signal);
+      cache.u = URL.createObjectURL(new Blob([js], { type: "text/javascript" }));
+    }
+    return cache[k2];
+  }
+  function cutter(canvas) {
+    const W3 = canvas.width, H = canvas.height, all2 = { x: 0, y: 0, w: W3, h: H }, k2 = Math.min(1, 440 / Math.max(W3, H)), w2 = Math.max(8, Math.round(W3 * k2)), h2 = Math.max(8, Math.round(H * k2));
+    let E = null, p2 = null, small2 = null, photo = null, seen = null;
+    const full = (lab) => {
+      const f3 = new Float32Array(w2 * h2);
+      for (let i = 0; i < f3.length; i++) f3[i] = lab[i];
+      const m = new Uint8ClampedArray(stretch(f3, w2, h2, W3, H)), G2 = guided(photo ||= ctx(canvas).getImageData(0, 0, W3, H).data, m, W3, H, Math.max(3, Math.round(1.6 / k2)), 4e-4);
+      for (let i = 0; i < G2.length; i++) G2[i] = Math.max(0, Math.min(255, (G2[i] - 92) * 3.2));
+      return G2;
+    }, drop2 = () => {
+      E?.end();
+      E = null;
+    };
+    return {
+      w: w2,
+      h: h2,
+      k: k2,
+      get ready() {
+        return !!p2;
+      },
+      async run({ signal, onProgress = () => {
+      }, kind = slow() ? "lite" : "best" } = {}) {
+        if (!cfg()) throw new Error("unavailable");
+        let model;
+        try {
+          model = await load(kind, signal, onProgress);
+        } catch (e) {
+          if (e.name === "AbortError" || kind === "lite" || !cfg().lite) throw e;
+          model = await load("lite", signal, onProgress);
+        }
+        drop2();
+        E = engine(signal, onProgress);
+        try {
+          const first = p2 = stretch(await E.ask({ base: "https://localhost/", rgb: shrink(canvas, all2, N4, N4), model: model.slice(), wasm: cache.w.slice() }), N4, N4, w2, h2);
+          let x0 = w2, y0 = h2, x1 = -1, y1 = -1;
+          for (let i = 0; i < p2.length; i++) if (p2[i] > 0.4) {
+            const x = i % w2, y = i / w2 | 0;
+            x0 = Math.min(x0, x);
+            x1 = Math.max(x1, x);
+            y0 = Math.min(y0, y);
+            y1 = Math.max(y1, y);
+          }
+          if (x1 > x0 && y1 > y0) {
+            const px = Math.max(8, (x1 - x0) * 0.12), py = Math.max(8, (y1 - y0) * 0.12);
+            x0 = Math.max(0, Math.floor(x0 - px));
+            y0 = Math.max(0, Math.floor(y0 - py));
+            x1 = Math.min(w2, Math.ceil(x1 + px));
+            y1 = Math.min(h2, Math.ceil(y1 + py));
+            const bw = x1 - x0, bh = y1 - y0;
+            if (bw * bh < w2 * h2 * 0.5) {
+              const q = stretch(await E.ask({ rgb: shrink(canvas, { x: x0 / k2, y: y0 / k2, w: bw / k2, h: bh / k2 }, N4, N4) }), N4, N4, bw, bh);
+              let a = 0, b2 = 0;
+              for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
+                const m = p2[(y + y0) * w2 + x + x0] > 0.5, n = q[y * bw + x] > 0.5;
+                a += m && n;
+                b2 += m || n;
+              }
+              if (a / (b2 || 1) > 0.6) {
+                p2 = new Float32Array(w2 * h2);
+                for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
+                  const i = (y + y0) * w2 + x + x0;
+                  p2[i] = q[y * bw + x] * 0.65 + first[i] * 0.35;
+                }
+              }
+            }
+          }
+          small2 = shrink(canvas, all2, w2, h2);
+          return full(seen = await E.ask({ edge: { px: small2, p: p2, w: w2, h: h2 } }));
+        } finally {
+          drop2();
+        }
+      },
+      /** marks: Int8Array(w*h), 1 keep, -1 remove; mask: what is on screen now, at full size. Only what the strokes changed is touched. */
+      mark(marks, mask) {
+        small2 ||= shrink(canvas, all2, w2, h2);
+        const now = new Float32Array(w2 * h2);
+        for (let y = 0; y < h2; y++) for (let x = 0; x < w2; x++) now[y * w2 + x] = mask[Math.min(H - 1, Math.floor((y + 0.5) / k2)) * W3 + Math.min(W3 - 1, Math.floor((x + 0.5) / k2))] / 255;
+        const base2 = new Float32Array(w2 * h2);
+        for (let i = 0; i < base2.length; i++) base2[i] = p2 && now[i] > 0.5 === p2[i] > 0.5 ? p2[i] : now[i] > 0.5 ? 0.9 : 0.1;
+        const touched = new Uint8Array(w2 * h2), lab = refine(small2, base2, w2, h2, { marks, touched }), diff = new Float32Array(w2 * h2);
+        let n = 0;
+        for (let i = 0; i < lab.length; i++) if (touched[i] && lab[i] > 127 !== now[i] > 0.5) {
+          diff[i] = 1;
+          n++;
+        }
+        if (!n) return null;
+        p2 = base2.map((v, i) => diff[i] ? lab[i] / 255 : v);
+        const wide = new Uint8ClampedArray(w2 * h2);
+        for (let i = 0; i < wide.length; i++) if (diff[i]) for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+          const x = i % w2 + dx, y = (i / w2 | 0) + dy;
+          if (x >= 0 && y >= 0 && x < w2 && y < h2) wide[y * w2 + x] = 1;
+        }
+        const G2 = full(lab), o = mask.slice();
+        for (let y = 0; y < H; y++) for (let x = 0; x < W3; x++) if (wide[Math.min(h2 - 1, Math.floor(y * k2)) * w2 + Math.min(w2 - 1, Math.floor(x * k2))]) o[y * W3 + x] = G2[y * W3 + x];
+        return o;
+      },
+      end: drop2
+    };
+  }
+  var segment = (canvas, o) => cutter(canvas).run(o);
 
   // src/render/textfit.js
   var EDGE = 0.04;
   var minSize = (board, physical = true) => physical ? 0.45 : board.h * 0.016;
   function outside(i, B) {
-    const [w, h2] = aabb(i.w, i.h, i.rot), o = { l: Math.max(0, w / 2 - i.x), r: Math.max(0, i.x + w / 2 - B.w), t: Math.max(0, h2 / 2 - i.y), b: Math.max(0, i.y + h2 / 2 - B.h) };
+    const [w2, h2] = aabb(i.w, i.h, i.rot), o = { l: Math.max(0, w2 / 2 - i.x), r: Math.max(0, i.x + w2 / 2 - B.w), t: Math.max(0, h2 / 2 - i.y), b: Math.max(0, i.y + h2 / 2 - B.h) };
     o.max = Math.max(o.l, o.r, o.t, o.b);
-    o.share = 1 - Math.max(0, Math.min(B.w, i.x + w / 2) - Math.max(0, i.x - w / 2)) * Math.max(0, Math.min(B.h, i.y + h2 / 2) - Math.max(0, i.y - h2 / 2)) / (w * h2);
+    o.share = 1 - Math.max(0, Math.min(B.w, i.x + w2 / 2) - Math.max(0, i.x - w2 / 2)) * Math.max(0, Math.min(B.h, i.y + h2 / 2) - Math.max(0, i.y - h2 / 2)) / (w2 * h2);
     return o;
   }
   var cropped = (doc) => doc.items.filter((i) => !i.hidden && !i.cutok && i.role !== "decor" && i.type !== "shape").map((i) => ({ i, o: outside(i, doc.board) })).filter(({ i, o }) => i.type === "text" ? o.max > 0.12 && o.share > 4e-3 : o.share > 0.125);
   function slideIn(i, B) {
-    const [w, h2] = aabb(i.w, i.h, i.rot);
-    if (w <= B.w) i.x = Math.min(B.w - w / 2, Math.max(w / 2, i.x));
+    const [w2, h2] = aabb(i.w, i.h, i.rot);
+    if (w2 <= B.w) i.x = Math.min(B.w - w2 / 2, Math.max(w2 / 2, i.x));
     else i.x = B.w / 2;
     if (h2 <= B.h) i.y = Math.min(B.h - h2 / 2, Math.max(h2 / 2, i.y));
     else i.y = B.h / 2;
-    return w <= B.w + 1e-6 && h2 <= B.h + 1e-6;
+    return w2 <= B.w + 1e-6 && h2 <= B.h + 1e-6;
   }
   function fitText(i, B, { physical = true, tall = 0.46, keepWrap = false } = {}) {
     if (!i.base || i.fs && Math.abs(i.size - i.fs) > 5e-3 || !i.fs) i.base = i.size;
@@ -5441,8 +6510,8 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       return [Math.abs(Math.cos(a)), Math.abs(Math.sin(a))];
     }, [c2, s] = sq(i.rot), W3 = B.w * (1 - 2 * EDGE), H = B.h * (1 - 2 * EDGE);
     const box = (size, wrap2) => {
-      const l = layout({ ...i, size, wrap: wrap2 }), w = l.w * size, h2 = l.h * size;
-      return { w: w * c2 + h2 * s, h: w * s + h2 * c2, n: (l.lines || l.rows || [1]).length };
+      const l = layout({ ...i, size, wrap: wrap2 }), w2 = l.w * size, h2 = l.h * size;
+      return { w: w2 * c2 + h2 * s, h: w2 * s + h2 * c2, n: (l.lines || l.rows || [1]).length };
     };
     const L3 = s > c2 ? H : W3, wraps = keepWrap && w0 ? [w0] : [0, 0.94, 0.86, 0.78, 0.7, 0.62, 0.54, 0.46].map((k2) => k2 * L3);
     let got = null;
@@ -5463,7 +6532,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     return { changed: Math.abs(from - i.size) > 5e-3 || w0 !== i.wrap, shrunk: i.size < i.base - 5e-3, ok, from: i.base, to: i.size };
   }
   function shrinkIn(i, B) {
-    const [w, h2] = aabb(i.w, i.h, i.rot), k2 = Math.min(1, B.w * (1 - EDGE) / w, B.h * (1 - EDGE) / h2);
+    const [w2, h2] = aabb(i.w, i.h, i.rot), k2 = Math.min(1, B.w * (1 - EDGE) / w2, B.h * (1 - EDGE) / h2);
     i.w *= k2;
     i.h *= k2;
     if (i.size) {
@@ -5560,8 +6629,9 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     const index = () => {
       const d = app2.doc, P3 = pools(d.areas, d.style, rng(7), "ar"), sug = [];
       for (let k2 = 0; k2 < 8; k2++) for (const l of [P3.pics, P3.goals, P3.cards]) if (l[k2] && !sug.includes(l[k2])) sug.push(l[k2]);
-      const S7 = styleOf(d.style);
-      body.replaceChildren(h("h3", {}, t("الأقسام", "Sections")), h("div", { class: "cats" }, CATS.map(([id, a, e, cv]) => {
+      const S11 = styleOf(d.style);
+      body.replaceChildren(h("button", { type: "button", class: "upbig slim", "data-act": "lib-upload", onclick: () => pickFile(IMG, false, ([f3]) => f3 && app2.addSticker(f3), "file") }, icon("upload", 22), h("b", {}, t("حوّلي صورتك إلى ستكر", "Turn your photo into a sticker"))), h("h3", {}, t("الأقسام", "Sections")), h("div", { class: "cats" }, CATS.map(([id, a, e, cv0]) => {
+        const cv = shelfCover(id, cv0);
         const im = h("img", { alt: "", decoding: "async" }), b2 = h("button", { type: "button", class: "catb", "data-cat": id, onclick: () => reset({ cat: id }) }, im, h("b", {}, t(a, e)), h("small", {}, id === "artists" ? t(`${artists_data_default.length} اسم`, `${artists_data_default.length} names`) : String(members(id).length)));
         lazy(b2, async () => {
           const q2 = asset(cv) || members(id)[0];
@@ -5570,7 +6640,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
           im.src = await thumb(q2);
         });
         return b2;
-      })), sug.length ? h("h3", {}, t(`يناسب هدفك و«${S7.ar}»`, `For your goals in ${S7.en}`)) : "", h("div", { class: "grid", role: "list" }, sug.slice(0, 18).map((id) => tile2(app2, asset(id)))), h("h3", {}, t("ينطلب هواية", "Often searched")), h("div", { class: "wrap" }, (t("a", "b") === "a" ? POPULAR : POPULAR_EN).map((q2) => h("button", { type: "button", class: "chip", onclick: () => go(q2) }, q2))));
+      })), sug.length ? h("h3", {}, t(`يناسب هدفك و«${S11.ar}»`, `For your goals in ${S11.en}`)) : "", h("div", { class: "grid", role: "list" }, sug.slice(0, 18).map((id) => tile2(app2, asset(id)))), h("h3", {}, t("ينطلب هواية", "Often searched")), h("div", { class: "wrap" }, (t("a", "b") === "a" ? V.g === "m" ? POPULAR_M : POPULAR : POPULAR_EN).map((q2) => h("button", { type: "button", class: "chip", onclick: () => go(q2) }, q2))));
     };
     const nameBtn = (a) => h("button", { type: "button", class: "artb", "data-artist": a.id, onclick: () => go(t(a.ar, a.en)) }, h("b", { dir: "auto" }, t(a.ar, a.en)), h("small", { dir: "auto" }, t(a.en, a.ar)));
     const roll = () => body.replaceChildren(...GROUPS.flatMap(([g2, ar, en]) => [h("h3", {}, t(ar, en)), h("div", { class: "arts" }, artists_data_default.filter((a) => a.grp === g2).map(nameBtn))]), h("p", { class: "hint" }, t("ماكو اسم فنانتك؟ اكتبي أي اسم من «نص»، أو ارفعي صورتك من «صوري».", "Not on the list? Write any name from Text, or add your own picture from Photos.")));
@@ -5633,7 +6703,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       }, 120);
     }, onkeydown: (e) => e.key === "Enter" && q.blur() }), els2 = () => app2.els.panel.querySelector(".pbody");
     q.value = s.q;
-    const foot = h("p", { class: "count", role: "status" }), drop = (k2, label, on, val) => h("button", { type: "button", class: "drop" + (on ? " on" : ""), "aria-expanded": String(s.open === k2), "data-act": "f-" + k2, onclick: () => {
+    const foot = h("p", { class: "count", role: "status" }), drop2 = (k2, label, on, val) => h("button", { type: "button", class: "drop" + (on ? " on" : ""), "aria-expanded": String(s.open === k2), "data-act": "f-" + k2, onclick: () => {
       s.open = s.open === k2 ? "" : k2;
       app2.panel();
     } }, h("span", {}, on ? val : label), icon("down", 13));
@@ -5649,7 +6719,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       sync();
     });
     sync();
-    return { top: h("div", { class: "find" }, icon("search"), q, clr), head: [seg(t("وين أدوّر", "Where to search"), scopes, s.scope, (v) => reset({ scope: v, ...v === "mine" ? { cat: "", look: "", color: "", style: "" } : {} })), s.scope === "mine" ? "" : h("div", { class: "drops" }, drop("cat", t("القسم", "Section"), s.cat, cat && t(cat[1], cat[2])), drop("style", t("الستايل", "Style"), s.style, nm(STYLES, s.style)), drop("color", t("اللون", "Colour"), s.color, nm(COL, s.color)), drop("look", t("النوع", "Kind"), s.look, nm(LOOKS, s.look))), s.open ? h("div", { class: "menu", role: "group" }, menu2[s.open]()) : ""], body: [foot, body] };
+    return { top: h("div", { class: "find" }, icon("search"), q, clr), head: [seg(t("وين أدوّر", "Where to search"), scopes, s.scope, (v) => reset({ scope: v, ...v === "mine" ? { cat: "", look: "", color: "", style: "" } : {} })), s.scope === "mine" ? "" : h("div", { class: "drops" }, drop2("cat", t("القسم", "Section"), s.cat, cat && t(cat[1], cat[2])), drop2("style", t("الستايل", "Style"), s.style, nm(STYLES, s.style)), drop2("color", t("اللون", "Colour"), s.color, nm(COL, s.color)), drop2("look", t("النوع", "Kind"), s.look, nm(LOOKS, s.look))), s.open ? h("div", { class: "menu", role: "group" }, menu2[s.open]()) : ""], body: [foot, body] };
   }
   function photos(app2) {
     const s = app2.ui, all2 = app2.doc.items.filter((i) => i.type === "image"), ids = /* @__PURE__ */ new Map();
@@ -5683,7 +6753,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     } });
     q.value = s.phq || "";
     fill();
-    return { head: [h("div", { class: "two" }, btn("image", t("من المعرض", "From gallery"), () => pickFile(IMG, true, (f3) => app2.addFiles(f3), "file"), { class: "big", act: "gallery" }), btn("camera", t("الكاميرا", "Camera"), () => pickFile(IMG, false, (f3) => app2.addFiles(f3), "file", true), { class: "big", act: "camera" })), ids.size ? h("div", { class: "find" }, icon("search"), q) : ""], body: [ids.size ? h("h3", {}, t("صور هذا المشروع", "Photos in this project")) : "", grid, h("p", { class: "hint" }, t("صورك تبقى على جهازك وما تنرفع لأي مكان. نشيل منها الموقع وبيانات الكاميرا. تكدرين تلصقين أو تسحبين صورة على اللوحة.", "Your photos stay on this device and are never uploaded. Location and camera data are removed. You can also paste or drop a picture on the board."))] };
+    return { head: [h("button", { type: "button", class: "upbig", "data-act": "make-sticker-up", onclick: () => pickFile(IMG, false, ([f3]) => f3 && app2.addSticker(f3), "file") }, icon("upload", 30), h("b", {}, t("ارفعي صورة وحوّليها ستكر", "Upload a photo and make it a sticker")), h("small", {}, t("نشيل الخلفية ونحط حافة بيضاء، على جهازك", "Background off, white edge on, all on your device"))), h("div", { class: "two" }, btn("image", t("صور كاملة", "Whole photos"), () => pickFile(IMG, true, (f3) => app2.addFiles(f3), "file"), { class: "big", act: "gallery" }), btn("camera", t("الكاميرا", "Camera"), () => pickFile(IMG, false, (f3) => app2.addFiles(f3), "file", true), { class: "big", act: "camera" })), ids.size ? h("div", { class: "find" }, icon("search"), q) : ""], body: [ids.size ? h("h3", {}, t("صور هذا المشروع", "Photos in this project")) : "", grid, h("p", { class: "hint" }, t("صورك تبقى على جهازك وما تنرفع لأي مكان. نشيل منها الموقع وبيانات الكاميرا. تكدرين تلصقين أو تسحبين صورة على اللوحة.", "Your photos stay on this device and are never uploaded. Location and camera data are removed. You can also paste or drop a picture on the board."))] };
   }
   function words2(app2) {
     const s = app2.ui, grid = h("div", { class: "grid words", role: "list" }), own2 = (o = {}) => {
@@ -5691,8 +6761,8 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       app2.ui.sec = "write";
       app2.open("props", "text");
     };
-    const paint = (c2, i, w = 260, hh = 120) => {
-      const l = layout(i), k2 = Math.min(w / l.w, hh / l.h), q2 = drawText(i, k2);
+    const paint = (c2, i, w2 = 260, hh = 120) => {
+      const l = layout(i), k2 = Math.min(w2 / l.w, hh / l.h), q2 = drawText(i, k2);
       c2.width = q2.width;
       c2.height = q2.height;
       c2.getContext("2d").drawImage(q2, 0, 0);
@@ -5787,17 +6857,17 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       i.value = o[k2];
       return i;
     }, on = new Set(app2.doc.areas);
-    return { head: [], body: [h("h3", {}, t("أهداف هاي اللوحة", "Goals of this board")), h("p", { class: "hint" }, t("المكتبة و«ألهمني» يقترحون على أساسها.", 'The library and "Inspire me" follow these.')), h("div", { class: "wrap" }, GOALS.map(([id, a, e]) => h("button", { type: "button", class: "chip", "data-goal": id, "aria-pressed": String(on.has(id)), onclick: () => {
+    return { head: [], body: [h("h3", {}, t("أهداف هاي اللوحة", "Goals of this board")), h("p", { class: "hint" }, t("المكتبة و«ألهمني» يقترحون على أساسها.", 'The library and "Inspire me" follow these.')), h("div", { class: "wrap" }, goalsFor().map(([id, a, e]) => h("button", { type: "button", class: "chip", "data-goal": id, "aria-pressed": String(on.has(id)), onclick: () => {
       on.has(id) ? on.delete(id) : on.add(id);
-      app2.doc.areas = [...on].slice(0, 12);
+      app2.doc.areas = [...on];
       app2.commit();
       app2.panel();
     } }, t(a, e)))), h("h3", {}, t("اكتبي هدفك وأول خطوة", "Write a goal and its first step")), h("div", { class: "fld" }, h("span", { class: "fl" }, t("كلمة السنة", "Word of the year")), f3(g2, "word", t("مثلاً: تركيز", "e.g. focus"), "text", 40)), ...g2.list.map((q, n) => h("fieldset", { class: "goal" }, h("legend", {}, t(`الهدف ${n + 1}`, `Goal ${n + 1}`)), f3(q, "t", t("شنو تريدين توصلين له؟", "What do you want to reach?")), f3(q, "step", t("أول خطوة صغيرة", "First small step"), "text", 160), f3(q, "date", t("تاريخ أول خطوة", "Date of the first step"), "date"))), h("button", { type: "button", class: "btn pri", "data-act": "goals-add", onclick: () => app2.goalsToBoard() }, t("حطيها على اللوحة", "Put them on the board"))] };
   }
   function layers(app2) {
-    const st = app2.stage, L3 = [...app2.doc.items].reverse(), n = st.sel.size, one2 = n === 1 ? st.selected()[0] : null, off = !n, list = h("ol", { class: "lay" }), act = (ic, label, f3, a, dis) => btn(ic, label, f3, { act: a, disabled: off || dis });
+    const st4 = app2.stage, L3 = [...app2.doc.items].reverse(), n = st4.sel.size, one2 = n === 1 ? st4.selected()[0] : null, off = !n, list = h("ol", { class: "lay" }), act = (ic, label, f3, a, dis) => btn(ic, label, f3, { act: a, disabled: off || dis });
     L3.forEach((i) => {
-      const c2 = h("canvas", { class: "lth" }), on = st.sel.has(i.id), cv = st.nodes.get(i.id)?.cv;
+      const c2 = h("canvas", { class: "lth" }), on = st4.sel.has(i.id), cv = st4.nodes.get(i.id)?.cv;
       if (cv) into(c2, cv, 72);
       const li = h("li", { class: (on ? "on " : "") + (i.hidden ? "hid" : ""), "data-layer": i.id }, h("button", { type: "button", class: "grip", "aria-label": t("اسحبي لتغيير الترتيب: ", "Drag to reorder: ") + nameOf(i), onkeydown: (e) => {
         const d = e.key === "ArrowUp" ? 1 : e.key === "ArrowDown" ? -1 : 0;
@@ -5806,12 +6876,12 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         app2.order(d, [i.id], true);
         app2.els.panel.querySelector(`[data-layer="${i.id}"] .grip`)?.focus();
       } }, icon("grip", 20)), h("button", { type: "button", class: "nm", dir: "auto", "aria-pressed": String(on), onclick: (e) => {
-        const add2 = e.shiftKey || st.multi;
-        const s = new Set(st.sel);
+        const add2 = e.shiftKey || st4.multi;
+        const s = new Set(st4.sel);
         if (add2) {
           on ? s.delete(i.id) : s.add(i.id);
-          st.select(s);
-        } else st.select([i.id], false, true);
+          st4.select(s);
+        } else st4.select([i.id], false, true);
       } }, c2, h("span", {}, nameOf(i)), i.group ? icon("group", 14) : ""), btn(i.hidden ? "eyeoff" : "eye", i.hidden ? t("إظهار", "Show") : t("إخفاء", "Hide"), () => {
         i.hidden = !i.hidden;
         app2.commit();
@@ -5862,16 +6932,25 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         if (ok && to !== from) {
           const a = app2.doc.items, x = a.splice(a.indexOf(i), 1)[0];
           a.splice(L3.length - 1 - to, 0, x);
-          st.select([i.id], true);
+          st4.select([i.id], true);
           app2.commit();
         } else app2.panel();
       };
       g2.addEventListener("pointerup", () => end(true));
       g2.addEventListener("pointercancel", () => end(false));
     }
-    return { head: [h("div", { class: "ltools" }, act("top", t("للأعلى", "To top"), () => app2.order(2), "l-top"), act("up", t("خطوة فوق", "Up one"), () => app2.order(1), "l-up"), act("down", t("خطوة تحت", "Down one"), () => app2.order(-1), "l-down"), act("bottom", t("للأسفل", "To bottom"), () => app2.order(-2), "l-bottom"), act("edit", t("تسمية", "Rename"), () => app2.rename(one2), "l-name", !one2), act("copy", t("نسخة", "Copy"), app2.dup, "l-dup"), act("group", n > 1 && st.selected().every((i) => i.group && i.group === st.selected()[0].group) ? t("فك", "Ungroup") : t("تجميع", "Group"), app2.group, "l-group", n < 2), act("trash", t("حذف", "Delete"), app2.del, "l-del")), h("label", { class: "swl" }, h("input", { type: "checkbox", checked: st.multi, "data-act": "l-multi", onchange: (e) => app2.setMulti(e.target.checked) }), h("span", {}, n > 1 ? t(`محدد ${n} قطع`, `${n} selected`) : t("تحديد أكثر من قطعة", "Select several")))], body: [L3.length ? h("p", { class: "hint" }, t("الأول بالقائمة هو الأعلى باللوحة. اسحبي من النقاط.", "First in the list is on top of the board. Drag by the dots.")) : h("p", { class: "hint" }, t("اللوحة فارغة. ابدي من المكتبة.", "The board is empty. Start from the library.")), list] };
+    return { head: [h("div", { class: "ltools" }, act("top", t("للأعلى", "To top"), () => app2.order(2), "l-top"), act("up", t("خطوة فوق", "Up one"), () => app2.order(1), "l-up"), act("down", t("خطوة تحت", "Down one"), () => app2.order(-1), "l-down"), act("bottom", t("للأسفل", "To bottom"), () => app2.order(-2), "l-bottom"), act("edit", t("تسمية", "Rename"), () => app2.rename(one2), "l-name", !one2), act("copy", t("نسخة", "Copy"), app2.dup, "l-dup"), act("group", n > 1 && st4.selected().every((i) => i.group && i.group === st4.selected()[0].group) ? t("فك", "Ungroup") : t("تجميع", "Group"), app2.group, "l-group", n < 2), act("trash", t("حذف", "Delete"), app2.del, "l-del")), h("label", { class: "swl" }, h("input", { type: "checkbox", checked: st4.multi, "data-act": "l-multi", onchange: (e) => app2.setMulti(e.target.checked) }), h("span", {}, n > 1 ? t(`محدد ${n} قطع`, `${n} selected`) : t("تحديد أكثر من قطعة", "Select several")))], body: [L3.length ? h("p", { class: "hint" }, t("الأول بالقائمة هو الأعلى باللوحة. اسحبي من النقاط.", "First in the list is on top of the board. Drag by the dots.")) : h("p", { class: "hint" }, t("اللوحة فارغة. ابدي من المكتبة.", "The board is empty. Start from the library.")), list] };
   }
-  var N2 = { frame: { none: ["بدون", "None"], polaroid: ["بولارويد", "Polaroid"], round: ["زوايا ناعمة", "Rounded"], circle: ["دائرة", "Circle"], torn: ["ممزق", "Torn"], stamp: ["طابع", "Stamp"], arch: ["قوس", "Arch"], heart: ["قلب", "Heart"], film: ["فلم", "Film"] }, tape: { none: ["بدون", "None"], gingham: ["كاروهات", "Gingham"], kraft: ["كرافت", "Kraft"], floral: ["ورود", "Floral"], dots: ["منقط", "Dots"], stripes: ["مخطط", "Stripes"], gold: ["ذهبي", "Gold"], kilim: ["سدو", "Kilim"] }, fin: { auto: ["طبيعي", "Natural"], none: ["صافي", "Clean"], paper: ["ورق", "Paper"], gloss: ["لامع", "Glossy"], puffy: ["منفوخ", "Puffy"], print: ["مطبوع", "Halftone"], vintage: ["قديم", "Vintage"] }, shape: { torn: ["ممزق", "Torn"], rect: ["مستطيل", "Rectangle"], circle: ["دائرة", "Circle"], scallop: ["وردة", "Scallop"], arch: ["قوس", "Arch"], tag: ["بطاقة", "Tag"], heart: ["قلب", "Heart"] }, pat: { none: ["سادة", "Plain"], dots: ["نقاط", "Dots"], stripes: ["خطوط", "Stripes"], gingham: ["كاروهات", "Gingham"], grid: ["مربعات", "Grid"], ruled: ["سطور", "Ruled"], news: ["جريدة", "News"] }, fx: { none: ["بدون", "None"], soft: ["ظل ناعم", "Soft shadow"], hard: ["ظل حاد", "Hard shadow"], glow: ["نيون", "Glow"], echo: ["صدى خطوط", "Echo lines"] } };
+  function near(app2, i) {
+    const L3 = app2.around(i), me = L3.indexOf(i);
+    if (L3.length < 2) return h("p", { class: "hint", "data-act": "near-none" }, t("ماكو قطعة تلامسها، فما بيها فوق وتحت هنا.", "No other piece touches it, so there is nothing to go above or below here."));
+    return h("div", { class: "near" }, h("h3", {}, t("اللي يلامسها", "Pieces touching it")), h("p", { class: "hint" }, t("من الأعلى للأسفل. المسي قطعة حتى تصير هاي فوقها أو تحتها.", "Top to bottom. Tap a piece to move this one past it.")), h("ol", { class: "lay" }, L3.map((q, k2) => {
+      const c2 = h("canvas", { class: "lth" }), cv = app2.stage.nodes.get(q.id)?.cv;
+      if (cv) into(c2, cv, 72);
+      return h("li", { class: q === i ? "on" : "" }, h("button", { type: "button", class: "nm", dir: "auto", "data-near": q.id, disabled: q === i, onclick: () => app2.pass(i, q) }, c2, h("span", {}, nameOf(q)), h("small", {}, q === i ? t("هاي القطعة", "This piece") : k2 < me ? t("فوقها", "Above it") : t("تحتها", "Under it"))));
+    })));
+  }
+  var N5 = { frame: { none: ["بدون", "None"], polaroid: ["بولارويد", "Polaroid"], round: ["زوايا ناعمة", "Rounded"], circle: ["دائرة", "Circle"], torn: ["ممزق", "Torn"], stamp: ["طابع", "Stamp"], arch: ["قوس", "Arch"], heart: ["قلب", "Heart"], film: ["فلم", "Film"] }, tape: { none: ["بدون", "None"], gingham: ["كاروهات", "Gingham"], kraft: ["كرافت", "Kraft"], floral: ["ورود", "Floral"], dots: ["منقط", "Dots"], stripes: ["مخطط", "Stripes"], gold: ["ذهبي", "Gold"], kilim: ["سدو", "Kilim"] }, fin: { auto: ["طبيعي", "Natural"], none: ["صافي", "Clean"], paper: ["ورق", "Paper"], gloss: ["لامع", "Glossy"], puffy: ["منفوخ", "Puffy"], print: ["مطبوع", "Halftone"], vintage: ["قديم", "Vintage"] }, shape: { torn: ["ممزق", "Torn"], rect: ["مستطيل", "Rectangle"], circle: ["دائرة", "Circle"], scallop: ["وردة", "Scallop"], arch: ["قوس", "Arch"], tag: ["بطاقة", "Tag"], heart: ["قلب", "Heart"] }, pat: { none: ["سادة", "Plain"], dots: ["نقاط", "Dots"], stripes: ["خطوط", "Stripes"], gingham: ["كاروهات", "Gingham"], grid: ["مربعات", "Grid"], ruled: ["سطور", "Ruled"], news: ["جريدة", "News"] }, fx: { none: ["بدون", "None"], soft: ["ظل ناعم", "Soft shadow"], hard: ["ظل حاد", "Hard shadow"], glow: ["نيون", "Glow"], echo: ["صدى خطوط", "Echo lines"] } };
   function props(app2) {
     const s = app2.stage.selected();
     if (!s.length) return { head: [], body: [h("p", { class: "hint" }, t("اختاري عنصر من اللوحة حتى تعدّلينه.", "Select something on the board to edit it."))] };
@@ -5890,7 +6969,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       app2.stage.sync(new Set(s.map((q) => q.id)));
       app2.stage.drawSel();
       if (!live2) app2.commit();
-    }, wrap2 = (label, list, cur, on) => h("div", { class: "fld" }, h("span", { class: "fl" }, label), h("div", { class: "wrap", role: "group", "aria-label": label }, list.map(([id, name]) => h("button", { type: "button", class: "chip", "aria-pressed": String(id === cur), "data-v": id, onclick: () => on(id) }, name)))), pick = (label, key2, list) => wrap2(label, list.map((v) => [v, t(...N2[key2][v])]), i[key2], (v) => {
+    }, wrap2 = (label, list, cur, on) => h("div", { class: "fld" }, h("span", { class: "fl" }, label), h("div", { class: "wrap", role: "group", "aria-label": label }, list.map(([id, name]) => h("button", { type: "button", class: "chip", "aria-pressed": String(id === cur), "data-v": id, onclick: () => on(id) }, name)))), pick = (label, key2, list) => wrap2(label, list.map((v) => [v, t(...N5[key2][v])]), i[key2], (v) => {
       set(key2, v);
       app2.panel();
     });
@@ -5942,14 +7021,14 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     if (sec === "write" && card2) for (const [k2, a, e] of CARD_FIELDS[i.tpl]) out.push(k2 === "n" ? slider(t(a, e), Math.round(i.n), 0, 100, 5, (v) => set("n", v, true), () => app2.commit(), (v) => v + "%") : h("label", { class: "fld" }, h("span", { class: "fl" }, t(a, e)), area(i[k2], (v) => i[k2] = v, t(a, e), "cf-" + k2, k2 === "c" ? 2 : 1)));
     if (sec === "theme") {
       const g2 = h("div", { class: "grid words" }, LETTERING.map(([id, a, e, o]) => {
-        const c2 = h("canvas", {}), st = theme(o, i.text), b2 = h("button", { type: "button", class: "stk w" + (id === "neon" || id === "poster" ? " dk" : ""), "data-theme": id, "aria-label": t(a, e), onclick: () => {
-          Object.assign(i, sanitizeItem({ ...i, ...st, treat: st.treat }));
+        const c2 = h("canvas", {}), st4 = theme(o, i.text), b2 = h("button", { type: "button", class: "stk w" + (id === "neon" || id === "poster" ? " dk" : ""), "data-theme": id, "aria-label": t(a, e), onclick: () => {
+          Object.assign(i, sanitizeItem({ ...i, ...st4, treat: st4.treat }));
           app2.refit(i);
           app2.commit();
         } }, c2, h("span", { class: "cap" }, t(a, e)));
         lazy(b2, async () => {
           await app2.fonts();
-          const q = { ...sanitizeItem({ ...i, ...st, wrap: 0, text: i.text.split("\n")[0].slice(0, 22) || " " }) }, l = layout(q), k2 = Math.min(260 / l.w, 90 / l.h), d = drawText(q, k2);
+          const q = { ...sanitizeItem({ ...i, ...st4, wrap: 0, text: i.text.split("\n")[0].slice(0, 22) || " " }) }, l = layout(q), k2 = Math.min(260 / l.w, 90 / l.h), d = drawText(q, k2);
           c2.width = d.width;
           c2.height = d.height;
           c2.getContext("2d").drawImage(d, 0, 0);
@@ -5997,7 +7076,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       out.push(slider(t("حد حول الحرف", "Outline"), Math.round(i.sw * 100), 0, 30, 1, (v) => set("sw", v / 100, true), () => {
         app2.commit();
         app2.panel();
-      }), wrap2(t("ظل", "Shadow"), TEXT_FX.map((v) => [v, t(...N2.fx[v])]), i.fx, (v) => {
+      }), wrap2(t("ظل", "Shadow"), TEXT_FX.map((v) => [v, t(...N5.fx[v])]), i.fx, (v) => {
         set("fx", v);
         app2.panel();
       }), slider(t("تباعد", "Spacing"), Math.round(i.ls * 100), 0, 60, 2, (v) => set("ls", v / 100, true), () => app2.commit()), slider(t("تقويس", "Curve"), i.cv, -100, 100, 5, (v) => set("cv", v, true), () => app2.commit()));
@@ -6041,8 +7120,8 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       if (i.type !== "shape") out.push(pick(t("الملمس", "Finish"), "fin", FINISHES));
     }
     if (sec === "pos") {
-      const A7 = (ic, l, f3, a, d) => btn(ic, l, f3, { act: a, disabled: d }), al = (k2, l) => A7("align-" + k2, l, () => app2.align(k2), "al-" + k2);
-      out.push(h("div", { class: "ltools" }, A7("top", t("للأعلى", "To top"), () => app2.order(2), "p-top"), A7("up", t("خطوة فوق", "Up one"), () => app2.order(1), "p-up"), A7("down", t("خطوة تحت", "Down one"), () => app2.order(-1), "p-down"), A7("bottom", t("للأسفل", "To bottom"), () => app2.order(-2), "p-bottom"), A7("flip", t("عكس", "Flip"), () => app2.each((q) => q.type !== "text" && q.type !== "card" && (q.flip = !q.flip)), "p-flip", s.every((q) => ["text", "card"].includes(q.type))), A7("group", t("تجميع", "Group"), app2.group, "p-group", s.length < 2), A7("edit", t("تسمية", "Rename"), () => app2.rename(i), "p-name", !one2), A7("layers", t("الطبقات", "Layers"), () => app2.open("layers"), "p-layers")), h("h3", {}, one2 ? t("محاذاة على اللوحة", "Align to the board") : t("محاذاة القطع", "Align the pieces")), h("div", { class: "ltools six" }, al("l", t("يسار", "Left")), al("c", t("وسط", "Centre")), al("r", t("يمين", "Right")), al("t", t("فوق", "Top")), al("m", t("نص", "Middle")), al("b", t("تحت", "Bottom"))));
+      const A11 = (ic, l, f3, a, d) => btn(ic, l, f3, { act: a, disabled: d }), al = (k2, l) => A11("align-" + k2, l, () => app2.align(k2), "al-" + k2);
+      out.push(h("div", { class: "ltools" }, A11("top", t("للأعلى", "To top"), () => app2.order(2), "p-top"), A11("up", t("خطوة فوق", "Up one"), () => app2.order(1), "p-up"), A11("down", t("خطوة تحت", "Down one"), () => app2.order(-1), "p-down"), A11("bottom", t("للأسفل", "To bottom"), () => app2.order(-2), "p-bottom"), A11("flip", t("عكس", "Flip"), () => app2.each((q) => q.type !== "text" && q.type !== "card" && (q.flip = !q.flip)), "p-flip", s.every((q) => ["text", "card"].includes(q.type))), A11("group", t("تجميع", "Group"), app2.group, "p-group", s.length < 2), A11("edit", t("تسمية", "Rename"), () => app2.rename(i), "p-name", !one2), A11("layers", t("الطبقات", "Layers"), () => app2.open("layers"), "p-layers")), one2 ? near(app2, i) : "", h("h3", {}, one2 ? t("محاذاة على اللوحة", "Align to the board") : t("محاذاة القطع", "Align the pieces")), h("div", { class: "ltools six" }, al("l", t("يسار", "Left")), al("c", t("وسط", "Centre")), al("r", t("يمين", "Right")), al("t", t("فوق", "Top")), al("m", t("نص", "Middle")), al("b", t("تحت", "Bottom"))));
       if (one2) {
         const nm = (l, v, on, min, max, step) => h("label", { class: "nm2" }, h("span", {}, l), h("input", { type: "number", value: String(Math.round(v * 10) / 10), min: String(min), max: String(max), step: String(step), inputmode: "decimal", onchange: (e) => {
           const x = +e.target.value;
@@ -6086,10 +7165,10 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   };
   var enc = new TextEncoder();
   var dec = new TextDecoder();
-  function zip(files) {
+  function zip(files2) {
     const parts = [], cd = [];
     let off = 0;
-    for (const [name, data] of files) {
+    for (const [name, data] of files2) {
       const n = enc.encode(name), crc = crc32(data), h2 = new DataView(new ArrayBuffer(30));
       h2.setUint32(0, 67324752, true);
       h2.setUint16(4, 20, true);
@@ -6116,8 +7195,8 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     }
     const size = cd.reduce((a, b2) => a + b2.length, 0), e = new DataView(new ArrayBuffer(22));
     e.setUint32(0, 101010256, true);
-    e.setUint16(8, files.length, true);
-    e.setUint16(10, files.length, true);
+    e.setUint16(8, files2.length, true);
+    e.setUint16(10, files2.length, true);
     e.setUint32(12, size, true);
     e.setUint32(16, off, true);
     const all2 = [...parts, ...cd, new Uint8Array(e.buffer)], out = new Uint8Array(all2.reduce((a, b2) => a + b2.length, 0));
@@ -6385,12 +7464,12 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
 9|p-game-corner|ركن الألعاب|Gaming corner|hobbygame monitor|pic|bold,film|A cosy gaming corner with a wireless controller of an invented design on a cushion, a wide screen glowing with abstract colours and soft violet light
 9|p-camera-new|كاميرا حديثة|Modern camera|photography content|cut|editorial,film|One compact modern mirrorless camera of an invented design with a brown leather strap, complete, no lettering`;
   var plan_default = T5.trim().split("\n").map((l) => {
-    const [b2, id, ar, en, c2, kind, st, brief] = l.split("|");
-    return { batch: +b2, id, ar, en, c: c2, kind, st: st.split(","), brief };
+    const [b2, id, ar, en, c2, kind, st4, brief] = l.split("|");
+    return { batch: +b2, id, ar, en, c: c2, kind, st: st4.split(","), brief };
   });
 
   // src/order/config.js
-  var ORDER = {
+  var ORDER2 = {
     library: {
       ar: "مكتبة مارينا",
       en: "Marina Library",
@@ -6400,6 +7479,8 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       telegram: "Marina_librar"
       // username without @, exactly as registered (no final y). Empty = switched off.
     },
+    // the locked link to the print file: address of the small server in /server. Empty = no link is offered and nothing is ever uploaded.
+    files: { api: "", days: 14, page: "open.html" },
     products: [
       { id: "sticker-a4", on: true, unit: "page", price: 1e3, ar: "صفحة A4 لاصقة", en: "A4 sticker page" },
       { id: "board", on: false, soon: true, unit: "piece", price: null, sizes: [], ar: "البوردات", en: "Boards" }
@@ -6417,7 +7498,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       toast(t("الصورة الأصلية ما موجودة", "The original photo is missing"));
       return null;
     }
-    const K3 = Math.min(1, 1500 / Math.max(src.width, src.height)), W3 = Math.round(src.width * K3), H = Math.round(src.height * K3), base = mk(W3, H), bx = base.getContext("2d", { willReadFrequently: true });
+    const K4 = Math.min(1, 1500 / Math.max(src.width, src.height)), W3 = Math.round(src.width * K4), H = Math.round(src.height * K4), base2 = mk(W3, H), bx = base2.getContext("2d", { willReadFrequently: true });
     bx.drawImage(src, 0, 0, W3, H);
     const px = bx.getImageData(0, 0, W3, H).data, srcA = Uint8ClampedArray.from({ length: W3 * H }, (_, i) => px[i * 4 + 3]);
     let mask = new Uint8ClampedArray(W3 * H).fill(255);
@@ -6431,8 +7512,10 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         free(q);
       }
     }
-    let tool = available() ? "smart" : "auto", size = Math.round(Math.max(W3, H) * 0.05), soft = 0.35, tol = 28, feather = 1, before = false, crop = null, hist = [mask.slice()], hi = 0, v = { x: 0, y: 0, z: 1 }, pts = /* @__PURE__ */ new Map(), g2 = null, abort = null;
+    let tool = available() ? "smart" : "auto", size = Math.round(Math.max(W3, H) * 0.05), soft3 = 0.35, tol = 28, snap = true, back = 0, before = false, crop = null, hist = [mask.slice()], hi = 0, v = { x: 0, y: 0, z: 1 }, pts = /* @__PURE__ */ new Map(), g2 = null, abort = null;
     const view = h("canvas", { class: "cut-cv" }), maskCv = mk(W3, H), mx = maskCv.getContext("2d"), mim = mx.createImageData(W3, H), work = mk(W3, H), wx = work.getContext("2d"), pad = h("div", { class: "cut-stage", tabindex: "0", "aria-label": t("منطقة التفريغ", "Cut-out area") }, view), opts = h("div", { class: "cut-opts" }), info = h("div", { class: "cut-info", role: "status", "data-act": "cut-info" });
+    const U2 = Math.max(W3, H) / 1e3, edge = { round: 0, grow: 0, soft: item.mask ? 0 : 1 }, desk = cutter(base2);
+    let shown = mask, stroke = [];
     const ring = h("div", { class: "cut-ring", hidden: true }), lasso = [];
     pad.append(ring);
     const paintMask = (x0 = 0, y0 = 0, x1 = W3, y1 = H) => {
@@ -6440,9 +7523,18 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       y0 = Math.max(0, y0 | 0);
       x1 = Math.min(W3, Math.ceil(x1));
       y1 = Math.min(H, Math.ceil(y1));
-      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) mim.data[(y * W3 + x) * 4 + 3] = mask[y * W3 + x];
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) mim.data[(y * W3 + x) * 4 + 3] = shown[y * W3 + x];
       if (x1 > x0 && y1 > y0) mx.putImageData(mim, 0, 0, x0, y0, x1 - x0, y1 - y0);
       draw();
+    };
+    const reshape = () => {
+      shown = outline(mask, W3, H, { round: edge.round * U2 * 1.6, grow: edge.grow * U2, soft: edge.soft });
+      paintMask();
+    };
+    let lazy2 = 0;
+    const later = () => {
+      clearTimeout(lazy2);
+      lazy2 = setTimeout(reshape, 40);
     };
     let raf = 0;
     const draw = () => {
@@ -6452,36 +7544,38 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       });
     };
     const paint = () => {
-      const d2 = Math.min(2, devicePixelRatio || 1), w = pad.clientWidth, q = pad.clientHeight;
-      if (view.width !== Math.round(w * d2) || view.height !== Math.round(q * d2)) {
-        view.width = Math.round(w * d2);
+      const d2 = Math.min(2, devicePixelRatio || 1), w2 = pad.clientWidth, q = pad.clientHeight;
+      if (view.width !== Math.round(w2 * d2) || view.height !== Math.round(q * d2)) {
+        view.width = Math.round(w2 * d2);
         view.height = Math.round(q * d2);
       }
       const c2 = view.getContext("2d");
       c2.setTransform(d2, 0, 0, d2, 0, 0);
-      c2.clearRect(0, 0, w, q);
+      c2.clearRect(0, 0, w2, q);
       const X = v.x, Y = v.y, Z = v.z;
       c2.save();
       c2.beginPath();
       c2.rect(X, Y, W3 * Z, H * Z);
       c2.clip();
-      c2.fillStyle = "#fff";
+      c2.fillStyle = ["#fff", "#2b2833", "#fff"][back];
       c2.fillRect(X, Y, W3 * Z, H * Z);
       c2.fillStyle = "#d5dae4";
       const s = 11;
-      for (let a = Math.floor(Math.max(0, -X) / s); a * s < Math.min(W3 * Z, w - X); a++) for (let b2 = Math.floor(Math.max(0, -Y) / s); b2 * s < Math.min(H * Z, q - Y); b2++) if ((a + b2) % 2) c2.fillRect(X + a * s, Y + b2 * s, s, s);
+      if (!back) {
+        for (let a = Math.floor(Math.max(0, -X) / s); a * s < Math.min(W3 * Z, w2 - X); a++) for (let b2 = Math.floor(Math.max(0, -Y) / s); b2 * s < Math.min(H * Z, q - Y); b2++) if ((a + b2) % 2) c2.fillRect(X + a * s, Y + b2 * s, s, s);
+      }
       c2.restore();
-      if (before) c2.drawImage(base, X, Y, W3 * Z, H * Z);
+      if (before) c2.drawImage(base2, X, Y, W3 * Z, H * Z);
       else {
         wx.globalCompositeOperation = "copy";
         wx.drawImage(maskCv, 0, 0);
         wx.globalCompositeOperation = "source-in";
-        wx.drawImage(base, 0, 0);
+        wx.drawImage(base2, 0, 0);
         c2.imageSmoothingQuality = "high";
         c2.drawImage(work, X, Y, W3 * Z, H * Z);
         if (tool === "restore" || tool === "lassoKeep") {
           c2.globalAlpha = 0.25;
-          c2.drawImage(base, X, Y, W3 * Z, H * Z);
+          c2.drawImage(base2, X, Y, W3 * Z, H * Z);
           c2.globalAlpha = 1;
         }
       }
@@ -6503,6 +7597,15 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
           c2.stroke();
         }
       }
+      if (stroke.length) {
+        c2.beginPath();
+        stroke.forEach(([a, b2], i) => c2[i ? "lineTo" : "moveTo"](X + a * Z, Y + b2 * Z));
+        if (stroke.length === 1) c2.lineTo(X + stroke[0][0] * Z + 0.1, Y + stroke[0][1] * Z);
+        c2.strokeStyle = tool === "markKeep" ? "rgba(46,160,90,.7)" : "rgba(214,48,60,.7)";
+        c2.lineWidth = Math.max(8, markSize() * Z);
+        c2.lineCap = c2.lineJoin = "round";
+        c2.stroke();
+      }
       if (lasso.length > 1) {
         c2.beginPath();
         lasso.forEach(([a, b2], i) => c2[i ? "lineTo" : "moveTo"](X + a * Z, Y + b2 * Z));
@@ -6514,11 +7617,12 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       }
     };
     const fitV = () => {
-      const w = pad.clientWidth, q = pad.clientHeight, z = Math.min((w - 28) / W3, (q - 28) / H);
-      v = { z, x: (w - W3 * z) / 2, y: (q - H * z) / 2 };
+      const w2 = pad.clientWidth, q = pad.clientHeight, z = Math.min((w2 - 28) / W3, (q - 28) / H);
+      v = { z, x: (w2 - W3 * z) / 2, y: (q - H * z) / 2 };
       draw();
     };
-    const commit = () => {
+    const markSize = () => Math.max(6, Math.max(W3, H) * 0.012), commit = () => {
+      reshape();
       hist.length = hi + 1;
       hist.push(mask.slice());
       if (hist.length > 14) hist.shift();
@@ -6528,7 +7632,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       if (hi + n < 0 || hi + n >= hist.length) return;
       hi += n;
       mask = hist[hi].slice();
-      paintMask();
+      reshape();
       bar();
     };
     const cover2 = () => {
@@ -6537,10 +7641,10 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       return n / Math.ceil(mask.length / 7);
     };
     const dab = (x, y, x2, y2) => {
-      const r = size / 2 / 1, er = tool === "erase", n = Math.max(1, Math.ceil(Math.hypot(x2 - x, y2 - y) / (r * 0.3))), inner = r * (1 - soft);
+      const r = size / 2 / 1, er = tool === "erase", n = Math.max(1, Math.ceil(Math.hypot(x2 - x, y2 - y) / (r * 0.3))), inner = r * (1 - soft3);
       let a = 1e9, b2 = 1e9, c2 = -1, d2 = -1;
       for (let k2 = 0; k2 <= n; k2++) {
-        const cx = x + (x2 - x) * k2 / n, cy = y + (y2 - y) * k2 / n, x0 = Math.max(0, Math.floor(cx - r)), x1 = Math.min(W3 - 1, Math.ceil(cx + r)), y0 = Math.max(0, Math.floor(cy - r)), y1 = Math.min(H - 1, Math.ceil(cy + r));
+        const cx = x + (x2 - x) * k2 / n, cy = y + (y2 - y) * k2 / n, C2 = snap && ink(cx, cy), x0 = Math.max(0, Math.floor(cx - r)), x1 = Math.min(W3 - 1, Math.ceil(cx + r)), y0 = Math.max(0, Math.floor(cy - r)), y1 = Math.min(H - 1, Math.ceil(cy + r));
         a = Math.min(a, x0);
         b2 = Math.min(b2, y0);
         c2 = Math.max(c2, x1);
@@ -6548,11 +7652,55 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) {
           const q = Math.hypot(i - cx, j - cy);
           if (q > r) continue;
-          const s = q <= inner ? 1 : 1 - (q - inner) / (r - inner || 1), o = j * W3 + i;
+          const o = j * W3 + i;
+          let s = q <= inner ? 1 : 1 - (q - inner) / (r - inner || 1);
+          if (C2) {
+            const e = Math.hypot(px[o * 4] - C2[0], px[o * 4 + 1] - C2[1], px[o * 4 + 2] - C2[2]);
+            s *= Math.max(0, Math.min(1, (58 - e) / 22));
+            if (!s) continue;
+          }
           mask[o] = er ? Math.min(mask[o], 255 * (1 - s)) : Math.max(mask[o], 255 * s);
         }
       }
+      shown = mask;
       paintMask(a, b2, c2 + 1, d2 + 1);
+    };
+    const ink = (x, y) => {
+      const s = [0, 0, 0];
+      let n = 0;
+      for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) {
+        const a = Math.round(x) + i, b2 = Math.round(y) + j;
+        if (a < 0 || b2 < 0 || a >= W3 || b2 >= H) continue;
+        const o = (b2 * W3 + a) * 4;
+        s[0] += px[o];
+        s[1] += px[o + 1];
+        s[2] += px[o + 2];
+        n++;
+      }
+      return n ? s.map((v2) => v2 / n) : null;
+    };
+    const mark = () => {
+      const S11 = stroke;
+      stroke = [];
+      if (!S11.length) return;
+      const m = new Int8Array(desk.w * desk.h), sign = tool === "markKeep" ? 1 : -1, R2 = Math.max(1.5, markSize() / 2 * desk.k);
+      for (let i = 0; i < S11.length; i++) {
+        const [x0, y0] = S11[Math.max(0, i - 1)], [x1, y1] = S11[i], n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * desk.k));
+        for (let q = 0; q <= n; q++) {
+          const cx = (x0 + (x1 - x0) * q / n) * desk.k, cy = (y0 + (y1 - y0) * q / n) * desk.k;
+          for (let y = Math.max(0, Math.floor(cy - R2)); y <= Math.min(desk.h - 1, cy + R2); y++) for (let x = Math.max(0, Math.floor(cx - R2)); x <= Math.min(desk.w - 1, cx + R2); x++) if (Math.hypot(x - cx, y - cy) <= R2) m[y * desk.w + x] = sign;
+        }
+      }
+      const o = desk.mark(m, mask);
+      if (!o) {
+        draw();
+        info.textContent = t("هاي المنطقة أصلاً هيج. خطّي على جزء ثاني.", "That part is already like this. Draw over another part.");
+        return;
+      }
+      for (let i = 0; i < o.length; i++) o[i] = Math.min(o[i], srcA[i]);
+      mask = o;
+      commit();
+      info.textContent = "";
     };
     const closeLasso = () => {
       if (lasso.length < 6) {
@@ -6571,7 +7719,6 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       }
       free(c2);
       lasso.length = 0;
-      paintMask();
       commit();
     };
     const at = (e) => {
@@ -6589,9 +7736,10 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       if (pts.size === 2) {
         if (g2?.type === "dab") {
           mask = hist[hi].slice();
-          paintMask();
+          reshape();
         }
         lasso.length = 0;
+        stroke = [];
         const [a, b2] = [...pts.values()];
         g2 = { type: "zoom", d: Math.hypot(a.x - b2.x, a.y - b2.y) || 1, mx: (a.x + b2.x) / 2, my: (a.y + b2.y) / 2, v0: { ...v } };
         return;
@@ -6600,6 +7748,10 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       if (tool === "erase" || tool === "restore") {
         g2 = { type: "dab", x, y };
         dab(x, y, x, y);
+      } else if (tool.startsWith("mark")) {
+        g2 = { type: "mark" };
+        stroke = [[x, y]];
+        draw();
       } else if (tool.startsWith("lasso")) {
         g2 = { type: "lasso" };
         lasso.push([x, y]);
@@ -6627,6 +7779,9 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         dab(g2.x, g2.y, x, y);
         g2.x = x;
         g2.y = y;
+      } else if (g2.type === "mark") {
+        stroke.push([x, y]);
+        draw();
       } else if (g2.type === "lasso") {
         lasso.push([x, y]);
         draw();
@@ -6644,17 +7799,23 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       if (e.type === "pointercancel") {
         if (g2?.type === "dab") {
           mask = hist[hi].slice();
-          paintMask();
+          reshape();
         }
         lasso.length = 0;
+        stroke = [];
         g2 = null;
         return draw();
       }
       if (g2?.type === "dab") commit();
+      if (g2?.type === "mark") {
+        g2 = null;
+        info.textContent = t("لحظة…", "One moment…");
+        setTimeout(mark, 30);
+        return;
+      }
       if (g2?.type === "lasso") closeLasso();
       if (g2?.type === "pick" && g2.x >= 0 && g2.y >= 0 && g2.x < W3 && g2.y < H) {
         floodErase(px, mask, W3, H, tol, g2);
-        paintMask();
         commit();
       }
       if (g2?.type === "zoom" && pts.size) return;
@@ -6676,7 +7837,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       if (e.key === "[") size = Math.max(4, size * 0.85);
       if (e.key === "]") size = Math.min(W3, size * 1.18);
     });
-    const TOOLS = [["smart", "تفريغ ذكي", "Smart cut-out", "target"], ["auto", "خلفية موحّدة", "Plain background", "magic"], ["erase", "فرشاة مسح", "Erase", "trash"], ["restore", "فرشاة إرجاع", "Restore", "undo"], ["lassoKeep", "قص حول الشكل", "Cut around", "cut"], ["lassoDrop", "حذف منطقة", "Remove area", "select"], ["crop", "قص مستطيل", "Crop", "crop"]], tools = h("div", { class: "cut-tools", role: "toolbar", "aria-label": t("أدوات التفريغ", "Cut-out tools") }), top = h("div", { class: "cut-top" });
+    const TOOLS = [["smart", "تفريغ ذكي", "Smart cut-out", "target"], ["markDrop", "شيلي هذا", "Remove this", "minus"], ["markKeep", "خلّي هذا", "Keep this", "plus"], ["edge", "نعّمي الحافة", "Smooth edge", "size"], ["erase", "فرشاة مسح", "Erase", "trash"], ["restore", "فرشاة إرجاع", "Restore", "undo"], ["auto", "خلفية موحّدة", "Plain background", "magic"], ["lassoKeep", "قص حول الشكل", "Cut around", "cut"], ["lassoDrop", "حذف منطقة", "Remove area", "select"], ["crop", "قص مستطيل", "Crop", "crop"]], tools = h("div", { class: "cut-tools", role: "toolbar", "aria-label": t("أدوات التفريغ", "Cut-out tools") }), top = h("div", { class: "cut-top" });
     const bar = () => {
       tools.replaceChildren(...TOOLS.map(([id, a, e, ic]) => btn(ic, t(a, e), () => {
         tool = id;
@@ -6689,46 +7850,60 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         before = !before;
         bar();
         draw();
-      } }, icon("eye"), h("span", { class: "lb" }, before ? t("هاي قبل", "Showing before") : t("قبل وبعد", "Before / after"))), btn("fit", t("ملء الشاشة", "Fit"), fitV, { show: false }), btn("rotate", t("من البداية", "Start over"), () => {
+      } }, icon("eye"), h("span", { class: "lb" }, before ? t("هاي قبل", "Showing before") : t("قبل وبعد", "Before / after"))), btn("fit", t("ملء الشاشة", "Fit"), fitV, { show: false }), h("button", { type: "button", class: "b cbg", "data-act": "cut-bg", "aria-label": t("لون الخلفية للفحص", "Backdrop for checking"), title: t("لون الخلفية للفحص", "Backdrop for checking"), onclick: () => {
+        back = (back + 1) % 3;
+        bar();
+        draw();
+      } }, h("i", { class: "sw" + back })), btn("rotate", t("من البداية", "Start over"), () => {
         mask.fill(255);
         crop = null;
-        paintMask();
+        Object.assign(edge, { round: 0, grow: 0, soft: 1 });
         commit();
       }, { act: "cut-reset" }));
       const run3 = h("button", { type: "button", class: "btn pri", "data-act": "cut-run", onclick: () => {
         const n = floodErase(px, mask, W3, H, tol), q = n ? tidy(mask, W3, H) : null;
-        paintMask();
         commit();
         info.textContent = q && (q.crumbs > 40 || q.parts > 9) ? t("لون القطعة قريب من لون الخلفية، فالقص طلع ممزق. تراجعي وجرّبي «تفريغ ذكي».", 'The object is close to the background colour, so the cut came out torn. Undo and try "Smart cut-out".') : n < W3 * H * 0.01 ? t("ما لكيت خلفية موحّدة. جرّبي «قص حول الشكل» أو الفرشاة.", 'No plain background found. Try "Cut around" or the brush.') : "";
       } }, t("إزالة الخلفية", "Remove background"));
-      opts.replaceChildren(...{ auto: [h("p", {}, t("للصور اللي وراها لون واحد. اضغطي الزر، أو المسي المنطقة اللي تريدينها تنشال.", "For photos on one plain colour. Press the button, or tap the area to remove.")), slider(t("الحساسية", "Sensitivity"), tol, 4, 90, 1, (x) => tol = x), run3], smart: smartUI(), erase: brush(), restore: brush(), lassoKeep: [h("p", {}, t("ارسمي حول الشكل بإصبعك. اللي برّه الخط ينقص.", "Draw around the shape. Everything outside is cut."))], lassoDrop: [h("p", {}, t("ارسمي حول المنطقة اللي تريدين تحذفينها.", "Draw around the area to remove."))], crop: [h("p", {}, t("اسحبي الزوايا الحمراء.", "Drag the red corners."))] }[tool], ["crop"].includes(tool) ? "" : slider(t("تنعيم الحافة", "Edge softness"), feather, 0, 6, 1, (x) => feather = x));
+      opts.replaceChildren(...{ auto: [h("p", {}, t("للصور اللي وراها لون واحد. اضغطي الزر، أو المسي المنطقة اللي تريدينها تنشال.", "For photos on one plain colour. Press the button, or tap the area to remove.")), slider(t("الحساسية", "Sensitivity"), tol, 4, 90, 1, (x) => tol = x), run3], smart: smartUI(), markDrop: [h("p", {}, t("خطّي خط فوق الشي الزايد، ويروح كله.", "Draw a line over what should go, and the whole of it goes."))], markKeep: [h("p", {}, t("خطّي خط فوق الجزء اللي انقص، ويرجع كله.", "Draw a line over a missing part, and the whole of it comes back."))], edge: [slider(t("تنعيم المنحنى", "Smooth the curve"), edge.round, 0, 10, 1, (x) => {
+        edge.round = x;
+        later();
+      }), slider(t("تضييق / توسيع", "Tighter / wider"), edge.grow, -8, 8, 0.5, (x) => {
+        edge.grow = x;
+        later();
+      }), slider(t("نعومة الحافة", "Softness"), edge.soft, 0, 6, 1, (x) => {
+        edge.soft = x;
+        later();
+      })], erase: brush(), restore: brush(), lassoKeep: [h("p", {}, t("ارسمي حول الشكل بإصبعك. اللي برّه الخط ينقص.", "Draw around the shape. Everything outside is cut."))], lassoDrop: [h("p", {}, t("ارسمي حول المنطقة اللي تريدين تحذفينها.", "Draw around the area to remove."))], crop: [h("p", {}, t("اسحبي الزوايا الحمراء.", "Drag the red corners."))] }[tool]);
     };
-    const brush = () => [slider(t("حجم الفرشاة", "Brush size"), size, 6, Math.round(Math.max(W3, H) * 0.3), 1, (x) => size = x), slider(t("نعومة الفرشاة", "Brush softness"), Math.round(soft * 100), 0, 100, 5, (x) => soft = x / 100, null, (x) => x + "%")];
+    const brush = () => [h("label", { class: "swl" }, h("input", { type: "checkbox", checked: snap, "data-act": "cut-snap", onchange: (e) => snap = e.target.checked }), h("span", {}, t("فرشاة ذكية: توقف عند حدود اللون", "Smart brush: stops where the colour changes"))), slider(t("حجم الفرشاة", "Brush size"), size, 6, Math.round(Math.max(W3, H) * 0.3), 1, (x) => size = x), slider(t("نعومة الفرشاة", "Brush softness"), Math.round(soft3 * 100), 0, 100, 5, (x) => soft3 = x / 100, null, (x) => x + "%")];
     const smartUI = () => {
       if (!available()) return [h("p", { class: "warn", "data-act": "smart-off" }, t("التفريغ الذكي غير متاح حالياً بهاي النسخة. استعملي «خلفية موحّدة» أو «قص حول الشكل» أو الفرشاة.", 'Smart cut-out is not available in this build. Use the plain-background tool, "Cut around" or the brush.'))];
-      const pr = h("progress", { max: "1", value: "0", hidden: true }), msg = h("p", {}, builtIn() ? t("يشتغل على جهازك بلا إنترنت، والصورة ما تطلع منه.", "Runs on your device without internet; the photo never leaves it.") : t("يشتغل على جهازك، والصورة ما تطلع منه. أول مرة ينزّل 9 ميكا.", "Runs on your device; the photo never leaves it. The first use downloads about 9 MB.")), go2 = h("button", { type: "button", class: "btn pri", "data-act": "smart-run" }, t("تفريغ الصورة", "Cut out")), stop = h("button", { type: "button", class: "btn", hidden: true, "data-act": "smart-stop", onclick: () => abort?.abort() }, t("إلغاء", "Cancel"));
+      const Z = kinds(), size1 = slow() && Z.both ? Z.lite : Z.best, pr = h("progress", { max: "1", value: "0", hidden: true }), msg = h("p", {}, builtIn() ? t("يشتغل على جهازك بلا إنترنت، والصورة ما تطلع منه.", "Runs on your device without internet; the photo never leaves it.") : t(`يشتغل على جهازك، والصورة ما تطلع منه. أول مرة ينزّل ${size1} ميكا.`, `Runs on your device; the photo never leaves it. The first use downloads about ${size1} MB.`)), go2 = h("button", { type: "button", class: "btn pri", "data-act": "smart-run" }, t("تفريغ الصورة", "Cut out")), stop = h("button", { type: "button", class: "btn", hidden: true, "data-act": "smart-stop", onclick: () => abort?.abort() }, t("إلغاء", "Cancel"));
       const alt = h("button", { type: "button", class: "btn pri", "data-act": "smart-alt", onclick: () => {
         tool = "lassoKeep";
         bar();
         draw();
       } }, t("قص حول الشكل بإصبعك", "Cut around it by hand"));
-      go2.onclick = async () => {
+      const lite = Z.both ? h("button", { type: "button", class: "lnk", "data-act": "smart-lite", onclick: () => go3(slow() ? "best" : "lite") }, slow() ? t(`دقة أعلى (${Z.best} ميكا)`, `Higher accuracy (${Z.best} MB)`) : t(`النت ضعيف؟ نسخة خفيفة (${Z.lite} ميكا)`, `Slow connection? Lite version (${Z.lite} MB)`)) : "";
+      go2.onclick = () => go3();
+      const go3 = async (kind) => {
         alt.remove();
         abort = new AbortController();
         go2.disabled = true;
         stop.hidden = pr.hidden = false;
         try {
-          const m = await segment(base, { signal: abort.signal, onProgress: (s, q2) => {
+          const m = await desk.run({ signal: abort.signal, ...kind ? { kind } : {}, onProgress: (s, q2) => {
             if (s === "load") pr.value = q2;
             else pr.removeAttribute("value");
             msg.textContent = s === "load" ? t("ينزّل النموذج…", "Downloading the model…") : t("يحلل الصورة…", "Analysing the photo…");
           } });
           for (let i = 0; i < mask.length; i++) mask[i] = Math.min(m[i], srcA[i]);
           tidy(mask, W3, H, 0.01);
-          paintMask();
+          if (!edge.round && !edge.grow) Object.assign(edge, { round: 1, grow: -1, soft: 0 });
           commit();
           const q = cover2();
-          info.textContent = q < 0.02 || q > 0.98 ? t("ما كدر يميّز الشكل. كمّلي بالفرشاة أو «قص حول الشكل».", 'It could not find a subject. Continue with the brush or "Cut around".') : t("خلص. إذا بقت قطعة من الخلفية، اختاري «خلفية موحّدة» والمسيها، والحواف صلّحيها بالفرشاة.", 'Done. If a patch of background is left, choose "Plain background" and tap it. Fix edges with the brushes.');
+          info.textContent = q < 0.02 || q > 0.98 ? t("ما كدر يميّز الشكل. كمّلي بالفرشاة أو «قص حول الشكل».", 'It could not find a subject. Continue with the brush or "Cut around".') : t("خلص. بقى شي زايد؟ «شيلي هذا». نقص شي؟ «خلّي هذا». والحافة من «نعّمي الحافة».", 'Done. Something extra left? "Remove this". Something missing? "Keep this". The outline is under "Smooth edge".');
         } catch (e) {
           msg.textContent = e.name === "AbortError" ? t("انلغى التفريغ، والصورة مثل ما كانت.", "Cancelled. The photo is unchanged.") : t("ما اشتغل التفريغ الذكي على هذا الجهاز. استعملي الأدوات اليدوية.", "Smart cut-out did not run on this device. Use the manual tools.");
           if (e.name !== "AbortError") {
@@ -6739,23 +7914,28 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         go2.disabled = false;
         stop.hidden = pr.hidden = true;
       };
-      return [msg, pr, go2, stop];
+      return [msg, pr, go2, stop, lite];
     };
-    const d = dialog(t("قص وتفريغ الصورة", "Cut out the photo"), h("div", { class: "cut" }, top, pad, tools, opts, info), { full: true, cls: "cutdlg", onclose: () => abort?.abort(), foot: [h("button", { type: "button", class: "btn pri", "data-act": "cut-ok", onclick: () => save() }, t("تم", "Done")), item.orig ? h("button", { type: "button", class: "btn", "data-act": "cut-orig", onclick: () => d.close({ img: item.orig, orig: "", mask: "", crop: null, restored: true }) }, t("إرجاع الأصل", "Restore original")) : null, h("button", { type: "button", class: "btn", onclick: () => d.close(null) }, t("إلغاء", "Cancel"))].filter(Boolean) });
+    const d = dialog(t("قص وتفريغ الصورة", "Cut out the photo"), h("div", { class: "cut" }, top, pad, tools, opts, info), { full: true, cls: "cutdlg", onclose: () => {
+      abort?.abort();
+      desk.end();
+    }, foot: [h("button", { type: "button", class: "btn pri", "data-act": "cut-ok", onclick: () => save() }, t("تم", "Done")), item.orig ? h("button", { type: "button", class: "btn", "data-act": "cut-orig", onclick: () => d.close({ img: item.orig, orig: "", mask: "", crop: null, restored: true }) }, t("إرجاع الأصل", "Restore original")) : null, h("button", { type: "button", class: "btn", onclick: () => d.close(null) }, t("إلغاء", "Cancel"))].filter(Boolean) });
     let saving = false;
     const save = async () => {
       if (saving) return;
       saving = true;
       info.textContent = t("يحفظ القصة…", "Saving the cut-out…");
-      const touched = mask.some((x) => x < 250), full = crop && crop.x < 2e-3 && crop.y < 2e-3 && crop.w > 0.996 && crop.h > 0.996, cr = full ? null : crop;
+      clearTimeout(lazy2);
+      reshape();
+      const touched = shown.some((x) => x < 250), full = crop && crop.x < 2e-3 && crop.y < 2e-3 && crop.w > 0.996 && crop.h > 0.996, cr = full ? null : crop;
       if (!touched) return d.close({ img: item.orig || item.img, orig: "", mask: "", crop: cr });
       if (cover2() < 2e-3) {
         saving = false;
         info.textContent = t("الصورة كلها انمسحت. تراجعي خطوة أو ارجعي من البداية.", "Everything was erased. Undo a step or start over.");
         return;
       }
-      const soft2 = feather ? blurMask(mask, W3, H, feather) : mask, fw = src.width, fh = src.height, mc2 = mk(W3, H), y = mc2.getContext("2d"), q = y.createImageData(W3, H);
-      for (let i = 0; i < mask.length; i++) q.data[i * 4 + 3] = feather ? Math.max(0, Math.min(255, (soft2[i] - 64) * 1.34)) : mask[i];
+      const fw = src.width, fh = src.height, mc2 = mk(W3, H), y = mc2.getContext("2d"), q = y.createImageData(W3, H);
+      for (let i = 0; i < mask.length; i++) q.data[i * 4 + 3] = shown[i];
       y.putImageData(q, 0, 0);
       const o = mk(fw, fh), z = o.getContext("2d");
       z.imageSmoothingQuality = "high";
@@ -6788,13 +7968,15 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     };
     new ResizeObserver(() => pad.clientWidth && fitV()).observe(pad);
     bar();
-    paintMask();
+    reshape();
     d.box._cut = { cover: cover2, get mask() {
       return mask;
-    }, W: W3, H, view: () => v };
+    }, get shown() {
+      return shown;
+    }, edge, desk, W: W3, H, view: () => v };
     if (auto && available()) requestAnimationFrame(() => d.box.querySelector("[data-act=smart-run]")?.click());
     const res = await d.done;
-    [base, maskCv, work].forEach(free);
+    [base2, maskCv, work].forEach(free);
     if (res?.restored) {
       const s = await get("blobs", res.img);
       res.ar = s.w / s.h;
@@ -6806,16 +7988,16 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   // src/print/packing.js
   var EPS = 1e-6;
   var Bin = class {
-    constructor(w, h2) {
-      this.w = w;
+    constructor(w2, h2) {
+      this.w = w2;
       this.h = h2;
-      this.free = [{ x: 0, y: 0, w, h: h2 }];
+      this.free = [{ x: 0, y: 0, w: w2, h: h2 }];
       this.used = [];
     }
-    find(w, h2, rot, rule) {
+    find(w2, h2, rot, rule) {
       let best = null;
-      for (const f3 of this.free) for (const r of rot && Math.abs(w - h2) > EPS ? [0, 1] : [0]) {
-        const a = r ? h2 : w, b2 = r ? w : h2;
+      for (const f3 of this.free) for (const r of rot && Math.abs(w2 - h2) > EPS ? [0, 1] : [0]) {
+        const a = r ? h2 : w2, b2 = r ? w2 : h2;
         if (a > f3.w + EPS || b2 > f3.h + EPS) continue;
         const dw = f3.w - a, dh = f3.h - b2, s = Math.min(dw, dh), l = Math.max(dw, dh), ar = f3.w * f3.h - a * b2;
         const sc = rule === "BAF" ? [ar, s] : rule === "BSSF" ? [s, l] : [f3.y + b2, f3.x];
@@ -6885,11 +8067,11 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     }));
     return bad;
   }
-  function spot(page, w, h2, opt, near) {
+  function spot(page, w2, h2, opt, near2) {
     const o = { pageW: 210, pageH: 297, margin: 5, gap: 3, rotate: true, ...opt };
     let best = null;
-    for (const r of o.rotate && Math.abs(w - h2) > EPS ? [0, 1] : [0]) {
-      const a = r ? h2 : w, b2 = r ? w : h2, X = o.pageW - o.margin - a, Y = o.pageH - o.margin - b2;
+    for (const r of o.rotate && Math.abs(w2 - h2) > EPS ? [0, 1] : [0]) {
+      const a = r ? h2 : w2, b2 = r ? w2 : h2, X = o.pageW - o.margin - a, Y = o.pageH - o.margin - b2;
       if (X < o.margin - EPS || Y < o.margin - EPS) continue;
       const xs = /* @__PURE__ */ new Set([o.margin, X]), ys = /* @__PURE__ */ new Set([o.margin, Y]);
       for (const q of page) {
@@ -6898,16 +8080,16 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         ys.add(q.y + q.h + o.gap);
         ys.add(q.y - o.gap - b2);
       }
-      if (near) {
-        xs.add(near[0] - a / 2);
-        ys.add(near[1] - b2 / 2);
+      if (near2) {
+        xs.add(near2[0] - a / 2);
+        ys.add(near2[1] - b2 / 2);
       }
       for (const x of xs) {
         if (x < o.margin - EPS || x > X + EPS) continue;
         for (const y of ys) {
           if (y < o.margin - EPS || y > Y + EPS) continue;
           if (page.some((q) => Math.max(q.x - x - a, x - q.x - q.w) < o.gap - 1e-4 && Math.max(q.y - y - b2, y - q.y - q.h) < o.gap - 1e-4)) continue;
-          const sc = near ? Math.hypot(x + a / 2 - near[0], y + b2 / 2 - near[1]) : y * 1e3 + x;
+          const sc = near2 ? Math.hypot(x + a / 2 - near2[0], y + b2 / 2 - near2[1]) : y * 1e3 + x;
           if (!best || sc < best.sc) best = { x, y, w: a, h: b2, r, sc };
         }
       }
@@ -6916,9 +8098,9 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   }
 
   // src/print/contour.js
-  function trace(alpha, w, h2, thr = 100) {
-    const W3 = w + 2, H = h2 + 2, on = new Uint8Array(W3 * H);
-    for (let y = 0; y < h2; y++) for (let x = 0; x < w; x++) on[(y + 1) * W3 + x + 1] = alpha[y * w + x] >= thr ? 1 : 0;
+  function trace(alpha, w2, h2, thr = 100) {
+    const W3 = w2 + 2, H = h2 + 2, on = new Uint8Array(W3 * H);
+    for (let y = 0; y < h2; y++) for (let x = 0; x < w2; x++) on[(y + 1) * W3 + x + 1] = alpha[y * w2 + x] >= thr ? 1 : 0;
     const seen = new Uint8Array(W3 * H), D3 = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]], out = [];
     for (let y = 1; y < H - 1; y++) for (let x = 1; x < W3 - 1; x++) {
       if (!on[y * W3 + x] || on[y * W3 + x - 1] || seen[y * W3 + x]) continue;
@@ -6945,12 +8127,12 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       const [c2, d] = p2[(i + 1) % p2.length];
       return s + a * d - c2 * b2;
     }, 0) / 2), list = out.map((p2) => ({ p: p2, a: area(p2) })).filter((q) => q.a > 12).sort((a, b2) => b2.a - a.a), keep2 = [];
-    const inside = ([px, py], poly) => {
+    const inside3 = ([px, py], poly) => {
       let c2 = false;
       for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) if (poly[i][1] > py !== poly[j][1] > py && px < (poly[j][0] - poly[i][0]) * (py - poly[i][1]) / (poly[j][1] - poly[i][1]) + poly[i][0]) c2 = !c2;
       return c2;
     };
-    for (const q of list) if (!keep2.some((k2) => inside(q.p[0], k2))) keep2.push(q.p);
+    for (const q of list) if (!keep2.some((k2) => inside3(q.p[0], k2))) keep2.push(q.p);
     return keep2;
   }
   function simplify(p2, tol = 0.8) {
@@ -6966,12 +8148,12 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       }
     });
     keep2[far] = 1;
-    const st = [[0, far], [far, p2.length]];
-    while (st.length) {
-      const [a, b2] = st.pop(), A7 = p2[a], B = p2[b2 % p2.length], dx = B[0] - A7[0], dy = B[1] - A7[1], l = Math.hypot(dx, dy) || 1;
+    const st4 = [[0, far], [far, p2.length]];
+    while (st4.length) {
+      const [a, b2] = st4.pop(), A11 = p2[a], B = p2[b2 % p2.length], dx = B[0] - A11[0], dy = B[1] - A11[1], l = Math.hypot(dx, dy) || 1;
       let m = 0, mi = -1;
       for (let i = a + 1; i < b2; i++) {
-        const d = Math.abs((p2[i][0] - A7[0]) * dy - (p2[i][1] - A7[1]) * dx) / l;
+        const d = Math.abs((p2[i][0] - A11[0]) * dy - (p2[i][1] - A11[1]) * dx) / l;
         if (d > m) {
           m = d;
           mi = i;
@@ -6979,7 +8161,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       }
       if (m > tol) {
         keep2[mi] = 1;
-        st.push([a, mi], [mi, b2]);
+        st4.push([a, mi], [mi, b2]);
       }
     }
     return p2.filter((_, i) => keep2[i]);
@@ -7020,8 +8202,8 @@ stream
       return this.stream(dict + (z ? "/Filter/FlateDecode" : ""), z || u8);
     }
     /** rgb: Uint8Array (w*h*3) or {jpeg:Uint8Array}; alpha: Uint8Array (w*h) or null */
-    async image(w, h2, rgb, alpha) {
-      const sm = alpha ? await this.raw(alpha, `/Type/XObject/Subtype/Image/Width ${w}/Height ${h2}/ColorSpace/DeviceGray/BitsPerComponent 8`) : 0, d = `/Type/XObject/Subtype/Image/Width ${w}/Height ${h2}/ColorSpace/DeviceRGB/BitsPerComponent 8${sm ? `/SMask ${sm} 0 R` : ""}`;
+    async image(w2, h2, rgb, alpha) {
+      const sm = alpha ? await this.raw(alpha, `/Type/XObject/Subtype/Image/Width ${w2}/Height ${h2}/ColorSpace/DeviceGray/BitsPerComponent 8`) : 0, d = `/Type/XObject/Subtype/Image/Width ${w2}/Height ${h2}/ColorSpace/DeviceRGB/BitsPerComponent 8${sm ? `/SMask ${sm} 0 R` : ""}`;
       return rgb.jpeg ? this.stream(d + "/Filter/DCTDecode", rgb.jpeg) : this.raw(rgb, d);
     }
     page(wmm, hmm) {
@@ -7030,10 +8212,10 @@ stream
       return p2;
     }
     /** x, y, w, h in mm from the top-left; r = 1 turns the picture 90 degrees clockwise inside the w x h footprint */
-    draw(p2, id, x, y, w, h2, r = 0, op = 1) {
+    draw(p2, id, x, y, w2, h2, r = 0, op = 1) {
       const n = p2.im.get(id) || "I" + (p2.im.size + 1);
       p2.im.set(id, n);
-      const X = x * MM, Y = p2.h - (y + h2) * MM, W3 = w * MM, H = h2 * MM;
+      const X = x * MM, Y = p2.h - (y + h2) * MM, W3 = w2 * MM, H = h2 * MM;
       let g2 = "";
       if (op < 1) {
         const k2 = "G" + Math.round(op * 100);
@@ -7114,8 +8296,8 @@ ${x}
     real: null
   };
   var scaleOf = (doc, real) => {
-    const r = real || (isPhysical(doc) ? { w: doc.board.w, h: doc.board.h } : { w: 50, h: 70 }), land = doc.board.w > doc.board.h !== r.w > r.h && doc.board.w !== doc.board.h, w = land ? r.h : r.w, h2 = land ? r.w : r.h;
-    return Math.min(w / doc.board.w, h2 / doc.board.h);
+    const r = real || (isPhysical(doc) ? { w: doc.board.w, h: doc.board.h } : { w: 50, h: 70 }), land = doc.board.w > doc.board.h !== r.w > r.h && doc.board.w !== doc.board.h, w2 = land ? r.h : r.w, h2 = land ? r.w : r.h;
+    return Math.min(w2 / doc.board.w, h2 / doc.board.h);
   };
   function selection(doc, o, selected = []) {
     const sel = new Set(selected);
@@ -7124,8 +8306,8 @@ ${x}
   function split2(i) {
     const W3 = i.type === "text" && i.apart ? i.text.split(/\s+/).filter(Boolean) : [];
     if (W3.length < 2) return [i];
-    return W3.map((w, n) => {
-      const q = { ...structuredClone(i), id: `${i.id}#${n + 1}`, text: w, wrap: 0, cv: 0 };
+    return W3.map((w2, n) => {
+      const q = { ...structuredClone(i), id: `${i.id}#${n + 1}`, text: w2, wrap: 0, cv: 0 };
       delete q.name;
       fit(q);
       if (i.pw) q.pw = q.w * i.pw / i.w;
@@ -7133,11 +8315,11 @@ ${x}
     });
   }
   function fuse(c2, ppmm, color) {
-    const q = Math.min(4, ppmm), w = Math.max(4, Math.round(c2.width / ppmm * q)), h2 = Math.max(4, Math.round(c2.height / ppmm * q));
+    const q = Math.min(4, ppmm), w2 = Math.max(4, Math.round(c2.width / ppmm * q)), h2 = Math.max(4, Math.round(c2.height / ppmm * q));
     let out = null;
     for (const mm of [1, 2.5, 4.5, 7, 11, 17, 26]) {
-      const r = mm * q, p2 = Math.ceil(r) + 4, m = mk(w + 2 * p2, h2 + 2 * p2), y = m.getContext("2d", { willReadFrequently: true });
-      y.drawImage(c2, p2, p2, w, h2);
+      const r = mm * q, p2 = Math.ceil(r) + 4, m = mk(w2 + 2 * p2, h2 + 2 * p2), y = m.getContext("2d", { willReadFrequently: true });
+      y.drawImage(c2, p2, p2, w2, h2);
       const d = dilate(m, r, "#000", 0), v = mk(m.width, m.height), x2 = v.getContext("2d");
       x2.fillStyle = "#000";
       x2.fillRect(0, 0, v.width, v.height);
@@ -7160,7 +8342,7 @@ ${x}
     }
     const f3 = mk(c2.width, c2.height), x = f3.getContext("2d");
     x.imageSmoothingQuality = "high";
-    x.drawImage(out.m, out.p, out.p, w, h2, 0, 0, c2.width, c2.height);
+    x.drawImage(out.m, out.p, out.p, w2, h2, 0, 0, c2.width, c2.height);
     x.globalCompositeOperation = "source-in";
     x.fillStyle = color;
     x.fillRect(0, 0, f3.width, f3.height);
@@ -7196,7 +8378,7 @@ ${x}
     let c2 = r.canvas, ppmm = r.ppc / 10;
     if (i.type === "text" && (i.treat === "plain" || !i.treat) && i.out > 0) c2 = fuse(c2, ppmm, i.outc || "#ffffff");
     if (o.keepRot && i.rot) {
-      const [w, h2] = aabb(c2.width, c2.height, i.rot), q = mk(w, h2), x = q.getContext("2d");
+      const [w2, h2] = aabb(c2.width, c2.height, i.rot), q = mk(w2, h2), x = q.getContext("2d");
       x.translate(q.width / 2, q.height / 2);
       x.rotate(i.rot * Math.PI / 180);
       x.drawImage(c2, -c2.width / 2, -c2.height / 2);
@@ -7301,15 +8483,15 @@ ${x}
     return o;
   };
   async function calibration(pdf, job, t3) {
-    const p2 = pdf.page(job.geo.pageW, job.geo.pageH), W3 = job.geo.pageW, s = 12, w = (W3 - 30) * s, h2 = 92 * s, c2 = mk(w, h2), x = c2.getContext("2d");
+    const p2 = pdf.page(job.geo.pageW, job.geo.pageH), W3 = job.geo.pageW, s = 12, w2 = (W3 - 30) * s, h2 = 92 * s, c2 = mk(w2, h2), x = c2.getContext("2d");
     x.direction = t3.dir;
     x.textAlign = t3.dir === "rtl" ? "right" : "left";
-    const X = t3.dir === "rtl" ? w : 0;
+    const X = t3.dir === "rtl" ? w2 : 0;
     x.fillStyle = "#1d2238";
     x.font = `400 ${11 * s}px Lalezar`;
     x.fillText(t3.title, X, 12 * s);
     x.font = `400 ${4.7 * s}px "IBM Plex Sans Arabic"`;
-    t3.lines.forEach((l, i) => x.fillText(l, X, (24 + i * 8.4) * s, w));
+    t3.lines.forEach((l, i) => x.fillText(l, X, (24 + i * 8.4) * s, w2));
     const d = x.getImageData(0, 0, c2.width, c2.height).data, n = c2.width * c2.height, rgb = new Uint8Array(n * 3), a = new Uint8Array(n);
     for (let i = 0; i < n; i++) {
       rgb[i * 3] = 29;
@@ -7317,7 +8499,7 @@ ${x}
       rgb[i * 3 + 2] = 56;
       a[i] = d[i * 4 + 3];
     }
-    pdf.draw(p2, await pdf.image(c2.width, c2.height, rgb, a), 15, 14, w / s, h2 / s);
+    pdf.draw(p2, await pdf.image(c2.width, c2.height, rgb, a), 15, 14, w2 / s, h2 / s);
     free(c2);
     const bx = 15, by = 118;
     pdf.path(p2, [[bx, by], [bx + 50, by], [bx + 50, by + 50], [bx, by + 50]], { width: 0.25, gray: 0 });
@@ -7326,9 +8508,31 @@ ${x}
     for (let i = 0; i <= 100; i++) pdf.path(p2, [[bx + i, ry], [bx + i, ry - (i % 10 ? i % 5 ? 2 : 3.2 : 5)]], { close: false, width: 0.15, gray: 0 });
   }
 
+  // src/order/locked.js
+  var b642 = (u) => btoa(String.fromCharCode(...u)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  var canLock = () => !!globalThis.crypto?.subtle && typeof fetch === "function";
+  async function lock(info, bytes2) {
+    const key2 = crypto.getRandomValues(new Uint8Array(32)), iv = crypto.getRandomValues(new Uint8Array(12)), head = new TextEncoder().encode(JSON.stringify(info)), plain = new Uint8Array(2 + head.length + bytes2.length);
+    plain[0] = head.length >> 8;
+    plain[1] = head.length & 255;
+    plain.set(head, 2);
+    plain.set(bytes2, 2 + head.length);
+    const k2 = await crypto.subtle.importKey("raw", key2, "AES-GCM", false, ["encrypt"]), c2 = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k2, plain)), out = new Uint8Array(12 + c2.length);
+    out.set(iv);
+    out.set(c2, 12);
+    return { body: out, key: b642(key2) };
+  }
+  async function send(api, page, info, bytes2, signal) {
+    const { body, key: key2 } = await lock(info, bytes2), r = await fetch(api + "/f", { method: "POST", body, headers: { "content-type": "application/octet-stream" }, signal, referrerPolicy: "no-referrer" });
+    if (!r.ok) throw Object.assign(new Error("files-" + r.status), { status: r.status });
+    const q = await r.json();
+    return { ...q, url: `${page}#${q.id}.${key2}` };
+  }
+  var drop = (api, { id, del: del2 }) => fetch(`${api}/f/${id}`, { method: "DELETE", headers: { "x-del": del2 }, referrerPolicy: "no-referrer" }).then((r) => r.ok);
+
   // src/order/order.js
   var GOVS = [["بغداد", "Baghdad"], ["البصرة", "Basra"], ["نينوى", "Nineveh"], ["أربيل", "Erbil"], ["السليمانية", "Sulaymaniyah"], ["دهوك", "Duhok"], ["حلبجة", "Halabja"], ["كركوك", "Kirkuk"], ["الأنبار", "Anbar"], ["بابل", "Babylon"], ["كربلاء", "Karbala"], ["النجف", "Najaf"], ["القادسية (الديوانية)", "Al-Qadisiyyah (Diwaniyah)"], ["واسط", "Wasit"], ["ديالى", "Diyala"], ["صلاح الدين", "Saladin"], ["ذي قار", "Dhi Qar"], ["ميسان", "Maysan"], ["المثنى", "Muthanna"]];
-  var LIMITS = { name: 60, area: 60, landmark: 120 };
+  var LIMITS = { name: 60, area: 60, landmark: 120, phone2: 30 };
   var latin = (s) => String(s ?? "").replace(/[٠-٩]/g, (c2) => c2.charCodeAt(0) - 1632).replace(/[۰-۹]/g, (c2) => c2.charCodeAt(0) - 1776);
   var line = (s, max = 200) => String(s ?? "").replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, " ").replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, "").replace(/\s+/g, " ").trim().slice(0, max);
   function phone(s) {
@@ -7342,49 +8546,45 @@ ${x}
     return /^7\d{9}$/.test(d) ? { local: "0" + d, intl: "+964" + d } : null;
   }
   function check(f3) {
-    const e = {}, name = line(f3.name), a = phone(f3.phone), b2 = phone(f3.phone2);
+    const e = {}, name = line(f3.name), a = phone(f3.phone);
     if (!name) e.name = "empty";
-    else if (!new RegExp("\\p{L}", "u").test(name) || /\d/.test(latin(name)) || name.split(" ").filter((w) => new RegExp("\\p{L}{2}", "u").test(w)).length < 2) e.name = "full";
+    else if (!new RegExp("\\p{L}", "u").test(name) || /\d/.test(latin(name)) || name.split(" ").filter((w2) => new RegExp("\\p{L}{2}", "u").test(w2)).length < 2) e.name = "full";
     if (!line(f3.phone)) e.phone = "empty";
     else if (!a) e.phone = "bad";
-    if (line(f3.phone2)) {
-      if (!b2) e.phone2 = "bad";
-      else if (a && a.intl === b2.intl) e.phone2 = "same";
-    }
     if (!GOVS.some(([g2]) => g2 === f3.gov)) e.gov = "empty";
     if ((line(f3.area).match(new RegExp("\\p{L}", "gu")) || []).length < 2) e.area = "empty";
     if ((line(f3.landmark).match(new RegExp("\\p{L}", "gu")) || []).length < 3) e.landmark = "empty";
     return e;
   }
-  var product = (id = "sticker-a4") => ORDER.products.find((p2) => p2.id === id);
+  var product = (id = "sticker-a4") => ORDER2.products.find((p2) => p2.id === id);
   function price(pages, gov = "") {
-    const each = product().price, print = pages * each, D3 = ORDER.delivery, d = D3.price != null && Object.hasOwn(D3.overrides || {}, gov) ? D3.overrides[gov] : D3.price, delivery = Number.isFinite(d) && d >= 0 ? d : null;
+    const each = product().price, print = pages * each, D3 = ORDER2.delivery, d = D3.price != null && Object.hasOwn(D3.overrides || {}, gov) ? D3.overrides[gov] : D3.price, delivery = Number.isFinite(d) && d >= 0 ? d : null;
     return { pages, each, print, delivery, approx: !!D3.approx, all: delivery == null ? null : print + delivery };
   }
   var dinar = (n) => n.toLocaleString("en-US");
   var exceptions = () => {
     const m = /* @__PURE__ */ new Map();
-    if (ORDER.delivery.price != null) {
-      for (const [g2, d] of Object.entries(ORDER.delivery.overrides || {})) if (d !== ORDER.delivery.price) m.set(d, [...m.get(d) || [], g2]);
+    if (ORDER2.delivery.price != null) {
+      for (const [g2, d] of Object.entries(ORDER2.delivery.overrides || {})) if (d !== ORDER2.delivery.price) m.set(d, [...m.get(d) || [], g2]);
     }
     return [...m];
   };
   function orderId(now = /* @__PURE__ */ new Date(), rnd = crypto.getRandomValues(new Uint8Array(5))) {
-    const A7 = "23456789ABCDEFGHJKMNPQRSTUVWXYZ", p2 = (n) => String(n).padStart(2, "0");
-    return `VB-${p2(now.getFullYear() % 100)}${p2(now.getMonth() + 1)}${p2(now.getDate())}-${[...rnd].map((x) => A7[x % A7.length]).join("")}`;
+    const A11 = "23456789ABCDEFGHJKMNPQRSTUVWXYZ", p2 = (n) => String(n).padStart(2, "0");
+    return `VB-${p2(now.getFullYear() % 100)}${p2(now.getMonth() + 1)}${p2(now.getDate())}-${[...rnd].map((x) => A11[x % A11.length]).join("")}`;
   }
-  function message(id, f3, pages) {
+  function message(id, f3, pages, file = null) {
     const p2 = price(pages, f3.gov), b2 = phone(f3.phone2), q = (k2) => line(f3[k2], LIMITS[k2] || 60);
-    return ["مرحباً، أريد طلب طباعة ستكرات من لوحة الأمنيات.", "", `رقم الطلب: ${id}`, `الاسم: ${q("name")}`, `الرقم الأساسي: ${phone(f3.phone)?.local || ""}`, b2 && `الرقم الثاني: ${b2.local}`, `المحافظة: ${q("gov")}`, `المنطقة: ${q("area")}`, `أقرب نقطة دالة: ${q("landmark")}`, "", `عدد صفحات A4 اللاصقة: ${pages}`, `سعر الصفحة: ${dinar(p2.each)} د.ع`, `إجمالي الطباعة: ${dinar(p2.print)} د.ع`, p2.delivery == null ? "التوصيل: يتحدد من المكتبة" : `التوصيل: ${dinar(p2.delivery)} د.ع${p2.approx ? " تقريباً، والمكتبة تأكده" : ""}`, p2.all != null && `المجموع ويا التوصيل: ${dinar(p2.all)} د.ع${p2.approx ? " تقريباً" : ""}`, "", `ملف الطباعة: ${id}.pdf، أرفقه ويا هاي الرسالة. الطباعة بحجم 100%.`].filter((x) => x !== void 0 && x !== null && x !== false).join("\n");
+    return ["مرحباً، أريد طلب طباعة ستكرات من لوحة الأمنيات.", "", `رقم الطلب: ${id}`, `الاسم: ${q("name")}`, `الرقم الأساسي: ${phone(f3.phone)?.local || ""}`, (b2 || q("phone2")) && `الرقم الثاني: ${b2 ? b2.local : q("phone2")}`, `المحافظة: ${q("gov")}`, `المنطقة: ${q("area")}`, `أقرب نقطة دالة: ${q("landmark")}`, "", `عدد صفحات A4 اللاصقة: ${pages}`, `سعر الصفحة: ${dinar(p2.each)} د.ع`, `إجمالي الطباعة: ${dinar(p2.print)} د.ع`, p2.delivery == null ? "التوصيل: يتحدد من المكتبة" : `التوصيل: ${dinar(p2.delivery)} د.ع${p2.approx ? " تقريباً، والمكتبة تأكده" : ""}`, p2.all != null && `المجموع ويا التوصيل: ${dinar(p2.all)} د.ع${p2.approx ? " تقريباً" : ""}`, "", ...file ? ["ملف الطباعة، يفتح وينطبع من هذا الرابط:", file.url, `الرابط شغال لحد ${new Date(file.until).toLocaleDateString("en-GB", { timeZone: "Asia/Baghdad" })}. الطباعة بحجم 100%.`] : [`ملف الطباعة: ${id}.pdf، أرفقه ويا هاي الرسالة. الطباعة بحجم 100%.`]].filter((x) => x !== void 0 && x !== null && x !== false).join("\n");
   }
   var whatsapp = () => {
-    const iq = phone(ORDER.library.whatsapp);
+    const iq = phone(ORDER2.library.whatsapp);
     if (iq) return iq.intl.slice(1);
-    const d = latin(ORDER.library.whatsapp).replace(/[\s+\-()]/g, "").replace(/^00/, "");
+    const d = latin(ORDER2.library.whatsapp).replace(/[\s+\-()]/g, "").replace(/^00/, "");
     return /^[1-9]\d{7,14}$/.test(d) ? d : "";
   };
   var telegram = () => {
-    const u = String(ORDER.library.telegram || "").trim().replace(/^@/, "");
+    const u = String(ORDER2.library.telegram || "").trim().replace(/^@/, "");
     return /^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(u) ? u : "";
   };
   var link = (app2, text) => {
@@ -7399,7 +8599,7 @@ ${x}
   // src/ui/orderview.js
   var KEY = "vbs-order-draft";
   var EMPTY = { name: "", phone: "", phone2: "", gov: "", area: "", landmark: "" };
-  var load = () => {
+  var load2 = () => {
     try {
       const d = JSON.parse(sessionStorage.getItem(KEY) || "null");
       return d && typeof d === "object" ? { ...EMPTY, ...Object.fromEntries(Object.keys(EMPTY).map((k2) => [k2, String(d[k2] ?? "").slice(0, 200)])) } : { ...EMPTY };
@@ -7423,12 +8623,14 @@ ${x}
   var money = (n) => t(`${dinar(n)} د.ع`, `${dinar(n)} IQD`);
   var about = (n, p2) => p2.approx ? t(`${money(n)} تقريباً`, `about ${money(n)}`) : money(n);
   function orderView(app2, pv) {
-    const f3 = app2.orderDraft ||= load();
-    let step = 1, id = orderId(), sent = false, made = null, making = null, fail = false, app22 = whatsapp() ? "wa" : telegram() ? "tg" : "", tried = false;
+    const f3 = app2.orderDraft ||= load2();
+    let step = 1, id = orderId(), sent = false, made = null, making = null, fail = false, linked = null, linking = 0, app22 = whatsapp() ? "wa" : telegram() ? "tg" : "", tried = false;
     const body = h("div", { class: "ov" }), foot = h("div", { class: "ofoot" }), nav = h("ol", { class: "osteps" }), pagesOf = () => pv.ready ? pv.job.pages.length : 0;
     if (pv.o.stock !== "sticker") pv.o.stock = "sticker";
     const govName = (g2) => t(g2, GOVS.find(([x]) => x === g2)?.[1] || g2), and = (l) => l.map(govName).join(t(" و", ", ")), exc = () => exceptions().map(([d2, l]) => t(`${and(l)} ${money(d2)}`, `${and(l)} ${money(d2)}`)).join(t("، ", "; ")), fee = (n) => price(n, f3.gov);
-    const drop = () => {
+    const drop2 = () => {
+      linked = null;
+      linking = 0;
       made = null;
       making = null;
       fail = false;
@@ -7459,7 +8661,7 @@ ${x}
       })();
     }
     const off = pv.watch(() => {
-      drop();
+      drop2();
       if (sent) {
         id = orderId();
         sent = false;
@@ -7483,11 +8685,11 @@ ${x}
       }
       paintFoot();
     }
-    const step1 = () => [h("div", { class: "o1" }, h("div", { class: "oleft" }, prev, bill, h("p", { class: "hint" }, ORDER.delivery.price == null ? t("سعر الطباعة من عدد صفحات الملف نفسه. التوصيل يتحدد من المكتبة.", "The print price comes from the pages in the file itself. Delivery is set by the library.") : t("سعر الطباعة من عدد صفحات الملف نفسه، والتوصيل حسب المحافظة.", "The print price comes from the pages in the file itself; delivery depends on the governorate.")), ...ORDER.products.filter((p2) => p2.soon).map((p2) => h("p", { class: "osoon" }, h("b", {}, t(p2.ar, p2.en)), h("span", {}, t("قريباً", "Coming soon"))))), h("div", { class: "oright" }, ctl, list))];
+    const step1 = () => [h("div", { class: "o1" }, h("div", { class: "oleft" }, prev, bill, h("p", { class: "hint" }, ORDER2.delivery.price == null ? t("سعر الطباعة من عدد صفحات الملف نفسه. التوصيل يتحدد من المكتبة.", "The print price comes from the pages in the file itself. Delivery is set by the library.") : t("سعر الطباعة من عدد صفحات الملف نفسه، والتوصيل حسب المحافظة.", "The print price comes from the pages in the file itself; delivery depends on the governorate.")), ...ORDER2.products.filter((p2) => p2.soon).map((p2) => h("p", { class: "osoon" }, h("b", {}, t(p2.ar, p2.en)), h("span", {}, t("قريباً", "Coming soon"))))), h("div", { class: "oright" }, ctl, list))];
     const SAY = {
       name: { empty: t("اكتبي الاسم.", "Enter the name."), full: t("اكتبي اسمين على الأقل، بالحروف فقط.", "Enter at least two names, letters only.") },
       phone: { empty: t("اكتبي رقم الهاتف.", "Enter the phone number."), bad: t("الرقم مو صحيح. لازم يبدأ بـ07 ويكون 11 رقم، أو ⁦+964⁩ وبعده 10 أرقام.", "Not a valid number. Use 07 with 11 digits in total, or +964 followed by 10 digits.") },
-      phone2: { bad: t("الرقم الثاني مو صحيح. صلّحيه أو خلّيه فارغ.", "The second number is not valid. Fix it or leave it empty."), same: t("هذا نفس الرقم الأساسي. اكتبي رقم غيره أو خلّيه فارغ.", "This is the same as the main number. Use another one or leave it empty.") },
+      phone2: {},
       gov: { empty: t("اختاري المحافظة.", "Choose the governorate.") },
       area: { empty: t("اكتبي اسم المنطقة أو الحي.", "Enter the area or neighbourhood.") },
       landmark: { empty: t("اكتبي مكان معروف قريب منك.", "Enter a well-known place near you.") }
@@ -7503,10 +8705,10 @@ ${x}
     const mark = (k2, e) => {
       const i = body.querySelector("#o-" + k2), m = body.querySelector("#oe-" + k2);
       if (!i) return;
-      const w = e[k2] ? SAY[k2][e[k2]] : "";
-      i.setAttribute("aria-invalid", String(!!w));
-      m.textContent = w;
-      m.hidden = !w;
+      const w2 = e[k2] ? SAY[k2][e[k2]] : "";
+      i.setAttribute("aria-invalid", String(!!w2));
+      m.textContent = w2;
+      m.hidden = !w2;
     };
     const step2 = () => [h("form", { class: "oform", novalidate: true, onsubmit: (e) => {
       e.preventDefault();
@@ -7536,7 +8738,7 @@ ${x}
       tried = false;
       draw();
     } }, t("مسح معلوماتي", "Clear my details")))];
-    const text = () => message(id, f3, made.pages), row = (a, b2, o = {}) => h("div", {}, h("dt", {}, a), h("dd", { dir: o.ltr ? "ltr" : o.num ? null : "auto" }, b2));
+    const files2 = () => ORDER2.files.api && canLock() ? ORDER2.files : null, text = () => message(id, f3, made.pages, linked), row = (a, b2, o = {}) => h("div", {}, h("dt", {}, a), h("dd", { dir: o.ltr ? "ltr" : o.num ? null : "auto" }, b2));
     async function copy() {
       const m = text();
       try {
@@ -7575,6 +8777,38 @@ ${x}
         toast(t("ما نزل الملف. جرّبي مرة ثانية.", "The file did not download. Try again."));
       }
     };
+    async function makeLink() {
+      const my = made;
+      linking = 1;
+      draw();
+      const slow2 = setTimeout(() => {
+        if (linking === 1) {
+          linking = 2;
+          draw();
+        }
+      }, 6e3);
+      try {
+        const q = await send(files2().api, new URL(files2().page, location.href).href.split("#")[0], { name: my.file.name, pages: my.pages }, new Uint8Array(await my.file.arrayBuffer()));
+        if (made !== my) return;
+        linked = q;
+        linking = 0;
+      } catch (e) {
+        console.warn("link", e.message);
+        linking = 0;
+        toast(e.status === 413 ? t("الملف كبير على الرابط. نزّليه وأرفقيه بالمحادثة.", "The file is too big for a link. Download it and attach it in the chat.") : t("ما انرفع الملف. جرّبي مرة ثانية، أو نزّليه وأرفقيه بالمحادثة.", "The file was not uploaded. Try again, or download it and attach it in the chat."));
+      } finally {
+        clearTimeout(slow2);
+      }
+      if (step === 3) draw();
+    }
+    const linkRow = () => h("li", { class: "olink" + (linked ? " ok" : "") }, h("span", {}, linked ? t("الرابط جاهز وانضاف للرسالة", "The link is ready and is in the message") : t("سوّي رابط للملف، والمكتبة تفتحه وتطبعه مباشرة", "Make a link to the file; the library opens it and prints")), linked ? h("a", { class: "btn", "data-act": "o-link-try", href: linked.url, target: "_blank", rel: "noopener" }, t("جرّبي الرابط", "Try the link")) : h("button", { type: "button", class: "btn pri", "data-act": "o-link", disabled: !!linking, onclick: makeLink }, icon("share"), linking ? t("ينرفع…", "Uploading…") : t("سوّي الرابط", "Make the link")), h("small", {}, linking === 2 ? t("السيرفر يصحى أول مرة، ممكن تاخذ دقيقة.", "The server is waking up; this can take a minute.") : t(`الملف ينقفل على جهازك وينرفع مقفول. ما يفتح إلا بالرابط، وينحذف بعد ${ORDER2.files.days} يوم.`, `The file is locked on your device before it is uploaded. It opens only with the link and is deleted after ${ORDER2.files.days} days.`)), linked ? h("button", { type: "button", class: "lnk", "data-act": "o-link-del", onclick: async () => {
+      const q = linked;
+      if (await drop(files2().api, q).catch(() => false)) {
+        linked = null;
+        toast(t("انحذف الملف من السيرفر.", "The file was deleted from the server."));
+        draw();
+      } else toast(t("ما انحذف. جرّبي مرة ثانية.", "Not deleted. Try again."));
+    } }, t("حذف الملف من السيرفر", "Delete the file from the server")) : "");
     function step3() {
       if (!made) {
         if (!fail) prepare();
@@ -7586,21 +8820,21 @@ ${x}
       const p2 = fee(made.pages), b2 = phone(f3.phone2), W3 = whatsapp(), T6 = telegram(), edit = (n) => h("button", { type: "button", class: "lnk", "data-act": "o-edit" + n, onclick: () => go(n) }, t("تعديل", "Edit")), dest = (k2, name, on) => h("label", { class: "odest" + (on ? "" : " off") }, h("input", { type: "radio", name: "odest", value: k2, checked: app22 === k2, disabled: !on, onchange: () => {
         app22 = k2;
         draw();
-      } }), h("span", {}, h("b", {}, name), on ? h("small", {}, t(`${ORDER.library.ar} `, `${ORDER.library.en} `), h("bdi", { dir: "ltr" }, k2 === "wa" ? phone(on)?.local || "+" + on : "@" + on)) : h("small", {}, t("غير متاح: رقم المكتبة ما مضاف بعد", "Not available: the library has not been added yet"))));
+      } }), h("span", {}, h("b", {}, name), on ? h("small", {}, t(`${ORDER2.library.ar} `, `${ORDER2.library.en} `), h("bdi", { dir: "ltr" }, k2 === "wa" ? phone(on)?.local || "+" + on : "@" + on)) : h("small", {}, t("غير متاح: رقم المكتبة ما مضاف بعد", "Not available: the library has not been added yet"))));
       const url2 = app22 && link(app22, text()), lost = pv.job?.oversizeCount || 0;
       return [h(
         "div",
         { class: "o3" },
-        h("section", { class: "osum" }, h("header", {}, h("h3", {}, t("الطباعة", "Printing")), edit(1)), h("dl", {}, row(t("رقم الطلب", "Order number"), id, { ltr: true }), row(t("صفحات A4 لاصقة", "A4 sticker pages"), String(made.pages), { num: true }), row(t("سعر الصفحة", "Price per page"), money(p2.each)), h("div", {}, h("dt", {}, t("إجمالي الطباعة", "Printing total")), h("dd", { "data-act": "o-grand" }, money(p2.print))), row(t(`التوصيل إلى ${govName(f3.gov)}`, `Delivery to ${govName(f3.gov)}`), p2.delivery == null ? t("يتحدد من المكتبة", "Set by the library") : about(p2.delivery, p2))), p2.all == null ? "" : h("p", { class: "ogrand" }, h("span", {}, t("المجموع ويا التوصيل", "Total with delivery")), h("b", { "data-act": "o-sum" }, about(p2.all, p2))), lost ? h("p", { class: "bad" }, t(`${lost} قطع أكبر من A4 وما موجودة بالملف.`, `${lost} piece(s) larger than A4 are not in the file.`)) : "", h("header", {}, h("h3", {}, t("الاستلام", "Recipient")), edit(2)), h("dl", {}, row(t("الاسم", "Name"), line(f3.name, LIMITS.name)), row(t("الهاتف", "Phone"), phone(f3.phone).local, { ltr: true }), b2 ? row(t("رقم ثاني", "Second number"), b2.local, { ltr: true }) : "", row(t("العنوان", "Address"), t(`${f3.gov}، ${line(f3.area, LIMITS.area)}`, `${line(f3.area, LIMITS.area)}, ${GOVS.find(([g2]) => g2 === f3.gov)[1]}`)), row(t("نقطة دالة", "Landmark"), line(f3.landmark, LIMITS.landmark)))),
+        h("section", { class: "osum" }, h("header", {}, h("h3", {}, t("الطباعة", "Printing")), edit(1)), h("dl", {}, row(t("رقم الطلب", "Order number"), id, { ltr: true }), row(t("صفحات A4 لاصقة", "A4 sticker pages"), String(made.pages), { num: true }), row(t("سعر الصفحة", "Price per page"), money(p2.each)), h("div", {}, h("dt", {}, t("إجمالي الطباعة", "Printing total")), h("dd", { "data-act": "o-grand" }, money(p2.print))), row(t(`التوصيل إلى ${govName(f3.gov)}`, `Delivery to ${govName(f3.gov)}`), p2.delivery == null ? t("يتحدد من المكتبة", "Set by the library") : about(p2.delivery, p2))), p2.all == null ? "" : h("p", { class: "ogrand" }, h("span", {}, t("المجموع ويا التوصيل", "Total with delivery")), h("b", { "data-act": "o-sum" }, about(p2.all, p2))), lost ? h("p", { class: "bad" }, t(`${lost} قطع أكبر من A4 وما موجودة بالملف.`, `${lost} piece(s) larger than A4 are not in the file.`)) : "", h("header", {}, h("h3", {}, t("الاستلام", "Recipient")), edit(2)), h("dl", {}, row(t("الاسم", "Name"), line(f3.name, LIMITS.name)), row(t("الهاتف", "Phone"), phone(f3.phone).local, { ltr: true }), b2 || line(f3.phone2) ? row(t("رقم ثاني", "Second number"), b2 ? b2.local : line(f3.phone2, LIMITS.phone2), { ltr: true }) : "", row(t("العنوان", "Address"), t(`${f3.gov}، ${line(f3.area, LIMITS.area)}`, `${line(f3.area, LIMITS.area)}, ${GOVS.find(([g2]) => g2 === f3.gov)[1]}`)), row(t("نقطة دالة", "Landmark"), line(f3.landmark, LIMITS.landmark)))),
         h(
           "section",
           { class: "ohand" },
           h("h3", {}, t("وين ترسلين الطلب؟", "Where to send the order")),
           h("div", { role: "radiogroup", "aria-label": t("وين ترسلين الطلب؟", "Where to send the order"), class: "odests" }, dest("wa", t("واتساب المكتبة", "Library on WhatsApp"), W3), dest("tg", t("تليغرام المكتبة", "Library on Telegram"), T6)),
           h("p", { class: "owarn" }, icon("lock", 20), h("span", {}, t("لحد هسه ما انرسل شي. من تفتحين المحادثة أو تشاركين الملف، اسمك ورقمك وعنوانك ينتقلون للتطبيق اللي تختارينه. الرسالة تبقى مسودة، وأنتِ تدوسين إرسال.", "Nothing has been sent yet. When you open the chat or share the file, your name, number and address pass to the app you choose. The message stays a draft until you press send."))),
-          h("ol", { class: "odo" }, h("li", {}, h("span", {}, t("نزّلي ملف الستكرات", "Download the sticker file")), h("button", { type: "button", class: "btn", "data-act": "o-pdf", onclick: down }, icon("print"), t("تنزيل PDF الطلب", "Download order PDF"))), h("li", {}, h("span", {}, t("افتحي المحادثة، الرسالة مكتوبة وجاهزة", "Open the chat; the message is already written")), url2 ? h("a", { class: "btn pri", "data-act": "o-open", href: url2, target: "_blank", rel: "noopener noreferrer", referrerpolicy: "no-referrer", onclick: () => {
+          h("ol", { class: "odo" }, files2() ? linkRow() : "", files2() ? "" : h("li", {}, h("span", {}, t("نزّلي ملف الستكرات", "Download the sticker file")), h("button", { type: "button", class: "btn", "data-act": "o-pdf", onclick: down }, icon("print"), t("تنزيل PDF الطلب", "Download order PDF"))), h("li", {}, h("span", {}, t("افتحي المحادثة، الرسالة مكتوبة وجاهزة", "Open the chat; the message is already written")), url2 ? h("a", { class: "btn pri", "data-act": "o-open", href: url2, target: "_blank", rel: "noopener noreferrer", referrerpolicy: "no-referrer", onclick: () => {
             sent = true;
-          } }, app22 === "wa" ? t("تأكيد وفتح واتساب", "Confirm and open WhatsApp") : t("تأكيد وفتح تليغرام", "Confirm and open Telegram")) : h("button", { type: "button", class: "btn pri", "data-act": "o-open", disabled: true }, t("تأكيد وفتح المحادثة", "Confirm and open the chat"))), h("li", {}, h("span", {}, t(`أرفقي ${id}.pdf بالمحادثة وأرسلي. التطبيق ما يرفقه وحده.`, `Attach ${id}.pdf in the chat and send. The app cannot attach it by itself.`)))),
+          } }, app22 === "wa" ? t("تأكيد وفتح واتساب", "Confirm and open WhatsApp") : t("تأكيد وفتح تليغرام", "Confirm and open Telegram")) : h("button", { type: "button", class: "btn pri", "data-act": "o-open", disabled: true }, t("تأكيد وفتح المحادثة", "Confirm and open the chat"))), linked ? h("li", {}, h("span", {}, t("دوسي إرسال. المكتبة تفتح الملف من الرابط.", "Press send. The library opens the file from the link."))) : h("li", {}, h("span", {}, files2() ? t(`بدون رابط؟ نزّلي ${id}.pdf وأرفقيه بالمحادثة.`, `No link? Download ${id}.pdf and attach it in the chat.`) : t(`أرفقي ${id}.pdf بالمحادثة وأرسلي. التطبيق ما يرفقه وحده.`, `Attach ${id}.pdf in the chat and send. The app cannot attach it by itself.`)), files2() ? h("button", { type: "button", class: "btn", "data-act": "o-pdf", onclick: down }, icon("print"), t("تنزيل PDF الطلب", "Download order PDF")) : "")),
           h("div", { class: "oalt" }, h("button", { type: "button", class: "btn", "data-act": "o-copy", onclick: copy }, icon("copy"), t("نسخ الطلب", "Copy order")), canShare(made.file) ? h("button", { type: "button", class: "btn", "data-act": "o-share", onclick: share }, icon("share"), t("مشاركة الملف ويا الطلب", "Share file with order")) : ""),
           canShare(made.file) ? h("p", { class: "hint" }, t("بالمشاركة أنتِ تختارين التطبيق والمحادثة. الموقع ما يعرف لمن وصلت.", "With sharing you choose the app and the chat. This site cannot tell who received it.")) : ""
         )
@@ -7650,6 +8884,8 @@ ${x}
       return id;
     }, get made() {
       return made;
+    }, get linked() {
+      return linked;
     }, text: () => text() };
     draw();
     return d;
@@ -7657,7 +8893,7 @@ ${x}
 
   // src/ui/printview.js
   var MAT = "#8d7c92";
-  var pl = (n, one2, two, few, many) => n === 1 ? one2 : n === 2 ? two : n >= 3 && n <= 10 ? `${n} ${few}` : `${n} ${many}`;
+  var pl = (n, one2, two2, few, many) => n === 1 ? one2 : n === 2 ? two2 : n >= 3 && n <= 10 ? `${n} ${few}` : `${n} ${many}`;
   var pcs = (n) => pl(n, "قطعة وحدة", "قطعتين", "قطع", "قطعة");
   var pgs2 = (n) => pl(n, "صفحة وحدة", "صفحتين", "صفحات", "صفحة");
   var cm = (mm) => (mm / 10).toFixed(1);
@@ -7742,7 +8978,7 @@ ${x}
           copies[id] = Math.max(0, Math.min(99, v));
           relayout();
           rows();
-        }, big = job.oversize.includes(id), low = p2.dpi && p2.dpi < 148, rim2 = p2.rim * 2, i = p2.item, w = h("input", { type: "number", min: "0.5", max: "100", step: "0.1", value: cm(p2.wmm), inputmode: "decimal", "aria-label": t("العرض بالسنتيمتر", "Width in cm"), onchange: (e) => {
+        }, big = job.oversize.includes(id), low = p2.dpi && p2.dpi < 148, rim2 = p2.rim * 2, i = p2.item, w2 = h("input", { type: "number", min: "0.5", max: "100", step: "0.1", value: cm(p2.wmm), inputmode: "decimal", "aria-label": t("العرض بالسنتيمتر", "Width in cm"), onchange: (e) => {
           const v = +e.target.value;
           if (!(v >= 0.5 && v <= 100)) {
             e.target.value = cm(p2.wmm);
@@ -7755,7 +8991,7 @@ ${x}
           again();
         } }), cv = p2.preview, im = h("canvas", { width: String(cv.width), height: String(cv.height) });
         im.getContext("2d").drawImage(cv, 0, 0);
-        return h("div", { class: "pc" + (picked?.key === id ? " on" : ""), "data-piece": id }, h("div", { class: "pim" }, im), h("div", { class: "pin" }, h("b", { dir: "auto" }, nameOf(i)), h("span", { class: "row" }, id.includes("#") ? h("span", {}, cm(p2.wmm)) : w, h("span", {}, `× ${cm(p2.hmm)} ` + t("سم", "cm")), i.pw ? h("button", { type: "button", class: "lnk", onclick: () => {
+        return h("div", { class: "pc" + (picked?.key === id ? " on" : ""), "data-piece": id }, h("div", { class: "pim" }, im), h("div", { class: "pin" }, h("b", { dir: "auto" }, nameOf(i)), h("span", { class: "row" }, id.includes("#") ? h("span", {}, cm(p2.wmm)) : w2, h("span", {}, `× ${cm(p2.hmm)} ` + t("سم", "cm")), i.pw ? h("button", { type: "button", class: "lnk", onclick: () => {
           delete own2(id).pw;
           app2.commit();
           again();
@@ -7831,7 +9067,7 @@ ${x}
       const r = c2.getBoundingClientRect();
       return [(e.clientX - r.left) / r.width * job.geo.pageW, (e.clientY - r.top) / r.height * job.geo.pageH];
     };
-    function follow(e) {
+    function follow2(e) {
       const C2 = cvs(), over = C2.find((q) => {
         const r2 = q.getBoundingClientRect();
         return e.clientX >= r2.left && e.clientX <= r2.right && e.clientY >= r2.top && e.clientY <= r2.bottom;
@@ -7850,7 +9086,7 @@ ${x}
       const m = pages.closest(".pv-main") || pages, r = m.getBoundingClientRect(), v = e.clientY > r.bottom - 50 ? 12 : e.clientY < r.top + 50 ? -12 : 0;
       if (v) m.scrollTop += v;
     }
-    function drop(e) {
+    function drop2(e) {
       const q = g2, moved = Math.hypot(q.p.x - q.x, q.p.y - q.y) > 0.5 || q.to !== q.from;
       g2 = null;
       let back = e.type === "pointercancel" || !moved;
@@ -8021,9 +9257,9 @@ ${x}
         g2 = { p: p2, a, b: b2, x: p2.x, y: p2.y, from: k2, to: k2 };
         paint(p2);
       });
-      c2.addEventListener("pointermove", (e) => g2 && g2.from === k2 && follow(e));
-      c2.addEventListener("pointerup", (e) => g2 && g2.from === k2 && drop(e));
-      c2.addEventListener("pointercancel", (e) => g2 && g2.from === k2 && drop(e));
+      c2.addEventListener("pointermove", (e) => g2 && g2.from === k2 && follow2(e));
+      c2.addEventListener("pointerup", (e) => g2 && g2.from === k2 && drop2(e));
+      c2.addEventListener("pointercancel", (e) => g2 && g2.from === k2 && drop2(e));
       const mv = (d2) => {
         const [a] = job.pages.splice(k2, 1);
         job.pages.splice(k2 + d2, 0, a);
@@ -8036,10 +9272,10 @@ ${x}
     const still = (k2) => {
       const f3 = pageEl(job.pages[k2], k2), c2 = f3.querySelector("canvas");
       c2._paint(null, false, true);
-      const w = h("canvas", { width: String(c2.width), height: String(c2.height), class: "osheet", role: "img", "aria-label": t(`صفحة ${k2 + 1} من ${job.pages.length}`, `Page ${k2 + 1} of ${job.pages.length}`) });
-      w.getContext("2d").drawImage(c2, 0, 0);
+      const w2 = h("canvas", { width: String(c2.width), height: String(c2.height), class: "osheet", role: "img", "aria-label": t(`صفحة ${k2 + 1} من ${job.pages.length}`, `Page ${k2 + 1} of ${job.pages.length}`) });
+      w2.getContext("2d").drawImage(c2, 0, 0);
       free(c2);
-      return w;
+      return w2;
     };
     const labels = () => ({ dir: t("rtl", "ltr"), title: t("افحصي المقاس قبل ما تطبعين الكل", "Check the size before printing everything"), lines: t(["1. من إعدادات الطابعة اختاري «الحجم الفعلي» أو 100%، ولا تختارين «ملاءمة الصفحة».", "2. اطبعي هاي الصفحة وحدها أول مرة، على ورق عادي.", "3. قيسي المربع بالمسطرة: لازم يطلع 5 سم × 5 سم بالضبط.", o.stock === "sticker" ? "4. إذا المقاس صح، حطي ورق لاصق A4 واطبعي باقي الصفحات." : "4. إذا المقاس صح، حطي ورق مقوّى A4 واطبعي باقي الصفحات.", "5. قصي من جوّه الخط المنقّط حتى ما يبقى أثره، والصقي القطع على لوحك."], ['1. In the printer settings choose "Actual size" or 100%, not "Fit to page".', "2. Print this page alone first, on plain paper.", "3. Measure the square: it must be exactly 5 cm × 5 cm.", o.stock === "sticker" ? "4. If it is right, load A4 sticker paper and print the rest." : "4. If it is right, load A4 card and print the rest.", "5. Cut just inside the dotted line and stick the pieces on your board."]) });
     async function make2() {
@@ -8117,13 +9353,13 @@ ${x}
     v.setUint32(17, crc32(c2.subarray(4, 17)));
     return new Blob([u.subarray(0, 33), c2, u.subarray(33)], { type: blob.type });
   }
-  function canvasWorks(w, h2) {
+  function canvasWorks(w2, h2) {
     try {
-      const c2 = mk(w, h2), x = c2.getContext("2d");
+      const c2 = mk(w2, h2), x = c2.getContext("2d");
       if (!x) return false;
       x.fillStyle = "#123456";
-      x.fillRect(w - 2, h2 - 2, 2, 2);
-      const ok = x.getImageData(w - 1, h2 - 1, 1, 1).data[2] === 86;
+      x.fillRect(w2 - 2, h2 - 2, 2, 2);
+      const ok = x.getImageData(w2 - 1, h2 - 1, 1, 1).data[2] === 86;
       free(c2);
       return ok;
     } catch {
@@ -8153,26 +9389,26 @@ ${x}
     return { blob: await stampDpi(b2, Math.round(ppc * 2.54)), w: W3, h: H, dpi: Math.round(ppc * 2.54), reduced };
   }
   async function exportPDF(doc, { dpi = 300, onItem } = {}) {
-    const ppc = dpi / 2.54, pdf = new PDF(doc.name), p2 = pdf.page(doc.board.w * 10, doc.board.h * 10), S7 = 1600, W3 = Math.round(doc.board.w * ppc), H = Math.round(doc.board.h * ppc), n = Math.ceil(W3 / S7) * Math.ceil(H / S7);
+    const ppc = dpi / 2.54, pdf = new PDF(doc.name), p2 = pdf.page(doc.board.w * 10, doc.board.h * 10), S11 = 1600, W3 = Math.round(doc.board.w * ppc), H = Math.round(doc.board.h * ppc), n = Math.ceil(W3 / S11) * Math.ceil(H / S11);
     let k2 = 0;
-    for (let y = 0; y < H; y += S7) for (let x = 0; x < W3; x += S7) {
-      const w = Math.min(S7, W3 - x), q = Math.min(S7, H - y), c2 = mk(w, q);
-      await drawBoard(c2.getContext("2d"), doc, ppc, { ox: x, oy: y, vw: w, vh: q, full: true });
+    for (let y = 0; y < H; y += S11) for (let x = 0; x < W3; x += S11) {
+      const w2 = Math.min(S11, W3 - x), q = Math.min(S11, H - y), c2 = mk(w2, q);
+      await drawBoard(c2.getContext("2d"), doc, ppc, { ox: x, oy: y, vw: w2, vh: q, full: true });
       const b2 = new Uint8Array(await (await toBlob(c2, "image/jpeg", 0.93)).arrayBuffer());
       free(c2);
-      pdf.draw(p2, await pdf.image(w, q, { jpeg: b2 }, null), x / ppc * 10, y / ppc * 10, w / ppc * 10, q / ppc * 10);
+      pdf.draw(p2, await pdf.image(w2, q, { jpeg: b2 }, null), x / ppc * 10, y / ppc * 10, w2 / ppc * 10, q / ppc * 10);
       onItem?.(++k2, n);
       await new Promise((r) => setTimeout(r));
     }
     return pdf.bytes();
   }
   function exportView(app2) {
-    const doc = app2.doc, P3 = presetOf(doc), phys = isPhysical(doc), soft = doc.items.filter((i) => !i.hidden).map(dpiOf).filter((d) => d && d < OKAY * 0.97), owed = creditsOf(doc), o = { type: phys ? "pdf" : "png", size: P3?.[5] ? "native" : "300", transparent: false };
+    const doc = app2.doc, P3 = presetOf(doc), phys = isPhysical(doc), soft3 = doc.items.filter((i) => !i.hidden).map(dpiOf).filter((d) => d && d < OKAY * 0.97), owed = creditsOf(doc), o = { type: phys ? "pdf" : "png", size: P3?.[5] ? "native" : "300", transparent: false };
     let file = null, busy = false;
     const body = h("div", { class: "xp" }), go = h("button", { type: "button", class: "btn pri", "data-act": "do-export", onclick: () => make2(false) }), sh2 = h("button", { type: "button", class: "btn", "data-act": "do-share", hidden: true, onclick: () => make2(true) }, icon("share"), t("شاركي", "Share")), bar = h("progress", { max: "1", value: "0", hidden: true }), msg = h("p", { class: "hint", role: "status" });
     const dims = () => o.size === "native" && P3?.[5] ? P3[5] : o.size === "wall" ? [1290, Math.round(1290 * doc.board.h / doc.board.w)] : [Math.round(doc.board.w * (+o.size || 300) / 2.54), Math.round(doc.board.h * (+o.size || 300) / 2.54)];
     const draw = () => {
-      const [w, q] = dims();
+      const [w2, q] = dims();
       body.replaceChildren(h("div", { class: "fld" }, h("span", { class: "fl" }, t("النوع", "Type")), chips(t("النوع", "Type"), [["pdf", t("PDF للطباعة", "PDF to print")], ["jpg", t("صورة JPG", "JPG picture")], ["png", t("صورة PNG", "PNG picture")]], o.type, (v) => {
         o.type = v;
         file = null;
@@ -8184,7 +9420,7 @@ ${x}
       })), o.type === "png" ? h("label", { class: "swl" }, h("input", { type: "checkbox", checked: o.transparent, onchange: (e) => {
         o.transparent = e.target.checked;
         file = null;
-      } }), h("span", {}, t("بدون خلفية (شفاف)", "No background (transparent)"))) : "", h("p", { class: "dim", dir: "ltr" }, o.type === "pdf" ? `${doc.board.w} × ${doc.board.h} cm, ${o.size === "150" ? 150 : 300} DPI` : `${w} × ${q} px`), soft.length && phys ? h("p", { class: "hint warn", "data-act": "x-soft" }, t(`${soft.length} صور أصلها أصغر من حجمها هنا (أقلها ${Math.min(...soft)} DPI). تطلع ناعمة بالطباعة حتى لو الملف 300.`, `${soft.length} pictures are smaller than their size here (lowest ${Math.min(...soft)} DPI). They print soft even in a 300 DPI file.`)) : "", owed.length ? h("div", { class: "owe", "data-act": "x-credits" }, h("b", {}, t("إذا نشرتي اللوحة، انشري وياها هذا النسب:", "If you post the board, post this credit with it:")), h("textarea", { readonly: true, rows: "3", dir: "auto", "aria-label": t("نسب الصور", "Picture credits") }, owed.map(creditLine).join("\n"))) : "", msg, bar);
+      } }), h("span", {}, t("بدون خلفية (شفاف)", "No background (transparent)"))) : "", h("p", { class: "dim", dir: "ltr" }, o.type === "pdf" ? `${doc.board.w} × ${doc.board.h} cm, ${o.size === "150" ? 150 : 300} DPI` : `${w2} × ${q} px`), soft3.length && phys ? h("p", { class: "hint warn", "data-act": "x-soft" }, t(`${soft3.length} صور أصلها أصغر من حجمها هنا (أقلها ${Math.min(...soft3)} DPI). تطلع ناعمة بالطباعة حتى لو الملف 300.`, `${soft3.length} pictures are smaller than their size here (lowest ${Math.min(...soft3)} DPI). They print soft even in a 300 DPI file.`)) : "", owed.length ? h("div", { class: "owe", "data-act": "x-credits" }, h("b", {}, t("إذا نشرتي اللوحة، انشري وياها هذا النسب:", "If you post the board, post this credit with it:")), h("textarea", { readonly: true, rows: "3", dir: "auto", "aria-label": t("نسب الصور", "Picture credits") }, owed.map(creditLine).join("\n"))) : "", msg, bar);
       go.replaceChildren(icon("export"), t("تنزيل الملف", "Download"));
       let can = false;
       try {
@@ -8257,8 +9493,12 @@ ${x}
   // src/ui/app.js
   if (self.VBS_RASTER) setRasterURL((id) => self.VBS_RASTER[id] || `raster/${id}.webp`);
   else setThumbURL((id) => `raster/t/${id}.webp`);
-  var BUILD = false ? "dev" : "30e7b94";
-  var styleThumb = (id) => self.VBS_THUMBS ? self.VBS_THUMBS[id] : `styles/${id}.webp`;
+  var BUILD = false ? "dev" : "4d23659";
+  var styleThumb = (id) => {
+    const k2 = V.g === "m" ? id + "-m" : id;
+    return self.VBS_THUMBS ? self.VBS_THUMBS[k2] || self.VBS_THUMBS[id] : `styles/${k2}.webp`;
+  };
+  var stylesFor = () => V.g === "m" ? [...STYLES].sort((a, b2) => (a.id === "coquette") - (b2.id === "coquette")) : STYLES;
   var root = document.getElementById("app");
   var PF = { fav: [], recent: [], mine: [], lang: "ar", hints: {} };
   var fontsP;
@@ -8403,9 +9643,9 @@ ${x}
         } else app.told?.delete(k2);
       }
     },
-    resize(w, hh, preset) {
-      const b2 = app.doc.board, kx = w / b2.w, ky = hh / b2.h, k2 = Math.min(kx, ky);
-      if (w === b2.w && hh === b2.h && preset === b2.preset) return;
+    resize(w2, hh, preset) {
+      const b2 = app.doc.board, kx = w2 / b2.w, ky = hh / b2.h, k2 = Math.min(kx, ky);
+      if (w2 === b2.w && hh === b2.h && preset === b2.preset) return;
       for (const i of app.doc.items) {
         i.x *= kx;
         i.y *= ky;
@@ -8417,12 +9657,56 @@ ${x}
         }
         fit(i);
       }
-      app.doc.board = { w, h: hh, preset };
+      app.doc.board = { w: w2, h: hh, preset };
       app.doc.real = null;
       app.commit();
       app.panel();
     },
-    order(d, ids = [...app.stage.sel]) {
+    /** do two pieces really cover each other? asked of their shapes, not of the boxes around them */
+    meet(a, b2) {
+      const [aw, ah] = aabb(a.w + a.out * 2, a.h + a.out * 2, a.rot), [bw, bh] = aabb(b2.w + b2.out * 2, b2.h + b2.out * 2, b2.rot), x0 = Math.max(a.x - aw / 2, b2.x - bw / 2), x1 = Math.min(a.x + aw / 2, b2.x + bw / 2), y0 = Math.max(a.y - ah / 2, b2.y - bh / 2), y1 = Math.min(a.y + ah / 2, b2.y + bh / 2);
+      if (x1 <= x0 || y1 <= y0) return false;
+      const st4 = app.stage, k2 = 20 * st4.v.z, q = Math.min(0.4, Math.max(0.07, Math.min(x1 - x0, y1 - y0) / 14));
+      let n = 0;
+      for (let y = y0 + q / 2; y < y1; y += q) for (let x = x0 + q / 2; x < x1; x += q) {
+        const px = x * k2 + st4.v.x, py = y * k2 + st4.v.y;
+        if (st4.touches(a, px, py) && st4.touches(b2, px, py) && ++n > 1) return true;
+      }
+      return false;
+    },
+    /** the pieces that lie on or under this one, top first, with itself among them */
+    around: (i) => [...app.doc.items].reverse().filter((q) => q === i || !q.hidden && app.meet(i, q)),
+    /** next to `to`: above it when it was higher, below it when it was lower */
+    pass(i, to) {
+      const a = app.doc.items, up = a.indexOf(to) > a.indexOf(i);
+      a.splice(a.indexOf(i), 1);
+      a.splice(a.indexOf(to) + (up ? 1 : 0), 0, i);
+      app.commit();
+      if (app.ui.open) app.panel();
+    },
+    /** one press goes past one piece that touches this one; pieces elsewhere on the board do not count */
+    step(d, ids) {
+      const a = app.doc.items, s = new Set(ids), mine = a.filter((i) => s.has(i.id)), L3 = d > 0 ? mine.reverse() : mine;
+      let moved = null;
+      for (const i of L3) {
+        const at = a.indexOf(i);
+        let to = null;
+        for (let n = at + d; n >= 0 && n < a.length; n += d) if (!s.has(a[n].id) && !a[n].hidden && app.meet(i, a[n])) {
+          to = a[n];
+          break;
+        }
+        if (!to) continue;
+        a.splice(at, 1);
+        a.splice(a.indexOf(to) + (d > 0 ? 1 : 0), 0, i);
+        moved = to;
+      }
+      if (!moved) return toast(d > 0 ? t("ماكو شي فوقها بهذا المكان.", "Nothing lies on top of it here.") : t("ماكو شي تحتها بهذا المكان.", "Nothing lies under it here."));
+      app.commit();
+      if (app.ui.open) app.panel();
+      toast(d > 0 ? t(`صارت فوق «${nameOf(moved)}».`, `Now above "${nameOf(moved)}".`) : t(`صارت تحت «${nameOf(moved)}».`, `Now below "${nameOf(moved)}".`));
+    },
+    order(d, ids = [...app.stage.sel], list = false) {
+      if (Math.abs(d) === 1 && !list) return app.step(d, ids);
       const a = app.doc.items, s = new Set(ids);
       if (d === 1) {
         for (let n = a.length - 2; n >= 0; n--) if (s.has(a[n].id) && !s.has(a[n + 1].id)) [a[n], a[n + 1]] = [a[n + 1], a[n]];
@@ -8453,8 +9737,8 @@ ${x}
       const s = app.stage.selected().filter((i) => !i.lock);
       if (!s.length) return;
       const B = app.doc.board, bx = (i) => {
-        const [w, q] = aabb(i.w, i.h, i.rot);
-        return { l: i.x - w / 2, r: i.x + w / 2, t: i.y - q / 2, b: i.y + q / 2 };
+        const [w2, q] = aabb(i.w, i.h, i.rot);
+        return { l: i.x - w2 / 2, r: i.x + w2 / 2, t: i.y - q / 2, b: i.y + q / 2 };
       }, all2 = s.map(bx), T6 = s.length === 1 ? { l: 0, r: B.w, t: 0, b: B.h } : { l: Math.min(...all2.map((q) => q.l)), r: Math.max(...all2.map((q) => q.r)), t: Math.min(...all2.map((q) => q.t)), b: Math.max(...all2.map((q) => q.b)) };
       s.forEach((i, n) => {
         const b2 = all2[n];
@@ -8561,7 +9845,7 @@ ${x}
       if (same) body.scrollTop = keep2;
     },
     inspire() {
-      if (!app.doc.areas.length) app.doc.areas = ["friends", "travel", "home", "beauty"];
+      if (!app.doc.areas.length) app.doc.areas = V.g === "m" ? ["car", "travel", "project", "gym"] : ["friends", "travel", "home", "beauty"];
       const n = inspire(app.doc, { n: 3, lang: L.lang });
       if (!n.length) return toast(t("خلصت اقتراحات أهدافك. أكو غيرها بالمكتبة.", "You have used every suggestion for your areas. Pick from the stickers."));
       app.doc.items.push(...n);
@@ -8582,8 +9866,8 @@ ${x}
       app.commit();
       app.stage.select(o.map((i) => i.id));
     },
-    async addFiles(files) {
-      const im = files.filter((f3) => f3);
+    async addFiles(files2) {
+      const im = files2.filter((f3) => f3);
       if (!im.length) return;
       let n = 0;
       const made = [];
@@ -8606,10 +9890,18 @@ ${x}
       if (n && app.ui.tab === "photos") app.panel();
       return made;
     },
-    async addArtist(files, id) {
+    /** the short way: one photo in, the cut-out opens by itself, a sticker comes out */
+    async addSticker(file) {
+      const [i] = await app.addFiles([file]) || [];
+      if (!i) return;
+      app.stage.select([i.id]);
+      if (i.out > 0) return toast(t("الصورة شفافة أصلاً، فصارت ستكر.", "The picture was already transparent, so it is a sticker now."));
+      await app.cut(i, { run: true });
+    },
+    async addArtist(files2, id) {
       const a = artist(id);
       let n = 0;
-      for (const f3 of files.slice(0, 10)) {
+      for (const f3 of files2.slice(0, 10)) {
         try {
           const r = await importPhoto(f3);
           PF.mine.unshift({ id: r.id, ar: a.ar, en: a.en, kw: "", c: "", w: r.w, h: r.h, pic: !r.alpha, artist: a.id });
@@ -8668,11 +9960,11 @@ ${x}
       return d;
     },
     /** picture packs named after packs/plan.mjs arrive with their titles and goals already known */
-    async importPacks(files) {
+    async importPacks(files2) {
       let n = 0, known = 0, bad = 0;
       toast(t("نفتح الحزمة…", "Opening the pack…"));
       const plan = new Map(plan_default.map((p2) => [p2.id, p2]));
-      for (const f3 of files) {
+      for (const f3 of files2) {
         let z;
         try {
           z = await unzipAny(new Uint8Array(await f3.arrayBuffer()), (q) => /\.(png|webp|jpe?g)$|(^|\/)(assets|map)\.(json|csv)$/i.test(q) && !/__MACOSX/.test(q));
@@ -8729,12 +10021,12 @@ ${x}
       app.stage.select([live2.id]);
     },
     async exportProject(doc = app.doc) {
-      const files = [["project.json", new TextEncoder().encode(JSON.stringify({ app: "vision-board-studio", format: 1, doc }))]];
+      const files2 = [["project.json", new TextEncoder().encode(JSON.stringify({ app: "vision-board-studio", format: 1, doc }))]];
       for (const id of blobIds(doc)) {
         const b2 = await get("blobs", id);
-        if (b2) files.push([`assets/${id}.${b2.type === "image/png" ? "png" : "jpg"}`, new Uint8Array(b2.buf)]);
+        if (b2) files2.push([`assets/${id}.${b2.type === "image/png" ? "png" : "jpg"}`, new Uint8Array(b2.buf)]);
       }
-      const blob = new Blob([zip(files)], { type: "application/zip" });
+      const blob = new Blob([zip(files2)], { type: "application/zip" });
       app.lastProject = blob;
       if (await saveFile(`${(doc.name || "board").replace(/[^\p{L}\p{N} _-]/gu, "").trim() || "board"}.vboard.zip`, blob)) toast(t("بدأ تنزيل ملف المشروع ويا صوره.", "Downloading the project file with its photos."));
     },
@@ -8791,7 +10083,10 @@ ${x}
       const pick = (g2) => h("button", { type: "button", class: "vb", "data-act": g2 === "m" ? "say-m" : "say-f", onclick: () => {
         setVoice(g2);
         veil.remove();
-        if (g2 === "m") home();
+        if (g2 === "m") {
+          if (!S10.picked) S10.areas = null;
+          home();
+        }
         ok(g2);
       } }, h("b", {}, g2 === "m" ? "ذكر" : "أنثى"), h("small", {}, g2 === "m" ? "«اختار حلمك وابدأ لوحتك»" : "«اختاري حلمك وابدي لوحتك»")), en = h("button", { type: "button", class: "lnk", "data-act": "say-en", lang: "en", dir: "ltr", onclick: () => {
         veil.remove();
@@ -8808,16 +10103,17 @@ ${x}
     });
   }
   function privacy() {
-    const P3 = (a, b2, c2, d) => h("div", { class: "fld" }, h("h3", {}, t(a, b2)), h("p", {}, t(c2, d))), lib = t(ORDER.library.ar, ORDER.library.en);
+    const P3 = (a, b2, c2, d) => h("div", { class: "fld" }, h("h3", {}, t(a, b2)), h("p", {}, t(c2, d))), lib = t(ORDER2.library.ar, ORDER2.library.en);
     dialog(t("الخصوصية", "Privacy"), [
       P3("لوحاتك وصورك", "Your boards and photos", "تبقى بهذا المتصفح على جهازك. الموقع ما يرفعها وما يشوفها. التفريغ الذكي يشتغل على جهازك هم. مسح بيانات المتصفح يحذفها.", "They stay in this browser on your device. The site does not upload or see them. The smart cut-out also runs on your device. Clearing browser data deletes them."),
       P3("طلب الطباعة", "Print order", `الاسم والهاتف والعنوان ينكتبون بمسودة داخل هاي التبويبة بس، وزر «مسح معلوماتي» يحذفها. تنتقل المعلومات من تفتحين محادثة ${lib} أو تشاركين الملف، وتوصل لواتساب أو تليغرام وللمكتبة حتى تطبع وتوصّل. للحذف من عدهم راسلي المكتبة.`, `Your name, phone and address are written to a draft in this tab only, and "Clear my details" removes it. They pass on when you open the chat with ${lib} or share the file: to WhatsApp or Telegram, and to the library for printing and delivery. To have them deleted there, message the library.`),
+      ORDER2.files.api ? P3("رابط ملف الطباعة", "Link to the print file", `إذا ضغطتي «سوّي الرابط»، ملف الستكرات ينقفل على جهازك وينرفع مقفول لسيرفرنا (Render). السيرفر ما يكدر يفتحه، والاسم والعنوان مو بيه. بس اللي عنده الرابط يفتحه، وينحذف بعد ${ORDER2.files.days} يوم، أو هسه من زر الحذف.`, `If you press "Make the link", the sticker file is locked on your device and uploaded locked to our server (Render). The server cannot open it, and your name and address are not in it. Only someone with the link can open it. It is deleted after ${ORDER2.files.days} days, or at once with the delete button.`) : "",
       P3("تتبع وإعلانات", "Tracking and ads", "ماكو حساب ولا إعلانات ولا أدوات تتبع. شركة الاستضافة (Render) تستلم عنوان الإنترنت مالك مثل أي موقع تفتحه.", "No account, no ads and no tracking tools. The hosting company (Render) receives your internet address, as with any site you open.")
     ], {});
   }
   function credits() {
     const P3 = (ar, en) => h("p", {}, t(ar, en));
-    dialog(t("مصادر الصور والحقوق", "Picture sources and rights"), [P3(`${ASSETS.filter((a) => a.look === "photo").length} صورة بالمكتبة مولّدة بالذكاء الاصطناعي (ChatGPT). مو تصوير لأشخاص أو أماكن حقيقية.`, `${ASSETS.filter((a) => a.look === "photo").length} library pictures are AI-generated (ChatGPT). They are not photographs of real people or places.`), P3("الرسوم والبطاقات من إنتاج SPACE EYE.", "Drawings and cards are made by SPACE EYE."), P3("أسماء الفنانين موجودة للبحث والكتابة على لوحتك الشخصية. ماكو تعاون أو تأييد من أي فنان.", "Artists’ names are here to search and to write on your own board. No artist works with us or endorses this app."), CREDITED.length ? h("ul", { class: "crl" }, CREDITED.map((a) => h("li", { dir: "auto" }, creditLine(a), " ", h("a", { href: a.credit.source, target: "_blank", rel: "noopener noreferrer" }, t("المصدر", "Source"))))) : P3("ماكو بالتطبيق أي صورة لفنان حقيقي هسه.", "The app holds no picture of a real artist at the moment.")], {});
+    dialog(t("مصادر الصور والحقوق", "Picture sources and rights"), [P3(`${ASSETS.filter((a) => a.look === "photo").length} صورة بالمكتبة مولّدة بالذكاء الاصطناعي (ChatGPT). مو تصوير لأشخاص أو أماكن حقيقية.`, `${ASSETS.filter((a) => a.look === "photo").length} library pictures are AI-generated (ChatGPT). They are not photographs of real people or places.`), P3("الرسوم والبطاقات من إنتاج SPACE EYE، وما تمثل ماركة أو نادي.", "Drawings and cards are made by SPACE EYE and stand for no brand or club."), P3("الأعلام من مجموعة flag-icons المفتوحة (رخصة MIT). حدود الخرائط من بيانات Natural Earth العامة، وهي حدود الأمر الواقع بدون رأي سياسي.", "Flags are from the open flag-icons set (MIT). Map outlines come from Natural Earth public data, which shows de facto borders and takes no political side."), P3("أسماء الفنانين موجودة للبحث والكتابة على لوحتك الشخصية. ماكو تعاون أو تأييد من أي فنان.", "Artists’ names are here to search and to write on your own board. No artist works with us or endorses this app."), CREDITED.length ? h("ul", { class: "crl" }, CREDITED.map((a) => h("li", { dir: "auto" }, creditLine(a), " ", h("a", { href: a.credit.source, target: "_blank", rel: "noopener noreferrer" }, t("المصدر", "Source"))))) : P3("ماكو بالتطبيق أي صورة لفنان حقيقي هسه.", "The app holds no picture of a real artist at the moment.")], {});
   }
   function packMeta(z) {
     const out = /* @__PURE__ */ new Map(), at = (b2) => [...z.keys()].find((n) => n.split("/").pop().toLowerCase() === b2), txt = (n) => new TextDecoder().decode(z.get(n)).replace(/^\ufeff/, "");
@@ -8870,7 +10166,7 @@ ${x}
   };
   var photoMsg = (e, f3) => ({ type: t("هذا الملف مو صورة مدعومة. استعملي JPG أو PNG أو WebP.", "Unsupported file. Use JPG, PNG or WebP."), heic: t("متصفحك ما يفتح صور HEIC. من الآيفون: شاركي الصورة كـJPG، أو من الإعدادات > الكاميرا > الأنساق اختاري «الأكثر توافقاً».", "Your browser cannot open HEIC. On iPhone, share the photo as JPG, or choose Settings > Camera > Formats > Most Compatible."), broken: t("الصورة خربانة وما انفتحت.", "The picture is damaged and could not be opened."), "too-big": t("الصورة أكبر من 60 ميكا.", "The picture is larger than 60 MB.") })[e.code] || t("ما كدرنا نفتح الصورة. جرّبي صورة أصغر.", "Could not open the picture. Try a smaller one.");
   var els = {};
-  var TABS = () => [["stickers", t("المكتبة", "Library"), "sticker"], ["photos", t("صوري", "Photos"), "image"], ["words", t("نص", "Text"), "text"], ["papers", t("الستايل", "Style"), "paper"], ["layers", t("طبقات", "Layers"), "layers"]];
+  var TABS = () => [["stickers", t("المكتبة", "Library"), "sticker"], ["photos", t("ارفعي صورة", "Upload"), "upload"], ["words", t("نص", "Text"), "text"], ["papers", t("الستايل", "Style"), "paper"], ["layers", t("طبقات", "Layers"), "layers"]];
   var status = (s) => {
     if (!els.stat) return;
     els.stat.dataset.s = s;
@@ -8895,11 +10191,11 @@ ${x}
     if (cut2.length) els.over.replaceChildren(icon("crop", 18), h("span", {}, cut2.length > 1 ? t(`${cut2.length} نصوص طالعة برّه اللوحة`, `${cut2.length} texts run off the board`) : t("النص طالع برّه اللوحة وراح ينقص", "The text runs off the board and will be cropped")), h("button", { type: "button", "data-act": "contain", onclick: () => app.contain(cut2.map((q) => q.i)) }, t("احتواء", "Fit inside")));
     els.ctx.hidden = !n || innerWidth < 900 && app.ui.open && app.ui.tab === "layers";
     if (!n) return;
-    const lock = s.every((i) => i.lock);
-    els.ctx.replaceChildren(...[btn("edit", t("تعديل", "Edit"), () => app.open("props", one2?.type === "text" || one2?.type === "card" ? "text" : ""), { act: "edit" }), one2?.type === "image" && (one2.orig || !available() ? btn("cut", t("تفريغ", "Cut out"), () => app.cut(one2), { act: "ctx-cut" }) : btn("sticker", t("ستكر", "Sticker"), () => app.cut(one2, { run: true }), { act: "ctx-sticker" })), btn("copy", t("نسخة", "Copy"), app.dup, { act: "dup" }), btn("up", t("فوق", "Up"), () => app.order(1), { act: "fwd" }), btn("down", t("تحت", "Down"), () => app.order(-1), { act: "back" }), one2 && btn("under", t("اللي جوّه", "Beneath"), () => {
+    const lock2 = s.every((i) => i.lock);
+    els.ctx.replaceChildren(...[btn("edit", t("تعديل", "Edit"), () => app.open("props", one2?.type === "text" || one2?.type === "card" ? "text" : ""), { act: "edit" }), one2?.type === "image" && (one2.orig || !available() ? btn("cut", t("تعديل القص", "Edit cut"), () => app.cut(one2), { act: "ctx-cut" }) : btn("sticker", t("حوّليها ستكر", "Make sticker"), () => app.cut(one2, { run: true }), { act: "ctx-sticker", class: "hot" })), btn("copy", t("نسخة", "Copy"), app.dup, { act: "dup" }), btn("up", t("فوق", "Up"), () => app.order(1), { act: "fwd" }), btn("down", t("تحت", "Down"), () => app.order(-1), { act: "back" }), one2 && btn("under", t("اللي جوّه", "Beneath"), () => {
       const v = app.stage.v, T6 = app.stage.tap, i = one2, k2 = 20 * v.z, c2 = [i.x * k2 + v.x, i.y * k2 + v.y], p2 = T6 && app.stage.touches(i, T6.x, T6.y, 4, true) ? [T6.x, T6.y] : c2;
       app.under(...p2);
-    }, { act: "under" }), n > 1 && btn("group", grp ? t("فك", "Ungroup") : t("تجميع", "Group"), app.group, { act: "group" }), btn(lock ? "lock" : "unlock", lock ? t("فتح", "Unlock") : t("قفل", "Lock"), () => app.each((i) => i.lock = !lock), { act: "lock" }), btn("trash", t("حذف", "Delete"), app.del, { class: "bad", act: "del" })].filter(Boolean));
+    }, { act: "under" }), n > 1 && btn("group", grp ? t("فك", "Ungroup") : t("تجميع", "Group"), app.group, { act: "group" }), btn(lock2 ? "lock" : "unlock", lock2 ? t("فتح", "Unlock") : t("قفل", "Lock"), () => app.each((i) => i.lock = !lock2), { act: "lock" }), btn("trash", t("حذف", "Delete"), app.del, { class: "bad", act: "del" })].filter(Boolean));
   }
   function editor() {
     document.documentElement.classList.remove("home");
@@ -8964,8 +10260,9 @@ ${x}
       chrome();
     }
   }
-  var S6 = { areas: ["concert", "car", "project"], all: false, style: "editorial", size: "a4", land: false, seed: 3, word: "", photos: [], w: 40, h: 60 };
+  var S10 = { areas: null, all: false, style: "editorial", size: "a4", land: false, seed: 3, word: "", photos: [], w: 40, h: 60 };
   async function home() {
+    S10.areas ??= firstGoals();
     if (app.doc && app.sv) await app.save();
     if (app.doc) await thumb2();
     els = {};
@@ -8974,24 +10271,24 @@ ${x}
     const cv = h("canvas", { class: "hero", role: "img", "aria-label": t("معاينة لوحتك", "Preview of your board") }), hold = h("div", { class: "holder" }, cv);
     let tok = 0;
     const board = () => {
-      const p2 = PRESETS.find((q) => q[0] === S6.size), b2 = p2 ? [p2[3], p2[4]] : [S6.w, S6.h];
-      return S6.land ? { w: b2[1], h: b2[0], preset: S6.size } : { w: b2[0], h: b2[1], preset: S6.size };
+      const p2 = PRESETS.find((q) => q[0] === S10.size), b2 = p2 ? [p2[3], p2[4]] : [S10.w, S10.h];
+      return S10.land ? { w: b2[1], h: b2[0], preset: S10.size } : { w: b2[0], h: b2[1], preset: S10.size };
     }, make2 = () => {
-      const st = STYLES.find((q) => q.id === S6.style), b2 = board();
-      return newDoc({ name: t("لوحة أحلامي 2027", "My 2027 board"), board: b2, bg: { kind: st.bg[0], color: st.bg[1] }, items: compose({ areas: S6.areas, style: S6.style, board: b2, word: S6.word, lang: L.lang, seed: S6.seed, photos: S6.photos }), areas: S6.areas, style: S6.style, goals: { word: S6.word, list: [] } });
+      const st4 = STYLES.find((q) => q.id === S10.style), b2 = board();
+      return newDoc({ name: t("لوحة أحلامي 2027", "My 2027 board"), board: b2, bg: { kind: st4.bg[0], color: st4.bg[1] }, items: compose({ areas: S10.areas, style: S10.style, board: b2, word: S10.word, lang: L.lang, seed: S10.seed, photos: S10.photos }), areas: S10.areas, style: S10.style, goals: { word: S10.word, list: [] } });
     };
     const draw = async () => {
       const my = ++tok;
       await app.fonts();
       const d = make2();
       app.preview = d;
-      const a = d.board.w / d.board.h, W3 = hold.clientWidth || 360, H = hold.clientHeight || 420, w = Math.min(W3 * 0.92, H * 0.93 * a), dpr = Math.min(2, devicePixelRatio || 1), ppc = w * dpr / d.board.w, c2 = mk(d.board.w * ppc, d.board.h * ppc);
+      const a = d.board.w / d.board.h, W3 = hold.clientWidth || 360, H = hold.clientHeight || 420, w2 = Math.min(W3 * 0.92, H * 0.93 * a), dpr = Math.min(2, devicePixelRatio || 1), ppc = w2 * dpr / d.board.w, c2 = mk(d.board.w * ppc, d.board.h * ppc);
       await drawBoard(c2.getContext("2d"), d, ppc, {});
       if (my !== tok || !cv.isConnected) return free(c2);
       cv.width = c2.width;
       cv.height = c2.height;
-      cv.style.width = w + "px";
-      cv.style.height = w / a + "px";
+      cv.style.width = w2 + "px";
+      cv.style.height = w2 / a + "px";
       cv.getContext("2d").drawImage(c2, 0, 0);
       free(c2);
       cv.classList.remove("in");
@@ -9000,48 +10297,47 @@ ${x}
       app.previewReady = my;
     };
     const areas = () => {
-      const L3 = S6.all ? GOALS : [...GOALS.slice(0, 12), ...GOALS.slice(12).filter((g2) => S6.areas.includes(g2[0]))];
-      return h("div", { class: "areas", role: "group", "aria-label": t("أهدافك", "Your goals") }, L3.map(([id, a, e, st]) => {
-        const im = h("img", { alt: "", src: thumbURL(asset(st)) });
-        return h("button", { type: "button", class: "area", "data-area": id, "aria-pressed": String(S6.areas.includes(id)), onclick: () => {
-          const on = S6.areas.includes(id);
-          if (on && S6.areas.length <= 1) return toast(t("لازم يبقى هدف واحد على الأقل.", "Keep at least one goal."));
-          if (!on && S6.areas.length >= 6) return toast(t("ستة أهداف كافية للوحة وحدة. شيلي واحد حتى تضيفين غيره.", "Six goals fill a board. Remove one to add another."));
-          S6.areas = on ? S6.areas.filter((x) => x !== id) : [...S6.areas, id];
+      const G2 = goalsFor(), L3 = S10.all ? G2 : [...G2.slice(0, 12), ...G2.slice(12).filter((g2) => S10.areas.includes(g2[0]))];
+      return h("div", { class: "areas", role: "group", "aria-label": t("أهدافك", "Your goals") }, L3.map(([id, a, e, st4]) => {
+        const im = h("img", { alt: "", src: thumbURL(asset(st4)) });
+        return h("button", { type: "button", class: "area", "data-area": id, "aria-pressed": String(S10.areas.includes(id)), onclick: () => {
+          const on = S10.areas.includes(id);
+          S10.picked = true;
+          S10.areas = on ? S10.areas.filter((x) => x !== id) : [...S10.areas, id];
           ar.replaceWith(ar = areas());
           draw();
         } }, im, h("span", {}, t(a, e)));
-      }), h("button", { type: "button", class: "area moreb", "data-act": "all-goals", "aria-expanded": String(S6.all), onclick: () => {
-        S6.all = !S6.all;
+      }), h("button", { type: "button", class: "area moreb", "data-act": "all-goals", "aria-expanded": String(S10.all), onclick: () => {
+        S10.all = !S10.all;
         ar.replaceWith(ar = areas());
-      } }, S6.all ? t("أقل", "Fewer") : t(`كل الأهداف (${GOALS.length})`, `All goals (${GOALS.length})`)));
+      } }, S10.all ? t("أقل", "Fewer") : t(`كل الأهداف (${GOALS.length})`, `All goals (${GOALS.length})`)));
     };
-    const styles2 = () => h("div", { class: "ids", role: "group", "aria-label": t("الستايل", "Style") }, STYLES.map((s) => h("button", { type: "button", class: "styl", "data-style": s.id, "aria-pressed": String(s.id === S6.style), onclick: () => {
-      S6.style = s.id;
+    const styles2 = () => h("div", { class: "ids", role: "group", "aria-label": t("الستايل", "Style") }, stylesFor().map((s) => h("button", { type: "button", class: "styl", "data-style": s.id, "aria-pressed": String(s.id === S10.style), onclick: () => {
+      S10.style = s.id;
       sy.replaceWith(sy = styles2());
       draw();
     } }, h("img", { alt: "", src: styleThumb(s.id), width: "84", height: "119" }), h("span", {}, t(s.ar, s.en)))));
     let ar = areas(), sy = styles2();
-    const sizes = () => h("div", {}, h("div", { class: "wrap", role: "group", "aria-label": t("القياس", "Size") }, [...PRESETS.map((p2) => [p2[0], t(p2[1], p2[2])]), ["custom", t("قياسك", "Custom")]].map(([id, n]) => h("button", { type: "button", class: "chip", "data-size": id, "aria-pressed": String(S6.size === id), onclick: () => {
-      S6.size = id;
+    const sizes = () => h("div", {}, h("div", { class: "wrap", role: "group", "aria-label": t("القياس", "Size") }, [...PRESETS.map((p2) => [p2[0], t(p2[1], p2[2])]), ["custom", t("قياسك", "Custom")]].map(([id, n]) => h("button", { type: "button", class: "chip", "data-size": id, "aria-pressed": String(S10.size === id), onclick: () => {
+      S10.size = id;
       sz.replaceWith(sz = sizes());
       draw();
-    } }, n))), h("div", { class: "row" }, S6.size === "custom" ? [["w", t("العرض", "Width")], ["h", t("الارتفاع", "Height")]].map(([k2, l]) => h("label", { class: "nm2" }, h("span", {}, l + " " + t("سم", "cm")), h("input", { type: "number", min: "5", max: "200", value: String(S6[k2]), inputmode: "decimal", onchange: (e) => {
-      S6[k2] = Math.min(200, Math.max(5, +e.target.value || S6[k2]));
-      e.target.value = S6[k2];
+    } }, n))), h("div", { class: "row" }, S10.size === "custom" ? [["w", t("العرض", "Width")], ["h", t("الارتفاع", "Height")]].map(([k2, l]) => h("label", { class: "nm2" }, h("span", {}, l + " " + t("سم", "cm")), h("input", { type: "number", min: "5", max: "200", value: String(S10[k2]), inputmode: "decimal", onchange: (e) => {
+      S10[k2] = Math.min(200, Math.max(5, +e.target.value || S10[k2]));
+      e.target.value = S10[k2];
       draw();
-    } }))) : "", h("label", { class: "swl" }, h("input", { type: "checkbox", checked: S6.land, onchange: (e) => {
-      S6.land = e.target.checked;
+    } }))) : "", h("label", { class: "swl" }, h("input", { type: "checkbox", checked: S10.land, onchange: (e) => {
+      S10.land = e.target.checked;
       draw();
     } }), h("span", {}, t("عرضي", "Landscape")))));
     let sz = sizes();
     const word3 = h("input", { type: "text", maxlength: "40", id: "word", dir: "auto", placeholder: t("مثلاً: سنة التخرّج", "e.g. my graduation year"), onchange: () => {
-      S6.word = word3.value.trim();
+      S10.word = word3.value.trim();
       draw();
     } });
-    word3.value = S6.word;
+    word3.value = S10.word;
     const start = async (blank) => {
-      const d = blank ? newDoc({ name: t("لوحة جديدة", "New board"), board: board(), areas: S6.areas, style: S6.style }) : make2();
+      const d = blank ? newDoc({ name: t("لوحة جديدة", "New board"), board: board(), areas: S10.areas, style: S10.style }) : make2();
       app.edit(d);
       if (blank) {
         app.ui.open = true;
@@ -9049,7 +10345,7 @@ ${x}
         chrome();
       }
       await app.save();
-      S6.photos = [];
+      S10.photos = [];
     };
     const plist = h("div", { class: "projs" }), pk = h("input", { type: "file", accept: ".zip,.vboard,application/zip", hidden: true, "data-act": "import-file", onchange: () => pk.files[0] && app.importProject(pk.files[0]) });
     const addPh = async () => {
@@ -9061,23 +10357,48 @@ ${x}
         i.remove();
         for (const f3 of fl.slice(0, 8)) {
           try {
-            S6.photos.push(await importPhoto(f3));
+            S10.photos.push(await importPhoto(f3));
           } catch (e) {
             toast(photoMsg(e, f3));
           }
         }
-        pb.querySelector(".lb").textContent = t(`صوري (${S6.photos.length})`, `My photos (${S6.photos.length})`);
+        pb.querySelector(".lb").textContent = t(`صوري (${S10.photos.length})`, `My photos (${S10.photos.length})`);
         draw();
       };
       i.click();
-    }, pb = btn("image", S6.photos.length ? t(`صوري (${S6.photos.length})`, `My photos (${S6.photos.length})`) : t("أضيفي صورك", "Add my photos"), addPh, { act: "home-photos" });
+    }, pb = btn("image", S10.photos.length ? t(`صوري (${S10.photos.length})`, `My photos (${S10.photos.length})`) : t("صور كاملة للوحة", "Whole photos for the board"), addPh, { act: "home-photos" });
+    const oneUp = () => {
+      document.querySelectorAll(".pickf").forEach((e) => e.remove());
+      const i = h("input", { type: "file", accept: "image/jpeg,image/png,image/webp,image/heic,image/heif", "data-act": "home-sticker-file", class: "pickf", tabindex: "-1" });
+      document.body.append(i);
+      i.onchange = async () => {
+        const f3 = i.files[0];
+        i.remove();
+        if (!f3) return;
+        await start(false);
+        await app.addSticker(f3);
+      };
+      i.click();
+    };
+    const makeCard = () => {
+      const pic = (c2) => h("span", { class: "mk " + c2 }, h("img", { alt: "", src: thumbURL(asset(V.g === "m" ? "cg-car-offroad-luxe_cars" : "cg-cat-social_y2k")) }));
+      return h("div", { class: "make", ondragover: (e) => e.preventDefault(), ondrop: async (e) => {
+        e.preventDefault();
+        const f3 = e.dataTransfer.files[0];
+        if (f3) {
+          await start(false);
+          await app.addSticker(f3);
+        }
+      } }, h("div", { class: "mkv", "aria-hidden": "true" }, pic("was"), icon("next", 24), pic("now")), h("div", { class: "mkt" }, h("h2", {}, t("حوّلي صورتك إلى ستكر", "Turn your photo into a sticker")), h("p", {}, t("نشيل الخلفية ونحط حافة بيضاء. الصورة تبقى على جهازك.", "We remove the background and add a white edge. The photo stays on your device."))), h("div", { class: "mkb" }, btn("upload", t("ارفعي صورة", "Upload a photo"), oneUp, { act: "home-sticker", class: "cta" }), pb));
+    };
     root.replaceChildren(h("div", { class: "st" }, h("section", { class: "show" }, h("header", { class: "top" }, h("h1", {}, t("لوحة أحلامي", "Vision Board Studio")), btn("text", L.lang === "ar" ? "English" : "العربية", () => setLang(L.lang === "ar" ? "en" : "ar"), { act: "lang", class: "lang" })), hold, h("button", { type: "button", class: "reroll", "data-act": "reroll", onclick: () => {
-      S6.seed++;
+      S10.seed++;
       draw();
-    } }, icon("magic"), t("ترتيب ثاني", "Another layout"))), h("section", { class: "pick" }, h("h2", {}, t("شنو حلمك بـ2027؟", "What is your 2027 dream?")), ar, h("h2", {}, t("أي ستايل يشبهك؟", "Which style is you?")), sy, h("h2", {}, t("القياس", "Size")), sz, h("div", { class: "row wd" }, h("label", { for: "word" }, t("عنوانك", "Your title")), word3, pb), h("div", { class: "go" }, h("button", { type: "button", class: "btn pri", "data-act": "start", onclick: () => start(false) }, t("افتحي لوحتي وعدّليها", "Open and edit my board")), h("button", { type: "button", class: "btn", "data-act": "blank", onclick: () => start(true) }, t("لوحة فارغة", "Empty board"))), h("div", { class: "mine" }, h("h2", {}, t("مشاريعي", "My projects")), plist, h("button", { type: "button", class: "lnk", "data-act": "import", onclick: () => pk.click() }, t("فتح ملف مشروع محفوظ", "Open a saved project file")), pk), h("footer", { class: "legal" }, L.lang === "ar" ? h("div", { class: "fld" }, h("span", { class: "fl" }, "صيغة المخاطبة"), h("div", { class: "chips", role: "group", "aria-label": "صيغة المخاطبة" }, [["f", "أنثى"], ["m", "ذكر"]].map(([g2, n]) => h("button", { type: "button", class: "chip", "data-act": "voice-" + g2, "aria-pressed": String(V.g === g2), onclick: () => {
+    } }, icon("magic"), t("ترتيب ثاني", "Another layout"))), h("section", { class: "pick" }, makeCard(), h("h2", {}, t("شنو حلمك بـ2027؟", "What is your 2027 dream?")), ar, h("h2", {}, t("أي ستايل يشبهك؟", "Which style is you?")), sy, h("h2", {}, t("القياس", "Size")), sz, h("div", { class: "row wd" }, h("label", { for: "word" }, t("عنوانك", "Your title")), word3), h("div", { class: "go" }, h("button", { type: "button", class: "btn pri", "data-act": "start", onclick: () => start(false) }, t("افتحي لوحتي وعدّليها", "Open and edit my board")), h("button", { type: "button", class: "btn", "data-act": "blank", onclick: () => start(true) }, t("لوحة فارغة", "Empty board"))), h("div", { class: "mine" }, h("h2", {}, t("مشاريعي", "My projects")), plist, h("button", { type: "button", class: "lnk", "data-act": "import", onclick: () => pk.click() }, t("فتح ملف مشروع محفوظ", "Open a saved project file")), pk), h("footer", { class: "legal" }, L.lang === "ar" ? h("div", { class: "fld" }, h("span", { class: "fl" }, "صيغة المخاطبة"), h("div", { class: "chips", role: "group", "aria-label": "صيغة المخاطبة" }, [["f", "أنثى"], ["m", "ذكر"]].map(([g2, n]) => h("button", { type: "button", class: "chip", "data-act": "voice-" + g2, "aria-pressed": String(V.g === g2), onclick: () => {
       setVoice(g2);
+      if (!S10.picked) S10.areas = null;
       home();
-    } }, n)))) : "", h("p", {}, t("بدون حساب. لوحاتك وصورك تبقى على هذا الجهاز، وتنحذف إذا مسحتي بيانات المتصفح. نزّلي نسخة من المشروع للاحتياط.", "No account. Your boards and photos stay on this device and are lost if you clear browser data. Download a project copy as a backup.")), h("p", {}, t(`رسوم وبطاقات من إنتاج SPACE EYE. الصور مولّدة بالذكاء الاصطناعي، والأشخاص بيها خياليين. نسخة 0.3.2، بناء ${BUILD}.`, `Drawings and cards by SPACE EYE. Pictures are AI-generated and the people in them are fictional. Version 0.3.2, build ${BUILD}.`)), h("div", { class: "row lg2" }, h("button", { type: "button", class: "lnk", "data-act": "credits", onclick: credits }, t("مصادر الصور والحقوق", "Picture sources and rights")), h("button", { type: "button", class: "lnk", "data-act": "privacy", onclick: privacy }, t("الخصوصية", "Privacy")))))));
+    } }, n)))) : "", h("p", {}, t("بدون حساب. لوحاتك وصورك تبقى على هذا الجهاز، وتنحذف إذا مسحتي بيانات المتصفح. نزّلي نسخة من المشروع للاحتياط.", "No account. Your boards and photos stay on this device and are lost if you clear browser data. Download a project copy as a backup.")), h("p", {}, t(`رسوم وبطاقات من إنتاج SPACE EYE. الصور مولّدة بالذكاء الاصطناعي، والأشخاص بيها خياليين. نسخة 0.4.0، بناء ${BUILD}.`, `Drawings and cards by SPACE EYE. Pictures are AI-generated and the people in them are fictional. Version 0.4.0, build ${BUILD}.`)), h("div", { class: "row lg2" }, h("button", { type: "button", class: "lnk", "data-act": "credits", onclick: credits }, t("مصادر الصور والحقوق", "Picture sources and rights")), h("button", { type: "button", class: "lnk", "data-act": "privacy", onclick: privacy }, t("الخصوصية", "Privacy")))))));
     const projs = async () => {
       const L22 = (await all("projects")).sort((a, b2) => b2.updated - a.updated);
       plist.replaceChildren(...L22.length ? L22.map((p2) => h("div", { class: "proj" }, h("button", { type: "button", class: "pj", "data-project": p2.id, onclick: async () => {
@@ -9188,7 +10509,7 @@ ${x}
     warmDownloads();
     await home();
     if (location.hash === "#privacy") privacy();
-    self.VBS = { ORDER, app, store: store_exports, compose, STYLES, ASSETS, PHRASES, GOALS, CATS, PLAN: plan_default, S: S6, ALL, ARTISTS: artists_data_default, ARTIST_ASSETS, FIGURES, matchArtist, asset, home, sanitize, search, members, build: BUILD, test: { fitText, cropped, outside, dpiOf, thumbURL, thumb: async (q) => {
+    self.VBS = { segment, cutter, V, goalsFor, conceptsOf, HISHERS: { HERS, HIS }, ORDER: ORDER2, app, store: store_exports, compose, STYLES, ASSETS, PHRASES, GOALS, CATS, PLAN: plan_default, S: S10, ALL, ARTISTS: artists_data_default, ARTIST_ASSETS, FIGURES, matchArtist, asset, home, sanitize, search, members, build: BUILD, test: { fitText, cropped, outside, dpiOf, thumbURL, thumb: async (q) => {
       await app.fonts();
       return thumb(q);
     }, place, layout, render, stickerItem, phraseItem, exportImage, exportPDF, splitSheet, boardCanvas: async (d, k2) => {
