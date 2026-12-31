@@ -7,7 +7,7 @@
 
   // src/core/voice.js
   var V = { g: "f" };
-  var W = Object.fromEntries(`أضيفي أضيف|ابدي ابدأ|إنتِ إنت|اختاري اختار|ارجعي ارجع|ارسمي ارسم|ارفعي ارفع|استعملي استعمل|اسحبي اسحب|اضغطي اضغط|اطبعي اطبع|اطبعيه اطبعه|افتحي افتح|افحصي افحص|اكتبي اكتب|اكتبيها اكتبها|المسي المس|المسيها المسها|انشري انشر|بدّلي بدّل|بدّليها بدّلها|تجمعين تجمع|تحذفين تحذف|تحذفينها تحذفها|تختارين تختار|تراجعي تراجع|تريدين تريد|تريدينها تريدها|تستعملينها تستعملها|تسحبين تسحب|تسوين تسوي|تضيفين تضيف|تطبعين تطبع|تطلعين تطلع|تعدلينها تعدلها|تعدّلينه تعدّله|تقصدين تقصد|تكتبيها تكتبها|تكدرين تكدر|تلصقين تلصق|تلكينها تلكاها|توصلين توصل|جرّبي جرّب|حطي حط|حطيها حطها|حوّليها حوّلها|خلّي خلّ|دوّري دوّر|رتّبي رتّب|رجّعيها رجّعها|زيدي زيد|سدي سد|شاركي شارك|شوفي شوف|شيلي شيل|صدّري صدّر|صغّري صغّر|صلّحي صلّح|طلبتِ طلبت|قسّميه قسّمه|قصي قص|قصّريه قصّره|قلّلي قلّل|قيسي قيس|كبّري كبّر|كمّلي كمّل|مسحتي مسحت|نزّلي نزّل|نشرتي نشرت|احذفي احذف|الصقي الصق|عدّليها عدّلها|فنانتك فنانك|غيّري غيّر|صلّحيها صلّحها|اطلبي اطلب|حدديها حددها|حددي حدد|صفّري صفّر|تفتحين تفتح|تشاركين تشارك|تختارينه تختاره|تدوسين تدوس|تسدين تسد|ترسلين ترسل|أنتِ أنت|خلّيه خلّه|صلّحيه صلّحه|الصقيه الصقه|انسخيه انسخه|تأكدي تأكد|أرفقيه أرفقه|أرفقي أرفق|نزّليه نزّله|أرسلي أرسل|راسلي راسل|خطّي خطّ|نعّمي نعّم|حوّلي حوّل|حوّليه حوّله|تلمسين تلمس|تشوفين تشوف|سوّي سوّ|دوسي دوس|ضغطتي ضغطت|ارفعيها ارفعها`.split("|").map((p2) => p2.split(" ")));
+  var W = Object.fromEntries(`حرّكي حرّك|أضيفي أضيف|ابدي ابدأ|إنتِ إنت|اختاري اختار|ارجعي ارجع|ارسمي ارسم|ارفعي ارفع|استعملي استعمل|اسحبي اسحب|اضغطي اضغط|اطبعي اطبع|اطبعيه اطبعه|افتحي افتح|افحصي افحص|اكتبي اكتب|اكتبيها اكتبها|المسي المس|المسيها المسها|انشري انشر|بدّلي بدّل|بدّليها بدّلها|تجمعين تجمع|تحذفين تحذف|تحذفينها تحذفها|تختارين تختار|تراجعي تراجع|تريدين تريد|تريدينها تريدها|تستعملينها تستعملها|تسحبين تسحب|تسوين تسوي|تضيفين تضيف|تطبعين تطبع|تطلعين تطلع|تعدلينها تعدلها|تعدّلينه تعدّله|تقصدين تقصد|تكتبيها تكتبها|تكدرين تكدر|تلصقين تلصق|تلكينها تلكاها|توصلين توصل|جرّبي جرّب|حطي حط|حطيها حطها|حوّليها حوّلها|خلّي خلّ|دوّري دوّر|رتّبي رتّب|رجّعيها رجّعها|زيدي زيد|سدي سد|شاركي شارك|شوفي شوف|شيلي شيل|صدّري صدّر|صغّري صغّر|صلّحي صلّح|طلبتِ طلبت|قسّميه قسّمه|قصي قص|قصّريه قصّره|قلّلي قلّل|قيسي قيس|كبّري كبّر|كمّلي كمّل|مسحتي مسحت|نزّلي نزّل|نشرتي نشرت|احذفي احذف|الصقي الصق|عدّليها عدّلها|فنانتك فنانك|غيّري غيّر|صلّحيها صلّحها|اطلبي اطلب|حدديها حددها|حددي حدد|صفّري صفّر|تفتحين تفتح|تشاركين تشارك|تختارينه تختاره|تدوسين تدوس|تسدين تسد|ترسلين ترسل|أنتِ أنت|خلّيه خلّه|صلّحيه صلّحه|الصقيه الصقه|انسخيه انسخه|تأكدي تأكد|أرفقيه أرفقه|أرفقي أرفق|نزّليه نزّله|أرسلي أرسل|راسلي راسل|خطّي خطّ|نعّمي نعّم|حوّلي حوّل|حوّليه حوّله|تلمسين تلمس|تشوفين تشوف|سوّي سوّ|دوسي دوس|ضغطتي ضغطت|ارفعيها ارفعها`.split("|").map((p2) => p2.split(" ")));
   var LABEL = { "حفلة مغنيتي": "حفلة أحلامي", صديقاتي: "أصدقائي", "صديقات وذكريات": "أصدقاء وذكريات", "يوم البنات": "يوم الشباب", "جمال وعناية": "عناية رجالية", "مكياج وعناية": "عطور وعناية" };
   var OWN = { "طالبة جامعة": "طالب جامعة", "دكتورة المستقبل": "دكتور المستقبل", "طبيبة أسنان قريباً": "طبيب أسنان قريباً", "صيدلانية قريباً": "صيدلاني قريباً", "مهندسة مدني قريباً": "مهندس مدني قريباً", "مهندسة معمارية": "مهندس معماري", "مهندسة حاسبات": "مهندس حاسبات", "مبرمجة": "مبرمج", "مهندسة نفط": "مهندس نفط", "مهندسة ليزر": "مهندس ليزر", "محامية قريباً": "محامي قريباً", "ممرضة وأفتخر": "ممرض وأفتخر", "أول طبيبة بالعائلة": "أول طبيب بالعائلة", "صاحبة المشروع": "صاحب المشروع", "عروس 2027": "عريس 2027", "صديقات العمر": "أصدقاء العمر", "مهندسة قريباً": "مهندس قريباً", "أنام مرتاحة": "أنام مرتاح", "ممتنّة على كل شي": "ممتنّ على كل شي", "bride to be": "groom to be", "حفلة بنات": "حفلة شباب", "ويه البنات": "ويه الشباب", "يوم البنات": "يوم الشباب", "ارتاحي، سويتي اللي تگدرين عليه": "ارتاح، سويت اللي تگدر عليه", "فخورة بيك، وصلتي أبعد، كمّلي": "فخور بيك، وصلت أبعد، كمّل", "أول سيارة، وين نروح؟، أغاني الطريق، مفتاحي بجنطتي": "أول سيارة، وين نروح؟، أغاني الطريق، مفتاحي بجيبي", "الفستان، القاعة، المصورة، المسكة، الدعوات، شهر العسل": "البدلة، القاعة، المصور، المحابس، الدعوات، شهر العسل", "اسم المشروع، أول منتج، صور المنتجات، صفحة البيع، أول زبونة": "اسم المشروع، أول منتج، صور المنتجات، صفحة البيع، أول زبون", "قطع أقل، ألوان أهدأ، جنطة حلمي، كعب واحد مريح": "قطع أقل، ألوان أهدأ، ساعة حلمي، حذاء واحد مريح" };
   var word = (w2) => W[w2] || (w2[0] === "و" && W[w2.slice(1)] ? "و" + W[w2.slice(1)] : w2);
@@ -73,6 +73,9 @@
     more: "M5 12h.01M12 12h.01M19 12h.01",
     fit: "M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5",
     grip: "M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01",
+    rotl: "M4 12a8 8 0 1 0 3-6.200M4 3v5h5",
+    rotr: "M20 12a8 8 0 1 1-3-6.200M20 3v5h-5",
+    move: "M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3",
     top: "M5 4h14M12 20V9M7 14l5-5 5 5",
     bottom: "M5 20h14M12 4v11M7 10l5 5 5-5",
     under: "M4 8l8-4 8 4-8 4zM4 13l8 4 8-4M12 17v4M9.500 19l2.500 2 2.500-2",
@@ -4944,8 +4947,9 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       on("pointerup", (e) => this.up(e));
       on("pointercancel", (e) => this.cancel(e));
       on("wheel", (e) => this.wheel(e), { passive: false });
-      on("dblclick", () => this.sel.size === 1 && this.k.edit());
+      on("dblclick", (e) => e.pointerType !== "touch" && !this.k.phone?.() && this.sel.size === 1 && this.k.edit());
       on("contextmenu", (e) => e.preventDefault());
+      for (const n of ["gesturestart", "touchmove"]) on(n, (e) => e.cancelable && e.preventDefault(), { passive: false });
       this.items.addEventListener("focusin", (e) => {
         const id = e.target.dataset?.id;
         if (id && !this.g && !this.sel.has(id) && e.target.matches(":focus-visible")) this.select([id]);
@@ -4978,7 +4982,15 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     }
     /* ---- view ---- */
     fitView() {
-      const { clientWidth: W3, clientHeight: H0 } = this.host, H = H0 - (H0 > 260 ? 62 : 0), b2 = this.doc.board, m = Math.min(26, W3 * 0.045), z = Math.min((W3 - 2 * m) / (b2.w * U), (H - 2 * m) / (b2.h * U));
+      const { clientWidth: W3, clientHeight: H0 } = this.host, b2 = this.doc.board;
+      this.home = null;
+      if (this.k.phone?.()) {
+        const m2 = 8, z2 = Math.min((W3 - 2 * m2) / (b2.w * U), (H0 - 2 * m2) / (b2.h * U)), bh = b2.h * U * z2, slack = H0 - bh;
+        this.v = { z: z2, x: (W3 - b2.w * U * z2) / 2, y: slack > 72 ? (slack - 56) / 2 : slack / 2 };
+        this.auto = true;
+        return this.apply();
+      }
+      const H = H0 - (H0 > 260 ? 62 : 0), m = Math.min(26, W3 * 0.045), z = Math.min((W3 - 2 * m) / (b2.w * U), (H - 2 * m) / (b2.h * U));
       this.v = { z, x: (W3 - b2.w * U * z) / 2, y: Math.max((H - b2.h * U * z) / 2, W3 < 700 && (H - b2.h * U * z) / 2 > 26 ? Math.min(58, H - b2.h * U * z) : 0) };
       this.auto = true;
       this.host.parentElement.classList.toggle("flat", (H - b2.h * U * z) / 2 > 26 && W3 < 700);
@@ -4995,6 +5007,29 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       this.rz = setTimeout(() => this.sync(), 180);
       this.k.view?.(z);
     }
+    /** a sheet covers the lowest `px` of the board: the selected piece moves into the part that is left, the size of the view never changes, and closing the sheet brings the view back */
+    cover(px) {
+      this.inset = px;
+      if (!px) {
+        const q = this.home;
+        this.home = null;
+        if (q && Math.abs(q.at.x - this.v.x) + Math.abs(q.at.y - this.v.y) < 1 && q.at.z === this.v.z) {
+          this.v = q.v;
+          this.auto = q.auto;
+          this.apply();
+        }
+        return;
+      }
+      const b2 = this.bounds();
+      if (!b2) return;
+      const k2 = U * this.v.z, vis = this.host.clientHeight - px, cy = b2.y * k2 + this.v.y, half = Math.min(b2.h * k2 / 2 + 30, vis / 2), to = clamp(cy, half, Math.max(half, vis - half));
+      if (Math.abs(to - cy) < 2) return;
+      const was = this.home || { v: { ...this.v }, auto: this.auto };
+      this.v = { ...this.v, y: this.v.y + to - cy };
+      this.auto = false;
+      this.home = { ...was, at: { ...this.v } };
+      this.apply();
+    }
     zoomAt(px, py, k2) {
       const z = clamp(this.v.z * k2, 0.08, 8), q = z / this.v.z;
       this.v = { z, x: px - (px - this.v.x) * q, y: py - (py - this.v.y) * q };
@@ -5005,7 +5040,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       return [(px - this.v.x) / (U * this.v.z), (py - this.v.y) / (U * this.v.z)];
     }
     center() {
-      const c2 = this.toCm(this.host.clientWidth / 2, this.host.clientHeight / 2), b2 = this.doc.board;
+      const c2 = this.toCm(this.host.clientWidth / 2, (this.host.clientHeight - (this.inset || 0)) / 2), b2 = this.doc.board;
       return [clamp(c2[0], b2.w * 0.1, b2.w * 0.9), clamp(c2[1], b2.h * 0.1, b2.h * 0.9)];
     }
     wheel(e) {
@@ -5166,11 +5201,13 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       this.box.style.cssText = `width:${w2}px;height:${q}px;transform:translate(${b2.x * k2 + this.v.x - w2 / 2}px,${b2.y * k2 + this.v.y - q / 2}px) rotate(${b2.rot + (this.g?.spin || 0)}deg)`;
       this.box.classList.toggle("locked", s.every((i) => i.lock));
       this.box.classList.toggle("tiny", Math.min(w2, q) < 70);
-      this.box.classList.toggle("low", b2.y * k2 + this.v.y + q / 2 > this.host.clientHeight - 64);
+      const top = b2.y * k2 + this.v.y - q / 2, bot = top + q, H = this.host.clientHeight - (this.inset || 0);
+      this.box.classList.toggle("low", bot > H - 64 && top > 64);
+      this.box.classList.toggle("huge", bot > H - 64 && top <= 64);
     }
     /** the part of the board on screen, cm */
     view() {
-      const [x0, y0] = this.toCm(0, 0), [x1, y1] = this.toCm(this.host.clientWidth, this.host.clientHeight), B = this.doc.board;
+      const [x0, y0] = this.toCm(0, 0), [x1, y1] = this.toCm(this.host.clientWidth, this.host.clientHeight - (this.inset || 0)), B = this.doc.board;
       return { x0: Math.max(0, x0), y0: Math.max(0, y0), x1: Math.min(B.w, x1), y1: Math.min(B.h, y1) };
     }
     /** is a screen point inside the frame of these pieces? pad in px */
@@ -5210,10 +5247,19 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
           const c2 = this.bounds(), [u, v] = this.toCm(p2.x, p2.y), q = -c2.rot * Math.PI / 180, dx = u - c2.x, dy = v - c2.y;
           return Math.abs(dx * Math.cos(q) - dy * Math.sin(q)) < c2.w / 2 && Math.abs(dx * Math.sin(q) + dy * Math.cos(q)) < c2.h / 2;
         });
-        this.begin(onSel ? "pinch" : "zoom", { d: Math.hypot(a.x - b2.x, a.y - b2.y) || 1, a: Math.atan2(b2.y - a.y, b2.x - a.x), mx: (a.x + b2.x) / 2, my: (a.y + b2.y) / 2, v0: { ...this.v } });
+        const near2 = !onSel && this.sel.size && (() => {
+          const c2 = this.bounds(), k2 = U * this.v.z;
+          if (!c2 || Math.max(c2.w, c2.h) * k2 > 120 || !this.selected().some((i2) => !i2.lock)) return false;
+          return Math.hypot((a.x + b2.x) / 2 - (c2.x * k2 + this.v.x), (a.y + b2.y) / 2 - (c2.y * k2 + this.v.y)) < 70;
+        })();
+        this.begin(onSel || near2 ? "pinch" : "zoom", { d: Math.hypot(a.x - b2.x, a.y - b2.y) || 1, a: Math.atan2(b2.y - a.y, b2.x - a.x), mx: (a.x + b2.x) / 2, my: (a.y + b2.y) / 2, v0: { ...this.v } });
         return;
       }
       if (this.pts.size > 2) return;
+      if (this.placing) {
+        this.tap = { x, y };
+        return this.begin("place", {});
+      }
       const hd2 = e.target.closest?.("[data-h]")?.dataset.h;
       if (hd2 && this.selected().some((i2) => !i2.lock)) {
         const b2 = this.bounds(), k2 = U * this.v.z, cx = b2.x * k2 + this.v.x, cy = b2.y * k2 + this.v.y;
@@ -5229,7 +5275,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
           this.k.under?.(x, y, true);
         }
       }, 520);
-      const i = this.hit(x, y, e.pointerType === "touch" ? 6 : 0), add2 = e.shiftKey || this.multi;
+      const small2 = e.pointerType === "touch" && this.sel.size === 1 && !this.multi && !e.shiftKey ? this.selected()[0] : null, i = (small2 && Math.min(small2.w, small2.h) * U * this.v.z < 60 && this.inside([small2], x, y, 12) ? small2 : null) || this.hit(x, y, e.pointerType === "touch" ? 6 : 0), add2 = e.shiftKey || this.multi;
       if (i) {
         const was = this.sel.has(i.id);
         if (add2) {
@@ -5250,7 +5296,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         return;
       }
       if (e.pointerType === "mouse" || this.multi) this.begin("marquee", { x, y, base: add2 ? new Set(this.sel) : /* @__PURE__ */ new Set() });
-      else this.begin("pan", { v0: { ...this.v }, x, y });
+      else this.begin(this.auto && e.pointerType === "touch" ? "tap" : "pan", { v0: { ...this.v }, x, y, blank: true });
     }
     move(e) {
       const p2 = this.pts.get(e.pointerId);
@@ -5323,6 +5369,44 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       if (this.last) this.stats.frames.push(T6 - this.last);
       this.last = T6;
       if (this.stats.frames.length > 2e3) this.stats.frames.shift();
+    }
+    /** one hand: the button "move", then a press on the place */
+    placeAt(px, py) {
+      this.placing = false;
+      const [x, y] = this.toCm(px, py), B = this.doc.board, b2 = this.bounds(), L4 = this.selected().filter((i) => !i.lock);
+      if (b2 && L4.length) {
+        const dx = clamp(x, 0, B.w) - b2.x, dy = clamp(y, 0, B.h) - b2.y;
+        for (const i of L4) {
+          i.x += dx;
+          i.y += dy;
+          this.pose(i);
+        }
+        this.drawSel();
+        this.k.commit();
+      }
+      this.k.placed?.();
+    }
+    /** one hand: a step in size (k) or turn (a) while a button is held; commit once with done() */
+    nudge(k2, a) {
+      if (!this.ng) {
+        this.ng = { type: "pinch", st: this.snapState(), b: this.bounds(), k: 1, a: 0 };
+      }
+      const n = this.ng;
+      if (!n.st.length) return;
+      n.k *= k2;
+      n.a += a;
+      this.g = n;
+      this.xform(n.k, n.a, 0, 0);
+      this.g = null;
+      this.drawSel();
+    }
+    nudged() {
+      const n = this.ng;
+      this.ng = null;
+      if (n?.st.length && (n.k !== 1 || n.a)) {
+        for (const { i } of n.st) fit(i);
+        this.k.commit();
+      }
     }
     /** scale k, rotate a (deg), then move (dx, dy) cm: applied to the whole selection around its centre */
     xform(k2, a, dx, dy) {
@@ -5403,8 +5487,25 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       const g2 = this.g;
       this.pts.delete(e.pointerId);
       if (!g2) return;
+      if (g2.type === "place") {
+        const r = this.host.getBoundingClientRect();
+        this.end();
+        this.pts.clear();
+        return this.placeAt(e.clientX - r.left, e.clientY - r.top);
+      }
       const mv = g2.moved && ["move", "scale", "rotate", "pinch"].includes(g2.type) && g2.st.length;
-      if (["pan", "marquee"].includes(g2.type) && !g2.moved && !this.multi) this.select([]);
+      if ((["pan", "marquee"].includes(g2.type) || g2.blank) && !g2.moved && !this.multi) this.select([]);
+      if (e.pointerType === "touch" && !g2.moved && this.tap) {
+        const T6 = performance.now(), L4 = this.lastTap;
+        this.lastTap = { t: T6, ...this.tap, id: g2.blank ? "" : [...this.sel][0] };
+        if (L4 && T6 - L4.t < 320 && Math.hypot(L4.x - this.tap.x, L4.y - this.tap.y) < 24 && L4.id === this.lastTap.id) {
+          this.lastTap = null;
+          this.end();
+          this.pts.clear();
+          if (g2.blank) return this.auto ? this.zoomAt(this.tap.x, this.tap.y, 2) : this.fitView();
+          if (this.sel.size === 1) return this.k.edit();
+        }
+      }
       if (g2.type === "marquee" && g2.moved) this.k.select();
       if (g2.type === "zoom" && this.pts.size) return;
       this.end();
@@ -6850,6 +6951,10 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   };
   var IMG = "image/jpeg,image/png,image/webp,image/heic,image/heif";
   var seg = (label, list, cur, on, cls = "") => h("div", { class: "seg " + cls, role: "group", "aria-label": label }, list.map(([id, name, act]) => h("button", { type: "button", "aria-pressed": String(id === cur), "data-act": act || null, onclick: () => on(id) }, name)));
+  var many = (app2) => innerWidth < 900 ? h("label", { class: "many" }, h("input", { type: "checkbox", checked: !!app2.ui.many, "data-act": "many", onchange: (e) => {
+    app2.ui.many = e.target.checked;
+    app2.ui.put = 0;
+  } }), h("span", {}, t("أضيف أكثر من قطعة", "Add several pieces")), h("small", { "data-act": "many-n" }, app2.ui.put ? t(`انضافت ${app2.ui.put}`, `${app2.ui.put} added`) : "")) : "";
   function tile2(app2, a, after) {
     const fav = app2.prefs.fav.includes(a.id), im = h("img", { alt: "", draggable: "true", loading: "lazy", decoding: "async" });
     im.addEventListener("dragstart", (e) => {
@@ -6992,7 +7097,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       sync();
     });
     sync();
-    return { top: h("div", { class: "find" }, icon("search"), q, clr), head: [seg(t("وين أدوّر", "Where to search"), scopes, s.scope, (v) => reset({ scope: v, ...v === "mine" ? { cat: "", look: "", color: "", style: "" } : {} })), s.scope === "mine" ? "" : h("div", { class: "drops" }, drop2("cat", t("القسم", "Section"), s.cat, cat && t(cat[1], cat[2])), drop2("style", t("الستايل", "Style"), s.style, nm(STYLES, s.style)), drop2("color", t("اللون", "Colour"), s.color, nm(COL, s.color)), drop2("look", t("النوع", "Kind"), s.look, nm(LOOKS, s.look))), s.open ? h("div", { class: "menu", role: "group" }, menu2[s.open]()) : ""], body: [foot, body] };
+    return { top: h("div", { class: "find" }, icon("search"), q, clr), head: [seg(t("وين أدوّر", "Where to search"), scopes, s.scope, (v) => reset({ scope: v, q: "", cat: "", look: "", color: "", style: "" })), s.scope === "mine" ? "" : h("div", { class: "drops" }, drop2("cat", t("القسم", "Section"), s.cat, cat && t(cat[1], cat[2])), drop2("style", t("الستايل", "Style"), s.style, nm(STYLES, s.style)), drop2("color", t("اللون", "Colour"), s.color, nm(COL, s.color)), drop2("look", t("النوع", "Kind"), s.look, nm(LOOKS, s.look))), s.open ? h("div", { class: "menu", role: "group" }, menu2[s.open]()) : ""], body: [h("div", { class: "frow" }, foot, many(app2)), body] };
   }
   function photos(app2) {
     const s = app2.ui, all2 = app2.doc.items.filter((i) => i.type === "image"), ids = /* @__PURE__ */ new Map();
@@ -7065,7 +7170,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     } });
     q.value = s.wq || "";
     fill();
-    return { head: [h("div", { class: "two" }, btn("edit", t("اكتبي نصك", "Write your own"), () => own2(), { class: "big", act: "own-text" }), btn("target", t("أهدافي وخطواتي", "My goals and steps"), () => app2.open("goals"), { class: "big", act: "goals" })), h("div", { class: "find" }, icon("search"), q)], body: [s.wq ? "" : [h("h3", {}, t("ستايل جاهز للكتابة", "Ready lettering")), themes, h("h3", {}, t("عبارات تكدرين تعدلينها", "Phrases you can edit"))], seg(t("اللغة", "Language"), [["all", t("الكل", "All")], ["ar", "عربي"], ["en", "English"]], s.words, (v) => {
+    return { head: [many(app2), h("div", { class: "two" }, btn("edit", t("اكتبي نصك", "Write your own"), () => own2(), { class: "big", act: "own-text" }), btn("target", t("أهدافي وخطواتي", "My goals and steps"), () => app2.open("goals"), { class: "big", act: "goals" })), h("div", { class: "find" }, icon("search"), q)], body: [s.wq ? "" : [h("h3", {}, t("ستايل جاهز للكتابة", "Ready lettering")), themes, h("h3", {}, t("عبارات تكدرين تعدلينها", "Phrases you can edit"))], seg(t("اللغة", "Language"), [["all", t("الكل", "All")], ["ar", "عربي"], ["en", "English"]], s.words, (v) => {
       s.words = v;
       app2.panel();
     }), grid] };
@@ -9317,7 +9422,7 @@ ${x}
 
   // src/ui/printview.js
   var MAT = "#8d7c92";
-  var pl = (n, one2, two2, few, many) => n === 1 ? one2 : n === 2 ? two2 : n >= 3 && n <= 10 ? `${n} ${few}` : `${n} ${many}`;
+  var pl = (n, one2, two2, few, many2) => n === 1 ? one2 : n === 2 ? two2 : n >= 3 && n <= 10 ? `${n} ${few}` : `${n} ${many2}`;
   var pcs = (n) => pl(n, "قطعة وحدة", "قطعتين", "قطع", "قطعة");
   var pgs2 = (n) => pl(n, "صفحة وحدة", "صفحتين", "صفحات", "صفحة");
   var cm = (mm) => (mm / 10).toFixed(1);
@@ -9919,7 +10024,7 @@ ${x}
   // src/ui/app.js
   if (self.VBS_RASTER) setRasterURL((id) => self.VBS_RASTER[id] || `raster/${id}.webp`);
   else setThumbURL((id) => `raster/t/${id}.webp`);
-  var BUILD = false ? "dev" : "88cc020";
+  var BUILD = false ? "dev" : "ebf7b8f";
   var styleThumb = (id) => {
     const k2 = V.g === "m" ? id + "-m" : id;
     return self.VBS_THUMBS ? self.VBS_THUMBS[k2] || self.VBS_THUMBS[id] : `styles/${k2}.webp`;
@@ -10018,7 +10123,20 @@ ${x}
       else app.doc.items.push(i);
       app.commit();
       app.stage.select([i.id]);
+      if (phone2() && app.ui.open && ["stickers", "words"].includes(app.ui.tab)) {
+        if (app.ui.many) {
+          app.ui.put = (app.ui.put || 0) + 1;
+          const c2 = els.panel.querySelector("[data-act=many-n]");
+          if (c2) c2.textContent = t(`انضافت ${app.ui.put}`, `${app.ui.put} added`);
+        } else app.shut();
+      }
       return i;
+    },
+    /** closes the sheet and remembers where its list was */
+    shut() {
+      app.ui.open = false;
+      app.panel();
+      chrome();
     },
     physical: () => !PRESETS.find((p2) => p2[0] === app.doc.board.preset) || !!PRESETS.find((p2) => p2[0] === app.doc.board.preset)[6],
     /** after the words, font or spacing change: wrap, then shrink, so the lettering stays on the board. A width set by hand is left alone */
@@ -10054,7 +10172,7 @@ ${x}
         if (!d) continue;
         const k2 = i.id;
         if (d < OKAY * 0.97 && app.physical()) {
-          if (!(app.told ||= /* @__PURE__ */ new Set()).has(k2) && app.stage.sel.has(k2)) {
+          if (!phone2() && !(app.told ||= /* @__PURE__ */ new Set()).has(k2) && app.stage.sel.has(k2)) {
             app.told.add(k2);
             const c2 = cmAt(pxOf(i), OKAY).toFixed(1);
             toast(t(`هاي الصورة صغيرة: فوق ${c2} سم تطلع ناعمة بالطباعة (هسه ${d} DPI).`, `This picture is small: above ${c2} cm it prints soft (now ${d} DPI).`), [t(`رجّعيها ${c2} سم`, `Back to ${c2} cm`), () => {
@@ -10254,15 +10372,23 @@ ${x}
     },
     panel(top) {
       if (!els.panel) return;
-      const old = els.panel.querySelector(".pbody"), keep2 = old?.scrollTop || 0, same = els.panel.dataset.tab === app.ui.tab && !top;
+      const old = els.panel.querySelector(".pbody"), at = app.ui.at ||= {}, was = els.panel.dataset.tab;
+      if (old && was && !els.panel.hidden) at[was] = old.scrollTop;
+      const keep2 = at[app.ui.tab] || 0, same = !top && (was === app.ui.tab || phone2() && ["stickers", "words"].includes(app.ui.tab));
+      if (!app.ui.open) app.ui.put = 0;
       els.panel.hidden = !app.ui.open;
+      snapTo(app.ui.tall ? "full" : app.ui.snap || "half");
       els.panel.dataset.tab = app.ui.tab;
       els.ed.classList.toggle("tall", app.ui.open && app.ui.tall);
       if (!app.ui.open) return els.panel.replaceChildren();
       const T6 = TABS().find((x) => x[0] === app.ui.tab), P3 = PANELS[app.ui.tab](app), body = h("div", { class: "pbody" }, P3.body);
-      els.panel.replaceChildren(h("header", { class: P3.top ? "wtop" : "" }, P3.top || h("h2", {}, T6 ? T6[1] : app.ui.tab === "goals" ? t("أهدافي", "My goals") : t("تعديل القطعة", "Edit piece")), btn("grow", app.ui.tall ? t("تصغير اللوحة", "Smaller panel") : t("توسيع اللوحة", "Taller panel"), () => {
+      els.panel.replaceChildren(grab2(), h("header", { class: P3.top ? "wtop" : "" }, P3.top || h("h2", {}, T6 ? T6[1] : app.ui.tab === "goals" ? t("أهدافي", "My goals") : t("تعديل القطعة", "Edit piece")), btn("grow", app.ui.tall ? t("تصغير اللوحة", "Smaller panel") : t("توسيع اللوحة", "Taller panel"), () => {
         app.ui.tall = !app.ui.tall;
-        app.panel();
+        app.ui.snap = app.ui.tall ? "full" : "half";
+        if (phone2()) {
+          snapTo(app.ui.snap);
+          els.panel.querySelector(".growb")?.setAttribute("aria-pressed", String(app.ui.tall));
+        } else app.panel();
       }, { show: false, act: "panel-tall", class: "growb", pressed: app.ui.tall }), btn("close", t("إغلاق", "Close"), () => {
         app.ui.open = false;
         app.panel();
@@ -10493,6 +10619,9 @@ ${x}
       app.ui.tab = "stickers";
       app.ui.open = innerWidth >= 900;
       app.ui.tall = false;
+      app.ui.snap = "half";
+      app.ui.at = {};
+      app.ui.zen = false;
       app.ui.st = { q: "", scope: "all", cat: "", color: "", look: "", style: "", open: "" };
       editor();
       app.hist.reset(app.snap());
@@ -10592,11 +10721,134 @@ ${x}
   };
   var photoMsg = (e, f3) => ({ type: t("هذا الملف مو صورة مدعومة. استعملي JPG أو PNG أو WebP.", "Unsupported file. Use JPG, PNG or WebP."), heic: t("متصفحك ما يفتح صور HEIC. من الآيفون: شاركي الصورة كـJPG، أو من الإعدادات > الكاميرا > الأنساق اختاري «الأكثر توافقاً».", "Your browser cannot open HEIC. On iPhone, share the photo as JPG, or choose Settings > Camera > Formats > Most Compatible."), broken: t("الصورة خربانة وما انفتحت.", "The picture is damaged and could not be opened."), "too-big": t("الصورة أكبر من 60 ميكا.", "The picture is larger than 60 MB.") })[e.code] || t("ما كدرنا نفتح الصورة. جرّبي صورة أصغر.", "Could not open the picture. Try a smaller one.");
   var els = {};
+  var phone2 = () => innerWidth < 900;
+  var SNAP = { peek: 0.24, half: 0.54, full: 1 };
+  function snapTo(s) {
+    if (!els.ed) return;
+    const on = app.ui.open && phone2(), kb = document.documentElement.classList.contains("kb");
+    app.ui.snap = s;
+    app.ui.tall = s === "full";
+    els.ed.dataset.snap = on ? s : "";
+    if (!phone2()) {
+      els.panel.style.height = "";
+      return;
+    }
+    const H = els.mid.clientHeight;
+    els.panel.style.height = kb || !on ? "" : Math.round(s === "peek" ? Math.max(124, H * SNAP.peek) : H * SNAP[s] - (s === "full" ? 6 : 0)) + "px";
+    app.stage?.cover(on && !kb && s !== "full" ? els.panel.offsetHeight : 0);
+  }
+  function grab2() {
+    const b2 = h("button", { type: "button", class: "grab", "data-act": "grab", "aria-label": t("اسحبي الدرج للأعلى أو للأسفل", "Drag the sheet up or down") }, h("i", {}));
+    let g2 = null, moved = false;
+    b2.addEventListener("pointerdown", (e) => {
+      if (!phone2()) return;
+      b2.setPointerCapture(e.pointerId);
+      g2 = { y: e.clientY, h: els.panel.offsetHeight, t: performance.now() };
+      moved = false;
+      els.panel.classList.add("drag");
+    });
+    b2.addEventListener("pointermove", (e) => {
+      if (!g2) return;
+      const d = g2.y - e.clientY;
+      if (Math.abs(d) > 4) moved = true;
+      els.panel.style.height = Math.max(60, Math.min(els.mid.clientHeight - 6, g2.h + d)) + "px";
+      g2.v = g2.last ? (g2.last[1] - e.clientY) / Math.max(1, performance.now() - g2.last[0]) : 0;
+      g2.last = [performance.now(), e.clientY];
+    });
+    const drop2 = () => {
+      if (!g2) return;
+      const H = els.mid.clientHeight, at = els.panel.offsetHeight / H, v = g2.last && performance.now() - g2.last[0] < 120 ? g2.v || 0 : 0;
+      g2 = null;
+      els.panel.classList.remove("drag");
+      if (!moved) return;
+      const L4 = ["peek", "half", "full"];
+      let to = L4.reduce((a, c2) => Math.abs(SNAP[c2] - at) < Math.abs(SNAP[a] - at) ? c2 : a);
+      if (Math.abs(v) > 0.5) to = v > 0 ? L4.find((c2) => SNAP[c2] > at + 0.02) || "full" : [...L4].reverse().find((c2) => SNAP[c2] < at - 0.02) || "";
+      if (at < 0.15 || !to) return app.shut();
+      snapTo(to);
+    };
+    b2.addEventListener("pointerup", drop2);
+    b2.addEventListener("pointercancel", drop2);
+    b2.addEventListener("click", () => {
+      if (!moved) snapTo(app.ui.snap === "full" ? "half" : "full");
+    });
+    return b2;
+  }
+  function pop(title, rows) {
+    const shut = () => {
+      m.remove();
+      removeEventListener("pointerdown", out, true);
+      els.pop = null;
+    }, out = (e) => !m.contains(e.target) && !e.target.closest?.("[data-pop]") && shut();
+    els.pop?.();
+    const m = h("div", { class: "popm", role: "menu", "aria-label": title, onkeydown: (e) => e.key === "Escape" && shut() }, rows.filter(Boolean).map(([ic, label, f3, act, keep2]) => h("button", { type: "button", role: "menuitem", class: "popb", "data-act": act, onclick: () => {
+      if (!keep2) shut();
+      f3();
+    } }, icon(ic, 20), h("span", {}, label))));
+    els.pop = shut;
+    els.ed.append(m);
+    addEventListener("pointerdown", out, true);
+  }
+  var zen = (on) => {
+    app.ui.zen = on;
+    els.ed.classList.toggle("zen", on);
+    if (on && app.ui.open) app.shut();
+    hud();
+    requestAnimationFrame(() => app.stage.fitView());
+  };
+  function hud() {
+    if (!els.hud) return;
+    const st4 = app.stage, s = st4?.selected() || [], one2 = s.length === 1 ? s[0] : null, d = one2 && app.physical() ? dpiOf(one2) : null, soft4 = d && d < OKAY * 0.97;
+    const free2 = s.some((i) => !i.lock), step = (ic, label, act, k2, a) => {
+      let tm, rp;
+      const stop = () => {
+        clearTimeout(tm);
+        clearInterval(rp);
+        if (tm) st4.nudged();
+        tm = 0;
+      }, b2 = btn(ic, label, (e) => {
+        if (!e.detail) {
+          st4.nudge(k2, a);
+          st4.nudged();
+        }
+      }, { show: false, act });
+      b2.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        b2.setPointerCapture(e.pointerId);
+        st4.nudge(k2, a);
+        tm = setTimeout(() => {
+          rp = setInterval(() => st4.nudge(k2 > 1 ? 1.02 : k2 < 1 ? 0.98 : 1, Math.sign(a)), 40);
+        }, 380);
+      });
+      for (const n of ["pointerup", "pointercancel", "lostpointercapture"]) b2.addEventListener(n, stop);
+      return b2;
+    };
+    els.hud.classList.toggle("one", !!s.length);
+    els.hud.replaceChildren(...[
+      s.length && free2 && phone2() ? h("div", { class: "hand", role: "group", "aria-label": t("تحكم بيد وحدة", "One-hand controls") }, btn("move", t("حرّكي", "Move"), () => {
+        st4.placing = !st4.placing;
+        hud();
+      }, { act: "place", pressed: st4.placing, class: st4.placing ? "on" : "" }), step("minus", t("أصغر", "Smaller"), "smaller", 0.92, 0), step("plus", t("أكبر", "Larger"), "larger", 1 / 0.92, 0), step("rotl", t("تدوير لليسار", "Turn left"), "turn-l", 1, -5), step("rotr", t("تدوير لليمين", "Turn right"), "turn-r", 1, 5)) : "",
+      !s.length || !st4.auto ? btn("fit", t("اللوحة كاملة", "Whole board"), () => st4.fitView(), { act: "fit-m", class: st4?.auto ? "" : "hot2", show: !s.length }) : "",
+      !s.length || app.ui.zen ? btn(app.ui.zen ? "close" : "size", app.ui.zen ? t("خروج من ملء الشاشة", "Leave full screen") : t("ملء الشاشة", "Full screen"), () => zen(!app.ui.zen), { show: false, act: "zen" }) : "",
+      app.ui.zen && !s.length ? btn("undo", t("تراجع", "Undo"), app.undo, { show: false, act: "undo-z", disabled: !app.hist.canUndo }) : "",
+      app.ui.zen && !s.length ? btn("plus", t("إضافة ستكر", "Add a sticker"), () => {
+        zen(false);
+        app.open("stickers");
+      }, { show: false, act: "add-z" }) : ""
+    ].filter(Boolean));
+    els.note.hidden = !(soft4 || st4?.placing) || !phone2();
+    els.note.replaceChildren(st4?.placing ? h("span", { class: "say" }, t("المسي المكان الجديد على اللوحة", "Press the new place on the board")) : soft4 ? h("button", { type: "button", class: "dpi", "data-act": "dpi", "aria-label": t(`دقة الصورة ${d} بهذا الحجم. افتحي التفاصيل.`, `The picture has ${d} DPI at this size. Open details.`), onclick: () => {
+      app.ui.sec = "size";
+      app.open("props");
+      setTimeout(() => els.panel.querySelector(".qual")?.scrollIntoView({ block: "center" }), 60);
+    } }, t(`تطلع ناعمة، ${d} DPI`, `Soft print, ${d} DPI`)) : "");
+  }
   var TABS = () => [["stickers", t("المكتبة", "Library"), "sticker"], ["photos", t("ارفعي صورة", "Upload"), "upload"], ["words", t("نص", "Text"), "text"], ["papers", t("الستايل", "Style"), "paper"], ["layers", t("طبقات", "Layers"), "layers"]];
   var status = (s) => {
     if (!els.stat) return;
     els.stat.dataset.s = s;
-    els.stat.textContent = { "…": t("يحفظ…", "Saving…"), ok: t("محفوظ على جهازك", "Saved on this device"), mem: t("ما راح ينحفظ بعد الإغلاق", "Will not be kept after closing"), bad: t("ما انحفظ", "Not saved") }[s];
+    els.stat.textContent = { "…": t("يحفظ…", "Saving…"), ok: phone2() ? t("محفوظة ✓", "Saved ✓") : t("محفوظ على جهازك", "Saved on this device"), mem: phone2() ? t("بلا حفظ", "Not kept") : t("ما راح ينحفظ بعد الإغلاق", "Will not be kept after closing"), bad: t("ما انحفظ", "Not saved") }[s];
   };
   function chrome() {
     if (!els.bar) return;
@@ -10615,13 +10867,30 @@ ${x}
     const cut2 = cropped(app.doc).filter((q) => q.i.type === "text");
     els.over.hidden = !cut2.length;
     if (cut2.length) els.over.replaceChildren(icon("crop", 18), h("span", {}, cut2.length > 1 ? t(`${cut2.length} نصوص طالعة برّه اللوحة`, `${cut2.length} texts run off the board`) : t("النص طالع برّه اللوحة وراح ينقص", "The text runs off the board and will be cropped")), h("button", { type: "button", "data-act": "contain", onclick: () => app.contain(cut2.map((q) => q.i)) }, t("احتواء", "Fit inside")));
-    els.ctx.hidden = !n || innerWidth < 900 && app.ui.open && app.ui.tab === "layers";
+    const mob = phone2();
+    els.ed.classList.toggle("sel", !!n && mob);
+    hud();
+    els.pop?.();
+    els.ctx.hidden = !n;
     if (!n) return;
     const lock2 = s.every((i) => i.lock);
-    els.ctx.replaceChildren(...[btn("edit", t("تعديل", "Edit"), () => app.open("props", one2?.type === "text" || one2?.type === "card" ? "text" : ""), { act: "edit" }), one2?.type === "image" && (one2.orig || !available() ? btn("cut", t("تعديل القص", "Edit cut"), () => app.cut(one2), { act: "ctx-cut" }) : btn("sticker", t("حوّليها ستكر", "Make sticker"), () => app.cut(one2, { run: true }), { act: "ctx-sticker", class: "hot" })), btn("copy", t("نسخة", "Copy"), app.dup, { act: "dup" }), btn("up", t("فوق", "Up"), () => app.order(1), { act: "fwd" }), btn("down", t("تحت", "Down"), () => app.order(-1), { act: "back" }), one2 && btn("under", t("اللي جوّه", "Beneath"), () => {
+    const under = () => {
       const v = app.stage.v, T6 = app.stage.tap, i = one2, k2 = 20 * v.z, c2 = [i.x * k2 + v.x, i.y * k2 + v.y], p2 = T6 && app.stage.touches(i, T6.x, T6.y, 4, true) ? [T6.x, T6.y] : c2;
       app.under(...p2);
-    }, { act: "under" }), n > 1 && btn("group", grp ? t("فك", "Ungroup") : t("تجميع", "Group"), app.group, { act: "group" }), btn(lock2 ? "lock" : "unlock", lock2 ? t("فتح", "Unlock") : t("قفل", "Lock"), () => app.each((i) => i.lock = !lock2), { act: "lock" }), btn("trash", t("حذف", "Delete"), app.del, { class: "bad", act: "del" })].filter(Boolean));
+    }, edit = btn("edit", t("تعديل", "Edit"), () => app.open("props", one2?.type === "text" || one2?.type === "card" ? "text" : ""), { act: "edit" }), pic = one2?.type === "image" && (one2.orig || !available() ? btn("cut", t("تعديل القص", "Edit cut"), () => app.cut(one2), { act: "ctx-cut" }) : btn("sticker", mob ? t("ستكر", "Sticker") : t("حوّليها ستكر", "Make sticker"), () => app.cut(one2, { run: true }), { act: "ctx-sticker", class: "hot" }));
+    if (mob) {
+      const o = btn("layers", t("ترتيب", "Order"), () => els.pop ? els.pop() : pop(t("الترتيب", "Order"), [["up", t("فوق", "Up"), () => app.order(1), "fwd", true], ["down", t("تحت", "Down"), () => app.order(-1), "back", true], ["top", t("فوق الكل", "To the very top"), () => app.order(9), "top-m", true], ["layers", t("كل الطبقات", "All layers"), () => app.open("layers"), "to-layers"], one2 && ["under", t("شنو تحتها", "Beneath"), under, "under"]]), { act: "ord" }), m = btn("more", t("المزيد", "More"), () => els.pop ? els.pop() : pop(t("المزيد", "More"), [[lock2 ? "unlock" : "lock", lock2 ? t("فتح", "Unlock") : t("قفل", "Lock"), () => app.each((i) => i.lock = !lock2), "lock"], ["target", t("للوسط", "Centre"), () => {
+        app.align("c");
+        app.align("m");
+      }, "mid-m"], n > 1 && ["group", grp ? t("فك المجموعة", "Ungroup") : t("تجميع", "Group"), app.group, "group"], ["select", app.stage.multi ? t("وقف التعدد", "Stop multi") : t("تحديد أكثر", "Several"), () => app.setMulti(!app.stage.multi), "multi-m"]]), { act: "more-i" });
+      o.dataset.pop = m.dataset.pop = "1";
+      return els.ctx.replaceChildren(...[btn("check", t("تم", "Done"), () => {
+        if (app.ui.open) app.shut();
+        app.setMulti && app.stage.multi && app.setMulti(false);
+        app.stage.select([]);
+      }, { act: "done", class: "done" }), pic || btn("plus", t("إضافة", "Add"), () => app.open("stickers"), { act: "add-m" }), edit, o, btn("copy", t("نسخة", "Copy"), app.dup, { act: "dup" }), btn("trash", t("حذف", "Delete"), app.del, { class: "bad", act: "del" }), m]);
+    }
+    els.ctx.replaceChildren(...[edit, pic, btn("copy", t("نسخة", "Copy"), app.dup, { act: "dup" }), btn("up", t("فوق", "Up"), () => app.order(1), { act: "fwd" }), btn("down", t("تحت", "Down"), () => app.order(-1), { act: "back" }), one2 && btn("under", t("اللي جوّه", "Beneath"), under, { act: "under" }), n > 1 && btn("group", grp ? t("فك", "Ungroup") : t("تجميع", "Group"), app.group, { act: "group" }), btn(lock2 ? "lock" : "unlock", lock2 ? t("فتح", "Unlock") : t("قفل", "Lock"), () => app.each((i) => i.lock = !lock2), { act: "lock" }), btn("trash", t("حذف", "Delete"), app.del, { class: "bad", act: "del" })].filter(Boolean));
   }
   function editor() {
     document.documentElement.classList.remove("home");
@@ -10630,13 +10899,13 @@ ${x}
       app.saveSoon();
     } });
     name.value = app.doc.name;
-    els = { stat: h("span", { class: "stat", role: "status" }), undo: btn("undo", t("تراجع", "Undo"), app.undo, { show: false, act: "undo" }), redo: btn("redo", t("إعادة", "Redo"), app.redo, { show: false, act: "redo" }), tabs: h("nav", { class: "tabs", "aria-label": t("أدوات اللوحة", "Board tools") }), panel: h("section", { class: "panel" }), ctx: h("div", { class: "ctx", role: "toolbar", "aria-label": t("أدوات العنصر", "Item tools"), hidden: true }), over: h("div", { class: "over", role: "status", hidden: true }), zoom: h("output", { class: "zv" }) };
+    els = { stat: h("span", { class: "stat", role: "status" }), undo: btn("undo", t("تراجع", "Undo"), app.undo, { show: false, act: "undo" }), redo: btn("redo", t("إعادة", "Redo"), app.redo, { show: false, act: "redo" }), tabs: h("nav", { class: "tabs", "aria-label": t("أدوات اللوحة", "Board tools") }), panel: h("section", { class: "panel" }), ctx: h("div", { class: "ctx", role: "toolbar", "aria-label": t("أدوات العنصر", "Item tools"), hidden: true }), over: h("div", { class: "over", role: "status", hidden: true }), hud: h("div", { class: "hud", role: "group", "aria-label": t("عرض اللوحة", "Board view") }), zoom: h("output", { class: "zv" }) };
     els.bar = h("header", { class: "bar" }, btn("home", t("الرئيسية", "Home"), () => home(), { show: false, act: "home" }), h("div", { class: "ttl" }, name, els.stat), h("div", { class: "hist" }, els.undo, els.redo), btn("more", t("خيارات", "Options"), menu, { show: false, act: "menu" }), btn("export", t("تصدير", "Export"), () => exportView(app), { act: "export", class: "exp" }), btn("print", t("اطبع ستكراتي", "Print stickers"), () => {
       if (!app.doc.items.length) return toast(t("أضيفي ستكرات للوحة أول.", "Add stickers to the board first."));
       app.fonts().then(() => printView(app));
     }, { class: "cta", act: "print" }));
     const zoom = h("div", { class: "zoom" }, btn("plus", t("تكبير العرض", "Zoom in"), () => app.stage.zoomAt(host2.clientWidth / 2, host2.clientHeight / 2, 1.3), { show: false }), btn("fit", t("اللوحة كاملة", "Whole board"), () => app.stage.fitView(), { show: false, act: "fit" }), btn("minus", t("تصغير العرض", "Zoom out"), () => app.stage.zoomAt(host2.clientWidth / 2, host2.clientHeight / 2, 1 / 1.3), { show: false }), els.multi = btn("select", t("تحديد متعدد", "Select several"), () => app.setMulti(!app.stage.multi), { show: false, pressed: false, act: "multi" }));
-    root.replaceChildren(els.ed = h("div", { class: "ed" }, els.bar, els.tabs, els.panel, h("div", { class: "mid" }, host2, els.over, els.ctx, zoom)));
+    root.replaceChildren(els.ed = h("div", { class: "ed" }, els.bar, els.tabs, els.panel, els.mid = h("div", { class: "mid" }, host2, els.over, els.hud, els.note = h("div", { class: "note", role: "status", hidden: true }), zoom), els.ctx));
     app.stage = new Stage(host2, { select: () => {
       chrome();
       if (app.ui.tab === "props" || app.ui.tab === "layers") {
@@ -10645,9 +10914,15 @@ ${x}
           app.ui.open = innerWidth >= 900;
         }
         app.panel();
-      }
-    }, commit: app.commit, edit: () => app.open("props", ["text", "card"].includes(app.stage.selected()[0]?.type) ? "text" : ""), under: app.under, view: (z) => {
+        chrome();
+      } else if (phone2() && app.ui.open && !app.ui.many && app.stage.sel.size && app.stage.tap && app.stage.g) app.shut();
+    }, commit: app.commit, edit: () => app.open("props", ["text", "card"].includes(app.stage.selected()[0]?.type) ? "text" : ""), under: app.under, phone: phone2, placed: () => hud(), view: (z) => {
       els.zoom.textContent = Math.round(z * 100) + "%";
+      const a = app.stage?.auto;
+      if (els.auto !== a) {
+        els.auto = a;
+        hud();
+      }
     } });
     host2.addEventListener("dragover", (e) => e.preventDefault());
     host2.addEventListener("drop", async (e) => {
@@ -10668,7 +10943,14 @@ ${x}
     const row = (ic, label, f3, act) => h("button", { type: "button", class: "mrow", "data-act": act, onclick: () => {
       d.close();
       f3();
-    } }, icon(ic), label), d = dialog(t("خيارات", "Options"), [h("label", { class: "swl" }, h("input", { type: "checkbox", checked: app.stage.snap, onchange: (e) => app.stage.snap = e.target.checked }), h("span", {}, t("خطوط مساعدة للمحاذاة", "Alignment guides"))), row("target", t("أهدافي وخطواتي", "My goals and steps"), () => app.open("goals"), "m-goals"), row("folder", t("تنزيل نسخة من المشروع", "Download project copy"), () => app.exportProject(), "proj-export"), row("image", t("English", "Switch to العربية"), () => setLang(L.lang === "ar" ? "en" : "ar"), "lang")]);
+    } }, icon(ic), label), nm = h("input", { type: "text", maxlength: "80", dir: "auto", "data-act": "name-m", "aria-label": t("اسم المشروع", "Project name"), onchange: () => {
+      app.doc.name = nm.value.trim() || t("لوحة", "Board");
+      const q = document.querySelector(".pname");
+      if (q) q.value = app.doc.name;
+      app.saveSoon();
+    } });
+    nm.value = app.doc.name;
+    const d = dialog(t("خيارات", "Options"), [phone2() ? h("label", { class: "fld" }, h("span", { class: "fl" }, t("اسم اللوحة", "Board name")), nm) : "", phone2() ? h("div", { class: "two" }, btn("plus", t("تكبير العرض", "Zoom in"), () => app.stage.zoomAt(app.stage.host.clientWidth / 2, app.stage.host.clientHeight / 2, 1.4), { class: "big", act: "zin" }), btn("minus", t("تصغير العرض", "Zoom out"), () => app.stage.zoomAt(app.stage.host.clientWidth / 2, app.stage.host.clientHeight / 2, 1 / 1.4), { class: "big", act: "zout" })) : "", h("label", { class: "swl" }, h("input", { type: "checkbox", checked: app.stage.snap, onchange: (e) => app.stage.snap = e.target.checked }), h("span", {}, t("خطوط مساعدة للمحاذاة", "Alignment guides"))), row("target", t("أهدافي وخطواتي", "My goals and steps"), () => app.open("goals"), "m-goals"), row("folder", t("تنزيل نسخة من المشروع", "Download project copy"), () => app.exportProject(), "proj-export"), row("image", t("English", "Switch to العربية"), () => setLang(L.lang === "ar" ? "en" : "ar"), "lang")]);
   }
   function setLang(l) {
     app.ui.words = l === "en" ? "en" : "all";
@@ -10824,7 +11106,7 @@ ${x}
       setVoice(g2);
       if (!S11.picked) S11.areas = null;
       home();
-    } }, n)))) : "", h("p", {}, t("بدون حساب. لوحاتك وصورك تبقى على هذا الجهاز، وتنحذف إذا مسحتي بيانات المتصفح. نزّلي نسخة من المشروع للاحتياط.", "No account. Your boards and photos stay on this device and are lost if you clear browser data. Download a project copy as a backup.")), h("p", {}, t(`رسوم وبطاقات من إنتاج SPACE EYE. الصور مولّدة بالذكاء الاصطناعي، والأشخاص بيها خياليين. نسخة 0.4.4، بناء ${BUILD}.`, `Drawings and cards by SPACE EYE. Pictures are AI-generated and the people in them are fictional. Version 0.4.4, build ${BUILD}.`)), h("div", { class: "own", "data-act": "own" }, spaceEye(), h("b", {}, t("⁦© 2026 SPACE EYE⁩. جميع الحقوق محفوظة.", "© 2026 SPACE EYE. All rights reserved.")), h("span", {}, t("إنتاج: المهندس أنس محمود", "By Anas Mahmood"))), h("div", { class: "row lg2" }, h("button", { type: "button", class: "lnk", "data-act": "credits", onclick: credits }, t("مصادر الصور والحقوق", "Picture sources and rights")), h("button", { type: "button", class: "lnk", "data-act": "privacy", onclick: privacy }, t("الخصوصية", "Privacy")))))));
+    } }, n)))) : "", h("p", {}, t("بدون حساب. لوحاتك وصورك تبقى على هذا الجهاز، وتنحذف إذا مسحتي بيانات المتصفح. نزّلي نسخة من المشروع للاحتياط.", "No account. Your boards and photos stay on this device and are lost if you clear browser data. Download a project copy as a backup.")), h("p", {}, t(`رسوم وبطاقات من إنتاج SPACE EYE. الصور مولّدة بالذكاء الاصطناعي، والأشخاص بيها خياليين. نسخة 0.4.5، بناء ${BUILD}.`, `Drawings and cards by SPACE EYE. Pictures are AI-generated and the people in them are fictional. Version 0.4.5, build ${BUILD}.`)), h("div", { class: "own", "data-act": "own" }, spaceEye(), h("b", {}, t("⁦© 2026 SPACE EYE⁩. جميع الحقوق محفوظة.", "© 2026 SPACE EYE. All rights reserved.")), h("span", {}, t("إنتاج: المهندس أنس محمود", "By Anas Mahmood"))), h("div", { class: "row lg2" }, h("button", { type: "button", class: "lnk", "data-act": "credits", onclick: credits }, t("مصادر الصور والحقوق", "Picture sources and rights")), h("button", { type: "button", class: "lnk", "data-act": "privacy", onclick: privacy }, t("الخصوصية", "Privacy")))))));
     const projs = async () => {
       const L22 = (await all("projects")).sort((a, b2) => b2.updated - a.updated);
       plist.replaceChildren(...L22.length ? L22.map((p2) => h("div", { class: "proj" }, h("button", { type: "button", class: "pj", "data-project": p2.id, onclick: async () => {
