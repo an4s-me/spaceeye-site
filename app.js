@@ -9493,7 +9493,7 @@ ${x}
   // src/ui/app.js
   if (self.VBS_RASTER) setRasterURL((id) => self.VBS_RASTER[id] || `raster/${id}.webp`);
   else setThumbURL((id) => `raster/t/${id}.webp`);
-  var BUILD = false ? "dev" : "4d23659";
+  var BUILD = false ? "dev" : "06d294c";
   var styleThumb = (id) => {
     const k2 = V.g === "m" ? id + "-m" : id;
     return self.VBS_THUMBS ? self.VBS_THUMBS[k2] || self.VBS_THUMBS[id] : `styles/${k2}.webp`;
