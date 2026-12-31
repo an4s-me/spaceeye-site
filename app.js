@@ -5,18 +5,183 @@
       __defProp(target, name, { get: all2[name], enumerable: true });
   };
 
+  // src/library/lines.js
+  var THEMES = [["self", "حب النفس", "Self-love"], ["study", "دراسة ونجاح", "Study and success"], ["grad", "تخرّج", "Graduation"], ["confidence", "ثقة", "Confidence"], ["friends", "صداقة", "Friendship"], ["project", "مشاريع", "Projects"], ["travel", "سفر", "Travel"], ["wedding", "زواج", "Marriage"], ["free", "استقلال", "Independence"], ["rest", "راحة", "Rest"], ["joy", "فرح", "Joy"], ["newyear", "سنة جديدة", "New year"], ["thanks", "امتنان", "Gratitude"], ["simple", "أحلام مو مادية", "Dreams money can’t buy"], ["family", "أهل وبيت", "Family and home"]];
+  var T = `
+self|calm beauty|أنا على مهلي وحلوة~أنا على مهلي وحلو / ما أستعجل على روحي / صلح بيني وبيني / أستاهل الهدوء هذا / أحچي وياي بحنية / مزاجي مسؤوليتي / كلمة لا تحميني / يكفيني إني حاولت / أنا بيتي الأول / لينةٌ من غير انكسار~ليّنٌ من غير انكسار / أعتني بي كما أعتني بمن أحب / لا أعتذرُ عن هدوئي / kind to me first / soft heart, firm no / I water my own garden / room to be myself
+study|study|صفحة وحدة وأقوم / الملزمة تخلص، والحلم يبدي / أفهم أول، أحفظ بعدين / اليوم أحسن من أمس بسؤال / سهرة وحدة تفرق / معدلي يحچي عني / أول وحدة على الموعد~أول واحد على الموعد / التعب ينسي، النتيجة تبقى / ورقة وقلم وعناد / فصلٌ بعد فصل، وأصل / أذاكرُ لأفهم لا لأنجو / كلُّ سؤالٍ بابٌ صغير / one more page / notes now, glory later / slow study, strong mind / brain in bloom
+grad|graduation university|طاقية بالهوا ودمعة أمي / الاسم هسه وياه لقب / أربع سنين بصورة وحدة / شهادتي على حايطنا / ناديتوني وصعدت / آخر محاضرة، أول بداية / خلصت، وفرحة أهلي ما تخلص / نهايةٌ تشبهُ البدايات / وصلتُ ومعي كلُّ من آمن بي / capped, gowned, grown / class of finally / tassel on the other side
+confidence|work beauty|أدخل المكان وآني مرتاحة~أدخل المكان وآني مرتاح / صوتي يوصل بلا صياح / ما أقارن، أكمل / أعرف شنو أريد / كبرت على الخوف / رأيي إله وزن / أغلط وأضحك وأعدل / مكاني محجوز بتعبي / خطوتي واثقة وإن كانت صغيرة / أكفي لأبدأ / لستُ نسخةً من أحد / quietly certain / my voice, full volume / I belong in the room / bold in small ways
+friends|friends|چاي وسوالف وماكو وقت / ويانا الضحكة أعلى / كروب ما يسكت / صورة وحدة تكفي سنة / اللي يوقف وياي ما أنساه / لمة بلا سبب / نفس النكتة من عشر سنين / طلعة وحدة وننسى الهم / رفقةٌ تُقصّرُ الطريق / أصدقائي بيتي الثاني / same table, same laugh / my people, my peace / group chat legends / late talks, long drives
+project|business|فكرة صغيرة وشغل چبير / أول زبون ما ينسى / من غرفتي للدنيا / شغلي يشبهني / أبيع اللي أحبه / الحساب مضبوط والنية صافية / افتتاح قريب إن شاء الله / أخسر يوم وأتعلم سنة / اسمي على الباب / أبني على مهلٍ ما يبقى / فكرتي تستحقُّ المحاولة / small shop, big heart / made with my own hands / idea to invoice / my name on the door
+travel|travel|جنطتي أخف من أحلامي / الشباك إلي رجاءً / مدينة جديدة وقهوة غريبة / أضيع بشارع ما أعرفه / ختم جديد بالجواز / بحر قبل ما يخلص الصيف / خريطة وشوية جرأة / أرجع وياي حچايات / أسافرُ لأعرفَ من أين جئت / كلُّ مدينةٍ تتركُ فيَّ شارعاً / window seat, open heart / lost on purpose / passport full of stories / somewhere with a sea
+wedding|wedding|إي، بكل قلبي / بيت بيه ضحكتنا / اثنين وچاي العصر / نكبر سوه / وعد ما يرجع / حنة وهلاهل وأمي / يوم أبيض وقلب أبيض / نصيبي وراحة بالي / مودّةٌ ورحمةٌ وبيتٌ دافئ / معاً، ثم إلى الأبد / two cups, one home / the quiet kind of forever / yes, a thousand mornings / our own little kitchen
+free|apartment home money|مفتاحي بجيبي / راتبي وقراري / باب إلي أسده براحتي / أدفع حسابي وأبتسم / غرفة وحدة وكلها آني / أقرر، وأتحمل قراري / أوصل وحدي وأفرح ويه أهلي / أعتمدُ عليَّ وأطمئن / مساحتي الأولى، ولو كانت صغيرة / my keys, my quiet / I pay my own way / rent paid, plants alive / a door I can close
+rest|calm sleep|اليوم بلا خطة / نومة بلا منبه / التلفون بالغرفة الثانية / أوگف شوية وأتنفس / الراحة مو كسل / جمعة هادئة وريوگ طويل / أخلي الباچر لباچر / كوب چاي وبس / للصمتِ موعدٌ عندي / أستريحُ فأعود أجمل / nothing on the list / slow is a plan / tea, blanket, silence / logged off, lit up
+joy|friends party calm|ضحكة من الگلب / اليوم الأغاني عالية / أفرح بالشي الصغير / عيد حتى لو مو عيد / أرگص بالمطبخ / بالون بلا مناسبة / شمس بنص الشتا / حلو اليوم، حلو هواي / للفرحِ مقعدٌ دائمٌ على مائدتي / أجمعُ اللحظاتِ الخفيفة / happy for no reason / confetti in my pocket / loud laugh, light heart / sunshine on a weekday
+newyear|newyear calendar|سنة على گد أحلامي / 2027 تبدي مني / صفحة بيضا وقلم جديد / هالسنة أكمل اللي بديته / اثنعش شهر واثنعش فرصة / باچر أحلى إن شاء الله / كلمة السنة: هدوء / كلمة السنة: جرأة / عامٌ أقلُّ ضجيجاً وأكثرُ معنى / أبدأُ من حيثُ توقفت / 2027, gently / new year, same brave me / twelve doors, one key / my year of follow-through
+thanks|calm faith|الحمد لله على الهسه / عندي هواي وما حسبته / شكراً لليوم العادي / أمي بخير، يعني الدنيا بخير / دعوة أمي وياي / على گد النية انطيت / رزقٌ لا أراه يصلني كلَّ يوم / أشكرُ الطريقَ الذي أتعبني وعلّمني / counting ordinary days / thankful, on repeat / enough, and grateful / small mercies, big heart
+simple|calm family volunteer|أريد وقت أطول ويه جدتي / أزرع شجرة وأشوفها تكبر / أتعلم أطبخ مثل أمي / أسامح وأخف / ساعة بلا شاشة كل يوم / كتاب كل شهر / أساعد واحد وما أگول / أحفظ أسماء جيراني / أسمعُ أكثرَ مما أتكلم / أن أكونَ خفيفاً على القلوب~أن أكونَ خفيفاً على القلوب / learn my grandmother's recipes / more sunsets, fewer screens / a letter instead of a text / plant something and wait
+family|family home|ريحة چاي أبوية / سفرة تلمنا كلنا / بيت جدو يوم الجمعة / ضحكة أخوتي بالبيت / أمي أول المشجعين / باب ما يسد بوجهي / صورة عائلية كل سنة / البيتُ أصواتُ من نحب / عائلتي بوصلتي / home is a loud kitchen / Friday lunch forever / raised on love and tea
+`;
+  var K = [["strip", "El Messiri", "Bebas Neue", "#ffffff", "#3f6f78"], ["torn", "Aref Ruqaa", "Playfair Display", "#8a2f43", "#fbf3ec"], ["sticky", "Playpen Sans Arabic", "Caveat", "#33405e", "#dfe9ee"], ["label", "Katibeh", "Dancing Script", "#6e4c1e", "#f6ead0"], ["marker", "Lalezar", "Bebas Neue", "#2b1b2e", "#a5dcc4"], ["plain", "Mirza", "Cormorant Garamond", "#6d4a3a", ""], ["kraft", "Marhey", "Caveat", "#5b2d14", "#d9b28c"], ["dymo", "Lalezar", "Bebas Neue", "#fffdf8", "#2b1b2e"], ["bubble", "Lemonada", "Pacifico", "#ffffff", "#c2577a"], ["ticket", "El Messiri", "Bebas Neue", "#2b1b2e", "#f3cdd3"], ["plain", "Rakkas", "Abril Fatface", "#c4634a", ""], ["strip", "Readex Pro", "Bebas Neue", "#2b1b2e", "#efc9c4"]];
+  var ar = (s) => /[\u0600-\u06ff]/.test(s);
+  var LINES = T.trim().split("\n").flatMap((l, g2) => {
+    const [th, areas, x] = l.split("|");
+    return x.split(" / ").map((s, n) => {
+      const [f3, m] = s.trim().split("~"), k2 = K[(n * 5 + g2 * 7) % K.length];
+      return { id: `ph-l-${th}-${n + 1}`, theme: th, text: f3, him: m || "", treat: k2[0], font: ar(f3) ? k2[1] : k2[2], ink: k2[3], paper: k2[4], areas: areas.split(" ") };
+    });
+  });
+
+  // src/library/majors.js
+  var MAJOR_GROUPS = [["eng", "هندسة", "Engineering"], ["med", "طب وصيدلة وتمريض", "Medicine, pharmacy, nursing"], ["health", "تقنيات صحية وطبية", "Health technologies"], ["sci", "علوم وحاسوب", "Science and computing"], ["biz", "إدارة واقتصاد", "Business and economics"], ["law", "قانون وسياسة وشريعة", "Law, politics, Islamic studies"], ["lang", "لغات وترجمة", "Languages"], ["hum", "علوم إنسانية وإعلام", "Humanities and media"], ["art", "فنون وتصميم", "Arts and design"], ["edu", "تربية ورياضة", "Education and sport"], ["land", "زراعة وسياحة", "Agriculture and tourism"], ["board", "حلمي بالتخصص (بعد الطب)", "My specialty (after medical school)"]];
+  var T2 = `
+civil|eng|الهندسة المدنية|Civil Engineering|مهندسة مدني|مهندس مدني|هندسه مدني, هندسه مدنيه, مدني, بناء وانشاءات, civil engineer|i-eng-civil crane trowel bridge blueprint g-hardhat dam level|أبني اللي أحلم بيه|كلّ جسرٍ بدأ بخطٍّ على ورقة|I build what lasts
+electrical|eng|الهندسة الكهربائية|Electrical Engineering|مهندسة كهرباء|مهندس كهرباء|هندسه كهرباء, كهرباء, electrical engineer|i-eng-elec pylon multimeter solar board scope windfarm|الشغلة بيها نور|أحمل الضوءَ إلى مكانٍ جديد|powered by curiosity
+mechanical|eng|الهندسة الميكانيكية|Mechanical Engineering|مهندسة ميكانيك|مهندس ميكانيك|هندسه ميكانيك, ميكانيك, mechanical engineer|i-eng-mech engine wrench turbine g-gears gauge ac robotarm|أفك وأركّب وأفهم|لكلّ حركةٍ سرٌّ أعرفه|built, not bought
+chemeng|eng|الهندسة الكيمياوية|Chemical Engineering|مهندسة كيمياوي|مهندس كيمياوي|هندسه كيمياويه, هندسه كيميائيه, كيمياوي, chemical engineer|i-eng-chem reactor flasks valve gauge molecule sampler|تفاعل يغيّر حياتي|من المختبر إلى المصنع|good chemistry, great plans
+compeng|eng|هندسة الحاسوب|Computer Engineering|مهندسة حاسبات|مهندس حاسبات|هندسه حاسبات, هندسه حاسوب, هندسه الحاسبات, حاسبات, computer engineer|i-eng-comp board keyboard server router code solder|كودي ودائرتي وآني|أكتبُ للآلةِ لغتَها|hardware, software, me
+enveng|eng|الهندسة البيئية|Environmental Engineering|مهندسة بيئة|مهندس بيئة|هندسه بيئه, هندسه بيئيه, environmental engineer|recycle sampler windfarm solar dam valve|هوانا ومايّنا أمانة|أرضٌ أنظفُ لمن يأتي بعدنا|cleaner by design
+architecture|eng|الهندسة المعمارية|Architectural Engineering|مهندسة معمارية|مهندس معماري|هندسه معماريه, معماري, عماره, architect|i-eng-arch housemodel blueprint compass sofaplan swatches crane|أرسم مكان الناس تحبه|الفكرةُ أوّلُ الطوابق|drawing my skyline
+energyeng|eng|هندسة الطاقة والطاقات المتجددة|Energy and Renewable Energies Engineering|مهندسة طاقة|مهندس طاقة|هندسه طاقه, طاقه متجدده, طاقات متجدده, renewable energy engineer|solar windfarm turbine pylon dam recycle|شمسنا مشروعي|طاقةٌ لا تنضب، وطموحٌ مثلها|made of sunlight
+communications|eng|هندسة الإلكترونيات والاتصالات|Electronics and Communications Engineering|مهندسة اتصالات|مهندس اتصالات|هندسه اتصالات, هندسه الاتصالات, هندسه الكترونيك, الكترونيك واتصالات, communications engineer, telecom engineer|i-eng-comm dish router fiber scope board solder|إشارتي توصل لبعيد|أصلُ البعيدَ بالبعيد|signal: strong
+petroleum|eng|هندسة النفط والغاز|Oil and Gas Engineering|مهندسة نفط|مهندس نفط|هندسه نفط, هندسه نفط وغاز, نفط, petroleum engineer|i-eng-petrol rig barrel valve reactor gauge geology|من الحقل يبدي طريقي|في باطنِ الأرضِ حكاية|deep work, literally
+watereng|eng|هندسة الموارد المائية|Water Resources Engineering|مهندسة موارد مائية|مهندس موارد مائية|هندسه موارد مائيه, هندسه ري, ري وبزل, سدود, water engineer|dam valve sampler level bridge gauge|دجلة والفرات شغلي|حيثُ الماءُ تبدأُ الحياة|flow with purpose
+survey|eng|هندسة المساحة|Surveying Engineering|مهندسة مساحة|مهندس مساحة|هندسه مساحه, مساحه, جيوماتكس, surveyor, geomatics|i-eng-survey level gnss oldmap blueprint signs|أعرف وين واكفة بالضبط~أعرف وين واكف بالضبط|لكلّ أرضٍ قياس، ولكلّ حلمٍ إحداثيّة|every point matters
+materialseng|eng|هندسة المواد|Materials Engineering|مهندسة مواد|مهندس مواد|هندسه مواد, هندسه المواد, سيراميك, بوليمرات, materials engineer|micros weld g-gears molecule cnc flasks|أعرف سر المادة|أصلبُ مما أبدو|stronger than I look
+robotics|eng|هندسة الميكاترونكس|Mechatronics Engineering|مهندسة ميكاترونكس|مهندس ميكاترونكس|ميكاترونكس, ميكاترونيك, روبوتات, روبوتكس, mechatronics engineer, robotics|i-eng-robot robotarm plc robohand board g-gears chatbot|روبوتي الأول بالطريق|حين تلتقي الحركةُ بالفكرة|I make things move
+biomedical|eng|هندسة الطب الحياتي|Biomedical Engineering|مهندسة طب حياتي|مهندس طب حياتي|هندسه طب حياتي, هندسه طبيه, طب حياتي, biomedical engineer|i-eng-bio heartdev meddevice prosthesis robohand mri scope|هندستي تنقذ ناس|بين الطبِّ والهندسةِ مكاني|engineering for heartbeats
+aieng|eng|هندسة الذكاء الاصطناعي|Artificial Intelligence Engineering|مهندسة ذكاء اصطناعي|مهندس ذكاء اصطناعي|ذكاء اصطناعي, هندسه ذكاء اصطناعي, ai engineer, artificial intelligence, machine learning|neural chatbot code brain server robotarm|أعلّم الآلة وأتعلم وياها|أسألُ أسئلةً لم تُسأل بعد|training my own model: me
+aerospace|eng|هندسة الطيران|Aeronautical Engineering|مهندسة طيران|مهندس طيران|هندسه طيران, طيران, aeronautical engineer, aviation|i-eng-aero jet windtunnel turbine drone planet|فوك الغيم مشروعي|خُلقتُ وعيني على السماء|cleared for take-off
+laser|eng|هندسة الليزر والإلكترونيات البصرية|Laser and Optoelectronics Engineering|مهندسة ليزر|مهندس ليزر|هندسه ليزر, ليزر, ليزر والكترونيات بصريه, الكترونيات بصريه, laser engineer, optoelectronics, photonics|i-eng-laser laserbench fiber scope board atom|مركّزة مثل الليزر~مركّز مثل الليزر|ضوءٌ واحدٌ يكفي ليصل|light, but focused
+prosthetics|eng|هندسة الأطراف والمساند الصناعية|Prosthetics and Orthotics Engineering|مهندسة أطراف صناعية|مهندس أطراف صناعية|اطراف صناعيه, مساند, اطراف ومساند, prosthetics engineer|prosthesis robohand bone physio spine cnc|خطوة جديدة لإنسان|أصنعُ ما يعيدُ الخطوة|steps I help make
+drones|eng|هندسة الطائرات المسيّرة|Unmanned Aircraft Engineering|مهندسة طائرات مسيّرة|مهندس طائرات مسيّرة|طائرات مسيره, درون, مسيرات, drone engineer, uav|drone remote windtunnel jet board gnss|من فوك كلشي يبين|أرى الصورةَ من الأعلى|bird's-eye dreamer
+cyber|eng|هندسة الأمن السيبراني|Cybersecurity Engineering|مهندسة أمن سيبراني|مهندس أمن سيبراني|امن سيبراني, سايبر, امن معلومات, cyber security, cybersecurity engineer|shield hacker server router code keyboard|سرّك بأمان عندي|أحرسُ ما لا يُرى|trust, but verify
+software|eng|هندسة البرمجيات|Software Engineering|مهندسة برمجيات|مهندس برمجيات|هندسه برمجيات, برمجيات, سوفتوير, software engineer|code keyboard server neural chatbot i-eng-comp|تطبيقي الأول باسمي|سطرٌ بعد سطرٍ يكبرُ الحلم|ship it, then sleep
+roads|eng|هندسة الطرق والنقل|Highway and Transportation Engineering|مهندسة طرق|مهندس طرق|هندسه طرق, طرق ونقل, طرق وجسور, highway engineer|roadroll signs bridge level blueprint i-eng-survey|طريقي أبلطه بإيدي|كلُّ وصولٍ يحتاجُ طريقاً|paving my own way
+cooling|eng|هندسة التكييف والتجميد|Air Conditioning and Refrigeration Engineering|مهندسة تكييف|مهندس تكييف|تبريد وتكييف, تبريد, تكييف وتبريد, hvac, refrigeration|ac gauge wrench valve multimeter turbine|أبرّد صيف بغداد|نسمةٌ في عزِّ الصيف|cool under pressure
+automotive|eng|هندسة السيارات|Automotive Engineering|مهندسة سيارات|مهندس سيارات|هندسه سيارات, ميكانيك سيارات, automotive engineer|engine dash wrench g-gears signs cnc|أعرف صوت المحرك|خلفَ كلِّ مقودٍ مهندس|under the hood, on the rise
+production|eng|هندسة الإنتاج والمعادن|Production Engineering and Metallurgy|مهندسة إنتاج|مهندس إنتاج|هندسه انتاج, انتاج ومعادن, معادن, production engineer, metallurgy|cnc weld g-gears micros robotarm wrench|من الفكرة للمنتج|يدي تعرفُ الحديد|made by me, on purpose
+electromech|eng|الهندسة الكهروميكانيكية|Electromechanical Engineering|مهندسة كهروميكانيك|مهندس كهروميكانيك|كهروميكانيك, هندسه كهروميكانيكيه, electromechanical engineer|engine multimeter plc g-gears pylon wrench|كهرباء وحركة وعقل|طاقتانِ في مهنةٍ واحدة|two worlds, one degree
+control|eng|هندسة السيطرة والنظم|Control and Systems Engineering|مهندسة سيطرة ونظم|مهندس سيطرة ونظم|سيطره ونظم, هندسه سيطره, نظم, control engineer, systems engineer|plc scope robotarm board code gauge|كلشي تحت السيطرة|النظامُ يصنعُ الفرق|calm, in control
+medicine|med|الطب العام|Medicine|الدكتورة|الدكتور|طب, طب عام, كليه الطب, طب بشري, دكتوره, دكتور, medical school, mbbs, doctor|g-stetho whitecoat stetho g-heart heartan ecg xray i-med-heart|أمي تناديني دكتورة من هسه~أمي تناديني دكتور من هسه|يدٌ تداوي وقلبٌ يفهم|white coat loading
+dentistry|med|طب الأسنان|Dentistry|طبيبة أسنان|طبيب أسنان|طب اسنان, اسنان, dentist, dental|i-med-tooth tooth denture whitecoat mask xray|ابتساماتكم شغلي|أصنعُ من الابتسامةِ مهنة|smile, it's my job
+pharmacy|med|الصيدلة|Pharmacy|صيدلانية|صيدلاني|صيدله, صيدليه, كليه الصيدله, pharmacist|i-med-pharma mortar pills flasks whitecoat molecule|الجرعة الصح بالوقت الصح|في كلِّ دواءٍ علمٌ ورحمة|the right dose of ambition
+nursing|med|التمريض|Nursing|ممرضة|ممرض|تمريض, سستر, كليه التمريض, nurse|i-med-syringe nursecap syringe scrubs firstaid stetho|أول وجه يطمّن المريض|الرحمةُ أوّلُ الدواء|care is my superpower
+midwifery|med|القبالة والتوليد|Midwifery|قابلة|اختصاص قبالة|قباله, قابله, توليد, midwife|pregnancy baby ultrasound nursecap bear scrubs|أول من يستقبل الحياة|أشهدُ كلَّ يومٍ بداية|first hands, first hello
+veterinary|med|الطب البيطري|Veterinary Medicine|طبيبة بيطرية|طبيب بيطري|بيطره, بيطري, طب بيطري, vet|i-med-vet vetpaw horse syringe stetho xray|أفهم عليهم بلا كلام|لمن لا يستطيعُ أن يشكو|paws before people
+labtech|health|التحليلات المرضية|Medical Laboratory Techniques|محللة مختبر|محلل مختبر|تحليلات, تحليلات مرضيه, مختبرات طبيه, مختبر طبي, medical laboratory, lab technician|i-med-lab g-micro slides micro cells petri i-med-micro|الجواب بالأنبوب|أرى ما لا يراه أحد|answers under a lens
+anaesthesia|health|تقنيات التخدير|Anaesthesia Techniques|أخصائية تخدير|أخصائي تخدير|تخدير, تقنيات تخدير, anesthesia|vent mask heartdev syringe scrubs lightor|أسهر على نومهم|هدوءٌ في غرفةٍ لا تهدأ|keeping calm, keeping watch
+radiology|health|تقنيات الأشعة|Radiology Techniques|مصورة شعاعية|مصور شعاعي|اشعه, تقنيات اشعه, رنين, radiographer, radiology|i-med-xray xray mri ultrasound bone whitecoat|أشوف اللي جوه|أنظرُ إلى العمق|I see right through it
+physiotherapy|health|العلاج الطبيعي|Physiotherapy|معالجة طبيعية|معالج طبيعي|علاج طبيعي, تاهيل, physical therapy, physiotherapist|physio spine bone prosthesis g-dumbbell heartdev|وياكم خطوة بخطوة|أعيدُ للجسدِ ثقتَه|one more step, together
+nutrition|health|التغذية العلاجية|Therapeutic Nutrition|أخصائية تغذية|أخصائي تغذية|تغذيه, تغذيه علاجيه, dietitian, nutritionist|nutrition juice wheat flasks petri heartan|لقمة بيها عافية|الغذاءُ أوّلُ الطريق|good food, good mood
+opticstech|health|تقنيات البصريات|Optics Techniques|أخصائية بصريات|أخصائي بصريات|بصريات, فحص نظر, نظارات, optometry, optician|glasses eyechart eye laserbench fiber whitecoat|الدنيا أوضح ويانا|لأنّ الوضوحَ نعمة|seeing things clearly
+publichealth|health|صحة المجتمع|Community Health|أخصائية صحة مجتمع|أخصائي صحة مجتمع|صحه مجتمع, صحه عامه, public health|vaccine people firstaid sampler nutrition slides|صحة منطقتي تبدي مني|الوقايةُ أجملُ علاج|healthy streets, happy city
+dentaltech|health|تقنيات صناعة الأسنان|Dental Technology|أخصائية صناعة أسنان|أخصائي صناعة أسنان|صناعه اسنان, dental technician|denture tooth cnc i-med-tooth micros mask|شغل دقيق بحجم سن|التفاصيلُ الصغيرةُ تصنعُ الابتسامة|tiny art, big smiles
+emergencytech|health|تقنيات طب الطوارئ|Emergency Medicine Techniques|مسعفة|مسعف|طوارئ, اسعاف, مسعف, مسعفه, paramedic, emergency|ambulance firstaid mask heartdev ecg syringe|أول من يوصل|الثانيةُ عندي حياة|first to arrive
+meddevicetech|health|تقنيات الأجهزة الطبية|Medical Instrumentation Techniques|أخصائية أجهزة طبية|أخصائي أجهزة طبية|اجهزه طبيه, هندسه اجهزه طبيه, medical devices|meddevice heartdev vent scope solder mri|الجهاز اللي يشتغل ينقذ|خلفَ كلِّ نبضةٍ جهازٌ يعمل|keeping lifesavers alive
+chemistry|sci|الكيمياء|Chemistry|كيميائية|كيميائي|كيمياء, علوم كيمياء, chemist|flasks molecule i-eng-chem atom slides mortar|مزاجي متفاعل|العالمُ كلُّه تفاعل|in my element
+physics|sci|الفيزياء|Physics|فيزيائية|فيزيائي|فيزياء, علوم فيزياء, physicist|atom newton laserbench telescope formula planet|أسأل ليش من صغري|لكلِّ شيءٍ قانونٌ جميل|curiosity in motion
+biology|sci|علوم الحياة|Biology|باحثة أحياء|باحث أحياء|احياء, بايلوجي, علوم حياه, biologist|cells micro dna petri recycle i-med-dna|بالخلية عالم كامل|أقرأُ الحياةَ تحت العدسة|life, up close
+geologysci|sci|علم الأرض|Geology|جيولوجية|جيولوجي|جيولوجيا, جيولوجي, علم ارض, علوم ارض, geologist, earth science|geology micros rig oldmap soil sampler|الحجارة تحجي وياي|في كلِّ طبقةٍ زمن|my career rocks
+compsci|sci|علوم الحاسوب|Computer Science|مبرمجة|مبرمج|علوم حاسبات, علوم حاسوب, حاسبات, برمجه, computer scientist, programmer|code keyboard neural server i-eng-comp chatbot|غلطة بالكود وأتعلم|الفكرةُ تُكتبُ ثم تعمل|hello, world. it's me
+mathematics|sci|الرياضيات|Mathematics|رياضياتية|رياضياتي|رياضيات, علوم رياضيات, mathematician, maths|formula compass stats teacher atom neural|كل مسألة إلها حل|في الأرقامِ طمأنينة|solving for x, and me
+statistics|sci|الإحصاء|Statistics|إحصائية|إحصائي|احصاء, احصائيه, statistician|stats ledger formula people neural code|الأرقام تحجي الصدگ|أقرأُ ما تقوله الأرقام|the odds look good
+astronomy|sci|الفلك والفضاء|Astronomy and Space|فلكية|فلكي|فلك, فضاء, فلك وفضاء, astronomer, space|telescope planet i-eng-aero formula atom jet|عيني على النجوم|تحت سماءٍ واسعةٍ وُلد حلمي|made of star stuff, and plans
+forensic|sci|الأدلة الجنائية|Forensic Science|خبيرة أدلة جنائية|خبير أدلة جنائية|ادله جنائيه, جنائيه, طب عدلي, forensics|finger micro slides dna scales flasks|التفصيل الصغير يفضح|الحقيقةُ تتركُ أثراً|details don't lie
+envsci|sci|علوم البيئة|Environmental Science|باحثة بيئة|باحث بيئة|علوم بيئه, بيئه, environmental scientist|recycle sampler soil petri windfarm wheat|شجرة وحدة تفرق|للأرضِ عليَّ دَين|planting shade for later
+biotechnology|sci|التقنيات الإحيائية|Biotechnology|باحثة تقنيات إحيائية|باحث تقنيات إحيائية|تقنيات احيائيه, بايوتكنولوجي, هندسه وراثيه, biotech|dna petri cells slides micro molecule|سر الحياة بأربع حروف|أكتبُ بلغةِ الجينات|it's in my DNA
+medphysics|sci|الفيزياء الطبية|Medical Physics|فيزيائية طبية|فيزيائي طبي|فيزياء طبيه, medical physicist|mri xray atom laserbench heartdev formula|فيزياء تشفي|علمُ الضوءِ في خدمةِ الإنسان|physics with a pulse
+business|biz|إدارة الأعمال|Business Administration|مديرة أعمال|مدير أعمال|اداره اعمال, اداره, اداره واقتصاد, manager, business school|meeting brief stats i-fac-business megaphone coins|اجتماع وقهوة وقرار|القرارُ مسؤولية|meeting my future
+accounting|biz|المحاسبة|Accounting|محاسبة|محاسب|محاسبه, تدقيق, accountant, audit|ledger coins stats brief i-fac-business compass|الحساب يطلع مضبوط|لكلِّ رقمٍ مكان|balanced, finally
+economics|biz|الاقتصاد|Economics|اقتصادية|اقتصادي|اقتصاد, economist|stats coins globe ledger people meeting|أفهم السوگ گبل لا يتحرك|أقرأُ العالمَ بلغةِ السوق|supply, demand, dreams
+finance|biz|العلوم المالية والمصرفية|Finance and Banking|مصرفية|مصرفي|ماليه, ماليه ومصرفيه, مصارف, بنوك, finance, banking|coins ledger stats brief meeting globe|أول مليون بالتخطيط|المالُ أداةٌ والحكمةُ صاحبتُها|compound interest, compound me
+marketing|biz|إدارة التسويق|Marketing|مسوّقة|مسوّق|تسويق, ماركتنك, اعلانات, marketer|megaphone meeting stats swatches cameraman bubbles|أخلّي الناس تحب الفكرة|الفكرةُ الجيّدةُ تستحقُّ صوتاً|sold on my own idea
+law|law|القانون|Law|محامية|محامي|قانون, محاماه, كليه القانون, حقوق, lawyer, attorney|scales gavel lawbook brief podium quill|الحق ياخذ وقته ويجي|العدلُ يبدأُ بسؤال|objection: I'm unstoppable
+politics|law|العلوم السياسية|Political Science|باحثة سياسية|باحث سياسي|علوم سياسيه, سياسه, دبلوماسيه, political scientist, diplomat|globe podium lawbook bubbles people oldmap|الكلمة الموزونة تغيّر|الحوارُ أقوى من الصوتِ العالي|diplomacy is my language
+islamic|law|الشريعة والعلوم الإسلامية|Sharia and Islamic Studies|باحثة شريعة|باحث شريعة|شريعه, علوم اسلاميه, اصول دين, islamic studies|mosque arabicbook quill lawbook calli globe|علم ينتفع بيه|علمٌ يُنتفعُ به|knowledge that serves
+arabic|lang|اللغة العربية|Arabic Language|مدرّسة عربي|مدرّس عربي|لغه عربيه, عربي, اداب عربي, نحو, arabic teacher|quill arabicbook calli teacher bubbles i-fac-lang|لغتي هويتي|بلغةِ الضادِ أحلم|fluent in poetry
+english|lang|اللغة الإنكليزية|English Language|مدرّسة إنكليزي|مدرّس إنكليزي|لغه انكليزيه, انكليزي, انجليزي, اداب انكليزي, english teacher|bubbles dictionary globe i-fac-lang teacher quill|أحلم بلغتين|لغةٌ جديدةٌ نافذةٌ جديدة|plot twist: I teach it
+languages|lang|اللغات (فرنسي، تركي، ألماني وغيرها)|Languages (French, Turkish, German and more)|مختصة لغات|مختص لغات|لغات, كليه اللغات, فرنسي, تركي, الماني, روسي, اسباني, فارسي, كردي, عبري, french, turkish, german, russian, spanish|i-fac-lang globe bubbles dictionary passport oldmap|صباح الخير بخمس لغات|في كلِّ لغةٍ حياةٌ أخرى|more words, more worlds
+translation|lang|الترجمة|Translation|مترجمة|مترجم|ترجمه, مترجمين, translator, interpreter|dictionary bubbles globe quill mic2 passport|المعنى يوصل ويانا|أعبرُ بالمعنى من ضفّةٍ إلى ضفّة|lost in translation? never
+psychology|hum|علم النفس|Psychology|باحثة نفسية|باحث نفسي|علم نفس, ارشاد نفسي, psychologist|headmind couch brain i-med-brain people bubbles|أسمع أكثر مما أحجي|أن تُفهَمَ نصفُ الشفاء|how does that make me feel? proud
+philosophy|hum|الفلسفة|Philosophy|باحثة فلسفة|باحث فلسفة|فلسفه, philosopher|headmind quill arabicbook globe couch planet|السؤال أهم من الجواب|أسألُ فأوجد|thinking about thinking
+sociology|hum|علم الاجتماع|Sociology|باحثة اجتماعية|باحث اجتماعي|اجتماع, علم اجتماع, sociologist|people globe stats bubbles headmind podium|الناس حكايتي|المجتمعُ كتابٌ مفتوح|people person, officially
+history|hum|التاريخ|History|مؤرخة|مؤرخ|تاريخ, historian|oldmap tablet ruins quill globe arabicbook|قصتنا أقدم من الورق|من يعرفُ أمسَه يبني غدَه|making history, reading it first
+geography|hum|الجغرافية|Geography|جغرافية|جغرافي|جغرافيا, جغرافيه, geographer|globe gnss oldmap level dam planet|خارطة بيها كل أحلامي|الأرضُ دفترُ ملاحظاتي|mapping it out
+media|hum|الإعلام|Media|إعلامية|إعلامي|اعلام, صحافه, اذاعه وتلفزيون, علاقات عامه, journalist, journalism|mic2 cameraman podium clapper megaphone bubbles|الخبر من عندي|للحقيقةِ صوتٌ واضح|on air, on purpose
+archaeology|hum|الآثار|Archaeology|آثارية|آثاري|اثار, تنقيب, مسماري, archaeologist|tablet ruins oldmap geology finger micro|جوه التراب حكاياتنا|سبعةُ آلافِ عامٍ تنتظرُ من يقرأها|digging my past, and future
+finearts|art|الفنون التشكيلية|Fine Arts|فنانة تشكيلية|فنان تشكيلي|فنون جميله, فنون تشكيليه, رسم, نحت, fine art, painter|easel palette swatches calli masks blueprint|أول معرض باسمي|اللونُ لغتي الأولى|gallery wall loading
+theatre|art|الفنون المسرحية|Theatre Arts|ممثلة مسرح|ممثل مسرح|مسرح, فنون مسرحيه, تمثيل, actor, actress, drama|masks clapper mic2 quill podium cameraman|الستارة تنفتح إلي|على الخشبةِ أكونُ الجميع|places, please
+cinemaarts|art|الفنون السينمائية والتلفزيونية|Cinema and Television Arts|مخرجة|مخرج|سينما, اخراج, فنون سينمائيه, تلفزيون, film school, director, filmmaker|clapper cameraman masks mic2 easel stats|أول فلم من إخراجي|أرى العالمَ مشهداً مشهداً|directed by me
+designart|art|التصميم|Design|مصممة|مصمم|تصميم, كرافك, تصميم طباعي, تصميم اقمشه, graphic designer, graphic design|swatches palette compass easel cameraman megaphone|حتى الفراغ مقصود|البساطةُ قرار|kerning my way up
+interior|art|التصميم الداخلي|Interior Design|مصممة داخلية|مصمم داخلي|ديكور, تصميم داخلي, interior designer|sofaplan housemodel swatches palette blueprint compass|أخلّي البيت يشبه أهله|لكلِّ زاويةٍ حكاية|making room for beauty
+musicarts|art|الفنون الموسيقية|Music Arts|موسيقية|موسيقي|موسيقى, فنون موسيقيه, عزف, musician|oud mic2 masks calli quill podium|العود يحجي عني|بين نغمةٍ ونغمةٍ أنا|in tune with my dreams
+calligraphy|art|الخط العربي والزخرفة|Arabic Calligraphy and Ornament|خطاطة|خطاط|خط, خط عربي, زخرفه, calligrapher|calli quill mosque arabicbook palette easel|نقطة ومنها كل الحرف|الحرفُ يُصغي قبل أن يُكتب|ink, breath, repeat
+teaching|edu|التربية ومعلم الصفوف|Education and Primary Teaching|معلمة|معلم|تربيه, معلم صفوف, تعليم, تدريس, teacher, education|teacher i-fac-teach blocks headmind people globe|صفي الأول ينتظرني|أزرعُ في الصفِّ غداً|future favourite teacher
+kindergarten|edu|رياض الأطفال|Kindergarten|معلمة روضة|معلم روضة|روضه, رياض اطفال, kindergarten teacher|blocks bear teacher palette baby bubbles|عالمي بيه مكعبات وضحك|بالضحكِ يبدأُ التعلّم|tiny humans, big plans
+sportsedu|edu|التربية البدنية وعلوم الرياضة|Physical Education and Sport Science|مدربة رياضية|مدرب رياضي|تربيه رياضيه, رياضه, تربيه بدنيه, coach, sports science|sport g-dumbbell physio g-boots teacher nutrition|الملعب محاضرتي|الجسدُ يتعلّمُ أيضاً|coach mode: on
+agriculture|land|الزراعة|Agriculture|مهندسة زراعية|مهندس زراعي|زراعه, هندسه زراعيه, بستنه, محاصيل, انتاج حيواني, agricultural engineer|tractor wheat soil petri recycle sampler|الگاع تعرفني|من البذرةِ إلى السنبلة|growing season
+tourismstudies|land|الدراسات السياحية|Tourism Studies|مرشدة سياحية|مرشد سياحي|سياحه, دراسات سياحيه, ارشاد سياحي, tour guide, tourism|passport oldmap ruins globe hotel bubbles|تعالوا أراويكم العراق|لكلِّ مدينةٍ بابٌ أعرفه|local guide, global heart
+hospitality|land|الدراسات الفندقية|Hotel Management|مديرة فندق|مدير فندق|فندقه, اداره فنادق, hotel manager, hospitality|hotel passport meeting people nutrition ledger|بيتكم الثاني عندي|الضيافةُ طبعُنا|checked in to my future
+b-surgery|board|الجراحة العامة|General Surgery|جرّاحة عامة|جرّاح عام|جراحه عامه, جراحه, جراح, surgeon|surgery lightor scrubs vent mask heartdev|يدي ثابتة|يدٌ ثابتةٌ وقلبٌ حاضر|steady hands
+b-ortho|board|جراحة العظام والكسور|Orthopaedic Surgery|جرّاحة عظام|جرّاح عظام|عظام, كسور, جراحه عظام, orthopedics|bone spine surgery prosthesis xray scrubs|أجبر الكسر وأطيّب الخاطر|كلُّ كسرٍ يُجبَر|good to the bone
+b-neurosurg|board|جراحة الجملة العصبية|Neurosurgery|جرّاحة أعصاب|جرّاح أعصاب|جراحه اعصاب, جراحه دماغ, neurosurgeon|brain surgery spine lightor mri scrubs|أدق مكان بالجسم|في المليمترِ حياة|it is brain surgery
+b-cardiothoracic|board|جراحة الصدر والقلب والأوعية|Cardiothoracic and Vascular Surgery|جرّاحة قلب|جرّاح قلب|جراحه قلب, جراحه صدريه, heart surgeon|heartan surgery lightor ecg vent g-heart|قلوبكم أمانة|أصلحُ القلوبَ حقّاً|heart in good hands
+b-ent|board|الأنف والأذن والحنجرة|Ear, Nose and Throat|طبيبة أنف وأذن|طبيب أنف وأذن|انف واذن, انف واذن وحنجره, ent|ent mask whitecoat surgery stetho lightor|أسمعكم زين|أُعيدُ للصوتِ طريقَه|all ears
+b-urology|board|الجراحة البولية|Urology|طبيبة بولية|طبيب بولية|بوليه, مسالك بوليه, urologist|surgery stomach ultrasound scrubs lightor slides|دقة وهدوء|دقّةٌ تصنعُ الراحة|precision, always
+b-maxillofacial|board|جراحة الوجه والفكين|Maxillofacial Surgery|جرّاحة وجه وفكين|جرّاح وجه وفكين|وجه وفكين, maxillofacial|denture surgery tooth xray lightor scrubs|أرجّع الابتسامة لأهلها|أُعيدُ للوجهِ ملامحَه|rebuilding smiles
+b-ophthalmology|board|طب العيون|Ophthalmology|طبيبة عيون|طبيب عيون|عيون, طب عيون, eye doctor, ophthalmologist|eye eyechart glasses laserbench whitecoat surgery|نور عيونكم|لأجلِ أن يروا|vision for vision
+b-paedsurg|board|جراحة الأطفال|Paediatric Surgery|جرّاحة أطفال|جرّاح أطفال|جراحه اطفال, pediatric surgeon|bear surgery baby lightor scrubs mask|أصغر مرضاي أشجعهم|للصغارِ يدٌ أرقّ|small patients, big courage
+b-plastic|board|الجراحة التقويمية والتجميلية|Plastic and Reconstructive Surgery|جرّاحة تجميل|جرّاح تجميل|تجميل, جراحه تجميل, تقويميه, plastic surgeon|skin surgery lightor scrubs mask whitecoat|أرجّع الثقة|الترميمُ فنٌّ أيضاً|art meets medicine
+b-obgyn|board|النسائية والتوليد|Obstetrics and Gynaecology|طبيبة نسائية|طبيب نسائية وتوليد|نسائيه, نسائيه وتوليد, ولاده, gynecologist, obgyn|pregnancy ultrasound baby scrubs surgery stetho|أول صرخة أسمعها آني|عندي تبدأُ الحكايات|delivering good news
+b-internal|board|الطب الباطني|Internal Medicine|طبيبة باطنية|طبيب باطنية|باطنيه, طب باطني, internist|stomach stetho whitecoat slides ecg g-stetho|الصورة كلها عندي|أجمعُ العلاماتِ فأفهم|the whole picture
+b-paediatrics|board|طب الأطفال|Paediatrics|طبيبة أطفال|طبيب أطفال|اطفال, طب اطفال, pediatrician|bear baby stetho vaccine whitecoat blocks|جيبي بيه ستكرات|لأجلِ ضحكةٍ صغيرة|stickers for brave kids
+b-psychiatry|board|الطب النفسي|Psychiatry|طبيبة نفسية|طبيب نفسي|طب نفسي, نفسيه, psychiatrist|headmind couch brain whitecoat pills bubbles|بابي مفتوح للكلام|للروحِ طبيبٌ أيضاً|minds matter
+b-family|board|طب الأسرة والمجتمع|Family and Community Medicine|طبيبة أسرة|طبيب أسرة|طب اسره, طبيب عائله, family doctor|vaccine people stetho bear nutrition whitecoat|دكتورة المحلة كلها~دكتور المحلة كله|أعرفُ أسماءَهم لا أمراضَهم فقط|your family's doctor
+b-icu|board|التخدير والعناية المركزة|Anaesthesia and Intensive Care|طبيبة تخدير وعناية|طبيب تخدير وعناية|عنايه مركزه, انعاش, تخدير وعنايه, icu, anesthesiologist|vent heartdev mask ecg syringe lightor|الليل كله وياهم|أحرسُ النَّفَسَ حتى يعود|watching every beat
+b-neurology|board|طب الجملة العصبية|Neurology|طبيبة أعصاب|طبيب أعصاب|اعصاب, طب اعصاب, neurologist|brain hammer mri spine whitecoat headmind|أفهم لغة الأعصاب|في الدماغِ كونٌ كامل|wired for this
+b-pathology|board|علم الأمراض|Pathology|طبيبة أنسجة|طبيب أنسجة|باثولوجي, انسجه, علم امراض, pathologist|cells micro slides petri g-micro whitecoat|التشخيص يبدي من عندي|الجوابُ في العيّنة|the doctor's doctor
+b-radiology|board|الأشعة التشخيصية|Diagnostic Radiology|طبيبة أشعة|طبيب أشعة|اشعه تشخيصيه, طبيب اشعه, radiologist|xray mri ultrasound bone whitecoat i-med-xray|أقرا الظل|أقرأُ الضوءَ والظلّ|reading between the shadows
+b-dermatology|board|الجلدية والزهرية|Dermatology|طبيبة جلدية|طبيب جلدية|جلديه, dermatologist|skin whitecoat lightor cells laserbench pills|راحة بجلدكم|العنايةُ علمٌ|comfortable in my skin
+b-cardiology|board|أمراض القلب|Cardiology|طبيبة قلب|طبيب قلب|قلب, امراض قلب, cardiologist|heartan ecg g-heart stetho heartdev whitecoat|أسمع دگات قلوبكم|لكلِّ قلبٍ إيقاع|follow the heart, clinically
+b-clinpharm|board|الصيدلة السريرية|Clinical Pharmacy|صيدلانية سريرية|صيدلاني سريري|صيدله سريريه, clinical pharmacist|mortar pills whitecoat i-med-pharma slides stetho|الدوا بمكانه الصح|بين الطبيبِ والدواءِ عينٌ أمينة|clinically curious
+b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|طبيب طوارئ|طب طوارئ, emergency physician, er doctor|ambulance ecg firstaid mask heartdev stetho|ما نام والناس محتاجة|هنا حين تشتدُّ اللحظة|calm in the chaos
+`;
+  var rows = T2.trim().split("\n").map((l) => l.split("|"));
+  var ID = (v) => /^(i|g|p|cg)-/.test(v) ? v : "t-" + v;
+  var MAJORS = rows.map(([id, grp, ar2, en, she, he, also, art, iq, fus, eng]) => {
+    const [f3, m] = iq.split("~");
+    return { id, grp, ar: ar2, en, she, he, also: also.split(",").map((s) => s.trim()), art: art.split(" ").map(ID), iq: [f3, m || f3], fus, eng };
+  });
+  var titleOf = (m, g2) => g2 === "m" ? m.he : m.she;
+  var LOOKS = [["strip", "El Messiri", "#ffffff", "#3f6f78"], ["label", "Katibeh", "#33241a", "#efe2c6"], ["torn", "El Messiri", "#8a2f43", "#fbf3ec"], ["stamp", "Lalezar", "#8a2f43", ""], ["kraft", "Marhey", "#5b2d14", "#d9b28c"], ["sticky", "Playpen Sans Arabic", "#1f3338", "#dfe9ee"], ["dymo", "Lalezar", "#fffdf8", "#2b1b2e"], ["strip", "Readex Pro", "#2b1b2e", "#efc9c4"]];
+  var EN = [["plain", "Playfair Display", "#8a2f43", ""], ["strip", "Bebas Neue", "#ffffff", "#2b1b2e"], ["kraft", "Caveat", "#5b2d14", "#d9b28c"], ["label", "Dancing Script", "#8a2f43", "#fbf3ec"], ["dymo", "Bebas Neue", "#ffffff", "#3f6f78"]];
+  var linesOf = (m, g2 = "f") => {
+    const n = MAJORS.indexOf(m), L4 = (k2) => LOOKS[(n * 3 + k2 * 2 + (k2 > 1 ? 1 : 0)) % LOOKS.length], [et, ef, ei, ep] = EN[n % EN.length], mk2 = (k2, text, l) => ({ id: `mj-${m.id}-${k2}`, text, treat: l[0], font: l[1], ink: l[2], paper: l[3] || "#fffdf8" });
+    return [mk2("t", `${titleOf(m, g2)} ${m.grp === "board" ? "إن شاء الله" : "2027"}`, L4(0)), mk2("n", m.ar.replace(/ \(.*/, ""), L4(1)), mk2("iq", m.iq[g2 === "m" ? 1 : 0], L4(2)), mk2("fu", m.fus, ["plain", "Amiri", L4(3)[2] === "#ffffff" || L4(3)[2] === "#fffdf8" ? "#3f4a3a" : L4(3)[2], ""]), mk2("en", m.eng, [et, ef, ei, ep])];
+  };
+
+  // src/library/pairs.js
+  var PAIRS = new Map(LINES.filter((l) => l.him).map((l) => [l.text, l.him]));
+  for (const m of MAJORS) {
+    const f3 = linesOf(m, "f"), b2 = linesOf(m, "m");
+    f3.forEach((x, n) => x.text !== b2[n].text && PAIRS.set(x.text, b2[n].text));
+  }
+
   // src/core/voice.js
   var V = { g: "f" };
-  var W = Object.fromEntries(`حرّكي حرّك|أضيفي أضيف|ابدي ابدأ|إنتِ إنت|اختاري اختار|ارجعي ارجع|ارسمي ارسم|ارفعي ارفع|استعملي استعمل|اسحبي اسحب|اضغطي اضغط|اطبعي اطبع|اطبعيه اطبعه|افتحي افتح|افحصي افحص|اكتبي اكتب|اكتبيها اكتبها|المسي المس|المسيها المسها|انشري انشر|بدّلي بدّل|بدّليها بدّلها|تجمعين تجمع|تحذفين تحذف|تحذفينها تحذفها|تختارين تختار|تراجعي تراجع|تريدين تريد|تريدينها تريدها|تستعملينها تستعملها|تسحبين تسحب|تسوين تسوي|تضيفين تضيف|تطبعين تطبع|تطلعين تطلع|تعدلينها تعدلها|تعدّلينه تعدّله|تقصدين تقصد|تكتبيها تكتبها|تكدرين تكدر|تلصقين تلصق|تلكينها تلكاها|توصلين توصل|جرّبي جرّب|حطي حط|حطيها حطها|حوّليها حوّلها|خلّي خلّ|دوّري دوّر|رتّبي رتّب|رجّعيها رجّعها|زيدي زيد|سدي سد|شاركي شارك|شوفي شوف|شيلي شيل|صدّري صدّر|صغّري صغّر|صلّحي صلّح|طلبتِ طلبت|قسّميه قسّمه|قصي قص|قصّريه قصّره|قلّلي قلّل|قيسي قيس|كبّري كبّر|كمّلي كمّل|مسحتي مسحت|نزّلي نزّل|نشرتي نشرت|احذفي احذف|الصقي الصق|عدّليها عدّلها|فنانتك فنانك|غيّري غيّر|صلّحيها صلّحها|اطلبي اطلب|حدديها حددها|حددي حدد|صفّري صفّر|تفتحين تفتح|تشاركين تشارك|تختارينه تختاره|تدوسين تدوس|تسدين تسد|ترسلين ترسل|أنتِ أنت|خلّيه خلّه|صلّحيه صلّحه|الصقيه الصقه|انسخيه انسخه|تأكدي تأكد|أرفقيه أرفقه|أرفقي أرفق|نزّليه نزّله|أرسلي أرسل|راسلي راسل|خطّي خطّ|نعّمي نعّم|حوّلي حوّل|حوّليه حوّله|تلمسين تلمس|تشوفين تشوف|سوّي سوّ|دوسي دوس|ضغطتي ضغطت|ارفعيها ارفعها`.split("|").map((p2) => p2.split(" ")));
+  var W = Object.fromEntries(`حرّكي حرّك|أضيفي أضيف|ابدي ابدأ|إنتِ إنت|اختاري اختار|ارجعي ارجع|ارسمي ارسم|ارفعي ارفع|استعملي استعمل|اسحبي اسحب|اضغطي اضغط|اطبعي اطبع|اطبعيه اطبعه|افتحي افتح|افحصي افحص|اكتبي اكتب|اكتبيها اكتبها|المسي المس|المسيها المسها|فتأكدي فتأكد|تكملين تكمل|تعدلين تعدل|طبّقي طبّق|حددي حدد|انشري انشر|بدّلي بدّل|بدّليها بدّلها|تجمعين تجمع|تحذفين تحذف|تحذفينها تحذفها|تختارين تختار|تراجعي تراجع|تريدين تريد|تريدينها تريدها|تستعملينها تستعملها|تسحبين تسحب|تسوين تسوي|تضيفين تضيف|تطبعين تطبع|تطلعين تطلع|تعدلينها تعدلها|تعدّلينه تعدّله|تقصدين تقصد|تكتبيها تكتبها|تكدرين تكدر|تلصقين تلصق|تلكينها تلكاها|توصلين توصل|جرّبي جرّب|حطي حط|حطيها حطها|حوّليها حوّلها|خلّي خلّ|دوّري دوّر|رتّبي رتّب|رجّعيها رجّعها|زيدي زيد|سدي سد|شاركي شارك|شوفي شوف|شيلي شيل|صدّري صدّر|صغّري صغّر|صلّحي صلّح|طلبتِ طلبت|قسّميه قسّمه|قصي قص|قصّريه قصّره|قلّلي قلّل|قيسي قيس|كبّري كبّر|كمّلي كمّل|مسحتي مسحت|نزّلي نزّل|نشرتي نشرت|احذفي احذف|الصقي الصق|عدّليها عدّلها|فنانتك فنانك|غيّري غيّر|صلّحيها صلّحها|اطلبي اطلب|حدديها حددها|حددي حدد|صفّري صفّر|تفتحين تفتح|تشاركين تشارك|تختارينه تختاره|تدوسين تدوس|تسدين تسد|ترسلين ترسل|أنتِ أنت|خلّيه خلّه|صلّحيه صلّحه|الصقيه الصقه|انسخيه انسخه|تأكدي تأكد|أرفقيه أرفقه|أرفقي أرفق|نزّليه نزّله|أرسلي أرسل|راسلي راسل|خطّي خطّ|نعّمي نعّم|حوّلي حوّل|حوّليه حوّله|تلمسين تلمس|تشوفين تشوف|سوّي سوّ|دوسي دوس|ضغطتي ضغطت|ارفعيها ارفعها`.split("|").map((p2) => p2.split(" ")));
   var LABEL = { "حفلة مغنيتي": "حفلة أحلامي", صديقاتي: "أصدقائي", "صديقات وذكريات": "أصدقاء وذكريات", "يوم البنات": "يوم الشباب", "جمال وعناية": "عناية رجالية", "مكياج وعناية": "عطور وعناية" };
   var OWN = { "طالبة جامعة": "طالب جامعة", "دكتورة المستقبل": "دكتور المستقبل", "طبيبة أسنان قريباً": "طبيب أسنان قريباً", "صيدلانية قريباً": "صيدلاني قريباً", "مهندسة مدني قريباً": "مهندس مدني قريباً", "مهندسة معمارية": "مهندس معماري", "مهندسة حاسبات": "مهندس حاسبات", "مبرمجة": "مبرمج", "مهندسة نفط": "مهندس نفط", "مهندسة ليزر": "مهندس ليزر", "محامية قريباً": "محامي قريباً", "ممرضة وأفتخر": "ممرض وأفتخر", "أول طبيبة بالعائلة": "أول طبيب بالعائلة", "صاحبة المشروع": "صاحب المشروع", "عروس 2027": "عريس 2027", "صديقات العمر": "أصدقاء العمر", "مهندسة قريباً": "مهندس قريباً", "أنام مرتاحة": "أنام مرتاح", "ممتنّة على كل شي": "ممتنّ على كل شي", "bride to be": "groom to be", "حفلة بنات": "حفلة شباب", "ويه البنات": "ويه الشباب", "يوم البنات": "يوم الشباب", "ارتاحي، سويتي اللي تگدرين عليه": "ارتاح، سويت اللي تگدر عليه", "فخورة بيك، وصلتي أبعد، كمّلي": "فخور بيك، وصلت أبعد، كمّل", "أول سيارة، وين نروح؟، أغاني الطريق، مفتاحي بجنطتي": "أول سيارة، وين نروح؟، أغاني الطريق، مفتاحي بجيبي", "الفستان، القاعة، المصورة، المسكة، الدعوات، شهر العسل": "البدلة، القاعة، المصور، المحابس، الدعوات، شهر العسل", "اسم المشروع، أول منتج، صور المنتجات، صفحة البيع، أول زبونة": "اسم المشروع، أول منتج، صور المنتجات، صفحة البيع، أول زبون", "قطع أقل، ألوان أهدأ، جنطة حلمي، كعب واحد مريح": "قطع أقل، ألوان أهدأ، ساعة حلمي، حذاء واحد مريح" };
   var word = (w2) => W[w2] || (w2[0] === "و" && W[w2.slice(1)] ? "و" + W[w2.slice(1)] : w2);
   var ui = (s) => V.g !== "m" || typeof s !== "string" ? s : LABEL[s] || s.replace(/[\u0621-\u0652\u0670]+/g, word);
-  var own = (s) => V.g !== "m" ? s : OWN[s] || s;
+  var own = (s) => V.g !== "m" ? s : OWN[s] || PAIRS.get(s) || s;
 
   // src/ui/dom.js
   var L = { lang: "ar" };
-  var t = (ar, en) => L.lang === "ar" ? ui(ar) : en;
+  var t = (ar2, en) => L.lang === "ar" ? ui(ar2) : en;
   var h = (tag2, props2, ...kids) => {
     const e = document.createElement(tag2);
     for (const [k2, v] of Object.entries(props2 || {})) {
@@ -252,10 +417,10 @@
     x.putImageData(d, 0, 0);
     return grain;
   };
-  function texture(c2, paint, op = "multiply", alpha = 1) {
+  function texture(c2, paint2, op = "multiply", alpha = 1) {
     const t3 = mk(c2.width, c2.height), x = t3.getContext("2d");
     x.save();
-    paint(x, t3.width, t3.height);
+    paint2(x, t3.width, t3.height);
     x.restore();
     x.globalCompositeOperation = "destination-in";
     x.drawImage(c2, 0, 0);
@@ -269,7 +434,7 @@
     free(t3);
   }
   function dilate(c2, r, color, pad = Math.ceil(r)) {
-    const W3 = c2.width + pad * 2, H = c2.height + pad * 2, steps = r < 14 ? 1 : 3, q = r / steps, N6 = steps === 1 ? Math.max(16, Math.round(r * 2.2)) : 12;
+    const W3 = c2.width + pad * 2, H = c2.height + pad * 2, steps = r < 14 ? 1 : 3, q = r / steps, N8 = steps === 1 ? Math.max(16, Math.round(r * 2.2)) : 12;
     let o = mk(W3, H), x = o.getContext("2d");
     x.drawImage(c2, pad, pad);
     x.drawImage(c2, pad, pad);
@@ -278,8 +443,8 @@
       o = mk(W3, H);
       x = o.getContext("2d");
       x.drawImage(p2, 0, 0);
-      for (let i = 0; i < N6; i++) {
-        const a = (i + k2 / 3) / N6 * Math.PI * 2;
+      for (let i = 0; i < N8; i++) {
+        const a = (i + k2 / 3) / N8 * Math.PI * 2;
         x.drawImage(p2, Math.cos(a) * q, Math.sin(a) * q);
       }
       free(p2);
@@ -312,13 +477,13 @@
   var M = () => mc ||= mk(4, 4).getContext("2d");
   var PAPERS = [["#e8432b", "#fffdf8"], ["#ffe08a", "#1d2238"], ["#1d2238", "#fffdf8"], ["#2e62bd", "#fffdf8"], ["#fffdf8", "#e8432b"], ["#f59ab8", "#1d2238"], ["#fffdf8", "#1d2238"], ["#a5dcc4", "#1d2238"], ["#f4b62c", "#1d2238"], ["#c3b1ec", "#1d2238"]];
   var MF = { rtl: ["Lalezar", "Rakkas", "Aref Ruqaa", "IBM Plex Sans Arabic", "Marhey"], ltr: ["Anton", "Abril Fatface", "Special Elite", "Pacifico", "Anton"] };
-  var PAD = { plain: [0.12, 0.1], torn: [0.62, 0.42], strip: [0.42, 0.14], marker: [0.3, 0.06], kraft: [0.95, 0.42], label: [0.85, 0.48], ticket: [0.95, 0.5], stamp: [0.5, 0.3], sticky: [0.55, 0.6], bubble: [0.65, 0.42], dymo: [0.4, 0.16] };
+  var PAD = { plain: [0.12, 0.1], torn: [0.62, 0.42], strip: [0.42, 0.14], marker: [0.3, 0.06], kraft: [0.95, 0.42], label: [0.85, 0.48], ticket: [0.95, 0.5], stamp: [0.5, 0.3], sticky: [0.55, 0.6], polaroid: [0.95, 0.75], bubble: [0.65, 0.42], dymo: [0.4, 0.16] };
   var pieces = (s, ls) => {
     if (!ls) return null;
-    const ar = RTL.test(s), la = /[A-Za-z0-9\u00c0-\u024f]/.test(s);
-    if (ar && la) return null;
-    const p2 = ar ? s.split(" ").filter(Boolean) : [...s];
-    return p2.length > 1 ? { p: p2, ar } : null;
+    const ar2 = RTL.test(s), la = /[A-Za-z0-9\u00c0-\u024f]/.test(s);
+    if (ar2 && la) return null;
+    const p2 = ar2 ? s.split(" ").filter(Boolean) : [...s];
+    return p2.length > 1 ? { p: p2, ar: ar2 } : null;
   };
   var lineWidth = (x, s, ls, px) => {
     const q = pieces(s, ls);
@@ -357,6 +522,7 @@
     const th = asc + desc + (lines.length - 1) * lh;
     let w2 = tw + ph * 2, h2 = th + pv * 2 + tail;
     if (i.treat === "sticky") h2 = Math.max(h2, w2 * 0.82);
+    if (i.treat === "polaroid") h2 = Math.max(h2 + 0.7, w2 * 0.9);
     const flat2 = { dir, lines, ws, asc, desc, lh, tw, th, w: w2, h: h2, ph, pv, tail };
     if (!i.cv || i.treat !== "plain") return flat2;
     const th2 = Math.max(0.12, Math.abs(i.cv) / 100 * Math.PI * 1.15), up = i.cv > 0, r = Math.max(w2 / th2, h2 * 0.75), a = w2 / r / 2, o = r + h2 / 2, n = r - h2 / 2, wide = a >= Math.PI / 2 ? 2 * o : 2 * o * Math.sin(a), low = Math.cos(a) > 0 ? n * Math.cos(a) : o * Math.cos(a);
@@ -375,10 +541,10 @@
     }
     const single = toks.flat().length === 1 && dir === "ltr" && !/\s/.test(s) && s.length < 12;
     if (single) toks[0] = [...toks[0][0].t].map((t3) => ({ t: t3, d: "ltr" }));
-    const rows = [];
+    const rows2 = [];
     let k2 = Math.floor(r() * 10);
     for (const a of toks) {
-      let row = [], rw = 0;
+      let row2 = [], rw = 0;
       for (const t3 of a) {
         const f3 = i.font && r() < 0.45 && t3.d === "rtl" === RTL.test(s) ? i.font : MF[t3.d][Math.floor(r() * 5)], sz = 0.88 + r() * 0.34;
         x.font = css(f3, 100);
@@ -386,19 +552,19 @@
         const m = x.measureText(t3.t), as = Math.max(0.62, (m.actualBoundingBoxAscent || 70) / 100), ds = Math.max(0.12, (m.actualBoundingBoxDescent || 10) / 100), w3 = Math.max(m.width / 100, 0.3) * sz + 0.34, h3 = (as + ds) * sz + 0.3;
         k2 = (k2 + 1 + Math.floor(r() * 3)) % PAPERS.length;
         const chip = { ...t3, f: f3, sz, as, ds, w: w3, h: h3, tw: m.width / 100 * sz, c: PAPERS[k2], a: (r() - 0.5) * 9, dy: (r() - 0.5) * 0.12, seed: Math.floor(r() * 1e5), pat: r() };
-        if (wrap2 && row.length && (rw + w3) * 100 > wrap2) {
-          rows.push([row, rw]);
-          row = [];
+        if (wrap2 && row2.length && (rw + w3) * 100 > wrap2) {
+          rows2.push([row2, rw]);
+          row2 = [];
           rw = 0;
         }
-        row.push(chip);
+        row2.push(chip);
         rw += w3 + 0.03;
       }
-      if (row.length) rows.push([row, rw]);
+      if (row2.length) rows2.push([row2, rw]);
     }
-    if (!rows.length) return layout({ ...i, treat: "plain", text: " " });
-    const hs = rows.map(([row]) => Math.max(...row.map((c2) => c2.h))), w2 = Math.max(...rows.map((q) => q[1])) + 0.3, h2 = hs.reduce((a, b2) => a + b2 * 0.93, 0) + 0.34;
-    return { dir, rows, hs, w: w2, h: h2, magazine: true };
+    if (!rows2.length) return layout({ ...i, treat: "plain", text: " " });
+    const hs = rows2.map(([row2]) => Math.max(...row2.map((c2) => c2.h))), w2 = Math.max(...rows2.map((q) => q[1])) + 0.3, h2 = hs.reduce((a, b2) => a + b2 * 0.93, 0) + 0.34;
+    return { dir, rows: rows2, hs, w: w2, h: h2, magazine: true };
   }
   var jag = (x, x0, y0, w2, h2, r, amp, st4, sides = "trbl") => {
     const e = (a, b2, c2, d, q) => {
@@ -429,13 +595,13 @@
     x.lineJoin = "round";
     if (l.magazine) {
       let y = 0.17;
-      l.rows.forEach(([row, rw], ri) => {
+      l.rows.forEach(([row2, rw], ri) => {
         const free0 = l.w - 0.3 - rw, off = i.align === "center" ? free0 / 2 : i.align === "start" === (l.dir === "ltr") ? 0 : free0;
         let cx = l.dir === "rtl" ? l.w - 0.15 - (free0 - off) : 0.15 + off;
-        for (const q of row) {
-          const bx = l.dir === "rtl" ? cx - q.w : cx, by = y + (l.hs[ri] - q.h) / 2 + q.dy;
+        for (const q of row2) {
+          const bx = l.dir === "rtl" ? cx - q.w : cx, by2 = y + (l.hs[ri] - q.h) / 2 + q.dy;
           x.save();
-          x.translate((bx + q.w / 2) * e, (by + q.h / 2) * e);
+          x.translate((bx + q.w / 2) * e, (by2 + q.h / 2) * e);
           x.rotate(q.a * Math.PI / 180);
           const qr = rng(q.seed), w2 = q.w * e, h2 = q.h * e;
           shadow(x, e);
@@ -473,7 +639,7 @@
     const lineX = (n) => {
       const a = i.align === "center" ? 0.5 : i.align === "start" === (l.dir === "ltr") ? 0 : 1;
       return (l.ph + (l.tw - l.ws[n]) * a + l.ws[n] / 2) * e;
-    }, y0 = i.treat === "sticky" ? (l.h - l.th) / 2 + 0.05 : l.pv;
+    }, y0 = i.treat === "sticky" ? (l.h - l.th) / 2 + 0.05 : i.treat === "polaroid" ? (0.32 + l.h - Math.max(0.95, l.h * 0.2) - l.th) / 2 : l.pv;
     switch (i.treat) {
       case "torn":
         shadow(x, e);
@@ -503,12 +669,12 @@
         l.lines.forEach((t3, n) => {
           const w2 = l.ws[n] * e + l.ph * 1.7 * e, cx = lineX(n), cy = (y0 + l.asc + n * l.lh - 0.18) * e, h2 = 0.62 * e;
           x.beginPath();
-          const N6 = 5;
+          const N8 = 5;
           x.moveTo(cx - w2 / 2, cy - h2 / 2 + r() * h2 * 0.2);
           x.lineTo(cx + w2 / 2 - r() * h2 * 0.2, cy - h2 / 2 - h2 * 0.08);
-          for (let k2 = 1; k2 <= N6; k2++) x.lineTo(cx + w2 / 2 - (k2 % 2 ? 0 : h2 * 0.18), cy - h2 / 2 + h2 * k2 / N6);
+          for (let k2 = 1; k2 <= N8; k2++) x.lineTo(cx + w2 / 2 - (k2 % 2 ? 0 : h2 * 0.18), cy - h2 / 2 + h2 * k2 / N8);
           x.lineTo(cx - w2 / 2 + h2 * 0.15, cy + h2 / 2 + h2 * 0.06);
-          for (let k2 = N6 - 1; k2 > 0; k2--) x.lineTo(cx - w2 / 2 + (k2 % 2 ? 0 : h2 * 0.18), cy - h2 / 2 + h2 * k2 / N6);
+          for (let k2 = N8 - 1; k2 > 0; k2--) x.lineTo(cx - w2 / 2 + (k2 % 2 ? 0 : h2 * 0.18), cy - h2 / 2 + h2 * k2 / N8);
           x.closePath();
           x.fillStyle = P3;
           x.fill();
@@ -639,6 +805,28 @@
         q(e * 0.17, e * 0.03);
         break;
       }
+      case "polaroid": {
+        shadow(x, e);
+        x.beginPath();
+        x.rect(m, m, W3 - 2 * m, H - 2 * m);
+        x.fillStyle = "#fffefb";
+        x.fill();
+        shadow(x, e, false);
+        const q = e * 0.32, bot = H - m - Math.max(e * 0.95, (H - 2 * m) * 0.2);
+        x.fillStyle = P3;
+        x.fillRect(m + q, m + q, W3 - 2 * m - 2 * q, bot - m - q);
+        x.fillStyle = "rgba(255,255,255,.28)";
+        x.beginPath();
+        x.moveTo(m + q, m + q);
+        x.lineTo(m + q + (W3 - 2 * m) * 0.42, m + q);
+        x.lineTo(m + q, bot - (bot - m) * 0.2);
+        x.closePath();
+        x.fill();
+        x.strokeStyle = "rgba(43,27,46,.14)";
+        x.lineWidth = e * 0.02;
+        x.strokeRect(m + q, m + q, W3 - 2 * m - 2 * q, bot - m - q);
+        break;
+      }
       case "sticky": {
         shadow(x, e);
         const k2 = Math.min(W3, H) * 0.16;
@@ -722,8 +910,8 @@
     shadow(x, e, false);
     if (i.treat === "stamp") {
       x.globalCompositeOperation = "destination-out";
-      const q = rng(i.seed + 3), N6 = Math.min(900, Math.round(l.w * l.h * 42));
-      for (let k2 = 0; k2 < N6; k2++) {
+      const q = rng(i.seed + 3), N8 = Math.min(900, Math.round(l.w * l.h * 42));
+      for (let k2 = 0; k2 < N8; k2++) {
         x.globalAlpha = 0.35 + q() * 0.5;
         x.beginPath();
         x.arc(q() * W3, q() * H, e * (6e-3 + q() * 0.022), 0, 7);
@@ -774,10 +962,10 @@
   var CARD_FIELDS = { ticket: [["a", "العنوان", "Title"], ["b", "السطر الثاني", "Second line"], ["c", "التاريخ والمكان", "Date and place"]], playlist: [["a", "اسم القائمة", "List name"], ["b", "الوصف", "Description"], ["c", "الأغاني، بين كل وحدة فارزة", "Songs, separated by commas"]], cover: [["a", "اسم المجلة", "Magazine name"], ["b", "العنوان الكبير", "Headline"], ["c", "عناوين صغيرة بفارزة", "Small lines, separated by commas"]], day: [["a", "الشهر", "Month"], ["b", "اليوم", "Day"], ["c", "شنو بيه؟", "What happens?"]], saving: [["a", "شنو تجمعين إله؟", "Saving for"], ["b", "المبلغ أو الهدف", "Amount or goal"], ["n", "وين وصلت؟", "Progress"]], boarding: [["a", "من", "From"], ["b", "إلى", "To"], ["c", "التفاصيل", "Details"]], note: [["a", "العنوان", "Title"], ["b", "النص", "Text"], ["c", "الوقت", "Time"]], list: [["a", "العنوان", "Title"], ["c", "الخطوات بين كل وحدة فارزة", "Steps, separated by commas"], ["n", "نسبة الإنجاز", "Done"]], invite: [["a", "العنوان", "Title"], ["b", "الأسماء", "Names"], ["c", "التاريخ", "Date"]], booth: [["a", "كتابة تحت", "Caption"]], postcard: [["a", "العنوان", "Title"], ["b", "الرسالة", "Message"], ["c", "من وين", "From"]], pin: [["a", "المكان", "Place"], ["b", "الوصف", "Description"]], sign: [["a", "الاسم", "Name"], ["b", "السطر الصغير", "Small line"]], scarf: [["a", "الاسم", "Name"], ["b", "الطرفين", "Ends"]] };
   var split = (s) => String(s || "").split(/[،,;\n]/).map((q) => q.trim()).filter(Boolean);
   function drawCard(i, W3, H, art = null) {
-    const c2 = mk(W3, H), x = c2.getContext("2d"), u = c2.width / 100, P3 = i.paper, K4 = i.ink, A12 = i.acc, w2 = c2.width, h2 = c2.height, r = rng((i.a || "").length * 17 + 5);
+    const c2 = mk(W3, H), x = c2.getContext("2d"), u = c2.width / 100, P3 = i.paper, K5 = i.ink, A14 = i.acc, w2 = c2.width, h2 = c2.height, r = rng((i.a || "").length * 17 + 5);
     x.textBaseline = "middle";
     x.lineCap = "round";
-    const T6 = (s, px, py, size, font, col, mw = 100, al2 = 0.5, side = 0) => {
+    const T9 = (s, px, py, size, font, col, mw = 100, al2 = 0.5, side = 0) => {
       s = String(s || "");
       if (!s) return 0;
       x.direction = dirOf(s);
@@ -806,9 +994,9 @@
       x.lineWidth = lw * u;
       x.stroke();
       x.restore();
-    }, rtl = dirOf(i.a + i.b + i.c) === "rtl", hh = h2 / u, HF = rtl ? "El Messiri" : "Playfair Display", BF = rtl ? "Readex Pro" : "IBM Plex Sans Arabic", S12 = (m) => rtl ? 100 - m : m, al = 0, sd = rtl ? 1 : 0;
+    }, rtl = dirOf(i.a + i.b + i.c) === "rtl", hh = h2 / u, HF = rtl ? "El Messiri" : "Playfair Display", BF = rtl ? "Readex Pro" : "IBM Plex Sans Arabic", S14 = (m) => rtl ? 100 - m : m, al = 0, sd = rtl ? 1 : 0;
     const code = (a, b2, cc, d) => {
-      x.fillStyle = K4;
+      x.fillStyle = K5;
       let q = a;
       while (q < a + cc) {
         const t3 = 0.35 + r() * 0.9;
@@ -827,7 +1015,7 @@
         x.save();
         box(a, b2, cc, d);
         x.clip();
-        fill(A12);
+        fill(A14);
         x.globalAlpha = 0.16;
         x.beginPath();
         x.arc((a + cc / 2) * u, (b2 + d / 2) * u, Math.min(cc, d) * 0.47 * u, 0, 7);
@@ -844,7 +1032,7 @@
       x.save();
       box(a, b2, cc, d);
       x.clip();
-      fill(A12);
+      fill(A14);
       x.beginPath();
       x.arc((a + cc * (0.32 + 0.36 * (k2 % 2))) * u, (b2 + d * 0.42) * u, Math.min(cc, d) * 0.24 * u, 0, 7);
       fill(P3);
@@ -855,7 +1043,7 @@
       x.quadraticCurveTo((a + cc * 0.3) * u, (b2 + d * (0.5 + 0.1 * (k2 % 3))) * u, (a + cc * 0.6) * u, (b2 + d * 0.74) * u);
       x.quadraticCurveTo((a + cc * 0.8) * u, (b2 + d * 0.86) * u, (a + cc) * u, (b2 + d * 0.6) * u);
       x.lineTo((a + cc) * u, (b2 + d) * u);
-      fill(K4);
+      fill(K5);
       x.restore();
     };
     switch (i.tpl) {
@@ -872,14 +1060,14 @@
         x.lineTo(0, h2);
         x.closePath();
         fill(P3);
-        line2(70, 5, 70, hh - 5, K4, 0.35, [1.2, 1.4]);
+        line2(70, 5, 70, hh - 5, K5, 0.35, [1.2, 1.4]);
         box(2.2, 2.2, 65.6, hh - 4.4);
-        x.strokeStyle = A12;
+        x.strokeStyle = A14;
         x.lineWidth = 0.35 * u;
         x.stroke();
-        T6(i.a, 35, hh * 0.38, 11.5, HF, K4, 58);
-        T6(i.b, 35, hh * 0.64, 5, BF, A12, 56);
-        T6(i.c, 35, hh * 0.82, 3.6, BF, K4, 56);
+        T9(i.a, 35, hh * 0.38, 11.5, HF, K5, 58);
+        T9(i.b, 35, hh * 0.64, 5, BF, A14, 56);
+        T9(i.c, 35, hh * 0.82, 3.6, BF, K5, 56);
         x.save();
         x.translate(80 * u, h2 / 2);
         x.rotate(-Math.PI / 2);
@@ -889,7 +1077,7 @@
         x.save();
         x.translate(92.5 * u, h2 / 2);
         x.rotate(-Math.PI / 2);
-        T6("2027", 0, 0, 7, "Bebas Neue", A12, hh - 6);
+        T9("2027", 0, 0, 7, "Bebas Neue", A14, hh - 6);
         x.restore();
         break;
       }
@@ -897,14 +1085,14 @@
         box(0, 0, 100, hh, 5);
         fill(P3);
         scenery(9, 9, 82, 52);
-        T6(i.a, S12(9), 71, 9, HF, K4, 80, al, sd);
-        T6(i.b, S12(9), 80, 4.6, BF, A12, 80, al, sd);
+        T9(i.a, S14(9), 71, 9, HF, K5, 80, al, sd);
+        T9(i.b, S14(9), 80, 4.6, BF, A14, 80, al, sd);
         const L4 = split(i.c).slice(0, 4), y0 = 90, st4 = (hh - y0 - 3) / Math.max(1, L4.length);
         L4.forEach((q, n) => {
           const y = y0 + st4 * (n + 0.35);
-          T6(String(n + 1), S12(11), y, 4.6, "Bebas Neue", A12, 6, al, sd);
-          T6(q, S12(18), y, 4.8, BF, K4, 60, al, sd);
-          x.fillStyle = K4;
+          T9(String(n + 1), S14(11), y, 4.6, "Bebas Neue", A14, 6, al, sd);
+          T9(q, S14(18), y, 4.8, BF, K5, 60, al, sd);
+          x.fillStyle = K5;
           for (const k2 of [0, 1, 2]) x.fillRect((rtl ? 10 + k2 * 1.8 : 86 + k2 * 1.8) * u, (y - 1 - (k2 + n) % 3 * 0.9) * u, 0.9 * u, (2 + (k2 + n) % 3 * 1.8) * u);
         });
         break;
@@ -915,14 +1103,14 @@
         fill(P3);
         scenery(0, 26, 100, hh * 0.66 - 26, 1);
         x.globalAlpha = 1;
-        T6(i.a, 50, 15, 21, HF, A12, 86);
+        T9(i.a, 50, 15, 21, HF, A14, 86);
         const L4 = split(i.c).slice(0, 4);
         box(0, hh * 0.66, 100, hh * 0.34);
         fill(P3);
-        T6(i.b, 50, hh * 0.735, 11, HF, K4, 88);
-        L4.forEach((q, n) => T6(q, n % 2 === (rtl ? 0 : 1) ? 74 : 26, hh * (0.83 + 0.07 * Math.floor(n / 2)), 4.6, BF, n % 3 ? K4 : A12, 42));
+        T9(i.b, 50, hh * 0.735, 11, HF, K5, 88);
+        L4.forEach((q, n) => T9(q, n % 2 === (rtl ? 0 : 1) ? 74 : 26, hh * (0.83 + 0.07 * Math.floor(n / 2)), 4.6, BF, n % 3 ? K5 : A14, 42));
         code(rtl ? 6 : 78, hh * 0.945, 16, 4);
-        T6("2027", rtl ? 90 : 10, hh * 0.967, 5, "Bebas Neue", A12, 20);
+        T9("2027", rtl ? 90 : 10, hh * 0.967, 5, "Bebas Neue", A14, 20);
         break;
       }
       case "day": {
@@ -931,37 +1119,37 @@
         x.save();
         box(0, 3, 100, hh - 3, 5);
         x.clip();
-        x.fillStyle = A12;
+        x.fillStyle = A14;
         x.fillRect(0, 0, w2, 27 * u);
         x.restore();
         for (const q of [24, 76]) {
           box(q - 2, 0, 4, 11, 2);
-          fill(K4);
+          fill(K5);
         }
-        T6(i.a, 50, 18, 11, BF, P3, 80);
-        T6(i.b, 50, 60, 50, "Abril Fatface", K4, 80);
-        line2(16, 88, 84, 88, A12, 0.6);
-        T6(i.c, 50, hh - 13, 9, HF, A12, 84);
+        T9(i.a, 50, 18, 11, BF, P3, 80);
+        T9(i.b, 50, 60, 50, "Abril Fatface", K5, 80);
+        line2(16, 88, 84, 88, A14, 0.6);
+        T9(i.c, 50, hh - 13, 9, HF, A14, 84);
         break;
       }
       case "saving": {
         box(0, 0, 100, hh, 5);
         fill(P3);
-        T6(i.a, S12(7), 12, 9, HF, K4, 62, al, sd);
-        T6(i.b, S12(7), 24, 5.4, BF, A12, 62, al, sd);
-        T6(Math.round(i.n) + "%", rtl ? 7 : 93, 17, 15, "Bebas Neue", A12, 28, 0, rtl ? 0 : 1);
-        const N6 = 10, cw = 86 / N6, on = Math.round(i.n / 100 * N6);
-        for (let k2 = 0; k2 < N6; k2++) {
+        T9(i.a, S14(7), 12, 9, HF, K5, 62, al, sd);
+        T9(i.b, S14(7), 24, 5.4, BF, A14, 62, al, sd);
+        T9(Math.round(i.n) + "%", rtl ? 7 : 93, 17, 15, "Bebas Neue", A14, 28, 0, rtl ? 0 : 1);
+        const N8 = 10, cw = 86 / N8, on = Math.round(i.n / 100 * N8);
+        for (let k2 = 0; k2 < N8; k2++) {
           const cx = rtl ? 93 - cw * (k2 + 0.5) : 7 + cw * (k2 + 0.5);
           x.beginPath();
           x.arc(cx * u, 41 * u, 3.4 * u, 0, 7);
           x.lineWidth = 0.5 * u;
-          x.strokeStyle = A12;
-          if (k2 < on) fill(A12);
+          x.strokeStyle = A14;
+          if (k2 < on) fill(A14);
           x.stroke();
           if (k2 < on) heart2(cx, 41, 1.5, P3);
         }
-        line2(7, 50, 93, 50, K4, 0.25, [1, 1.4]);
+        line2(7, 50, 93, 50, K5, 0.25, [1, 1.4]);
         break;
       }
       case "boarding": {
@@ -970,46 +1158,46 @@
         x.save();
         box(0, 0, 100, hh, 3);
         x.clip();
-        x.fillStyle = A12;
+        x.fillStyle = A14;
         x.fillRect(0, 0, w2, 9 * u);
         x.restore();
-        T6(rtl ? "بطاقة صعود" : "BOARDING PASS", S12(5), 4.8, 3.8, BF, P3, 50, al, sd);
-        T6(i.a, rtl ? 60 : 17, 21, 10, HF, K4, 24);
-        T6(i.b, rtl ? 17 : 60, 21, 10, HF, K4, 28);
+        T9(rtl ? "بطاقة صعود" : "BOARDING PASS", S14(5), 4.8, 3.8, BF, P3, 50, al, sd);
+        T9(i.a, rtl ? 60 : 17, 21, 10, HF, K5, 24);
+        T9(i.b, rtl ? 17 : 60, 21, 10, HF, K5, 28);
         const d = rtl ? -1 : 1, mx = 38.5;
-        line2(mx - 7 * d, 21, mx + 6 * d, 21, A12, 0.6, [1.4, 1.4]);
+        line2(mx - 7 * d, 21, mx + 6 * d, 21, A14, 0.6, [1.4, 1.4]);
         x.beginPath();
         x.moveTo((mx + 8 * d) * u, 21 * u);
         x.lineTo((mx + 4 * d) * u, 18.6 * u);
         x.lineTo((mx + 4 * d) * u, 23.4 * u);
-        fill(A12);
-        T6(i.c, 38.5, 34.5, 4, BF, K4, 66);
-        line2(76, 11, 76, hh - 2, K4, 0.35, [1.2, 1.4]);
+        fill(A14);
+        T9(i.c, 38.5, 34.5, 4, BF, K5, 66);
+        line2(76, 11, 76, hh - 2, K5, 0.35, [1.2, 1.4]);
         code(80, 13, 15, 18);
-        T6("2027", 87.5, 37, 5.4, "Bebas Neue", A12, 15);
+        T9("2027", 87.5, 37, 5.4, "Bebas Neue", A14, 15);
         break;
       }
       case "note": {
         box(0, 0, 100, hh, 6);
         fill(P3);
         box(rtl ? 82 : 4, hh / 2 - 7, 14, 14, 4);
-        fill(A12);
+        fill(A14);
         heart2(rtl ? 89 : 11, hh / 2 - 0.2, 3.4, P3);
-        T6(i.a, rtl ? 78 : 22, hh * 0.36, 6, HF, K4, 56, 0, sd);
-        T6(i.b, rtl ? 78 : 22, hh * 0.67, 4.6, BF, K4, 70, 0, sd);
-        T6(i.c, rtl ? 5 : 95, hh * 0.34, 3.6, BF, A12, 16, 0, rtl ? 0 : 1);
+        T9(i.a, rtl ? 78 : 22, hh * 0.36, 6, HF, K5, 56, 0, sd);
+        T9(i.b, rtl ? 78 : 22, hh * 0.67, 4.6, BF, K5, 70, 0, sd);
+        T9(i.c, rtl ? 5 : 95, hh * 0.34, 3.6, BF, A14, 16, 0, rtl ? 0 : 1);
         break;
       }
       case "list": {
         box(0, 0, 100, hh, 2);
         fill(P3);
-        T6(i.a, 50, 15, 11, HF, A12, 84);
-        line2(12, 24, 88, 24, K4, 0.4);
+        T9(i.a, 50, 15, 11, HF, A14, 84);
+        line2(12, 24, 88, 24, K5, 0.4);
         const L4 = split(i.c).slice(0, 7), st4 = Math.min(16, (hh - 34) / Math.max(1, L4.length)), on = Math.round(i.n / 100 * L4.length);
         L4.forEach((q, n) => {
           const y = 34 + st4 * n, bx = rtl ? 82 : 11;
           box(bx, y - 3.4, 7, 7, 1.2);
-          x.strokeStyle = A12;
+          x.strokeStyle = A14;
           x.lineWidth = 0.7 * u;
           x.stroke();
           if (n < on) {
@@ -1020,8 +1208,8 @@
             x.lineWidth = 1.1 * u;
             x.stroke();
           }
-          T6(q, rtl ? 77 : 23, y, 6.4, rtl ? "Playpen Sans Arabic" : "Caveat", K4, 66, 0, sd);
-          line2(rtl ? 11 : 23, y + 5.4, rtl ? 77 : 89, y + 5.4, K4 + "55", 0.25);
+          T9(q, rtl ? 77 : 23, y, 6.4, rtl ? "Playpen Sans Arabic" : "Caveat", K5, 66, 0, sd);
+          line2(rtl ? 11 : 23, y + 5.4, rtl ? 77 : 89, y + 5.4, K5 + "55", 0.25);
         });
         break;
       }
@@ -1034,7 +1222,7 @@
         x.arc(50 * u, 50 * u, 38 * u, Math.PI, 0);
         x.lineTo(88 * u, (hh - 9) * u);
         x.closePath();
-        x.strokeStyle = A12;
+        x.strokeStyle = A14;
         x.lineWidth = 0.6 * u;
         x.stroke();
         for (let k2 = 0; k2 < 11; k2++) {
@@ -1045,17 +1233,17 @@
           x.beginPath();
           x.ellipse(0, 0, s * 1.6 * u, s * 0.7 * u, k2, 0, 7);
           x.globalAlpha = 0.75;
-          fill(k2 % 2 ? A12 : K4);
+          fill(k2 % 2 ? A14 : K5);
           x.restore();
         }
         x.globalAlpha = 1;
-        T6(i.a, 50, 48, 7, BF, K4, 60);
-        T6(i.b, 50, 73, 14, rtl ? "Aref Ruqaa" : "Dancing Script", A12, 68);
+        T9(i.a, 50, 48, 7, BF, K5, 60);
+        T9(i.b, 50, 73, 14, rtl ? "Aref Ruqaa" : "Dancing Script", A14, 68);
         if (art) {
           const aw = art.naturalWidth || art.width, ah = art.naturalHeight || art.height, q = Math.min(30 / aw, 26 / ah);
           x.drawImage(art, (50 - aw * q / 2) * u, (99 - ah * q / 2) * u, aw * q * u, ah * q * u);
-        } else heart2(50, 92, 2.4, A12);
-        T6(i.c, 50, art ? 121 : 108, 6, BF, K4, 62);
+        } else heart2(50, 92, 2.4, A14);
+        T9(i.c, 50, art ? 121 : 108, 6, BF, K5, 62);
         break;
       }
       case "booth": {
@@ -1063,18 +1251,18 @@
         fill(P3);
         const n = 4, gh = (hh - 40) / n;
         for (let k2 = 0; k2 < n; k2++) scenery(8, 8 + k2 * gh, 84, gh - 6, k2);
-        T6(i.a, 50, hh - 17, 15, rtl ? "Playpen Sans Arabic" : "Caveat", K4, 86);
+        T9(i.a, 50, hh - 17, 15, rtl ? "Playpen Sans Arabic" : "Caveat", K5, 86);
         break;
       }
       case "postcard": {
         box(0, 0, 100, hh);
         fill(P3);
         scenery(4, 4, 50, hh - 8, 2);
-        T6(i.a, 77, 17, 8.5, HF, A12, 38);
-        line2(60, 25, 94, 25, K4, 0.25);
+        T9(i.a, 77, 17, 8.5, HF, A14, 38);
+        line2(60, 25, 94, 25, K5, 0.25);
         const L4 = split(i.b).slice(0, 3);
-        L4.forEach((q, n) => T6(q, 77, 33 + n * 8, 5, rtl ? "Playpen Sans Arabic" : "Caveat", K4, 38));
-        T6(i.c, 77, hh - 7, 4, BF, A12, 38);
+        L4.forEach((q, n) => T9(q, 77, 33 + n * 8, 5, rtl ? "Playpen Sans Arabic" : "Caveat", K5, 38));
+        T9(i.c, 77, hh - 7, 4, BF, A14, 38);
         break;
       }
       case "pin": {
@@ -1083,7 +1271,7 @@
         x.save();
         box(0, 0, 100, hh, 5);
         x.clip();
-        x.strokeStyle = K4;
+        x.strokeStyle = K5;
         x.globalAlpha = 0.16;
         x.lineWidth = 2.4 * u;
         for (const [a, b2, cc, d] of [[-5, 12, 105, 30], [30, -5, 18, 60], [62, -5, 74, 60], [-5, 44, 105, 40]]) {
@@ -1098,10 +1286,10 @@
         x.arc(px * u, 19 * u, 9 * u, Math.PI * 0.85, Math.PI * 0.15);
         x.lineTo(px * u, 40 * u);
         x.closePath();
-        fill(A12);
+        fill(A14);
         heart2(px, 18.4, 3.6, P3);
-        T6(i.a, rtl ? 68 : 32, 19, 11, HF, K4, 60, 0, sd);
-        T6(i.b, rtl ? 68 : 32, 33, 5.4, BF, A12, 60, 0, sd);
+        T9(i.a, rtl ? 68 : 32, 19, 11, HF, K5, 60, 0, sd);
+        T9(i.b, rtl ? 68 : 32, 33, 5.4, BF, A14, 60, 0, sd);
         break;
       }
       case "sign": {
@@ -1109,13 +1297,13 @@
         box(X0, Y0, W0, H0, 7);
         fill(P3);
         box(X0 + 6.5, Y0 + 6.5, W0 - 13, H0 - 13, 3);
-        x.strokeStyle = A12;
+        x.strokeStyle = A14;
         x.lineWidth = 0.6 * u;
         x.stroke();
         const n = 15, m = Math.round(n * (H0 - 7) / (W0 - 7)), dot = (a, b2) => {
           x.beginPath();
           x.arc(a * u, b2 * u, 1.35 * u, 0, 7);
-          fill(A12);
+          fill(A14);
         };
         for (let k2 = 0; k2 <= n; k2++) {
           const a = X0 + 3.5 + (W0 - 7) * k2 / n;
@@ -1129,10 +1317,10 @@
         }
         const L4 = String(i.a || "").trim().split(/\s+/), two2 = L4.length > 1 && String(i.a).length > 8, h22 = Math.ceil(L4.length / 2), F2 = rtl ? "Lalezar" : "Bebas Neue", y = hh * 0.44;
         if (two2) {
-          T6(L4.slice(0, h22).join(" "), 50, y - 7.5, 16, F2, K4, 74);
-          T6(L4.slice(h22).join(" "), 50, y + 8.5, 16, F2, K4, 74);
-        } else T6(i.a, 50, y, 25, F2, K4, 74);
-        T6(i.b, 50, hh - 13.5, 5.2, BF, A12, 70);
+          T9(L4.slice(0, h22).join(" "), 50, y - 7.5, 16, F2, K5, 74);
+          T9(L4.slice(h22).join(" "), 50, y + 8.5, 16, F2, K5, 74);
+        } else T9(i.a, 50, y, 25, F2, K5, 74);
+        T9(i.b, 50, hh - 13.5, 5.2, BF, A14, 70);
         break;
       }
       case "scarf": {
@@ -1140,7 +1328,7 @@
         fill(P3);
         for (const e of [0, 1]) {
           const S22 = (a, w22) => {
-            x.fillStyle = A12;
+            x.fillStyle = A14;
             x.fillRect((e ? 100 - a - w22 : a) * u, 0, w22 * u, h2);
           };
           S22(9, 2.2);
@@ -1151,10 +1339,10 @@
           x.save();
           x.translate((e ? 81 : 19) * u, h2 / 2);
           x.rotate(e ? Math.PI / 2 : -Math.PI / 2);
-          T6(i.b, 0, 0, 6.4, rtl && dirOf(i.b) === "rtl" ? "Lalezar" : "Bebas Neue", A12, hh - 4);
+          T9(i.b, 0, 0, 6.4, rtl && dirOf(i.b) === "rtl" ? "Lalezar" : "Bebas Neue", A14, hh - 4);
           x.restore();
         }
-        T6(i.a, 50, hh * 0.5, 13.5, rtl ? "Lalezar" : "Bebas Neue", K4, 46);
+        T9(i.a, 50, hh * 0.5, 13.5, rtl ? "Lalezar" : "Bebas Neue", K5, 46);
         break;
       }
     }
@@ -1264,7 +1452,7 @@
     const id = "k" + ++uid;
     return `<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs><g clip-path="url(#${id})">${s.flat(9).join("")}</g>`;
   };
-  var T = (str2, font, size, x, y, fill, o = {}) => {
+  var T3 = (str2, font, size, x, y, fill, o = {}) => {
     const F2 = glyphs_default[font], k2 = size / 1e3;
     let w2 = 0;
     const out = [], sp2 = (o.sp || 0) / k2;
@@ -1324,7 +1512,7 @@
 
   // src/library/goals.js
   var A = [];
-  var S = (id, ar, en, cat, kw, st4, art, size = [200, 200]) => A.push({ id, ar, en, cat, kw, st: st4, art, w: size[0], h: size[1] });
+  var S = (id, ar2, en, cat, kw, st4, art, size = [200, 200]) => A.push({ id, ar: ar2, en, cat, kw, st: st4, art, w: size[0], h: size[1] });
   S("gradcap", "قبعة تخرج", "Graduation cap", "study", "تخرج جامعة نجاح شهادة خريج حفل graduate university", "student,magazine,luxe", () => [
     c("M52 104v44c14 20 82 20 96 0v-44z", C.navy),
     ht("M52 104v44c14 20 82 20 96 0v-44z", "#000", 5, 0.3),
@@ -1448,7 +1636,7 @@
     p("M58 66A46 46 0 0 1 92 38", "none", 'stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"')
   ]);
   S("compassset", "فرجار ومسطرة", "Compass and ruler", "study", "هندسة مهندس رياضيات رسم engineer math", "student,vintage,minimal", () => [
-    ro(-18, 100, 120, c(R(16, 126, 168, 34, 3), C.mus), Array.from({ length: 15 }, (_, i) => ln(`M${26 + i * 11} 126v${i % 5 ? 8 : 15}`, C.ink, 2)), T("12", "A", 14, 160, 156, C.ink)),
+    ro(-18, 100, 120, c(R(16, 126, 168, 34, 3), C.mus), Array.from({ length: 15 }, (_, i) => ln(`M${26 + i * 11} 126v${i % 5 ? 8 : 15}`, C.ink, 2)), T3("12", "A", 14, 160, 156, C.ink)),
     ro(-15, 100, 34, c(L2(94, 36, 106, 36, 104, 156, 100, 172, 96, 156), C.gray)),
     ro(17, 100, 34, c(L2(94, 36, 106, 36, 106, 140, 94, 140), C.blue), c(L2(95, 140, 105, 140, 100, 162), "#f1d3a8"), p(L2(98.4, 155, 101.6, 155, 100, 162), C.ink)),
     c(R(92, 8, 16, 22, 5), C.ink),
@@ -1522,7 +1710,7 @@
     p(L2(128, 14, 118, 14, 94, 96, 102, 100), "#fff", 'opacity=".7"'),
     c(scallop(100, 130, 48, 20), C.gold),
     c(O(100, 130, 40), C.butter),
-    T("1", "F", 72, 100, 156, C.red)
+    T3("1", "F", 72, 100, 156, C.red)
   ]);
   S("coffee", "كوب قهوة", "Coffee cup", "work", "كهوة قهوة لاتيه صباح روقان latte morning", "editorial,vintage,minimal", () => [
     ln("M80 40C70 28 92 22 82 8M104 42C94 28 116 22 106 8", "#b9a08a", 5, 'opacity=".7"'),
@@ -1557,7 +1745,7 @@
     c(R(76, 58, 40, 8, 3), C.plum),
     c(O(96, 34, 21), C.mus),
     c(O(96, 34, 14), C.butter),
-    T("$", "A", 1, 0, 0, C.ink),
+    T3("$", "A", 1, 0, 0, C.ink),
     c(star(96, 34, 9), C.gold)
   ]);
   S("coins", "عملات ذهبية", "Coin stacks", "money", "فلوس دنانير راتب ذهب ثروة money gold salary", "luxe,bold", () => [
@@ -1756,7 +1944,7 @@
     c(R(40, 176, 18, 9, 4), C.ink),
     c(R(142, 176, 18, 9, 4), C.ink)
   ]);
-  S("passport", "جواز سفر", "Passport", "travel", "جواز سفر فيزا هجرة visa", "vintage,student,magazine", () => [ro(8, 100, 100, c(R(66, 12, 96, 60, 4), C.cream), ln("M76 26h60M76 36h44", C.blue, 3), c(L2(136, 22, 154, 32, 134, 42), C.red), c(R(44, 34, 116, 150, 8), "#1f4d3c"), ht(R(44, 34, 116, 150, 8), "#000", 6, 0.2), ln(R(54, 44, 96, 130, 5), C.gold, 2), ln(O(102, 94, 27) + "M75 94h54M102 67v54M102 67C84 82 84 106 102 121C120 106 120 82 102 67", C.gold, 3.5), T("PASSPORT", "A", 17, 102, 150, C.gold, { sp: 1.6 }), p(R(92, 158, 20, 9, 2), C.gold))]);
+  S("passport", "جواز سفر", "Passport", "travel", "جواز سفر فيزا هجرة visa", "vintage,student,magazine", () => [ro(8, 100, 100, c(R(66, 12, 96, 60, 4), C.cream), ln("M76 26h60M76 36h44", C.blue, 3), c(L2(136, 22, 154, 32, 134, 42), C.red), c(R(44, 34, 116, 150, 8), "#1f4d3c"), ht(R(44, 34, 116, 150, 8), "#000", 6, 0.2), ln(R(54, 44, 96, 130, 5), C.gold, 2), ln(O(102, 94, 27) + "M75 94h54M102 67v54M102 67C84 82 84 106 102 121C120 106 120 82 102 67", C.gold, 3.5), T3("PASSPORT", "A", 17, 102, 150, C.gold, { sp: 1.6 }), p(R(92, 158, 20, 9, 2), C.gold))]);
   S("camera", "كاميرا", "Camera", "travel", "كاميرا تصوير صور ذكريات photo", "vintage,magazine,editorial", () => [
     c(R(36, 38, 34, 18, 4), C.ink),
     c(L2(78, 54, 88, 28, 124, 28, 134, 54), C.gray),
@@ -1788,13 +1976,13 @@
     c("M8 10H150a8 8 0 0 0 16 0H212V100H166a8 8 0 0 0 -16 0H8z", C.white),
     c("M8 10H150a8 8 0 0 0 16 0H212V34H8z", C.blue),
     ln("M158 24V94", C.gray, 2, 'stroke-dasharray="4 5"'),
-    T("BGW", "A", 25, 38, 72, C.ink),
-    T("2027", "A", 21, 131, 71, C.red),
+    T3("BGW", "A", 25, 38, 72, C.ink),
+    T3("2027", "A", 21, 131, 71, C.red),
     g("translate(66 50) scale(.17)", p("M0 98C22 80 60 82 150 84C194 90 194 108 150 118H42zM96 100L46 12h26l70 82zM92 108L46 190h26l70 -80z", C.blue)),
     ln("M18 84h50M80 84h32", C.gray, 4),
-    T("DREAM", "A", 13, 185, 52, C.ink),
+    T3("DREAM", "A", 13, 185, 52, C.ink),
     [172, 176, 181, 184, 190, 193, 198].map((x, i) => p(R(x, 62, i % 2 ? 1.6 : 3, 30), C.ink)),
-    T("BOARDING", "A", 13, 40, 28, C.white, { sp: 1 })
+    T3("BOARDING", "A", 13, 40, 28, C.white, { sp: 1 })
   )], [220, 112]);
   S("balloon", "منطاد", "Hot-air balloon", "travel", "منطاد مغامرة حلم سماء adventure sky", "pastel,vintage,coquette", () => [
     c("M100 12C46 12 26 52 34 84C42 112 74 126 82 146H118C126 126 158 112 166 84C174 52 154 12 100 12z", C.coral),
@@ -2031,7 +2219,7 @@
 
   // src/library/decor.js
   var A2 = [];
-  var S2 = (id, ar, en, kw, st4, art, size = [200, 200], cat = "decor") => A2.push({ id, ar, en, cat, kw, st: st4, art, w: size[0], h: size[1] });
+  var S2 = (id, ar2, en, kw, st4, art, size = [200, 200], cat = "decor") => A2.push({ id, ar: ar2, en, cat, kw, st: st4, art, w: size[0], h: size[1] });
   var W2 = (...a) => S2(...a.slice(0, 6), a[6] || [260, 56], "tape");
   var N = (...a) => S2(...a.slice(0, 6), a[6] || [200, 200], "paper");
   var bow = (k2, k22, k3, tex) => {
@@ -2087,7 +2275,7 @@
   S2("crown", "تاج مرسوم", "Doodle crown", "تاج ملكة ملك crown queen", "coquette,luxe,bold", () => [c("M24 116L12 34L62 74L100 14L138 74L188 34L176 116z", C.mus), ln("M34 104L26 58L64 88L100 38L136 88L174 58L166 104z", "#b87408", 3), c(R(22, 112, 156, 20, 6), C.gold), [[12, 32], [100, 14], [188, 32]].map(([x, y]) => c(O(x, y, 9), C.red)), [50, 100, 150].map((x, i) => c(O(x, 122, 6), i === 1 ? C.red : C.sky))], [200, 142]);
   S2("washi-corner", "زوايا ألبوم", "Photo corners", "زاوية صورة البوم corner", "vintage,editorial,kraft", () => [c(L2(10, 10, 110, 10, 10, 110), C.ink), p(L2(22, 22, 78, 22, 22, 78), C.gold), c(L2(190, 190, 90, 190, 190, 90), C.ink), p(L2(178, 178, 122, 178, 178, 122), C.gold)]);
   S2("lace", "شريط دانتيل", "Lace strip", "دانتيل ابيض شريط lace", "coquette,vintage", () => [Array.from({ length: 13 }, (_, i) => [c(O(20 + i * 18.4, 40, 13), C.white), p(O(20 + i * 18.4, 42, 5), "#f4b9cb")]), c(R(6, 10, 248, 30), C.white), Array.from({ length: 16 }, (_, i) => p(heart(16 + i * 15.2, 25, 4.4), "#f4b9cb"))], [260, 58], "tape");
-  var D = (id, ar, en, kw, art, size) => S2(id, ar, en, kw, "editorial,student,bold,minimal", art, size, "doodle");
+  var D = (id, ar2, en, kw, art, size) => S2(id, ar2, en, kw, "editorial,student,bold,minimal", art, size, "doodle");
   D("arrow-loop", "سهم ملتف", "Loop arrow", "سهم اتجاه arrow", () => [ln("M12 96C60 20 126 20 118 66C112 100 74 92 86 62C100 26 160 40 194 86", C.ink, 7), ln("M164 88L196 90L192 58", C.ink, 7)], [208, 108]);
   D("arrow-brush", "سهم فرشاة", "Brush arrow", "سهم احمر arrow", () => [c("M8 62C60 40 110 38 150 44L142 14L206 56L146 96L150 70C104 64 58 68 14 86z", C.red)], [214, 106]);
   D("arrow-dashed", "سهم مسار", "Dashed path arrow", "مسار طريق خطوات path", () => [ln("M12 18C16 96 110 20 122 88C128 130 172 118 188 82", C.blue, 6, 'stroke-dasharray="4 14"'), ln("M168 88L190 78L196 104", C.blue, 6), c(O(14, 16, 9), C.red)], [208, 134]);
@@ -2109,7 +2297,7 @@
   W2("tape-gold", "شريط ذهبي", "Gold foil tape", "شريط ذهب فخم gold", "luxe", () => [p(ends(11), C.gold), sp(ends(11), "#fff", 62, 60, 0.35, 0.2), ln("M12 12H248M12 44H248", "#8a5a14", 1.4)]);
   W2("tape-kilim", "واشي سدو عراقي", "Kilim washi", "سدو تراث عراقي نقشة kilim pattern", "kraft,vintage", () => [p(ends(13), "#a3192b"), clip(ends(13), Array.from({ length: 9 }, (_, i) => [p(L2(10 + i * 30, 28, 25 + i * 30, 12, 40 + i * 30, 28, 25 + i * 30, 44), i % 2 ? C.mus : C.cream), p(L2(18 + i * 30, 28, 25 + i * 30, 20, 32 + i * 30, 28, 25 + i * 30, 36), C.navy)]), p(R(0, 6, 260, 4) + R(0, 46, 260, 4), C.ink))]);
   W2("tape-kraft", "لاصق كرافت", "Kraft tape", "شريط بني لاصق kraft", "kraft,vintage,corkboard", () => [p(ends(15), "#d3a873"), sp(ends(15), "#b98a55", 5, 90, 0.25), ln("M14 14H246M14 42H246", "#a4713c", 1, 'opacity=".5"')]);
-  W2("tape-ruler", "شريط مسطرة", "Ruler tape", "مسطرة قياس ruler", "student,minimal", () => [p(ends(17), C.white), Array.from({ length: 24 }, (_, i) => ln(`M${16 + i * 10} 6v${i % 5 ? 12 : 22}`, C.ink, 1.8)), [0, 1, 2, 3, 4].map((i) => T(String(i + 1), "A", 15, 24 + i * 50, 44, C.red, { a: "l" }))]);
+  W2("tape-ruler", "شريط مسطرة", "Ruler tape", "مسطرة قياس ruler", "student,minimal", () => [p(ends(17), C.white), Array.from({ length: 24 }, (_, i) => ln(`M${16 + i * 10} 6v${i % 5 ? 12 : 22}`, C.ink, 1.8)), [0, 1, 2, 3, 4].map((i) => T3(String(i + 1), "A", 15, 24 + i * 50, 44, C.red, { a: "l" }))]);
   N("torn-ruled", "ورقة دفتر ممزقة", "Torn ruled paper", "ورقة دفتر ممزقة سطور note", "student,vintage,magazine", () => [c(torn(10, 10, 220, 150, 21, "rb", 5), C.white), ru(torn(10, 10, 220, 150, 21, "rb", 5), C.sky, 17, 0.9, 1.3), ln("M40 12V156", C.coral, 1.6), [34, 74, 114].map((y) => p(O(24, y, 5), "#c4cbd8"))], [240, 170]);
   N("torn-news", "قصاصة جريدة", "Newspaper scrap", "جريدة قصاصة مجلة news magazine", "magazine,vintage,editorial", () => [c(torn(10, 10, 220, 140, 33, "trbl", 5), "#ece6da"), clip(torn(10, 10, 220, 140, 33, "trbl", 5), g("translate(20 58)", nw(R(0, 0, 94, 90)), nw(R(104, 0, 100, 90))), p(R(22, 24, 130, 9) + R(22, 39, 86, 7), C.ink), p(R(168, 20, 46, 32), "#8f8b84"), ht(R(168, 20, 46, 32), "#000", 4, 0.5))], [240, 160]);
   N("torn-kraft", "ورق كرافت ممزق", "Torn kraft", "ورق بني كرافت note", "kraft,vintage,corkboard", () => [c(torn(8, 10, 224, 130, 44, "trbl", 6), "#e9d3ae"), c(torn(14, 16, 212, 118, 45, "trbl", 5), C.kraft), ht(torn(14, 16, 212, 118, 45, "trbl", 5), "#5b3410", 7, 0.18, 0.16)], [240, 150]);
@@ -2119,7 +2307,7 @@
   N("tag-kraft", "بطاقة معلقة", "Kraft tag", "بطاقة تاك سعر tag label", "kraft,vintage", () => [c("M44 22H196V118H44L10 88V52z", C.kraft), ln("M50 30H188V110H48L18 86V56z", "#8a5a2c", 1.6, 'stroke-dasharray="5 4"'), c(O(38, 70, 12), C.cream), p(O(38, 70, 6), "#5b3410"), ln("M38 70C20 50 24 20 4 10M38 70C18 72 10 40 2 36", C.white, 3)], [206, 136]);
   N("ticket", "تذكرة", "Admit-one ticket", "تذكرة سينما دخول ticket", "magazine,vintage,bold", () => {
     const d = "M10 12H230V46a14 14 0 0 0 0 28V108H10V74a14 14 0 0 0 0 -28z";
-    return [c(d, C.red), ln("M20 22H220V40M20 22V40M20 98H220V80M20 98V80", "#fff", 2.2), T("ADMIT", "A", 34, 118, 58, C.white, { sp: 5 }), T("ONE DREAM", "A", 21, 118, 86, C.butter, { sp: 4 }), ln("M54 18V102M184 18V102", "#fff", 2, 'stroke-dasharray="5 5"'), [36, 204].map((x) => c(star(x, 60, 9), C.butter))];
+    return [c(d, C.red), ln("M20 22H220V40M20 22V40M20 98H220V80M20 98V80", "#fff", 2.2), T3("ADMIT", "A", 34, 118, 58, C.white, { sp: 5 }), T3("ONE DREAM", "A", 21, 118, 86, C.butter, { sp: 4 }), ln("M54 18V102M184 18V102", "#fff", 2, 'stroke-dasharray="5 5"'), [36, 204].map((x) => c(star(x, 60, 9), C.butter))];
   }, [240, 120]);
   N("ticket-blank", "تذكرة فارغة", "Blank ticket", "تذكرة فارغة كتابة ticket", "coquette,pastel,vintage", () => {
     const d = "M10 12H230V46a14 14 0 0 0 0 28V108H10V74a14 14 0 0 0 0 -28z";
@@ -2134,9 +2322,9 @@
     for (let i = 0; i < m; i++) d += `v${-(b2 / 2 - r)}a${r} ${r} 0 0 0 0 ${-2 * r}v${-(b2 / 2 - r)}`;
     return d + "z";
   };
-  N("stamp-palm", "طابع نخلة", "Palm postage stamp", "طابع بريد نخلة عراق stamp", "vintage,kraft,magazine", () => [c(stampEdge(8, 8, 144, 180), C.white), c(R(22, 22, 116, 152), C.coral), c(O(80, 92, 34), C.butter), ln("M80 154C84 126 82 106 78 88", C.brown, 7), [-90, 90, -50, 50, -10, 20].map((a, i) => g(`translate(78 88) rotate(${a})`, c("M0 0C10 -14 8 -36 0 -50C-5 -34 -6 -14 0 0z", i % 2 ? C.green : C.forest))), c("M22 150C60 138 100 158 138 146V174H22z", C.blue), T("2027", "A", 17, 112, 44, C.white)], [160, 196]);
-  N("stamp-moon", "طابع قمر", "Moon postage stamp", "طابع بريد قمر ليل stamp", "luxe,vintage,pastel", () => [c(stampEdge(8, 8, 180, 144), C.white), c(R(22, 22, 152, 116), C.navy), c("M112 40A38 38 0 1 0 138 100A32 32 0 0 1 112 40z", C.butter), [[42, 44], [60, 112], [146, 48], [44, 84]].map(([x, y]) => p(star(x, y, 7, 2.4, 4), C.white)), c("M22 124C60 108 120 132 174 116V138H22z", C.plum), T("DREAM", "A", 14, 146, 132, C.white, { sp: 2 })], [196, 160]);
-  N("postmark", "ختم بريد", "Postmark", "ختم بريد تاريخ postmark", "vintage,magazine,editorial", () => [g("", ln(O(74, 74, 62), C.ink, 4), ln(O(74, 74, 42), C.ink, 2.5), T("BAGHDAD", "A", 17, 74, 28, C.ink, { sp: 3 }), T("01.01", "A", 21, 74, 72, C.ink), T("2027", "A", 21, 74, 96, C.ink), T("DREAMS", "A", 13, 74, 130, C.ink, { sp: 3 })), [50, 64, 78, 92].map((y) => ln(`M140 ${y}C160 ${y - 10} 172 ${y + 10} 190 ${y}S220 ${y - 10} 240 ${y}`, C.ink, 3.5))], [246, 148]);
+  N("stamp-palm", "طابع نخلة", "Palm postage stamp", "طابع بريد نخلة عراق stamp", "vintage,kraft,magazine", () => [c(stampEdge(8, 8, 144, 180), C.white), c(R(22, 22, 116, 152), C.coral), c(O(80, 92, 34), C.butter), ln("M80 154C84 126 82 106 78 88", C.brown, 7), [-90, 90, -50, 50, -10, 20].map((a, i) => g(`translate(78 88) rotate(${a})`, c("M0 0C10 -14 8 -36 0 -50C-5 -34 -6 -14 0 0z", i % 2 ? C.green : C.forest))), c("M22 150C60 138 100 158 138 146V174H22z", C.blue), T3("2027", "A", 17, 112, 44, C.white)], [160, 196]);
+  N("stamp-moon", "طابع قمر", "Moon postage stamp", "طابع بريد قمر ليل stamp", "luxe,vintage,pastel", () => [c(stampEdge(8, 8, 180, 144), C.white), c(R(22, 22, 152, 116), C.navy), c("M112 40A38 38 0 1 0 138 100A32 32 0 0 1 112 40z", C.butter), [[42, 44], [60, 112], [146, 48], [44, 84]].map(([x, y]) => p(star(x, y, 7, 2.4, 4), C.white)), c("M22 124C60 108 120 132 174 116V138H22z", C.plum), T3("DREAM", "A", 14, 146, 132, C.white, { sp: 2 })], [196, 160]);
+  N("postmark", "ختم بريد", "Postmark", "ختم بريد تاريخ postmark", "vintage,magazine,editorial", () => [g("", ln(O(74, 74, 62), C.ink, 4), ln(O(74, 74, 42), C.ink, 2.5), T3("BAGHDAD", "A", 17, 74, 28, C.ink, { sp: 3 }), T3("01.01", "A", 21, 74, 72, C.ink), T3("2027", "A", 21, 74, 96, C.ink), T3("DREAMS", "A", 13, 74, 130, C.ink, { sp: 3 })), [50, 64, 78, 92].map((y) => ln(`M140 ${y}C160 ${y - 10} 172 ${y + 10} 190 ${y}S220 ${y - 10} 240 ${y}`, C.ink, 3.5))], [246, 148]);
   N("polaroid", "إطار بولارويد فارغ", "Blank polaroid", "اطار صورة بولارويد frame", "vintage,coquette,editorial", () => [c(R(10, 10, 160, 192, 3), "#fdfdfb"), c(R(22, 22, 136, 134), "#2b3350"), p(L2(22, 156, 22, 90, 100, 22, 158, 22), "#fff", 'opacity=".08"')], [180, 212]);
   N("filmstrip", "شريط فلم", "Film strip", "فلم سينما شريط film", "editorial,magazine,bold", () => [c(R(8, 8, 264, 92, 3), C.ink), Array.from({ length: 16 }, (_, i) => p(R(15 + i * 16.2, 14, 8, 9, 2) + R(15 + i * 16.2, 85, 8, 9, 2), "#f2f4f8")), [[16, C.coral, C.butter], [102, C.sky, C.white], [188, C.plum, C.mus]].map(([x, a, b2]) => [p(R(x, 29, 78, 50, 2), a), p(O(x + 50, 48, 11), b2), p(`M${x} 79V66C${x + 24} 52 ${x + 50} 72 ${x + 78} 60V79z`, C.navy)])], [280, 108]);
   N("envelope", "ظرف كرافت", "Kraft envelope", "ظرف رسالة envelope", "kraft,vintage", () => [c(R(10, 20, 200, 126, 4), "#d6ab74"), c(L2(10, 146, 92, 80, 128, 80, 210, 146), "#c99c69"), c("M10 24V20H210V24L118 94Q110 100 102 94z", "#dfb884"), ln("M10 24L102 94Q110 100 118 94L210 24", "#a4713c", 1.6), c(O(110, 92, 14), C.red), c(heart(110, 92, 8), C.white)], [220, 156]);
@@ -2151,10 +2339,10 @@
 
   // src/library/marks.js
   var A3 = [];
-  var S3 = (id, ar, en, cat, kw, st4, art, size = [200, 200]) => A3.push({ id, ar, en, cat, kw, st: st4, art, w: size[0], h: size[1] });
+  var S3 = (id, ar2, en, cat, kw, st4, art, size = [200, 200]) => A3.push({ id, ar: ar2, en, cat, kw, st: st4, art, w: size[0], h: size[1] });
   var F = R(0, 0, 240, 180);
   var card = (...x) => clip(F, ...x, ht(F, "#1a1030", 5, 0.07));
-  var scene = (id, ar, en, kw, st4, art) => S3(id, ar, en, "scene", kw, st4, () => card(...art()), [240, 180]);
+  var scene = (id, ar2, en, kw, st4, art) => S3(id, ar2, en, "scene", kw, st4, () => card(...art()), [240, 180]);
   var stars = (n, seed, h2) => {
     const r = rng2(seed);
     return Array.from({ length: n }, () => p(O(Math.round(r() * 240), Math.round(r() * h2), r() * 1.4 + 0.7), "#fff"));
@@ -2172,10 +2360,10 @@
   scene("sc-stars", "ليلة صافية", "Starry night", "نجوم ليل صحراء امنية desert wish", "luxe,pastel,vintage", () => [p(F, "#251e52"), p(R(0, 60, 240, 60), "#3f2f77"), p("M20 0C70 40 120 60 240 74V40C160 34 110 20 70 0z", "#6a55a8", 'opacity=".6"'), stars(60, 9, 110), ln("M170 18L132 40", "#fff", 2.5), p(star(172, 17, 6, 2, 4), "#fff"), p("M0 128C60 104 120 134 170 116S220 118 240 122V180H0z", "#8a4a6b"), p("M0 146C50 130 100 158 150 142S220 140 240 148V180H0z", "#5c2f52"), c(L2(70, 118, 98, 152, 42, 152), C.coral), p(L2(70, 126, 80, 152, 60, 152), C.butter)]);
   scene("sc-garden", "حديقة البيت", "Home garden", "حديقة ورد بيت عائلة garden", "coquette,vintage,kraft", () => [p(F, "#cdeaf4"), c(R(130, 48, 90, 80), C.cream), c(L2(175, 16, 232, 56, 118, 56), C.red), c(R(164, 88, 24, 42, 2), C.blue), c(R(138, 74, 18, 20), C.sky), c(R(196, 74, 18, 20), C.sky), p("M0 118C80 104 160 122 240 112V180H0z", "#79bd7a"), Array.from({ length: 12 }, (_, i) => c(L2(4 + i * 20, 118, 10 + i * 20, 110, 16 + i * 20, 118, 16 + i * 20, 146, 4 + i * 20, 146), C.white)), ln("M0 126H240", C.white, 5), [[20, 158, C.red], [48, 164, C.mus], [78, 156, C.pink], [110, 166, C.red], [142, 158, C.lilac], [172, 164, C.mus], [204, 156, C.pink], [228, 166, C.red]].map(([x, y, k2]) => [petals(x, y, 13, 6, 4, k2, p), p(O(x, y, 3.4), C.white)]), c(O(54, 76, 30, 26), C.green), c(R(50, 96, 8, 26), C.brown)]);
   scene("sc-cap", "يوم التخرج", "Graduation day", "تخرج قبعات فرح نجاح جامعة graduation", "student,magazine,bold", () => [p(F, "#f7c948"), Array.from({ length: 12 }, (_, i) => p(L2(120, 200, Math.round(120 + 260 * Math.cos(i * 30 * Math.PI / 180)), Math.round(200 + 260 * Math.sin(i * 30 * Math.PI / 180)), Math.round(120 + 260 * Math.cos((i * 30 + 15) * Math.PI / 180)), Math.round(200 + 260 * Math.sin((i * 30 + 15) * Math.PI / 180))), "#fbdc7e")), [[60, 46, -18, 0.42], [170, 34, 14, 0.46], [118, 84, -4, 0.62]].map(([x, y, a, s]) => g(`translate(${x} ${y}) rotate(${a}) scale(${s})`, c("M-48 14v34c14 16 82 16 96 0v-34z", C.navy), c(L2(0, -42, 90, 0, 0, 42, -90, 0), C.ink), ln("M0 0C30 4 60 6 64 20V50", C.red, 5), c("M58 48h12l4 24H54z", C.red))), [30, 70, 110, 150, 190, 222].map((x, i) => [c(R(x - 9, 150 - i % 2 * 6, 18, 40, 6), [C.navy, C.plum][i % 2]), c(O(x, 142 - i % 2 * 6, 10), i % 2 ? C.skin : "#c98a5e"), ln(`M${x - 8} 158L${x - 18} 128M${x + 8} 158L${x + 18} 128`, [C.navy, C.plum][i % 2], 6)])]);
-  var badge = (id, ar, en, kw, k2, k22, art) => S3("hb-" + id, ar, en, "habit", kw, "student,minimal,pastel,bold", () => [c(scallop(100, 100, 84, 20), k2), c(O(100, 100, 72), k22), ln(O(100, 100, 64), k2, 2.5, 'stroke-dasharray="2 7"'), art()]);
+  var badge = (id, ar2, en, kw, k2, k22, art) => S3("hb-" + id, ar2, en, "habit", kw, "student,minimal,pastel,bold", () => [c(scallop(100, 100, 84, 20), k2), c(O(100, 100, 72), k22), ln(O(100, 100, 64), k2, 2.5, 'stroke-dasharray="2 7"'), art()]);
   badge("water", "أشرب ماي", "Drink water", "ماي ماء شرب 8 اكواب water", C.blue, "#e3f3fb", () => [c("M72 62H128L120 140H80z", "#fff"), c("M76 84H124L118 136H82z", C.sky), ln("M104 40L112 76", C.red, 6)]);
   badge("read", "أقرأ كل يوم", "Read daily", "قراءة كتاب صفحات read", C.plum, "#f0e8fb", () => [c("M100 72C80 56 56 58 48 62V130C64 124 84 126 100 138z", C.white), c("M100 72C120 56 144 58 152 62V130C136 124 116 126 100 138z", "#fff"), ln("M58 78C70 74 82 76 90 82M58 94C70 90 82 92 90 98M110 82C118 76 130 74 142 78M110 98C118 92 130 90 142 94", C.plum, 3)]);
-  badge("sleep", "أنام بوقت", "Sleep on time", "نوم بدري ليل sleep", C.navy, "#dfe3fb", () => [c("M112 50A48 48 0 1 0 146 118A40 40 0 0 1 112 50z", C.mus), T("Z", "A", 30, 128, 88, C.navy), T("Z", "A", 20, 146, 66, C.navy)]);
+  badge("sleep", "أنام بوقت", "Sleep on time", "نوم بدري ليل sleep", C.navy, "#dfe3fb", () => [c("M112 50A48 48 0 1 0 146 118A40 40 0 0 1 112 50z", C.mus), T3("Z", "A", 30, 128, 88, C.navy), T3("Z", "A", 20, 146, 66, C.navy)]);
   badge("walk", "أمشي 30 دقيقة", "Walk 30 min", "مشي رياضة خطوات walk", C.green, "#e4f5ea", () => [[84, 118, -12], [122, 80, 14]].map(([x, y, a]) => ro(a, x, y, c(O(x, y - 8, 13, 19), C.forest), c(O(x, y + 24, 9, 9), C.forest))));
   badge("phone", "أقلل الموبايل", "Less phone", "موبايل سوشيال تركيز phone detox", C.red, "#fde8e3", () => [c(R(78, 48, 44, 92, 8), C.ink), p(R(83, 58, 34, 66, 2), C.sky), ln("M54 54L146 146", "#fff", 16), ln("M54 54L146 146", C.red, 9)]);
   badge("save", "أوفر كل أسبوع", "Save weekly", "ادخار توفير فلوس save", C.gold, "#fff4d8", () => [c(O(100, 100, 36), C.mus), c(O(100, 100, 26), C.butter), ln("M100 84V116M88 104L100 116L112 104", C.brown, 6), ln("M58 138H142", C.brown, 6)]);
@@ -2183,29 +2371,29 @@
   badge("family", "أتصل بأهلي", "Call family", "اهل عائلة اتصال call", C.rose, "#fde6ee", () => [c("M64 58C58 100 100 144 142 138C152 134 150 122 144 116L124 106C116 104 114 112 108 114C98 110 90 100 86 92C88 86 96 84 94 76L84 58C78 52 68 50 64 58z", C.rose), c(heart(128, 70, 16), C.red)]);
   badge("gym", "أتمرن", "Work out", "رياضة جم تمرين gym", C.ink, "#e7eaf2", () => ro(-20, 100, 100, c(R(70, 94, 60, 12, 3), C.gray), c(R(54, 70, 18, 60, 5), C.red), c(R(128, 70, 18, 60, 5), C.red), c(R(44, 80, 12, 40, 4), C.ink), c(R(144, 80, 12, 40, 4), C.ink)));
   badge("food", "آكل صحي", "Eat well", "اكل صحي خضار food", "#57ab79", "#ecf8ee", () => [c("M100 146C74 116 78 84 84 74H116C122 84 126 116 100 146z", "#f08a2c"), ln("M88 92h14M100 106h12M92 118h10", "#b85c0c", 3), leaf(94, 76, 34, 10, -22, C.green), leaf(100, 74, 38, 10, 0, C.forest), leaf(106, 76, 34, 10, 22, C.green)]);
-  badge("language", "أتعلم لغة", "Learn a language", "لغة انكليزي كورس language", C.blue, "#e6eefc", () => [c("M48 58H112q8 0 8 8V98q0 8 -8 8H78L60 120V106H48q-6 0 -6 -8V66q0 -8 6 -8z", C.blue), T("Hi", "F", 38, 81, 95, "#fff"), c("M94 100H152q8 0 8 8V132q0 8 -8 8H146V152L130 140H94q-8 0 -8 -8V108q0 -8 8 -8z", C.mus), [104, 122, 140].map((x) => p(O(x, 120, 5), C.ink))]);
+  badge("language", "أتعلم لغة", "Learn a language", "لغة انكليزي كورس language", C.blue, "#e6eefc", () => [c("M48 58H112q8 0 8 8V98q0 8 -8 8H78L60 120V106H48q-6 0 -6 -8V66q0 -8 6 -8z", C.blue), T3("Hi", "F", 38, 81, 95, "#fff"), c("M94 100H152q8 0 8 8V132q0 8 -8 8H146V152L130 140H94q-8 0 -8 -8V108q0 -8 8 -8z", C.mus), [104, 122, 140].map((x) => p(O(x, 120, 5), C.ink))]);
   badge("journal", "أكتب يومياتي", "Journal", "كتابة يوميات امتنان write", C.kraft, "#fbf1e0", () => [c(R(66, 50, 62, 92, 4), C.coral), c(R(74, 50, 54, 92, 3), C.white), ln("M84 72h34M84 86h34M84 100h22", C.brown, 3), ro(34, 128, 108, c(R(122, 66, 11, 66, 2), C.blue), c(L2(122, 132, 133, 132, 127.5, 148), "#f1d3a8"))]);
   badge("wake", "أكعد من وقت", "Wake up early", "كعدة صباح منبه بدري early", C.mus, "#fff6dd", () => [c(O(74, 66, 15), C.red), c(O(126, 66, 15), C.red), ln("M72 134L62 146M128 134L138 146", C.ink, 7), c(O(100, 104, 42), C.red), c(O(100, 104, 32), C.white), ln("M100 82V104L116 112", C.ink, 6)]);
   badge("study", "ساعة تركيز", "Focus hour", "تركيز دراسة ساعة مؤقت focus", C.red, "#fdeae5", () => [c(R(66, 48, 68, 9, 3), C.brown), c(R(66, 143, 68, 9, 3), C.brown), c("M72 57H128C128 84 108 90 108 100C108 110 128 116 128 143H72C72 116 92 110 92 100C92 90 72 84 72 57z", "#fff"), p("M80 74H120C116 86 104 90 100 98C96 90 84 86 80 74zM78 143C80 126 96 126 100 112C104 126 120 126 122 143z", C.mus)]);
   badge("clean", "أرتب غرفتي", "Tidy up", "ترتيب تنظيف غرفة clean", C.mint, "#eaf8f2", () => [ro(28, 100, 96, c(R(96, 34, 8, 74, 3), C.brown), c(R(80, 104, 40, 14, 4), C.red), c(L2(80, 118, 120, 118, 130, 158, 70, 158), C.mus), ln("M84 126L78 154M96 126L94 154M108 126L110 154M116 126L122 154", "#b87408", 2.6)), c(star(62, 72, 13, 4, 4), C.green)]);
   badge("kind", "أساعد شخص", "Help someone", "مساعدة عطاء صدقة خير kindness", C.coral, "#ffefe9", () => [c("M44 118C60 104 80 106 94 114H116q8 4 2 12H96C114 128 128 116 146 106C156 104 158 112 152 118C136 136 118 146 98 146C80 146 66 138 44 138z", C.skin), c(heart(104, 78, 26), C.red)]);
-  var DT = (id, ar, en, kw, st4, art, size) => S3(id, ar, en, "date", kw, st4, art, size);
-  DT("y27-magazine", "2027 قص مجلة", "2027 magazine cut", "2027 سنة جديدة راس السنة new year", "magazine,bold,editorial", () => [["2", "A", C.red, C.white, -6], ["0", "F", C.butter, C.ink, 5], ["2", "P", C.blue, C.white, -3], ["7", "A", C.ink, C.butter, 7]].map(([t3, f3, k2, k22, a], i) => ro(a, 38 + i * 62, 62, c(torn(10 + i * 62, 14 + i % 2 * 5, 58, 88, 100 + i, "trbl", 2.4), k2), i === 1 ? sp(torn(10 + i * 62, 19, 58, 88, 101, "trbl", 2.4), C.mus, 9, 45, 0.5) : i === 2 ? ht(torn(10 + i * 62, 14, 58, 88, 102, "trbl", 2.4), "#000", 5, 0.2) : "", T(t3, f3, 74, 39 + i * 62, 86 + i % 2 * 5, k22))), [264, 122]);
-  DT("y27-balloon", "2027 بالونات", "2027 balloons", "2027 بالون حفلة party", "coquette,pastel", () => [..."2027"].map((t3, i) => [ln(`M${38 + i * 62} 96C${30 + i * 62} 116 ${46 + i * 62} 128 ${38 + i * 62} 146`, C.gray, 1.8), T(t3, "P", 96, 38 + i * 62, 92 - i % 2 * 8, "#c94f78", { x: 'stroke="#c94f78" stroke-width="120" stroke-linejoin="round"' }), T(t3, "P", 96, 38 + i * 62, 90 - i % 2 * 8, i % 2 ? "#ffc2d5" : C.pink, { x: `stroke="${i % 2 ? "#ffc2d5" : C.pink}" stroke-width="80" stroke-linejoin="round"` }), p(O(26 + i * 62, 36 - i % 2 * 8, 4, 8), "#fff", 'opacity=".9"')]), [262, 150]);
-  DT("y27-gold", "2027 ذهبي", "2027 gold", "2027 ذهب فخم luxe", "luxe,vintage", () => [c(R(8, 8, 244, 104, 4), "#17152b"), ln(R(16, 16, 228, 88, 2), C.gold, 2), T("2027", "F", 84, 130, 88, "#8a5a14", { sp: 4 }), T("2027", "F", 84, 128, 85, C.mus, { sp: 4 }), [[30, 30], [230, 30], [30, 90], [230, 90]].map(([x, y]) => p(star(x, y, 9, 2.6, 4), C.butter))], [260, 120]);
-  DT("y27-stamp", "ختم 2027", "2027 rubber stamp", "2027 ختم stamp", "editorial,student,kraft", () => [ro(-8, 110, 55, ln(R(12, 14, 196, 82, 8), C.red, 7), ln(R(22, 24, 176, 62, 4), C.red, 2.5), T("2027", "A", 58, 110, 78, C.red, { sp: 9 }))], [220, 112]);
-  DT("y27-varsity", "2027 جامعي", "2027 varsity patch", "2027 جامعة تخرج college", "student,bold", () => [c("M20 30Q130 -4 240 30V104Q130 138 20 104z", C.navy), ln("M28 36Q130 6 232 36V98Q130 128 28 98z", C.mus, 3), T("2027", "A", 72, 130, 92, C.mus, { sp: 6 }), T("CLASS OF", "A", 15, 130, 25, C.white, { sp: 3 })], [260, 134]);
-  var cal = (id, ar, en, name, first, days, k2) => DT(id, ar, en, "تقويم شهر جدول calendar " + name, "student,minimal,pastel", () => [c(R(8, 14, 184, 180, 6), C.white), c("M8 20q0 -6 6 -6H186q6 0 6 6V56H8z", k2), T(name, "A", 26, 100, 46, C.white, { sp: 3 }), [40, 76, 124, 160].map((x) => [c(O(x, 14, 5), C.ink), ln(`M${x} 4v12`, C.gray, 4)]), Array.from({ length: days }, (_, i) => {
+  var DT = (id, ar2, en, kw, st4, art, size) => S3(id, ar2, en, "date", kw, st4, art, size);
+  DT("y27-magazine", "2027 قص مجلة", "2027 magazine cut", "2027 سنة جديدة راس السنة new year", "magazine,bold,editorial", () => [["2", "A", C.red, C.white, -6], ["0", "F", C.butter, C.ink, 5], ["2", "P", C.blue, C.white, -3], ["7", "A", C.ink, C.butter, 7]].map(([t3, f3, k2, k22, a], i) => ro(a, 38 + i * 62, 62, c(torn(10 + i * 62, 14 + i % 2 * 5, 58, 88, 100 + i, "trbl", 2.4), k2), i === 1 ? sp(torn(10 + i * 62, 19, 58, 88, 101, "trbl", 2.4), C.mus, 9, 45, 0.5) : i === 2 ? ht(torn(10 + i * 62, 14, 58, 88, 102, "trbl", 2.4), "#000", 5, 0.2) : "", T3(t3, f3, 74, 39 + i * 62, 86 + i % 2 * 5, k22))), [264, 122]);
+  DT("y27-balloon", "2027 بالونات", "2027 balloons", "2027 بالون حفلة party", "coquette,pastel", () => [..."2027"].map((t3, i) => [ln(`M${38 + i * 62} 96C${30 + i * 62} 116 ${46 + i * 62} 128 ${38 + i * 62} 146`, C.gray, 1.8), T3(t3, "P", 96, 38 + i * 62, 92 - i % 2 * 8, "#c94f78", { x: 'stroke="#c94f78" stroke-width="120" stroke-linejoin="round"' }), T3(t3, "P", 96, 38 + i * 62, 90 - i % 2 * 8, i % 2 ? "#ffc2d5" : C.pink, { x: `stroke="${i % 2 ? "#ffc2d5" : C.pink}" stroke-width="80" stroke-linejoin="round"` }), p(O(26 + i * 62, 36 - i % 2 * 8, 4, 8), "#fff", 'opacity=".9"')]), [262, 150]);
+  DT("y27-gold", "2027 ذهبي", "2027 gold", "2027 ذهب فخم luxe", "luxe,vintage", () => [c(R(8, 8, 244, 104, 4), "#17152b"), ln(R(16, 16, 228, 88, 2), C.gold, 2), T3("2027", "F", 84, 130, 88, "#8a5a14", { sp: 4 }), T3("2027", "F", 84, 128, 85, C.mus, { sp: 4 }), [[30, 30], [230, 30], [30, 90], [230, 90]].map(([x, y]) => p(star(x, y, 9, 2.6, 4), C.butter))], [260, 120]);
+  DT("y27-stamp", "ختم 2027", "2027 rubber stamp", "2027 ختم stamp", "editorial,student,kraft", () => [ro(-8, 110, 55, ln(R(12, 14, 196, 82, 8), C.red, 7), ln(R(22, 24, 176, 62, 4), C.red, 2.5), T3("2027", "A", 58, 110, 78, C.red, { sp: 9 }))], [220, 112]);
+  DT("y27-varsity", "2027 جامعي", "2027 varsity patch", "2027 جامعة تخرج college", "student,bold", () => [c("M20 30Q130 -4 240 30V104Q130 138 20 104z", C.navy), ln("M28 36Q130 6 232 36V98Q130 128 28 98z", C.mus, 3), T3("2027", "A", 72, 130, 92, C.mus, { sp: 6 }), T3("CLASS OF", "A", 15, 130, 25, C.white, { sp: 3 })], [260, 134]);
+  var cal = (id, ar2, en, name, first, days, k2) => DT(id, ar2, en, "تقويم شهر جدول calendar " + name, "student,minimal,pastel", () => [c(R(8, 14, 184, 180, 6), C.white), c("M8 20q0 -6 6 -6H186q6 0 6 6V56H8z", k2), T3(name, "A", 26, 100, 46, C.white, { sp: 3 }), [40, 76, 124, 160].map((x) => [c(O(x, 14, 5), C.ink), ln(`M${x} 4v12`, C.gray, 4)]), Array.from({ length: days }, (_, i) => {
     const q = i + first;
-    return T(String(i + 1), "A", 13, 26 + q % 7 * 24.6, 80 + Math.floor(q / 7) * 21, q % 7 === 6 ? k2 : C.ink);
+    return T3(String(i + 1), "A", 13, 26 + q % 7 * 24.6, 80 + Math.floor(q / 7) * 21, q % 7 === 6 ? k2 : C.ink);
   })], [200, 200]);
   cal("cal-jan", "تقويم كانون الثاني 2027", "January 2027 calendar", "JANUARY", 6, 31, C.red);
-  DT("tracker30", "متتبع 30 يوم", "30-day tracker", "متابعة عادة تحدي 30 يوم habit tracker", "student,minimal,bold", () => [c(R(8, 8, 224, 184, 6), "#fffef8"), c(R(8, 8, 224, 34, 6), C.green), T("30 DAYS", "A", 22, 120, 33, C.white, { sp: 4 }), Array.from({ length: 30 }, (_, i) => {
+  DT("tracker30", "متتبع 30 يوم", "30-day tracker", "متابعة عادة تحدي 30 يوم habit tracker", "student,minimal,bold", () => [c(R(8, 8, 224, 184, 6), "#fffef8"), c(R(8, 8, 224, 34, 6), C.green), T3("30 DAYS", "A", 22, 120, 33, C.white, { sp: 4 }), Array.from({ length: 30 }, (_, i) => {
     const x = 34 + i % 6 * 34, y = 60 + Math.floor(i / 6) * 28;
-    return [ln(O(x, y, 11), C.green, 2.2), T(String(i + 1), "A", 11, x, y + 4, C.gray)];
+    return [ln(O(x, y, 11), C.green, 2.2), T3(String(i + 1), "A", 11, x, y + 4, C.gray)];
   })], [240, 200]);
-  DT("month-strip", "شريط أشهر السنة", "Twelve-month strip", "اشهر السنة خطة year plan", "editorial,student", () => [c(R(6, 8, 308, 60, 3), C.white), ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"].map((m, i) => [p(R(8 + i * 25.4, 10, 24.4, 56), [C.sky, C.mint, C.butter, C.coral, C.pink, C.lilac][i % 6]), T(m, "A", 11, 20.4 + i * 25.4, 28, C.ink), ln(R(13 + i * 25.4, 38, 15, 15, 2), C.ink, 1.8)])], [320, 76]);
-  var num = (n, k2, k22, st4) => DT("num-" + n, "رقم " + n, "Number " + n, "رقم هدف ترتيب number goal " + n, st4, () => [n % 2 ? c(scallop(70, 70, 56, 14), k2) : ro(-6, 70, 70, c(torn(14, 14, 112, 112, n * 7, "trbl", 3), k2)), n % 2 ? ln(O(70, 70, 46), k22, 2, 'stroke-dasharray="5 5"') : "", T(String(n), "F", 84, 70, 99, k22)], [140, 140]);
+  DT("month-strip", "شريط أشهر السنة", "Twelve-month strip", "اشهر السنة خطة year plan", "editorial,student", () => [c(R(6, 8, 308, 60, 3), C.white), ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"].map((m, i) => [p(R(8 + i * 25.4, 10, 24.4, 56), [C.sky, C.mint, C.butter, C.coral, C.pink, C.lilac][i % 6]), T3(m, "A", 11, 20.4 + i * 25.4, 28, C.ink), ln(R(13 + i * 25.4, 38, 15, 15, 2), C.ink, 1.8)])], [320, 76]);
+  var num = (n, k2, k22, st4) => DT("num-" + n, "رقم " + n, "Number " + n, "رقم هدف ترتيب number goal " + n, st4, () => [n % 2 ? c(scallop(70, 70, 56, 14), k2) : ro(-6, 70, 70, c(torn(14, 14, 112, 112, n * 7, "trbl", 3), k2)), n % 2 ? ln(O(70, 70, 46), k22, 2, 'stroke-dasharray="5 5"') : "", T3(String(n), "F", 84, 70, 99, k22)], [140, 140]);
   num(1, C.red, C.white, "bold,student");
   num(2, C.blue, C.butter, "magazine,student");
   num(3, C.mus, C.ink, "pastel,student");
@@ -2213,9 +2401,9 @@
 
   // src/library/ink.js
   var A4 = [];
-  var inkMaker = (A12) => (id, ar, en, cat, c2, st4, art, size = [200, 220]) => A12.push({ id: "i-" + id, ar, en, cat, c: c2, kw: "", st: st4, art, w: size[0], h: size[1], look: "ink" });
+  var inkMaker = (A14) => (id, ar2, en, cat, c2, st4, art, size = [200, 220]) => A14.push({ id: "i-" + id, ar: ar2, en, cat, c: c2, kw: "", st: st4, art, w: size[0], h: size[1], look: "ink" });
   var S4 = inkMaker(A4);
-  var K = "#221a1e";
+  var K2 = "#221a1e";
   var RO = "#d98a8f";
   var TE = "#c4634a";
   var SA = "#9fae8f";
@@ -2229,42 +2417,42 @@
   var WO = "#b98a5e";
   var GO = "#d6a549";
   var b = (d, col) => `<path d="${d}" fill="${col}" transform="translate(-4 4)"/>`;
-  var k = (d, w2 = 2.6) => `<path d="${d}" fill="none" stroke="${K}" stroke-width="${w2}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  var f = (d, col = K) => `<path d="${d}" fill="${col}"/>`;
+  var k = (d, w2 = 2.6) => `<path d="${d}" fill="none" stroke="${K2}" stroke-width="${w2}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  var f = (d, col = K2) => `<path d="${d}" fill="${col}"/>`;
   var bk = (d, col, w2) => b(d, col) + k(d, w2);
   var dots = (n, x, y, w2, h2, r = 1.6) => Array.from({ length: n }, (_, i) => f(O(x + i * 47 % 100 / 100 * w2, y + i * 71 % 100 / 100 * h2, r))).join("");
   var flower = (x, y, r, col) => g(`translate(${x} ${y}) scale(${r / 20})`, b("M0-20C14-22 22-8 18 4 14 18-6 22-16 12-26 0-16-20 0-20z", col), k("M0-20C14-22 22-8 18 4 14 18-6 22-16 12-26 0-16-20 0-20zM-2-10c8-3 13 4 9 10-5 7-16 4-15-4 1-6 8-7 10-2 1 4-4 5-5 2M-12 6c4 8 16 9 22 2", 2.4));
   var lf = (x, y, a, s = 1, col = SA) => g(`translate(${x} ${y}) rotate(${a}) scale(${s})`, b("M0 0C10-8 11-26 0-38-11-26-10-8 0 0z", col), k("M0 0C10-8 11-26 0-38-11-26-10-8 0 0zM0 6V-30", 2));
   var wheel = (x, y, r) => f(O(x, y, r)) + f(O(x, y, r * 0.58), CR) + k(O(x, y, r * 0.58), 2) + k(`M${x} ${y - r * 0.5}V${y + r * 0.5}M${x - r * 0.5} ${y}H${x + r * 0.5}`, 2);
   S4("singer", "فنانة على المسرح", "Singer on stage", "party", "singer concert mic party", "editorial,collage,film", () => [b(O(100, 92, 78), BU), f("M92 48c-3-14 8-24 19-20 10 3 13 13 9 22 6 9 5 22 10 32-9 3-17 0-21-6l1 8c10 3 16 9 18 18 6 26-2 40 6 66 6 20 16 32 26 42-40 10-90 10-124 0 14-14 22-32 25-52 3-22-2-36 4-54 3-9 9-15 18-18l1-8c-9-6-10-20 8-30z", WI), f("M80 98C62 92 48 80 42 62l8-4c7 13 18 21 36 26zM120 96c16 4 28-6 34-22l10-26 8 4-9 30c-7 20-22 32-42 32z", "#5f1f30"), f("M162 50c-2-8 0-14 4-18l3 7 5-6 0 9 6-2-6 12z", "#5f1f30"), k("M50 58L36 40", 5), f(O(34, 37, 6)), k("M96 210c4-30 4-60 2-88M112 212c2-28 0-50-6-80M80 208c8-24 10-44 10-66", 1.6), dots(9, 78, 110, 44, 80, 1.5)]);
-  S4("mic", "مايك وأسلاك", "Microphone sketch", "party", "mic singer concert podcast", "editorial,film,bold", () => [ro(28, 100, 110, bk("M76 20h48c8 0 12 6 12 14v36c0 18-16 30-36 30S64 88 64 70V34c0-8 4-14 12-14z", SK), k("M64 44H136M64 62H136M84 20V96M100 20V100M116 20V96", 1.8), bk("M84 100h32l-6 92H90z", K === "" ? K : TE), k("M88 122h24", 2)), k("M62 196c-26 14-46-6-28-18 20-12 34 20 8 26", 2.4)]);
-  S4("guitar", "كيتار", "Guitar", "party", "music concert", "vintage,film,academia", () => [ro(26, 100, 110, bk("M100 92c22 0 30 12 28 26-2 10 10 16 12 34 2 26-16 40-40 40s-42-14-40-40c2-18 14-24 12-34-2-14 6-26 28-26z", WO), f(O(100, 136, 13)), bk("M94 14h12v104H94z", K === "" ? K : "#5b3a2a", 2), bk("M90 2h20v20H90z", "#5b3a2a", 2), k("M97 20V170M103 20V170", 1), k("M84 168h32", 4)), k("M30 60c8-6 10-20 6-30M44 70c10-8 14-26 10-40", 2)]);
+  S4("mic", "مايك وأسلاك", "Microphone sketch", "party", "mic singer concert podcast", "editorial,film,bold", () => [ro(28, 100, 110, bk("M76 20h48c8 0 12 6 12 14v36c0 18-16 30-36 30S64 88 64 70V34c0-8 4-14 12-14z", SK), k("M64 44H136M64 62H136M84 20V96M100 20V100M116 20V96", 1.8), bk("M84 100h32l-6 92H90z", K2 === "" ? K2 : TE), k("M88 122h24", 2)), k("M62 196c-26 14-46-6-28-18 20-12 34 20 8 26", 2.4)]);
+  S4("guitar", "كيتار", "Guitar", "party", "music concert", "vintage,film,academia", () => [ro(26, 100, 110, bk("M100 92c22 0 30 12 28 26-2 10 10 16 12 34 2 26-16 40-40 40s-42-14-40-40c2-18 14-24 12-34-2-14 6-26 28-26z", WO), f(O(100, 136, 13)), bk("M94 14h12v104H94z", K2 === "" ? K2 : "#5b3a2a", 2), bk("M90 2h20v20H90z", "#5b3a2a", 2), k("M97 20V170M103 20V170", 1), k("M84 168h32", 4)), k("M30 60c8-6 10-20 6-30M44 70c10-8 14-26 10-40", 2)]);
   S4("vinyl", "أسطوانة وأغنية", "Record", "party", "music singer party", "film,vintage,collage", () => [bk(R(22, 40, 124, 132, 3), TE), f(O(126, 106, 60)), k(O(126, 106, 46), 1), `<circle cx="126" cy="106" r="50" fill="none" stroke="#f6ead9" stroke-width="1"/><circle cx="126" cy="106" r="38" fill="none" stroke="#f6ead9" stroke-width="1"/>`, f(O(126, 106, 18), BU), f(O(126, 106, 3)), k("M34 158c20-30 40-36 52-34", 2), k(R(22, 40, 124, 132, 3))], [200, 210]);
   S4("disco", "كرة ديسكو", "Disco ball", "party", "disco party concert", "collage,film,coquette", () => [k("M100 0V38", 2.4), bk(O(100, 104, 66), SK), k("M36 92H164M34 112H166M42 132H158M42 72H158M58 54H142M58 154H142M100 38V170M78 41C60 80 60 128 78 167M122 41C140 80 140 128 122 167M56 56C38 86 38 122 56 152M144 56c18 30 18 66 0 96", 1.5), f(L2(66, 74, 82, 74, 80, 90, 64, 90), "#fff"), f(L2(122, 114, 138, 114, 136, 130, 120, 130), "#fff"), f(star(172, 40, 14, 3, 4)), f(star(28, 168, 11, 2.5, 4)), f(star(24, 52, 7, 2, 4))], [200, 190]);
   S4("toast", "كاسات عصير", "Glasses raised", "party", "drink party friends", "film,editorial,coquette", () => [ro(-14, 70, 110, b("M44 60h50l-6 40c-2 14-36 14-38 0z", BU), k("M40 30h58l-8 70c-3 16-40 16-43 0zM69 112v60M48 176c12-6 30-6 42 0"), k("M43 58h52", 2)), ro(14, 134, 110, b("M108 66h50l-6 34c-2 14-36 14-38 0z", RO), k("M104 30h58l-8 70c-3 16-40 16-43 0zM133 112v60M112 176c12-6 30-6 42 0"), k("M107 62h52", 2)), k("M100 8V24M84 12l6 14M116 12l-6 14", 2.4), dots(8, 60, 66, 80, 28, 2)], [200, 200]);
   S4("cake", "كيكة ميلاد", "Birthday cake", "party", "birthday party", "coquette,scrapbook,pastel", () => [bk("M36 104c0-14 128-14 128 0v62c0 14-128 14-128 0z", BL), k("M36 104c0 14 128 14 128 0M36 120c8 12 16 12 21 2 6 14 16 14 22 2 6 14 16 14 22 2 6 14 16 14 22 2 6 12 16 10 20 0 6 10 16 6 21-8", 2.4), b("M36 100c20-14 108-14 128 0-10 16-118 16-128 0z", RO), k("M20 172c40 20 120 20 160 0M100 188v18M70 210c20-6 40-6 60 0"), ...[60, 82, 104, 126, 144].map((x, i) => k(`M${x} ${96 - i % 2 * 3}V${66 - i % 2 * 6}`, 4) + f(`M${x} ${60 - i % 2 * 6}c-7-8 0-14 0-18 0 4 7 10 0 18z`, GO)), flower(60, 154, 9, WI), flower(140, 154, 9, WI)]);
   S4("balloons", "بالونات بخيط", "Balloons", "party", "balloon birthday party", "coquette,pastel,scrapbook", () => [k("M66 86C70 130 96 150 98 214M104 72C102 130 100 160 99 214M142 92C134 134 104 160 100 214", 1.8), bk("M66 12c22 0 32 18 30 38-2 18-16 32-28 36-14-4-30-18-32-36C34 28 46 12 66 12z", RO), bk("M142 22c20 0 30 16 28 36-2 16-14 28-26 32-14-4-28-16-30-34-2-20 10-34 28-34z", BU), bk("M106 2c18 0 26 16 24 32-2 16-14 30-24 34-12-4-24-18-26-34S88 2 106 2z", CR), k("M50 30c2-6 6-9 10-10M126 38c2-5 5-8 9-9M92 18c2-5 5-7 8-8", 2.2), f("M94 172c-16-14-26 6-8 8-16 6-2 20 10 2zM104 172c16-14 26 6 8 8 16 6 2 20-10 2z", WI)]);
   S4("gift", "هدية", "Gift", "party", "gift birthday", "coquette,scrapbook,clean", () => [bk(L2(34, 92, 166, 92, 160, 196, 40, 196), CR), bk(L2(26, 70, 174, 70, 172, 96, 28, 96), CR), b("M88 70h24v126H88z", TE), k("M88 70V196M112 70V196"), bk("M100 68C70 72 42 52 56 34c14-16 40 8 44 34zM100 68c30 4 58-16 44-34-14-16-40 8-44 34z", TE), k("M66 44c12 2 24 12 30 20M134 44c-12 2-24 12-30 20", 1.8)], [200, 210]);
-  S4("friends", "صديقات من الخلف", "Friends from behind", "friends", "friends memories party", "film,scrapbook,editorial", () => [b(O(100, 70, 56), BU), f("M40 74c0-16 26-16 26 0 0 10-2 16-4 20 14 4 18 18 16 34l-4 70H32l-6-70c-2-16 4-30 16-34-2-4-2-10-2-20z", TE), f("M40 74c0-18 26-18 26 0 2 14 4 26 2 36-8 5-20 5-28 0-2-10-2-22 0-36z", K), f("M86 60c-2-18 28-18 28 0 1 10 4 20 8 28 8 6 10 18 9 32l-5 78H74l-5-78c-1-14 1-26 9-32 4-8 7-18 8-28z", PE), f("M134 76c0-16 26-16 26 0 0 10-2 16-2 20 14 4 18 18 16 34l-6 68h-42l-4-70c-2-16 2-28 14-32-2-4-2-10-2-20z", RO), f("M134 78c-2-20 28-20 26 0 0 8 4 14 2 22-10 4-20 4-28 0-2-8 0-14 0-22z", "#6b3f2c"), k("M66 116c10 8 14 8 18 2M126 120c4 6 10 6 14 0", 5), k("M14 200c60-8 120-8 172 0", 2)], [200, 210]);
+  S4("friends", "صديقات من الخلف", "Friends from behind", "friends", "friends memories party", "film,scrapbook,editorial", () => [b(O(100, 70, 56), BU), f("M40 74c0-16 26-16 26 0 0 10-2 16-4 20 14 4 18 18 16 34l-4 70H32l-6-70c-2-16 4-30 16-34-2-4-2-10-2-20z", TE), f("M40 74c0-18 26-18 26 0 2 14 4 26 2 36-8 5-20 5-28 0-2-10-2-22 0-36z", K2), f("M86 60c-2-18 28-18 28 0 1 10 4 20 8 28 8 6 10 18 9 32l-5 78H74l-5-78c-1-14 1-26 9-32 4-8 7-18 8-28z", PE), f("M134 76c0-16 26-16 26 0 0 10-2 16-2 20 14 4 18 18 16 34l-6 68h-42l-4-70c-2-16 2-28 14-32-2-4-2-10-2-20z", RO), f("M134 78c-2-20 28-20 26 0 0 8 4 14 2 22-10 4-20 4-28 0-2-8 0-14 0-22z", "#6b3f2c"), k("M66 116c10 8 14 8 18 2M126 120c4 6 10 6 14 0", 5), k("M14 200c60-8 120-8 172 0", 2)], [200, 210]);
   S4("gown", "فستان سهرة", "Evening gown", "fashion", "dress fashion party", "editorial,luxury,coquette", () => [bk("M74 18c8 10 18 14 26 14s18-4 26-14c4 20 2 38-4 54 10 40 28 78 50 124-44 20-100 20-144 0 22-46 40-84 50-124-6-16-8-34-4-54z", WI), k("M78 72c14 6 30 6 44 0M100 78c-4 40-12 80-26 128M108 78c6 40 14 80 28 126M92 78c-10 38-26 74-44 110", 1.8), f(O(100, 74, 4), GO)]);
   S4("dress-day", "فستان يومي", "Day dress", "fashion", "dress fashion shopping", "clean,vintage,pastel", () => [bk("M72 26l16-10c6 8 18 8 24 0l16 10 22 46-20 10-8-16v30c12 30 24 60 30 94-34 12-70 12-104 0 6-34 18-64 30-94V66l-8 16-20-10z", SA), k("M78 96c14 5 30 5 44 0M88 100c-4 34-12 64-22 92M112 100c4 34 12 64 22 92", 1.8), dots(26, 70, 108, 62, 78, 2)]);
   S4("abaya", "عباية", "Abaya", "fashion", "abaya fashion", "luxury,editorial,clean", () => [bk("M80 20c10 8 30 8 40 0 16 6 26 16 30 34l24 86-28 8-10-40c4 34 8 66 10 98-30 8-62 8-92 0 2-32 6-64 10-98l-10 40-28-8 24-86c4-18 14-28 30-34z", "#4a4048"), `<path d="M100 28V208" stroke="${GO}" stroke-width="4"/><path d="M28 132l26 8M172 132l-26 8" stroke="${GO}" stroke-width="5"/>`, k("M80 20c10 8 30 8 40 0M76 60c-2 50-6 100-12 144M124 60c2 50 6 100 12 144", 1.6)]);
   S4("hijab", "حجاب", "Hijab portrait", "fashion", "abaya fashion beauty", "editorial,pastel,clean", () => [b(O(104, 96, 74), BL), f("M60 86C54 34 144 28 146 88c2 26-6 42-4 58 10 10 30 18 40 44H22c6-28 28-34 40-46 2-16 0-34-2-58z", PE), f("M74 90c0-34 56-36 58 0 0 26-14 46-28 46S74 116 74 90z", "#e9c3a3"), k("M86 88c4-3 9-3 12 0M112 88c4-3 9-3 12 0M104 92c-2 8-4 10 0 12M96 116c6 4 12 4 16 0", 2), k("M62 86C58 38 142 32 146 88M64 144c20 18 56 16 76-6M60 150c10 20 50 34 96 26M74 90c-2 24 12 46 30 46", 2)], [200, 200]);
   S4("heels", "كعب عالي", "High heels", "fashion", "shoes fashion party", "editorial,luxury,coquette", () => [bk("M28 46c14 4 22 14 28 30 12 32 46 48 96 58 14 4 20 10 20 18-24 6-60 2-84-10-26-14-44-34-52-58l-2 74-9 0-3-88c0-10 2-18 6-24z", WI), k("M56 76c-10 4-16 6-20 8M126 128c6 4 12 6 18 6", 2), k("M34 158h-10M172 152c-30 8-60 6-84-4", 3)], [200, 180]);
   S4("handbag", "جنطة يد", "Handbag", "fashion", "handbag fashion shopping", "luxury,editorial,clean", () => [k("M62 84C60 20 140 20 138 84", 5), bk("M36 82c40-8 88-8 128 0l14 92c-50 12-106 12-156 0z", TE), k("M36 82c4 34 20 52 64 52s60-18 64-52"), bk(R(88, 124, 24, 20, 4), GO, 2.4), k("M44 172l-8-80M156 172l8-80", 1.6)], [200, 200]);
-  S4("shades", "نظارة شمسية", "Sunglasses", "fashion", "sun beach fashion", "film,clean,collage", () => [b("M14 40c26-8 58-8 72 0 4 34-6 56-34 56S14 78 14 40zM114 40c26-8 58-8 72 0 0 38-10 56-38 56s-38-22-34-56z", K), f("M14 36c26-8 58-8 72 0 4 34-6 56-34 56S14 74 14 36zM114 36c26-8 58-8 72 0 0 38-10 56-38 56s-38-22-34-56z"), k("M86 42c8-8 20-8 28 0", 5), `<path d="M28 46l22 34M42 42l18 28M130 46l22 34M144 42l18 28" stroke="#fff" stroke-width="3" opacity=".55" stroke-linecap="round"/>`], [200, 110]);
-  S4("lipstick", "حمرة", "Lipstick", "beauty", "makeup beauty makeupbiz", "editorial,luxury,collage", () => [bk("M84 90V44c0-8 14-24 32-32v78z", WI), bk(R(78, 88, 44, 34, 2), GO), bk(R(70, 120, 60, 84, 3), K === "" ? K : "#33282c"), k("M92 88V52", 2), k("M148 46c12-6 24-2 30 8M150 66c8-2 14 0 20 6", 2), f("M20 150c10-14 20-4 24-6 6 2 14-8 24 6-12 16-34 16-48 0z", WI)], [200, 215]);
+  S4("shades", "نظارة شمسية", "Sunglasses", "fashion", "sun beach fashion", "film,clean,collage", () => [b("M14 40c26-8 58-8 72 0 4 34-6 56-34 56S14 78 14 40zM114 40c26-8 58-8 72 0 0 38-10 56-38 56s-38-22-34-56z", K2), f("M14 36c26-8 58-8 72 0 4 34-6 56-34 56S14 74 14 36zM114 36c26-8 58-8 72 0 0 38-10 56-38 56s-38-22-34-56z"), k("M86 42c8-8 20-8 28 0", 5), `<path d="M28 46l22 34M42 42l18 28M130 46l22 34M144 42l18 28" stroke="#fff" stroke-width="3" opacity=".55" stroke-linecap="round"/>`], [200, 110]);
+  S4("lipstick", "حمرة", "Lipstick", "beauty", "makeup beauty makeupbiz", "editorial,luxury,collage", () => [bk("M84 90V44c0-8 14-24 32-32v78z", WI), bk(R(78, 88, 44, 34, 2), GO), bk(R(70, 120, 60, 84, 3), K2 === "" ? K2 : "#33282c"), k("M92 88V52", 2), k("M148 46c12-6 24-2 30 8M150 66c8-2 14 0 20 6", 2), f("M20 150c10-14 20-4 24-6 6 2 14-8 24 6-12 16-34 16-48 0z", WI)], [200, 215]);
   S4("palette", "باليت وفرش", "Palette and brushes", "beauty", "makeup makeupbiz beauty", "coquette,editorial,clean", () => [ro(-10, 90, 130, bk(R(24, 90, 128, 84, 10), CR), ...[[50, BL], [78, RO], [106, TE], [130, WI]].flatMap(([x, q], i) => [bk(O(x, 114, 11), q, 2), bk(O(x, 148, 11), [GO, WO, LI, "#5b3a2a"][i], 2)])), ro(24, 156, 90, bk(R(150, 70, 12, 104, 5), WI), k("M149 70h14v-16h-14z"), b("M146 54c-4-20 4-36 10-42 8 6 16 24 10 42z", WO), k("M146 54c-4-20 4-36 10-42 8 6 16 24 10 42zM156 50V22", 2))]);
   S4("perfume", "عطر", "Perfume", "beauty", "perfume beauty", "luxury,vintage,coquette", () => [bk("M50 84h100c10 0 14 6 14 14v84c0 10-6 14-14 14H50c-8 0-14-4-14-14V98c0-8 4-14 14-14z", BU), k("M36 126c40 12 88-10 128 2", 2), bk(R(84, 62, 32, 22), GO), bk(R(76, 24, 48, 38, 6), CR), bk(R(70, 132, 60, 40, 2), CR, 2), k("M84 146h32M90 158h20", 2), k("M150 30c10 0 16-6 20-14M154 42c12 2 20-2 28-8", 2)], [200, 210]);
-  S4("serum", "سيروم وكريم", "Serum and cream", "beauty", "skincare beauty", "clean,pastel,editorial", () => [bk("M46 100c0-8 40-8 40 0v86c0 8-40 8-40 0z", WO), bk(R(56, 70, 20, 24), K === "" ? K : "#33282c"), k("M66 70V44c0-10-8-10-8-18s16-8 16 0-8 8-8 18"), bk(R(52, 124, 28, 40), CR, 2), bk("M102 142h72v40c0 14-72 14-72 0z", BL), bk("M100 122h76v22h-76z", CR), k("M126 100c8-12 18-12 26-6", 2), lf(170, 118, 30, 0.9), lf(150, 112, -10, 0.8)], [200, 210]);
-  S4("nails", "مناكير", "Nail polish", "beauty", "nails beauty", "coquette,pastel,collage", () => [bk("M44 112c0-10 52-10 52 0v66c0 10-52 10-52 0z", RO), bk("M58 34c0-6 24-6 24 0l4 72H54z", K === "" ? K : "#33282c"), bk("M112 128c0-10 52-10 52 0v52c0 10-52 10-52 0z", WI), bk("M126 58c0-6 24-6 24 0l4 64h-32z", K === "" ? K : "#33282c"), k("M52 126v44M120 140v34", 2)], [200, 210]);
+  S4("serum", "سيروم وكريم", "Serum and cream", "beauty", "skincare beauty", "clean,pastel,editorial", () => [bk("M46 100c0-8 40-8 40 0v86c0 8-40 8-40 0z", WO), bk(R(56, 70, 20, 24), K2 === "" ? K2 : "#33282c"), k("M66 70V44c0-10-8-10-8-18s16-8 16 0-8 8-8 18"), bk(R(52, 124, 28, 40), CR, 2), bk("M102 142h72v40c0 14-72 14-72 0z", BL), bk("M100 122h76v22h-76z", CR), k("M126 100c8-12 18-12 26-6", 2), lf(170, 118, 30, 0.9), lf(150, 112, -10, 0.8)], [200, 210]);
+  S4("nails", "مناكير", "Nail polish", "beauty", "nails beauty", "coquette,pastel,collage", () => [bk("M44 112c0-10 52-10 52 0v66c0 10-52 10-52 0z", RO), bk("M58 34c0-6 24-6 24 0l4 72H54z", K2 === "" ? K2 : "#33282c"), bk("M112 128c0-10 52-10 52 0v52c0 10-52 10-52 0z", WI), bk("M126 58c0-6 24-6 24 0l4 64h-32z", K2 === "" ? K2 : "#33282c"), k("M52 126v44M120 140v34", 2)], [200, 210]);
   S4("mirror", "مرآة وجمال", "Mirror", "beauty", "beauty makeup decor", "vintage,luxury,coquette", () => [bk(O(100, 78, 56, 64), GO), bk(O(100, 78, 44, 52), SK), k("M74 62c4-12 12-20 22-24M80 80l30-34", 2), bk("M92 142h16l6 62c-6 8-22 8-28 0z", GO), flower(56, 128, 13, RO), flower(142, 34, 12, BL), lf(66, 118, 40, 0.7), lf(136, 44, 210, 0.7)]);
   S4("hair", "شعر وفيونكة", "Long hair with bow", "beauty", "hair beauty", "coquette,film,vintage", () => [f("M100 14c34 0 48 28 46 58-2 34 22 70 10 130-36 14-76 14-112 0C32 142 56 106 54 72 52 42 66 14 100 14z", "#6b3f2c"), `<path d="M72 60c-2 50-14 90-10 144M88 60c0 50-6 90-4 148M106 60c2 50 4 90 2 150M124 60c4 50 14 90 12 144" fill="none" stroke="#3b2017" stroke-width="2.4"/>`, bk("M100 70C74 40 46 50 54 74c4 18 30 16 46-4 16 20 42 22 46 4 8-24-20-34-46-4z", WI), bk("M96 72c-10 24-22 38-30 56l14-2 6 12c8-20 14-40 16-64zM104 72c10 24 22 38 30 56l-14-2-6 12c-8-20-14-40-16-64z", WI), f(O(100, 72, 9), "#5f1f30")]);
   S4("suv", "جيب", "SUV", "car", "suv car luxcar", "editorial,clean,bold", () => [bk("M14 128V92c0-8 4-12 12-14l28-6 16-38c2-6 6-8 12-8h86c8 0 12 4 16 10l24 40 30 8c10 2 14 8 14 18v26c0 6-4 10-10 10H24c-6 0-10-4-10-10z", CR), b("M62 72l14-34h36v34zM118 38h44l22 34h-66z", SK), k("M62 72l14-34h36v34zM118 38h44l22 34h-66zM114 72V134M60 92h12M124 92h12M14 104h20M236 96l16 2M78 26v-8h82v8", 2.2), f(R(234, 92, 16, 9, 3), GO), f(R(14, 92, 9, 14, 2), WI), wheel(64, 136, 22), wheel(200, 136, 22), k("M0 160H262", 2)], [264, 166]);
   S4("sedan", "سيارة", "Car", "car", "car drive", "vintage,film,pastel", () => [bk("M10 104c0-14 10-20 30-22l28-6 26-32c4-6 10-8 18-8h42c10 0 18 4 26 10l34 28 32 8c12 4 14 12 14 24 0 8-4 12-12 12H22c-8 0-12-4-12-14z", PE), b("M80 76l20-26c2-4 6-6 12-6h20v32zM140 44h14c8 0 14 2 20 8l26 24h-60z", CR), k("M80 76l20-26c2-4 6-6 12-6h20v32zM140 44h14c8 0 14 2 20 8l26 24h-60zM136 76v40M100 88h12M150 88h12", 2.2), f(R(240, 90, 16, 9, 4), GO), f(R(10, 92, 10, 10, 2), WI), wheel(62, 118, 20), wheel(204, 118, 20), k("M0 140H266", 2)], [266, 146]);
   S4("convertible", "كشف وردية", "Convertible", "car", "luxcar car drive", "coquette,vintage,film", () => [bk("M8 92c4-18 22-22 40-24 20-4 40-2 60 2h54l22-2c24 0 52 4 66 14 8 6 8 16 4 24-2 6-6 8-12 8H20c-10 0-14-10-12-22z", RO), k("M162 70l-20-34M142 36l4-2 24 34", 3), k("M92 68c-2-14 14-16 18-4M66 66c0-14 16-14 18 0M150 70v44M176 84c24-2 46 0 66 8M20 88h52", 2.2), f(O(248, 92, 6), GO), wheel(60, 112, 20), wheel(206, 112, 20), k("M118 66c4-10 14-12 20-8", 4), k("M20 48c14-8 26 6 40-2M4 62c10-4 18 2 26 0", 2), k("M0 134H266", 2)], [266, 140]);
-  S4("carkey", "مفتاح سيارة", "Car key", "car", "carkey car", "clean,luxury,scrapbook", () => [k(O(84, 40, 26), 4), ro(18, 70, 130, bk(R(40, 72, 60, 108, 22), K === "" ? K : "#33282c"), ...[96, 122, 148].map((y) => `<path d="${R(56, y, 28, 14, 6)}" fill="#f6ead9"/>`)), k("M100 58c16 10 24 20 28 34", 3), bk(heart(140, 122, 30), WI)], [200, 200]);
-  S4("steering", "ستيرن وطريق", "Behind the wheel", "car", "drive car", "film,editorial,bold", () => [b("M0 96L80 30h80l80 66z", BU), k("M110 30L96 96M134 30l14 66M121 38v10M121 58v14M121 82v12", 2.2), k("M0 96C60 84 180 84 240 96", 3), bk("M120 104a66 66 0 1 0 .1 0zM120 122a48 48 0 1 1-.1 0z", TE), k("M74 164c22-8 70-8 92 0M106 170l4 46M134 170l-4 46", 3), bk(O(120, 172, 17, 14), K === "" ? K : CR), f(heart(120, 172, 7), WI)], [240, 240]);
+  S4("carkey", "مفتاح سيارة", "Car key", "car", "carkey car", "clean,luxury,scrapbook", () => [k(O(84, 40, 26), 4), ro(18, 70, 130, bk(R(40, 72, 60, 108, 22), K2 === "" ? K2 : "#33282c"), ...[96, 122, 148].map((y) => `<path d="${R(56, y, 28, 14, 6)}" fill="#f6ead9"/>`)), k("M100 58c16 10 24 20 28 34", 3), bk(heart(140, 122, 30), WI)], [200, 200]);
+  S4("steering", "ستيرن وطريق", "Behind the wheel", "car", "drive car", "film,editorial,bold", () => [b("M0 96L80 30h80l80 66z", BU), k("M110 30L96 96M134 30l14 66M121 38v10M121 58v14M121 82v12", 2.2), k("M0 96C60 84 180 84 240 96", 3), bk("M120 104a66 66 0 1 0 .1 0zM120 122a48 48 0 1 1-.1 0z", TE), k("M74 164c22-8 70-8 92 0M106 170l4 46M134 170l-4 46", 3), bk(O(120, 172, 17, 14), K2 === "" ? K2 : CR), f(heart(120, 172, 7), WI)], [240, 240]);
   S4("villa", "فيلا", "Villa", "home", "villa home lux", "editorial,luxury,clean", () => [bk(R(60, 34, 120, 56), CR), bk(R(24, 88, 176, 68), CR), bk("M50 22h140v14H50zM14 78h196v12H14z", TE), b(R(74, 48, 44, 32), SK), b(R(38, 102, 66, 42), SK), b(R(130, 104, 28, 52), WO), k(R(74, 48, 44, 32) + R(38, 102, 66, 42) + R(130, 104, 28, 52) + "M96 48v32M60 102v42M82 102v42M132 48v32M146 48v32M160 48v32", 2), k("M224 156C226 120 222 90 226 64", 4), ...[-70, -30, 10, 50, 95, 140, 185, 230].map((a) => g(`translate(226 62) rotate(${a})`, b("M0 0C16-8 34-6 42 8 28 2 12 4 0 0z", SA), k("M0 0C16-8 34-6 42 8 28 2 12 4 0 0z", 1.8))), b("M20 170c40-8 110-8 150 0-30 14-120 14-150 0z", SK), k("M20 170c40-8 110-8 150 0-30 14-120 14-150 0zM0 158H262", 2.2)], [270, 184]);
   S4("apartment", "عمارة وبلكونات", "Apartment", "home", "apartment home city", "film,vintage,editorial", () => [bk(R(46, 18, 110, 184), RO), k("M40 18h122M40 26h122", 3), ...[42, 92, 142].flatMap((y) => [58, 114].flatMap((x) => [b(R(x, y, 28, 32, 2), BU), k(R(x, y, 28, 32, 2) + `M${x + 14} ${y}v32M${x - 5} ${y + 34}h38v-12M${x - 5} ${y + 34}v-12M${x + 5} ${y + 34}v-10M${x + 14} ${y + 34}v-10M${x + 23} ${y + 34}v-10`, 2)])), lf(60, 76, -20, 0.5), lf(134, 126, 20, 0.5), k("M20 204H182", 2.4)], [200, 212]);
   S4("armchair", "كرسي وركن", "Armchair corner", "home", "living decor home", "clean,vintage,editorial", () => [bk("M52 100c-4-50 96-50 92 0v40H52z", SA), bk("M34 104c-2-18 24-20 26 0v34h76v-34c2-20 28-18 26 0l-6 66H40z", SA), k("M60 138h76M48 172l-6 24M148 172l6 24M80 76c10-4 30-4 40 0"), bk(R(74, 106, 44, 34, 8), BU), k("M184 196V70", 3), bk("M166 70l10-34h20l10 34z", CR), k("M170 196h28", 3)], [216, 204]);
@@ -2315,44 +2503,44 @@
   S4("letter", "رسالة", "Letter", "friends", "letters love memories", "vintage,academia,coquette", () => [ro(-6, 100, 100, bk(R(44, 20, 112, 110, 2), CR), k("M58 44c12-6 16 6 28 0s16 6 28 0 14 6 26 0M58 62c12-6 16 6 28 0s16 6 28 0M58 80c12-6 16 6 28 0s16 6 28 0 14 6 26 0", 2)), bk("M22 90l78 52 78-52v88H22z", BL), k("M22 178l60-50M178 178l-60-50"), bk(O(100, 144, 13), WI, 2.4), f(heart(100, 144, 5), CR)], [200, 190]);
   S4("flowers", "ورد بالبيت", "Flowers in a jug", "calm", "flowers decor calm love", "vintage,coquette,scrapbook", () => [k("M84 122L64 62M96 120L98 44M108 122l30-58", 3), lf(74, 92, -50, 0.9), lf(122, 94, 50, 0.9), lf(98, 78, -30, 0.7), flower(62, 54, 21, RO), flower(100, 36, 23, BU), flower(140, 58, 21, WI), bk("M68 118h64c-2 12 14 24 14 46 0 18-10 32-22 32H76c-12 0-22-14-22-32 0-22 16-34 14-46z", SK), k("M132 128c26-8 30 30 10 36M66 152c20 8 50 8 68 0", 2.6)], [200, 202]);
   S4("cat", "قطة", "Cat", "calm", "pet calm", "film,scrapbook,clean", () => [bk("M44 96c-4-30 0-44 6-54l20 18c12-4 28-4 40 0l20-18c6 10 10 24 6 54 20 14 30 40 26 74-40 10-92 10-128 0-4-34-2-60 10-74z", WO), k("M66 88c4-4 10-4 14 0M100 88c4-4 10-4 14 0M86 100h8l-4 5zM90 105c-2 8-10 8-14 4M90 105c2 8 10 8 14 4M46 98l-22-6M46 106l-22 2M134 98l22-6M134 106l22 2", 2.2), k("M160 168c30-4 30-50 10-54", 7), k("M72 60l-2 14M90 56v14M108 60l2 14", 2.2)], [200, 184]);
-  S4("telescope", "تلسكوب ونجوم", "Telescope", "study", "space study", "pastel,academia,film", () => [ro(-32, 100, 84, bk("M28 66h96v36H28z", PE), bk("M124 58h30v52h-30z", BU), bk("M14 72h14v24H14z", TE), k("M60 66v36M96 66v36", 1.8)), k("M100 104L70 204M104 104L134 204M102 104V196", 4), bk(O(102, 104, 10), K === "" ? K : RO), f(star(40, 34, 12, 3, 4), GO), f(star(176, 120, 9, 2.5, 4), GO), f(star(24, 130, 7, 2, 4), GO), dots(6, 20, 20, 60, 90, 1.8)]);
+  S4("telescope", "تلسكوب ونجوم", "Telescope", "study", "space study", "pastel,academia,film", () => [ro(-32, 100, 84, bk("M28 66h96v36H28z", PE), bk("M124 58h30v52h-30z", BU), bk("M14 72h14v24H14z", TE), k("M60 66v36M96 66v36", 1.8)), k("M100 104L70 204M104 104L134 204M102 104V196", 4), bk(O(102, 104, 10), K2 === "" ? K2 : RO), f(star(40, 34, 12, 3, 4), GO), f(star(176, 120, 9, 2.5, 4), GO), f(star(24, 130, 7, 2, 4), GO), dots(6, 20, 20, 60, 90, 1.8)]);
   S4("saturn", "زحل", "Saturn", "study", "space", "pastel,collage,film", () => [bk(O(100, 104, 50), BU), k("M54 84c30 12 62 10 92-4M52 108c32 12 66 12 97-2M62 132c26 8 52 8 76-2", 1.8), ro(-18, 100, 104, `<path d="M52 92C10 98-4 116 12 126c26 16 150 16 176 0 16-10 2-28-40-34" fill="none" stroke="${TE}" stroke-width="9" stroke-linecap="round" transform="translate(-3 4)"/>`, k("M52 92C10 98-4 116 12 126c26 16 150 16 176 0 16-10 2-28-40-34")), f(star(34, 38, 13, 3, 4)), f(star(170, 44, 9, 2.5, 4)), f(star(160, 186, 8, 2, 4)), dots(8, 16, 20, 170, 170, 1.7)], [200, 210]);
   S4("football", "كرة قدم", "Football", "health", "football gym", "collage,film,clean", () => [b(O(100, 100, 74), CR), k(O(100, 100, 74), 3), f(L2(100, 72, 126, 91, 116, 121, 84, 121, 74, 91)), k("M100 72V40M126 91l31-10M116 121l19 27M84 121l-19 27M74 91L43 81", 2.4), f("M84 28c10-3 22-3 32 0l-16 12z"), f("M157 81l14-6c4 9 5 18 5 28l-11-4z"), f("M135 148l10-4c-6 11-14 19-24 25l0-11z"), f("M65 148l14 10 0 11C69 163 60 155 55 144z"), f("M43 81l-8 18-11 4c0-10 2-19 5-28z"), k("M6 176c10-6 20-8 32-8M14 192c12-6 26-8 42-7", 2.2)], [200, 204]);
   S4("medal", "ميدالية", "Medal", "health", "trophy football gym running", "collage,clean,film", () => [bk("M58 6h34l20 74-26 14z", TE), bk("M142 6h-34L88 80l26 14z", PE), bk(O(100, 138, 48), BU), k(O(100, 138, 37), 1.6), f(star(100, 139, 26, 11, 5), WI)], [200, 200]);
   S4("tent", "خيمة وجبل", "Tent by a mountain", "travel", "camping nature snow travel", "film,scrapbook,vintage", () => [b("M4 150L70 34l36 58 22-34 68 92z", SK), k("M4 150L70 34l36 58 22-34 68 92"), f("M70 34l20 33-10 6-9-9-9 11-11-5z", "#fff"), k("M51 70l11 5 9-11 9 9 10-6", 2), bk("M38 190L96 104l62 86z", TE), bk("M78 190l18-86 24 86z", BU), k("M96 104l-6-12M96 104l5-12", 2.2), k("M10 191H190", 2.6), f(star(160, 28, 10, 2.5, 4)), f(star(24, 40, 7, 2, 4))], [200, 204]);
   S4("scales", "ميزان العدالة", "Scales of justice", "business", "law office", "editorial,academia,luxury", () => [k("M100 26V186", 5), bk("M62 186h76l8 16H54z", GO), bk(O(100, 24, 9), GO), k("M36 52C62 40 80 48 100 44s40-8 66 2", 4), k("M36 52L14 118M36 52l24 66M166 46l-24 66M166 46l22 66", 1.8), bk("M8 118h58c-4 20-16 27-29 27S12 138 8 118z", WI), bk("M136 112h58c-4 20-16 27-29 27s-25-7-29-27z", WI), k("M100 70c-8 0-12 6-12 10M100 70c8 0 12 6 12 10", 1.8)], [202, 210]);
   S4("sprout", "إيدين وشتلة", "Hands with a seedling", "nature", "volunteer plant nature garden", "scrapbook,clean,pastel", () => [k("M100 124C100 96 98 78 100 58", 3.4), lf(100, 82, -52, 1.25), lf(100, 74, 50, 1.35), lf(100, 62, 0, 1.05), bk("M66 128c10-12 58-12 68 0 4 8-8 14-34 14s-38-6-34-14z", "#7a4a30"), bk("M18 126c-8 4-8 14 0 22 16 18 34 34 62 38h42c28-4 46-20 62-38 8-8 8-18 0-22-10-4-20 6-34 12-12 6-28 10-50 10s-38-4-50-10c-14-6-24-16-32-12z", "#d9a27e"), k("M60 146c14 10 26 12 42 12M140 146c-10 6-18 9-28 11M100 158v26", 2)], [200, 200]);
-  S4("lightstick", "لايت ستك وقلب", "Fan light stick", "party", "kpop concert party", "coquette,pastel,collage", () => [b(O(100, 66, 52), LI), k(O(100, 66, 52), 3), f(heart(100, 70, 26), RO), k("M66 46c6-12 16-18 28-20", 2.4), bk("M86 116h28v14H86z", K === "" ? K : BL), bk("M89 130h22l-3 68H92z", CR), k("M95 146h10M95 156h10", 2), f(star(168, 34, 11, 3, 4)), f(star(30, 30, 9, 2.5, 4)), f(star(172, 112, 8, 2, 4)), k("M28 78l-14 2M34 104l-12 8M172 76l14 0", 2.4)], [200, 210]);
+  S4("lightstick", "لايت ستك وقلب", "Fan light stick", "party", "kpop concert party", "coquette,pastel,collage", () => [b(O(100, 66, 52), LI), k(O(100, 66, 52), 3), f(heart(100, 70, 26), RO), k("M66 46c6-12 16-18 28-20", 2.4), bk("M86 116h28v14H86z", K2 === "" ? K2 : BL), bk("M89 130h22l-3 68H92z", CR), k("M95 146h10M95 156h10", 2), f(star(168, 34, 11, 3, 4)), f(star(30, 30, 9, 2.5, 4)), f(star(172, 112, 8, 2, 4)), k("M28 78l-14 2M34 104l-12 8M172 76l14 0", 2.4)], [200, 210]);
   S4("scarves", "شالات وحجابات", "Folded scarves", "fashion", "abaya fashion", "coquette,editorial,clean", () => [bk("M22 150h152c8 0 12 6 12 14s-4 16-12 16H22c-8 0-12-8-12-16s4-14 12-14z", PE), bk("M26 118h146c8 0 12 7 12 15s-4 15-12 15H26c-8 0-12-7-12-15s4-15 12-15z", RO), bk("M30 86h138c8 0 12 7 12 15s-4 15-12 15H30c-8 0-12-7-12-15s4-15 12-15z", BU), k("M30 164h120M34 133h112M38 101h106", 1.6), bk("M56 86c2-30 18-48 44-50 28 2 44 20 46 50z", LI), k("M72 84c4-22 14-34 28-38 14 4 24 16 28 38M88 84c2-14 6-22 12-28 6 6 10 14 12 28", 1.8), k("M140 180l4 14M150 180l2 14M160 180l0 14M130 180l4 14", 2)], [198, 204]);
   S4("quill", "دفتر وقلم حبر", "Notebook and pen", "art", "journal reading letters", "academia,vintage,film", () => [ro(-8, 90, 120, bk("M26 54h112v136H26z", CR), k("M44 80h76M44 98h76M44 116h60M44 134h70M44 152h44", 1.8), k("M26 54c-6 0-6 10 0 10M26 84c-6 0-6 10 0 10M26 114c-6 0-6 10 0 10M26 144c-6 0-6 10 0 10M26 172c-6 0-6 10 0 10", 2.2)), ro(38, 140, 90, bk("M130 6h20v100h-20z", WI), bk("M132 106h16l-8 40z", GO), k("M140 122v18", 1.8), k("M130 30h20", 2)), f(O(94, 168, 3)), k("M94 168c-10 8-24 4-30 12", 2)], [206, 212]);
-  S4("phone", "تلفوني الجديد", "New phone", "tech", "phone content", "pastel,clean,coquette", () => [ro(-9, 100, 120, bk("M62 18h76c9 0 14 6 14 14v176c0 8-5 14-14 14H62c-9 0-14-6-14-14V32c0-8 5-14 14-14z", PE), f("M58 30h84c2 0 4 2 4 4v172c0 2-2 4-4 4H58c-2 0-4-2-4-4V34c0-2 2-4 4-4z", BL), k("M58 30h84c2 0 4 2 4 4v172c0 2-2 4-4 4H58c-2 0-4-2-4-4V34c0-2 2-4 4-4z", 1.8), k("M88 24h24", 2.6), `<text x="100" y="74" text-anchor="middle" font-family="Georgia,serif" font-size="27" fill="${K}">20:27</text>`, flower(100, 134, 26, RO), lf(78, 164, -40, 0.8), lf(124, 164, 42, 0.8), k("M84 200h32", 3)), f(star(178, 44, 12, 3, 4), GO), f(star(22, 190, 9, 2.5, 4), GO)], [200, 240]);
+  S4("phone", "تلفوني الجديد", "New phone", "tech", "phone content", "pastel,clean,coquette", () => [ro(-9, 100, 120, bk("M62 18h76c9 0 14 6 14 14v176c0 8-5 14-14 14H62c-9 0-14-6-14-14V32c0-8 5-14 14-14z", PE), f("M58 30h84c2 0 4 2 4 4v172c0 2-2 4-4 4H58c-2 0-4-2-4-4V34c0-2 2-4 4-4z", BL), k("M58 30h84c2 0 4 2 4 4v172c0 2-2 4-4 4H58c-2 0-4-2-4-4V34c0-2 2-4 4-4z", 1.8), k("M88 24h24", 2.6), `<text x="100" y="74" text-anchor="middle" font-family="Georgia,serif" font-size="27" fill="${K2}">20:27</text>`, flower(100, 134, 26, RO), lf(78, 164, -40, 0.8), lf(124, 164, 42, 0.8), k("M84 200h32", 3)), f(star(178, 44, 12, 3, 4), GO), f(star(22, 190, 9, 2.5, 4), GO)], [200, 240]);
   S4("phones", "تلفونات بألوانها", "Phones in three colours", "tech", "phone", "collage,clean,film", () => [...[[-13, 42, SA], [0, 74, BU], [13, 106, LI]].map(([a, x, c2]) => ro(a, x + 28, 190, bk(R(x, 40, 62, 142, 13), c2), bk(R(x + 8, 52, 46, 17, 8.5), CR, 2), f(O(x + 18, 60.5, 5)), f(O(x + 33, 60.5, 5)), f(O(x + 46, 60.5, 2.2), TE), k(`M${x + 62} 84v18`, 3))), f(star(30, 34, 11, 3, 4)), f(star(186, 30, 9, 2.5, 4))], [212, 214]);
   S4("notebook-pc", "لابتوبي الجديد", "New laptop", "tech", "laptop office freelance", "clean,editorial,pastel", () => [bk("M48 32h144c7 0 10 4 10 10v92H38V42c0-6 3-10 10-10z", SK), f(R(50, 44, 140, 84, 3), CR), k(R(50, 44, 140, 84, 3), 1.8), b(R(58, 52, 40, 32, 2), BL), k(R(58, 52, 40, 32, 2), 1.6), b(R(104, 52, 34, 46, 2), SA), k(R(104, 52, 34, 46, 2), 1.6), b(R(144, 52, 38, 26, 2), BU), k(R(144, 52, 38, 26, 2), 1.6), b(R(58, 90, 40, 30, 2), LI), k(R(58, 90, 40, 30, 2), 1.6), k("M104 106h34M104 114h24", 2), f(heart(163, 100, 13), WI), bk("M38 134h164l26 30c2 4 0 8-6 8H18c-6 0-8-4-6-8z", CR), k("M50 142h140M46 149h148M42 156h156M98 164h44", 1.6)], [240, 184]);
-  S4("tablet-pen", "تابلت وقلم", "Tablet and pen", "tech", "tablet design art study", "pastel,academia,clean", () => [ro(-6, 100, 100, bk(R(20, 26, 150, 158, 10), WI), f(R(31, 37, 128, 136, 3), CR), k(R(31, 37, 128, 136, 3), 1.8), flower(82, 92, 27, RO), k("M82 122c-2 16 0 26 6 36M86 142c12-2 20-8 24-18", 2.6), lf(112, 126, 46, 0.7), k("M118 58h28M118 68h20", 2)), ro(32, 168, 120, bk("M162 46h13v118h-13z", CR), bk("M162 164h13l-6.5 20z", K === "" ? K : GO), k("M162 62h13", 2))], [212, 204]);
+  S4("tablet-pen", "تابلت وقلم", "Tablet and pen", "tech", "tablet design art study", "pastel,academia,clean", () => [ro(-6, 100, 100, bk(R(20, 26, 150, 158, 10), WI), f(R(31, 37, 128, 136, 3), CR), k(R(31, 37, 128, 136, 3), 1.8), flower(82, 92, 27, RO), k("M82 122c-2 16 0 26 6 36M86 142c12-2 20-8 24-18", 2.6), lf(112, 126, 46, 0.7), k("M118 58h28M118 68h20", 2)), ro(32, 168, 120, bk("M162 46h13v118h-13z", CR), bk("M162 164h13l-6.5 20z", K2 === "" ? K2 : GO), k("M162 62h13", 2))], [212, 204]);
   S4("smartwatch", "ساعة ذكية", "Smart watch", "tech", "watch health gym calendar", "clean,luxury,film", () => [bk("M72 60L78 8h44l6 52z", TE), bk("M72 150l6 52h44l6-52z", TE), k("M94 18v.5M106 18v.5M100 176v.5M100 186v.5", 5), bk(O(100, 105, 54), CR), f(O(100, 105, 43)), `<circle cx="100" cy="105" r="35" fill="none" stroke="#4d3f46" stroke-width="7"/><path d="M100 70a35 35 0 1 1-33 24" fill="none" stroke="${BU}" stroke-width="7" stroke-linecap="round"/>`, `<text x="100" y="113" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#f6ead9">10:10</text>`, bk(R(154, 98, 9, 15, 3), BU, 2)], [200, 212]);
   S4("earbuds", "سماعات لاسلكية", "Wireless earbuds", "tech", "earbuds music", "coquette,pastel,clean", () => [bk("M40 110h120v34c0 28-24 46-60 46s-60-18-60-46z", LI), k("M40 122h120M94 150h12", 2.2), bk("M44 104C40 66 62 44 100 44s60 22 56 60z", LI), f("M56 104c0-26 18-44 44-44s44 18 44 44z", "#fff"), k("M56 104c0-26 18-44 44-44s44 18 44 44", 1.8), ...[[78, -1], [122, 1]].map(([x, d]) => bk(`M${x} 66c9 0 14 6 14 14s-5 13-10 14l-1 12h-7l-1-12c-6-1-10-6-10-14s6-14 15-14z`, CR, 2) + f(O(x + d * 3, 80, 4))), f(star(174, 40, 11, 3, 4)), f(star(24, 62, 8, 2, 4)), k("M20 30c8-8 18-8 26-2M168 20c6-4 12-4 18 0", 2)], [200, 206]);
-  S4("overear", "سماعات راس كبيرة", "Over-ear headphones", "tech", "earbuds music podcast", "vintage,film,collage", () => [k("M40 122C36 54 66 22 102 22s66 32 62 100", 13), `<path d="M40 122C36 54 66 22 102 22s66 32 62 100" fill="none" stroke="${WO}" stroke-width="7.5" stroke-linecap="round"/>`, bk("M34 104c-18 4-24 22-22 42s14 32 28 30l10-4-6-70z", RO), bk("M168 104c18 4 24 22 22 42s-14 32-28 30l-10-4 6-70z", RO), bk("M44 100h14c5 0 8 4 8 9v56c0 5-3 9-8 9H46z", K === "" ? K : CR), bk("M160 100h-14c-5 0-8 4-8 9v56c0 5 3 9 8 9h14z", CR), k("M24 126c-2 12-1 22 3 32M178 126c2 12 1 22-3 32", 2)], [204, 190]);
+  S4("overear", "سماعات راس كبيرة", "Over-ear headphones", "tech", "earbuds music podcast", "vintage,film,collage", () => [k("M40 122C36 54 66 22 102 22s66 32 62 100", 13), `<path d="M40 122C36 54 66 22 102 22s66 32 62 100" fill="none" stroke="${WO}" stroke-width="7.5" stroke-linecap="round"/>`, bk("M34 104c-18 4-24 22-22 42s14 32 28 30l10-4-6-70z", RO), bk("M168 104c18 4 24 22 22 42s-14 32-28 30l-10-4 6-70z", RO), bk("M44 100h14c5 0 8 4 8 9v56c0 5-3 9-8 9H46z", K2 === "" ? K2 : CR), bk("M160 100h-14c-5 0-8 4-8 9v56c0 5 3 9 8 9h14z", CR), k("M24 126c-2 12-1 22 3 32M178 126c2 12 1 22-3 32", 2)], [204, 190]);
   S4("gamepad", "يد ألعاب", "Game controller", "tech", "hobbygame", "bold,collage,film", () => [bk("M58 52h100c30 0 46 32 50 74 2 24-22 32-36 14l-18-24H62l-18 24c-14 18-38 10-36-14 4-42 20-74 50-74z", SA), bk("M52 74h12v12h12v12H64v12H52V98H40V86h12z", CR, 2.2), ...[[158, 74, TE], [172, 88, BU], [144, 88, PE], [158, 102, WI]].map(([x, y, c2]) => f(O(x, y, 7), c2) + k(O(x, y, 7), 1.8)), f(O(94, 100, 10)), f(O(122, 100, 10)), f(O(94, 98, 5.5), LI), f(O(122, 98, 5.5), LI), k("M98 68h20M102 76h12", 2.6), k("M66 50c2-10 18-10 22 0M128 50c4-10 20-10 22 0", 2.6)], [216, 164]);
-  S4("desk-setup", "مكتب بشاشة كبيرة", "Desk with a big screen", "tech", "monitor office laptop decor content", "clean,editorial,film", () => [bk(R(54, 22, 142, 88, 6), K === "" ? K : PE), f(R(62, 30, 126, 72, 2), BL), b("M62 102l34-38 24 24 20-18 48 32z", SA), k("M62 102l34-38 24 24 20-18 48 32", 2), f(O(160, 48, 9), BU), k(R(62, 30, 126, 72, 2), 1.8), bk("M116 110h18l4 26h-26z", CR, 2.2), k("M98 136h54", 4), bk("M12 138h228v12H12z", WO), k("M30 150v46M222 150v46", 4), bk("M206 104h20l-3 34h-14z", TE, 2.2), lf(214, 104, -24, 0.8), lf(220, 104, 22, 0.9), bk(R(86, 128, 50, 8, 2), CR, 1.8), bk("M22 138c0-6 4-9 9-9s9 3 9 9z", LI, 2), k("M31 129V74l20-14", 3), bk("M42 50l22 10-14 14z", BU, 2.2)], [250, 200]);
+  S4("desk-setup", "مكتب بشاشة كبيرة", "Desk with a big screen", "tech", "monitor office laptop decor content", "clean,editorial,film", () => [bk(R(54, 22, 142, 88, 6), K2 === "" ? K2 : PE), f(R(62, 30, 126, 72, 2), BL), b("M62 102l34-38 24 24 20-18 48 32z", SA), k("M62 102l34-38 24 24 20-18 48 32", 2), f(O(160, 48, 9), BU), k(R(62, 30, 126, 72, 2), 1.8), bk("M116 110h18l4 26h-26z", CR, 2.2), k("M98 136h54", 4), bk("M12 138h228v12H12z", WO), k("M30 150v46M222 150v46", 4), bk("M206 104h20l-3 34h-14z", TE, 2.2), lf(214, 104, -24, 0.8), lf(220, 104, 22, 0.9), bk(R(86, 128, 50, 8, 2), CR, 1.8), bk("M22 138c0-6 4-9 9-9s9 3 9 9z", LI, 2), k("M31 129V74l20-14", 3), bk("M42 50l22 10-14 14z", BU, 2.2)], [250, 200]);
   S4("speaker", "سبيكر صغير", "Little speaker", "tech", "speaker music party picnic", "vintage,film,scrapbook", () => [k("M66 56c0-34 70-34 70 0", 5), bk(R(28, 54, 146, 122, 22), TE), f(R(42, 68, 118, 94, 12), CR), k(R(42, 68, 118, 94, 12), 2), f(O(101, 115, 35)), k(O(101, 115, 35), 2), f(O(101, 115, 23), BU), f(O(101, 115, 8)), dots(18, 50, 76, 100, 78, 1.8), bk(O(46, 48, 7), BU, 2), k("M184 82c10 12 10 34 0 48M194 70c18 22 18 56 0 76", 2.6)], [214, 186]);
   S4("ereader", "قارئ كتب", "E-reader", "tech", "tablet reading", "academia,vintage,clean", () => [ro(8, 90, 110, bk(R(30, 20, 122, 170, 10), SA), f(R(42, 34, 98, 128, 2), CR), k(R(42, 34, 98, 128, 2), 1.8), k("M54 52h48M54 66h74M54 78h74M54 90h60M54 108h74M54 120h74M54 132h42", 2.2), k("M80 176h22", 3)), bk("M150 142h34v24c0 10-7 16-17 16s-17-6-17-16z", TE), k("M184 148c14-2 14 18 0 18M158 134c-4-6 4-8 0-14M170 134c-4-6 4-8 0-14", 2.2)], [212, 206]);
   var SKN = "#d9a27e";
   var hd = (x, y, r = 14) => [f(R(x - r * 0.42, y + r * 0.6, r * 0.84, r * 1.1, 2), SKN), f(O(x - r * 0.98, y + 2, r * 0.2, r * 0.3), SKN), f(O(x + r * 0.98, y + 2, r * 0.2, r * 0.3), SKN), f(`M${x - r} ${y + 4}C${x - r * 1.15} ${y - r * 1.5} ${x + r * 1.15} ${y - r * 1.5} ${x + r} ${y + 4}C${x + r * 0.9} ${y + r * 0.95} ${x + r * 0.45} ${y + r * 1.02} ${x} ${y + r * 1.02}S${x - r * 0.9} ${y + r * 0.95} ${x - r} ${y + 4}z`)];
   S4("groom", "عريس من الخلف", "Groom from behind", "wedding", "suit wedding engagement", "editorial,film,luxury", () => [b(O(100, 92, 78), BU), hd(100, 40), f("M94 54h12l3 9-9 5-9-5z", "#fffaf2"), f("M72 72c8-7 18-10 28-10s20 3 28 10c10 6 13 16 14 30l3 38c1 8-5 12-12 13l-1 57H68l-1-57c-7-1-13-5-12-13l3-38c1-14 4-24 14-30z", "#2b2833"), k("M100 68v78M80 84c-4 18-4 34 0 48M120 84c4 18 4 34 0 48M92 146h16v64", 1.6), f(O(90, 132, 7, 5.5), SKN), f(O(110, 132, 7, 5.5), SKN), ...[0, 1, 2, 3].map((i) => flower(90 + i * 7, 122 - i % 2 * 5, 6, i % 2 ? CR : RO)), k("M96 134l-3 14M102 134l3 14", 2), k("M12 208c60-7 120-7 176 0", 2)], [200, 216]);
   S4("traveller", "مسافر وجبال", "Traveller and mountains", "travel", "travel camping snow nature", "film,scrapbook,vintage", () => [b("M0 170L52 66l28 44 34-66 86 126z", SK), k("M0 170L52 66l28 44 34-66 86 126"), f("M114 44l20 30-10 5-10-9-10 10-5-7z", "#fff"), hd(98, 72), f("M72 102c6-9 16-12 26-12s20 3 26 12l8 44c1 8-8 10-11 3l-5-20-2 34H82l-2-34-5 20c-3 7-12 5-11-3z", TE), bk("M80 98c0-6 8-9 18-9s18 3 18 9v46c0 6-6 9-18 9s-18-3-18-9z", "#6f7c4e"), bk("M84 120h28v22H84z", BU, 2), k("M82 110h32M98 89v8M88 126h20", 2), bk("M82 84h32v9H82z", PE, 2), f("M80 158h36l-2 52h-13l-3-32-3 32H82z", "#3f5a76"), k("M10 210h180", 2.4), f(star(30, 34, 9, 2.5, 4))], [200, 216]);
-  S4("lifter", "رفع أثقال", "Overhead lift", "health", "gym strong", "collage,film,clean", () => [b(O(100, 104, 74), CR), k("M8 40h184", 5), ...[[14, 30], [26, 38], [174, 38], [186, 30]].map(([x, h2]) => bk(R(x - 5, 40 - h2 / 1, 10, h2 * 2, 3), h2 > 32 ? TE : PE, 2.4)), f("M64 44l10-3 8 46-14 8z", SKN), f("M136 44l-10-3-8 46 14 8z", SKN), f(O(69, 41, 7), SKN), f(O(131, 41, 7), SKN), hd(100, 66), f("M68 92c8-8 20-10 32-10s24 2 32 10l-9 58H77z", PE), k("M100 88v52M84 96c0 16 2 28 6 40M116 96c0 16-2 28-6 40", 1.6), f("M77 148h46l3 24-20 4-6-10-6 10-20-4z", K), f("M75 170l20 5-4 34H79zM125 170l-20 5 4 34h12z", SKN), f("M76 204h18v8H74zM106 204h18l2 8h-20z", WI)], [200, 216]);
+  S4("lifter", "رفع أثقال", "Overhead lift", "health", "gym strong", "collage,film,clean", () => [b(O(100, 104, 74), CR), k("M8 40h184", 5), ...[[14, 30], [26, 38], [174, 38], [186, 30]].map(([x, h2]) => bk(R(x - 5, 40 - h2 / 1, 10, h2 * 2, 3), h2 > 32 ? TE : PE, 2.4)), f("M64 44l10-3 8 46-14 8z", SKN), f("M136 44l-10-3-8 46 14 8z", SKN), f(O(69, 41, 7), SKN), f(O(131, 41, 7), SKN), hd(100, 66), f("M68 92c8-8 20-10 32-10s24 2 32 10l-9 58H77z", PE), k("M100 88v52M84 96c0 16 2 28 6 40M116 96c0 16-2 28-6 40", 1.6), f("M77 148h46l3 24-20 4-6-10-6 10-20-4z", K2), f("M75 170l20 5-4 34H79zM125 170l-20 5 4 34h12z", SKN), f("M76 204h18v8H74zM106 204h18l2 8h-20z", WI)], [200, 216]);
   S4("player", "لاعب رقم 27", "Player number 27", "health", "football gym", "collage,bold,film", () => [b("M0 178h200v34H0z", SA), hd(96, 34), f("M58 78c4-14 20-20 38-20s34 6 38 20l8 24-15 6-6-14-2 46H73l-2-46-6 14-15-6z", WI), `<g transform="translate(77 92) scale(.19 .23)" fill="${CR}"><path d="M0 34C0 10 18 0 46 0S92 10 92 36C92 62 70 76 38 98H92V128H0V98C40 70 60 56 60 40 60 32 54 28 46 28S32 32 32 40V46H0z"/><path transform="translate(108 0)" d="M0 0H92V24L46 128H14L58 30H26V48H0z"/></g>`, k("M74 82h44", 2), f("M52 100l13 6-4 34-9-2zM140 100l-13 6 4 34 9-2z", SKN), f("M73 138h46l4 30H99l-3-10-3 10H69z", CR), k("M73 138h46l4 30H99l-3-10-3 10H69z", 2.2), f("M73 166h18l-1 18H75zM101 166h18l-1 18h-15z", SKN), f("M75 182h16l1 24H74zM102 182h16l1 24h-18z", WI), f("M70 204h23v7H68zM101 204h22l3 7h-25z"), b(O(158, 194, 17), CR), k(O(158, 194, 17), 2.4), f(L2(158, 187, 165, 192, 162, 200, 154, 200, 151, 192)), k("M158 187v-10M165 192l9-3M162 200l5 8M154 200l-5 8M151 192l-9-3", 1.8)], [200, 216]);
   S4("graduate", "خريج يرفع شهادته", "Graduate with a diploma", "study", "graduation", "academia,film,editorial", () => [b(O(100, 96, 78), BU), f("M132 44l14-26 10 5-10 54-20 8z", "#26303f"), f(O(150, 22, 7), SKN), ro(-24, 156, 16, bk(R(130, 8, 52, 15, 7), CR, 2.4), f(R(151, 7, 8, 17, 1), WI)), hd(100, 54), f(L2(100, 18, 142, 34, 100, 50, 58, 34)), f("M82 42v12c10 6 26 6 36 0V42l-18 7z"), k("M132 36v24", 2), f("M129 58h6l2 12h-10z", BU), f("M66 88c8-9 22-13 34-13s26 4 34 13c8 10 12 30 14 58l8 60c-36 8-76 8-112 0l8-60c2-28 6-48 14-58z", "#26303f"), f("M80 80c6 20 14 34 20 44 6-10 14-24 20-44l-8-4-12 22-12-22z", WI), k("M100 124v84M72 120c-4 28-6 56-6 84M128 120c4 28 6 56 6 84", 1.4), k("M14 210c60-6 116-6 172 0", 2)], [200, 216]);
   S4("founder", "شاب يشتغل على مشروعه", "Working on his project", "business", "project freelance laptop office study", "editorial,clean,film", () => [b(R(24, 16, 152, 96, 4), BL), k(R(24, 16, 152, 96, 4), 2), b(R(36, 28, 30, 22), BU), k(R(36, 28, 30, 22), 1.6), b(R(36, 58, 30, 40), SA), k(R(36, 58, 30, 40), 1.6), b(R(134, 28, 30, 34), TE), k(R(134, 28, 30, 34), 1.6), k("M134 72h30M134 80h30M134 88h20", 1.8), bk(R(68, 92, 64, 44, 3), SK), hd(100, 78, 15), f("M58 150c2-26 16-38 42-38s40 12 42 38l2 26H56z", PE), k("M100 116v54M74 134c-4 12-4 24-2 40M126 134c4 12 4 24 2 40", 1.6), bk("M6 168h188v10H6z", WO), bk("M150 146h20v22h-20z", CR, 2.2), k("M170 150c10-1 10 13 0 12M156 140c-3-5 3-6 0-11M164 140c-3-5 3-6 0-11", 1.8), k("M70 178l-6 34M130 178l6 34M78 178v14h44v-14", 3)], [200, 216]);
   S4("mates", "ربع من الخلف", "Friends from behind", "friends", "friends memories family", "film,scrapbook,editorial", () => [b(O(100, 74, 60), TE), hd(48, 66, 13), hd(100, 54, 13), hd(152, 68, 13), f("M26 98c6-8 14-11 22-11s18 3 24 11l2 60H24z", PE), f("M128 100c6-8 14-11 24-11s18 3 24 11l2 58h-52z", "#6f7c4e"), f("M74 86c6-8 16-11 26-11s20 3 26 11l1 70H73z", CR), k("M74 86c6-8 16-11 26-11s20 3 26 11l1 70H73z", 2.4), k("M74 92C62 88 50 90 36 100M126 92c12-4 26-2 38 8", 11), `<path d="M74 92C62 88 50 90 36 100M126 92c12-4 26-2 38 8" fill="none" stroke="${CR}" stroke-width="6.5" stroke-linecap="round"/>`, f(O(33, 102, 6), SKN), f(O(167, 102, 6), SKN), f("M26 156h46l-3 54H54l-4-34-5 34H29zM128 156h48l-3 54h-15l-6-34-5 34h-16z", "#3a4660"), f("M75 154h50l-3 56h-16l-6-36-6 36H78z", "#2b2833"), k("M8 210c62-6 122-6 184 0", 2)], [200, 216]);
   S4("barista", "كوب قهوة بإيده", "Coffee in hand", "business", "cafe project", "film,vintage,clean", () => [b(O(100, 100, 74), SA), hd(92, 46), f("M56 92c6-14 20-20 36-20s30 6 36 20l4 42-14 2-3-14v42H67v-42l-4 24-14-2z", CR), k("M56 92c6-14 20-20 36-20s30 6 36 20l4 42-14 2-3-14v42H67v-42l-4 24-14-2z", 2.4), f("M67 118h48v80c-14 5-34 5-48 0z", "#4a3a2c"), k("M70 118L84 76M112 118L100 76M91 118v80", 3), k("M84 128c4 5 10 5 14 0", 2.4), f("M128 130l22-18 6 8-22 22z", SKN), bk("M148 92h26l-3 30h-20z", TE, 2.4), bk("M146 86h30v8h-30z", CR, 2.2), k("M156 78c-4-6 4-8 0-14M166 78c-4-6 4-8 0-14", 2.2)], [200, 210]);
-  S4("motorbike", "ماطور", "Motorbike", "car", "motorbike drive", "vintage,film,collage", () => [wheel(48, 146, 36), wheel(192, 146, 36), k("M48 146L84 112h66l42 34M84 112l22 40h34l14-44M154 108L170 66", 5), bk("M92 78c12-14 44-14 58 2 6 8 4 22-6 26H100c-12-2-16-18-8-28z", TE), k("M104 84c12-6 26-6 36 0", 2), bk("M36 96c14-10 40-12 58-6l4 14H48c-8 0-14-4-12-8z", K === "" ? K : "#4a3a2c"), bk("M100 116h40v32c0 6-6 10-20 10s-20-4-20-10z", SK), k("M100 126h40M100 134h40M100 142h40", 1.8), k("M140 152c-20 14-60 14-100 12", 6), bk(O(170, 78, 11), BU), k("M170 66l-18-10M156 52l-12 4", 5), k("M8 184h228", 2.4)], [242, 190]);
+  S4("motorbike", "ماطور", "Motorbike", "car", "motorbike drive", "vintage,film,collage", () => [wheel(48, 146, 36), wheel(192, 146, 36), k("M48 146L84 112h66l42 34M84 112l22 40h34l14-44M154 108L170 66", 5), bk("M92 78c12-14 44-14 58 2 6 8 4 22-6 26H100c-12-2-16-18-8-28z", TE), k("M104 84c12-6 26-6 36 0", 2), bk("M36 96c14-10 40-12 58-6l4 14H48c-8 0-14-4-12-8z", K2 === "" ? K2 : "#4a3a2c"), bk("M100 116h40v32c0 6-6 10-20 10s-20-4-20-10z", SK), k("M100 126h40M100 134h40M100 142h40", 1.8), k("M140 152c-20 14-60 14-100 12", 6), bk(O(170, 78, 11), BU), k("M170 66l-18-10M156 52l-12 4", 5), k("M8 184h228", 2.4)], [242, 190]);
   var ink_default = A4;
 
   // src/library/gloss.js
   var A5 = [];
   var f12 = (n) => Math.round(n * 10) / 10;
-  var maker = (A12, cat) => (id, ar, en, c2, st4, w2, h2, art, own2 = cat) => A12.push({ id: "g-" + id, ar, en, cat: own2, c: c2, kw: "واقعي realistic real", st: st4, w: w2, h: h2, look: "gloss", art: () => {
+  var maker = (A14, cat) => (id, ar2, en, c2, st4, w2, h2, art, own2 = cat) => A14.push({ id: "g-" + id, ar: ar2, en, cat: own2, c: c2, kw: "واقعي realistic real", st: st4, w: w2, h: h2, look: "gloss", art: () => {
     const p2 = "g" + id.replace(/\W/g, "") + "-", defs = [], u = (n) => `url(#${p2}${n})`, stops = (s) => s.map(([o, c3, a]) => `<stop offset="${o}" stop-color="${c3}"${a === void 0 ? "" : ` stop-opacity="${a}"`}/>`).join("");
     const k2 = { u, lg: (n, x1, y1, x2, y2, s) => {
       defs.push(`<linearGradient id="${p2}${n}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${stops(s)}</linearGradient>`);
@@ -2372,9 +2560,9 @@
   } });
   var S5 = maker(A5, "tech");
   var P = (d, fill, x = "") => `<path d="${d}" fill="${fill}" ${x}/>`;
-  var K2 = (d, s, w2, x = "") => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w2}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+  var K3 = (d, s, w2, x = "") => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w2}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
   var G = (t3, ...c2) => `<g ${t3}>${c2.flat(9).join("")}</g>`;
-  var T2 = (x, y, s, t3, fill, w2 = 300) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-weight="${w2}" font-size="${s}" fill="${fill}">${t3}</text>`;
+  var T4 = (x, y, s, t3, fill, w2 = 300) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-weight="${w2}" font-size="${s}" fill="${fill}">${t3}</text>`;
   var STEEL = [[0, "#6f7480"], [0.12, "#f3f5f8"], [0.3, "#a9aeb9"], [0.55, "#e4e7ec"], [0.8, "#8d929e"], [1, "#d5d8de"]];
   var GOLD = [[0, "#8d7762"], [0.12, "#fdf4e9"], [0.3, "#c4ad95"], [0.55, "#efe2d2"], [0.8, "#a38c75"], [1, "#e2d2bf"]];
   var dusk = (k2, n, x, y, w2, h2, clip2, o = {}) => {
@@ -2391,14 +2579,14 @@
     );
   };
   var glare = (k2, n, clip2, x, y, w2, h2, a = 0.2) => G(`clip-path="${clip2}"`, P(L2(f12(x + w2 * 0.42), y, x + w2, y, x + w2, f12(y + h2 * 0.5), f12(x + w2 * 0.1), y + h2, x, y + h2, x, f12(y + h2 * 0.86)), k2.lg(n, x, y, x + w2, y + h2, [[0, "#fff", a * 0.2], [0.45, "#fff", a], [0.72, "#fff", a * 0.35], [1, "#fff", 0]])));
-  var lens = (k2, n, x, y, r) => [P(O(x, y, r * 1.16), k2.lg(n + "r", x - r, y - r, x + r, y + r, [[0, "#f8f9fb"], [0.5, "#8b909b"], [1, "#e9ebef"]])), P(O(x, y, r), "#0d0f16"), P(O(x, y, r * 0.78), k2.rg(n + "g", x, y, r * 0.78, [[0, "#050609"], [0.35, "#10182e"], [0.62, "#27407a"], [0.8, "#141a30"], [1, "#07080d"]])), P(O(x, y, r * 0.3), "#030306"), P(O(x - r * 0.3, y - r * 0.34, r * 0.17), "#fff", 'opacity=".85"'), P(O(x + r * 0.28, y + r * 0.3, r * 0.1), "#9db8ff", 'opacity=".6"'), K2(`M${f12(x - r * 0.6)} ${f12(y + r * 0.1)}A${f12(r * 0.62)} ${f12(r * 0.62)} 0 0 1 ${f12(x)} ${f12(y - r * 0.61)}`, "#8fb0ff", r * 0.07, 'opacity=".5"')];
+  var lens = (k2, n, x, y, r) => [P(O(x, y, r * 1.16), k2.lg(n + "r", x - r, y - r, x + r, y + r, [[0, "#f8f9fb"], [0.5, "#8b909b"], [1, "#e9ebef"]])), P(O(x, y, r), "#0d0f16"), P(O(x, y, r * 0.78), k2.rg(n + "g", x, y, r * 0.78, [[0, "#050609"], [0.35, "#10182e"], [0.62, "#27407a"], [0.8, "#141a30"], [1, "#07080d"]])), P(O(x, y, r * 0.3), "#030306"), P(O(x - r * 0.3, y - r * 0.34, r * 0.17), "#fff", 'opacity=".85"'), P(O(x + r * 0.28, y + r * 0.3, r * 0.1), "#9db8ff", 'opacity=".6"'), K3(`M${f12(x - r * 0.6)} ${f12(y + r * 0.1)}A${f12(r * 0.62)} ${f12(r * 0.62)} 0 0 1 ${f12(x)} ${f12(y - r * 0.61)}`, "#8fb0ff", r * 0.07, 'opacity=".5"')];
   S5("phone", "تلفون واقعي", "Phone, realistic", "phone content", "clean,luxury,editorial", 300, 560, (k2) => {
     const c2 = k2.clip("s", R(27, 25, 236, 502, 30));
-    return [P(R(22, 14, 256, 532, 42), k2.lg("side", 22, 0, 278, 0, [[0, "#4d5160"], [0.93, "#565b6b"], [0.965, "#e9ecf2"], [1, "#7c8190"]])), P(R(277, 150, 4, 62, 2), k2.lg("b1", 0, 150, 0, 212, STEEL)), P(R(277, 232, 4, 38, 2), k2.lg("b2", 0, 232, 0, 270, STEEL)), P(R(16, 14, 258, 526, 41), k2.lg("fr", 16, 14, 274, 540, [[0, "#f4f6fa"], [0.2, "#8f95a3"], [0.5, "#dfe3ea"], [0.75, "#747a89"], [1, "#eceff4"]])), P(R(19, 17, 252, 518, 38), "#07080c"), dusk(k2, "w", 27, 25, 236, 502, c2), P(O(145, 46, 7), "#05060a"), P(O(143.5, 44.5, 2), "#3a4c86"), T2(145, 142, 74, "20:27", "#fff", 200), T2(145, 172, 15, "31.12", "#ffffffd0", 400), P(R(100, 508, 90, 5, 2.5), "#fff", 'opacity=".85"'), glare(k2, "gl", c2, 27, 25, 236, 502, 0.26), K2(R(20.5, 18.5, 249, 515, 37), k2.lg("ed", 20, 18, 270, 534, [[0, "#fff", 0.55], [0.3, "#fff", 0], [0.75, "#fff", 0], [1, "#fff", 0.35]]), 1.4)];
+    return [P(R(22, 14, 256, 532, 42), k2.lg("side", 22, 0, 278, 0, [[0, "#4d5160"], [0.93, "#565b6b"], [0.965, "#e9ecf2"], [1, "#7c8190"]])), P(R(277, 150, 4, 62, 2), k2.lg("b1", 0, 150, 0, 212, STEEL)), P(R(277, 232, 4, 38, 2), k2.lg("b2", 0, 232, 0, 270, STEEL)), P(R(16, 14, 258, 526, 41), k2.lg("fr", 16, 14, 274, 540, [[0, "#f4f6fa"], [0.2, "#8f95a3"], [0.5, "#dfe3ea"], [0.75, "#747a89"], [1, "#eceff4"]])), P(R(19, 17, 252, 518, 38), "#07080c"), dusk(k2, "w", 27, 25, 236, 502, c2), P(O(145, 46, 7), "#05060a"), P(O(143.5, 44.5, 2), "#3a4c86"), T4(145, 142, 74, "20:27", "#fff", 200), T4(145, 172, 15, "31.12", "#ffffffd0", 400), P(R(100, 508, 90, 5, 2.5), "#fff", 'opacity=".85"'), glare(k2, "gl", c2, 27, 25, 236, 502, 0.26), K3(R(20.5, 18.5, 249, 515, 37), k2.lg("ed", 20, 18, 270, 534, [[0, "#fff", 0.55], [0.3, "#fff", 0], [0.75, "#fff", 0], [1, "#fff", 0.35]]), 1.4)];
   });
   S5("phones", "تلفونات بألوان، واقعي", "Phones in three colours, realistic", "phone", "clean,pastel,collage", 560, 500, (k2) => [[-15, 236, "#b9c9b6", "#8ea58c", "#e3ece0", "a"], [15, 324, "#c9bbe4", "#9c8ac2", "#eae2f8", "c"], [0, 280, "#f0d9a6", "#cfae6a", "#fff2d3", "b"]].map(([a, cx, c1, c2, c3, n]) => {
     const x = cx - 92, c4 = k2.clip("s" + n, R(x + 3, 53, 178, 384, 32));
-    return [a ? "" : G(`clip-path="${k2.clip("un", `<path d="${R(144, 50, 184, 390, 35)}" transform="rotate(-15 236 470)"/>`, `<path d="${R(232, 50, 184, 390, 35)}" transform="rotate(15 324 470)"/>`)}"`, P(R(x - 4, 54, 192, 390, 38), "#1b1420", `opacity=".6" filter="${k2.blur("sh", 9)}"`)), G(`transform="rotate(${a} ${cx} 470)"`, P(R(x, 50, 184, 390, 35), k2.lg("f" + n, x, 0, x + 184, 0, [[0, c2], [0.03, "#fff"], [0.08, c2], [0.92, c1], [0.97, "#fff"], [1, c2]])), P(R(x + 3, 53, 178, 384, 32), k2.lg("g" + n, x, 50, x + 184, 440, [[0, c3], [0.35, c1], [0.7, c1], [1, c2]])), G(`clip-path="${c4}"`, P(L2(x + 120, 40, x + 200, 40, x + 60, 460, x - 40, 460), "#fff", `opacity=".3" filter="${k2.blur("hl" + n, 16)}"`)), P(R(x + 16, 80, 152, 50, 25), c2, `opacity=".55" filter="${k2.blur("bs" + n, 4)}"`), P(R(x + 16, 76, 152, 50, 25), k2.lg("br" + n, 0, 76, 0, 126, [[0, "#fff"], [0.08, c1], [0.9, c1], [1, c2]])), P(R(x + 19, 79, 146, 44, 22), k2.lg("bi" + n, x, 79, x + 146, 123, [[0, "#23242c"], [0.5, "#3a3c47"], [1, "#15161b"]])), lens(k2, "l1" + n, x + 43, 101, 15), lens(k2, "l2" + n, x + 85, 101, 15), P(O(x + 122, 101, 6.5), k2.rg("fl" + n, x + 122, 101, 6.5, [[0, "#fffdf2"], [0.6, "#ffe9b0"], [1, "#c9b48a"]])), P(O(x + 144, 101, 2.4), "#0a0a0e"), K2(R(x + 1, 51, 182, 388, 34), "#fff", 1, 'opacity=".5"'))];
+    return [a ? "" : G(`clip-path="${k2.clip("un", `<path d="${R(144, 50, 184, 390, 35)}" transform="rotate(-15 236 470)"/>`, `<path d="${R(232, 50, 184, 390, 35)}" transform="rotate(15 324 470)"/>`)}"`, P(R(x - 4, 54, 192, 390, 38), "#1b1420", `opacity=".6" filter="${k2.blur("sh", 9)}"`)), G(`transform="rotate(${a} ${cx} 470)"`, P(R(x, 50, 184, 390, 35), k2.lg("f" + n, x, 0, x + 184, 0, [[0, c2], [0.03, "#fff"], [0.08, c2], [0.92, c1], [0.97, "#fff"], [1, c2]])), P(R(x + 3, 53, 178, 384, 32), k2.lg("g" + n, x, 50, x + 184, 440, [[0, c3], [0.35, c1], [0.7, c1], [1, c2]])), G(`clip-path="${c4}"`, P(L2(x + 120, 40, x + 200, 40, x + 60, 460, x - 40, 460), "#fff", `opacity=".3" filter="${k2.blur("hl" + n, 16)}"`)), P(R(x + 16, 80, 152, 50, 25), c2, `opacity=".55" filter="${k2.blur("bs" + n, 4)}"`), P(R(x + 16, 76, 152, 50, 25), k2.lg("br" + n, 0, 76, 0, 126, [[0, "#fff"], [0.08, c1], [0.9, c1], [1, c2]])), P(R(x + 19, 79, 146, 44, 22), k2.lg("bi" + n, x, 79, x + 146, 123, [[0, "#23242c"], [0.5, "#3a3c47"], [1, "#15161b"]])), lens(k2, "l1" + n, x + 43, 101, 15), lens(k2, "l2" + n, x + 85, 101, 15), P(O(x + 122, 101, 6.5), k2.rg("fl" + n, x + 122, 101, 6.5, [[0, "#fffdf2"], [0.6, "#ffe9b0"], [1, "#c9b48a"]])), P(O(x + 144, 101, 2.4), "#0a0a0e"), K3(R(x + 1, 51, 182, 388, 34), "#fff", 1, 'opacity=".5"'))];
   }));
   S5("laptop", "لابتوب واقعي", "Laptop, realistic", "laptop office freelance", "clean,editorial,luxury", 760, 500, (k2) => {
     const c2 = k2.clip("s", R(124, 36, 512, 318, 6)), B = (u, v) => {
@@ -2422,7 +2610,7 @@
       P(quad(0.075, 0.045, 0.925, 0.63), k2.lg("kb", 0, 380, 0, 430, [[0, "#9d8872"], [1, "#c6b39d"]])),
       keys2.map(([a, b2, v0, v1]) => {
         const s = 0.85 / 14, u0 = 0.075 + a * s + 4e-3, u1 = 0.075 + b2 * s - 4e-3;
-        return P(quad(u0, v0, u1, v1), "#4a3c36") + K2(`M${B(u0 + 3e-3, v0 + 4e-3).join(" ")}L${B(u1 - 3e-3, v0 + 4e-3).join(" ")}`, "#8d786c", 0.7);
+        return P(quad(u0, v0, u1, v1), "#4a3c36") + K3(`M${B(u0 + 3e-3, v0 + 4e-3).join(" ")}L${B(u1 - 3e-3, v0 + 4e-3).join(" ")}`, "#8d786c", 0.7);
       }),
       P(quad(0.36, 0.68, 0.64, 0.94), k2.lg("tp", 0, 432, 0, 452, [[0, "#d9c8b4"], [1, "#efe4d6"]]), 'stroke="#b9a48d" stroke-width=".9"'),
       P(`M20 458H740V464C740 472 728 476 716 476H44C32 476 20 472 20 464z`, k2.lg("ft", 0, 458, 0, 476, [[0, "#fffaf3"], [0.18, "#d3bfa8"], [0.7, "#a18a72"], [1, "#6d5a48"]])),
@@ -2432,8 +2620,8 @@
   S5("tablet", "تابلت وقلم، واقعي", "Tablet and pen, realistic", "tablet design art study", "clean,pastel,academia", 660, 510, (k2) => {
     const c2 = k2.clip("s", R(48, 46, 374, 408, 8));
     return [
-      G('transform="rotate(-5 235 250)"', P(R(22, 20, 426, 460, 28), k2.lg("sd", 22, 20, 448, 480, STEEL)), P(R(25, 23, 420, 454, 25), "#0b0c11"), P(R(48, 46, 374, 408, 8), "#fbf6ee"), G(`clip-path="${c2}"`, ...[[190, 190, 64, "#f2a9b4", 0], [252, 176, 58, "#ee8fa3", 1], [222, 232, 66, "#f7c3c6", 2], [166, 246, 50, "#e97f97", 3], [280, 236, 52, "#f5b6bf", 4]].map(([x, y, r, q, i]) => P(O(x, y, r, r * 0.86), k2.rg("p" + i, x, y, r, [[0, q, 0.95], [0.6, q, 0.65], [1, q, 0.12]]), `transform="rotate(${i * 37} ${x} ${y})"`)), P(O(222, 208, 24), k2.rg("ct", 222, 208, 24, [[0, "#8f2f49", 0.9], [0.5, "#c8566d", 0.7], [1, "#c8566d", 0]])), K2("M226 268C222 320 232 362 252 420", "#6d8b62", 7, 'opacity=".85"'), P("M236 338C268 300 316 300 336 320 312 352 268 362 238 350z", k2.lg("lf", 236, 300, 336, 360, [[0, "#5f8157", 0.95], [1, "#a9c49a", 0.7]])), P("M228 322C196 298 158 304 146 322 168 346 204 350 230 336z", k2.lg("lg", 146, 300, 230, 350, [[0, "#b5cda6", 0.7], [1, "#64865b", 0.95]])), ...["#e97f97", "#f2c46d", "#8fb09a", "#7c86b8", "#3a3440"].map((q, i) => P(O(82, 92 + i * 40, 13), q) + P(O(78, 88 + i * 40, 4), "#fff", 'opacity=".45"'))), glare(k2, "gl", c2, 48, 46, 374, 408, 0.22), G(`clip-path="${k2.clip("tb", R(22, 20, 426, 460, 28))}"`, P(R(452, 44, 22, 372, 11), "#1b1420", `opacity=".5" filter="${k2.blur("ps", 5)}" transform="rotate(32 470 260)"`))),
-      G('transform="rotate(27 470 260)"', P(R(460, 34, 22, 330, 10), k2.lg("pn", 460, 0, 482, 0, [[0, "#c9ccd3"], [0.22, "#ffffff"], [0.6, "#eff1f4"], [1, "#a7abb5"]])), P("M460 362H482L473.500 408C472.500 412 469.500 412 468.500 408z".replace(/00\b/g, ""), k2.lg("tip", 460, 0, 482, 0, [[0, "#b9bdc6"], [0.3, "#fff"], [1, "#8d919c"]])), P("M469 398h4l-1 11c-.3 2-1.700 2-2 0z".replace("1.700", "1.7"), "#50535d"), K2("M460.5 78h21M460.5 81h21", "#b2b6bf", 0.8))
+      G('transform="rotate(-5 235 250)"', P(R(22, 20, 426, 460, 28), k2.lg("sd", 22, 20, 448, 480, STEEL)), P(R(25, 23, 420, 454, 25), "#0b0c11"), P(R(48, 46, 374, 408, 8), "#fbf6ee"), G(`clip-path="${c2}"`, ...[[190, 190, 64, "#f2a9b4", 0], [252, 176, 58, "#ee8fa3", 1], [222, 232, 66, "#f7c3c6", 2], [166, 246, 50, "#e97f97", 3], [280, 236, 52, "#f5b6bf", 4]].map(([x, y, r, q, i]) => P(O(x, y, r, r * 0.86), k2.rg("p" + i, x, y, r, [[0, q, 0.95], [0.6, q, 0.65], [1, q, 0.12]]), `transform="rotate(${i * 37} ${x} ${y})"`)), P(O(222, 208, 24), k2.rg("ct", 222, 208, 24, [[0, "#8f2f49", 0.9], [0.5, "#c8566d", 0.7], [1, "#c8566d", 0]])), K3("M226 268C222 320 232 362 252 420", "#6d8b62", 7, 'opacity=".85"'), P("M236 338C268 300 316 300 336 320 312 352 268 362 238 350z", k2.lg("lf", 236, 300, 336, 360, [[0, "#5f8157", 0.95], [1, "#a9c49a", 0.7]])), P("M228 322C196 298 158 304 146 322 168 346 204 350 230 336z", k2.lg("lg", 146, 300, 230, 350, [[0, "#b5cda6", 0.7], [1, "#64865b", 0.95]])), ...["#e97f97", "#f2c46d", "#8fb09a", "#7c86b8", "#3a3440"].map((q, i) => P(O(82, 92 + i * 40, 13), q) + P(O(78, 88 + i * 40, 4), "#fff", 'opacity=".45"'))), glare(k2, "gl", c2, 48, 46, 374, 408, 0.22), G(`clip-path="${k2.clip("tb", R(22, 20, 426, 460, 28))}"`, P(R(452, 44, 22, 372, 11), "#1b1420", `opacity=".5" filter="${k2.blur("ps", 5)}" transform="rotate(32 470 260)"`))),
+      G('transform="rotate(27 470 260)"', P(R(460, 34, 22, 330, 10), k2.lg("pn", 460, 0, 482, 0, [[0, "#c9ccd3"], [0.22, "#ffffff"], [0.6, "#eff1f4"], [1, "#a7abb5"]])), P("M460 362H482L473.500 408C472.500 412 469.500 412 468.500 408z".replace(/00\b/g, ""), k2.lg("tip", 460, 0, 482, 0, [[0, "#b9bdc6"], [0.3, "#fff"], [1, "#8d919c"]])), P("M469 398h4l-1 11c-.3 2-1.700 2-2 0z".replace("1.700", "1.7"), "#50535d"), K3("M460.5 78h21M460.5 81h21", "#b2b6bf", 0.8))
     ];
   });
   S5("watch", "ساعة ذكية واقعية", "Smart watch, realistic", "watch health gym calendar", "luxury,clean,editorial", 320, 560, (k2) => {
@@ -2441,25 +2629,25 @@
     const st4 = (d, y0, y1, n) => [P(d, k2.lg("s" + n, 98, 0, 222, 0, strap)), P(d, k2.lg("v" + n, 0, y0, 0, y1, [[0, "#2c140a", 0.55], [0.35, "#2c140a", 0], [1, "#2c140a", 0.1]]))];
     const tick = Array.from({ length: 60 }, (_, i) => {
       const a = i * Math.PI / 30, q = i % 5 ? 101 : 97;
-      return K2(`M${f12(160 + Math.sin(a) * q)} ${f12(280 - Math.cos(a) * q)}L${f12(160 + Math.sin(a) * 105)} ${f12(280 - Math.cos(a) * 105)}`, i % 5 ? "#6d7080" : "#e9e6df", i % 5 ? 0.9 : 1.9);
+      return K3(`M${f12(160 + Math.sin(a) * q)} ${f12(280 - Math.cos(a) * q)}L${f12(160 + Math.sin(a) * 105)} ${f12(280 - Math.cos(a) * 105)}`, i % 5 ? "#6d7080" : "#e9e6df", i % 5 ? 0.9 : 1.9);
     });
-    return [st4("M104 190L112 22C112 14 118 10 126 10H194C202 10 208 14 208 22L216 190z", 190, 10, "a"), st4("M104 370L112 530C113 544 126 552 160 552S207 544 208 530L216 370z", 370, 552, "b"), K2("M120 26L113 172M200 26L207 172M113 388L120 526M207 388L200 526", "#f0d3bd", 1.8, 'stroke-dasharray="6 5" opacity=".85"'), [60, 88, 116].map((y) => P(O(160, y, 6, 4.6), "#3a1d10") + K2(`M155 ${y + 4}a6 4.600 0 0 0 10 0`.replace("4.600", "4.6"), "#d9a184", 0.9)), P(R(272, 262, 18, 36, 6), k2.lg("cr", 0, 262, 0, 298, STEEL)), K2("M276 268v24M280 268v24M284 268v24", "#6b707c", 1.1), G(`clip-path="${k2.clip("sc", "M104 190L112 22C112 14 118 10 126 10H194C202 10 208 14 208 22L216 190z", "M104 370L112 530C113 544 126 552 160 552S207 544 208 530L216 370z")}"`, P(O(160, 284, 126), "#1a0f0a", `opacity=".55" filter="${k2.blur("sh", 7)}"`)), P(O(160, 280, 122), k2.lg("cs", 60, 170, 260, 390, STEEL)), P(O(160, 280, 116), k2.lg("c2", 260, 170, 60, 390, STEEL)), P(O(160, 280, 110), "#08090d"), tick, K2(O(160, 280, 78), "#232532", 14), K2(`M160 202A78 78 0 1 1 ${f12(160 - 78 * Math.sin(1.1))} ${f12(280 - 78 * Math.cos(1.1))}`, k2.lg("rn", 82, 200, 238, 360, [[0, "#ffd27a"], [0.5, "#ff9d7a"], [1, "#e8668c"]]), 14), T2(160, 290, 48, "10:10", "#fff", 300), T2(160, 314, 13, "7 420", "#ffb59a", 500), P(O(160, 280, 110), k2.rg("gl", 160, 280, 230, [[0, "#fff", 0.34], [0.42, "#fff", 0.06], [0.6, "#fff", 0]], 100, 190))];
+    return [st4("M104 190L112 22C112 14 118 10 126 10H194C202 10 208 14 208 22L216 190z", 190, 10, "a"), st4("M104 370L112 530C113 544 126 552 160 552S207 544 208 530L216 370z", 370, 552, "b"), K3("M120 26L113 172M200 26L207 172M113 388L120 526M207 388L200 526", "#f0d3bd", 1.8, 'stroke-dasharray="6 5" opacity=".85"'), [60, 88, 116].map((y) => P(O(160, y, 6, 4.6), "#3a1d10") + K3(`M155 ${y + 4}a6 4.600 0 0 0 10 0`.replace("4.600", "4.6"), "#d9a184", 0.9)), P(R(272, 262, 18, 36, 6), k2.lg("cr", 0, 262, 0, 298, STEEL)), K3("M276 268v24M280 268v24M284 268v24", "#6b707c", 1.1), G(`clip-path="${k2.clip("sc", "M104 190L112 22C112 14 118 10 126 10H194C202 10 208 14 208 22L216 190z", "M104 370L112 530C113 544 126 552 160 552S207 544 208 530L216 370z")}"`, P(O(160, 284, 126), "#1a0f0a", `opacity=".55" filter="${k2.blur("sh", 7)}"`)), P(O(160, 280, 122), k2.lg("cs", 60, 170, 260, 390, STEEL)), P(O(160, 280, 116), k2.lg("c2", 260, 170, 60, 390, STEEL)), P(O(160, 280, 110), "#08090d"), tick, K3(O(160, 280, 78), "#232532", 14), K3(`M160 202A78 78 0 1 1 ${f12(160 - 78 * Math.sin(1.1))} ${f12(280 - 78 * Math.cos(1.1))}`, k2.lg("rn", 82, 200, 238, 360, [[0, "#ffd27a"], [0.5, "#ff9d7a"], [1, "#e8668c"]]), 14), T4(160, 290, 48, "10:10", "#fff", 300), T4(160, 314, 13, "7 420", "#ffb59a", 500), P(O(160, 280, 110), k2.rg("gl", 160, 280, 230, [[0, "#fff", 0.34], [0.42, "#fff", 0.06], [0.6, "#fff", 0]], 100, 190))];
   });
   S5("earbuds", "سماعات لاسلكية واقعية", "Wireless earbuds, realistic", "earbuds music", "coquette,clean,pastel", 460, 460, (k2) => {
     const pearl = (n, x0, y0, x1, y1) => k2.lg(n, x0, y0, x1, y1, [[0, "#fff6f5"], [0.3, "#f6d9dc"], [0.65, "#e6b3bc"], [1, "#c48693"]]);
-    const bud = (x, d, n) => G(`transform="translate(${x} 158) scale(${d} 1)"`, P("M-14 6C-14 -20 6 -36 26 -30 44 -24 50 -4 42 12 36 24 24 28 18 34L14 86C13 94 -3 94 -4 86L-8 34C-12 26 -14 16 -14 6z", k2.lg("u" + n, -14, -30, 44, 60, [[0, "#ffffff"], [0.4, "#f7ecec"], [0.8, "#dcc3c6"], [1, "#b99aa0"]])), P(O(30, -2, 13, 17), k2.rg("t" + n, 30, -2, 17, [[0, "#55484c"], [0.6, "#8a7478"], [1, "#d8c3c5"]]), 'transform="rotate(14 30 -2)"'), P(O(-2, -8, 7, 12), "#fff", `opacity=".9" filter="${k2.blur("w" + n, 2)}" transform="rotate(24 -2 -8)"`), K2("M4 44v30", "#c9adb1", 2.4));
-    return [P("M56 214C50 96 130 34 230 34S410 96 404 214z", pearl("ld", 90, 40, 380, 220)), P("M78 214C74 112 142 58 230 58S386 112 382 214z", k2.lg("li", 0, 58, 0, 214, [[0, "#8f5f6a"], [0.35, "#c08f99"], [1, "#e9c9cd"]])), P("M112 84C146 50 190 42 232 44", "none"), K2("M92 130C108 84 150 56 196 50", "#fff", 7, `opacity=".85" filter="${k2.blur("h1", 3)}"`), bud(162, 1, "a"), bud(298, -1, "b"), P("M48 214H412C420 214 424 219 424 228V262C424 368 340 428 230 428S36 368 36 262V228C36 219 40 214 48 214z", pearl("bs", 80, 214, 370, 428)), P("M48 214H412C420 214 424 219 424 228V232H36V228C36 219 40 214 48 214z", k2.lg("rm", 0, 214, 0, 232, [[0, "#fff"], [0.5, "#f1d0d5"], [1, "#c98f9b"]])), K2("M38 236H422", "#a96f7c", 1.6, 'opacity=".7"'), P(O(130, 296, 34, 58), "#fff", `opacity=".7" filter="${k2.blur("h2", 15)}" transform="rotate(22 130 296)"`), P(O(230, 262, 5), "#8ff0b0"), P(O(230, 262, 11), "#8ff0b0", `opacity=".45" filter="${k2.blur("ld2", 4)}"`), K2("M96 372C140 410 190 420 230 420S330 408 366 370", "#fff", 3, `opacity=".55" filter="${k2.blur("h3", 2)}"`)];
+    const bud = (x, d, n) => G(`transform="translate(${x} 158) scale(${d} 1)"`, P("M-14 6C-14 -20 6 -36 26 -30 44 -24 50 -4 42 12 36 24 24 28 18 34L14 86C13 94 -3 94 -4 86L-8 34C-12 26 -14 16 -14 6z", k2.lg("u" + n, -14, -30, 44, 60, [[0, "#ffffff"], [0.4, "#f7ecec"], [0.8, "#dcc3c6"], [1, "#b99aa0"]])), P(O(30, -2, 13, 17), k2.rg("t" + n, 30, -2, 17, [[0, "#55484c"], [0.6, "#8a7478"], [1, "#d8c3c5"]]), 'transform="rotate(14 30 -2)"'), P(O(-2, -8, 7, 12), "#fff", `opacity=".9" filter="${k2.blur("w" + n, 2)}" transform="rotate(24 -2 -8)"`), K3("M4 44v30", "#c9adb1", 2.4));
+    return [P("M56 214C50 96 130 34 230 34S410 96 404 214z", pearl("ld", 90, 40, 380, 220)), P("M78 214C74 112 142 58 230 58S386 112 382 214z", k2.lg("li", 0, 58, 0, 214, [[0, "#8f5f6a"], [0.35, "#c08f99"], [1, "#e9c9cd"]])), P("M112 84C146 50 190 42 232 44", "none"), K3("M92 130C108 84 150 56 196 50", "#fff", 7, `opacity=".85" filter="${k2.blur("h1", 3)}"`), bud(162, 1, "a"), bud(298, -1, "b"), P("M48 214H412C420 214 424 219 424 228V262C424 368 340 428 230 428S36 368 36 262V228C36 219 40 214 48 214z", pearl("bs", 80, 214, 370, 428)), P("M48 214H412C420 214 424 219 424 228V232H36V228C36 219 40 214 48 214z", k2.lg("rm", 0, 214, 0, 232, [[0, "#fff"], [0.5, "#f1d0d5"], [1, "#c98f9b"]])), K3("M38 236H422", "#a96f7c", 1.6, 'opacity=".7"'), P(O(130, 296, 34, 58), "#fff", `opacity=".7" filter="${k2.blur("h2", 15)}" transform="rotate(22 130 296)"`), P(O(230, 262, 5), "#8ff0b0"), P(O(230, 262, 11), "#8ff0b0", `opacity=".45" filter="${k2.blur("ld2", 4)}"`), K3("M96 372C140 410 190 420 230 420S330 408 366 370", "#fff", 3, `opacity=".55" filter="${k2.blur("h3", 2)}"`)];
   });
   S5("headphones", "سماعات راس واقعية", "Over-ear headphones, realistic", "earbuds music podcast", "clean,vintage,film", 480, 500, (k2) => {
-    const cup = (m, n) => G(m ? 'transform="translate(480 0) scale(-1 1)"' : "", P("M66 236C40 244 24 288 26 344S52 446 84 450L112 440 104 236z", k2.lg("o" + n, 26, 236, 112, 450, [[0, "#fffaf1"], [0.35, "#efe3d0"], [0.75, "#cdbba1"], [1, "#97866f"]])), P("M62 262C44 280 38 316 40 346S52 410 66 422C52 390 48 300 62 262z", "#fff", `opacity=".8" filter="${k2.blur("ch" + n, 4)}"`), K2("M88 240C70 290 72 400 92 446", "#a59378", 1.6), P("M100 232C128 222 150 236 154 262L160 412C160 442 138 460 108 452 96 440 90 400 90 342S92 246 100 232z", k2.lg("c" + n, 90, 0, 160, 0, [[0, "#5e3b28"], [0.25, "#a87150"], [0.55, "#c38c69"], [1, "#6f4630"]])), P("M124 250C136 252 142 266 143 284L147 396C147 414 142 428 132 434 126 380 122 300 124 250z", "#ffe1c9", `opacity=".4" filter="${k2.blur("cl" + n, 5)}"`), K2("M106 250C98 300 98 392 110 438", "#3e2417", 1.4, 'opacity=".7"'), P(R(72, 188, 18, 70, 8), k2.lg("st" + n, 72, 0, 90, 0, STEEL)));
-    return [K2("M82 214C70 96 144 36 240 36S410 96 398 214", k2.lg("b1", 80, 0, 400, 0, [[0, "#8c7a62"], [0.2, "#f4e9d8"], [0.5, "#fffaf0"], [0.8, "#dccbb2"], [1, "#85735b"]]), 32), K2("M92 208C84 108 152 52 240 52S396 108 388 208", k2.lg("b2", 90, 0, 390, 0, [[0, "#5b3826"], [0.3, "#b27a58"], [0.6, "#c99370"], [1, "#5f3b29"]]), 11), K2("M112 112C140 62 188 34 244 30", "#fff", 6, `opacity=".9" filter="${k2.blur("bh", 2.5)}"`), cup(0, "a"), cup(1, "b")];
+    const cup = (m, n) => G(m ? 'transform="translate(480 0) scale(-1 1)"' : "", P("M66 236C40 244 24 288 26 344S52 446 84 450L112 440 104 236z", k2.lg("o" + n, 26, 236, 112, 450, [[0, "#fffaf1"], [0.35, "#efe3d0"], [0.75, "#cdbba1"], [1, "#97866f"]])), P("M62 262C44 280 38 316 40 346S52 410 66 422C52 390 48 300 62 262z", "#fff", `opacity=".8" filter="${k2.blur("ch" + n, 4)}"`), K3("M88 240C70 290 72 400 92 446", "#a59378", 1.6), P("M100 232C128 222 150 236 154 262L160 412C160 442 138 460 108 452 96 440 90 400 90 342S92 246 100 232z", k2.lg("c" + n, 90, 0, 160, 0, [[0, "#5e3b28"], [0.25, "#a87150"], [0.55, "#c38c69"], [1, "#6f4630"]])), P("M124 250C136 252 142 266 143 284L147 396C147 414 142 428 132 434 126 380 122 300 124 250z", "#ffe1c9", `opacity=".4" filter="${k2.blur("cl" + n, 5)}"`), K3("M106 250C98 300 98 392 110 438", "#3e2417", 1.4, 'opacity=".7"'), P(R(72, 188, 18, 70, 8), k2.lg("st" + n, 72, 0, 90, 0, STEEL)));
+    return [K3("M82 214C70 96 144 36 240 36S410 96 398 214", k2.lg("b1", 80, 0, 400, 0, [[0, "#8c7a62"], [0.2, "#f4e9d8"], [0.5, "#fffaf0"], [0.8, "#dccbb2"], [1, "#85735b"]]), 32), K3("M92 208C84 108 152 52 240 52S396 108 388 208", k2.lg("b2", 90, 0, 390, 0, [[0, "#5b3826"], [0.3, "#b27a58"], [0.6, "#c99370"], [1, "#5f3b29"]]), 11), K3("M112 112C140 62 188 34 244 30", "#fff", 6, `opacity=".9" filter="${k2.blur("bh", 2.5)}"`), cup(0, "a"), cup(1, "b")];
   });
   S5("gamepad", "يد ألعاب واقعية", "Game controller, realistic", "hobbygame", "bold,clean,film", 640, 440, (k2) => {
     const body = "M168 86C196 74 220 82 240 90H400C420 82 444 74 472 86 540 100 592 208 606 314 614 376 584 408 546 400 508 392 482 348 452 314 440 302 428 298 412 298H228C212 298 200 302 188 314 158 348 132 392 94 400 56 408 26 376 34 314 48 208 100 100 168 86z", stick = (x, y, n) => [P(O(x, y + 3, 44), "#20302a", `opacity=".45" filter="${k2.blur("ks" + n, 4)}"`), P(O(x, y, 42), k2.lg("kr" + n, x, y - 42, x, y + 42, [[0, "#5e7467"], [1, "#c5d6c9"]])), P(O(x, y, 37), "#15171c"), P(O(x, y - 4, 30), k2.rg("kt" + n, x, y - 4, 30, [[0, "#23262e"], [0.62, "#30343e"], [0.72, "#565b69"], [0.84, "#2a2d36"], [1, "#101216"]], x - 6, y - 14))], bt = (x, y, q, n) => [P(O(x, y + 2, 18), "#22332c", 'opacity=".4"'), P(O(x, y, 16.5), k2.rg("b" + n, x, y, 17, [[0, "#fff", 1], [0.25, q], [0.85, q], [1, "#2a2020"]], x - 7, y - 9))];
-    return [P("M150 96C156 62 200 52 238 66L244 96zM490 96C484 62 440 52 402 66L396 96z", k2.lg("sh1", 0, 56, 0, 96, [[0, "#7b8f82"], [0.4, "#4a5a50"], [1, "#2b362f"]])), P(body, k2.lg("bd", 120, 80, 420, 410, [[0, "#eaf2ea"], [0.3, "#b9cdbd"], [0.7, "#8ea896"], [1, "#5d7566"]])), G(`clip-path="${k2.clip("b", body)}"`, P(O(170, 110, 130, 34), "#fff", `opacity=".75" filter="${k2.blur("h1", 16)}" transform="rotate(-24 170 110)"`), P(O(480, 104, 90, 22), "#fff", `opacity=".5" filter="${k2.blur("h2", 13)}" transform="rotate(22 480 104)"`), P("M20 330C60 420 130 420 200 306L220 440H0z", "#33463b", `opacity=".35" filter="${k2.blur("h3", 18)}"`), P("M620 330C580 420 510 420 440 306L420 440H640z", "#33463b", `opacity=".45" filter="${k2.blur("h4", 18)}"`)), K2(body, "#fff", 1.6, 'opacity=".45"'), P("M150 146h30v-0h0v0h0v30h30v30h-30v30h-30v-30h-30v-30h30z", "#20302a", `opacity=".5" filter="${k2.blur("ds", 3)}" transform="translate(0 4)"`), P("M155 142h20c3 0 5 2 5 5v29h29c3 0 5 2 5 5v20c0 3-2 5-5 5h-29v29c0 3-2 5-5 5h-20c-3 0-5-2-5-5v-29h-29c-3 0-5-2-5-5v-20c0-3 2-5 5-5h29v-29c0-3 2-5 5-5z", k2.lg("dp", 116, 142, 214, 240, [[0, "#4c505c"], [0.4, "#262931"], [1, "#111318"]])), K2("M156 144.500h18M122 178.500h28".replace(/00\b/g, ""), "#8b90a0", 1.4), stick(238, 262, "a"), stick(402, 262, "b"), bt(474, 142, "#e0a53d", 1), bt(512, 180, "#c9543f", 2), bt(474, 218, "#4f7fa8", 3), bt(436, 180, "#8a6fb0", 4), P(R(276, 134, 34, 11, 5.5), k2.lg("m1", 0, 134, 0, 145, [[0, "#2c2f38"], [1, "#5a5f6d"]])), P(R(330, 134, 34, 11, 5.5), k2.lg("m2", 0, 134, 0, 145, [[0, "#2c2f38"], [1, "#5a5f6d"]])), P(R(268, 178, 104, 5, 2.5), "#ffe3b0"), P(R(268, 176, 104, 9, 4.5), "#ffd48a", `opacity=".7" filter="${k2.blur("lb", 4)}"`)];
+    return [P("M150 96C156 62 200 52 238 66L244 96zM490 96C484 62 440 52 402 66L396 96z", k2.lg("sh1", 0, 56, 0, 96, [[0, "#7b8f82"], [0.4, "#4a5a50"], [1, "#2b362f"]])), P(body, k2.lg("bd", 120, 80, 420, 410, [[0, "#eaf2ea"], [0.3, "#b9cdbd"], [0.7, "#8ea896"], [1, "#5d7566"]])), G(`clip-path="${k2.clip("b", body)}"`, P(O(170, 110, 130, 34), "#fff", `opacity=".75" filter="${k2.blur("h1", 16)}" transform="rotate(-24 170 110)"`), P(O(480, 104, 90, 22), "#fff", `opacity=".5" filter="${k2.blur("h2", 13)}" transform="rotate(22 480 104)"`), P("M20 330C60 420 130 420 200 306L220 440H0z", "#33463b", `opacity=".35" filter="${k2.blur("h3", 18)}"`), P("M620 330C580 420 510 420 440 306L420 440H640z", "#33463b", `opacity=".45" filter="${k2.blur("h4", 18)}"`)), K3(body, "#fff", 1.6, 'opacity=".45"'), P("M150 146h30v-0h0v0h0v30h30v30h-30v30h-30v-30h-30v-30h30z", "#20302a", `opacity=".5" filter="${k2.blur("ds", 3)}" transform="translate(0 4)"`), P("M155 142h20c3 0 5 2 5 5v29h29c3 0 5 2 5 5v20c0 3-2 5-5 5h-29v29c0 3-2 5-5 5h-20c-3 0-5-2-5-5v-29h-29c-3 0-5-2-5-5v-20c0-3 2-5 5-5h29v-29c0-3 2-5 5-5z", k2.lg("dp", 116, 142, 214, 240, [[0, "#4c505c"], [0.4, "#262931"], [1, "#111318"]])), K3("M156 144.500h18M122 178.500h28".replace(/00\b/g, ""), "#8b90a0", 1.4), stick(238, 262, "a"), stick(402, 262, "b"), bt(474, 142, "#e0a53d", 1), bt(512, 180, "#c9543f", 2), bt(474, 218, "#4f7fa8", 3), bt(436, 180, "#8a6fb0", 4), P(R(276, 134, 34, 11, 5.5), k2.lg("m1", 0, 134, 0, 145, [[0, "#2c2f38"], [1, "#5a5f6d"]])), P(R(330, 134, 34, 11, 5.5), k2.lg("m2", 0, 134, 0, 145, [[0, "#2c2f38"], [1, "#5a5f6d"]])), P(R(268, 178, 104, 5, 2.5), "#ffe3b0"), P(R(268, 176, 104, 9, 4.5), "#ffd48a", `opacity=".7" filter="${k2.blur("lb", 4)}"`)];
   });
   S5("screen", "شاشة ومكتب واقعي", "Screen on a desk, realistic", "monitor office laptop decor content", "clean,editorial,film", 800, 580, (k2) => {
-    const c2 = k2.clip("s", R(148, 32, 504, 292, 4)), r = rng2(5), grain2 = Array.from({ length: 26 }, (_, i) => K2(`M${f12(24 + r() * 200)} ${f12(476 + i * 1.7)}C${f12(260 + r() * 60)} ${f12(475 + i * 1.7 + r() * 3)} ${f12(480 + r() * 60)} ${f12(474 + i * 1.7 + r() * 3)} ${f12(560 + r() * 200)} ${f12(476 + i * 1.7)}`, "#7d4f2c", 0.7, 'opacity=".32"')), keys2 = [];
+    const c2 = k2.clip("s", R(148, 32, 504, 292, 4)), r = rng2(5), grain2 = Array.from({ length: 26 }, (_, i) => K3(`M${f12(24 + r() * 200)} ${f12(476 + i * 1.7)}C${f12(260 + r() * 60)} ${f12(475 + i * 1.7 + r() * 3)} ${f12(480 + r() * 60)} ${f12(474 + i * 1.7 + r() * 3)} ${f12(560 + r() * 200)} ${f12(476 + i * 1.7)}`, "#7d4f2c", 0.7, 'opacity=".32"')), keys2 = [];
     for (let y = 0; y < 3; y++) for (let x = 0; x < 15; x++) keys2.push(P(R(f12(263 + x * 16.4 - y * 2 + 0), f12(446 + y * 8.6), 14.4, 6.6, 1.6), k2.u("ky")));
     k2.lg("ky", 0, 446, 0, 472, [[0, "#ffffff"], [1, "#dfe1e7"]]);
     return [
@@ -2479,28 +2667,28 @@
       P(O(566, 462, 15, 11), k2.rg("ms", 566, 462, 16, [[0, "#fff"], [0.7, "#e3e5ea"], [1, "#a2a7b3"]], 560, 455)),
       P("M676 354H748L738 446C737 452 733 454 727 454H697C691 454 687 452 686 446z", k2.lg("pt", 676, 0, 748, 0, [[0, "#a8573a"], [0.3, "#d98663"], [0.6, "#c26e4d"], [1, "#7a3a25"]])),
       P(R(670, 342, 84, 18, 5), k2.lg("pr", 670, 0, 754, 0, [[0, "#b4603f"], [0.3, "#e89a77"], [1, "#8a4329"]])),
-      ...[[-46, 118, "a"], [-24, 150, "b"], [2, 168, "c"], [26, 146, "d"], [48, 112, "e"], [-64, 84, "f"], [66, 80, "g"]].map(([a, h2, n]) => G(`transform="rotate(${a} 712 344)"`, P(`M712 344C${712 - h2 * 0.17} ${344 - h2 * 0.4} ${712 - h2 * 0.13} ${344 - h2 * 0.8} 712 ${344 - h2}C${712 + h2 * 0.13} ${344 - h2 * 0.8} ${712 + h2 * 0.17} ${344 - h2 * 0.4} 712 344z`, k2.lg("l" + n, 712 - 24, 0, 712 + 24, 0, [[0, "#3f6b48"], [0.48, "#79a878"], [0.52, "#4d7d55"], [1, "#2f5539"]])), K2(`M712 342V${344 - h2 * 0.93}`, "#b9d6b0", 1, 'opacity=".7"'))),
+      ...[[-46, 118, "a"], [-24, 150, "b"], [2, 168, "c"], [26, 146, "d"], [48, 112, "e"], [-64, 84, "f"], [66, 80, "g"]].map(([a, h2, n]) => G(`transform="rotate(${a} 712 344)"`, P(`M712 344C${712 - h2 * 0.17} ${344 - h2 * 0.4} ${712 - h2 * 0.13} ${344 - h2 * 0.8} 712 ${344 - h2}C${712 + h2 * 0.13} ${344 - h2 * 0.8} ${712 + h2 * 0.17} ${344 - h2 * 0.4} 712 344z`, k2.lg("l" + n, 712 - 24, 0, 712 + 24, 0, [[0, "#3f6b48"], [0.48, "#79a878"], [0.52, "#4d7d55"], [1, "#2f5539"]])), K3(`M712 342V${344 - h2 * 0.93}`, "#b9d6b0", 1, 'opacity=".7"'))),
       P("M30 522H70V572H38zM730 522H770L762 572H730z", k2.lg("legs", 0, 522, 0, 572, [[0, "#6b4322"], [1, "#a8713f"]]))
     ];
   });
   S5("speaker", "سبيكر واقعي", "Speaker, realistic", "speaker music party picnic", "vintage,film,clean", 520, 440, (k2) => {
     const face = R(40, 112, 440, 280, 44), c2 = k2.clip("f", R(58, 130, 404, 244, 30)), w2 = [];
     for (let y = 0; y < 41; y++) for (let x = 0; x < 68; x++) w2.push(`M${61 + x * 6 + y % 2 * 3} ${133 + y * 6}h.1`);
-    return [K2("M136 120C136 36 384 36 384 120", k2.lg("h", 0, 50, 0, 120, [[0, "#d09a74"], [0.5, "#9d6443"], [1, "#6a3d26"]]), 20), K2("M140 112C146 48 374 48 380 112", "#f3c8a8", 2, 'opacity=".7" stroke-dasharray="7 6"'), P(R(122, 106, 30, 22, 5), k2.lg("m1", 0, 106, 0, 128, STEEL)), P(R(368, 106, 30, 22, 5), k2.lg("m2", 0, 106, 0, 128, STEEL)), P(face, k2.lg("bd", 40, 112, 480, 392, [[0, "#e6cdb4"], [0.25, "#c9a27e"], [0.7, "#9b704d"], [1, "#6a472d"]])), K2(R(42, 114, 436, 276, 42), "#fff", 2, 'opacity=".4"'), P(R(58, 130, 404, 244, 30), k2.lg("cl", 58, 130, 462, 374, [[0, "#efe6d8"], [0.5, "#d9ccb8"], [1, "#b3a288"]])), G(`clip-path="${c2}"`, `<path d="${w2.join("")}" stroke="#7d6c54" stroke-width="2.300" stroke-linecap="round" opacity=".55"/>`.replace("2.300", "2.3"), P(O(200, 170, 190, 60), "#fff", `opacity=".45" filter="${k2.blur("g1", 26)}"`), P(O(260, 252, 86), "#4d3d2a", `opacity=".22" filter="${k2.blur("g2", 12)}"`), P("M58 300H462V374H58z", "#4d3b26", `opacity=".22" filter="${k2.blur("g3", 16)}"`)), P(O(260, 252, 34), k2.lg("kn", 228, 220, 292, 286, STEEL)), P(O(260, 252, 28), k2.rg("k2", 260, 252, 28, [[0, "#f8f4ec"], [0.7, "#d9d3c7"], [1, "#a39b8c"]], 250, 240)), K2("M260 232v10", "#b4543c", 3.4), P(R(108, 384, 48, 12, 5), "#2a2320"), P(R(364, 384, 48, 12, 5), "#2a2320"), P(O(424, 156, 3.2), "#8ff0b0")];
+    return [K3("M136 120C136 36 384 36 384 120", k2.lg("h", 0, 50, 0, 120, [[0, "#d09a74"], [0.5, "#9d6443"], [1, "#6a3d26"]]), 20), K3("M140 112C146 48 374 48 380 112", "#f3c8a8", 2, 'opacity=".7" stroke-dasharray="7 6"'), P(R(122, 106, 30, 22, 5), k2.lg("m1", 0, 106, 0, 128, STEEL)), P(R(368, 106, 30, 22, 5), k2.lg("m2", 0, 106, 0, 128, STEEL)), P(face, k2.lg("bd", 40, 112, 480, 392, [[0, "#e6cdb4"], [0.25, "#c9a27e"], [0.7, "#9b704d"], [1, "#6a472d"]])), K3(R(42, 114, 436, 276, 42), "#fff", 2, 'opacity=".4"'), P(R(58, 130, 404, 244, 30), k2.lg("cl", 58, 130, 462, 374, [[0, "#efe6d8"], [0.5, "#d9ccb8"], [1, "#b3a288"]])), G(`clip-path="${c2}"`, `<path d="${w2.join("")}" stroke="#7d6c54" stroke-width="2.300" stroke-linecap="round" opacity=".55"/>`.replace("2.300", "2.3"), P(O(200, 170, 190, 60), "#fff", `opacity=".45" filter="${k2.blur("g1", 26)}"`), P(O(260, 252, 86), "#4d3d2a", `opacity=".22" filter="${k2.blur("g2", 12)}"`), P("M58 300H462V374H58z", "#4d3b26", `opacity=".22" filter="${k2.blur("g3", 16)}"`)), P(O(260, 252, 34), k2.lg("kn", 228, 220, 292, 286, STEEL)), P(O(260, 252, 28), k2.rg("k2", 260, 252, 28, [[0, "#f8f4ec"], [0.7, "#d9d3c7"], [1, "#a39b8c"]], 250, 240)), K3("M260 232v10", "#b4543c", 3.4), P(R(108, 384, 48, 12, 5), "#2a2320"), P(R(364, 384, 48, 12, 5), "#2a2320"), P(O(424, 156, 3.2), "#8ff0b0")];
   });
   S5("ereader", "قارئ كتب واقعي", "E-reader, realistic", "tablet reading", "academia,clean,film", 380, 520, (k2) => {
-    const r = rng2(9), rows = [];
+    const r = rng2(9), rows2 = [];
     for (let i = 0; i < 18; i++) {
       if (i === 6 || i === 13) continue;
       let x = i === 7 || i === 14 ? 76 : 62;
       const end = i === 5 || i === 12 ? 190 : 318;
       while (x < end - 8) {
         const w2 = Math.min(end - x, 10 + r() * 30);
-        rows.push(P(R(f12(x), 108 + i * 17, f12(w2), 5.4, 1.4), "#4b4a46"));
+        rows2.push(P(R(f12(x), 108 + i * 17, f12(w2), 5.4, 1.4), "#4b4a46"));
         x += w2 + 5.5;
       }
     }
-    return [P(R(18, 12, 344, 492, 26), k2.lg("sd", 18, 0, 362, 0, [[0, "#3a4a40"], [0.03, "#a9bbae"], [0.5, "#6d8375"], [0.97, "#9fb2a4"], [1, "#2f3d34"]])), P(R(21, 15, 338, 484, 24), k2.lg("bz", 21, 15, 359, 499, [[0, "#8da294"], [0.4, "#74897b"], [1, "#56695d"]])), P(R(43, 40, 294, 396, 5), "#33413a"), P(R(45, 42, 290, 392, 4), k2.lg("pg", 45, 42, 335, 434, [[0, "#f3f0e8"], [1, "#e2ded3"]])), `<g opacity=".88">${rows.join("")}</g>`, P(R(134, 72, 112, 9, 2), "#2e2d2a"), P(R(62, 418, 256, 2, 1), "#b8b4a8"), P(R(62, 417, 110, 4, 2), "#4b4a46"), P(O(190, 468, 14), k2.lg("bt", 176, 454, 204, 482, [[0, "#566a5e"], [1, "#93a799"]])), P(O(190, 468, 11), "#6d8375"), K2(R(22, 16, 336, 482, 23), "#fff", 1.4, 'opacity=".35"')];
+    return [P(R(18, 12, 344, 492, 26), k2.lg("sd", 18, 0, 362, 0, [[0, "#3a4a40"], [0.03, "#a9bbae"], [0.5, "#6d8375"], [0.97, "#9fb2a4"], [1, "#2f3d34"]])), P(R(21, 15, 338, 484, 24), k2.lg("bz", 21, 15, 359, 499, [[0, "#8da294"], [0.4, "#74897b"], [1, "#56695d"]])), P(R(43, 40, 294, 396, 5), "#33413a"), P(R(45, 42, 290, 392, 4), k2.lg("pg", 45, 42, 335, 434, [[0, "#f3f0e8"], [1, "#e2ded3"]])), `<g opacity=".88">${rows2.join("")}</g>`, P(R(134, 72, 112, 9, 2), "#2e2d2a"), P(R(62, 418, 256, 2, 1), "#b8b4a8"), P(R(62, 417, 110, 4, 2), "#4b4a46"), P(O(190, 468, 14), k2.lg("bt", 176, 454, 204, 482, [[0, "#566a5e"], [1, "#93a799"]])), P(O(190, 468, 11), "#6d8375"), K3(R(22, 16, 336, 482, 23), "#fff", 1.4, 'opacity=".35"')];
   });
   var gloss_default = A5;
 
@@ -2510,7 +2698,7 @@
   var flip = (w2, ...c2) => G(`transform="translate(${w2} 0) scale(-1 1)"`, ...c2);
   var soft = (k2, n, d, fill, blur, o) => P(d, fill, `opacity="${o}" filter="${k2.blur(n, blur)}"`);
   var inside = (k2, n, d, ...c2) => G(`clip-path="${k2.clip(n, ...[d].flat())}"`, ...c2);
-  var stitch = (d, c2 = "#e8c9a4", w2 = 1.8, o = 0.8) => K2(d, c2, w2, `stroke-dasharray="6 5" opacity="${o}"`);
+  var stitch = (d, c2 = "#e8c9a4", w2 = 1.8, o = 0.8) => K3(d, c2, w2, `stroke-dasharray="6 5" opacity="${o}"`);
   S6("suit", "بدلة عريس واقعية", "Groom’s suit, realistic", "suit wedding engagement fashion", "luxury,editorial,film", 480, 600, (k2) => {
     const cloth = [[0, "#12131a"], [0.35, "#2b2e3b"], [0.6, "#1f212b"], [1, "#0c0d12"]], sl = "M112 98C78 112 62 150 56 214L34 452C33 462 40 466 50 468L88 474C96 475 101 471 102 462L134 236z", body = "M190 58C160 76 128 88 108 100 116 150 126 190 126 240L118 400 104 566C150 584 200 588 236 582L240 340 244 582C282 588 330 584 376 566L362 400 354 240C354 190 364 150 372 100 352 88 320 76 290 58z", lap = "M190 54C172 82 162 96 150 112L122 182 160 188 146 214 236 346 240 330C222 250 204 150 200 66z";
     const arm = (n) => [P(sl, k2.lg("sl" + n, 40, 0, 130, 0, cloth)), inside(k2, "sc" + n, sl, soft(k2, "sh" + n, "M78 130C64 220 54 330 52 460L66 460C66 340 78 230 96 140z", "#6d7288", 8, 0.5), soft(k2, "ss" + n, "M134 230L100 470H120L150 230z", "#000", 8, 0.7)), P("M34 446L103 456 102 474C80 478 52 474 34 466z", "#f6f4f0"), P("M35 440L104 450 103 462C80 466 52 462 34 454z", k2.lg("cu" + n, 34, 0, 104, 0, cloth)), [0, 1, 2].map((i) => P(O(94 - i, 412 + i * 14, 3.4), k2.rg("cb" + n + i, 94, 411 + i * 14, 4, [[0, "#7c8093"], [1, "#0a0b10"]])))];
@@ -2520,19 +2708,19 @@
       P(body, k2.lg("bd", 104, 0, 376, 0, [[0, "#0e0f15"], [0.18, "#2c2f3c"], [0.42, "#1c1e28"], [0.58, "#1c1e28"], [0.82, "#30333f"], [1, "#0e0f15"]])),
       inside(k2, "bc", body, soft(k2, "b1", "M150 230C146 340 136 460 130 580H160C164 460 170 340 176 250z", "#5f647a", 12, 0.35), soft(k2, "b2", "M330 230C334 340 344 460 350 580H320C316 460 310 340 304 250z", "#5f647a", 12, 0.35), soft(k2, "b3", "M100 200C130 230 130 300 120 400H90z", "#000", 12, 0.6), soft(k2, "b4", "M380 200C350 230 350 300 360 400H390z", "#000", 12, 0.6)),
       P("M196 52C206 66 272 66 284 52L280 130 240 340 200 130z", k2.lg("st", 200, 0, 280, 0, [[0, "#cfd2da"], [0.3, "#ffffff"], [0.7, "#fbfbfc"], [1, "#d4d6de"]])),
-      [214, 222, 230, 250, 258, 266].map((x) => K2(`M${x} 112L${f12(240 + (x - 240) * 0.35)} 290`, "#c4c8d2", 1, 'opacity=".8"')),
+      [214, 222, 230, 250, 258, 266].map((x) => K3(`M${x} 112L${f12(240 + (x - 240) * 0.35)} 290`, "#c4c8d2", 1, 'opacity=".8"')),
       [150, 190, 230].map((y, i) => P(O(240, y, 3.6), k2.rg("sd" + i, 239, y - 1, 4, [[0, "#5b5f70"], [1, "#07080c"]]))),
-      K2("M240 116V320", "#c9ccd6", 1.2),
+      K3("M240 116V320", "#c9ccd6", 1.2),
       P("M196 50L188 62 222 104 240 86zM284 50L292 62 258 104 240 86z", k2.lg("cl", 0, 50, 0, 104, [[0, "#ffffff"], [1, "#d9dce4"]])),
       P(lap, k2.lg("lp", 130, 90, 230, 300, [[0, "#3b3f52"], [0.3, "#15161e"], [0.55, "#4a4f66"], [0.8, "#171820"], [1, "#2b2e3c"]])),
       flip(480, P(lap, k2.lg("lq", 130, 90, 230, 300, [[0, "#4a4f66"], [0.35, "#1a1b24"], [0.6, "#3f4458"], [1, "#15161e"]]))),
-      K2("M150 112L122 182 160 188 146 214 236 346", "#676c84", 1.3, 'opacity=".7"'),
-      flip(480, K2("M150 112L122 182 160 188 146 214 236 346", "#676c84", 1.3, 'opacity=".7"')),
-      K2("M240 346C240 430 238 520 236 580", "#05060a", 2.4),
-      K2("M244 350C244 430 246 520 248 580", "#565b70", 1, 'opacity=".6"'),
+      K3("M150 112L122 182 160 188 146 214 236 346", "#676c84", 1.3, 'opacity=".7"'),
+      flip(480, K3("M150 112L122 182 160 188 146 214 236 346", "#676c84", 1.3, 'opacity=".7"')),
+      K3("M240 346C240 430 238 520 236 580", "#05060a", 2.4),
+      K3("M244 350C244 430 246 520 248 580", "#565b70", 1, 'opacity=".6"'),
       P("M236 92C220 76 196 70 186 74 182 88 182 108 186 120 198 124 222 116 236 104zM244 92C260 76 284 70 294 74 298 88 298 108 294 120 282 124 258 116 244 104z", k2.lg("bw", 186, 72, 294, 122, [[0, "#4d526b"], [0.3, "#14151c"], [0.5, "#363a4b"], [0.7, "#101116"], [1, "#474c62"]])),
       P(R(230, 86, 20, 24, 5), k2.lg("kn", 230, 0, 250, 0, [[0, "#14151c"], [0.5, "#565b74"], [1, "#101116"]])),
-      K2("M190 90C206 90 220 94 230 98M290 90C274 90 260 94 250 98", "#6c718b", 1, 'opacity=".7"'),
+      K3("M190 90C206 90 220 94 230 98M290 90C274 90 260 94 250 98", "#6c718b", 1, 'opacity=".7"'),
       P(O(240, 366, 7), k2.rg("b0", 238, 363, 8, [[0, "#868aa0"], [0.6, "#262833"], [1, "#07080c"]])),
       P("M136 432L198 438 196 454 134 448z", k2.lg("pk", 0, 432, 0, 454, [[0, "#3a3d4d"], [1, "#101117"]])),
       P("M344 432L282 438 284 454 346 448z", k2.lg("pl", 0, 432, 0, 454, [[0, "#3a3d4d"], [1, "#101117"]])),
@@ -2541,27 +2729,27 @@
       P("M318 178C314 196 312 206 308 214M322 178C324 196 324 206 322 212", "none", 'stroke="#51714f" stroke-width="3" stroke-linecap="round"'),
       P("M304 176C292 180 288 190 290 198 302 198 310 190 312 180zM334 174C346 176 352 186 350 194 338 196 330 188 328 180z", "#5d7f58"),
       P(O(319, 166, 17), k2.rg("ro", 316, 161, 19, [[0, "#fffdf8"], [0.6, "#f6e9dc"], [1, "#d8bfae"]])),
-      K2("M308 166C310 156 326 154 330 164 332 174 318 180 312 172 310 166 318 162 322 167M306 172C312 184 330 182 334 170", "#cbab98", 1.3)
+      K3("M308 166C310 156 326 154 330 164 332 174 318 180 312 172 310 166 318 162 322 167M306 172C312 184 330 182 334 170", "#cbab98", 1.3)
     ];
   }, "wedding");
   S6("bands", "محابس زواج واقعية", "Wedding bands, realistic", "ring wedding engagement jewelry", "luxury,editorial,clean", 520, 400, (k2) => {
     const band = (cx, cy, rx, ry, w2, m, n, a) => {
       const out = O(cx, cy, rx, ry), inn = O(cx, cy + w2 * 0.12, rx - w2 * 0.42, ry - w2 * 0.5);
-      return G(`transform="rotate(${a} ${cx} ${cy})"`, `<path d="${out}${inn}" fill="${k2.lg("in" + n, cx - rx, cy, cx + rx, cy, [[0, m[2]], [0.3, m[0]], [0.5, m[1]], [0.75, m[0]], [1, m[2]]])}" fill-rule="evenodd"/>`, P(`M${cx - rx} ${cy}C${cx - rx} ${cy + ry * 1.33} ${cx + rx} ${cy + ry * 1.33} ${cx + rx} ${cy}V${cy + w2}C${cx + rx} ${cy + w2 + ry * 1.33} ${cx - rx} ${cy + w2 + ry * 1.33} ${cx - rx} ${cy + w2}z`, k2.lg("ot" + n, cx - rx, 0, cx + rx, 0, [[0, m[2]], [0.1, m[1]], [0.22, m[0]], [0.4, m[1]], [0.52, "#ffffff"], [0.62, m[1]], [0.84, m[0]], [0.94, m[1]], [1, m[2]]])), K2(`M${cx - rx + 1} ${cy + 1}C${cx - rx + 1} ${cy + ry * 1.33} ${cx + rx - 1} ${cy + ry * 1.33} ${cx + rx - 1} ${cy + 1}`, "#fff", 2, 'opacity=".75"'), K2(`M${cx - rx + 2} ${cy + w2 * 0.78}C${cx - rx + 2} ${cy + w2 * 0.78 + ry * 1.33} ${cx + rx - 2} ${cy + w2 * 0.78 + ry * 1.33} ${cx + rx - 2} ${cy + w2 * 0.78}`, m[2], 2, 'opacity=".6"'));
+      return G(`transform="rotate(${a} ${cx} ${cy})"`, `<path d="${out}${inn}" fill="${k2.lg("in" + n, cx - rx, cy, cx + rx, cy, [[0, m[2]], [0.3, m[0]], [0.5, m[1]], [0.75, m[0]], [1, m[2]]])}" fill-rule="evenodd"/>`, P(`M${cx - rx} ${cy}C${cx - rx} ${cy + ry * 1.33} ${cx + rx} ${cy + ry * 1.33} ${cx + rx} ${cy}V${cy + w2}C${cx + rx} ${cy + w2 + ry * 1.33} ${cx - rx} ${cy + w2 + ry * 1.33} ${cx - rx} ${cy + w2}z`, k2.lg("ot" + n, cx - rx, 0, cx + rx, 0, [[0, m[2]], [0.1, m[1]], [0.22, m[0]], [0.4, m[1]], [0.52, "#ffffff"], [0.62, m[1]], [0.84, m[0]], [0.94, m[1]], [1, m[2]]])), K3(`M${cx - rx + 1} ${cy + 1}C${cx - rx + 1} ${cy + ry * 1.33} ${cx + rx - 1} ${cy + ry * 1.33} ${cx + rx - 1} ${cy + 1}`, "#fff", 2, 'opacity=".75"'), K3(`M${cx - rx + 2} ${cy + w2 * 0.78}C${cx - rx + 2} ${cy + w2 * 0.78 + ry * 1.33} ${cx + rx - 2} ${cy + w2 * 0.78 + ry * 1.33} ${cx + rx - 2} ${cy + w2 * 0.78}`, m[2], 2, 'opacity=".6"'));
     };
-    return [band(330, 170, 150, 92, 58, ["#c79a4f", "#f7e0a6", "#6d4a1b"], "g", -14), band(190, 188, 156, 94, 66, ["#9aa0ad", "#eef1f5", "#4a4e5a"], "s", 10), G('transform="rotate(10 190 188)"', K2("M46 232C62 330 318 330 334 232", "#5b606d", 2.2, 'opacity=".55"'), K2("M44 222C60 318 320 318 336 222", "#fff", 1.6, 'opacity=".6"'))];
+    return [band(330, 170, 150, 92, 58, ["#c79a4f", "#f7e0a6", "#6d4a1b"], "g", -14), band(190, 188, 156, 94, 66, ["#9aa0ad", "#eef1f5", "#4a4e5a"], "s", 10), G('transform="rotate(10 190 188)"', K3("M46 232C62 330 318 330 334 232", "#5b606d", 2.2, 'opacity=".55"'), K3("M44 222C60 318 320 318 336 222", "#fff", 1.6, 'opacity=".6"'))];
   }, "wedding");
   S6("dumbbell", "دمبلص واقعي", "Dumbbells, realistic", "gym health", "clean,bold,film", 620, 420, (k2) => {
     const head = (x, n, w2 = 96) => {
       const y = 0, h2 = 150, q = h2 / 2;
-      return [P(`M${x} ${-q + 30}L${x + 8} ${-q}H${x + w2 - 8}L${x + w2} ${-q + 30}V${q - 30}L${x + w2 - 8} ${q}H${x + 8}L${x} ${q - 30}z`, k2.lg("h" + n, 0, -q, 0, q, [[0, "#6a6d78"], [0.19, "#3f424c"], [0.2, "#565965"], [0.24, "#2a2c34"], [0.5, "#1c1d24"], [0.78, "#121318"], [0.8, "#2b2d35"], [0.83, "#0d0e12"], [1, "#050609"]])), K2(`M${x + 9} ${-q + 2}H${x + w2 - 9}`, "#a8adba", 2, 'opacity=".9"'), K2(`M${x + 2} ${-q + 31}H${x + w2 - 2}`, "#7b7f8c", 1.4, 'opacity=".7"'), soft(k2, "hh" + n, R(x + 14, -q + 10, w2 - 34, 12, 6), "#fff", 4, 0.35), K2(`M${x + w2 * 0.16} ${-q + 34}V${q - 34}M${x + w2 * 0.84} ${-q + 34}V${q - 34}`, "#050609", 1.6, 'opacity=".7"'), T2(x + w2 / 2, 14, 40, "20", "#c9ccd6", 700)];
+      return [P(`M${x} ${-q + 30}L${x + 8} ${-q}H${x + w2 - 8}L${x + w2} ${-q + 30}V${q - 30}L${x + w2 - 8} ${q}H${x + 8}L${x} ${q - 30}z`, k2.lg("h" + n, 0, -q, 0, q, [[0, "#6a6d78"], [0.19, "#3f424c"], [0.2, "#565965"], [0.24, "#2a2c34"], [0.5, "#1c1d24"], [0.78, "#121318"], [0.8, "#2b2d35"], [0.83, "#0d0e12"], [1, "#050609"]])), K3(`M${x + 9} ${-q + 2}H${x + w2 - 9}`, "#a8adba", 2, 'opacity=".9"'), K3(`M${x + 2} ${-q + 31}H${x + w2 - 2}`, "#7b7f8c", 1.4, 'opacity=".7"'), soft(k2, "hh" + n, R(x + 14, -q + 10, w2 - 34, 12, 6), "#fff", 4, 0.35), K3(`M${x + w2 * 0.16} ${-q + 34}V${q - 34}M${x + w2 * 0.84} ${-q + 34}V${q - 34}`, "#050609", 1.6, 'opacity=".7"'), T4(x + w2 / 2, 14, 40, "20", "#c9ccd6", 700)];
     };
-    const bell = (n) => [P(R(-80, -19, 160, 38, 6), k2.lg("hd" + n, 0, -19, 0, 19, [[0, "#8b909c"], [0.2, "#fdfdfe"], [0.45, "#aeb3be"], [0.75, "#6b707d"], [1, "#c9cdd6"]])), P(R(-58, -20, 116, 40, 3), k2.lg("kn" + n, 0, -20, 0, 20, [[0, "#6b6f7a"], [0.25, "#d9dce2"], [0.6, "#7b808c"], [1, "#494d58"]])), K2(Array.from({ length: 21 }, (_, i) => `M${-56 + i * 5.4} -19l6 38M${-50 + i * 5.4} -19l-6 38`).join(""), "#3c3f49", 0.7, 'opacity=".6"'), P(R(-94, -27, 18, 54, 4), k2.lg("c1" + n, 0, -27, 0, 27, STEEL)), P(R(76, -27, 18, 54, 4), k2.lg("c2" + n, 0, -27, 0, 27, STEEL)), head(-190, n + "l"), head(94, n + "r")];
+    const bell = (n) => [P(R(-80, -19, 160, 38, 6), k2.lg("hd" + n, 0, -19, 0, 19, [[0, "#8b909c"], [0.2, "#fdfdfe"], [0.45, "#aeb3be"], [0.75, "#6b707d"], [1, "#c9cdd6"]])), P(R(-58, -20, 116, 40, 3), k2.lg("kn" + n, 0, -20, 0, 20, [[0, "#6b6f7a"], [0.25, "#d9dce2"], [0.6, "#7b808c"], [1, "#494d58"]])), K3(Array.from({ length: 21 }, (_, i) => `M${-56 + i * 5.4} -19l6 38M${-50 + i * 5.4} -19l-6 38`).join(""), "#3c3f49", 0.7, 'opacity=".6"'), P(R(-94, -27, 18, 54, 4), k2.lg("c1" + n, 0, -27, 0, 27, STEEL)), P(R(76, -27, 18, 54, 4), k2.lg("c2" + n, 0, -27, 0, 27, STEEL)), head(-190, n + "l"), head(94, n + "r")];
     return [G('transform="translate(336 142) rotate(16)"', bell("a")), G('transform="translate(286 272) rotate(-13)"', bell("b"))];
   }, "health");
   S6("gloves", "كفوف ملاكمة واقعية", "Boxing gloves, realistic", "gym boxing", "bold,film,clean", 560, 500, (k2) => {
     const g2 = "M84 330C70 296 40 262 34 206 26 128 70 46 160 40 240 36 278 88 272 160 268 214 246 250 238 290L236 332C190 348 128 348 84 330z", th = "M210 130C246 116 282 136 286 178 290 222 262 256 226 262 206 264 196 248 204 232 218 212 196 150 210 130z", cuff = "M82 326C130 346 190 346 238 328L244 424C200 446 122 446 76 424z";
-    const one2 = (n) => [P(cuff, k2.lg("cf" + n, 76, 0, 244, 0, [[0, "#5f0f18"], [0.25, "#c62f38"], [0.55, "#a11d28"], [1, "#4b0a12"]])), P(R(74, 356, 172, 42, 5), k2.lg("bn" + n, 74, 0, 246, 0, [[0, "#b8ab97"], [0.3, "#fffaf0"], [0.7, "#eadfcb"], [1, "#a3957f"]])), K2("M80 361H240M80 393H240", "#a8997f", 1.3, 'stroke-dasharray="5 4"'), P(g2, k2.rg("gl" + n, 120, 120, 250, [[0, "#f0626a"], [0.3, "#cf2b36"], [0.7, "#9c1622"], [1, "#560a13"]])), inside(k2, "gc" + n, g2, soft(k2, "g1" + n, O(112, 100, 46, 26), "#fff", 13, 0.75), soft(k2, "g2" + n, "M60 260C90 320 200 330 250 270V350H60z", "#2c0308", 14, 0.55), K2("M52 232C100 262 180 264 214 236", "#5c0a13", 2.4, 'opacity=".7"'), K2("M54 236C100 266 180 268 214 241", "#f0838a", 1.2, 'opacity=".6"'), soft(k2, "g3" + n, th, "#30040a", 9, 0.6)), P(th, k2.rg("tm" + n, 232, 168, 110, [[0, "#ee5d66"], [0.45, "#c62631"], [1, "#650d17"]])), inside(k2, "tc" + n, th, soft(k2, "t1" + n, O(236, 162, 12, 24), "#fff", 7, 0.7)), K2("M214 138C230 170 230 214 216 244", "#6a0e18", 1.6, 'opacity=".7"')];
+    const one2 = (n) => [P(cuff, k2.lg("cf" + n, 76, 0, 244, 0, [[0, "#5f0f18"], [0.25, "#c62f38"], [0.55, "#a11d28"], [1, "#4b0a12"]])), P(R(74, 356, 172, 42, 5), k2.lg("bn" + n, 74, 0, 246, 0, [[0, "#b8ab97"], [0.3, "#fffaf0"], [0.7, "#eadfcb"], [1, "#a3957f"]])), K3("M80 361H240M80 393H240", "#a8997f", 1.3, 'stroke-dasharray="5 4"'), P(g2, k2.rg("gl" + n, 120, 120, 250, [[0, "#f0626a"], [0.3, "#cf2b36"], [0.7, "#9c1622"], [1, "#560a13"]])), inside(k2, "gc" + n, g2, soft(k2, "g1" + n, O(112, 100, 46, 26), "#fff", 13, 0.75), soft(k2, "g2" + n, "M60 260C90 320 200 330 250 270V350H60z", "#2c0308", 14, 0.55), K3("M52 232C100 262 180 264 214 236", "#5c0a13", 2.4, 'opacity=".7"'), K3("M54 236C100 266 180 268 214 241", "#f0838a", 1.2, 'opacity=".6"'), soft(k2, "g3" + n, th, "#30040a", 9, 0.6)), P(th, k2.rg("tm" + n, 232, 168, 110, [[0, "#ee5d66"], [0.45, "#c62631"], [1, "#650d17"]])), inside(k2, "tc" + n, th, soft(k2, "t1" + n, O(236, 162, 12, 24), "#fff", 7, 0.7)), K3("M214 138C230 170 230 214 216 244", "#6a0e18", 1.6, 'opacity=".7"')];
     return [flip(560, G('transform="rotate(-9 160 250)"', one2("a"))), G('transform="translate(0 28) rotate(8 160 250)"', one2("b"))];
   }, "health");
   var SHOE = "M60 110C58 92 70 82 84 88 102 98 118 118 148 114 172 110 182 84 194 62 202 50 222 50 232 60 262 90 318 130 372 150 430 168 500 172 534 202 556 222 558 246 552 268H58C48 220 56 160 60 110z";
@@ -2572,15 +2760,15 @@
     return [
       P(LINING, k2.lg("ln", 0, 54, 0, 116, [[0, "#1c3a6d"], [1, "#0a1730"]])),
       P(SHOE, k2.lg("up", 60, 70, 500, 280, [[0, "#ffffff"], [0.5, "#eceae6"], [1, "#c9c5be"]])),
-      inside(k2, "c", SHOE, P("M40 60H170C156 130 158 210 176 280H40z", k2.lg("hl", 50, 0, 176, 0, [[0, "#17305a"], [0.4, "#2d5596"], [1, "#1c3a6d"]])), soft(k2, "h1", "M74 112C68 150 68 200 78 260H98C90 200 88 150 92 116z", "#9dbbe8", 7, 0.6), P("M430 170C500 184 556 220 556 270H400C396 232 404 196 430 170z", k2.lg("to", 400, 0, 556, 0, [[0, "#2d5596"], [0.6, "#24487f"], [1, "#132a50"]])), soft(k2, "h2", O(486, 208, 40, 12), "#cfe0fa", 7, 0.6), P("M196 262C250 240 330 176 344 150L372 160C356 200 300 262 270 280H196z", k2.lg("st", 200, 0, 372, 0, [[0, "#d9552f"], [1, "#f08a55"]])), K2(Array.from({ length: 60 }, (_, i) => `M${184 + i % 15 * 7 + Math.floor(i / 15) * 3} ${170 + Math.floor(i / 15) * 9}h.1`).join(""), "#a9a59c", 2.6), soft(k2, "h3", "M60 240H556V280H60z", "#5b564d", 10, 0.35), K2("M166 110C156 160 160 220 178 268M430 172C404 200 398 236 402 268", "#8d8981", 1.6, 'opacity=".7"')),
+      inside(k2, "c", SHOE, P("M40 60H170C156 130 158 210 176 280H40z", k2.lg("hl", 50, 0, 176, 0, [[0, "#17305a"], [0.4, "#2d5596"], [1, "#1c3a6d"]])), soft(k2, "h1", "M74 112C68 150 68 200 78 260H98C90 200 88 150 92 116z", "#9dbbe8", 7, 0.6), P("M430 170C500 184 556 220 556 270H400C396 232 404 196 430 170z", k2.lg("to", 400, 0, 556, 0, [[0, "#2d5596"], [0.6, "#24487f"], [1, "#132a50"]])), soft(k2, "h2", O(486, 208, 40, 12), "#cfe0fa", 7, 0.6), P("M196 262C250 240 330 176 344 150L372 160C356 200 300 262 270 280H196z", k2.lg("st", 200, 0, 372, 0, [[0, "#d9552f"], [1, "#f08a55"]])), K3(Array.from({ length: 60 }, (_, i) => `M${184 + i % 15 * 7 + Math.floor(i / 15) * 3} ${170 + Math.floor(i / 15) * 9}h.1`).join(""), "#a9a59c", 2.6), soft(k2, "h3", "M60 240H556V280H60z", "#5b564d", 10, 0.35), K3("M166 110C156 160 160 220 178 268M430 172C404 200 398 236 402 268", "#8d8981", 1.6, 'opacity=".7"')),
       P("M196 60C204 50 222 50 232 60 258 86 306 122 352 142L338 168C286 150 226 112 196 60z", k2.lg("tg", 196, 50, 352, 160, [[0, "#f6f4f0"], [1, "#cfccc5"]])),
       [0, 1, 2, 3, 4].map((i) => {
         const x = 236 + i * 25, y = 72 + i * 16.5;
-        return [K2(`M${x + 12} ${y - 6}C${x + 12} ${y + 14} ${x - 4} ${y + 26} ${x - 18} ${y + 28}`, "#a9a59c", 9), K2(`M${x + 12} ${y - 8}C${x + 12} ${y + 12} ${x - 4} ${y + 24} ${x - 18} ${y + 26}`, "#ffffff", 7)];
+        return [K3(`M${x + 12} ${y - 6}C${x + 12} ${y + 14} ${x - 4} ${y + 26} ${x - 18} ${y + 28}`, "#a9a59c", 9), K3(`M${x + 12} ${y - 8}C${x + 12} ${y + 12} ${x - 4} ${y + 24} ${x - 18} ${y + 26}`, "#ffffff", 7)];
       }),
       P("M46 254C110 262 200 266 300 262 400 260 480 252 562 250 572 262 572 286 556 300 536 316 480 318 420 318H110C72 318 44 312 38 292 36 276 38 262 46 254z", k2.lg("so", 0, 250, 0, 318, [[0, "#ffffff"], [0.5, "#f0eeea"], [0.8, "#cbc7bf"], [1, "#9d988f"]])),
-      K2("M44 290C160 300 440 300 566 284", "#d9552f", 4),
-      K2("M52 304C160 310 440 310 548 302", "#a9a49a", 1.4),
+      K3("M44 290C160 300 440 300 566 284", "#d9552f", 4),
+      K3("M52 304C160 310 440 310 548 302", "#a9a49a", 1.4),
       P("M44 304C60 318 90 320 110 320H420C480 320 536 318 556 302L552 314C530 328 480 328 420 328H110C76 328 52 324 44 304z", "#2b2c33")
     ];
   });
@@ -2591,67 +2779,67 @@
       P("M54 252C130 266 220 258 300 266S480 272 556 252C558 276 540 288 516 288H100C70 288 54 276 54 252z", k2.lg("sl", 0, 252, 0, 288, [[0, "#f2c14e"], [0.5, "#d79a27"], [1, "#8d5f0f"]])),
       P(LINING, k2.lg("ln", 0, 54, 0, 116, [[0, "#8d5f0f"], [1, "#2e1e04"]])),
       P(up, k2.lg("up", 60, 60, 480, 280, [[0, "#2b2d36"], [0.4, "#15161c"], [1, "#08090c"]])),
-      inside(k2, "c", up, soft(k2, "h1", "M70 90C62 140 64 200 74 250H94C84 200 84 140 96 92z", "#8a90a6", 8, 0.5), soft(k2, "h2", "M330 150C400 170 480 186 536 226 490 214 400 200 320 176z", "#aab1c8", 8, 0.65), P("M236 274C284 240 330 200 344 150L368 158C358 210 312 250 284 274zM300 274C346 244 382 210 396 166L416 170C404 218 372 250 344 274z", k2.lg("st", 0, 150, 0, 274, [[0, "#ffd978"], [1, "#d79a27"]])), soft(k2, "h3", "M52 236H556V280H52z", "#000", 8, 0.5), K2("M176 112C168 160 176 220 192 272", "#4b4f5e", 1.6)),
+      inside(k2, "c", up, soft(k2, "h1", "M70 90C62 140 64 200 74 250H94C84 200 84 140 96 92z", "#8a90a6", 8, 0.5), soft(k2, "h2", "M330 150C400 170 480 186 536 226 490 214 400 200 320 176z", "#aab1c8", 8, 0.65), P("M236 274C284 240 330 200 344 150L368 158C358 210 312 250 284 274zM300 274C346 244 382 210 396 166L416 170C404 218 372 250 344 274z", k2.lg("st", 0, 150, 0, 274, [[0, "#ffd978"], [1, "#d79a27"]])), soft(k2, "h3", "M52 236H556V280H52z", "#000", 8, 0.5), K3("M176 112C168 160 176 220 192 272", "#4b4f5e", 1.6)),
       P("M196 60C204 50 222 50 232 60 258 86 306 122 352 142L338 168C286 150 226 112 196 60z", k2.lg("tg", 196, 50, 352, 160, [[0, "#3f4250"], [1, "#1b1c23"]])),
       [0, 1, 2, 3, 4].map((i) => {
         const x = 236 + i * 25, y = 72 + i * 16.5;
-        return [K2(`M${x + 12} ${y - 5}L${x - 16} ${y + 27}`, "#8d5f0f", 8), K2(`M${x + 12} ${y - 7}L${x - 16} ${y + 25}`, "#ffd978", 6)];
+        return [K3(`M${x + 12} ${y - 5}L${x - 16} ${y + 27}`, "#8d5f0f", 8), K3(`M${x + 12} ${y - 7}L${x - 16} ${y + 25}`, "#ffd978", 6)];
       })
     ];
   }, "health");
   S6("backpack", "حقيبة ظهر واقعية", "Travel backpack, realistic", "travel camping", "scrapbook,film,clean", 440, 580, (k2) => {
     const b2 = "M84 168C84 86 140 52 220 52S356 86 356 168L372 470C374 516 348 540 300 540H140C92 540 66 516 68 470z", pk = R(104, 318, 232, 186, 26), canvas = [[0, "#3f4a30"], [0.2, "#75845a"], [0.5, "#66744c"], [0.8, "#55623e"], [1, "#2f3823"]], lea = [[0, "#6b3b22"], [0.3, "#b87a50"], [1, "#7a4527"]];
     return [
-      K2("M176 58C176 14 264 14 264 58", "#5c331d", 17),
-      K2("M178 54C180 22 260 22 262 54", "#b87a50", 7),
+      K3("M176 58C176 14 264 14 264 58", "#5c331d", 17),
+      K3("M178 54C180 22 260 22 262 54", "#b87a50", 7),
       P("M70 260C44 280 34 340 40 420L68 440 78 270zM370 260C396 280 406 340 400 420L372 440 362 270z", k2.lg("sd", 34, 0, 406, 0, [[0, "#2b3320"], [0.1, "#66744c"], [0.5, "#66744c"], [0.9, "#5a6843"], [1, "#262e1c"]])),
       P(b2, k2.lg("bd", 68, 0, 372, 0, canvas)),
       inside(k2, "c", b2, soft(k2, "h1", O(150, 150, 60, 34), "#e8efd2", 22, 0.6), soft(k2, "h2", "M68 480H372V560H68z", "#141a0c", 18, 0.6), soft(k2, "h3", pk, "#141a0c", 10, 0.6)),
-      K2("M96 214C140 236 300 236 344 214", "#2c3520", 7),
-      K2("M96 212C140 234 300 234 344 212", "#c8a15a", 2.4, 'stroke-dasharray="3 2.4"'),
+      K3("M96 214C140 236 300 236 344 214", "#2c3520", 7),
+      K3("M96 212C140 234 300 234 344 212", "#c8a15a", 2.4, 'stroke-dasharray="3 2.4"'),
       P(pk, k2.lg("pk", 104, 0, 336, 0, canvas)),
       inside(k2, "pc", pk, soft(k2, "p1", O(160, 350, 50, 20), "#e8efd2", 14, 0.5), soft(k2, "p2", "M104 470H336V510H104z", "#141a0c", 12, 0.5)),
       P("M96 308H344C350 308 352 314 350 322L336 372C300 392 140 392 104 372L90 322C88 314 90 308 96 308z", k2.lg("fl", 0, 308, 0, 388, [[0, "#7f8e62"], [0.6, "#697850"], [1, "#4c5837"]])),
       stitch("M100 318H340L328 366C296 384 144 384 112 366z", "#cdd6b2", 1.6, 0.6),
-      [158, 258].map((x, i) => [P(R(x, 300, 24, 116, 5), k2.lg("st" + i, x, 0, x + 24, 0, lea)), stitch(`M${x + 5} 306V410M${x + 19} 306V410`, "#efd0ab", 1.2, 0.8), P(R(x - 5, 372, 34, 26, 5), k2.lg("bk" + i, x, 372, x, 398, GOLD)), P(R(x + 1, 378, 22, 14, 2), "#5c331d"), K2(`M${x + 12} 372v18`, "#fff3d8", 3)]),
+      [158, 258].map((x, i) => [P(R(x, 300, 24, 116, 5), k2.lg("st" + i, x, 0, x + 24, 0, lea)), stitch(`M${x + 5} 306V410M${x + 19} 306V410`, "#efd0ab", 1.2, 0.8), P(R(x - 5, 372, 34, 26, 5), k2.lg("bk" + i, x, 372, x, 398, GOLD)), P(R(x + 1, 378, 22, 14, 2), "#5c331d"), K3(`M${x + 12} 372v18`, "#fff3d8", 3)]),
       P(R(172, 120, 96, 62, 6), k2.lg("pt", 172, 120, 268, 182, lea)),
       stitch(R(177, 125, 86, 52, 4), "#efd0ab", 1.4),
-      K2("M190 164L208 138 220 152 232 134 250 164z", "#f3dcc0", 3),
+      K3("M190 164L208 138 220 152 232 134 250 164z", "#f3dcc0", 3),
       stitch("M92 470C88 380 92 260 104 180M348 470C352 380 348 260 336 180", "#cdd6b2", 1.4, 0.4)
     ];
   }, "travel");
   S6("passport", "جواز وبطاقة صعود واقعية", "Passport and boarding pass, realistic", "travel ticket", "film,luxury,scrapbook", 490, 620, (k2) => {
     const c2 = R(56, 96, 316, 416, 16);
-    return [G('transform="translate(10 84)"', G('transform="translate(18 -78) rotate(9 300 160)"', P(R(150, 26, 210, 380, 12), k2.lg("bp", 150, 26, 360, 406, [[0, "#fffdf8"], [1, "#e9e3d8"]])), P("M150 38a12 12 0 0 1 12-12H348a12 12 0 0 1 12 12V78H150z", k2.lg("bh", 150, 0, 360, 0, [[0, "#2d5596"], [1, "#17305a"]])), T2(255, 59, 21, "BOARDING PASS", "#fff", 700), T2(190, 116, 26, "BGW", "#1d2238", 700), T2(320, 116, 26, "2027", "#1d2238", 700), P("M244 106l22-3 8-13 5 0-3 13 11-1 4-5 4 0-3 8 3 8-4 0-4-5-11-1 3 13-5 0-8-13z", "#d9552f", 'transform="translate(52 25) scale(.8)"')), G(`clip-path="${k2.clip("pc", c2)}"`, P(c2, k2.lg("cv", 56, 96, 372, 512, [[0, "#2c4a7e"], [0.35, "#1b3157"], [1, "#0d1930"]])), soft(k2, "h1", L2(70, 90, 210, 90, 60, 420, 20, 420), "#8fb0ea", 22, 0.4), P(R(56, 96, 18, 416), k2.lg("sp", 56, 0, 78, 0, [[0, "#0a1328"], [0.6, "#29457a"], [1, "#14264a"]]))), K2(R(58, 98, 312, 412, 14), "#6f8fc9", 1.6, 'opacity=".5"'), ...(() => {
+    return [G('transform="translate(10 84)"', G('transform="translate(18 -78) rotate(9 300 160)"', P(R(150, 26, 210, 380, 12), k2.lg("bp", 150, 26, 360, 406, [[0, "#fffdf8"], [1, "#e9e3d8"]])), P("M150 38a12 12 0 0 1 12-12H348a12 12 0 0 1 12 12V78H150z", k2.lg("bh", 150, 0, 360, 0, [[0, "#2d5596"], [1, "#17305a"]])), T4(255, 59, 21, "BOARDING PASS", "#fff", 700), T4(190, 116, 26, "BGW", "#1d2238", 700), T4(320, 116, 26, "2027", "#1d2238", 700), P("M244 106l22-3 8-13 5 0-3 13 11-1 4-5 4 0-3 8 3 8-4 0-4-5-11-1 3 13-5 0-8-13z", "#d9552f", 'transform="translate(52 25) scale(.8)"')), G(`clip-path="${k2.clip("pc", c2)}"`, P(c2, k2.lg("cv", 56, 96, 372, 512, [[0, "#2c4a7e"], [0.35, "#1b3157"], [1, "#0d1930"]])), soft(k2, "h1", L2(70, 90, 210, 90, 60, 420, 20, 420), "#8fb0ea", 22, 0.4), P(R(56, 96, 18, 416), k2.lg("sp", 56, 0, 78, 0, [[0, "#0a1328"], [0.6, "#29457a"], [1, "#14264a"]]))), K3(R(58, 98, 312, 412, 14), "#6f8fc9", 1.6, 'opacity=".5"'), ...(() => {
       const g2 = k2.lg("gd", 130, 200, 310, 380, [[0, "#fbe7b2"], [0.45, "#cfa14f"], [0.7, "#f5d995"], [1, "#a87a30"]]);
-      return [K2(O(220, 284, 72), g2, 4), K2(O(220, 284, 30, 72), g2, 3), K2("M148 284H292M158 248H282M158 320H282M220 212V356", g2, 3), P("M164 330C190 372 250 372 276 330 262 386 178 386 164 330z", g2), `<text x="220" y="168" text-anchor="middle" font-family="Tajawal,Arial,sans-serif" font-weight="700" font-size="34" fill="${g2}">جواز سفر</text>`, `<text x="220" y="438" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="29" letter-spacing="5" fill="${g2}">PASSPORT</text>`, K2(R(205, 462, 30, 19, 3), g2, 2.4), P(O(220, 471.5, 5), g2)];
+      return [K3(O(220, 284, 72), g2, 4), K3(O(220, 284, 30, 72), g2, 3), K3("M148 284H292M158 248H282M158 320H282M220 212V356", g2, 3), P("M164 330C190 372 250 372 276 330 262 386 178 386 164 330z", g2), `<text x="220" y="168" text-anchor="middle" font-family="Tajawal,Arial,sans-serif" font-weight="700" font-size="34" fill="${g2}">جواز سفر</text>`, `<text x="220" y="438" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="29" letter-spacing="5" fill="${g2}">PASSPORT</text>`, K3(R(205, 462, 30, 19, 3), g2, 2.4), P(O(220, 471.5, 5), g2)];
     })())];
   }, "travel");
   S6("chrono", "ساعة رجالية ستيل واقعية", "Steel watch, realistic", "watches lux fashion", "luxury,editorial,clean", 360, 640, (k2) => {
     const link2 = (y, w2, n) => {
       const x = 180 - w2 / 2, h2 = 27, a = w2 * 0.3;
-      return [P(R(f12(x), y, f12(a), h2, 5), k2.lg("l" + n, x, 0, x + a, 0, [[0, "#5e636f"], [0.35, "#e8ebf0"], [1, "#8a8f9b"]])), P(R(f12(x + a + 1.4), y - 5, f12(w2 - 2 * a - 2.8), h2, 5), k2.lg("m" + n, x + a, 0, x + w2 - a, 0, [[0, "#9ea3ae"], [0.4, "#ffffff"], [0.7, "#c9cdd6"], [1, "#7d828e"]])), P(R(f12(x + w2 - a), y, f12(a), h2, 5), k2.lg("r" + n, x + w2 - a, 0, x + w2, 0, [[0, "#8a8f9b"], [0.65, "#e8ebf0"], [1, "#5e636f"]])), K2(`M${f12(x + 3)} ${y + h2 - 1.5}H${f12(x + w2 - 3)}`, "#30333c", 1.6, 'opacity=".5"')];
+      return [P(R(f12(x), y, f12(a), h2, 5), k2.lg("l" + n, x, 0, x + a, 0, [[0, "#5e636f"], [0.35, "#e8ebf0"], [1, "#8a8f9b"]])), P(R(f12(x + a + 1.4), y - 5, f12(w2 - 2 * a - 2.8), h2, 5), k2.lg("m" + n, x + a, 0, x + w2 - a, 0, [[0, "#9ea3ae"], [0.4, "#ffffff"], [0.7, "#c9cdd6"], [1, "#7d828e"]])), P(R(f12(x + w2 - a), y, f12(a), h2, 5), k2.lg("r" + n, x + w2 - a, 0, x + w2, 0, [[0, "#8a8f9b"], [0.65, "#e8ebf0"], [1, "#5e636f"]])), K3(`M${f12(x + 3)} ${y + h2 - 1.5}H${f12(x + w2 - 3)}`, "#30333c", 1.6, 'opacity=".5"')];
     };
-    const top = [0, 1, 2, 3, 4, 5].map((i) => link2(22 + i * 28.5, 104 + i * 6, "t" + i)), bot = [0, 1, 2, 3, 4, 5].map((i) => link2(462 + i * 28.5, 134 - i * 6, "b" + i)), at = (r, a) => [f12(180 + Math.sin(a) * r), f12(320 - Math.cos(a) * r)], sub = (x, y, n, q) => [P(O(x, y, 27), k2.lg("sb" + n, 0, y - 27, 0, y + 27, [[0, "#0a1630"], [1, "#24457d"]])), K2(O(x, y, 27), "#aeb8cc", 1.2), K2(Array.from({ length: 12 }, (_, i) => {
+    const top = [0, 1, 2, 3, 4, 5].map((i) => link2(22 + i * 28.5, 104 + i * 6, "t" + i)), bot = [0, 1, 2, 3, 4, 5].map((i) => link2(462 + i * 28.5, 134 - i * 6, "b" + i)), at = (r, a) => [f12(180 + Math.sin(a) * r), f12(320 - Math.cos(a) * r)], sub = (x, y, n, q) => [P(O(x, y, 27), k2.lg("sb" + n, 0, y - 27, 0, y + 27, [[0, "#0a1630"], [1, "#24457d"]])), K3(O(x, y, 27), "#aeb8cc", 1.2), K3(Array.from({ length: 12 }, (_, i) => {
       const a = i * Math.PI / 6;
       return `M${f12(x + Math.sin(a) * 21)} ${f12(y - Math.cos(a) * 21)}L${f12(x + Math.sin(a) * 25)} ${f12(y - Math.cos(a) * 25)}`;
-    }).join(""), "#e9edf5", 1.2), K2(`M${x} ${y}L${f12(x + Math.sin(q) * 18)} ${f12(y - Math.cos(q) * 18)}`, "#fff", 2.2), P(O(x, y, 2.6), "#fff")];
+    }).join(""), "#e9edf5", 1.2), K3(`M${x} ${y}L${f12(x + Math.sin(q) * 18)} ${f12(y - Math.cos(q) * 18)}`, "#fff", 2.2), P(O(x, y, 2.6), "#fff")];
     return [
       top,
       bot,
       P("M92 214C96 196 112 186 126 184H234C248 186 264 196 268 214L286 262H74zM92 426C96 444 112 454 126 456H234C248 454 264 444 268 426L286 378H74z", k2.lg("lg", 74, 0, 286, 0, STEEL)),
       P(R(312, 300, 24, 40, 5), k2.lg("cr", 0, 300, 0, 340, STEEL)),
-      K2("M316 306v28M321 306v28M326 306v28M331 306v28", "#5e636f", 1.2),
+      K3("M316 306v28M321 306v28M326 306v28M331 306v28", "#5e636f", 1.2),
       P(R(300, 246, 22, 22, 5), k2.lg("p1", 0, 246, 0, 268, STEEL), 'transform="rotate(-28 311 257)"'),
       P(R(300, 372, 22, 22, 5), k2.lg("p2", 0, 372, 0, 394, STEEL), 'transform="rotate(28 311 383)"'),
       P(O(180, 320, 134), k2.lg("cs", 60, 200, 300, 440, STEEL)),
       P(O(180, 320, 126), k2.lg("bz", 300, 200, 60, 440, [[0, "#3a3d47"], [0.3, "#14151b"], [0.6, "#33363f"], [1, "#0a0b0f"]])),
-      K2(Array.from({ length: 60 }, (_, i) => {
+      K3(Array.from({ length: 60 }, (_, i) => {
         const a = i * Math.PI / 30;
         return `M${at(i % 5 ? 115 : 111, a)}L${at(121, a)}`;
       }).join(""), "#e9ebef", 1.8, 'opacity=".9"'),
       P(O(180, 320, 106), k2.rg("dl", 180, 320, 130, [[0, "#3f6fb8"], [0.55, "#1f3f78"], [1, "#0a1630"]], 130, 260)),
-      K2(O(180, 320, 105.5), "#c9cdd6", 2),
+      K3(O(180, 320, 105.5), "#c9cdd6", 2),
       Array.from({ length: 12 }, (_, i) => {
         const a = i * Math.PI / 6;
         if ([3, 6, 9].includes(i)) return "";
@@ -2663,20 +2851,20 @@
       sub(234, 320, "c", 0.9),
       G('transform="rotate(-54 180 320)"', P("M175 326L177 256 180 250 183 256 185 326z", k2.lg("h1", 175, 0, 185, 0, [[0, "#fff"], [0.5, "#fff"], [0.52, "#a4aab6"], [1, "#d9dce3"]]))),
       G('transform="rotate(54 180 320)"', P("M176 330L178 230 180 222 182 230 184 330z", k2.lg("h2", 176, 0, 184, 0, [[0, "#fff"], [0.5, "#fff"], [0.52, "#a4aab6"], [1, "#d9dce3"]]))),
-      K2("M180 348L180 222", "#e0603a", 2, 'transform="rotate(172 180 320)"'),
+      K3("M180 348L180 222", "#e0603a", 2, 'transform="rotate(172 180 320)"'),
       P(O(180, 320, 7), k2.rg("ct", 178, 318, 8, [[0, "#fff"], [1, "#7d828e"]])),
       inside(k2, "gc", O(180, 320, 106), P("M70 260C120 200 230 190 290 250 230 230 140 250 80 340z", "#fff", 'opacity=".13"'))
     ];
   });
   S6("wallet", "محفظة جلد واقعية", "Leather wallet, realistic", "money savings", "luxury,film,clean", 520, 400, (k2) => {
-    const w2 = R(36, 118, 440, 262, 20), note = (x, y, c2, n, a) => G(`transform="rotate(${a} 256 200)"`, P(R(x, y, 372, 150, 5), k2.lg("n" + n, x, 0, x + 372, 0, c2)), K2(R(x + 9, y + 9, 354, 132, 3), "#ffffff", 2, 'opacity=".55"'), K2(O(x + 186, y + 62, 34, 26), "#ffffff", 2, 'opacity=".6"'), K2(`M${x + 24} ${y + 26}h80M${x + 24} ${y + 38}h56M${x + 268} ${y + 26}h80`, "#ffffff", 3, 'opacity=".55"'));
-    return [note(66, 44, [[0, "#6f9b86"], [0.5, "#a9cbb8"], [1, "#6f9b86"]], "a", -3), note(76, 62, [[0, "#a4806b"], [0.5, "#dcbda9"], [1, "#a4806b"]], "b", 1.5), P(w2, k2.lg("w", 36, 118, 476, 380, [[0, "#8a5232"], [0.3, "#a9683f"], [0.65, "#7b4426"], [1, "#4c2713"]])), inside(k2, "c", w2, soft(k2, "h1", O(150, 170, 120, 34), "#ffd9b5", 26, 0.55), soft(k2, "h2", "M36 330H476V390H36z", "#210d04", 18, 0.6), K2(Array.from({ length: 150 }, (_, i) => `M${44 + i * 67 % 426} ${126 + i * 41 % 246}l2 .8`).join(""), "#3e1e0e", 1.1, 'opacity=".35"')), stitch(R(47, 129, 418, 240, 12), "#f0c9a0", 2.2, 0.85), P("M476 208H392C372 208 360 226 360 248S372 288 392 288H476z", k2.lg("tb", 360, 208, 476, 288, [[0, "#b2714a"], [0.5, "#8a5030"], [1, "#5a2f18"]])), stitch("M470 218H394C380 218 370 230 370 248S380 278 394 278H470", "#f0c9a0", 1.8), P(O(396, 248, 14), k2.lg("sn", 382, 234, 410, 262, GOLD)), P(O(396, 248, 8.5), k2.rg("s2", 394, 245, 10, [[0, "#fff8ea"], [1, "#b8976f"]])), K2("M38 138C40 126 48 120 58 120H454C464 120 472 126 474 138", "#e8b48a", 2, 'opacity=".7"')];
+    const w2 = R(36, 118, 440, 262, 20), note = (x, y, c2, n, a) => G(`transform="rotate(${a} 256 200)"`, P(R(x, y, 372, 150, 5), k2.lg("n" + n, x, 0, x + 372, 0, c2)), K3(R(x + 9, y + 9, 354, 132, 3), "#ffffff", 2, 'opacity=".55"'), K3(O(x + 186, y + 62, 34, 26), "#ffffff", 2, 'opacity=".6"'), K3(`M${x + 24} ${y + 26}h80M${x + 24} ${y + 38}h56M${x + 268} ${y + 26}h80`, "#ffffff", 3, 'opacity=".55"'));
+    return [note(66, 44, [[0, "#6f9b86"], [0.5, "#a9cbb8"], [1, "#6f9b86"]], "a", -3), note(76, 62, [[0, "#a4806b"], [0.5, "#dcbda9"], [1, "#a4806b"]], "b", 1.5), P(w2, k2.lg("w", 36, 118, 476, 380, [[0, "#8a5232"], [0.3, "#a9683f"], [0.65, "#7b4426"], [1, "#4c2713"]])), inside(k2, "c", w2, soft(k2, "h1", O(150, 170, 120, 34), "#ffd9b5", 26, 0.55), soft(k2, "h2", "M36 330H476V390H36z", "#210d04", 18, 0.6), K3(Array.from({ length: 150 }, (_, i) => `M${44 + i * 67 % 426} ${126 + i * 41 % 246}l2 .8`).join(""), "#3e1e0e", 1.1, 'opacity=".35"')), stitch(R(47, 129, 418, 240, 12), "#f0c9a0", 2.2, 0.85), P("M476 208H392C372 208 360 226 360 248S372 288 392 288H476z", k2.lg("tb", 360, 208, 476, 288, [[0, "#b2714a"], [0.5, "#8a5030"], [1, "#5a2f18"]])), stitch("M470 218H394C380 218 370 230 370 248S380 278 394 278H470", "#f0c9a0", 1.8), P(O(396, 248, 14), k2.lg("sn", 382, 234, 410, 262, GOLD)), P(O(396, 248, 8.5), k2.rg("s2", 394, 245, 10, [[0, "#fff8ea"], [1, "#b8976f"]])), K3("M38 138C40 126 48 120 58 120H454C464 120 472 126 474 138", "#e8b48a", 2, 'opacity=".7"')];
   }, "money");
   S6("groomkit", "عدة حلاقة ولحية واقعية", "Shaving and beard kit, realistic", "grooming beauty perfume", "luxury,film,clean", 540, 520, (k2) => {
     const br = "M66 206C40 150 44 84 74 50 100 28 156 28 182 50 212 84 216 150 190 206z", wood = [[0, "#3d2113"], [0.25, "#9a623e"], [0.5, "#7c4727"], [1, "#2e170b"]], bt = "M326 246C326 226 340 216 352 210V178H424V210C436 216 450 226 450 246V470C450 486 440 494 426 494H350C336 494 326 486 326 470z";
     return [
       P(br, k2.lg("br", 44, 0, 212, 0, [[0, "#a68c6d"], [0.35, "#f7ead6"], [0.65, "#e5d0b2"], [1, "#8a7052"]])),
-      inside(k2, "bc", br, K2(Array.from({ length: 46 }, (_, i) => {
+      inside(k2, "bc", br, K3(Array.from({ length: 46 }, (_, i) => {
         const x = 70 + i * 2.6;
         return `M${f12(x)} 208L${f12(128 + (x - 128) * 1.5)} 24`;
       }).join(""), "#7b6146", 1, 'opacity=".45"'), soft(k2, "b1", "M30 20H226V74H30z", "#fff", 14, 0.7), soft(k2, "b2", "M50 170H206V214H50z", "#3b2716", 12, 0.7)),
@@ -2686,53 +2874,53 @@
       P(bt, k2.lg("gl", 326, 0, 450, 0, [[0, "#4a2308"], [0.15, "#b0651f"], [0.5, "#8a4712"], [0.85, "#a75c1a"], [1, "#371803"]])),
       inside(k2, "gc", bt, soft(k2, "g1", R(338, 236, 14, 240, 7), "#ffe2b0", 4, 0.8), soft(k2, "g2", R(432, 236, 9, 240, 5), "#ffc978", 4, 0.5)),
       P(R(338, 284, 100, 140, 4), k2.lg("lb", 338, 0, 438, 0, [[0, "#d8cdb8"], [0.3, "#fffaf0"], [1, "#cdc0a8"]])),
-      K2(R(344, 290, 88, 128, 2), "#8a6a3c", 1.4),
+      K3(R(344, 290, 88, 128, 2), "#8a6a3c", 1.4),
       P("M366 344C372 332 384 334 388 342 392 334 404 332 410 344 418 342 424 336 426 330 426 352 408 362 388 354 368 362 350 352 350 330 352 336 358 342 366 344z", "#3d2113"),
-      T2(388, 392, 14.5, "BEARD OIL", "#3d2113", 700),
-      T2(388, 409, 10, "30 ml", "#6b4a2c", 500),
+      T4(388, 392, 14.5, "BEARD OIL", "#3d2113", 700),
+      T4(388, 409, 10, "30 ml", "#6b4a2c", 500),
       P(R(346, 132, 84, 52, 6), k2.lg("cp", 346, 0, 430, 0, [[0, "#0d0e12"], [0.3, "#4c505c"], [0.6, "#1d1f26"], [1, "#07080b"]])),
-      K2(Array.from({ length: 13 }, (_, i) => `M${352 + i * 6} 138V178`).join(""), "#000", 1.4, 'opacity=".5"'),
+      K3(Array.from({ length: 13 }, (_, i) => `M${352 + i * 6} 138V178`).join(""), "#000", 1.4, 'opacity=".5"'),
       P("M364 134C360 104 360 72 372 58 378 50 398 50 404 58 416 72 416 104 412 134z", k2.lg("bb", 360, 0, 416, 0, [[0, "#14151a"], [0.35, "#5a5f6d"], [1, "#0a0b0e"]])),
-      G('transform="rotate(16 260 330)"', P(R(247, 150, 26, 320, 9), k2.lg("rz", 247, 0, 273, 0, STEEL)), K2(Array.from({ length: 26 }, (_, i) => `M248 ${272 + i * 7}l24 5M272 ${272 + i * 7}l-24 5`).join(""), "#555a66", 0.9, 'opacity=".55"'), P(R(202, 118, 116, 16, 5), k2.lg("r1", 0, 118, 0, 134, STEEL)), P(R(196, 132, 128, 6, 2), "#e9ecf1", 'stroke="#7d828e" stroke-width=".8"'), P(R(202, 137, 116, 18, 6), k2.lg("r2", 0, 137, 0, 155, STEEL)), P(R(242, 456, 36, 20, 7), k2.lg("r3", 242, 0, 278, 0, STEEL)))
+      G('transform="rotate(16 260 330)"', P(R(247, 150, 26, 320, 9), k2.lg("rz", 247, 0, 273, 0, STEEL)), K3(Array.from({ length: 26 }, (_, i) => `M248 ${272 + i * 7}l24 5M272 ${272 + i * 7}l-24 5`).join(""), "#555a66", 0.9, 'opacity=".55"'), P(R(202, 118, 116, 16, 5), k2.lg("r1", 0, 118, 0, 134, STEEL)), P(R(196, 132, 128, 6, 2), "#e9ecf1", 'stroke="#7d828e" stroke-width=".8"'), P(R(202, 137, 116, 18, 6), k2.lg("r2", 0, 137, 0, 155, STEEL)), P(R(242, 456, 36, 20, 7), k2.lg("r3", 242, 0, 278, 0, STEEL)))
     ];
   }, "beauty");
   S6("oud", "عطر عود رجالي واقعي", "Oud cologne, realistic", "perfume grooming beauty lux", "luxury,film,editorial", 330, 480, (k2) => {
     const b2 = R(34, 150, 262, 304, 22), i = R(52, 170, 226, 262, 12);
-    return [P(R(104, 24, 122, 98, 8), k2.lg("cp", 104, 0, 226, 0, [[0, "#120a06"], [0.2, "#6b4327"], [0.45, "#3e2312"], [0.8, "#5a361e"], [1, "#0f0804"]])), K2("M110 40C150 46 180 38 220 44M110 66C140 60 190 72 220 64M110 92C150 98 176 88 220 94", "#1e0f07", 1.4, 'opacity=".6"'), P(R(126, 120, 78, 32, 4), k2.lg("nk", 126, 0, 204, 0, GOLD)), P(b2, k2.lg("gl", 34, 0, 296, 0, [[0, "#1a1d26"], [0.08, "#5b6072"], [0.16, "#20232e"], [0.85, "#1a1c25"], [0.93, "#555a6b"], [1, "#101218"]])), P(i, k2.lg("lq", 0, 170, 0, 432, [[0, "#2a1710"], [0.18, "#5e2f14"], [0.7, "#a2571c"], [1, "#d08730"]])), inside(k2, "ic", i, soft(k2, "l1", R(62, 180, 20, 250, 10), "#ffe1ad", 6, 0.55), soft(k2, "l2", O(200, 420, 90, 24), "#ffcf7a", 14, 0.7), P("M52 170H278V206C220 214 120 198 52 208z", "#15171f", 'opacity=".55"')), P(R(92, 244, 146, 118, 4), k2.lg("lb", 92, 244, 238, 362, [[0, "#f6dfa8"], [0.35, "#c99a48"], [0.6, "#f3d898"], [1, "#a5762c"]])), K2(R(99, 251, 132, 104, 2), "#5b3a10", 1.4), `<text x="165" y="312" text-anchor="middle" font-family="Tajawal,Arial,sans-serif" font-weight="700" font-size="50" fill="#3c2408">عود</text>`, T2(165, 341, 14, "OUD 2027", "#3c2408", 700), K2(R(37, 153, 256, 298, 20), "#fff", 2, 'opacity=".35"')];
+    return [P(R(104, 24, 122, 98, 8), k2.lg("cp", 104, 0, 226, 0, [[0, "#120a06"], [0.2, "#6b4327"], [0.45, "#3e2312"], [0.8, "#5a361e"], [1, "#0f0804"]])), K3("M110 40C150 46 180 38 220 44M110 66C140 60 190 72 220 64M110 92C150 98 176 88 220 94", "#1e0f07", 1.4, 'opacity=".6"'), P(R(126, 120, 78, 32, 4), k2.lg("nk", 126, 0, 204, 0, GOLD)), P(b2, k2.lg("gl", 34, 0, 296, 0, [[0, "#1a1d26"], [0.08, "#5b6072"], [0.16, "#20232e"], [0.85, "#1a1c25"], [0.93, "#555a6b"], [1, "#101218"]])), P(i, k2.lg("lq", 0, 170, 0, 432, [[0, "#2a1710"], [0.18, "#5e2f14"], [0.7, "#a2571c"], [1, "#d08730"]])), inside(k2, "ic", i, soft(k2, "l1", R(62, 180, 20, 250, 10), "#ffe1ad", 6, 0.55), soft(k2, "l2", O(200, 420, 90, 24), "#ffcf7a", 14, 0.7), P("M52 170H278V206C220 214 120 198 52 208z", "#15171f", 'opacity=".55"')), P(R(92, 244, 146, 118, 4), k2.lg("lb", 92, 244, 238, 362, [[0, "#f6dfa8"], [0.35, "#c99a48"], [0.6, "#f3d898"], [1, "#a5762c"]])), K3(R(99, 251, 132, 104, 2), "#5b3a10", 1.4), `<text x="165" y="312" text-anchor="middle" font-family="Tajawal,Arial,sans-serif" font-weight="700" font-size="50" fill="#3c2408">عود</text>`, T4(165, 341, 14, "OUD 2027", "#3c2408", 700), K3(R(37, 153, 256, 298, 20), "#fff", 2, 'opacity=".35"')];
   }, "beauty");
   S6("jersey", "فانيلة كرة رقم 27", "Football shirt 27, realistic", "football fashion gym", "bold,film,scrapbook", 560, 560, (k2) => {
     const b2 = "M206 46C160 62 118 74 92 96L24 226C20 236 22 242 30 246L104 282C112 286 118 282 122 274L142 236 134 512C134 522 140 526 150 528 230 540 330 540 410 528 420 526 426 522 426 512L418 236 438 274C442 282 448 286 456 282L530 246C538 242 540 236 536 226L468 96C442 74 400 62 354 46 330 84 230 84 206 46z";
-    return [P(b2, k2.lg("bd", 60, 60, 480, 520, [[0, "#9c2440"], [0.4, "#7c1832"], [1, "#4d0c1e"]])), inside(k2, "c", b2, P("M20 224L110 268 124 286 20 260zM540 224L450 268 436 286 540 260z", "#f3e7d2"), K2(Array.from({ length: 38 }, (_, i) => `M0 ${50 + i * 13}H560`).join(""), "#fff", 0.7, 'opacity=".07"'), soft(k2, "f1", "M150 240C170 330 160 420 150 530H180C190 420 196 330 180 250z", "#2b040f", 11, 0.55), soft(k2, "f2", "M410 240C390 330 400 420 410 530H380C370 420 364 330 380 250z", "#2b040f", 11, 0.55), soft(k2, "f3", "M200 110C230 180 220 260 210 340L240 330C250 250 250 170 226 110z", "#f0899c", 14, 0.4), soft(k2, "f4", "M92 96C130 130 146 180 142 240L120 270C124 200 110 150 80 120z", "#1d020a", 7, 0.6), soft(k2, "f5", "M468 96C430 130 414 180 418 240L440 270C436 200 450 150 480 120z", "#1d020a", 7, 0.6), soft(k2, "f6", "M70 130L44 210 62 220 96 140z", "#f0899c", 8, 0.5), P("M120 484H440V545H120z", k2.lg("he", 134, 0, 426, 0, [[0, "#cdbd9f"], [0.3, "#fff6e4"], [0.7, "#f3e7d2"], [1, "#b9a888"]]))), P("M206 46C230 92 330 92 354 46L372 52C344 114 216 114 188 52z", k2.lg("cl", 188, 0, 372, 0, [[0, "#cdbd9f"], [0.4, "#fff6e4"], [1, "#c4b392"]])), P("M206 46C230 60 330 60 354 46 330 92 230 92 206 46z", "#3b0917"), G('transform="translate(170 196) scale(1.12 1.36)"', P(two, "#f3e7d2")), G('transform="translate(290 196) scale(1.12 1.36)"', P(seven, "#f3e7d2")), G(`clip-path="${k2.clip("nc", R(150, 180, 260, 210))}"`, soft(k2, "n1", "M150 300C240 270 320 330 410 290V310C320 350 240 290 150 322z", "#4d0c1e", 7, 0.35)), stitch("M138 478C230 490 330 490 422 478", "#4d0c1e", 1.4, 0.8)];
+    return [P(b2, k2.lg("bd", 60, 60, 480, 520, [[0, "#9c2440"], [0.4, "#7c1832"], [1, "#4d0c1e"]])), inside(k2, "c", b2, P("M20 224L110 268 124 286 20 260zM540 224L450 268 436 286 540 260z", "#f3e7d2"), K3(Array.from({ length: 38 }, (_, i) => `M0 ${50 + i * 13}H560`).join(""), "#fff", 0.7, 'opacity=".07"'), soft(k2, "f1", "M150 240C170 330 160 420 150 530H180C190 420 196 330 180 250z", "#2b040f", 11, 0.55), soft(k2, "f2", "M410 240C390 330 400 420 410 530H380C370 420 364 330 380 250z", "#2b040f", 11, 0.55), soft(k2, "f3", "M200 110C230 180 220 260 210 340L240 330C250 250 250 170 226 110z", "#f0899c", 14, 0.4), soft(k2, "f4", "M92 96C130 130 146 180 142 240L120 270C124 200 110 150 80 120z", "#1d020a", 7, 0.6), soft(k2, "f5", "M468 96C430 130 414 180 418 240L440 270C436 200 450 150 480 120z", "#1d020a", 7, 0.6), soft(k2, "f6", "M70 130L44 210 62 220 96 140z", "#f0899c", 8, 0.5), P("M120 484H440V545H120z", k2.lg("he", 134, 0, 426, 0, [[0, "#cdbd9f"], [0.3, "#fff6e4"], [0.7, "#f3e7d2"], [1, "#b9a888"]]))), P("M206 46C230 92 330 92 354 46L372 52C344 114 216 114 188 52z", k2.lg("cl", 188, 0, 372, 0, [[0, "#cdbd9f"], [0.4, "#fff6e4"], [1, "#c4b392"]])), P("M206 46C230 60 330 60 354 46 330 92 230 92 206 46z", "#3b0917"), G('transform="translate(170 196) scale(1.12 1.36)"', P(two, "#f3e7d2")), G('transform="translate(290 196) scale(1.12 1.36)"', P(seven, "#f3e7d2")), G(`clip-path="${k2.clip("nc", R(150, 180, 260, 210))}"`, soft(k2, "n1", "M150 300C240 270 320 330 410 290V310C320 350 240 290 150 322z", "#4d0c1e", 7, 0.35)), stitch("M138 478C230 490 330 490 422 478", "#4d0c1e", 1.4, 0.8)];
   }, "health");
   S6("jacket", "جاكيت جلد واقعي", "Leather jacket, realistic", "menswear fashion", "film,bold,editorial", 540, 580, (k2) => {
-    const lea = [[0, "#23140c"], [0.25, "#6b4127"], [0.5, "#4a2a17"], [0.8, "#5d371f"], [1, "#1b0e07"]], sl = "M128 92C88 108 70 150 62 214L36 460 100 474 142 244z", b2 = "M206 58C176 74 150 84 126 94 134 150 142 196 142 250L132 496H408L398 250C398 196 406 150 414 94 390 84 364 74 334 58z", arm = (n) => [P(sl, k2.lg("a" + n, 40, 0, 142, 0, lea)), inside(k2, "ac" + n, sl, soft(k2, "a1" + n, "M96 120C80 220 66 330 58 460L76 464C84 340 98 230 116 130z", "#d79a6b", 7, 0.6), soft(k2, "a2" + n, "M142 236L104 476H126L160 236z", "#0b0402", 9, 0.8), K2("M64 250C84 262 110 262 136 256M58 300C80 312 104 312 128 304", "#1b0e07", 2, 'opacity=".6"')), P("M35 452L103 466 98 508C76 512 48 508 30 498z", k2.lg("cu" + n, 30, 0, 103, 0, [[0, "#17181d"], [0.4, "#3d404b"], [1, "#0f1014"]])), K2(Array.from({ length: 11 }, (_, i) => `M${f12(41 + i * 5.6)} ${f12(455 + i * 1.2)}l-4.500 44`).join(""), "#07080a", 1.5, 'opacity=".7"')];
+    const lea = [[0, "#23140c"], [0.25, "#6b4127"], [0.5, "#4a2a17"], [0.8, "#5d371f"], [1, "#1b0e07"]], sl = "M128 92C88 108 70 150 62 214L36 460 100 474 142 244z", b2 = "M206 58C176 74 150 84 126 94 134 150 142 196 142 250L132 496H408L398 250C398 196 406 150 414 94 390 84 364 74 334 58z", arm = (n) => [P(sl, k2.lg("a" + n, 40, 0, 142, 0, lea)), inside(k2, "ac" + n, sl, soft(k2, "a1" + n, "M96 120C80 220 66 330 58 460L76 464C84 340 98 230 116 130z", "#d79a6b", 7, 0.6), soft(k2, "a2" + n, "M142 236L104 476H126L160 236z", "#0b0402", 9, 0.8), K3("M64 250C84 262 110 262 136 256M58 300C80 312 104 312 128 304", "#1b0e07", 2, 'opacity=".6"')), P("M35 452L103 466 98 508C76 512 48 508 30 498z", k2.lg("cu" + n, 30, 0, 103, 0, [[0, "#17181d"], [0.4, "#3d404b"], [1, "#0f1014"]])), K3(Array.from({ length: 11 }, (_, i) => `M${f12(41 + i * 5.6)} ${f12(455 + i * 1.2)}l-4.500 44`).join(""), "#07080a", 1.5, 'opacity=".7"')];
     return [
       arm("a"),
       flip(540, arm("b")),
       P(b2, k2.lg("bd", 126, 0, 414, 0, [[0, "#24140c"], [0.2, "#6a4026"], [0.44, "#40230f"], [0.56, "#40230f"], [0.8, "#704529"], [1, "#24140c"]])),
       inside(k2, "bc", b2, soft(k2, "b1", "M176 130C170 250 164 380 158 500H190C196 380 204 250 212 140z", "#dba274", 13, 0.45), soft(k2, "b2", "M364 130C370 250 376 380 382 500H350C344 380 336 250 328 140z", "#dba274", 13, 0.45), soft(k2, "b3", "M120 460H420V500H120z", "#0b0402", 10, 0.6)),
       P("M130 488H410L406 548C360 558 180 558 134 548z", k2.lg("hm", 130, 0, 410, 0, [[0, "#0f1014"], [0.25, "#3a3d48"], [0.5, "#1c1d24"], [0.75, "#3a3d48"], [1, "#0f1014"]])),
-      K2(Array.from({ length: 39 }, (_, i) => `M${138 + i * 6.9} 490V552`).join(""), "#07080a", 1.6, 'opacity=".7"'),
+      K3(Array.from({ length: 39 }, (_, i) => `M${138 + i * 6.9} 490V552`).join(""), "#07080a", 1.6, 'opacity=".7"'),
       P("M206 58C230 74 310 74 334 58L324 150 272 196 268 196 216 150z", "#e9e5dd"),
       P("M206 58C230 74 310 74 334 58L326 96C300 112 240 112 214 96z", "#cfcac0"),
       P("M206 52C186 70 176 90 172 112L236 178 262 208 268 184C240 150 218 110 214 60z", k2.lg("l1", 172, 60, 262, 200, [[0, "#8a5836"], [0.5, "#5a341d"], [1, "#371c0c"]])),
       P("M334 52C354 70 364 90 368 112L304 178 278 208 272 184C300 150 322 110 326 60z", k2.lg("l2", 368, 60, 278, 200, [[0, "#8a5836"], [0.5, "#5a341d"], [1, "#371c0c"]])),
       stitch("M178 110L238 172 260 198M362 110L302 172 280 198", "#d9a87c", 1.6, 0.8),
-      K2("M270 204V550", "#0d0603", 8),
-      K2("M270 206V550", "#c9cdd6", 4, 'stroke-dasharray="2.4 2.2"'),
+      K3("M270 204V550", "#0d0603", 8),
+      K3("M270 206V550", "#c9cdd6", 4, 'stroke-dasharray="2.4 2.2"'),
       P(R(264, 204, 12, 20, 3), k2.lg("zp", 264, 0, 276, 0, STEEL)),
       P(R(266, 222, 8, 26, 3), k2.lg("zq", 266, 0, 274, 0, STEEL)),
-      [["M160 380L214 356", "a"], ["M380 380L326 356", "b"]].map(([d]) => [K2(d, "#0d0603", 9), K2(d, "#c9cdd6", 3.6, 'stroke-dasharray="2.4 2.2"')]),
+      [["M160 380L214 356", "a"], ["M380 380L326 356", "b"]].map(([d]) => [K3(d, "#0d0603", 9), K3(d, "#c9cdd6", 3.6, 'stroke-dasharray="2.4 2.2"')]),
       stitch("M150 116C176 128 200 130 210 128M390 116C364 128 340 130 330 128", "#d9a87c", 1.5, 0.7)
     ];
   });
   S6("motorbike", "ماطور واقعي", "Motorbike, realistic", "motorbike car drive", "film,bold,luxury", 800, 500, (k2) => {
     const whl = (x, n) => {
       const y = 356, r = 122;
-      return [`<path d="${O(x, y, r)}${O(x, y, r - 27)}" fill="${k2.rg("ty" + n, x, y, r, [[0.76, "#2f3138"], [0.84, "#1a1b20"], [0.93, "#34363e"], [1, "#0b0c0f"]])}" fill-rule="evenodd"/>`, K2(O(x, y, r - 3), "#4b4e59", 1.4, 'opacity=".6"'), K2(O(x, y, r - 32), k2.lg("rm" + n, x - 90, y - 90, x + 90, y + 90, STEEL), 8), K2(Array.from({ length: 36 }, (_, i) => {
+      return [`<path d="${O(x, y, r)}${O(x, y, r - 27)}" fill="${k2.rg("ty" + n, x, y, r, [[0.76, "#2f3138"], [0.84, "#1a1b20"], [0.93, "#34363e"], [1, "#0b0c0f"]])}" fill-rule="evenodd"/>`, K3(O(x, y, r - 3), "#4b4e59", 1.4, 'opacity=".6"'), K3(O(x, y, r - 32), k2.lg("rm" + n, x - 90, y - 90, x + 90, y + 90, STEEL), 8), K3(Array.from({ length: 36 }, (_, i) => {
         const a = i * Math.PI / 18, b2 = a + (i % 2 ? 0.42 : -0.42);
         return `M${f12(x + Math.cos(a) * 20)} ${f12(y + Math.sin(a) * 20)}L${f12(x + Math.cos(b2) * (r - 34))} ${f12(y + Math.sin(b2) * (r - 34))}`;
-      }).join(""), "#aab0bc", 1.7), `<path d="${O(x, y, 48)}${O(x, y, 30)}" fill="${k2.lg("dk" + n, x - 48, y - 48, x + 48, y + 48, STEEL)}" fill-rule="evenodd"/>`, K2(Array.from({ length: 14 }, (_, i) => `M${f12(x + Math.cos(i * 0.449) * 39)} ${f12(y + Math.sin(i * 0.449) * 39)}h.1`).join(""), "#3c3f49", 5), P(O(x, y, 22), k2.lg("hb" + n, x - 22, y - 22, x + 22, y + 22, STEEL)), P(O(x, y, 9), "#23252c")];
+      }).join(""), "#aab0bc", 1.7), `<path d="${O(x, y, 48)}${O(x, y, 30)}" fill="${k2.lg("dk" + n, x - 48, y - 48, x + 48, y + 48, STEEL)}" fill-rule="evenodd"/>`, K3(Array.from({ length: 14 }, (_, i) => `M${f12(x + Math.cos(i * 0.449) * 39)} ${f12(y + Math.sin(i * 0.449) * 39)}h.1`).join(""), "#3c3f49", 5), P(O(x, y, 22), k2.lg("hb" + n, x - 22, y - 22, x + 22, y + 22, STEEL)), P(O(x, y, 9), "#23252c")];
     };
     const tank = "M300 178C312 134 372 116 430 122 476 126 500 146 508 176 510 194 500 204 484 206L330 214C306 214 296 198 300 178z", seat = "M128 176C150 162 196 166 236 172 268 176 292 178 304 184L306 214C260 222 190 222 152 214 126 208 116 188 128 176z", chr = STEEL;
     return [
@@ -2740,44 +2928,44 @@
       whl(650, "b"),
       P("M52 268C74 212 142 196 206 226L200 240C146 218 88 230 68 276z", k2.lg("fd", 52, 0, 206, 0, [[0, "#0d0e12"], [0.5, "#4a4d58"], [1, "#121318"]])),
       P("M560 262C590 214 670 206 728 250L720 262C668 224 600 232 574 272z", k2.lg("fe", 560, 0, 728, 0, [[0, "#0d0e12"], [0.5, "#4a4d58"], [1, "#121318"]])),
-      K2("M150 356L300 316 340 214", "#15161b", 15),
-      K2("M150 354L300 314 340 214", "#4b4e59", 4),
-      K2("M176 210L160 342", "#15161b", 12),
-      K2(Array.from({ length: 11 }, (_, i) => `M${f12(163 + i * 1.3)} ${f12(330 - i * 11)}l18 3`).join(""), "#c9cdd6", 4),
-      K2("M520 164L650 356", k2.lg("fk", 520, 0, 650, 0, STEEL), 17),
-      K2("M524 162L654 354", "#fff", 3, 'opacity=".7"'),
-      K2("M590 266L650 356", "#1d1f26", 24),
-      K2("M594 264L654 354", "#5a5e6a", 4),
-      K2("M330 212L300 330 330 404H470L540 214", "#17181d", 13),
-      K2("M330 210L302 326", "#4b4e59", 3),
+      K3("M150 356L300 316 340 214", "#15161b", 15),
+      K3("M150 354L300 314 340 214", "#4b4e59", 4),
+      K3("M176 210L160 342", "#15161b", 12),
+      K3(Array.from({ length: 11 }, (_, i) => `M${f12(163 + i * 1.3)} ${f12(330 - i * 11)}l18 3`).join(""), "#c9cdd6", 4),
+      K3("M520 164L650 356", k2.lg("fk", 520, 0, 650, 0, STEEL), 17),
+      K3("M524 162L654 354", "#fff", 3, 'opacity=".7"'),
+      K3("M590 266L650 356", "#1d1f26", 24),
+      K3("M594 264L654 354", "#5a5e6a", 4),
+      K3("M330 212L300 330 330 404H470L540 214", "#17181d", 13),
+      K3("M330 210L302 326", "#4b4e59", 3),
       P("M330 306H474L490 344 470 404C466 414 456 418 446 418H346C334 418 326 410 322 400L312 344z", k2.lg("en", 312, 306, 490, 418, [[0, "#8b909c"], [0.3, "#e4e7ec"], [0.6, "#8d929e"], [1, "#494d58"]])),
       P(O(372, 366, 37), k2.lg("e1", 335, 329, 409, 403, STEEL)),
-      K2(O(372, 366, 29), "#5e636f", 2),
+      K3(O(372, 366, 29), "#5e636f", 2),
       P(O(444, 370, 27), k2.lg("e2", 417, 343, 471, 397, STEEL)),
-      K2(O(444, 370, 19), "#5e636f", 2),
+      K3(O(444, 370, 19), "#5e636f", 2),
       P("M352 218H458L464 306H344z", "#23252c"),
       Array.from({ length: 9 }, (_, i) => P(R(340 - i % 2 * 3, 222 + i * 9.4, 130 + i % 2 * 6, 5.6, 2.6), k2.lg("fn" + i, 338, 0, 474, 0, [[0, "#6b707c"], [0.3, "#f1f3f6"], [0.7, "#a4a9b5"], [1, "#5a5f6b"]]))),
-      K2("M456 246C520 256 524 330 506 380 494 420 440 430 380 430L92 424", k2.lg("ex", 0, 410, 0, 440, chr), 20),
-      K2("M456 242C526 254 530 330 512 380", "#fff", 3, 'opacity=".7"'),
+      K3("M456 246C520 256 524 330 506 380 494 420 440 430 380 430L92 424", k2.lg("ex", 0, 410, 0, 440, chr), 20),
+      K3("M456 242C526 254 530 330 512 380", "#fff", 3, 'opacity=".7"'),
       P(R(54, 402, 190, 42, 19), k2.lg("mf", 0, 402, 0, 444, chr)),
       P(O(62, 423, 10, 16), "#14151a"),
-      K2("M92 413H224", "#fff", 4, 'opacity=".8"'),
+      K3("M92 413H224", "#fff", 4, 'opacity=".8"'),
       P(tank, k2.lg("tk", 0, 118, 0, 214, [[0, "#d64a3a"], [0.25, "#b3261d"], [0.7, "#7e130f"], [1, "#430806"]])),
       inside(k2, "tc", tank, soft(k2, "t1", "M326 160C350 132 430 126 482 148 440 144 372 146 334 176z", "#fff", 5, 0.85), P("M296 188C360 176 440 176 512 186V196C440 188 360 188 296 200z", "#f3e2c4")),
       P(O(410, 124, 18, 6), k2.lg("cp", 392, 0, 428, 0, STEEL)),
       P(seat, k2.lg("st", 0, 164, 0, 220, [[0, "#a9683f"], [0.4, "#7b4426"], [1, "#3c1d0d"]])),
-      inside(k2, "sc", seat, soft(k2, "s1", O(190, 178, 60, 7), "#ffd9b5", 5, 0.7), K2("M160 164V220M190 164V222M220 166V222M250 168V222M280 170V222", "#3c1d0d", 2, 'opacity=".7"')),
+      inside(k2, "sc", seat, soft(k2, "s1", O(190, 178, 60, 7), "#ffd9b5", 5, 0.7), K3("M160 164V220M190 164V222M220 166V222M250 168V222M280 170V222", "#3c1d0d", 2, 'opacity=".7"')),
       P(R(104, 184, 24, 18, 6), "#c22a22"),
-      K2("M520 168L506 118 462 104", "#16171c", 10),
-      K2("M506 118L470 100", "#16171c", 14),
-      K2("M520 160L522 120", k2.lg("ym", 0, 120, 0, 160, STEEL), 7),
+      K3("M520 168L506 118 462 104", "#16171c", 10),
+      K3("M506 118L470 100", "#16171c", 14),
+      K3("M520 160L522 120", k2.lg("ym", 0, 120, 0, 160, STEEL), 7),
       P(O(560, 176, 33), k2.lg("lh", 527, 143, 593, 209, [[0, "#5a5f6d"], [0.4, "#1d1f26"], [1, "#07080b"]])),
       P(O(573, 178, 23, 30), k2.lg("lr", 550, 148, 596, 208, STEEL)),
       P(O(576, 178, 18, 25), k2.rg("lg", 574, 174, 26, [[0, "#fffdf2"], [0.5, "#ffe9b0"], [1, "#d9b36a"]])),
-      K2("M568 164C574 158 582 160 586 168", "#fff", 3, 'opacity=".9"'),
+      K3("M568 164C574 158 582 160 586 168", "#fff", 3, 'opacity=".9"'),
       P(O(530, 130, 16), k2.lg("gg", 514, 114, 546, 146, STEEL)),
       P(O(530, 130, 11.5), "#0c0d11"),
-      K2("M530 130l6-6", "#e0603a", 2)
+      K3("M530 130l6-6", "#e0603a", 2)
     ];
   }, "car");
   var men_default = A6.map((a) => ({ ...a, kw: a.kw + " رجالي شباب men" }));
@@ -2790,11 +2978,11 @@
   var inside2 = (k2, n, d, ...c2) => G(`clip-path="${k2.clip(n, d)}"`, ...c2);
   S7("hardhat", "خوذة مهندس واقعية", "Engineer’s helmet, realistic", "engineering civil university", st, 520, 360, (k2) => {
     const d = "M70 262C60 130 140 44 262 40 390 42 462 134 452 262z", br = "M40 256C120 236 404 236 482 256 506 266 510 292 488 300 360 318 160 318 34 300 14 290 16 266 40 256z";
-    return [P(d, k2.rg("d", 210, 120, 300, [[0, "#ffe88a"], [0.35, "#fbc52d"], [0.75, "#e09a0c"], [1, "#9a6204"]])), inside2(k2, "c", d, soft2(k2, "h1", O(176, 108, 52, 26), "#fff", 14, 0.8), soft2(k2, "h2", "M60 220H460V270H60z", "#6e4200", 14, 0.45), P("M226 40C206 90 200 170 204 262H232C228 170 232 90 246 40zM280 40C296 90 300 170 296 262H324C326 170 318 90 300 40z", "#a86f06", 'opacity=".55"'), P("M238 40C222 90 220 170 222 262H306C308 170 304 90 288 40z", k2.lg("rb", 222, 0, 306, 0, [[0, "#ffe07a"], [0.4, "#fbc52d"], [1, "#d58f08"]])), soft2(k2, "h3", "M246 60C240 110 240 170 242 240H254C252 170 252 110 258 60z", "#fff", 5, 0.7), K2("M112 210C120 150 146 108 178 84M410 210C402 150 376 108 348 84", "#9a6204", 5, 'opacity=".5"')), P(br, k2.lg("br", 0, 244, 0, 314, [[0, "#ffe17c"], [0.35, "#f4b81f"], [1, "#9a6204"]])), K2("M44 262C130 244 394 244 478 262", "#fff2bf", 3, 'opacity=".8"'), P(R(236, 208, 56, 34, 6), k2.lg("pl", 0, 208, 0, 242, [[0, "#fffdf6"], [1, "#d9d2c0"]])), K2("M246 220h36M246 230h24", "#8a8578", 3)];
+    return [P(d, k2.rg("d", 210, 120, 300, [[0, "#ffe88a"], [0.35, "#fbc52d"], [0.75, "#e09a0c"], [1, "#9a6204"]])), inside2(k2, "c", d, soft2(k2, "h1", O(176, 108, 52, 26), "#fff", 14, 0.8), soft2(k2, "h2", "M60 220H460V270H60z", "#6e4200", 14, 0.45), P("M226 40C206 90 200 170 204 262H232C228 170 232 90 246 40zM280 40C296 90 300 170 296 262H324C326 170 318 90 300 40z", "#a86f06", 'opacity=".55"'), P("M238 40C222 90 220 170 222 262H306C308 170 304 90 288 40z", k2.lg("rb", 222, 0, 306, 0, [[0, "#ffe07a"], [0.4, "#fbc52d"], [1, "#d58f08"]])), soft2(k2, "h3", "M246 60C240 110 240 170 242 240H254C252 170 252 110 258 60z", "#fff", 5, 0.7), K3("M112 210C120 150 146 108 178 84M410 210C402 150 376 108 348 84", "#9a6204", 5, 'opacity=".5"')), P(br, k2.lg("br", 0, 244, 0, 314, [[0, "#ffe17c"], [0.35, "#f4b81f"], [1, "#9a6204"]])), K3("M44 262C130 244 394 244 478 262", "#fff2bf", 3, 'opacity=".8"'), P(R(236, 208, 56, 34, 6), k2.lg("pl", 0, 208, 0, 242, [[0, "#fffdf6"], [1, "#d9d2c0"]])), K3("M246 220h36M246 230h24", "#8a8578", 3)];
   });
   S7("stetho", "سماعة طبيب واقعية", "Stethoscope, realistic", "medicine nursing university", st, 440, 540, (k2) => {
     const t3 = "M120 60C70 90 74 190 122 246 150 282 160 300 160 330 160 420 210 500 290 490 370 478 384 400 350 356M200 60C250 90 246 190 198 246 172 282 160 300 160 330", c2 = k2.lg("tb", 70, 60, 380, 490, [[0, "#8f2f49"], [0.5, "#b8405f"], [1, "#6b1f35"]]);
-    return [K2("M120 62C96 74 88 96 86 124M200 62C224 74 232 96 234 124", k2.lg("mt", 80, 0, 240, 0, STEEL), 13), K2("M120 62C96 74 88 96 86 124M200 62C224 74 232 96 234 124", "#fff", 3, 'opacity=".6"'), K2(t3.replace("M120 60C70 90", "M88 118C80 160").replace("M200 60C250 90", "M232 118C240 160").replace("74 190 122 246", "96 214 122 246").replace("246 190 198 246", "224 214 198 246"), "#4a1224", 23), K2(t3.replace("M120 60C70 90", "M88 118C80 160").replace("M200 60C250 90", "M232 118C240 160").replace("74 190 122 246", "96 214 122 246").replace("246 190 198 246", "224 214 198 246"), c2, 19), G('transform="translate(-4 -4)"', K2("M156 340C158 420 208 492 286 482 356 470 372 402 346 362", "#f3a9bd", 3.5, 'opacity=".65"')), ...[[122, 60, -30], [198, 60, 30]].map(([x, y, a]) => P(O(x, y, 12, 17), k2.rg("e" + x, x - 4, y - 5, 18, [[0, "#6b6f7c"], [1, "#14151b"]]), `transform="rotate(${a} ${x} ${y})"`)), P(R(146, 296, 28, 34, 6), k2.lg("yk", 146, 0, 174, 0, STEEL)), P(O(338, 318, 60), k2.lg("ch", 280, 260, 396, 376, STEEL)), P(O(338, 318, 52), k2.lg("c2", 396, 260, 280, 376, STEEL)), P(O(338, 318, 43), k2.rg("c3", 338, 318, 46, [[0, "#ffffff"], [0.7, "#e4e7ec"], [1, "#b7bcc7"]], 322, 300)), K2(O(338, 318, 47), "#6f7480", 1.6), P("M308 292C318 280 336 274 352 278 336 284 322 294 314 308z", "#fff", 'opacity=".9"')];
+    return [K3("M120 62C96 74 88 96 86 124M200 62C224 74 232 96 234 124", k2.lg("mt", 80, 0, 240, 0, STEEL), 13), K3("M120 62C96 74 88 96 86 124M200 62C224 74 232 96 234 124", "#fff", 3, 'opacity=".6"'), K3(t3.replace("M120 60C70 90", "M88 118C80 160").replace("M200 60C250 90", "M232 118C240 160").replace("74 190 122 246", "96 214 122 246").replace("246 190 198 246", "224 214 198 246"), "#4a1224", 23), K3(t3.replace("M120 60C70 90", "M88 118C80 160").replace("M200 60C250 90", "M232 118C240 160").replace("74 190 122 246", "96 214 122 246").replace("246 190 198 246", "224 214 198 246"), c2, 19), G('transform="translate(-4 -4)"', K3("M156 340C158 420 208 492 286 482 356 470 372 402 346 362", "#f3a9bd", 3.5, 'opacity=".65"')), ...[[122, 60, -30], [198, 60, 30]].map(([x, y, a]) => P(O(x, y, 12, 17), k2.rg("e" + x, x - 4, y - 5, 18, [[0, "#6b6f7c"], [1, "#14151b"]]), `transform="rotate(${a} ${x} ${y})"`)), P(R(146, 296, 28, 34, 6), k2.lg("yk", 146, 0, 174, 0, STEEL)), P(O(338, 318, 60), k2.lg("ch", 280, 260, 396, 376, STEEL)), P(O(338, 318, 52), k2.lg("c2", 396, 260, 280, 376, STEEL)), P(O(338, 318, 43), k2.rg("c3", 338, 318, 46, [[0, "#ffffff"], [0.7, "#e4e7ec"], [1, "#b7bcc7"]], 322, 300)), K3(O(338, 318, 47), "#6f7480", 1.6), P("M308 292C318 280 336 274 352 278 336 284 322 294 314 308z", "#fff", 'opacity=".9"')];
   });
   S7("gears", "مسننات ستيل واقعية", "Steel gears, realistic", "engineering mechanical university", st, 520, 480, (k2) => {
     const gear2 = (cx, cy, r, n, a0) => {
@@ -2804,7 +2992,7 @@
         d += `${d ? "L" : "M"}${f12(cx + Math.cos(a) * r * q)} ${f12(cy + Math.sin(a) * r * q)}`;
       }
       return d + "z";
-    }, one2 = (cx, cy, r, n, a0, m, q) => [P(gear2(cx, cy + 7, r, n, a0), m[3]), P(gear2(cx, cy, r, n, a0), k2.lg("a" + q, cx - r, cy - r, cx + r, cy + r, [[0, m[0]], [0.3, m[1]], [0.52, m[2]], [0.7, m[1]], [1, m[0]]])), K2(gear2(cx, cy, r, n, a0), "#fff", 1.6, 'opacity=".5"'), P(O(cx, cy, r * 0.68), k2.lg("b" + q, cx + r, cy - r, cx - r, cy + r, [[0, m[1]], [0.5, m[0]], [1, m[2]]])), ...Array.from({ length: 6 }, (_, i) => {
+    }, one2 = (cx, cy, r, n, a0, m, q) => [P(gear2(cx, cy + 7, r, n, a0), m[3]), P(gear2(cx, cy, r, n, a0), k2.lg("a" + q, cx - r, cy - r, cx + r, cy + r, [[0, m[0]], [0.3, m[1]], [0.52, m[2]], [0.7, m[1]], [1, m[0]]])), K3(gear2(cx, cy, r, n, a0), "#fff", 1.6, 'opacity=".5"'), P(O(cx, cy, r * 0.68), k2.lg("b" + q, cx + r, cy - r, cx - r, cy + r, [[0, m[1]], [0.5, m[0]], [1, m[2]]])), ...Array.from({ length: 6 }, (_, i) => {
       const a = i * Math.PI / 3;
       return P(O(f12(cx + Math.cos(a) * r * 0.45), f12(cy + Math.sin(a) * r * 0.45), r * 0.13), m[3]);
     }), P(O(cx, cy, r * 0.25), k2.lg("c" + q, cx - r / 4, cy - r / 4, cx + r / 4, cy + r / 4, STEEL)), P(O(cx, cy, r * 0.13), "#23252c"), P(R(cx - r * 0.04, cy - r * 0.2, r * 0.08, r * 0.1), "#23252c")];
@@ -2813,7 +3001,7 @@
   S7("heart", "قلب تشريحي واقعي", "Anatomical heart, realistic", "medicine anatomy university", st, 440, 520, (k2) => {
     const h2 = "M130 196C74 236 58 320 96 394 136 462 210 500 272 494 348 474 398 370 386 280 372 208 320 178 262 184 214 172 172 172 130 196z", ao = "M196 200C176 116 188 46 246 40 316 38 328 100 316 190L276 196C282 130 276 92 252 92 226 92 232 140 244 196z", vc = "M128 212C106 140 88 90 104 30H150C146 90 158 140 178 194z", pa = "M300 186C330 156 366 152 400 128L420 164C392 188 362 194 342 216z";
     const v = (d, n, a, b2, c2) => [P(d, k2.lg(n, 90, 30, 330, 220, [[0, a], [0.45, b2], [1, c2]])), inside2(k2, n + "c", d, soft2(k2, n + "s", "M196 60C190 110 196 150 206 200H220C208 150 206 110 214 60zM110 30C104 90 118 150 140 210H152C134 150 124 90 128 30z", "#fff", 5, 0.6))];
-    return [v(pa, "pa", "#e98a86", "#c8504f", "#8a2529"), P(R(222, 14, 22, 40, 6), "#c8504f"), P(R(256, 10, 22, 40, 6), "#b84144"), P(R(288, 22, 20, 38, 6), "#a83539", 'transform="rotate(24 298 40)"'), v(vc, "vc", "#9bb8dc", "#4f7db4", "#24467a"), v(ao, "ao", "#f1a19b", "#d15a57", "#8a2529"), P(h2, k2.rg("h", 190, 270, 270, [[0, "#ee8377"], [0.35, "#c9443f"], [0.75, "#93211f"], [1, "#560d10"]])), inside2(k2, "hc", h2, soft2(k2, "h1", O(158, 258, 38, 20), "#ffd9d0", 12, 0.75), soft2(k2, "h2", "M96 380C150 470 260 500 360 420V510H90z", "#33060a", 18, 0.55), P("M262 184C330 178 380 214 386 290 340 262 292 240 236 214z", "#7d1a1c", 'opacity=".45"'), K2("M230 206C190 270 216 360 286 440M244 262C286 262 326 292 346 340M222 288C186 306 160 344 156 396M246 340C240 380 226 410 204 440", "#5d0f14", 7, 'opacity=".55"'), K2("M230 204C190 268 216 358 286 438M244 260C286 260 326 290 346 338M222 286C186 304 160 342 156 394M246 338C240 378 226 408 204 438", "#f3b08e", 3.4))];
+    return [v(pa, "pa", "#e98a86", "#c8504f", "#8a2529"), P(R(222, 14, 22, 40, 6), "#c8504f"), P(R(256, 10, 22, 40, 6), "#b84144"), P(R(288, 22, 20, 38, 6), "#a83539", 'transform="rotate(24 298 40)"'), v(vc, "vc", "#9bb8dc", "#4f7db4", "#24467a"), v(ao, "ao", "#f1a19b", "#d15a57", "#8a2529"), P(h2, k2.rg("h", 190, 270, 270, [[0, "#ee8377"], [0.35, "#c9443f"], [0.75, "#93211f"], [1, "#560d10"]])), inside2(k2, "hc", h2, soft2(k2, "h1", O(158, 258, 38, 20), "#ffd9d0", 12, 0.75), soft2(k2, "h2", "M96 380C150 470 260 500 360 420V510H90z", "#33060a", 18, 0.55), P("M262 184C330 178 380 214 386 290 340 262 292 240 236 214z", "#7d1a1c", 'opacity=".45"'), K3("M230 206C190 270 216 360 286 440M244 262C286 262 326 292 346 340M222 288C186 306 160 344 156 396M246 340C240 380 226 410 204 440", "#5d0f14", 7, 'opacity=".55"'), K3("M230 204C190 268 216 358 286 438M244 260C286 260 326 290 346 338M222 286C186 304 160 342 156 394M246 338C240 378 226 408 204 438", "#f3b08e", 3.4))];
   });
   S7("micro", "مجهر واقعي", "Microscope, realistic", "medicine laboratory university", st, 420, 540, (k2) => {
     const wh = [[0, "#b9bec9"], [0.25, "#ffffff"], [0.6, "#e6e9ee"], [1, "#9aa0ad"]];
@@ -2828,21 +3016,21 @@
   var inside3 = (k2, n, d, ...c2) => G(`clip-path="${k2.clip(n, d)}"`, ...c2);
   var polar = (x, y, r, a) => `${f12(x + Math.cos(a) * r)} ${f12(y + Math.sin(a) * r)}`;
   function wheel2(k2, n, x, y, r, o) {
-    const q = r * (o.rim || 0.74), c2 = o.c || ["#eef0f4", "#8b909c"], sp2 = [], N6 = o.n || 5;
-    for (let i = 0; i < N6; i++) for (const s of o.split ? [-0.5, 0.5] : [0]) {
-      const a = i / N6 * Math.PI * 2 - Math.PI / 2 + s * (o.split || 0), w2 = o.w || 0.16, t3 = o.twist || 0;
+    const q = r * (o.rim || 0.74), c2 = o.c || ["#eef0f4", "#8b909c"], sp2 = [], N8 = o.n || 5;
+    for (let i = 0; i < N8; i++) for (const s of o.split ? [-0.5, 0.5] : [0]) {
+      const a = i / N8 * Math.PI * 2 - Math.PI / 2 + s * (o.split || 0), w2 = o.w || 0.16, t3 = o.twist || 0;
       sp2.push(`M${polar(x, y, q * 0.16, a - w2 * 1.9)}L${polar(x, y, q * 0.95, a + t3 - w2 * 0.62)}L${polar(x, y, q * 0.95, a + t3 + w2 * 0.62)}L${polar(x, y, q * 0.16, a + w2 * 1.9)}z`);
     }
     return [
       P(O(x, y, r), k2.rg(n + "t", x, y, r, [[0.7, "#0d0e11"], [0.8, "#2b2d33"], [0.9, "#1b1c21"], [0.96, "#33353c"], [1, "#0e0f12"]])),
-      K2(O(x, y, r * 0.87), "#4a4d57", 0.9, 'opacity=".7"'),
+      K3(O(x, y, r * 0.87), "#4a4d57", 0.9, 'opacity=".7"'),
       P(O(x, y, q), "#0c0d10"),
       P(O(x, y, q * 0.72), k2.lg(n + "d", x - q, y - q, x + q, y + q, [[0, "#a7abb5"], [0.5, "#6d717c"], [1, "#c3c7cf"]])),
-      K2(Array.from({ length: 18 }, (_, i) => `M${polar(x, y, q * 0.58, i * 0.349)}h.1`).join(""), "#3d4049", 2),
+      K3(Array.from({ length: 18 }, (_, i) => `M${polar(x, y, q * 0.58, i * 0.349)}h.1`).join(""), "#3d4049", 2),
       P(O(x, y, q * 0.42), "#17181c"),
       o.cal ? P(`M${polar(x, y, q * 0.44, -0.62)}L${polar(x, y, q * 0.84, -0.62)}A${f12(q * 0.84)} ${f12(q * 0.84)} 0 0 1 ${polar(x, y, q * 0.84, 0.62)}L${polar(x, y, q * 0.44, 0.62)}z`, o.cal) : "",
       P(sp2.join(""), k2.lg(n + "s", x - q, y - q, x + q, y + q, [[0, c2[0]], [0.55, c2[1]], [1, c2[0]]]), 'stroke="#0c0d10" stroke-opacity=".35" stroke-width=".8"'),
-      K2(O(x, y, q * 0.96), k2.lg(n + "r", x - q, y - q, x + q, y + q, [[0, "#fff"], [0.35, c2[1]], [0.7, c2[0]], [1, c2[1]]]), r * 0.055),
+      K3(O(x, y, q * 0.96), k2.lg(n + "r", x - q, y - q, x + q, y + q, [[0, "#fff"], [0.35, c2[1]], [0.7, c2[0]], [1, c2[1]]]), r * 0.055),
       P(O(x, y, q * 0.2), k2.lg(n + "h", x - q * 0.2, y - q * 0.2, x + q * 0.2, y + q * 0.2, [[0, c2[0]], [1, c2[1]]])),
       P(O(x, y, q * 0.1), "#23252b")
     ];
@@ -2852,21 +3040,21 @@
     return [
       P(o.under || `M${x1} ${y - 20}H${x2}V${low + 6}H${x1}z`, "#0d0e11"),
       P(B, k2.lg("b", 0, top, 0, low, [[0, c2[0]], [0.16, c2[1]], [0.4, c2[0]], [0.47, c2[1]], [0.62, c2[2]], [0.8, c2[1]], [1, c2[3]]])),
-      inside3(k2, "bc", B, P(R(0, top - 10, 190, H + 20), k2.lg("e1", 0, 0, 190, 0, [[0.2, c2[3], 0.75], [0.5, c2[3], 0.28], [1, c2[3], 0]])), P(R(W3 - 210, top - 10, 210, H + 20), k2.lg("e2", W3 - 210, 0, W3, 0, [[0, c2[3], 0], [0.6, c2[3], 0.25], [1, c2[3], 0.7]])), soft3(k2, "sh", o.shoulder, "#fff", 5, o.matt ? 0.16 : 0.75), soft3(k2, "sd", o.crease, c2[3], 7, 0.6), K2(o.crease2 || "", o.matt ? "#8a8e98" : "#fff", 1.6, `opacity="${o.matt ? 0.4 : 0.55}"`), o.stripe || "", o.clad ? P(o.clad, k2.lg("cl", 0, at(0.7), 0, low, [[0, "#3a3c43"], [0.3, "#25272c"], [1, "#121317"]])) : "", o.arches ? [x1, x2].map((x) => P(`M${x - r - 20} ${low + 20}V${y}A${r + 20} ${r + 20} 0 0 1 ${x + r + 20} ${y}V${low + 20}z`, o.arches)) : "", [x1, x2].map((x, i) => [o.arches ? "" : K2(`M${x - r - 12} ${y + 14}A${r + 12} ${r + 12} 0 1 1 ${x + r + 12} ${y + 14}`, i ? "#fff" : "#fff", 2.4, `opacity="${o.matt ? 0.18 : 0.6}"`), P(arch3(x), "#08090b")])),
+      inside3(k2, "bc", B, P(R(0, top - 10, 190, H + 20), k2.lg("e1", 0, 0, 190, 0, [[0.2, c2[3], 0.75], [0.5, c2[3], 0.28], [1, c2[3], 0]])), P(R(W3 - 210, top - 10, 210, H + 20), k2.lg("e2", W3 - 210, 0, W3, 0, [[0, c2[3], 0], [0.6, c2[3], 0.25], [1, c2[3], 0.7]])), soft3(k2, "sh", o.shoulder, "#fff", 5, o.matt ? 0.16 : 0.75), soft3(k2, "sd", o.crease, c2[3], 7, 0.6), K3(o.crease2 || "", o.matt ? "#8a8e98" : "#fff", 1.6, `opacity="${o.matt ? 0.4 : 0.55}"`), o.stripe || "", o.clad ? P(o.clad, k2.lg("cl", 0, at(0.7), 0, low, [[0, "#3a3c43"], [0.3, "#25272c"], [1, "#121317"]])) : "", o.arches ? [x1, x2].map((x) => P(`M${x - r - 20} ${low + 20}V${y}A${r + 20} ${r + 20} 0 0 1 ${x + r + 20} ${y}V${low + 20}z`, o.arches)) : "", [x1, x2].map((x, i) => [o.arches ? "" : K3(`M${x - r - 12} ${y + 14}A${r + 12} ${r + 12} 0 1 1 ${x + r + 12} ${y + 14}`, i ? "#fff" : "#fff", 2.4, `opacity="${o.matt ? 0.18 : 0.6}"`), P(arch3(x), "#08090b")])),
       P(o.glass, k2.lg("g", 0, top, 0, at(0.42), o.tint || [[0, "#4d5a6b"], [0.35, "#1f2630"], [0.7, "#12161c"], [1, "#2c3642"]])),
       inside3(k2, "gc", o.glass, P(o.sky || "", "#dfeaf5", 'opacity=".2"'), o.inner || "", (o.pillars || []).map((d) => P(d, o.pil || "#0b0c0f"))),
-      K2(o.glass, o.trim || "#0b0c0f", o.trimw || 3),
-      K2(o.doors, c2[3], 2, 'opacity=".85"'),
-      o.matt ? "" : K2(o.doors, "#fff", 0.8, 'opacity=".45" transform="translate(1.6 0)"'),
-      (o.handles || []).map(([x, v], i) => [P(R(x, v, 38, 7, 3.5), o.hc || k2.lg("h" + i, 0, v, 0, v + 7, STEEL)), K2(`M${x + 2} ${v + 9}h34`, c2[3], 1.4, 'opacity=".6"')]),
+      K3(o.glass, o.trim || "#0b0c0f", o.trimw || 3),
+      K3(o.doors, c2[3], 2, 'opacity=".85"'),
+      o.matt ? "" : K3(o.doors, "#fff", 0.8, 'opacity=".45" transform="translate(1.6 0)"'),
+      (o.handles || []).map(([x, v], i) => [P(R(x, v, 38, 7, 3.5), o.hc || k2.lg("h" + i, 0, v, 0, v + 7, STEEL)), K3(`M${x + 2} ${v + 9}h34`, c2[3], 1.4, 'opacity=".6"')]),
       o.parts ? o.parts(k2) : "",
-      o.mirror ? [P(o.mirror, o.mc || k2.lg("mi", 0, at(0.3), 0, at(0.46), [[0, c2[0]], [1, c2[2]]])), K2(o.mirror, c2[3], 1, 'opacity=".5"')] : "",
+      o.mirror ? [P(o.mirror, o.mc || k2.lg("mi", 0, at(0.3), 0, at(0.46), [[0, c2[0]], [1, c2[2]]])), K3(o.mirror, c2[3], 1, 'opacity=".5"')] : "",
       wheel2(k2, "wa", x1, y, r, o.wh),
       wheel2(k2, "wb", x2, y, r, o.wh)
     ];
   }
-  var lampF = (k2, n, d, x0, x1, y0, y1, line2) => [P(d, k2.lg(n, x0, y0, x1, y1, [[0, "#3a4250"], [0.5, "#aeb8c6"], [1, "#f6f9fc"]]), 'stroke="#14161a" stroke-width="1.6"'), K2(line2, "#fff", 4), soft3(k2, n + "g", line2.replace("M", "M") + "", "none", 3, 0)];
-  var lampR = (k2, n, d, line2) => [P(d, k2.lg(n, 0, 0, 60, 0, [[0, "#ff5a4d"], [1, "#7c0c10"]]), 'stroke="#3d0508" stroke-width="1.4"'), K2(line2, "#ffb1a6", 2.4, 'opacity=".95"')];
+  var lampF = (k2, n, d, x0, x1, y0, y1, line2) => [P(d, k2.lg(n, x0, y0, x1, y1, [[0, "#3a4250"], [0.5, "#aeb8c6"], [1, "#f6f9fc"]]), 'stroke="#14161a" stroke-width="1.6"'), K3(line2, "#fff", 4), soft3(k2, n + "g", line2.replace("M", "M") + "", "none", 3, 0)];
+  var lampR = (k2, n, d, line2) => [P(d, k2.lg(n, 0, 0, 60, 0, [[0, "#ff5a4d"], [1, "#7c0c10"]]), 'stroke="#3d0508" stroke-width="1.4"'), K3(line2, "#ffb1a6", 2.4, 'opacity=".95"')];
   var WHITE = ["#ffffff", "#e9ebee", "#c3c7ce", "#80858f"];
   var BLACK = ["#6d7079", "#34363c", "#1d1e22", "#08090b"];
   var RED = ["#ff7d6b", "#c7202a", "#8a0f1a", "#3f040a"];
@@ -2896,7 +3084,7 @@
     handles: [[272, 143], [402, 141]],
     mirror: "M534 112C532 97 546 91 563 93 580 95 587 105 583 116L542 120z"
   };
-  var suvParts = (red) => (k2) => [lampF(k2, "lf", "M748 142C776 143 806 154 826 170 831 182 829 192 822 194 796 191 764 178 748 158z", 748, 828, 142, 194, "M760 151C784 155 806 164 820 176"), lampR(k2, "lr", "M42 144C56 131 80 128 100 130 100 142 90 153 74 157L40 160z", "M52 149C66 140 80 136 94 136"), P("M786 206H838C840 222 838 236 834 242H796C788 234 784 218 786 206z", "#101115"), K2("M792 217h43M794 228h42", "#4a4d56", 2), red ? P("M752 252H842L836 261H744zM256 258H606V264H256z", red) : K2("M258 256H604", "#c9cdd5", 4.5), P("M104 110C118 102 134 94 150 86L154 92C140 100 126 108 114 114z", "#0f1013")];
+  var suvParts = (red) => (k2) => [lampF(k2, "lf", "M748 142C776 143 806 154 826 170 831 182 829 192 822 194 796 191 764 178 748 158z", 748, 828, 142, 194, "M760 151C784 155 806 164 820 176"), lampR(k2, "lr", "M42 144C56 131 80 128 100 130 100 142 90 153 74 157L40 160z", "M52 149C66 140 80 136 94 136"), P("M786 206H838C840 222 838 236 834 242H796C788 234 784 218 786 206z", "#101115"), K3("M792 217h43M794 228h42", "#4a4d56", 2), red ? P("M752 252H842L836 261H744zM256 258H606V264H256z", red) : K3("M258 256H604", "#c9cdd5", 4.5), P("M104 110C118 102 134 94 150 86L154 92C140 100 126 108 114 114z", "#0f1013")];
   S8("suvc-white", "كوبيه SUV بيضا", "White coupe SUV, realistic", "car suv luxcar", "luxury,clean,editorial,film", 876, 336, (k2) => car(k2, { ...suvc, c: WHITE, parts: suvParts(), mc: "#111216", wh: { n: 5, split: 0.42, w: 0.1, c: ["#5b5e68", "#17181c"], cal: "#d3202c" } }));
   S8("suvc-black", "كوبيه SUV سودا وأحمر", "Black and red coupe SUV, realistic", "car suv luxcar", "bold,luxury,film", 876, 336, (k2) => car(k2, { ...suvc, c: BLACK, matt: true, r: 69, parts: suvParts("#d8202c"), mc: "#d8202c", hc: "#0d0e11", wh: { n: 14, w: 0.075, twist: 0.22, rim: 0.8, c: ["#565962", "#121317"], cal: "#e02531" } }));
   var big = {
@@ -2919,7 +3107,7 @@
     handles: [[258, 136], [396, 136]],
     mirror: "M536 108C534 92 546 86 564 88 582 90 588 100 584 112L544 116z"
   };
-  S8("suv-family", "SUV عائلية كبيرة", "Large family SUV, realistic", "car suv", "luxury,clean,editorial", 876, 336, (k2) => car(k2, { ...big, c: GRAPH, trim: "#dfe3ea", trimw: 2.4, wh: { n: 6, w: 0.17, c: ["#f0f2f5", "#8d929d"] }, parts: (q) => [K2("M124 34C240 22 400 22 480 28", q.lg("rl", 0, 20, 0, 36, STEEL), 5), lampF(q, "lf", "M768 134C792 137 818 146 830 158V184C808 184 782 176 768 160z", 768, 832, 134, 184, "M778 144C796 148 812 154 824 162"), lampR(q, "lr", "M46 118H66C70 140 68 164 62 182H41C40 160 42 138 46 118z", "M54 126C56 144 55 160 52 174"), P("M792 200H838V226H800C794 220 792 210 792 200z", "#101115"), K2("M798 209h38M800 218h37", "#c9cdd5", 2), K2("M258 254H616", "#c9cdd5", 4.5)] }));
+  S8("suv-family", "SUV عائلية كبيرة", "Large family SUV, realistic", "car suv", "luxury,clean,editorial", 876, 336, (k2) => car(k2, { ...big, c: GRAPH, trim: "#dfe3ea", trimw: 2.4, wh: { n: 6, w: 0.17, c: ["#f0f2f5", "#8d929d"] }, parts: (q) => [K3("M124 34C240 22 400 22 480 28", q.lg("rl", 0, 20, 0, 36, STEEL), 5), lampF(q, "lf", "M768 134C792 137 818 146 830 158V184C808 184 782 176 768 160z", 768, 832, 134, 184, "M778 144C796 148 812 154 824 162"), lampR(q, "lr", "M46 118H66C70 140 68 164 62 182H41C40 160 42 138 46 118z", "M54 126C56 144 55 160 52 174"), P("M792 200H838V226H800C794 220 792 210 792 200z", "#101115"), K3("M798 209h38M800 218h37", "#c9cdd5", 2), K3("M258 254H616", "#c9cdd5", 4.5)] }));
   var sal = {
     top: 52,
     low: 246,
@@ -2940,10 +3128,10 @@
     handles: [[290, 150], [420, 150]],
     mirror: "M540 118C538 104 550 98 567 100 584 102 590 111 586 121L548 125z"
   };
-  var salParts = (o = {}) => (k2) => [lampF(k2, "lf", "M768 148C798 151 828 164 842 178 844 188 840 196 832 196 806 192 780 180 768 162z", 768, 844, 148, 196, "M780 157C804 161 824 170 836 181"), lampR(k2, "lr", "M42 154C62 144 88 142 108 144 106 158 94 168 76 170L38 172z", "M52 159C68 151 86 149 100 150"), P("M800 206H851C852 220 848 230 842 234H810C802 228 798 216 800 206z", "#101115"), K2("M806 215h43M808 224h40", o.chrome || "#3d4048", 2), K2("M266 240H620", o.sill || "#22242a", 4)];
+  var salParts = (o = {}) => (k2) => [lampF(k2, "lf", "M768 148C798 151 828 164 842 178 844 188 840 196 832 196 806 192 780 180 768 162z", 768, 844, 148, 196, "M780 157C804 161 824 170 836 181"), lampR(k2, "lr", "M42 154C62 144 88 142 108 144 106 158 94 168 76 170L38 172z", "M52 159C68 151 86 149 100 150"), P("M800 206H851C852 220 848 230 842 234H810C802 228 798 216 800 206z", "#101115"), K3("M806 215h43M808 224h40", o.chrome || "#3d4048", 2), K3("M266 240H620", o.sill || "#22242a", 4)];
   S8("sedan-sport", "سيدان سبورت زرگة", "Blue sport saloon, realistic", "car luxcar drive", "bold,luxury,film", 890, 306, (k2) => car(k2, { ...sal, c: NAVY, mc: "#15161a", parts: (q) => [salParts()(q), P("M62 137C84 126 110 121 134 120L134 126C112 128 90 133 68 143z", "#111216")], wh: { n: 10, w: 0.09, c: ["#e8ebf0", "#7f8591"], cal: "#e8b53a" } }));
   S8("sedan-silver", "سيدان فضية", "Silver saloon, realistic", "car drive", "clean,editorial,luxury", 890, 306, (k2) => car(k2, { ...sal, c: SILVER, trim: "#eceff4", trimw: 2.6, parts: salParts({ chrome: "#c9cdd5", sill: "#c9cdd5" }), wh: { n: 7, w: 0.15, c: ["#f4f6f9", "#9298a4"] } }));
-  S8("taxi", "تكسي بغداد", "Baghdad taxi, realistic", "car drive baghdad", "film,collage,retro", 890, 326, (k2) => [G('transform="translate(0 20)"', car(k2, { ...sal, c: WHITE, stripe: P("M0 0H232V300H0zM598 0H900V300H598z", k2.lg("fx", 0, 110, 0, 246, [[0, "#ffc46b"], [0.25, "#f59a1c"], [0.7, "#d97808"], [1, "#8a4600"]]), 'opacity=".96"'), parts: salParts(), wh: { n: 8, w: 0.13, c: ["#dfe2e8", "#858b97"] } })), P(R(352, 42, 86, 30, 7), k2.lg("sg", 0, 42, 0, 72, [[0, "#fff3bf"], [0.5, "#ffd84a"], [1, "#d79f12"]]), 'stroke="#8a6206" stroke-width="1.5"'), T2(395, 64, 20, "TAXI", "#1a1405", 800)]);
+  S8("taxi", "تكسي بغداد", "Baghdad taxi, realistic", "car drive baghdad", "film,collage,retro", 890, 326, (k2) => [G('transform="translate(0 20)"', car(k2, { ...sal, c: WHITE, stripe: P("M0 0H232V300H0zM598 0H900V300H598z", k2.lg("fx", 0, 110, 0, 246, [[0, "#ffc46b"], [0.25, "#f59a1c"], [0.7, "#d97808"], [1, "#8a4600"]]), 'opacity=".96"'), parts: salParts(), wh: { n: 8, w: 0.13, c: ["#dfe2e8", "#858b97"] } })), P(R(352, 42, 86, 30, 7), k2.lg("sg", 0, 42, 0, 72, [[0, "#fff3bf"], [0.5, "#ffd84a"], [1, "#d79f12"]]), 'stroke="#8a6206" stroke-width="1.5"'), T4(395, 64, 20, "TAXI", "#1a1405", 800)]);
   var hat = {
     top: 40,
     low: 246,
@@ -2964,9 +3152,9 @@
     handles: [[196, 148], [308, 148]],
     mirror: "M430 114C428 100 440 94 457 96 474 98 480 107 476 118L438 122z"
   };
-  var hatParts = (k2) => [lampF(k2, "lf", "M606 140C636 146 662 160 674 176 676 190 670 198 662 198 636 192 614 176 606 158z", 606, 676, 140, 198, "M618 152C640 158 656 168 667 181"), lampR(k2, "lr", "M54 112C64 106 76 106 84 110 84 134 74 156 58 168L42 166C44 146 46 128 54 112z", "M64 116C64 134 58 148 52 158"), P("M636 206H685C686 220 682 230 676 234H646C638 228 634 216 636 206z", "#101115"), K2("M642 215h42M644 224h38", "#3d4048", 2), P("M104 58C116 46 132 41 152 39L156 45C138 48 122 54 112 64z", "#15161a")];
+  var hatParts = (k2) => [lampF(k2, "lf", "M606 140C636 146 662 160 674 176 676 190 670 198 662 198 636 192 614 176 606 158z", 606, 676, 140, 198, "M618 152C640 158 656 168 667 181"), lampR(k2, "lr", "M54 112C64 106 76 106 84 110 84 134 74 156 58 168L42 166C44 146 46 128 54 112z", "M64 116C64 134 58 148 52 158"), P("M636 206H685C686 220 682 230 676 234H646C638 228 634 216 636 206z", "#101115"), K3("M642 215h42M644 224h38", "#3d4048", 2), P("M104 58C116 46 132 41 152 39L156 45C138 48 122 54 112 64z", "#15161a")];
   S8("hatch-red", "أول سيارة حمرا صغيرة", "Small red first car, realistic", "car drive", "bold,collage,film,clean", 722, 306, (k2) => car(k2, { ...hat, c: RED, parts: hatParts, wh: { n: 5, w: 0.2, c: ["#f0f2f5", "#8b919d"] } }));
-  S8("hatch-ev", "كهربائية صغيرة تركوازي", "Small turquoise electric car, realistic", "car drive", "clean,pastel,collage", 722, 306, (k2) => car(k2, { ...hat, c: TEAL, mc: "#f3f5f7", trim: "#f3f5f7", parts: (q) => [hatParts(q), K2("M382 176l-13 18h13l-9 18", "#fff", 5)], wh: { n: 9, w: 0.2, c: ["#ffffff", "#a9b0bb"] } }));
+  S8("hatch-ev", "كهربائية صغيرة تركوازي", "Small turquoise electric car, realistic", "car drive", "clean,pastel,collage", 722, 306, (k2) => car(k2, { ...hat, c: TEAL, mc: "#f3f5f7", trim: "#f3f5f7", parts: (q) => [hatParts(q), K3("M382 176l-13 18h13l-9 18", "#fff", 5)], wh: { n: 9, w: 0.2, c: ["#ffffff", "#a9b0bb"] } }));
   var sup = {
     top: 84,
     low: 250,
@@ -2987,7 +3175,7 @@
     doors: "M360 142C330 172 336 206 356 236M600 148C612 180 604 208 588 236",
     handles: [],
     mirror: "M546 132C546 118 558 112 576 114 592 116 598 124 594 134L554 140z",
-    parts: (k2) => [P("M330 160C300 164 268 178 250 200L246 224C276 216 316 200 336 184z", k2.lg("in", 246, 0, 336, 0, [[0, "#050608"], [1, "#2a2c33"]])), P("M96 142C160 126 230 118 290 106L312 124C240 128 170 138 110 152z", "#101115"), K2("M130 142l10 8M160 136l12 9M190 130l14 10M220 125l16 10M250 119l18 10", "#4a4d56", 3), P("M52 118l90-12 8 4-10 8-86 12z", "#15161a"), P("M84 116l8 26h12l-6-28z", "#15161a"), lampF(k2, "lf", "M726 166C766 172 806 188 828 204 818 210 790 208 766 200 744 192 730 180 726 166z", 726, 830, 164, 210, "M740 174C770 180 796 190 814 202"), lampR(k2, "lr", "M44 176C62 170 88 168 104 170 100 180 88 186 72 188L42 190z", "M54 181C68 176 84 174 96 175"), P("M800 222H862V240H808z", "#101115")]
+    parts: (k2) => [P("M330 160C300 164 268 178 250 200L246 224C276 216 316 200 336 184z", k2.lg("in", 246, 0, 336, 0, [[0, "#050608"], [1, "#2a2c33"]])), P("M96 142C160 126 230 118 290 106L312 124C240 128 170 138 110 152z", "#101115"), K3("M130 142l10 8M160 136l12 9M190 130l14 10M220 125l16 10M250 119l18 10", "#4a4d56", 3), P("M52 118l90-12 8 4-10 8-86 12z", "#15161a"), P("M84 116l8 26h12l-6-28z", "#15161a"), lampF(k2, "lf", "M726 166C766 172 806 188 828 204 818 210 790 208 766 200 744 192 730 180 726 166z", 726, 830, 164, 210, "M740 174C770 180 796 190 814 202"), lampR(k2, "lr", "M44 176C62 170 88 168 104 170 100 180 88 186 72 188L42 190z", "M54 181C68 176 84 174 96 175"), P("M800 222H862V240H808z", "#101115")]
   };
   S8("super-yellow", "سوبر كار صفرا", "Yellow supercar, realistic", "car luxcar", "bold,luxury,neon,film", 904, 310, (k2) => car(k2, { ...sup, c: YEL, mc: "#15161a", wh: { n: 5, split: 0.36, w: 0.1, c: ["#4e515b", "#141519"], cal: "#1c1d22" } }));
   var gt = {
@@ -3010,7 +3198,7 @@
     handles: [[318, 152]],
     mirror: "M460 122C458 108 470 102 487 104 504 106 510 115 506 126L468 130z"
   };
-  var gtParts = (k2) => [lampF(k2, "lf", "M762 154C796 158 826 172 838 186 838 198 832 204 824 203 796 198 772 184 762 168z", 762, 840, 154, 204, "M774 164C800 169 820 178 832 190"), lampR(k2, "lr", "M48 162C66 152 92 150 110 152 106 164 94 172 78 174L44 178z", "M58 166C74 158 90 156 102 157"), P("M798 212H849C850 226 846 234 840 238H808C800 232 796 222 798 212z", "#101115"), P("M560 168h52l-8 22h-52z", "#101115"), K2("M562 176h46M560 183h45", "#5a5e69", 2)];
+  var gtParts = (k2) => [lampF(k2, "lf", "M762 154C796 158 826 172 838 186 838 198 832 204 824 203 796 198 772 184 762 168z", 762, 840, 154, 204, "M774 164C800 169 820 178 832 190"), lampR(k2, "lr", "M48 162C66 152 92 150 110 152 106 164 94 172 78 174L44 178z", "M58 166C74 158 90 156 102 157"), P("M798 212H849C850 226 846 234 840 238H808C800 232 796 222 798 212z", "#101115"), P("M560 168h52l-8 22h-52z", "#101115"), K3("M562 176h46M560 183h45", "#5a5e69", 2)];
   S8("gt-red", "كوبيه حمرا فخمة", "Red grand coupe, realistic", "car luxcar", "luxury,film,bold,editorial", 890, 306, (k2) => car(k2, { ...gt, c: RED, trim: "#dfe3ea", trimw: 2.2, parts: gtParts, wh: { n: 5, split: 0.4, w: 0.11, c: ["#f0f2f5", "#878d99"], cal: "#e8b53a" } }));
   S8("muscle", "سيارة عضلات برتقالية", "Orange muscle car, realistic", "car luxcar drive", "bold,retro,film,collage", 890, 306, (k2) => car(k2, {
     ...gt,
@@ -3048,7 +3236,7 @@
     doors: "M356 124C354 164 356 206 360 248M510 124C514 164 514 206 508 248M640 120C650 160 646 206 632 248",
     handles: [[392, 146], [528, 146]],
     mirror: "M606 112C604 96 616 90 634 92 652 94 658 104 654 116L614 120z",
-    parts: (q) => [K2("M62 121H350", "#101115", 7), K2("M336 116C338 84 344 62 352 48", "#17181c", 8), lampF(q, "lf", "M824 136C848 140 872 150 884 162V192H846C832 178 824 158 824 136z", 824, 886, 136, 192, "M834 148C852 152 866 158 878 168"), lampR(q, "lr", "M43 134H62V188H40z", "M52 142V180"), P("M846 206H892V236H856z", "#101115"), K2("M852 216h40M854 227h38", "#c9cdd5", 2), K2("M270 260H660", "#c9cdd5", 6)],
+    parts: (q) => [K3("M62 121H350", "#101115", 7), K3("M336 116C338 84 344 62 352 48", "#17181c", 8), lampF(q, "lf", "M824 136C848 140 872 150 884 162V192H846C832 178 824 158 824 136z", 824, 886, 136, 192, "M834 148C852 152 866 158 878 168"), lampR(q, "lr", "M43 134H62V188H40z", "M52 142V180"), P("M846 206H892V236H856z", "#101115"), K3("M852 216h40M854 227h38", "#c9cdd5", 2), K3("M270 260H660", "#c9cdd5", 6)],
     wh: { n: 6, w: 0.22, c: ["#5f636e", "#17181c"] }
   }));
   S8("classic", "كلاسيك قديمة", "Classic two-tone saloon, realistic", "car drive vintage", "retro,film,collage,luxury", 900, 306, (k2) => car(k2, {
@@ -3074,17 +3262,107 @@
     handles: [[286, 142], [420, 142]],
     mirror: "M546 118C548 108 556 106 566 108 576 110 580 116 576 122L552 126z",
     mc: "#dfe3ea",
-    parts: (q) => [K2("M44 158C300 150 620 150 862 162", q.lg("c1", 0, 150, 0, 164, STEEL), 4), K2("M44 196C300 186 620 186 862 198", q.lg("c2", 0, 186, 0, 200, STEEL), 4), P(O(842, 160, 19), q.lg("hr", 823, 141, 861, 179, STEEL)), P(O(844, 160, 14), q.rg("hl", 840, 156, 15, [[0, "#ffffff"], [0.6, "#dfe8f2"], [1, "#93a0b2"]])), P("M40 148h26c4 10 4 22 0 32H38z", "#b3161e", 'stroke="#eef0f4" stroke-width="3"'), P(R(806, 210, 74, 18, 9), q.lg("b1x", 0, 210, 0, 228, STEEL)), P(R(22, 208, 78, 18, 9), q.lg("b2x", 0, 208, 0, 226, STEEL))],
+    parts: (q) => [K3("M44 158C300 150 620 150 862 162", q.lg("c1", 0, 150, 0, 164, STEEL), 4), K3("M44 196C300 186 620 186 862 198", q.lg("c2", 0, 186, 0, 200, STEEL), 4), P(O(842, 160, 19), q.lg("hr", 823, 141, 861, 179, STEEL)), P(O(844, 160, 14), q.rg("hl", 840, 156, 15, [[0, "#ffffff"], [0.6, "#dfe8f2"], [1, "#93a0b2"]])), P("M40 148h26c4 10 4 22 0 32H38z", "#b3161e", 'stroke="#eef0f4" stroke-width="3"'), P(R(806, 210, 74, 18, 9), q.lg("b1x", 0, 210, 0, 228, STEEL)), P(R(22, 208, 78, 18, 9), q.lg("b2x", 0, 208, 0, 226, STEEL))],
     wh: { rim: 0.66, n: 16, w: 0.13, c: ["#ffffff", "#b9bec8"] }
   }));
-  S8("steering", "ستيرن سيارة", "Steering wheel, realistic", "drive car", "luxury,editorial,film", 440, 440, (k2) => [`<path d="${O(220, 220, 196)}${O(220, 220, 158)}" fill="${k2.rg("rm", 220, 220, 196, [[0.8, "#0d0e11"], [0.88, "#3d4048"], [0.93, "#24262b"], [1, "#08090b"]])}" fill-rule="evenodd"/>`, K2("M52 150A182 182 0 0 1 150 52M290 52A182 182 0 0 1 388 150", "#8d919c", 4, 'opacity=".5"'), K2(O(220, 220, 186), "#d8b98f", 1.6, 'stroke-dasharray="7 5" opacity=".7"'), P("M66 196C110 184 150 176 172 172H268C290 176 330 184 374 196L376 236C336 240 304 254 286 282L262 376H178L154 282C136 254 104 240 64 236z", k2.lg("sp", 0, 172, 0, 376, [[0, "#4a4d56"], [0.4, "#25272c"], [1, "#121317"]])), P("M190 300H250L244 374H196z", k2.lg("mt", 190, 0, 250, 0, STEEL)), P("M160 178H280C296 186 300 214 290 246 280 278 256 292 220 292S160 278 150 246C140 214 144 186 160 178z", k2.lg("pd", 0, 178, 0, 292, [[0, "#5a5d67"], [0.3, "#2f3137"], [1, "#17181c"]]), 'stroke="#08090b" stroke-width="2"'), K2(O(220, 232, 26), k2.lg("bd", 194, 206, 246, 258, STEEL), 4), P(O(220, 232, 22), "#1d1f24"), [[96, 204], [306, 204]].map(([x, y]) => [P(R(x, y, 40, 22, 9), "#0d0e11", 'stroke="#5a5e69" stroke-width="1.2"'), K2(`M${x + 9} ${y + 11}h8M${x + 25} ${y + 11}h8`, "#d9dde5", 2.6)])]);
+  S8("steering", "ستيرن سيارة", "Steering wheel, realistic", "drive car", "luxury,editorial,film", 440, 440, (k2) => [`<path d="${O(220, 220, 196)}${O(220, 220, 158)}" fill="${k2.rg("rm", 220, 220, 196, [[0.8, "#0d0e11"], [0.88, "#3d4048"], [0.93, "#24262b"], [1, "#08090b"]])}" fill-rule="evenodd"/>`, K3("M52 150A182 182 0 0 1 150 52M290 52A182 182 0 0 1 388 150", "#8d919c", 4, 'opacity=".5"'), K3(O(220, 220, 186), "#d8b98f", 1.6, 'stroke-dasharray="7 5" opacity=".7"'), P("M66 196C110 184 150 176 172 172H268C290 176 330 184 374 196L376 236C336 240 304 254 286 282L262 376H178L154 282C136 254 104 240 64 236z", k2.lg("sp", 0, 172, 0, 376, [[0, "#4a4d56"], [0.4, "#25272c"], [1, "#121317"]])), P("M190 300H250L244 374H196z", k2.lg("mt", 190, 0, 250, 0, STEEL)), P("M160 178H280C296 186 300 214 290 246 280 278 256 292 220 292S160 278 150 246C140 214 144 186 160 178z", k2.lg("pd", 0, 178, 0, 292, [[0, "#5a5d67"], [0.3, "#2f3137"], [1, "#17181c"]]), 'stroke="#08090b" stroke-width="2"'), K3(O(220, 232, 26), k2.lg("bd", 194, 206, 246, 258, STEEL), 4), P(O(220, 232, 22), "#1d1f24"), [[96, 204], [306, 204]].map(([x, y]) => [P(R(x, y, 40, 22, 9), "#0d0e11", 'stroke="#5a5e69" stroke-width="1.2"'), K3(`M${x + 9} ${y + 11}h8M${x + 25} ${y + 11}h8`, "#d9dde5", 2.6)])]);
   S8("rim", "جنط سبورت", "Sport wheel, realistic", "car luxcar", "bold,film,luxury", 420, 420, (k2) => wheel2(k2, "w", 210, 210, 196, { n: 5, split: 0.42, w: 0.1, rim: 0.78, c: ["#f4f6f9", "#8b909c"], cal: "#d3202c" }));
-  S8("fob", "مفتاح سيارة ذكي", "Car key fob, realistic", "carkey car", "luxury,clean,editorial", 300, 480, (k2) => [K2(O(150, 66, 44), k2.lg("rg", 106, 22, 194, 110, STEEL), 9), P("M132 92H168V130H132z", k2.lg("lp", 132, 0, 168, 0, [[0, "#5c3321"], [0.4, "#b9764f"], [1, "#6e3f2a"]])), P("M150 118C206 118 236 146 238 194L232 372C230 420 200 446 150 446S70 420 68 372L62 194C64 146 94 118 150 118z", k2.lg("sh", 62, 0, 238, 0, STEEL)), P("M150 126C200 126 228 152 230 196L224 370C222 412 194 438 150 438S78 412 76 370L70 196C72 152 100 126 150 126z", k2.lg("bd", 70, 126, 230, 438, [[0, "#4c4f58"], [0.35, "#1d1e23"], [1, "#0a0b0d"]])), inside3(k2, "hc", "M150 126C200 126 228 152 230 196L224 370C222 412 194 438 150 438S78 412 76 370L70 196C72 152 100 126 150 126z", P("M60 120H150L90 450H60z", "#fff", 'opacity=".1"')), [[176, "M138 194v-8a12 12 0 0 1 24 0v8M132 194h36v22h-36z"], [246, "M138 264v-8a12 12 0 0 1 23-4M132 264h36v22h-36z"], [316, "M124 344h52l-6-16h-22l-10-10h-14z"]].map(([y, d]) => [P(R(104, y - 4, 92, 58, 18), "#15161a", 'stroke="#4b4e58" stroke-width="1.6"'), K2(d, "#e4e7ec", 3)]), P(O(150, 412, 4), "#e02531")]);
-  S8("plate", "لوحة رقم 2027", "Number plate 2027, realistic", "car drive y2027", "collage,film,clean,bold", 620, 190, (k2) => [P(R(10, 10, 600, 170, 20), k2.lg("fr", 0, 10, 0, 180, STEEL)), P(R(18, 18, 584, 154, 14), k2.lg("pl", 0, 18, 0, 172, [[0, "#ffffff"], [1, "#e3e6eb"]]), 'stroke="#14161a" stroke-width="5"'), P("M30 30H116V160H30z", "#9b2347"), K2("M73 60l9 19 21 3-15 14 4 21-19-10-19 10 4-21-15-14 21-3z", "#fff", 4), `<text x="358" y="136" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-weight="800" font-size="118" letter-spacing="14" fill="#14161a">2027</text>`, [[24, 95], [596, 95]].map(([x, y]) => P(O(x + (x < 99 ? 100 : -8), y - 54, 5), "#8d929e"))]);
+  S8("fob", "مفتاح سيارة ذكي", "Car key fob, realistic", "carkey car", "luxury,clean,editorial", 300, 480, (k2) => [K3(O(150, 66, 44), k2.lg("rg", 106, 22, 194, 110, STEEL), 9), P("M132 92H168V130H132z", k2.lg("lp", 132, 0, 168, 0, [[0, "#5c3321"], [0.4, "#b9764f"], [1, "#6e3f2a"]])), P("M150 118C206 118 236 146 238 194L232 372C230 420 200 446 150 446S70 420 68 372L62 194C64 146 94 118 150 118z", k2.lg("sh", 62, 0, 238, 0, STEEL)), P("M150 126C200 126 228 152 230 196L224 370C222 412 194 438 150 438S78 412 76 370L70 196C72 152 100 126 150 126z", k2.lg("bd", 70, 126, 230, 438, [[0, "#4c4f58"], [0.35, "#1d1e23"], [1, "#0a0b0d"]])), inside3(k2, "hc", "M150 126C200 126 228 152 230 196L224 370C222 412 194 438 150 438S78 412 76 370L70 196C72 152 100 126 150 126z", P("M60 120H150L90 450H60z", "#fff", 'opacity=".1"')), [[176, "M138 194v-8a12 12 0 0 1 24 0v8M132 194h36v22h-36z"], [246, "M138 264v-8a12 12 0 0 1 23-4M132 264h36v22h-36z"], [316, "M124 344h52l-6-16h-22l-10-10h-14z"]].map(([y, d]) => [P(R(104, y - 4, 92, 58, 18), "#15161a", 'stroke="#4b4e58" stroke-width="1.6"'), K3(d, "#e4e7ec", 3)]), P(O(150, 412, 4), "#e02531")]);
+  S8("plate", "لوحة رقم 2027", "Number plate 2027, realistic", "car drive y2027", "collage,film,clean,bold", 620, 190, (k2) => [P(R(10, 10, 600, 170, 20), k2.lg("fr", 0, 10, 0, 180, STEEL)), P(R(18, 18, 584, 154, 14), k2.lg("pl", 0, 18, 0, 172, [[0, "#ffffff"], [1, "#e3e6eb"]]), 'stroke="#14161a" stroke-width="5"'), P("M30 30H116V160H30z", "#9b2347"), K3("M73 60l9 19 21 3-15 14 4 21-19-10-19 10 4-21-15-14 21-3z", "#fff", 4), `<text x="358" y="136" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-weight="800" font-size="118" letter-spacing="14" fill="#14161a">2027</text>`, [[24, 95], [596, 95]].map(([x, y]) => P(O(x + (x < 99 ? 100 : -8), y - 54, 5), "#8d929e"))]);
   var cars_default = A8.map((a) => ({ ...a, kw: a.kw + " سيارة رسم بلا شعار" }));
 
   // src/library/world.data.js
   var world_data_default = [["f-iq", "علم العراق", "Flag of Iraq", 320, 240, "iq", "عراق عراقي عراقيه بغداد بصره اربيل iraqi baghdad"], ["m-iq", "خريطة العراق", "Map of Iraq", 206.6, 232, "iq", "عراق عراقي عراقيه بغداد بصره اربيل iraqi baghdad بغداد"], ["f-sa", "علم السعودية", "Flag of Saudi Arabia", 320, 240, "sa", "سعودي الرياض جده مكه العلا ksa riyadh jeddah"], ["m-sa", "خريطة السعودية", "Map of Saudi Arabia", 210, 197, "sa", "سعودي الرياض جده مكه العلا ksa riyadh jeddah الرياض"], ["f-ae", "علم الإمارات", "Flag of UAE", 320, 240, "ae", "امارات اماراتي ابوظبي دبي emirates dubai abu dhabi"], ["m-ae", "خريطة الإمارات", "Map of UAE", 210, 189.2, "ae", "امارات اماراتي ابوظبي دبي emirates dubai abu dhabi أبوظبي"], ["f-kw", "علم الكويت", "Flag of Kuwait", 320, 240, "kw", "كويت كويتي"], ["m-kw", "خريطة الكويت", "Map of Kuwait", 210, 219.8, "kw", "كويت كويتي الكويت"], ["f-qa", "علم قطر", "Flag of Qatar", 320, 240, "qa", "قطري الدوحه doha"], ["m-qa", "خريطة قطر", "Map of Qatar", 107.1, 232, "qa", "قطري الدوحه doha الدوحة"], ["f-bh", "علم البحرين", "Flag of Bahrain", 320, 240, "bh", "بحرين بحريني المنامه manama"], ["m-bh", "خريطة البحرين", "Map of Bahrain", 123.8, 232, "bh", "بحرين بحريني المنامه manama المنامة"], ["f-om", "علم عُمان", "Flag of Oman", 320, 240, "om", "عمان عماني مسقط صلاله muscat"], ["m-om", "خريطة عُمان", "Map of Oman", 182.9, 232, "om", "عمان عماني مسقط صلاله muscat مسقط"], ["f-ye", "علم اليمن", "Flag of Yemen", 320, 240, "ye", "يمن يمني صنعاء عدن sanaa"], ["m-ye", "خريطة اليمن", "Map of Yemen", 210, 159.1, "ye", "يمن يمني صنعاء عدن sanaa صنعاء"], ["f-jo", "علم الأردن", "Flag of Jordan", 320, 240, "jo", "اردن اردني عمان البتراء amman petra"], ["m-jo", "خريطة الأردن", "Map of Jordan", 186.2, 232, "jo", "اردن اردني عمان البتراء amman petra عمّان"], ["f-ps", "علم فلسطين", "Flag of Palestine", 320, 240, "ps", "فلسطيني القدس غزه jerusalem gaza"], ["f-lb", "علم لبنان", "Flag of Lebanon", 320, 240, "lb", "لبناني بيروت beirut"], ["m-lb", "خريطة لبنان", "Map of Lebanon", 162.8, 232, "lb", "لبناني بيروت beirut بيروت"], ["f-sy", "علم سوريا", "Flag of Syria", 320, 240, "sy", "سوري سوريه الشام دمشق حلب damascus"], ["f-eg", "علم مصر", "Flag of Egypt", 320, 240, "eg", "مصري القاهره شرم الشيخ اسكندريه cairo"], ["m-eg", "خريطة مصر", "Map of Egypt", 210, 215.4, "eg", "مصري القاهره شرم الشيخ اسكندريه cairo القاهرة"], ["f-sd", "علم السودان", "Flag of Sudan", 320, 240, "sd", "سودان سوداني khartoum"], ["m-sd", "خريطة السودان", "Map of Sudan", 210, 199.4, "sd", "سودان سوداني khartoum الخرطوم"], ["f-ly", "علم ليبيا", "Flag of Libya", 320, 240, "ly", "ليبي طرابلس tripoli"], ["m-ly", "خريطة ليبيا", "Map of Libya", 204.4, 232, "ly", "ليبي طرابلس tripoli طرابلس"], ["f-tn", "علم تونس", "Flag of Tunisia", 320, 240, "tn", "تونسي سوسه tunis"], ["m-tn", "خريطة تونس", "Map of Tunisia", 107.6, 232, "tn", "تونسي سوسه tunis تونس"], ["f-dz", "علم الجزائر", "Flag of Algeria", 320, 240, "dz", "جزائر جزائري algiers"], ["m-dz", "خريطة الجزائر", "Map of Algeria", 192.8, 232, "dz", "جزائر جزائري algiers الجزائر"], ["f-ma", "علم المغرب", "Flag of Morocco", 320, 240, "ma", "مغرب مغربي مراكش الرباط كازابلانكا rabat marrakech casablanca"], ["f-mr", "علم موريتانيا", "Flag of Mauritania", 320, 240, "mr", "موريتاني"], ["m-mr", "خريطة موريتانيا", "Map of Mauritania", 195.6, 232, "mr", "موريتاني نواكشوط"], ["f-so", "علم الصومال", "Flag of Somalia", 320, 240, "so", "صومال صومالي"], ["f-dj", "علم جيبوتي", "Flag of Djibouti", 320, 240, "dj", "جيبوتي"], ["m-dj", "خريطة جيبوتي", "Map of Djibouti", 192.4, 232, "dj", "جيبوتي جيبوتي"], ["f-km", "علم جزر القمر", "Flag of Comoros", 320, 240, "km", "القمر"], ["f-tr", "علم تركيا", "Flag of Türkiye", 320, 240, "tr", "تركي تركيه اسطنبول انقره طرابزون انطاليا turkey istanbul ankara trabzon antalya"], ["m-tr", "خريطة تركيا", "Map of Türkiye", 210, 119, "tr", "تركي تركيه اسطنبول انقره طرابزون انطاليا turkey istanbul ankara trabzon antalya أنقرة"], ["f-ir", "علم إيران", "Flag of Iran", 320, 240, "ir", "ايران ايراني طهران مشهد tehran"], ["m-ir", "خريطة إيران", "Map of Iran", 210, 219.3, "ir", "ايران ايراني طهران مشهد tehran طهران"], ["f-fr", "علم فرنسا", "Flag of France", 320, 240, "fr", "فرنسي باريس نيس paris french"], ["m-fr", "خريطة فرنسا", "Map of France", 204, 232, "fr", "فرنسي باريس نيس paris french باريس"], ["f-it", "علم إيطاليا", "Flag of Italy", 320, 240, "it", "ايطالي روما ميلانو فينيسيا rome milan venice italian"], ["m-it", "خريطة إيطاليا", "Map of Italy", 179.8, 232, "it", "ايطالي روما ميلانو فينيسيا rome milan venice italian روما"], ["f-es", "علم إسبانيا", "Flag of Spain", 320, 240, "es", "اسباني مدريد برشلونه madrid barcelona spanish"], ["m-es", "خريطة إسبانيا", "Map of Spain", 210, 194.1, "es", "اسباني مدريد برشلونه madrid barcelona spanish مدريد"], ["f-gb", "علم بريطانيا", "Flag of United Kingdom", 320, 240, "gb", "بريطاني انكلترا انجلترا لندن uk england london british"], ["m-gb", "خريطة بريطانيا", "Map of United Kingdom", 130, 232, "gb", "بريطاني انكلترا انجلترا لندن uk england london british لندن"], ["f-de", "علم ألمانيا", "Flag of Germany", 320, 240, "de", "الماني برلين ميونخ berlin munich german"], ["m-de", "خريطة ألمانيا", "Map of Germany", 156.2, 232, "de", "الماني برلين ميونخ berlin munich german برلين"], ["f-ch", "علم سويسرا", "Flag of Switzerland", 320, 240, "ch", "سويسري زيورخ جنيف zurich geneva swiss"], ["m-ch", "خريطة سويسرا", "Map of Switzerland", 210, 159.1, "ch", "سويسري زيورخ جنيف zurich geneva swiss برن"], ["f-at", "علم النمسا", "Flag of Austria", 320, 240, "at", "نمسا نمساوي فيينا vienna"], ["m-at", "خريطة النمسا", "Map of Austria", 210, 134.4, "at", "نمسا نمساوي فيينا vienna فيينا"], ["f-nl", "علم هولندا", "Flag of Netherlands", 320, 240, "nl", "هولندي امستردام amsterdam holland dutch"], ["m-nl", "خريطة هولندا", "Map of Netherlands", 184.6, 232, "nl", "هولندي امستردام amsterdam holland dutch أمستردام"], ["f-be", "علم بلجيكا", "Flag of Belgium", 320, 240, "be", "بلجيكي بروكسل brussels"], ["m-be", "خريطة بلجيكا", "Map of Belgium", 210, 195.4, "be", "بلجيكي بروكسل brussels بروكسل"], ["f-gr", "علم اليونان", "Flag of Greece", 320, 240, "gr", "يونان يوناني اثينا سانتوريني athens santorini greek"], ["m-gr", "خريطة اليونان", "Map of Greece", 208.7, 232, "gr", "يونان يوناني اثينا سانتوريني athens santorini greek أثينا"], ["f-pt", "علم البرتغال", "Flag of Portugal", 320, 240, "pt", "برتغال برتغالي لشبونه lisbon"], ["m-pt", "خريطة البرتغال", "Map of Portugal", 131.9, 232, "pt", "برتغال برتغالي لشبونه lisbon لشبونة"], ["f-se", "علم السويد", "Flag of Sweden", 320, 240, "se", "سويد سويدي stockholm swedish"], ["m-se", "خريطة السويد", "Map of Sweden", 121, 232, "se", "سويد سويدي stockholm swedish ستوكهولم"], ["f-no", "علم النرويج", "Flag of Norway", 320, 240, "no", "نرويج نرويجي oslo"], ["m-no", "خريطة النرويج", "Map of Norway", 209.9, 232, "no", "نرويج نرويجي oslo أوسلو"], ["f-dk", "علم الدنمارك", "Flag of Denmark", 320, 240, "dk", "دنمارك copenhagen"], ["m-dk", "خريطة الدنمارك", "Map of Denmark", 172.9, 232, "dk", "دنمارك copenhagen كوبنهاغن"], ["f-fi", "علم فنلندا", "Flag of Finland", 320, 240, "fi", "فنلندي helsinki"], ["m-fi", "خريطة فنلندا", "Map of Finland", 116, 232, "fi", "فنلندي helsinki هلسنكي"], ["f-ie", "علم أيرلندا", "Flag of Ireland", 320, 240, "ie", "ايرلندا dublin"], ["m-ie", "خريطة أيرلندا", "Map of Ireland", 143.8, 232, "ie", "ايرلندا dublin دبلن"], ["f-pl", "علم بولندا", "Flag of Poland", 320, 240, "pl", "بولندي warsaw"], ["m-pl", "خريطة بولندا", "Map of Poland", 210, 222.4, "pl", "بولندي warsaw وارسو"], ["f-cz", "علم التشيك", "Flag of Czechia", 320, 240, "cz", "تشيك براغ prague czech"], ["m-cz", "خريطة التشيك", "Map of Czechia", 210, 145.8, "cz", "تشيك براغ prague czech براغ"], ["f-hu", "علم هنغاريا", "Flag of Hungary", 320, 240, "hu", "المجر بودابست budapest"], ["m-hu", "خريطة هنغاريا", "Map of Hungary", 210, 154.2, "hu", "المجر بودابست budapest بودابست"], ["f-hr", "علم كرواتيا", "Flag of Croatia", 320, 240, "hr", "كرواتي dubrovnik"], ["m-hr", "خريطة كرواتيا", "Map of Croatia", 210, 231.9, "hr", "كرواتي dubrovnik زغرب"], ["f-ro", "علم رومانيا", "Flag of Romania", 320, 240, "ro", "روماني bucharest"], ["m-ro", "خريطة رومانيا", "Map of Romania", 210, 167.9, "ro", "روماني bucharest بوخارست"], ["f-ru", "علم روسيا", "Flag of Russia", 320, 240, "ru", "روسي موسكو moscow russian"], ["f-ua", "علم أوكرانيا", "Flag of Ukraine", 320, 240, "ua", "اوكرانيا كييف kyiv"], ["f-ge", "علم جورجيا", "Flag of Georgia", 320, 240, "ge", "جورجي تبليسي باتومي tbilisi batumi"], ["f-az", "علم أذربيجان", "Flag of Azerbaijan", 320, 240, "az", "اذربيجان باكو baku"], ["f-am", "علم أرمينيا", "Flag of Armenia", 320, 240, "am", "ارمينيا yerevan"], ["f-us", "علم أمريكا", "Flag of USA", 320, 240, "us", "امريكا اميركا الولايات المتحده نيويورك united states america new york"], ["m-us", "خريطة أمريكا", "Map of USA", 210, 139.9, "us", "امريكا اميركا الولايات المتحده نيويورك united states america new york واشنطن"], ["f-ca", "علم كندا", "Flag of Canada", 320, 240, "ca", "كندي تورنتو toronto canadian"], ["m-ca", "خريطة كندا", "Map of Canada", 210, 165.7, "ca", "كندي تورنتو toronto canadian أوتاوا"], ["f-mx", "علم المكسيك", "Flag of Mexico", 320, 240, "mx", "مكسيك مكسيكي كانكون cancun"], ["m-mx", "خريطة المكسيك", "Map of Mexico", 210, 158.9, "mx", "مكسيك مكسيكي كانكون cancun مكسيكو"], ["f-br", "علم البرازيل", "Flag of Brazil", 320, 240, "br", "برازيل برازيلي ريو rio"], ["m-br", "خريطة البرازيل", "Map of Brazil", 203.4, 232, "br", "برازيل برازيلي ريو rio برازيليا"], ["f-ar", "علم الأرجنتين", "Flag of Argentina", 320, 240, "ar", "ارجنتين ارجنتيني buenos aires"], ["f-co", "علم كولومبيا", "Flag of Colombia", 320, 240, "co", "كولومبي bogota"], ["m-co", "خريطة كولومبيا", "Map of Colombia", 155.3, 232, "co", "كولومبي bogota بوغوتا"], ["f-jp", "علم اليابان", "Flag of Japan", 320, 240, "jp", "يابان ياباني طوكيو كيوتو tokyo kyoto japanese"], ["f-kr", "علم كوريا الجنوبية", "Flag of South Korea", 320, 240, "kr", "كوريا كوري سيول korea seoul korean"], ["m-kr", "خريطة كوريا الجنوبية", "Map of South Korea", 195.4, 232, "kr", "كوريا كوري سيول korea seoul korean سيول"], ["f-cn", "علم الصين", "Flag of China", 320, 240, "cn", "صين صيني بكين شنغهاي beijing shanghai chinese"], ["f-in", "علم الهند", "Flag of India", 320, 240, "in", "هند هندي مومباي delhi mumbai indian"], ["f-pk", "علم باكستان", "Flag of Pakistan", 320, 240, "pk", "باكستاني كراجي karachi"], ["f-th", "علم تايلند", "Flag of Thailand", 320, 240, "th", "تايلاند بانكوك بوكيت bangkok phuket"], ["m-th", "خريطة تايلند", "Map of Thailand", 118.6, 232, "th", "تايلاند بانكوك بوكيت bangkok phuket بانكوك"], ["f-my", "علم ماليزيا", "Flag of Malaysia", 320, 240, "my", "ماليزي كوالالمبور kuala lumpur"], ["m-my", "خريطة ماليزيا", "Map of Malaysia", 210, 96.1, "my", "ماليزي كوالالمبور kuala lumpur كوالالمبور"], ["f-id", "علم إندونيسيا", "Flag of Indonesia", 320, 240, "id", "اندونيسيا بالي جاكرتا bali jakarta"], ["m-id", "خريطة إندونيسيا", "Map of Indonesia", 210, 102.2, "id", "اندونيسيا بالي جاكرتا bali jakarta جاكرتا"], ["f-sg", "علم سنغافورة", "Flag of Singapore", 320, 240, "sg", "سنغافوره"], ["f-vn", "علم فيتنام", "Flag of Vietnam", 320, 240, "vn", "فيتنام hanoi"], ["m-vn", "خريطة فيتنام", "Map of Vietnam", 108.6, 232, "vn", "فيتنام hanoi هانوي"], ["f-ph", "علم الفلبين", "Flag of Philippines", 320, 240, "ph", "فلبين manila"], ["m-ph", "خريطة الفلبين", "Map of Philippines", 149.4, 232, "ph", "فلبين manila مانيلا"], ["f-mv", "علم المالديف", "Flag of Maldives", 320, 240, "mv", "مالديف جزر المالديف"], ["f-lk", "علم سريلانكا", "Flag of Sri Lanka", 320, 240, "lk", "سيلان colombo"], ["m-lk", "خريطة سريلانكا", "Map of Sri Lanka", 139.3, 232, "lk", "سيلان colombo كولومبو"], ["f-au", "علم أستراليا", "Flag of Australia", 320, 240, "au", "استراليا سدني sydney australian"], ["m-au", "خريطة أستراليا", "Map of Australia", 210, 231.4, "au", "استراليا سدني sydney australian كانبرا"], ["f-nz", "علم نيوزيلندا", "Flag of New Zealand", 320, 240, "nz", "نيوزلندا auckland"], ["m-nz", "خريطة نيوزيلندا", "Map of New Zealand", 151.2, 232, "nz", "نيوزلندا auckland ويلينغتون"], ["f-za", "علم جنوب أفريقيا", "Flag of South Africa", 320, 240, "za", "جنوب افريقيا cape town"], ["m-za", "خريطة جنوب أفريقيا", "Map of South Africa", 210, 217.3, "za", "جنوب افريقيا cape town كيب تاون"], ["f-ke", "علم كينيا", "Flag of Kenya", 320, 240, "ke", "كيني سفاري nairobi safari"], ["m-ke", "خريطة كينيا", "Map of Kenya", 166.8, 232, "ke", "كيني سفاري nairobi safari نيروبي"], ["f-tz", "علم تنزانيا", "Flag of Tanzania", 320, 240, "tz", "زنجبار zanzibar"], ["m-tz", "خريطة تنزانيا", "Map of Tanzania", 210, 225.6, "tz", "زنجبار zanzibar دودوما"], ["f-et", "علم إثيوبيا", "Flag of Ethiopia", 320, 240, "et", "اثيوبيا addis"], ["m-et", "خريطة إثيوبيا", "Map of Ethiopia", 210, 186.1, "et", "اثيوبيا addis أديس أبابا"], ["f-ng", "علم نيجيريا", "Flag of Nigeria", 320, 240, "ng", "نيجيري"], ["m-ng", "خريطة نيجيريا", "Map of Nigeria", 210, 194.7, "ng", "نيجيري أبوجا"], ["f-is", "علم آيسلندا", "Flag of Iceland", 320, 240, "is", "ايسلندا"], ["m-is", "خريطة آيسلندا", "Map of Iceland", 210, 163.1, "is", "ايسلندا ريكيافيك"], ["f-cu", "علم كوبا", "Flag of Cuba", 320, 240, "cu", "هافانا havana"], ["m-cu", "خريطة كوبا", "Map of Cuba", 210, 99.5, "cu", "هافانا havana هافانا"], ["f-cy", "علم قبرص", "Flag of Cyprus", 320, 240, "cy", "قبرصي nicosia"], ["f-al", "علم ألبانيا", "Flag of Albania", 320, 240, "al", "البانيا tirana"], ["m-al", "خريطة ألبانيا", "Map of Albania", 102.1, 232, "al", "البانيا tirana تيرانا"], ["f-ba", "علم البوسنة", "Flag of Bosnia", 320, 240, "ba", "بوسنه سراييفو sarajevo"], ["m-ba", "خريطة البوسنة", "Map of Bosnia", 210, 228, "ba", "بوسنه سراييفو sarajevo سراييفو"], ["f-kz", "علم كازاخستان", "Flag of Kazakhstan", 320, 240, "kz", "كازاخستان almaty"], ["m-kz", "خريطة كازاخستان", "Map of Kazakhstan", 210, 147.8, "kz", "كازاخستان almaty أستانا"], ["f-uz", "علم أوزبكستان", "Flag of Uzbekistan", 320, 240, "uz", "اوزبكستان سمرقند samarkand tashkent"], ["m-uz", "خريطة أوزبكستان", "Map of Uzbekistan", 210, 162, "uz", "اوزبكستان سمرقند samarkand tashkent طشقند"]];
+
+  // src/library/fields.js
+  var T5 = `
+survey|مساحة وجيوماتكس|Surveying|مساحه, جيوماتكس, نظم معلومات جغرافيه, surveying, gis, gps, geomatics|civil:.8 geography:.5
+roads|طرق ونقل|Roads and transport|طرق, نقل, تبليط, طرق وجسور, highways, transportation, paving|civil:.8 survey:.5
+water|موارد مائية|Water resources|موارد مائيه, ري, بزل, سد, سدود, هندسه موارد مائيه, water resources, dam, irrigation|civil:.6 environment:.5
+geography|جغرافية|Geography|جغرافيا, جغرافيه, geography, globe, atlas|map:.5 survey:.5
+interior|تصميم داخلي|Interior design|تصميم داخلي, مصمم داخلي, مصممه داخليه, interior design, interior designer|decor:.6 architecture:.6 design:.6
+renewable|طاقة متجددة|Renewable energy|طاقه, طاقه متجدده, طاقه شمسيه, طاقات متجدده, الواح شمسيه, renewable energy, solar, solar panel, wind energy|electrical:.6 environment:.6
+mechatronics|ميكاترونكس|Mechatronics|ميكاترونكس, ميكاترونيك, mechatronics|robotics:.9 mechanical:.6 electronics:.6
+metal|معادن ولحام|Metals and welding|معادن, لحام, حداده, انتاج ومعادن, metallurgy, welding, metal|mechanical:.6 production:.8 materials:.6
+materials|هندسة مواد|Materials engineering|مواد, هندسه مواد, سيراميك صناعي, بوليمرات, materials engineering, materials science|metal:.6 chemistry:.5
+geology|جيولوجيا|Geology|جيولوجيا, جيولوجي, جيولوجيه, علم الارض, علوم الارض, صخور, geology, geologist, rocks, earth science|petroleum:.5 survey:.4
+production|إنتاج ومكائن|Production|انتاج, هندسه انتاج, خراطه, تصنيع, مصنع, معمل, production, manufacturing, cnc, factory|mechanical:.8 metal:.7
+automotive|هندسة سيارات|Automotive|هندسه سيارات, ميكانيك سيارات, محرك, محرك سياره, automotive, automotive engineering, car engine, engine|mechanical:.8 car:.35
+cooling|تكييف وتبريد|Cooling and HVAC|تبريد, تكييف, تكييف وتبريد, تبريد وتكييف, سبلت, hvac, refrigeration, air conditioning|mechanical:.7
+electronics|إلكترونيات|Electronics|الكترونيات, دوائر, لوحه الكترونيه, electronics, circuit board, soldering, pcb|electrical:.8 communications:.6 computer:.5
+computer|حاسوب وشبكات|Computers and networks|هندسه حاسوب, علوم حاسوب, خوادم, سيرفر, راوتر, computer engineering, computer science, server, router, networking|programming:.9 electronics:.5
+control|سيطرة ونظم|Control and systems|سيطره, سيطره ونظم, نظم, control engineering, systems engineering, plc, automation control|electrical:.7 robotics:.7 electronics:.6
+software|برمجيات|Software|برمجيات, هندسه برمجيات, سوفتوير, software, software engineering|programming:1 computer:.7
+gaming|كيبورد ويد لعب|Gaming gear|كيبورد العاب, gaming keyboard, gaming setup|hobbygame:.8
+ai|ذكاء اصطناعي|Artificial intelligence|ذكاء اصطناعي, الذكاء الاصطناعي, تعلم اله, تعلم الاله, روبوت محادثه, ai, artificial intelligence, machine learning, neural network, chatbot|programming:.7 robotics:.5
+cyber|أمن سيبراني|Cyber security|امن سيبراني, الامن السيبراني, سايبر, امن معلومات, هكر, هاكر, cyber security, cybersecurity, hacker, information security|programming:.7 computer:.6
+physics|فيزياء|Physics|فيزياء, فيزيائي, فيزيائيه, ذره, physics, physicist, atom, quantum|laser:.6 science:.7 astronomy:.5
+optics|بصريات|Optics|بصريات, فحص نظر, نظارات طبيه, نظاره طبيه, عدسات طبيه, optics, optometry, optician, eyeglasses|laser:.6 ophthalmology:.8
+science|علوم|Science|علوم, كليه العلوم, عالم, عالمه, science, scientist, sciences|chemistry:.7 physics:.7 biology:.7 laboratory:.6
+astronomy|فلك|Astronomy|فلك, فلكي, فلكيه, نجوم, تلسكوب, كواكب, astronomy, astronomer, telescope, planets, stars|space:.8 physics:.5
+biochemistry|كيمياء حياتية|Biochemistry|كيمياء حياتيه, كيمياء حيويه, biochemistry|chemistry:.8 biology:.7
+chemical|هندسة كيمياوية|Chemical engineering|هندسه كيمياويه, هندسه كيميائيه, chemical engineering|chemistry:.8 petroleum:.6
+environment|بيئة|Environment|بيئه, هندسه بيئه, هندسه بيئيه, علوم بيئه, اعاده تدوير, تدوير, environment, environmental, recycling, ecology|renewable:.6 nature:.4
+drones|طائرات مسيّرة|Drones|درون, مسيره, مسيرات, طائره مسيره, طائرات مسيره, drone, drones, uav, quadcopter|aerospace:.7 robotics:.6
+anaesthesia|تخدير وعناية|Anaesthesia|تخدير, عنايه مركزه, انعاش, تقنيات تخدير, anaesthesia, anesthesia, icu, intensive care|medicine:.6 surgery:.6 emergency:.5
+emergency|طوارئ وإسعاف|Emergency medicine|طواري, طوارئ, اسعاف, مسعف, مسعفه, اسعافات اوليه, emergency, ambulance, paramedic, first aid|medicine:.6 nursing:.6
+prosthetics|أطراف صناعية|Prosthetics|اطراف صناعيه, طرف صناعي, مساند, prosthetics, prosthesis, orthotics|biomedical:.8 orthopaedics:.5
+surgery|جراحة|Surgery|جراحه, جراح, جراحه عامه, عمليات, صاله عمليات, صاله العمليات, surgery, surgeon, operating room, scrubs in|medicine:.8 anaesthesia:.6 anatomy:.5
+paediatrics|طب أطفال|Paediatrics|طب اطفال, طبيب اطفال, طبيبه اطفال, pediatrics, paediatrics, pediatrician|medicine:.7 family:.3
+midwifery|قبالة|Midwifery|قباله, قابله, قابله ماذونه, midwife, midwifery|obstetrics:.9 nursing:.6
+dermatology|جلدية|Dermatology|جلديه, طب جلديه, طبيبه جلديه, طبيب جلديه, dermatology, dermatologist|medicine:.6 skincare:.5
+cardiology|قلب|Cardiology|طب القلب, امراض القلب, جراحه القلب, جراح قلب, جراحه قلب, طبيب قلب, طبيبه قلب, تخطيط قلب, cardiology, cardiologist, ecg, ekg, heart surgeon|medicine:.8 anatomy:.8
+neurology|أعصاب ودماغ|Neurology|جمله عصبيه, جراحه اعصاب, جراح اعصاب, طب اعصاب, طبيب اعصاب, neurology, neurologist, neurosurgery, neurosurgeon, neuroscience|medicine:.7 psychology:.6 anatomy:.5
+obstetrics|نسائية وتوليد|Obstetrics|نسائيه, توليد, نسائيه وتوليد, حمل, ولاده, سونار حمل, obstetrics, gynecology, gynaecology, obgyn, pregnancy|medicine:.6 midwifery:.9
+ophthalmology|عيون|Ophthalmology|طب عيون, طبيب عيون, طبيبه عيون, عيون, فحص عيون, ophthalmology, ophthalmologist, eye doctor|medicine:.6 optics:.8
+orthopaedics|عظام وكسور|Orthopaedics|عظام, كسور, جبيره, طب عظام, جراحه عظام, orthopedics, orthopaedics, bones|medicine:.6 physiotherapy:.5 radiology:.4
+ent|أنف وأذن وحنجرة|ENT|انف واذن, انف واذن وحنجره, اذن وحنجره, ent, otolaryngology|medicine:.6
+internal|باطنية|Internal medicine|باطنيه, طب باطني, باطني, internal medicine, internist|medicine:.8 anatomy:.5
+psychiatry|طب نفسي|Psychiatry|طب نفسي, طبيب نفسي, طبيبه نفسيه, psychiatry, psychiatrist|psychology:.9 medicine:.4
+pathology|علم أمراض|Pathology|باثولوجي, انسجه, علم امراض, pathology, histology|laboratory:.8 medicine:.6
+dental|صناعة أسنان|Dental technology|صناعه اسنان, طقم اسنان, dental technology, dentures|dentistry:.9
+physiotherapy|علاج طبيعي|Physiotherapy|علاج طبيعي, تاهيل طبي, معالج طبيعي, معالجه طبيعيه, physiotherapy, physiotherapist, physical therapy, rehab|medicine:.5 gym:.3 yoga:.3
+nutrition|تغذية|Nutrition|تغذيه, تغذيه علاجيه, اخصائيه تغذيه, خبيره تغذيه, nutrition, nutritionist, dietitian|health:.7
+publichealth|صحة مجتمع|Community health|صحه مجتمع, صحه عامه, لقاح, تلقيح, public health, community health, vaccine|medicine:.5 nursing:.5 health:.4
+animals|حيوانات|Animals|حيوان, حيوانات, حصان, خيل, animals, animal, horse|pet:.8 veterinary:.8
+biotechnology|تقنيات إحيائية|Biotechnology|تقنيات احيائيه, هندسه وراثيه, بايوتكنولوجي, biotech, biotechnology, genetic engineering|biology:.9 laboratory:.6
+agriculture|زراعة|Agriculture|زراعه, هندسه زراعيه, مهندس زراعي, مهندسه زراعيه, بستنه, محاصيل, agriculture, agricultural engineering, crops, agronomy|farm:.9 plant:.5 nature:.4
+farm|مزرعة|Farm|مزرعه, مزرعتي, ساحبه, تراكتور, حقل, حنطه, farm, tractor, field, wheat|agriculture:.9 nature:.5
+forensic|أدلة جنائية|Forensics|ادله جنائيه, جنائيه, طب عدلي, بصمه, تحقيق, forensics, forensic science, fingerprint, detective|laboratory:.6 law:.5
+mathematics|رياضيات|Mathematics|رياضيات, معادلات, هندسه فضائيه, mathematics, maths, math, equations, geometry|statistics:.6 study:.4 physics:.5
+economics|اقتصاد|Economics|اقتصاد, اقتصادي, اداره واقتصاد, economics, economist, economy|finance:.8 statistics:.6 business:.5
+marketing|تسويق|Marketing|تسويق, مسوقه, مسوق, ماركتنك, اعلان, اعلانات, حمله اعلانيه, marketing, advertising, campaign, marketer|content:.6 business:.6
+accounting|محاسبة|Accounting|محاسبه, محاسب, تدقيق, دفتر حسابات, accounting, accountant, audit, bookkeeping|finance:.8 business:.5
+statistics|إحصاء|Statistics|احصاء, احصائي, بيانات, تحليل بيانات, علم البيانات, علوم بيانات, statistics, data analysis, data science, charts|mathematics:.7 economics:.6
+finance|مالية ومصارف|Finance|ماليه, ماليه ومصرفيه, مصارف, بنوك, بورصه, تداول, finance, banking, stocks, stock market|money:.8 economics:.8 accounting:.7
+management|إدارة|Management|اداره, اداره اعمال, اجتماع, اجتماعات, management, business administration, meeting room, ceo|business:.9 office:.6
+business|أعمال|Business|اعمال, سيده اعمال, رجل اعمال, business, business woman, entrepreneur|project:.7 office:.7 management:.8
+media|إعلام|Media|اعلام, اعلاميه, اعلامي, صحافه, صحفيه, صحفي, مذيعه, مذيع, تلفزيون, media, journalism, journalist, broadcaster, tv presenter, news|podcast:.6 content:.6 photography:.4
+politics|علوم سياسية|Politics|علوم سياسيه, سياسه, دبلوماسيه, سفاره, سفير, سفيره, politics, political science, diplomacy, diplomat|law:.5 media:.4
+languages|لغات وترجمة|Languages and translation|كليه اللغات, languages college, linguistics|language:1 translation:.8
+arabic|لغة عربية|Arabic|لغه عربيه, اللغه العربيه, نحو, بلاغه, arabic, arabic language|literature:.7 language:.6 writing:.5
+literature|أدب وشعر|Literature|ادب, شعر, قصيده, ديوان, روايه, روايات, literature, poetry, poem, novel|reading:.7 writing:.7
+history|تاريخ|History|تاريخ, مؤرخ, history, historian|archaeology:.8 iraq:.4
+writing|كتابة|Writing|كاتبه, مؤلفه, اكتب روايه, اكتب كتاب, writer, author, writing, write a book|literature:.8 journal:.5
+translation|ترجمة|Translation|ترجمه, مترجمه, مترجم, قاموس, translation, translator, interpreter, dictionary|language:.9
+english|إنكليزي|English|لغه انكليزيه, english teacher, english literature|language:.9
+education|تدريس وتربية|Education|تربيه, معلمه, معلم, مدرسه, مدرس, تدريس, استاذه, استاذ, صف, education, teacher, teaching, classroom|kindergarten:.6 study:.5
+sociology|علم اجتماع|Sociology|علم اجتماع, اجتماع, خدمه اجتماعيه, مجتمع, sociology, social work, society|psychology:.6 education:.4
+archaeology|آثار|Archaeology|اثاري, اثاريه, تنقيب, مسماري, بابل, سومر, اشور, archaeology, archaeologist, cuneiform, babylon, sumer|history:.8 iraq:.6 landmark:.4
+kindergarten|رياض أطفال|Kindergarten|روضه, رياض اطفال, مكعبات, معلمه روضه, kindergarten, preschool, nursery school|education:.8 family:.4
+sports|رياضة ومدربين|Sports coaching|رياضه, تربيه رياضيه, مدربه, مدرب, صافره, sport, sports, coach, coaching, physical education|gym:.8 football:.6 running:.6
+islamic|علوم إسلامية|Islamic studies|شريعه, علوم اسلاميه, فقه, اصول دين, islamic studies, sharia, theology|faith:.8 arabic:.4
+theatre|مسرح وتمثيل|Theatre|تمثيل, ممثله, ممثل, مسرحيه, اقنعه, theatre, theater, acting, actor, actress, drama|cinema:.7 art:.5
+tourism|سياحة|Tourism|سياحه, مرشده سياحيه, مرشد سياحي, tourism, tour guide|travel:.9 hospitality:.7
+hospitality|فنادق|Hospitality|فندق, فنادق, فندقه, اداره فنادق, hotel, hospitality, hotel management, reception|tourism:.7 travel:.6
+`;
+  var fields_default = Object.fromEntries(T5.trim().split("\n").map((l) => {
+    const [id, ar2, en, w2, r] = l.split("|");
+    return [id, [ar2, en, w2, Object.fromEntries(r.split(" ").map((x) => {
+      const [k2, v] = x.split(":");
+      return [k2, +v];
+    }))]];
+  }));
 
   // src/library/concepts.js
   var CONCEPTS = {
@@ -3113,7 +3391,8 @@
     housekey: ["مفتاح البيت", "House key", "مفتاح, مفاتيح, مفتاح بيت, استلام مفتاح, key, keys, house key, house keys", { home: 0.45, carkey: 0.4 }],
     living: ["غرفة جلوس", "Living room", "صاله, هول, غرفه جلوس, استقبال, كنبه, قنفه, قنفات, تخم, صوفا, كرسي, living room, sofa, couch, armchair, lounge", { decor: 0.6, home: 0.35 }],
     bedroom: ["غرفة نوم", "Bedroom", "غرفه نوم, غرفه, غرفتي, سرير, جرباي, تخت, نوم, bedroom, my room, room, bed", { decor: 0.45, home: 0.3, sleep: 0.5 }],
-    kitchen: ["مطبخ", "Kitchen", "مطبخ, مطبخي, طبخ, اطبخ, طباخ, خلاط, عجانه, حلويات, خبز, مطعم, اكل, kitchen, cooking, baking, cook, bake, mixer, chef", { home: 0.3, decor: 0.3 }],
+    kitchen: ["مطبخ", "Kitchen", "مطبخ, مطبخي, طبخ, اطبخ, طباخ, خلاط, عجانه, kitchen, cooking, baking, cook, bake, mixer, chef", { home: 0.3, decor: 0.3 }],
+    meal: ["أكل", "Food", "اكل, اكلات, اكله, وجبه, وجبات, غدا, عشا, فطور, مطعم, حلويات, خبز, food, meal, dinner, lunch, restaurant, dessert", { cafe: 0.3, picnic: 0.3 }],
     decor: ["ديكور وأثاث", "Decor", "ديكور, اثاث, ترتيب البيت, تصميم داخلي, مزهريه, مصباح, ثريا, لمبه, اناره, شمعه, شموع, decor, interior, interior design, furniture, vase, lamp, lighting, candle, candles, home decor, ikea, ايكيا", { living: 0.7, bedroom: 0.55, kitchen: 0.4, plant: 0.35 }],
     garden: ["حديقة", "Garden", "حديقه, حدائق, بستان, بالكون, بلكون, garden, backyard, patio, balcony, terrace", { flowers: 0.45, plant: 0.6, nature: 0.35 }],
     plant: ["نباتات", "Plants", "نبته, نباتات, زرع, سندانه, شتله, صبار, plant, plants, houseplant, succulent, greenery, زراعه, ازرع, تشجير, بذور, gardening, planting", { garden: 0.35 }],
@@ -3241,7 +3520,8 @@
     map: ["خرائط الدول", "Maps", "خريطه, خرائط, خارطه, خرايط, حدود, map, maps, country map, world map", { travel: 0.35 }]
   };
   var CITY = { fr: "paris", tr: "istanbul", ae: "dubai", iq: "iraq" };
-  for (const [id, ar, en, , , cc, kw] of world_data_default) if (id[0] === "f") CONCEPTS["c-" + cc] = [ar.replace("علم ", ""), en.replace("Flag of ", ""), [ar.replace("علم ", ""), en.replace("Flag of ", "").toLowerCase(), ...kw.split(" ").filter((x) => x.length > 2)].join(", "), CITY[cc] ? { [CITY[cc]]: 0.7 } : {}];
+  Object.assign(CONCEPTS, fields_default);
+  for (const [id, ar2, en, , , cc, kw] of world_data_default) if (id[0] === "f") CONCEPTS["c-" + cc] = [ar2.replace("علم ", ""), en.replace("Flag of ", ""), [ar2.replace("علم ", ""), en.replace("Flag of ", "").toLowerCase(), ...kw.split(" ").filter((x) => x.length > 2)].join(", "), CITY[cc] ? { [CITY[cc]]: 0.7 } : {}];
   var STOP = new Set("اريد اريده اريدها احب اشتري عندي الي اللي في من على عن الى مع و او هذا هذه هاي هذي صوره صور ستكر ستكرات ملصق ملصقات جديد جديده حلو حلوه حلم احلام احلامي حلمي هدف هدفي my the a an of in to for and or with i want dream new some picture pictures photo sticker stickers get have be own ال يا سوي اسوي افتح ازور اروح اتعلم تعلم learn go visit open buy".split(" "));
   var POPULAR = ["حفلة", "فستان", "سيارة", "مشروعي", "زواج", "شقة", "باريس", "مكياج", "تخرج", "طب", "هندسة", "علم العراق", "معالم", "جم", "ادخار", "صديقاتي"];
   var POPULAR_M = ["سيارة", "ماطور", "بدلة عريس", "سفر", "جم", "كرة قدم", "هندسة", "مشروعي", "بيت", "خريطة العراق", "تخرج", "ألعاب"];
@@ -3286,7 +3566,7 @@
     if (!m.has(k2)) m.set(k2, /* @__PURE__ */ new Set());
     m.get(k2).add(id);
   };
-  for (const [id, [ar, en, list]] of Object.entries(CONCEPTS)) for (const raw of [ar, en, ...list.split(",")]) {
+  for (const [id, [ar2, en, list]] of Object.entries(CONCEPTS)) for (const raw of [ar2, en, ...list.split(",")]) {
     const p2 = fold(raw);
     if (!p2) continue;
     add(p2.includes(" ") ? PHR : WORDS, p2, id);
@@ -3353,12 +3633,12 @@
     return o;
   };
   function makeIndex(list) {
-    const rows = list.map((a) => {
-      const T6 = /* @__PURE__ */ new Map(), tok = (s, v) => fold(s || "").split(" ").forEach((w2) => {
+    const rows2 = list.map((a) => {
+      const T9 = /* @__PURE__ */ new Map(), tok = (s, v) => fold(s || "").split(" ").forEach((w2) => {
         if (w2.length > 1) {
-          T6.set(w2, Math.max(T6.get(w2) || 0, v));
+          T9.set(w2, Math.max(T9.get(w2) || 0, v));
           const s2 = stem(w2);
-          T6.set(s2, Math.max(T6.get(s2) || 0, v * 0.96));
+          T9.set(s2, Math.max(T9.get(s2) || 0, v * 0.96));
         }
       });
       tok(a.kw, a.kwv || 0.72);
@@ -3379,17 +3659,17 @@
         }
         seen.forEach(([i, v]) => C2.set(i, Math.max(C2.get(i) || 0, v)));
       }
-      return { a, T: T6, C: C2 };
+      return { a, T: T9, C: C2 };
     });
-    const concepts = new Map(rows.map((r) => [r.a.id, r.C]));
+    const concepts = new Map(rows2.map((r) => [r.a.id, r.C]));
     return {
       concepts,
       /** @returns {{list, partial, units, suggest}} best first; only results close to the best one are kept */
       find(q, { keep: keep2 = () => true, floor = 0.5, boost = () => 0 } = {}) {
         const units = parse(q).filter((u) => u.how !== "stop");
-        if (!units.length) return { list: rows.filter((r) => keep2(r.a)).map((r) => r.a), partial: false, units };
+        if (!units.length) return { list: rows2.filter((r) => keep2(r.a)).map((r) => r.a), partial: false, units };
         const U2 = units.map((u) => ({ ...u, x: expand(u.c) })), sc = [];
-        for (const r of rows) {
+        for (const r of rows2) {
           if (!keep2(r.a)) continue;
           const s = U2.map((u) => {
             let v = 0;
@@ -3436,7 +3716,7 @@
 
   // src/library/brands.js
   var L3 = [["مرسيدس", "Mercedes-Benz", "مرسيدس مارسيدس mercedes benz amg g63 gle جي 63"], ["بي ام دبليو", "BMW", "بمدبليو bmw m4 m3"], ["بورش", "Porsche", "بورش بورشه porsche 911"], ["رنج روفر", "Range Rover", "رنج روفر range rover landrover"], ["تويوتا", "Toyota", "تويوتا toyota لاندكروزر لاند كروزر landcruiser cruiser برادو prado"], ["لكزس", "Lexus", "لكزس lexus lx600"], ["أودي", "Audi", "اودي audi rs6"], ["فورد موستنج", "Ford Mustang", "موستنج موستنك mustang فورد ford"], ["دودج", "Dodge", "دودج dodge challenger charger تشالنجر جالنجر"], ["كيا", "Kia", "كيا kia"], ["هيونداي", "Hyundai", "هيونداي hyundai"], ["نيسان", "Nissan", "نيسان nissan باترول patrol"], ["شوفرليت", "Chevrolet", "شوفرليت chevrolet تاهو tahoe"], ["تسلا", "Tesla", "تسلا tesla"], ["فيراري", "Ferrari", "فيراري ferrari"], ["لامبورغيني", "Lamborghini", "لامبورغيني lamborghini"], ["بنتلي", "Bentley", "بنتلي bentley"], ["رولز رويس", "Rolls-Royce", "رولز rolls royce"]];
-  var M2 = new Map(L3.flatMap(([ar, en, w2]) => w2.split(" ").filter((x) => x.length > 1).map((x) => [fold(x), { ar, en }])));
+  var M2 = new Map(L3.flatMap(([ar2, en, w2]) => w2.split(" ").filter((x) => x.length > 1).map((x) => [fold(x), { ar: ar2, en }])));
   var makerIn = (q) => {
     const f3 = fold(q);
     if (/(^| )بي ام/.test(f3)) return { ar: "بي ام دبليو", en: "BMW" };
@@ -3475,27 +3755,27 @@
   S9("eng-mech", "هندسة ميكانيك", "Mechanical engineering", "study", "mechanical engineering university", st2, () => [bk(gear(78, 82, 60, 12), TE), bk(O(78, 82, 27), CR), k(O(78, 82, 10), 2.4), k("M78 92v18M69 77l-15-9M87 77l15-9", 3), bk(gear(150, 146, 42, 9, 0.2), PE), bk(O(150, 146, 17), CR), f(O(150, 146, 5)), ro(-42, 60, 178, [bk("M18 170h74v14H18c-4 10-18 10-24 4l10-5v-12l-10-5c6-6 20-6 24 4zM92 166h12v22H92z", SK, 2.4)])], [204, 226]);
   S9("eng-elec", "هندسة كهرباء", "Electrical engineering", "study", "electrical engineering university", st2, () => [bk(L2(112, 6, 48, 112, 92, 112, 74, 200, 152, 84, 106, 84, 128, 6), BU), k("M0 150h34l8-10 8 20 8-20 6 10M136 150h20v-30h18M156 150v26h20M20 60h26v-22h16", 2.6), f(O(178, 120, 6), TE), k(O(178, 120, 6), 2.2), f(O(180, 176, 6), PE), k(O(180, 176, 6), 2.2), f(O(18, 60, 6), TE), k(O(18, 60, 6), 2.2), k("M150 30h14M157 23v14M176 44h12", 2.4)], [192, 206]);
   S9("eng-petrol", "هندسة نفط", "Petroleum engineering", "study", "petroleum engineering university", st2, () => [b(O(54, 50, 32), BU), bk(L2(92, 190, 116, 86, 124, 86, 150, 190), WO), k("M100 158h42M106 130h28M100 158l28-28M142 158l-34-28M96 186l44-28", 2), ro(-12, 120, 82, [bk(R(44, 72, 146, 15, 3), TE), bk("M42 60c-16 4-22 24-16 44l18-6V62z", "#4a4458"), bk(R(172, 66, 26, 34, 3), PE)]), f(O(120, 84, 8)), k("M34 126v64M24 190h22M28 176h12", 3), k("M186 88l-10 52", 4), bk(O(174, 152, 20), PE), f(O(174, 152, 6)), bk(R(154, 172, 46, 18), CR, 2.2), k("M2 190h206", 2.4), bk("M66 190c-10-14 0-22 6-32 6 10 16 18 6 32z", "#3a333c", 2)], [212, 198]);
-  S9("eng-arch", "هندسة معمارية", "Architecture", "study", "architecture engineering design university", st2, () => [bk(L2(14, 184, 14, 40, 158, 184), BU), k(L2(38, 160, 38, 98, 100, 160), 2.4), k(N2(9, (i) => `M14 ${168 - i * 14}h${i % 2 ? 7 : 11}`), 1.8), k("M132 24L92 150M132 24l44 122", 6), k("M132 24L92 150M132 24l44 122", 2).replace(K, "#f6ead9"), bk(O(132, 22, 10), TE), k("M132 12V2M110 96c14 8 32 8 48-2", 2.6), f(L2(92, 150, 86, 168, 97, 152)), k("M172 146l10 18", 3), k("M86 168C110 196 160 196 186 164", 1.8), k("M6 192h186", 2)], [196, 200]);
+  S9("eng-arch", "هندسة معمارية", "Architecture", "study", "architecture engineering design university", st2, () => [bk(L2(14, 184, 14, 40, 158, 184), BU), k(L2(38, 160, 38, 98, 100, 160), 2.4), k(N2(9, (i) => `M14 ${168 - i * 14}h${i % 2 ? 7 : 11}`), 1.8), k("M132 24L92 150M132 24l44 122", 6), k("M132 24L92 150M132 24l44 122", 2).replace(K2, "#f6ead9"), bk(O(132, 22, 10), TE), k("M132 12V2M110 96c14 8 32 8 48-2", 2.6), f(L2(92, 150, 86, 168, 97, 152)), k("M172 146l10 18", 3), k("M86 168C110 196 160 196 186 164", 1.8), k("M6 192h186", 2)], [196, 200]);
   S9("eng-comp", "هندسة حاسبات وبرمجة", "Computer engineering", "study", "programming engineering laptop university", st2, () => [bk(R(30, 24, 148, 100, 7), "#2f2b3a"), `<g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M66 54L48 72l18 18M142 54l18 18-18 18" stroke="${BU}"/><path d="M114 46L94 98" stroke="${RO}"/></g>`, `<path d="M42 36h.1M52 36h.1M62 36h.1" stroke="${TE}" stroke-width="6" stroke-linecap="round"/>`, bk("M12 128h184l-14 28H26z", CR), k("M34 136h140M31 144h146M84 156h40", 2), bk(R(150, 96, 46, 46, 5), SA, 2.4), bk(R(162, 108, 22, 22, 2), "#4a4458", 2), k("M158 96v-9M168 96v-9M178 96v-9M188 96v-9M158 142v9M168 142v9M178 142v9M188 142v9M196 106h9M196 119h9M196 132h9", 2.2)], [208, 164]);
   S9("eng-laser", "هندسة ليزر وبصريات", "Laser and optics engineering", "study", "laser engineering university", st2, () => [`<path d="M66 96H118" stroke="${TE}" stroke-width="7" stroke-linecap="round"/><path d="M66 96H118" stroke="#fff" stroke-width="2"/>`, ro(0, 0, 0, bk(R(4, 74, 62, 44, 6), "#4a4458")), f(O(20, 88, 4), TE), k("M34 84h22M34 92h22M20 118v18M50 118v18M10 136h52", 2.4), bk(L2(116, 136, 142, 62, 168, 136), SK), k(L2(116, 136, 142, 62, 168, 136) + "M126 118l24 0", 1.8), ...["#c4634a", "#e08a4a", "#eccb7d", "#9fae8f", "#5f93c4", "#8a6fb0"].map((c2, i) => `<path d="M152 ${88 + i * 5}L212 ${72 + i * 16}" stroke="${c2}" stroke-width="7"/>`), k("M150 84L214 66M160 116L214 160", 1.8), k("M106 150h72M142 136v14", 2.4), f(star(92, 60, 14, 3, 4), GO), k("M92 40v-10M74 60H64M80 46l-7-7", 2)], [218, 160]);
-  S9("eng-bio", "هندسة طب حياتي", "Biomedical engineering", "study", "biomedical engineering medicine university", st2, () => [bk("M66 190c-2-30-8-46-8-70 0-10 12-10 13 0l3 20V46c0-10 14-10 14 0v52-66c0-10 15-10 15 0v66-58c0-10 14-10 14 0v62-44c0-10 14-10 14 0v72c0 24-12 34-14 60z", SK), k("M74 82h14M89 72h14M103 76h14M117 88h14M58 128l13-4M70 172h50", 2), f(O(96, 136, 18), CR), k(O(96, 136, 18), 2.4), k("M80 136h8l4-10 7 20 5-12h9", 2.6).replace(K, WI), k("M150 40h22v26h18M150 90h34M150 130h20v24h20", 2.4), f(O(192, 66, 5), TE), f(O(188, 90, 5), PE), f(O(192, 154, 5), TE)], [200, 198]);
+  S9("eng-bio", "هندسة طب حياتي", "Biomedical engineering", "study", "biomedical engineering medicine university", st2, () => [bk("M66 190c-2-30-8-46-8-70 0-10 12-10 13 0l3 20V46c0-10 14-10 14 0v52-66c0-10 15-10 15 0v66-58c0-10 14-10 14 0v62-44c0-10 14-10 14 0v72c0 24-12 34-14 60z", SK), k("M74 82h14M89 72h14M103 76h14M117 88h14M58 128l13-4M70 172h50", 2), f(O(96, 136, 18), CR), k(O(96, 136, 18), 2.4), k("M80 136h8l4-10 7 20 5-12h9", 2.6).replace(K2, WI), k("M150 40h22v26h18M150 90h34M150 130h20v24h20", 2.4), f(O(192, 66, 5), TE), f(O(188, 90, 5), PE), f(O(192, 154, 5), TE)], [200, 198]);
   S9("eng-chem", "هندسة كيمياوية", "Chemical engineering", "study", "chemistry engineering university", st2, () => [bk("M68 20v52L26 160c-6 14 2 24 16 24h84c14 0 22-10 16-24L100 72V20z", "#fffaf0"), f("M50 116h68l22 46c5 12-2 20-14 20H42c-12 0-19-8-14-20z", SA), k("M68 20v52L26 160c-6 14 2 24 16 24h84c14 0 22-10 16-24L100 72V20M60 20h48M50 116c20-6 44 6 68 0", 2.6), f(O(66, 146, 7), "#fffaf0"), f(O(96, 160, 9), "#fffaf0"), f(O(100, 134, 5), "#fffaf0"), k(O(66, 146, 7) + O(96, 160, 9) + O(100, 134, 5), 1.8), k("M100 40h44c14 0 14 14 14 24v20", 5), bk("M146 92h26v78c0 18-26 18-26 0z", "#fffaf0", 2.4), f("M147 130h24v40c0 16-24 16-24 0z", TE), k("M146 92h26v78c0 18-26 18-26 0zM140 92h38", 2.4), k("M74 10c-4-4 2-8 0-10M88 10c-4-4 2-8 0-10", 2)], [186, 200]);
-  S9("eng-aero", "هندسة طيران وفضاء", "Aerospace engineering", "study", "aerospace space engineering university", st2, () => [b(O(100, 110, 76), PE), f(star(36, 60, 8, 2, 4), GO), f(star(166, 50, 11, 3, 4), GO), f(star(170, 150, 7, 2, 4), GO), dots(12, 30, 40, 140, 130, 1.8).replaceAll(K, "#f6ead9"), ro(28, 100, 100, [bk("M100 14c24 24 30 60 24 104H76C70 74 76 38 100 14z", CR), bk("M76 96c-18 8-22 28-20 46l22-16zM124 96c18 8 22 28 20 46l-22-16z", TE), bk(O(100, 72, 13), SK), k("M82 42c12 5 24 5 36 0", 2.4), bk(R(84, 118, 32, 10, 2), "#4a4458", 2.2), f("M86 130c-4 24 8 30 14 50 6-20 18-26 14-50z", GO), f("M92 130c-2 14 4 18 8 30 4-12 10-16 8-30z", TE)])], [200, 204]);
+  S9("eng-aero", "هندسة طيران وفضاء", "Aerospace engineering", "study", "aerospace space engineering university", st2, () => [b(O(100, 110, 76), PE), f(star(36, 60, 8, 2, 4), GO), f(star(166, 50, 11, 3, 4), GO), f(star(170, 150, 7, 2, 4), GO), dots(12, 30, 40, 140, 130, 1.8).replaceAll(K2, "#f6ead9"), ro(28, 100, 100, [bk("M100 14c24 24 30 60 24 104H76C70 74 76 38 100 14z", CR), bk("M76 96c-18 8-22 28-20 46l22-16zM124 96c18 8 22 28 20 46l-22-16z", TE), bk(O(100, 72, 13), SK), k("M82 42c12 5 24 5 36 0", 2.4), bk(R(84, 118, 32, 10, 2), "#4a4458", 2.2), f("M86 130c-4 24 8 30 14 50 6-20 18-26 14-50z", GO), f("M92 130c-2 14 4 18 8 30 4-12 10-16 8-30z", TE)])], [200, 204]);
   S9("eng-comm", "هندسة اتصالات", "Communications engineering", "study", "communications engineering university", st2, () => [bk("M34 30C10 80 40 150 108 156z", CR), k("M34 30l74 126M40 60c16 40 36 62 62 80", 2), k("M70 94l44-34", 4), f(O(118, 56, 8), TE), k(O(118, 56, 8), 2.2), bk(L2(62, 196, 74, 134, 92, 146, 104, 196), WO), k("M50 196h68", 3), k("M134 44c6 8 6 18 0 26M146 34c12 14 12 32 0 46M158 24c18 20 18 44 0 66", 3.4)], [186, 202]);
-  S9("eng-robot", "ميكاترونكس وروبوتات", "Mechatronics", "study", "robotics mechanical engineering university", st2, () => [bk(R(30, 172, 84, 20, 4), "#4a4458"), bk("M54 172c0-26 36-26 36 0z", PE), k("M72 150L50 84", 20), k("M72 150L50 84", 14).replace(K, BU), k("M50 84l74-40", 17), k("M50 84l74-40", 11).replace(K, BU), bk(O(72, 150, 13), TE), bk(O(50, 84, 14), TE), bk(O(126, 44, 11), TE), k("M126 44l10 32", 8), k("M124 82h28M126 82l-4 22 8 6M150 82l4 22-8 6", 4), bk(gear(140, 132, 18, 8), SA, 2.2), f(O(140, 132, 5)), k("M4 192h176", 2.4)], [184, 200]);
-  S9("eng-survey", "مساحة وطرق", "Surveying and roads", "study", "civil engineering university", st2, () => [k("M92 96L52 200M92 96l42 104M92 96v96", 5), k("M92 96L52 200M92 96l42 104M92 96v96", 2).replaceAll(K, BU), bk(R(68, 38, 50, 42, 6), BU), bk(R(118, 48, 20, 20, 3), "#4a4458"), f(O(132, 58, 5), SK), k("M76 80v12h34V80M78 38V28h28v10", 2.6), k(R(76, 48, 22, 14, 2), 2), k("M142 58h50", 2).replace("stroke-width", 'stroke-dasharray="6 6" stroke-width'), bk(R(188, 30, 10, 168), CR, 2.2), f(R(188, 30, 10, 24), TE), f(R(188, 78, 10, 24), TE), f(R(188, 126, 10, 24), TE), k(R(188, 30, 10, 168), 2.2), k("M20 200h184", 2.4)], [206, 206]);
+  S9("eng-robot", "ميكاترونكس وروبوتات", "Mechatronics", "study", "robotics mechanical engineering university", st2, () => [bk(R(30, 172, 84, 20, 4), "#4a4458"), bk("M54 172c0-26 36-26 36 0z", PE), k("M72 150L50 84", 20), k("M72 150L50 84", 14).replace(K2, BU), k("M50 84l74-40", 17), k("M50 84l74-40", 11).replace(K2, BU), bk(O(72, 150, 13), TE), bk(O(50, 84, 14), TE), bk(O(126, 44, 11), TE), k("M126 44l10 32", 8), k("M124 82h28M126 82l-4 22 8 6M150 82l4 22-8 6", 4), bk(gear(140, 132, 18, 8), SA, 2.2), f(O(140, 132, 5)), k("M4 192h176", 2.4)], [184, 200]);
+  S9("eng-survey", "مساحة وطرق", "Surveying and roads", "study", "civil engineering university", st2, () => [k("M92 96L52 200M92 96l42 104M92 96v96", 5), k("M92 96L52 200M92 96l42 104M92 96v96", 2).replaceAll(K2, BU), bk(R(68, 38, 50, 42, 6), BU), bk(R(118, 48, 20, 20, 3), "#4a4458"), f(O(132, 58, 5), SK), k("M76 80v12h34V80M78 38V28h28v10", 2.6), k(R(76, 48, 22, 14, 2), 2), k("M142 58h50", 2).replace("stroke-width", 'stroke-dasharray="6 6" stroke-width'), bk(R(188, 30, 10, 168), CR, 2.2), f(R(188, 30, 10, 24), TE), f(R(188, 78, 10, 24), TE), f(R(188, 126, 10, 24), TE), k(R(188, 30, 10, 168), 2.2), k("M20 200h184", 2.4)], [206, 206]);
   S9("med-heart", "قلب تشريحي", "Anatomical heart", "study", "anatomy medicine university", st2, () => [bk("M58 74C30 92 22 128 40 158c16 26 44 40 66 38 28-6 52-44 50-82-2-28-20-46-46-46-18 0-34-6-52 6z", TE), bk("M84 72C76 40 82 22 104 20c26-2 30 18 28 46l-14 2c0-18 0-30-12-30-10 0-8 16-4 32z", RO), bk("M58 78C50 52 48 34 52 14h16c-2 20 2 38 12 58z", "#5f93c4"), bk("M128 64c10-8 22-8 32-14l6 12c-10 8-18 10-26 16z", RO, 2.4), k("M104 20l2-14h12l-2 14M120 26l10-12 8 8-10 12", 2.4), k("M92 88c-8 26 0 46 20 62M100 116c14 0 26 6 32 16M96 104c-14 8-22 20-24 36M112 150c-2 12-8 22-16 30", 2.4), k("M52 104c-6 14-6 28 0 42", 2)], [182, 204]);
-  S9("med-tooth", "طب أسنان", "Dentistry", "study", "dentistry medicine university", st2, () => [b(O(92, 98, 70), SK), bk("M48 40c16-14 30-2 44-2s28-12 44 2c18 16 14 46 4 66-8 18-8 76-24 80-14 2-10-54-24-54s-10 56-24 54c-16-4-16-62-24-80-10-20-14-50 4-66z", "#fffaf0"), k("M60 54c-6 10-6 20-2 30M78 52c8 5 20 5 28 0", 2.4), f(star(150, 34, 14, 3.5, 4), GO), f(star(28, 134, 9, 2.5, 4), GO), ro(24, 160, 130, [k("M160 92v82", 5), k("M160 92v82", 1.6).replace(K, SK), bk(O(160, 82, 12), SK, 2.4)])], [190, 196]);
+  S9("med-tooth", "طب أسنان", "Dentistry", "study", "dentistry medicine university", st2, () => [b(O(92, 98, 70), SK), bk("M48 40c16-14 30-2 44-2s28-12 44 2c18 16 14 46 4 66-8 18-8 76-24 80-14 2-10-54-24-54s-10 56-24 54c-16-4-16-62-24-80-10-20-14-50 4-66z", "#fffaf0"), k("M60 54c-6 10-6 20-2 30M78 52c8 5 20 5 28 0", 2.4), f(star(150, 34, 14, 3.5, 4), GO), f(star(28, 134, 9, 2.5, 4), GO), ro(24, 160, 130, [k("M160 92v82", 5), k("M160 92v82", 1.6).replace(K2, SK), bk(O(160, 82, 12), SK, 2.4)])], [190, 196]);
   S9("med-pharma", "صيدلة", "Pharmacy", "study", "pharmacy medicine university", st2, () => [ro(32, 110, 60, [bk(R(102, 2, 17, 88, 8), WO)]), bk("M28 82h136c0 44-20 74-46 78v14h24v12H50v-12h24v-14c-26-4-46-34-46-78z", CR), k("M22 82h148", 5), lfs(74, 132), ro(-28, 172, 60, [bk(R(150, 48, 50, 22, 11), "#fffaf0", 2.4), f("M175 48h14a11 11 0 0 1 0 22h-14z", TE), k(R(150, 48, 50, 22, 11) + "M175 48v22", 2.4)]), bk(O(30, 48, 13), SK, 2.4), k("M22 54l16-12", 2.2)], [206, 192]);
   S9("med-lab", "تحليلات مرضية", "Medical laboratory", "study", "laboratory medicine university", st2, () => [bk(R(14, 92, 172, 16, 3), WO), bk(R(14, 158, 172, 14, 3), WO), k("M22 108v50M178 108v50", 4), ...[34, 70, 106, 142].map((x, i) => [bk(`M${x} 34h24v104c0 16-24 16-24 0z`, "#fffaf0", 2.4), f(`M${x + 1} ${[78, 60, 92, 70][i]}h22v${[60, 78, 46, 68][i]}c0 15-22 15-22 0z`, [WI, BU, SK, SA][i]), k(`M${x} 34h24v104c0 16-24 16-24 0zM${x - 4} 34h32M${x + 5} 48v36`, 2.4)]), bk(R(14, 92, 172, 16, 3), WO), k("M46 24c-4-4 2-8 0-14M118 24c-4-4 2-8 0-14", 2)], [200, 180]);
-  S9("med-micro", "مجهر المختبر", "Microscope", "study", "laboratory medicine study university", st2, () => [bk("M42 178h112v14H42z", "#4a4458"), k("M120 178c34-22 38-80 0-104", 12), k("M120 178c34-22 38-80 0-104", 6.5).replace(K, PE), ro(-28, 92, 70, [bk(R(78, 24, 28, 74, 4), PE), bk(R(82, 8, 20, 16, 2), "#4a4458", 2.2), bk(R(84, 98, 16, 20, 2), GO, 2.2), k("M78 44h28M78 80h28", 2.2)]), bk(R(58, 136, 68, 9, 2), WO, 2.2), f(R(84, 130, 26, 5), SK), k(R(84, 130, 26, 5), 1.8), bk(O(146, 118, 10), GO, 2.2), k("M76 145v14h30v-14", 2.4), k("M20 192h152", 2.4)], [176, 200]);
+  S9("med-micro", "مجهر المختبر", "Microscope", "study", "laboratory medicine study university", st2, () => [bk("M42 178h112v14H42z", "#4a4458"), k("M120 178c34-22 38-80 0-104", 12), k("M120 178c34-22 38-80 0-104", 6.5).replace(K2, PE), ro(-28, 92, 70, [bk(R(78, 24, 28, 74, 4), PE), bk(R(82, 8, 20, 16, 2), "#4a4458", 2.2), bk(R(84, 98, 16, 20, 2), GO, 2.2), k("M78 44h28M78 80h28", 2.2)]), bk(R(58, 136, 68, 9, 2), WO, 2.2), f(R(84, 130, 26, 5), SK), k(R(84, 130, 26, 5), 1.8), bk(O(146, 118, 10), GO, 2.2), k("M76 145v14h30v-14", 2.4), k("M20 192h152", 2.4)], [176, 200]);
   S9("med-scrubs", "ملابس الطبيب والسماعة", "Scrubs and stethoscope", "study", "nursing medicine university", st2, () => [bk("M74 24L30 46 10 104l28 12 10-24-4 104h112l-4-104 10 24 28-12-20-58-44-22-26 34z", PE), k("M74 24l26 34 26-34M48 92l4-22M152 92l-4-22M44 184h112", 2.4), bk(R(116, 114, 30, 32, 2), "#4d8590", 2.2), k("M122 106v24M130 104v26", 3), k("M66 30C56 70 74 92 74 112M134 30c8 34-2 52-10 62", 4.6), bk(O(74, 122, 11), CR), f(O(74, 122, 4)), bk(O(124, 96, 5), GO, 2), f(heart(62, 158, 11), TE)], [200, 204]);
   S9("med-dna", "وراثة وDNA", "Genetics", "study", "biology laboratory medicine university", st2, () => {
-    const X = (y, s) => 90 + s * 40 * Math.cos(y / 196 * Math.PI * 2.6), row = Array.from({ length: 15 }, (_, i) => 12 + i * 13), path = (s) => "M" + Array.from({ length: 50 }, (_, i) => {
+    const X = (y, s) => 90 + s * 40 * Math.cos(y / 196 * Math.PI * 2.6), row2 = Array.from({ length: 15 }, (_, i) => 12 + i * 13), path = (s) => "M" + Array.from({ length: 50 }, (_, i) => {
       const y = 4 + i * 4;
       return `${f13(X(y, s))} ${y}`;
     }).join("L");
-    return [b(O(90, 100, 66), BL), ...row.map((y, i) => `<path d="M${f13(X(y, 1))} ${y}L${f13(X(y, -1))} ${y}" stroke="${[TE, GO, PE, SA][i % 4]}" stroke-width="6" stroke-linecap="round"/>`), k(path(1), 9), k(path(1), 4.5).replace(K, WI), k(path(-1), 9), k(path(-1), 4.5).replace(K, SK)];
+    return [b(O(90, 100, 66), BL), ...row2.map((y, i) => `<path d="M${f13(X(y, 1))} ${y}L${f13(X(y, -1))} ${y}" stroke="${[TE, GO, PE, SA][i % 4]}" stroke-width="6" stroke-linecap="round"/>`), k(path(1), 9), k(path(1), 4.5).replace(K2, WI), k(path(-1), 9), k(path(-1), 4.5).replace(K2, SK)];
   }, [180, 206]);
   S9("med-brain", "علم النفس والأعصاب", "Psychology and neuroscience", "study", "psychology medicine university", st2, () => [bk("M98 38C82 18 54 26 50 46 28 46 16 68 28 86 12 98 18 126 40 130c2 22 34 32 50 16 4 6 8 8 12 8V44z", RO), bk("M102 38c16-20 44-12 48 8 22 0 34 22 22 40 16 12 10 40-12 44-2 22-34 32-50 16-2 4-4 8-8 8z", "#e7b3a9"), k("M100 40v114M50 46c4 12 16 14 26 8M28 86c14 0 22 8 22 20M40 130c10-2 18-8 18-18M72 66c12 0 14 14 6 22M66 124c10-10 24-4 24 6M150 46c-4 12-16 14-26 8M172 86c-14 0-22 8-22 20M160 130c-10-2-18-8-18-18M128 66c-12 0-14 14-6 22M134 124c-10-10-24-4-24 6", 2.4), k("M96 154c0 14 4 20 12 28", 4)], [202, 188]);
   S9("med-syringe", "تمريض", "Nursing", "study", "nursing medicine university", st2, () => [b(O(100, 100, 66), BL), ro(45, 100, 100, [bk(R(84, 48, 32, 86, 4), "#fffaf0"), f(R(85, 82, 30, 51, 3), SK), k(R(84, 48, 32, 86, 4) + "M84 82h32M84 66h10M84 96h10M84 110h10M84 124h10"), k("M78 48h44M100 48V22M86 22h28M100 134v12", 4), bk(R(94, 144, 12, 10, 1), GO, 2), k("M100 154v36", 2)]), f(heart(48, 58, 15), TE), k(heart(48, 58, 15), 2.4), ro(-24, 150, 150, [bk(R(118, 140, 64, 22, 11), "#e3b48f", 2.2), f(R(140, 140, 20, 22), CR), f(O(146, 147, 1.5) + O(154, 147, 1.5) + O(146, 155, 1.5) + O(154, 155, 1.5))])], [204, 200]);
@@ -3564,6 +3844,595 @@
   S10("chichen", "هرم تشيتشن إيتزا", "Chichén Itzá", "landmark", "landmark c-mx travel", st3, () => [b(O(48, 44, 26), TE), ...[0, 1, 2, 3, 4, 5].map((i) => bk(R(10 + i * 14, 152 - i * 18, 190 - i * 28, 18), i % 2 ? CR : GO, 2.2)), bk(R(82, 38, 46, 24), CR), k("M78 38h54", 3.4), k(R(98, 44, 14, 18), 2.2), bk(L2(84, 170, 94, 62, 116, 62, 126, 170), CR), k(N3(13, (i) => `M${86 + i * 0.6} ${164 - i * 8}h${38 - i * 1.2}`), 1.4), k("M0 170h210", 2.4), lf(14, 170, -10, 0.6), lf(196, 170, 12, 0.6)], [212, 178]);
   var places_default = A10;
 
+  // src/library/tools.js
+  var A11 = [];
+  var N4 = (n, q) => Array.from({ length: n }, (_, i) => q(i)).join("");
+  var DK = "#4a4458";
+  var WH = "#fffaf0";
+  var f14 = (v) => Math.round(v * 10) / 10;
+  var wl = (d, c2 = WH, w2 = 2.4) => `<path d="${d}" fill="none" stroke="${c2}" stroke-width="${w2}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  var cog = (cx, cy, r, n = 10) => {
+    let d = "";
+    for (let i = 0; i < n; i++) for (const [t3, q] of [[-0.3, 0.78], [-0.2, 1], [0.2, 1], [0.3, 0.78]]) {
+      const a = (i + t3) * 2 * Math.PI / n;
+      d += `${d ? "L" : "M"}${f14(cx + Math.cos(a) * r * q)} ${f14(cy + Math.sin(a) * r * q)}`;
+    }
+    return d + "z";
+  };
+  var S11 = (id, ar2, en, c2, art, size = [200, 200], st4 = "academia,clean,editorial") => A11.push({ id: "t-" + id, ar: ar2, en, cat: "study", c: c2, kw: "", st: st4, art, w: size[0], h: size[1], look: "ink" });
+  var screen = (inner, col = DK) => [bk(R(18, 34, 164, 108, 8), col), f(R(28, 44, 144, 84, 3), "#2b3b4a"), ...inner, bk(L2(84, 142, 116, 142, 124, 168, 76, 168), SK, 2.2), k("M58 170h84", 4)];
+  var flask = (x, y, s, c2) => g(`translate(${x} ${y}) scale(${s})`, b("M-10-30v26L-34 40c-4 10 2 16 12 16h44c10 0 16-6 12-16L10-4v-26z", "#e9f1f2"), f("M-22 20h44l12 22c3 8-2 12-10 12h-48c-8 0-13-4-10-12z", c2), k("M-10-30v26L-34 40c-4 10 2 16 12 16h44c10 0 16-6 12-16L10-4v-26zM-15-30h30M-22 20h44"), f(O(-6, 34, 4), WH), f(O(10, 42, 3), WH));
+  S11("crane", "رافعة برجية", "Tower crane", "civil engineering", () => [bk(R(62, 46, 14, 146), BU, 2.2), k(N4(9, (i) => `M62 ${60 + i * 15}l14-14M62 ${46 + i * 15}l14 14`), 1.5), bk(L2(20, 36, 190, 36, 190, 46, 20, 46), BU, 2.2), k(N4(11, (i) => `M${24 + i * 15} 46l7-10 8 10`), 1.4), k("M69 36V10L26 36M69 10l110 26", 2), bk(R(18, 46, 26, 20), DK, 2.2), bk(R(76, 50, 24, 20, 3), SK, 2.2), k("M160 46v70", 2), bk(R(138, 116, 44, 12), TE, 2.2), k("M160 104l-18 12M160 104l18 12", 1.8), k("M44 192h50", 5)]);
+  S11("level", "جهاز تسوية المساحة", "Survey level", "civil engineering survey", () => [k("M100 96L48 192M100 96l52 96M100 96v96", 5), bk(R(76, 82, 48, 16, 4), DK), bk(R(44, 36, 112, 46, 10), BU), bk(O(44, 59, 9, 19), SK), bk(R(156, 48, 18, 22, 3), DK), f(R(66, 48, 34, 14, 3), WH), k(R(66, 48, 34, 14, 3), 1.8), f(O(83, 55, 4), SA), k("M88 36v-10h24v10", 2.4)]);
+  S11("trowel", "مسطرين وطابوق", "Trowel and bricks", "civil engineering", () => [...[0, 1, 2].map((r) => [0, 1, 2].map((c2) => bk(R(22 + c2 * 52 + r % 2 * 14, 112 + r * 27, 48, 23, 2), [TE, RO, WO][(r + c2) % 3], 2.2))), ro(-18, 100, 70, [bk("M20 74l70-36c12 12 12 58 0 72z", SK), k("M90 74h22", 5), bk(R(112, 64, 62, 20, 10), WO)])]);
+  S11("roadroll", "حادلة وطريق", "Road roller", "roads civil engineering", () => [f("M0 168h200v22H0z", DK), wl("M10 179h30M62 179h30M114 179h30M166 179h26", BU, 4), bk(R(58, 82, 96, 48, 6), BU), bk(L2(86, 34, 142, 34, 150, 82, 80, 82), SK), k("M78 34h72", 6), bk(O(46, 138, 32), DK), f(O(46, 138, 14), CR), k(O(46, 138, 14), 2), bk(O(146, 142, 28), DK), f(O(146, 142, 11), CR), k("M46 106v32M30 98h30", 4)]);
+  S11("bridge", "جسر معلّق", "Suspension bridge", "roads civil engineering", () => [f("M0 160c30-12 50 10 80 0s50 10 80 0 30-6 40 0v30H0z", SK), bk(R(48, 24, 13, 146), TE), bk(R(139, 24, 13, 146), TE), k("M0 90Q30 84 54 28Q100 130 146 28Q170 84 200 90", 3), k(N4(13, (i) => {
+    const x = 66 + i * 6, t3 = (x - 54) / 92, y = 28 * (1 - t3) ** 2 + 260 * t3 * (1 - t3) + 28 * t3 * t3;
+    return `M${x} ${f14(y)}V122`;
+  }) + "M20 86v36M34 70v52M166 70v52M180 86v36", 1.5), bk(R(0, 122, 200, 11), CR, 2.4), wl("M10 172c12-5 20 5 32 0M90 178c12-5 20 5 32 0M150 170c12-5 20 5 32 0", WH, 2.4)]);
+  S11("signs", "علامات طريق", "Road signs", "roads travel", () => [k("M66 90v102M140 74v118", 5), bk(L2(66, 14, 112, 92, 20, 92), BU), k("M66 40v28", 6), f(O(66, 80, 4)), bk(O(140, 46, 32), WI), wl("M122 46h36", WH, 8), bk(R(108, 104, 66, 28, 3), PE), wl("M118 118h40l-8-7M158 118l-8 7", WH, 3)]);
+  S11("dam", "سد وماي", "Dam", "water civil engineering", () => [b("M0 44h200v30H0z", SK), bk("M14 40h172l-16 130H34z", CR), ...[0, 1, 2].map((i) => [f(R(52 + i * 38, 62, 20, 30, 3), DK), f(`M${54 + i * 38} 92h16l6 78H${48 + i * 38}z`, SK), wl(`M${58 + i * 38} 100l-2 60M${66 + i * 38} 100l3 60`, WH, 2)]), k("M14 40h172M14 50h170", 3), f("M0 170c20-10 34 8 54 0s34 8 54 0 34 8 54 0 28 4 38 0v22H0z", PE), wl("M20 182c10-4 16 4 26 0M100 184c10-4 16 4 26 0", WH, 2.4)]);
+  S11("valve", "أنبوب وصمام", "Pipe and valve", "water petroleum engineering", () => [bk(R(0, 96, 200, 40), SK), bk(R(24, 86, 16, 60, 3), DK), bk(R(160, 86, 16, 60, 3), DK), bk(L2(74, 96, 126, 96, 118, 66, 82, 66), SK), k("M100 66V44", 7), bk(O(100, 36, 42, 12), WI), k("M58 36h84M100 24v24", 3), k("M66 136c0 14 0 16-6 26M100 136v22", 2), f("M60 164c-8 10-8 18 0 18s8-8 0-18zM100 160c-8 10-8 18 0 18s8-8 0-18z", SK), k("M60 164c-8 10-8 18 0 18s8-8 0-18zM100 160c-8 10-8 18 0 18s8-8 0-18z", 2)]);
+  S11("gnss", "خريطة ونقاط GPS", "Map with GPS points", "survey geography", () => [bk(L2(14, 54, 70, 36, 130, 56, 186, 36, 186, 160, 130, 180, 70, 160, 14, 178), SA), k("M70 36v124M130 56v124", 2), wl("M24 120c30-30 50 20 80-10s40-10 72-30", WH, 5), ...[[60, 76, WI], [142, 98, PE]].map(([x, y, c2]) => [bk(`M${x} ${y + 30}c-18-22-20-30-20-38a20 20 0 0 1 40 0c0 8-2 16-20 38z`, c2), f(O(x, y - 8, 7), WH)])]);
+  S11("housemodel", "ماكيت بيت", "Architectural model", "architecture design", () => [bk(L2(100, 150, 190, 116, 190, 130, 100, 168, 10, 130, 10, 116), WO), bk(L2(40, 84, 100, 110, 100, 152, 40, 126), CR), bk(L2(100, 110, 164, 82, 164, 124, 100, 152), BL), bk(L2(70, 40, 134, 22, 172, 78, 100, 110), TE), bk(L2(70, 40, 32, 82, 100, 110), RO), f(L2(54, 100, 72, 108, 72, 128, 54, 120), DK), f(L2(118, 114, 144, 103, 144, 118, 118, 130), DK), bk(O(176, 98, 12), SA, 2), k("M176 110v12", 2.4)]);
+  S11("blueprint", "مخطط أزرق", "Blueprint", "architecture civil engineering", () => [ro(-5, 100, 100, [bk(R(18, 36, 156, 120, 2), PE), wl("M34 52h78v52H34zM112 78h44v62H70v-36M34 78h34M92 52v30M130 104h26", WH, 2.6), wl("M92 104a22 22 0 0 0 22-22", WH, 1.8), wl("M34 44h78M34 41v6M112 41v6", WH, 1.4), bk("M174 36c12 0 14 8 14 14v98c0 8-6 10-14 8z", SK, 2.2)])]);
+  S11("sofaplan", "لوحة تصميم داخلي", "Interior mood board", "interior design home decor", () => [bk(R(16, 18, 168, 164, 4), WH), bk("M36 90c0-12 16-12 16 0v8h52v-8c0-12 16-12 16 0v30H36z", SA), k("M44 120v8M112 120v8", 4), ...[[TE, 0], [BU, 1], [PE, 2], [BL, 3]].map(([c2, i]) => bk(R(32 + i * 26, 142, 20, 24), c2, 2)), bk("M146 34h22l8 22h-38z", GO, 2.2), k("M157 56v52M146 108h22", 3), k("M150 142h24M150 152h24M150 162h16", 2.4), k("M40 34h60M40 44h40", 3)]);
+  S11("engine", "محرك سيارة", "Car engine", "mechanical car engineering", () => [bk(R(48, 70, 104, 84, 6), SK), bk(R(56, 42, 88, 28, 5), WI), k("M70 42v28M90 42v28M110 42v28M130 42v28", 2.2), bk(O(56, 132, 28), DK), f(O(56, 132, 11), CR), k(O(56, 132, 11), 2), bk(R(152, 92, 26, 36, 4), BU), k("M76 86h60M76 98h60M76 110h40", 2.4), bk(cog(132, 146, 22, 9), GO, 2.2), f(O(132, 146, 6)), bk(R(92, 24, 22, 18, 3), DK, 2.2)]);
+  S11("wrench", "مفاتيح وصامولات", "Spanners and nuts", "mechanical car engineering", () => [ro(40, 100, 100, [bk("M84 60h26v84H84zM76 24l12 6v20h18V30l12-6c14 12 12 34-8 42H84c-20-8-22-30-8-42z", SK), bk(O(97, 160, 25), SK), f(L2(97, 146, 109, 153, 109, 167, 97, 174, 85, 167, 85, 153), CR), k(L2(97, 146, 109, 153, 109, 167, 97, 174, 85, 167, 85, 153), 2.2)]), ...[[38, 48, 20], [164, 150, 16]].map(([x, y, r]) => {
+    const h2 = (q) => L2(...Array.from({ length: 6 }, (_, i) => [f14(x + q * Math.cos(i * Math.PI / 3)), f14(y + q * Math.sin(i * Math.PI / 3))]).flat());
+    return [bk(h2(r), GO), f(O(x, y, r * 0.45), CR), k(O(x, y, r * 0.45), 2)];
+  })]);
+  S11("turbine", "توربين وريش", "Turbine", "mechanical aerospace renewable", () => [bk(O(100, 100, 82), SK), k(O(100, 100, 70), 2), ...Array.from({ length: 12 }, (_, i) => ro(i * 30, 100, 100, bk("M96 78c-8-18-6-34 6-46 8 12 10 30 2 46z", i % 2 ? CR : BL, 2))), bk(O(100, 100, 20), DK), wl("M100 92a8 8 0 1 1-8 8", WH, 3)]);
+  S11("robotarm", "ذراع روبوت", "Robot arm", "robotics mechatronics engineering", () => [bk(R(28, 166, 74, 18, 4), DK), bk("M46 166c0-22 38-22 38 0z", BU), ro(-28, 64, 150, bk(R(54, 66, 22, 88, 11), BU)), bk(O(30, 78, 14), DK), bk(L2(28, 64, 124, 34, 130, 52, 36, 90), BU), bk(O(126, 44, 13), DK), bk(R(118, 54, 18, 42, 5), SK), k("M118 96l-12 18 6 12M136 96l12 18-6 12", 5), bk(R(112, 128, 30, 26, 2), TE), f(O(65, 152, 6)), k("M150 24l8-8M160 36h12M146 14v-8", 2.2)]);
+  S11("weld", "قناع لحيم وشرارة", "Welding mask", "metal mechanical engineering", () => [bk("M40 40c10-26 90-26 100 0l6 60c0 34-24 60-56 60s-56-26-56-60z", DK), bk(R(56, 58, 68, 30, 4), SA), wl("M66 78l16-14M78 82l20-18", WH, 2.4), k("M36 66c-8 0-12 14-4 22M144 66c8 0 12 14 4 22", 4), ro(30, 150, 150, bk(R(142, 118, 12, 60, 4), WO, 2.2)), f(star(128, 176, 22, 7, 8), GO), k(star(128, 176, 22, 7, 8), 2), k("M100 186l-10 4M108 160l-8-8M156 190l8 6", 2.4)]);
+  S11("micros", "بلورات تحت المجهر", "Crystals and samples", "materials chemistry geology", () => [bk(L2(66, 20, 98, 46, 90, 130, 46, 130, 36, 50), LI), k("M66 20l-4 40 28 70M36 50l26 10 36-14", 2), bk(L2(128, 60, 158, 80, 154, 142, 116, 142, 104, 84), SK), k("M128 60l-2 30-10 52M104 84l22 6 32-10", 2), bk(L2(92, 112, 118, 124, 112, 166, 78, 166, 72, 124), BL), k("M20 172h160", 4), f(star(164, 38, 13, 3, 4), GO), f(star(24, 96, 8, 2, 4), GO)]);
+  S11("cnc", "ماكينة إنتاج", "Production machine", "metal production mechanical", () => [bk(R(20, 30, 160, 140, 6), SK), f(R(34, 46, 92, 84, 3), "#2b3b4a"), bk(R(70, 46, 20, 34), BU, 2.2), bk(L2(74, 80, 86, 80, 80, 98), DK, 2), bk(R(46, 104, 68, 14), WO, 2.2), k("M50 124h60", 3), f(star(82, 100, 9, 3, 6), GO), bk(R(138, 48, 30, 26, 2), SA, 2.2), f(O(144, 90, 5), WI), f(O(160, 90, 5), PE), k("M140 108h26M140 118h26M140 128h16", 2.4), k("M34 146h92M34 156h92", 2.2), k("M40 170v14M160 170v14", 6)]);
+  S11("dash", "عداد وسكان", "Dashboard", "car automotive engineering", () => [bk("M10 120c0-60 40-96 90-96s90 36 90 96v24H10z", DK), ...[[58, 88], [142, 88]].map(([x, y]) => [f(O(x, y, 27), CR), k(O(x, y, 27), 2.4), k(`M${x - 18} ${y + 8}a20 20 0 0 1 36 0`, 2), k(`M${x} ${y}l10-13`, 3), f(O(x, y, 4))]), bk(O(100, 146, 44, 40), "#6b5a4a"), f(O(100, 146, 32, 28), CR), k(O(100, 146, 32, 28), 2.2), bk("M70 140h60v14c-18 0-22 10-24 20H94c-2-10-6-20-24-20z", "#6b5a4a", 2.2)]);
+  S11("ac", "وحدة تبريد", "Cooling unit", "cooling mechanical engineering", () => [bk(R(20, 40, 160, 108, 8), WH), bk(O(74, 94, 40), SK), ...[0, 1, 2, 3].map((i) => ro(i * 90, 74, 94, bk("M70 88c-10-10-8-24 6-28 8 8 8 20 0 30z", CR, 2))), f(O(74, 94, 7)), k("M130 62h36M130 74h36M130 86h36M130 98h36", 2.6), k("M36 148v14M164 148v14", 6), wl("M144 130m-9 0h18M144 121v18M138 124l12 12M150 124l-12 12", PE, 2.4), k("M180 120h12v50", 4)]);
+  S11("gauge", "مانومتر ضغط", "Pressure gauge", "cooling petroleum mechanical", () => [bk(R(88, 150, 24, 36, 3), GO), bk(L2(76, 172, 124, 172, 118, 190, 82, 190), GO, 2.2), bk(O(100, 88, 68), SK), f(O(100, 88, 54), WH), k(O(100, 88, 54), 2.2), k(N4(9, (i) => {
+    const a = Math.PI * (0.8 + i * 1.4 / 8), c2 = Math.cos(a), s = Math.sin(a);
+    return `M${f14(100 + c2 * 46)} ${f14(88 + s * 46)}L${f14(100 + c2 * 38)} ${f14(88 + s * 38)}`;
+  }), 2.4), wl("M138 62a46 46 0 0 1 6 40", WI, 6), k("M100 88l26-26", 4), f(O(100, 88, 7))]);
+  S11("multimeter", "أفوميتر", "Multimeter", "electrical electronics engineering", () => [bk(R(54, 14, 92, 156, 12), BU), bk(R(66, 28, 68, 38, 4), SA), k("M76 56V38h10v18zM94 38h10v9h-10v9h10M112 38h10v18h-10M114 47h8", 2.4), bk(O(100, 102, 25), DK), wl("M100 102l12-14", WH, 4), k(N4(8, (i) => {
+    const a = i * Math.PI / 4;
+    return `M${f14(100 + Math.cos(a) * 30)} ${f14(102 + Math.sin(a) * 30)}l${f14(Math.cos(a) * 5)} ${f14(Math.sin(a) * 5)}`;
+  }), 2), f(O(82, 152, 6), WI), f(O(118, 152, 6)), wl("M82 158c0 40-60 30-62-10V60", WI, 3), k("M118 158c0 40 60 30 62-10V60", 3), bk(R(14, 34, 12, 32, 5), WI, 2), bk(R(174, 34, 12, 32, 5), DK, 2), k("M20 34V14M180 34V14", 2.4)]);
+  S11("pylon", "برج ضغط عالي", "Power line tower", "electrical renewable engineering", () => [k("M78 192L94 40h12l16 152M84 140h32M88 104h24M91 74h18M80 178l36-38M120 178l-36-38M84 140l28-36M116 140l-28-36M88 104l21-30M112 104L91 74", 2.8), k("M50 62h100M58 62l36-16M142 62l-36-16M40 92h120M52 92l36-14M148 92l-36-14", 3), ...[50, 150].map((x) => bk(R(x - 4, 62, 8, 14, 3), TE, 1.8)), ...[40, 160].map((x) => bk(R(x - 4, 92, 8, 14, 3), TE, 1.8)), k("M50 76C30 82 10 80 0 74M150 76c20 6 40 4 50-2M40 106c-14 4-28 2-40-2M160 106c14 4 28 2 40-2", 1.8), bk(L2(100, 2, 88, 22, 99, 22, 95, 38, 112, 16, 101, 16, 106, 2), BU, 2)]);
+  S11("board", "لوحة إلكترونية", "Circuit board", "electronics computer engineering", () => [bk(R(20, 24, 160, 152, 6), SA), wl("M30 60h30v-20M30 100h24M170 60h-24M170 130h-20v-24M60 176v-30h20M120 24v28M150 176v-20M36 140h20v-18", WH, 2.6), ...[[30, 60], [30, 100], [170, 60], [170, 130], [120, 24], [36, 140]].map(([x, y]) => [f(O(x, y, 5), GO), k(O(x, y, 5), 1.6)]), bk(R(68, 64, 64, 64, 3), DK), wl("M84 92h32M84 102h22", WH, 2.4), k(N4(5, (i) => `M${76 + i * 12} 64v-9M${76 + i * 12} 128v9M68 ${72 + i * 12}h-9M132 ${72 + i * 12}h9`), 2.6), bk(R(92, 146, 34, 14, 7), TE, 2), k("M84 153h8M126 153h8M102 146v14M110 146v14", 2)]);
+  S11("solder", "كاوية لحام", "Soldering iron", "electronics electrical", () => [ro(-38, 100, 90, [bk(R(100, 78, 84, 22, 9), WI), bk(R(66, 82, 34, 14, 3), SK, 2.2), bk(L2(66, 82, 24, 88, 24, 90, 66, 96), GO, 2.2), k("M184 89c16 2 18 20 6 30", 3)]), k("M44 122c-8-12 6-16 0-28M32 118c-6-8 4-12 0-20", 2.2), bk(R(20, 156, 120, 14, 2), SA), k("M34 156v-12h14v12M64 156c0-14 20-14 20 0M104 156v-18M112 156v-18", 2.6), bk(O(168, 160, 20), SK), f(O(168, 160, 8), CR), k(O(168, 160, 8), 2)]);
+  S11("dish", "صحن اتصالات", "Satellite dish", "communications electronics engineering", () => [bk("M34 40c-22 50 8 104 66 104 20 0 34-6 44-14z", SK), k("M34 40l110 90", 2.4), k("M88 86l46-40", 4), bk(O(138, 42, 9), WI), wl("M150 22a28 28 0 0 1 10 26M162 10a44 44 0 0 1 14 44", PE, 3.4), k("M84 142l-20 44M92 144l24 42M52 188h76", 4.4), k("M52 74l48 52", 1.6)]);
+  S11("scope", "راسم إشارة", "Oscilloscope", "electronics control electrical", () => [bk(R(14, 40, 172, 118, 8), CR), f(R(26, 52, 100, 84, 4), "#25483f"), wl("M26 94h100M76 52v84M51 52v84M101 52v84M26 73h100M26 115h100", "#5f8f7e", 1), wl("M28 94c8-40 16-40 24 0s16 40 24 0 16-40 24 0 16 40 24 0", BU, 3.4), bk(O(146, 70, 11), PE, 2.2), bk(O(170, 70, 8), WI, 2.2), bk(O(146, 100, 11), PE, 2.2), bk(O(170, 100, 8), BU, 2.2), k("M138 126h36M138 136h24", 3), k("M40 158v10M160 158v10", 6)]);
+  S11("plc", "لوحة سيطرة", "Control panel", "control robotics electrical", () => [bk(R(30, 12, 140, 176, 5), SK), bk(R(46, 28, 108, 44, 3), DK), wl("M56 60l14-14 14 8 18-20 16 18 18-10", BU, 3), ...[[62, WI], [100, SA], [138, BU]].map(([x, c2]) => [bk(O(x, 96, 12), c2), wl(`M${x - 5} 92a6 6 0 0 1 6-4`, WH, 2)]), ...[62, 100, 138].map((x, i) => [bk(R(x - 12, 122, 24, 38, 4), CR, 2.2), k(`M${x} ${i % 2 ? 130 : 146}v8`, 6)]), k("M46 174h108", 2)]);
+  S11("code", "شاشة كود", "Code on a screen", "programming computer software", () => screen([wl("M40 60l-8 8 8 8M58 60l8 8-8 8M52 56l-6 24", BU, 3), wl("M78 62h52M78 74h34M40 92h70M52 104h54M52 116h28", "#a9c7d6", 3), wl("M120 74h30M120 92h24", "#efc9c4", 3)]));
+  S11("keyboard", "كيبورد ملوّن", "Colourful keyboard", "programming computer gaming", () => [ro(-8, 100, 100, [bk(R(8, 62, 184, 78, 8), DK), ...Array.from({ length: 30 }, (_, i) => {
+    const r = Math.floor(i / 10), c2 = i % 10;
+    return f(R(16 + c2 * 17.2, 70 + r * 16, 14, 12, 2.5), [CR, BL, BU, SK, SA][(i * 3 + r) % 5]);
+  }), f(R(50, 118, 96, 13, 3), CR), f(R(16, 118, 28, 13, 3), TE), f(R(152, 118, 32, 13, 3), PE)])]);
+  S11("neural", "شبكة ذكاء اصطناعي", "Neural network", "ai programming", () => {
+    const c1 = [50, 100, 150], c2 = [30, 77, 123, 170], c3 = [70, 130];
+    return [k(c1.flatMap((a) => c2.map((e) => `M34 ${a}L100 ${e}`)).join("") + c2.flatMap((a) => c3.map((e) => `M100 ${a}L166 ${e}`)).join(""), 1.5), ...c1.map((y) => bk(O(34, y, 14), TE, 2.4)), ...c2.map((y) => bk(O(100, y, 14), BU, 2.4)), ...c3.map((y) => bk(O(166, y, 16), PE, 2.4)), f(star(166, 26, 13, 3, 4), GO), f(star(184, 48, 7, 2, 4), GO)];
+  });
+  S11("chatbot", "روبوت صغير", "Little robot", "ai robotics", () => [k("M100 40V20", 3), f(O(100, 16, 7), WI), k(O(100, 16, 7), 2), bk(R(42, 40, 116, 82, 20), SK), f(R(56, 56, 88, 48, 14), "#2b3b4a"), f(O(82, 80, 8), BU), f(O(118, 80, 8), BU), wl("M90 94c6 5 14 5 20 0", BU, 3), bk(R(30, 66, 12, 30, 5), TE, 2.2), bk(R(158, 66, 12, 30, 5), TE, 2.2), bk(R(64, 128, 72, 50, 12), CR), bk(heart(100, 150, 11), WI, 2), k("M64 142c-20 0-24 14-22 26M136 142c20 0 24 14 22 26", 5), k("M82 178v12M118 178v12", 7)]);
+  S11("shield", "درع حماية وقفل", "Shield and lock", "cyber programming", () => [bk("M100 12c26 18 50 20 72 20 2 70-16 122-72 156C44 154 26 102 28 32c22 0 46-2 72-20z", PE), wl("M100 28c20 13 40 16 57 17-1 56-16 96-57 124", WH, 2), bk(R(70, 88, 60, 48, 6), BU), k("M80 88V72c0-26 40-26 40 0v16", 5), f(O(100, 106, 7)), k("M100 108v14", 5)]);
+  S11("hacker", "شاشة أمان", "Security terminal", "cyber programming", () => screen([wl("M40 58h14M60 58h40M40 72h8M54 72h60M40 86h20", SA, 3), bk("M118 70c14 10 24 10 34 10 0 24-8 36-34 46-26-10-34-22-34-46 10 0 20 0 34-10z", WI, 2.2), wl("M106 98l9 9 16-18", WH, 4)]));
+  S11("server", "خوادم بيانات", "Data servers", "computer programming cyber", () => [...[0, 1, 2].map((i) => [bk(R(38, 22 + i * 52, 124, 44, 5), [DK, PE, DK][i]), f(O(54, 44 + i * 52, 5), [SA, BU, WI][i]), f(O(68, 44 + i * 52, 5), SA), wl(`M88 ${38 + i * 52}h60M88 ${50 + i * 52}h60`, "#a9c7d6", 3)]), k("M100 178v12M60 190h80", 3)]);
+  S11("router", "شبكة وأسلاك", "Network and cables", "computer communications", () => [bk(R(24, 90, 152, 44, 8), DK), k("M48 90V34M152 90V34", 5), wl("M92 40a14 14 0 0 1 16 0M82 28a30 30 0 0 1 36 0M72 16a46 46 0 0 1 56 0", PE, 4), f(O(100, 52, 6), PE), ...[0, 1, 2, 3].map((i) => f(R(44 + i * 22, 104, 14, 14, 2), CR)), f(O(150, 111, 5), SA), wl("M51 118c0 40 20 30 20 66", WI, 4), wl("M73 118c0 30 30 40 30 66", BU, 4), wl("M95 118c0 30 40 36 40 66", PE, 4)]);
+  S11("laserbench", "طاولة ليزر ومرايا", "Laser bench", "laser physics optics", () => [bk(R(8, 142, 184, 24, 3), DK), f(Array.from({ length: 15 }, (_, i) => O(20 + i * 12, 154, 2)).join(""), CR), bk(R(14, 74, 60, 30, 4), PE), k("M44 104v38", 6), wl("M74 89h66", WI, 4), ro(45, 146, 89, bk(R(140, 66, 11, 46, 2), SK)), k("M146 116v26", 6), wl("M146 86V20", WI, 4), bk(R(120, 6, 52, 14, 3), GO), f(star(74, 89, 11, 3, 8), BU), wl("M24 84h30M24 94h18", WH, 2.4)]);
+  S11("fiber", "ألياف ضوئية", "Optical fibre", "laser communications optics", () => [bk("M20 150c10-60 40-90 66-86l10 22c-20 0-36 26-42 72z", DK), ...[[150, 24, WI], [176, 50, GO], [186, 84, PE], [120, 14, SA], [180, 118, LI]].map(([x, y, c2]) => [wl(`M92 76C110 60 ${x - 20} ${y + 24} ${x} ${y}`, K2, 5), wl(`M92 76C110 60 ${x - 20} ${y + 24} ${x} ${y}`, c2, 2.6), f(star(x, y, 12, 4, 8), BU), f(O(x, y, 4), WH)]), k("M20 150c4 14 24 18 34 8", 3)]);
+  S11("atom", "ذرّة", "Atom", "physics chemistry science", () => [...[0, 60, 120].map((a) => ro(a, 100, 100, k(O(100, 100, 86, 32), 3))), bk(O(100, 100, 17), TE), f(O(186, 100, 7), PE), f(O(57, 26, 7), WI), f(O(57, 174, 7), GO)]);
+  S11("newton", "كرات نيوتن", "Newton's cradle", "physics science", () => [bk(R(20, 170, 160, 14, 3), WO), k("M32 170V24h136v146", 5), k("M80 24v88M100 24v88M120 24v88M140 24v88M60 24L22 100", 1.8), ...[80, 100, 120, 140].map((x) => bk(O(x, 122, 11), SK, 2.4)), bk(O(20, 108, 11), WI, 2.4), k("M6 122c-4-12-2-22 4-30", 2)]);
+  S11("telescope", "تلسكوب", "Telescope", "astronomy physics science", () => [ro(-28, 100, 80, [bk(R(30, 60, 108, 36, 4), PE), bk(R(138, 54, 30, 48, 4), DK), bk(R(12, 68, 18, 20, 3), GO)]), bk(O(98, 98, 11), GO), k("M98 108L58 190M98 108l40 82M98 108v72", 5), f(star(34, 30, 11, 3, 4), GO), f(star(66, 12, 7, 2, 4), GO), bk("M176 122a20 20 0 1 0 14 30 24 24 0 0 1-14-30z", BU, 2.2)]);
+  S11("rig", "برج حفر نفط", "Drilling rig", "petroleum engineering", () => [bk(L2(66, 150, 92, 14, 108, 14, 134, 150), WO), k("M74 110h52M80 76h40M86 46h28M66 150l60-40M134 150l-60-40M74 110l46-34M126 110L80 76M80 76l34-30M120 76L86 46", 2), k("M100 14V4", 4), bk(R(40, 150, 120, 14, 2), DK), bk(R(140, 118, 40, 32, 3), TE), k("M50 164v26M150 164v26", 6), k("M100 164v26", 4), f("M20 60c-10-14 2-20 4-34 14 10 22 26 10 38-4 4-10 2-14-4z", TE), k("M26 66v124", 4)]);
+  S11("barrel", "براميل نفط", "Oil barrels", "petroleum engineering", () => [...[[16, 74, PE], [104, 74, WI], [60, 12, BU]].map(([x, y, c2]) => [bk(`M${x} ${y + 10}c0-12 80-12 80 0v80c0 12-80 12-80 0z`, c2), k(`M${x} ${y + 10}c0 12 80 12 80 0M${x} ${y + 36}c0 12 80 12 80 0M${x} ${y + 64}c0 12 80 12 80 0`, 2.4)]), f("M100 54c-12 16-12 26 0 26s12-10 0-26z")], [200, 180]);
+  S11("flasks", "دوارق ملوّنة", "Coloured flasks", "chemistry laboratory pharmacy", () => [flask(58, 104, 1.35, TE), flask(142, 112, 1.15, PE), k("M58 52c-6-10 6-14 0-24M142 66c-6-10 6-14 0-24", 2.4), f(O(66, 22, 4), BU), f(O(150, 34, 4), GO), k("M14 184h172", 4)]);
+  S11("molecule", "جزيئة كيمياء", "Molecule", "chemistry biochemistry science", () => {
+    const h2 = Array.from({ length: 6 }, (_, i) => [f14(86 + 42 * Math.cos(i * Math.PI / 3 + Math.PI / 6)), f14(100 + 42 * Math.sin(i * Math.PI / 3 + Math.PI / 6))]);
+    return [k(L2(...h2.flat()), 5), k(`M${h2[0].join(" ")}L164 142M${h2[4].join(" ")}L86 24M${h2[2].join(" ")}L20 146M164 142l18 34`, 5), ...h2.map(([x, y], i) => bk(O(x, y, 12), i % 2 ? TE : BU, 2.4)), bk(O(164, 142, 15), PE), bk(O(86, 24, 13), WI), bk(O(20, 146, 13), SA), bk(O(184, 178, 10), GO, 2.2)];
+  });
+  S11("reactor", "مصنع كيمياوي", "Chemical plant", "chemical petroleum engineering", () => [bk(R(24, 60, 36, 120, 16), SK), bk(R(74, 90, 48, 90, 8), CR), bk(O(156, 142, 34), BU), k("M42 60V40h56v50M122 120h20v-12M60 150h14M122 160h8", 5), k("M80 108h36M80 122h36M80 136h36", 2), k("M136 176v8M176 176v8", 5), k("M10 184h184", 4), f("M150 60c-10-8-4-20 6-18 4-12 22-10 22 2 10 0 12 16 0 18z", "#dcd6cc"), k("M150 60c-10-8-4-20 6-18 4-12 22-10 22 2 10 0 12 16 0 18z", 2)]);
+  S11("windfarm", "مراوح رياح", "Wind turbines", "renewable environment engineering", () => [f("M0 176c40-30 80-30 120-10s60 4 80-6v32H0z", SA), ...[[64, 78, 1.1], [150, 98, 0.8]].map(([x, y, s]) => [bk(`M${x - 4 * s} ${y}h${8 * s}l${3 * s} ${178 - y}h${-14 * s}z`, WH, 2.2), ...[10, 130, 250].map((a) => ro(a, x, y, bk(`M${x - 5 * s} ${y}c${-4 * s}${-24 * s} ${2 * s}${-50 * s} ${5 * s}${-62 * s} ${6 * s} ${16 * s} ${6 * s} ${44 * s} 0 ${62 * s}z`, WH, 2))), f(O(x, y, 6 * s))]), bk(O(176, 30, 15), BU, 2.2)]);
+  S11("solar", "لوح شمسي", "Solar panel", "renewable electrical environment", () => [bk(O(44, 38, 20), BU), k("M44 8V2M44 74v-4M14 38H8M80 38h-4M22 16l-4-4M66 16l4-4", 3), bk(L2(58, 74, 186, 74, 168, 146, 24, 146), PE), wl("M50 98h130M37 122h136M90 74l-18 72M122 74l-10 72M154 74l-6 72", "#a9c7d6", 2.2), k("M96 146v30M66 178h62", 5)]);
+  S11("recycle", "نبتة ودورة خضرا", "Green cycle", "environment nature engineering", () => [...[0, 120, 240].map((a) => ro(a, 100, 104, [wl("M60 60A60 60 0 0 1 134 54", K2, 17), wl("M60 60A60 60 0 0 1 134 54", SA, 11), bk(L2(128, 34, 154, 62, 118, 70), SA, 2.2)])), k("M100 130v-28", 4), bk("M100 104c-22 2-28-12-26-24 18-2 28 8 26 24zM100 98c0-18 12-26 26-24 2 16-8 26-26 24z", PE, 2.4)]);
+  S11("sampler", "فحص ماء وتربة", "Water and soil test", "environment geology laboratory", () => [bk("M36 20h28v110c0 24-28 24-28 0z", WH), f("M39 70h22v60c0 18-22 18-22 0z", SK), k("M36 20h28v110c0 24-28 24-28 0zM30 20h40M39 70h22"), bk("M86 20h28v110c0 24-28 24-28 0z", WH), f("M89 92h22v38c0 18-22 18-22 0z", WO), f("M89 78h22v14H89z", BU), k("M86 20h28v110c0 24-28 24-28 0zM80 20h40M89 92h22M89 78h22"), k("M18 60h114M18 160h114M18 40v136M132 40v136", 4), bk("M168 84c-20-10-20-44 6-60 14 22 12 50-6 60z", SA), k("M168 84v90M168 62l10-14", 3)]);
+  S11("jet", "طيارة نفاثة", "Jet plane", "aerospace travel engineering", () => [bk("M100 6c10 10 14 30 14 56l72 50v18l-72-22-4 44 26 20v12l-36-10-36 10v-12l26-20-4-44-72 22v-18l72-50c0-26 4-46 14-56z", WH), f("M92 34h16l2 14H90z", PE), k("M92 34h16l2 14H90z", 2), f("M14 130l72-22v-8l-72 14zM186 130l-72-22v-8l72 14z", TE), k("M100 60v120", 1.6)]);
+  S11("windtunnel", "جناح وتيار هوا", "Wing and airflow", "aerospace physics", () => [bk("M20 108c20-34 90-40 164 6-50 12-150 18-164-6z", SK), k("M4 60c40-8 60 6 100 0s60-10 92-4M4 78c30-4 50-14 80-12s70 14 112 12M4 140c40 10 80 6 120 0s50 0 72 4M4 160c50 8 90 2 130 0s40 4 62 6", 2.4), k("M188 52l8 4-8 5M188 74l8 4-8 5M188 140l8 4-8 5M188 162l8 4-8 5", 2.4), k("M60 98c30-8 60-6 90 6", 1.8)], [200, 180]);
+  S11("drone", "طائرة مسيّرة", "Drone", "drones aerospace robotics", () => [k("M60 76l28 18M140 76l-28 18M60 124l28-12M140 124l-28-12", 7), bk(R(76, 84, 48, 36, 10), DK), bk(O(100, 128, 12), SK, 2.4), f(O(100, 128, 5)), ...[[48, 70], [152, 70], [48, 126], [152, 126]].map(([x, y]) => [bk(O(x, y - 8, 40, 7), BL, 2), bk(R(x - 6, y - 8, 12, 16, 3), TE, 2.2)]), wl("M88 98h24", WI, 3), k("M84 160h32M92 170h16", 2.2)], [200, 180]);
+  S11("remote", "جهاز تحكم طائرة", "Drone controller", "drones robotics gaming", () => [bk(R(62, 14, 76, 60, 6), DK), f(R(70, 22, 60, 44, 3), SK), k("M76 56l14-14 12 10 20-20", 2.4), bk("M30 90c0-10 8-16 18-16h104c10 0 18 6 18 16l10 54c2 22-22 30-34 12l-8-14H62l-8 14c-12 18-36 10-34-12z", CR), bk(O(66, 106, 16), DK, 2.4), f(O(66, 106, 7), BU), bk(O(134, 106, 16), DK, 2.4), f(O(134, 106, 7), BU), f(O(100, 98, 4), WI), f(O(100, 112, 4), SA)]);
+  S11("heartdev", "شاشة نبض", "Heart monitor", "biomedical medicine anaesthesia emergency", () => [bk(R(18, 26, 164, 116, 10), CR), f(R(30, 38, 112, 80, 4), "#25383f"), wl("M34 74h22l6-14 10 34 10-44 8 24h10l6-8 6 8h26", SA, 3.4), wl("M34 104c10-8 16 6 26 0s16 6 26 0 16 6 26 0 12 4 22 0", BU, 2.4), f(O(162, 50, 7), WI), f(O(162, 72, 7), BU), f(O(162, 94, 7), SA), k("M30 130h70", 3), k("M60 142l-8 34M140 142l8 34M40 178h120", 5)]);
+  S11("prosthesis", "طرف صناعي", "Prosthetic leg", "prosthetics biomedical", () => [bk("M62 8h70l-8 62c-6 14-48 14-54 0z", BL), k("M66 30h62M68 46h58", 2), bk(O(97, 88, 17), DK), k("M97 104v46", 11), wl("M97 106v42", SK, 6), bk("M82 150h32l44 24c8 10 0 16-10 16H82z", TE), k("M82 178h70", 2.4), f(O(97, 88, 6), BU)]);
+  S11("robohand", "يد روبوتية", "Bionic hand", "prosthetics robotics biomedical", () => [bk(R(66, 146, 60, 44, 6), DK), bk("M58 90h72c6 30-2 50-12 58H72c-12-10-20-30-14-58z", SK), ...[[62, 34, 0], [80, 20, 0], [98, 18, 0], [116, 30, 0]].map(([x, y]) => [bk(R(x - 7, y, 14, 38, 6), CR, 2.4), bk(R(x - 7, y + 36, 14, 34 - (y > 28 ? 10 : 0) + (20 - (y - 18)) * 0.4, 5), SK, 2.4), f(O(x, y + 38, 4), WI)]), ro(48, 144, 100, bk(R(136, 74, 15, 46, 7), CR, 2.4)), wl("M76 112h36M76 124h36", WI, 3), f(O(94, 168, 7), BU)]);
+  S11("stetho", "سماعة طبيب", "Stethoscope", "medicine nursing", () => [k("M56 22c-22 0-22 20-18 44 4 28 18 44 36 44s32-16 36-44c4-24 4-44-18-44", 6), k("M74 110v24c0 50 78 50 78 4V112", 6), bk(O(152, 96, 21), SK), f(O(152, 96, 11), CR), k(O(152, 96, 11), 2), f(O(56, 22, 6), WI), f(O(92, 22, 6), WI), bk(heart(152, 97, 6), WI, 1.4)]);
+  S11("whitecoat", "صدرية بيضا", "White coat", "medicine pharmacy laboratory", () => [b("M70 24L26 50 10 120l26 8 10-38v98h108V90l10 38 26-8-16-70-44-26z", WH), f("M70 24l30 44 30-44-14-6H84z", SK), k("M70 24L26 50 10 120l26 8 10-38v98h108V90l10 38 26-8-16-70-44-26zM70 24l30 60 30-60M100 84v104M70 24l-8 34 18 6M130 24l8 34-18 6"), k(R(116, 104, 26, 24, 2), 2.2), k("M58 140h28v24H58z", 2.2), k("M122 104V92M130 104V94", 3), f(O(94, 110, 3)), f(O(94, 134, 3)), k("M80 30c0 40 14 44 18 58", 2.4), f(O(99, 92, 5), WI)]);
+  S11("scrubs", "سكراب العمليات", "Surgical scrubs", "surgery medicine nursing", () => [b("M66 26L22 46 14 92l30 8 4-18v106h104V82l4 18 30-8-8-46-44-20-34 40z", PE), k("M66 26L22 46 14 92l30 8 4-18v106h104V82l4 18 30-8-8-46-44-20-34 40zM66 26l34 40 34-40"), wl("M116 96h24v24h-24z", WH, 2), bk("M70 4h60v14c-20 10-40 10-60 0z", SA, 2.2), k("M70 8c-8 2-10 8-8 12M130 8c8 2 10 8 8 12", 2)]);
+  S11("surgery", "أدوات جراحة", "Surgical instruments", "surgery medicine", () => [bk(R(10, 28, 180, 144, 10), SK), f(R(22, 40, 156, 120, 6), CR), ro(8, 50, 100, [bk("M44 50c10 10 12 30 10 44H42z", SK, 2.2), bk(R(42, 94, 12, 56, 3), DK, 2.2)]), k("M88 52l14 60M112 52L98 112", 4), bk(O(90, 130, 12), CR, 3), bk(O(114, 130, 12), CR, 3), k("M94 119l6-10M110 119l-6-10", 3), bk("M136 50c6 30 6 60 4 94h8c-2-34-2-64 4-94z", SK, 2.2), k("M164 52v92", 5), k("M158 52h12", 3)]);
+  S11("lightor", "إضاءة صالة العمليات", "Operating light", "surgery medicine", () => [k("M100 0v30M100 30L62 52", 6), bk("M12 84c10-40 90-40 100 0z", CR), ...[32, 62, 92].map((x) => bk(O(x, 78, 11), BU, 2.2)), f("M14 90h96l28 96H-6z", "#f4e4b0"), k("M26 104l-10 60M62 104v62M98 104l10 60", 2), bk(R(120, 130, 72, 14, 4), SA), k("M156 144v36M136 184h42", 5), bk(R(122, 112, 24, 18, 8), WH, 2.2)]);
+  S11("baby", "قدم طفل وسوار", "Baby feet and band", "paediatrics midwifery", () => [...[[66, 104, -10], [138, 104, 10]].map(([x, y, a]) => ro(a, x, y, [bk(`M${x - 22} ${y - 20}c-4-26 44-26 42 0-2 18-10 20-8 40 4 26-28 28-28 2 0-18-4-22-6-42z`, BL), ...[-20, -10, 0, 10, 19].map((d, i) => bk(O(x + d, y - 46 + Math.abs(d + 14) * 0.34, i === 0 ? 7 : 5.4), BL, 2))])), bk("M50 164c30 14 74 14 104 0v14c-30 12-74 12-104 0z", SK), bk(R(86, 164, 32, 20, 4), WH, 2.2), f(heart(102, 173, 5), WI)]);
+  S11("bear", "دبدوب بسماعة", "Teddy with stethoscope", "paediatrics medicine family", () => [bk(O(56, 36, 17), WO), bk(O(144, 36, 17), WO), bk(O(100, 142, 50, 44), WO), bk(O(100, 66, 48, 42), WO), f(O(100, 82, 19, 14), CR), k(O(100, 82, 19, 14), 2), f(O(100, 75, 6, 4)), f(O(80, 60, 5)), f(O(120, 60, 5)), k("M100 80v7M94 90c4 4 8 4 12 0", 2.2), k("M66 104c0 34 26 38 26 14M134 104c0 26-10 30-10 44", 4), bk(O(124, 154, 11), SK, 2.4), bk(O(56, 150, 17), WO), bk(O(146, 172, 17), WO), bk(O(58, 180, 17), WO)]);
+  S11("skin", "عناية بشرة طبية", "Dermatology set", "dermatology skincare beauty", () => [bk(R(22, 60, 46, 122, 6), WH), bk(R(30, 30, 30, 30, 3), DK), k("M32 100h26M32 112h26M32 124h16", 2.4), bk("M84 100h54l-6 82H90z", BL), bk(R(84, 82, 54, 18, 3), RO), k("M96 128h30M98 140h26", 2.4), bk(O(160, 74, 28), SK), f(O(160, 74, 19), WH), k(O(160, 74, 19), 2.2), k("M160 102v58", 7), f("M150 70c4-8 10-10 16-8", BL), f(star(108, 38, 13, 3, 4), GO), f(star(130, 20, 7, 2, 4), GO)]);
+  S11("heartan", "قلب تشريحي", "Anatomical heart", "cardiology medicine anatomy", () => [bk("M84 60c-34 0-52 30-44 62 8 34 40 62 66 66 34-14 58-44 56-80-2-28-22-46-48-46-10 0-20-2-30-2z", TE), bk("M70 62c-10-20-10-40-2-52h16c-4 18 0 34 10 48z", PE), bk("M96 60C90 26 110 8 134 12c20 4 30 20 28 38h-16c0-14-8-22-18-22-12 0-16 12-12 32z", WI), k("M120 14V2M136 14V2M152 20l6-10", 6), bk("M154 78l32-14 4 12-32 16z", RO, 2.2), k("M66 88c10 10 14 26 12 44M100 76c-4 30 4 62 18 90M136 84c-10 20-10 40-4 62", 2)]);
+  S11("ecg", "تخطيط قلب", "ECG strip", "cardiology medicine emergency", () => [ro(-6, 100, 100, [bk(R(4, 60, 192, 80, 2), BL), k(N4(18, (i) => `M${14 + i * 10} 60v80`) + N4(7, (i) => `M4 ${70 + i * 10}h192`), 0.6), wl("M8 104h22l6-10 8 10h8l6 12 10-56 10 64 6-20h14l8-12 8 12h12l6 12 10-56 10 64 6-20h26", WI, 3.4)]), bk(heart(100, 172, 14), WI, 2.4)]);
+  S11("brain", "دماغ", "Brain", "neurology psychology medicine ai", () => [bk("M100 34c-14-18-42-14-48 4-20 2-30 24-20 40-12 14-8 38 10 44 0 20 22 32 40 24 6 8 14 8 18 2 4 6 12 6 18-2 18 8 40-4 40-24 18-6 22-30 10-44 10-16 0-38-20-40-6-18-34-22-48-4z", BL), k("M100 34v114M62 52c10 0 16 8 14 18M42 80c12-4 22 2 24 12M54 122c4-14 18-18 28-10M82 88c-4 10 2 18 12 18M138 52c-10 0-16 8-14 18M158 80c-12-4-22 2-24 12M146 122c-4-14-18-18-28-10M118 88c4 10-2 18-12 18", 2.4), k("M94 152c0 18 4 26 14 34", 5)]);
+  S11("hammer", "مطرقة أعصاب", "Reflex hammer", "neurology medicine", () => [ro(32, 100, 100, [bk(R(94, 60, 12, 124, 5), SK), bk(L2(62, 28, 138, 28, 116, 62, 84, 62), WI), bk(R(92, 150, 16, 38, 5), DK)]), wl("M20 130c14-10 20 10 34 0s20 10 34 0", PE, 3.4), f(star(160, 150, 14, 4, 4), GO), f(star(178, 122, 8, 2, 4), GO)]);
+  S11("ultrasound", "سونار وصورة جنين", "Ultrasound", "obstetrics midwifery radiology", () => [bk(R(20, 18, 160, 118, 8), DK), f(R(32, 30, 136, 94, 3), "#1d2a33"), f("M100 34L46 116h108z", "#54707c"), f("M104 66c16-6 30 8 24 22-4 12-18 18-32 14-14-2-24-8-22-16 4 4 10 4 14 2-2-12 4-20 16-22z", "#dfe9ec"), f(O(118, 78, 11), "#dfe9ec"), bk("M150 150c14-8 30 0 32 14 2 12-8 22-22 22-14-2-22-12-10-36z", CR), k("M152 170c-40 16-70 10-82-28", 4), f(heart(44, 166, 11), WI)]);
+  S11("pregnancy", "أم وطفل", "Mother and baby", "obstetrics midwifery family", () => [bk(O(100, 104, 84), BU), f("M64 188c-8-40 4-74 26-88-14-10-18-34-6-48 14-16 42-12 48 8 4 14 0 26-8 34 20 6 34 24 36 50 2 22-4 34-10 44z", WI), f(O(108, 66, 21, 24), "#efc9a8"), f("M84 70c-4-32 46-36 48-4-10-8-24-12-34-10-4 4-10 8-14 14z", "#4b2c24"), bk("M78 132c8-18 34-22 50-10 14 10 14 28 0 36-22 12-54 2-50-26z", WH), f(O(92, 128, 12), "#efc9a8"), k("M86 128c2 2 4 2 6 0M94 128c2 2 4 2 6 0", 1.6), k("M100 64c3 2 5 2 8 0M112 64c3 2 5 2 8 0M106 78c4 3 8 3 10 0", 1.8)]);
+  S11("eyechart", "لوحة فحص نظر", "Eye chart", "optics ophthalmology medicine", () => [bk(R(48, 8, 104, 158, 4), WH), k("M86 24v26M86 24h26M86 37h22M86 50h26", 5), k("M72 66v16M72 66h14M72 74h12M96 82V66h14v16M120 66v16h14", 3.4), k("M66 98h10v12M88 110V98h10M110 98v12h10M132 98v12", 2.8), k("M66 124h6M80 124h6M94 124h6M108 124h6M122 124h6M66 136h70M66 146h70", 2.2), k("M36 180c10-16 40-16 48 0M116 180c8-16 38-16 48 0M84 180c6-6 26-6 32 0", 3), bk(O(60, 180, 17), SK, 2.6), bk(O(140, 180, 17), SK, 2.6)]);
+  S11("eye", "عين وعدسة", "Eye and lens", "ophthalmology optics medicine", () => [bk("M10 96c40-64 140-64 180 0-40 60-140 60-180 0z", WH), bk(O(100, 94, 36), PE), f(O(100, 94, 17)), f(O(110, 82, 7), WH), k(N4(12, (i) => {
+    const a = i * Math.PI / 6;
+    return `M${f14(100 + Math.cos(a) * 21)} ${f14(94 + Math.sin(a) * 21)}L${f14(100 + Math.cos(a) * 32)} ${f14(94 + Math.sin(a) * 32)}`;
+  }), 1.8), k("M28 66L14 48M58 44L48 24M100 36V14M142 44l10-20M172 66l14-18", 3), bk("M66 168c10-14 58-14 68 0-10 12-58 12-68 0z", SK, 2.4)], [200, 184]);
+  S11("bone", "عظمة وجبيرة", "Bone and cast", "orthopaedics medicine radiology", () => [ro(-35, 100, 90, bk("M40 74c-16-14-34 4-22 18-12 14 6 32 22 18h120c16 14 34-4 22-18 12-14-6-32-22-18z", WH)), bk("M96 120h48v44h36c12 0 14 26 0 26H96z", SK), k("M96 134h48M96 148h48M116 164v26M136 164v26", 2.2), k("M100 60l8 10-10 8 10 8", 3)]);
+  S11("ent", "أذن وفاحص", "Ear and otoscope", "ent medicine", () => [bk("M40 98C28 52 56 18 92 24c34 6 42 44 24 68-12 16-14 26-18 42-6 26-38 28-44 6z", "#efc9a8"), k("M58 92c-10-34 10-52 30-48 20 4 22 26 8 40-8 8-16 6-18 18M74 108c-8 6-4 16 4 16", 3), ro(24, 150, 110, [bk(L2(120, 66, 154, 58, 154, 88, 120, 78), DK), bk(R(154, 52, 26, 42, 6), SK), bk(R(158, 94, 18, 84, 7), PE), f(O(167, 112, 4), BU)])]);
+  S11("stomach", "معدة وأعضاء", "Internal organs", "internal medicine anatomy", () => [bk("M36 14c0 26 4 36 20 40 30-24 78 2 76 46-2 48-60 74-92 44 0 12-2 20-8 30H12c14-22 6-46 16-62 16 20 40 10 40-10-26 4-52-20-52-88z", RO), k("M60 72c18-8 42 4 44 30M56 128c14 6 34 0 42-14", 2.4), bk("M148 40c24-12 44 10 40 40-2 18-14 34-26 32-10-2-4-16-6-26-2-12-20-32-8-46z", WI), bk("M136 144c14-12 48-6 50 12 2 16-26 26-44 16-10-6-14-20-6-28z", TE)]);
+  S11("couch", "كنبة ودفتر جلسة", "Therapy couch and notes", "psychology psychiatry calm", () => [bk("M10 104c0-14 18-14 18 0v14h106c0-30 6-52 32-56 18-2 24 12 22 26l-10 62H18c-6 0-8-4-8-10z", SA), k("M28 118h106M24 150v18M172 150v18", 5), bk(R(40, 30, 54, 66, 3), WH), k("M50 46h34M50 58h34M50 70h22", 2.4), f(heart(80, 82, 6), WI), k("M108 40c16-10 34 4 26 20-4 8-14 8-14 18M120 88v2", 4)]);
+  S11("micro", "مجهر", "Microscope", "laboratory biology medicine pathology", () => [bk(R(36, 172, 116, 16, 5), DK), bk("M118 172c36-16 46-74 6-100l-12 16c22 20 18 54-10 66H82v18z", SK), ro(-24, 96, 70, [bk(R(84, 12, 24, 20, 3), DK), bk(R(80, 32, 32, 64, 5), PE), bk(R(86, 96, 20, 18, 3), SK), bk(R(90, 114, 12, 14, 2), DK, 2.2)]), bk(R(50, 136, 62, 9, 2), DK), bk(R(66, 130, 30, 5, 1), BL, 1.6), bk(O(136, 124, 11), GO, 2.4)]);
+  S11("slides", "أنابيب تحليل", "Test tubes", "laboratory medicine pathology", () => [...[[28, WI], [62, TE], [96, BU], [130, PE], [164, SA]].map(([x, c2], i) => [bk(`M${x - 10} 34h20v98c0 18-20 18-20 0z`, WH, 2.4), f(`M${x - 8} ${74 + i % 3 * 10}h16v${58 - i % 3 * 10}c0 12-16 12-16 0z`, c2), bk(R(x - 12, 22, 24, 15, 3), c2, 2.4)]), bk(R(8, 88, 184, 14, 3), WO), bk(R(8, 156, 184, 14, 3), WO), k("M16 102v54M184 102v54", 5)]);
+  S11("cells", "خلايا بعدسة", "Cells under a lens", "pathology biology medicine", () => [bk(O(88, 88, 74), CR), ...[[62, 62, 20, BL], [112, 58, 17, SK], [104, 106, 23, RO], [58, 112, 17, LI], [136, 92, 12, SA]].map(([x, y, r, c2]) => [bk(O(x, y, r, r * 0.88), c2, 2.2), f(O(x + 3, y - 1, r * 0.34), WI)]), k(O(88, 88, 74), 6), bk(L2(142, 132, 152, 122, 194, 168, 180, 184), WO)]);
+  S11("tooth", "سن ومرآة", "Tooth and mirror", "dentistry medicine", () => [bk("M34 44c14-22 38-14 50-6 12-8 40-14 52 8 12 26-2 48-8 70-6 26-10 60-24 58-14-2-8-42-20-42s-8 40-22 42c-16 0-18-32-24-58-6-24-16-48-4-72z", WH), k("M84 38c8 8 18 10 26 8", 2.4), f(star(58, 66, 10, 3, 4), SK), ro(26, 156, 70, [bk(O(156, 36, 21), SK), wl("M146 40l14-14", WH, 3), bk(R(152, 57, 8, 116, 3), DK, 2.2)])]);
+  S11("denture", "طقم أسنان", "Denture model", "dentistry dental", () => [bk("M20 92c0-60 160-60 160 0 0 16-20 14-24 0-8-26-104-26-112 0-4 14-24 16-24 0z", RO), k(N4(8, (i) => `M${52 + i * 14} ${80 - Math.sin((i + 0.5) / 8 * Math.PI) * 14}v18`), 0.1), ...Array.from({ length: 8 }, (_, i) => bk(R(43 + i * 14.4, 84 - Math.sin((i + 0.5) / 8 * Math.PI) * 13, 13, 21, 4), WH, 1.8)), bk("M20 128c0 60 160 60 160 0 0-14-20-14-24 0-8 24-104 24-112 0-4-14-24-14-24 0z", RO), ...Array.from({ length: 8 }, (_, i) => bk(R(43 + i * 14.4, 116 + Math.sin((i + 0.5) / 8 * Math.PI) * 13, 13, 20, 4), WH, 1.8))]);
+  S11("mortar", "هاون الصيدلة", "Mortar and pestle", "pharmacy medicine", () => [ro(28, 130, 60, bk("M122 0h18l4 92c0 12-26 12-26 0z", WO)), bk("M24 78h152c0 46-22 76-50 82v14h20v16H54v-16h20v-14C46 154 24 124 24 78z", SA), k("M24 92h152", 2.4), f("M100 104c-18 2-26 18-14 28 12 4 24-8 14-28z", WH), k("M100 104c-18 2-26 18-14 28 12 4 24-8 14-28zM98 108c-4 8-8 16-10 24", 2)]);
+  S11("pills", "علب دوا وكبسول", "Medicine jars", "pharmacy medicine", () => [bk(R(24, 56, 72, 126, 8), TE), bk(R(18, 32, 84, 26, 4), WH), bk(R(24, 88, 72, 54), CR), k("M60 100v30M45 115h30", 7), ro(-30, 146, 84, [bk(R(114, 70, 64, 28, 14), WI), f("M146 70h18a14 14 0 0 1 0 28h-18z", CR), k(R(114, 70, 64, 28, 14)), k("M146 70v28", 2.2)]), bk(O(132, 142, 16), BU), k("M121 142h22", 2.2), bk(O(168, 160, 14), SK), k("M168 148v24", 2.2), bk(O(142, 176, 10), BL, 2.2)]);
+  S11("nursecap", "عدة تمريض", "Nursing kit", "nursing medicine", () => [bk("M44 44c30-22 82-22 112 0l-10 42c-28-12-64-12-92 0z", WH), k("M100 44v26M87 57h26", 7), bk(R(22, 104, 156, 80, 10), BL), k("M70 104V92h60v12", 5), k("M100 124v40M80 144h40", 10), wl("M100 124v40M80 144h40", TE, 5)]);
+  S11("syringe", "سرنجة وضماد", "Syringe and plaster", "nursing medicine emergency", () => [ro(-40, 100, 100, [bk(R(54, 82, 92, 34, 5), WH), f(R(56, 84, 46, 30, 3), SK), k("M70 82v12M84 82v12M98 82v12M112 82v12M126 82v12", 2), k("M54 99H22M146 99h30M178 78v42", 5), k("M22 99H2", 2)]), ro(24, 140, 158, [bk(R(100, 142, 84, 30, 14), "#efc9a8"), f(R(126, 146, 32, 22, 2), WH), f([[134, 152], [142, 152], [150, 152], [134, 162], [142, 162], [150, 162]].map(([x, y]) => O(x, y, 1.6)).join(""))])]);
+  S11("mask", "كمامة أوكسجين", "Oxygen mask", "anaesthesia emergency medicine", () => [bk("M44 40c30-26 84-26 112 0 10 46-14 92-56 96C58 132 34 86 44 40z", SA), wl("M64 56c20-14 52-14 72 0", WH, 4), k("M44 58C20 60 10 70 2 84M156 58c24 2 34 12 42 26", 4), bk(R(84, 92, 32, 26, 5), CR), k("M92 98v14M100 98v14M108 98v14", 2.4), k("M100 136c0 30 30 20 30 50M100 136v20", 7), wl("M100 138c0 28 30 18 30 46", SK, 3)]);
+  S11("vent", "جهاز تخدير", "Anaesthesia machine", "anaesthesia surgery medicine", () => [bk(R(48, 14, 96, 58, 5), DK), wl("M56 44h16l6-18 10 34 8-24 6 8h28", SA, 3), bk(R(40, 72, 112, 98, 5), CR), ...[62, 96, 130].map((x, i) => [bk(O(x, 94, 11), [WI, BU, PE][i], 2.4)]), bk(R(54, 116, 40, 40, 3), SK, 2.2), k("M54 124h40M54 132h40M54 140h40M54 148h40", 1.8), bk(R(150, 84, 18, 60, 8), SA), k("M108 122h30M108 134h30M108 146h20", 2.4), k("M52 170v14M140 170v14", 7), k("M40 90C10 90 14 130 24 150", 4)]);
+  S11("xray", "صورة أشعة صدر", "Chest X-ray", "radiology medicine", () => [bk(R(24, 14, 152, 172, 6), "#25343d"), wl("M100 32v124", "#dfe9ec", 7), wl("M92 52c-30-10-44 10-46 30M108 52c30-10 44 10 46 30M92 72c-30-8-44 12-46 32M108 72c30-8 44 12 46 32M92 94c-28-6-42 12-44 30M108 94c28-6 42 12 44 30M92 116c-24-4-36 8-38 22M108 116c24-4 36 8 38 22", "#a9c7d6", 5), f(O(116, 112, 17, 22), "#7f9aa6"), k(R(24, 14, 152, 172, 6)), f(O(36, 26, 4), BU)]);
+  S11("mri", "جهاز رنين", "MRI scanner", "radiology medicine physics", () => [bk(R(44, 12, 146, 146, 26), WH), bk(O(116, 80, 46), SK), f(O(116, 80, 33), "#2b3b4a"), k(O(116, 80, 33), 2.4), bk(R(4, 92, 124, 16, 6), BU), bk(R(8, 82, 34, 11, 5), CR, 2.2), k("M30 108v70M10 182h60", 7), f(O(170, 34, 6), SA), f(O(170, 54, 6), WI), k("M60 158v24M176 158v24", 6)]);
+  S11("physio", "كرة وشريط علاج", "Therapy ball and band", "physiotherapy health gym", () => [bk(O(76, 116, 62), PE), wl("M30 90c26 16 66 16 92 0M20 116c34 16 78 16 112 0M30 146c26-12 66-12 92 0", "#6f9aa2", 2.4), ro(-20, 146, 60, [bk(R(112, 46, 70, 12, 5), SK), bk(R(102, 32, 14, 40, 4), WI), bk(R(178, 32, 14, 40, 4), WI)]), wl("M130 176c20-20 34 10 60-18", K2, 11), wl("M130 176c20-20 34 10 60-18", TE, 6)]);
+  S11("spine", "عمود فقري", "Spine model", "physiotherapy orthopaedics anatomy", () => [...Array.from({ length: 9 }, (_, i) => {
+    const y = 18 + i * 17, x = 100 + Math.sin(i / 1.9) * 15;
+    return [bk(`M${f14(x - 17)} ${y}h34l-3 12h-28z`, CR, 2.2), k(`M${f14(x - 17)} ${y + 5}l-13 5M${f14(x + 17)} ${y + 5}l13 5`, 4)];
+  }), bk("M76 172c14-8 40-8 54 0-6 18-14 22-26 22-14 0-22-6-28-22z", CR), wl("M160 40c14 20 14 90 0 120l8-4M160 160l-2-9", WI, 3.4)]);
+  S11("nutrition", "صحن متوازن", "Balanced plate", "nutrition health", () => [bk(O(100, 104, 80), WH), k(O(100, 104, 62), 2), f("M100 104V44a60 60 0 0 1 56 40z", TE), f("M100 104l56-20a60 60 0 0 1-30 74z", BU), f("M100 104l26 54a60 60 0 0 1-82-32z", WO), f("M100 104L44 126A60 60 0 0 1 100 44z", SA), k("M100 104V44M100 104l56-20M100 104l26 54M100 104l-56 22"), k("M64 82c4-14 14-18 24-18M66 100l18-8", 2.2), f(O(124, 70, 6), WI), f(O(136, 82, 5), WI), k("M112 140l-8-12M92 146l-2-12M72 140l4-12", 2.4)]);
+  S11("juice", "تفاحة ومقياس", "Apple and measure", "nutrition health", () => [bk("M100 56c-20-18-66-12-66 38 0 44 30 78 50 78 8 0 10-4 16-4s8 4 16 4c20 0 50-34 50-78 0-50-46-56-66-38z", WI), k("M100 56c0-16 4-28 14-36", 4), bk("M112 38c10-20 30-22 42-18-4 18-22 26-42 18z", SA), wl("M52 88c0-12 8-20 18-22", "#d98a8f", 5), b("M20 126c50 20 110 20 160 0v20c-50 20-110 20-160 0z", BU), k("M20 126c50 20 110 20 160 0v20c-50 20-110 20-160 0z"), k(N4(11, (i) => {
+    const x = 32 + i * 13.6;
+    return `M${f14(x)} ${f14(131 + 14 * Math.sin((x - 20) / 160 * Math.PI))}v${i % 2 ? 6 : 10}`;
+  }), 2)]);
+  S11("glasses", "نظارات وعدسات", "Glasses and lenses", "optics ophthalmology", () => [k("M22 60C10 58 6 70 10 80M178 60c12-2 16 10 12 20", 5), bk(O(58, 76, 36, 32), SK, 6), bk(O(142, 76, 36, 32), SK, 6), k("M94 72c4-6 8-6 12 0", 6), wl("M40 82l20-22M124 82l20-22", WH, 4), ...[[52, 156, TE], [100, 160, BU], [148, 156, PE]].map(([x, y, c2]) => [bk(O(x, y, 20), c2, 2.4), k(`M${x} ${y - 20}v-8`, 5)])]);
+  S11("vaccine", "صحة مجتمع", "Community health", "publichealth medicine", () => [bk(L2(100, 20, 180, 80, 180, 184, 20, 184, 20, 80), CR), k("M8 88L100 16l92 72", 6), k("M100 74v44M78 96h44", 11), wl("M100 74v44M78 96h44", TE, 6), ...[[52, 156, PE], [100, 150, TE], [148, 156, BU]].map(([x, y, c2]) => [f(O(x, y - 16, 9), "#d9a27e"), k(O(x, y - 16, 9), 2), bk(`M${x - 15} ${y + 26}c0-40 30-40 30 0z`, c2, 2.2)])]);
+  S11("ambulance", "إسعاف", "Ambulance", "emergency medicine", () => [bk("M10 48h112v96H10z", WH), bk("M122 72h34l30 36v36h-64z", WH), f("M130 80h22l20 26h-42z", SK), k("M130 80h22l20 26h-42z", 2.2), f("M10 116h176v12H10z", TE), k("M66 62v40M46 82h40", 11), wl("M66 62v40M46 82h40", TE, 6), bk(R(54, 34, 30, 14, 4), BU, 2.2), k("M50 26l-8-8M69 24V12M88 26l8-8", 3), wheel(44, 148, 18), wheel(152, 148, 18)], [200, 176]);
+  S11("firstaid", "حقيبة طوارئ", "First-aid bag", "emergency nursing medicine", () => [k("M72 56V36c0-6 4-10 10-10h36c6 0 10 4 10 10v20", 6), bk(R(18, 56, 164, 122, 12), TE), f(R(18, 104, 164, 12), "#28525a"), bk(O(100, 110, 35), WH), k("M100 90v40M80 110h40", 11), wl("M100 90v40M80 110h40", TE, 6)]);
+  S11("meddevice", "صيانة أجهزة طبية", "Medical device repair", "biomedical electronics medicine", () => ['<g transform="translate(18 14) scale(.8)">', bk(R(14, 22, 130, 94, 8), CR), f(R(26, 34, 84, 60, 3), "#25383f"), wl("M30 66h16l6-16 10 32 8-22 6 6h30", BU, 3), f(O(126, 46, 6), WI), f(O(126, 66, 6), SA), k("M50 116l-8 24h76l-8-24", 4), ro(38, 150, 130, [bk("M142 70h16v80h-16zM134 34l10 6v18h12V40l10-6c12 10 8 30-6 36h-20c-14-6-18-26-6-36z", GO)]), bk(cog(56, 166, 22, 9), SK), f(O(56, 166, 7), CR), "</g>"]);
+  S11("vetpaw", "قطة وكف", "Cat and paw", "veterinary animals pet", () => [bk("M48 80L44 26l34 26c14-4 30-4 44 0l34-26-4 54c14 50-20 74-52 74S34 130 48 80z", WO), f(O(78, 92, 6, 8)), f(O(122, 92, 6, 8)), f(L2(94, 106, 106, 106, 100, 114), WI), k("M100 114v6c-4 8-14 6-16 2M100 120c4 8 14 6 16 2M60 108l-28-6M60 116l-28 4M140 108l28-6M140 116l28 4", 2.4), k("M60 146c0 26 80 26 80 0", 4), bk(O(100, 176, 15), SK, 2.4), f(O(100, 178, 5)), f([[91, 171], [100, 168], [109, 171]].map(([x, y]) => O(x, y, 2.6)).join(""))]);
+  S11("horse", "بيطرة خيل", "Horse care", "veterinary animals", () => [bk("M70 188c-8-40 0-60-14-72-18 4-34 2-38-10-4-10 4-18 14-30 8-12 10-30 34-40l4-20 14 14c44 0 74 40 78 104 2 24 0 40-4 54z", "#a06a44"), f("M80 32c44 4 74 40 78 104 2 24 0 40-4 52h-22c10-60-8-120-52-156z", "#4b2c24"), f(O(66, 70, 5)), k("M26 98c6 4 10 4 16 2M56 116c14-2 26-12 32-28", 2.4), k("M34 78l60-24M46 108l40-60", 3)]);
+  S11("dna", "سلسلة DNA", "DNA strand", "biology biotechnology medicine", () => {
+    const p2 = (o) => Array.from({ length: 13 }, (_, i) => `${i ? "L" : "M"}${f14(100 + Math.sin(i / 12 * Math.PI * 2.2 + o) * 42)} ${8 + i * 15.3}`).join("");
+    return [k(Array.from({ length: 12 }, (_, i) => {
+      const a = (i + 0.5) / 12 * Math.PI * 2.2, y = f14(8 + (i + 0.5) * 15.3);
+      return `M${f14(100 + Math.sin(a) * 40)} ${y}L${f14(100 - Math.sin(a) * 40)} ${y}`;
+    }).join(""), 3), wl(p2(0), K2, 14), wl(p2(0), TE, 9), wl(p2(Math.PI), K2, 14), wl(p2(Math.PI), PE, 9)];
+  });
+  S11("petri", "طبق زراعة ونبتة", "Petri dish and sprout", "biotechnology biology agriculture", () => [bk(O(100, 132, 86, 48), SK), f(O(100, 126, 74, 38), CR), k(O(100, 126, 74, 38), 2.2), ...[[62, 118, 9, SA], [140, 124, 11, RO], [84, 146, 7, BU], [120, 148, 6, WI]].map(([x, y, r, c2]) => bk(O(x, y, r, r * 0.7), c2, 2)), k("M100 126V62", 4), bk("M100 78c-34 2-42-20-38-38 26-2 42 12 38 38zM100 66c0-26 18-38 38-34 2 24-12 38-38 34z", SA)]);
+  S11("finger", "بصمة وعدسة", "Fingerprint and lens", "forensic law", () => [bk(R(14, 16, 118, 150, 4), WH), k("M50 120c-8-40 0-68 24-68s30 26 24 62M60 126c-6-36-2-62 14-62s18 24 14 54M70 130c-4-32-2-54 4-54s8 20 4 50M40 104c-2-40 10-62 34-62s36 20 34 56", 3), k("M28 146h60", 2.4), bk(O(138, 104, 36), SK, 6), k("M124 116c-2-18 2-28 14-28s14 12 12 26M134 120c0-14 0-22 4-22s6 8 4 20", 2.6), bk(L2(160, 132, 172, 122, 196, 160, 182, 172), WO)]);
+  S11("geology", "مطرقة وطبقات أرض", "Rock hammer and strata", "geology petroleum", () => [bk("M10 104c40-14 80 10 180-6v28c-80 14-130-10-180 4z", BU), bk("M10 130c50-14 100 10 180-4v26c-80 14-130-8-180 4z", TE), bk("M10 156c50-12 100 8 180-4v36H10z", WO), f([[40, 118], [90, 122], [150, 116], [60, 142], [120, 146], [50, 172], [110, 176], [160, 170]].map(([x, y]) => O(x, y, 3)).join("")), ro(28, 100, 60, [bk(R(94, 26, 12, 80, 3), WO), bk("M62 14h52c18 0 30 8 38 20l-44 4H62z", SK)])]);
+  S11("planet", "كوكب ونجوم", "Planet and stars", "astronomy space", () => [bk(O(100, 104, 54), GO), f("M50 88c30 10 70 8 100-6v12c-30 12-72 14-104 6zM48 116c34 10 72 8 104-4v10c-32 12-68 14-100 6z", TE), k(O(100, 104, 54)), k("M44 120C6 146 2 160 20 160c40 0 160-62 176-100 4-14-14-14-46-2", 5), f(star(30, 36, 13, 4, 4), WI), f(star(164, 172, 10, 3, 4), PE), f(star(68, 18, 7, 2, 4), PE), f(O(172, 30, 5))]);
+  S11("formula", "سبورة معادلات", "Blackboard of formulas", "mathematics physics study", () => [bk(R(8, 22, 184, 132, 4), "#2f5a4a"), k(R(8, 22, 184, 132, 4), 6), wl("M30 50h16M38 42v16M58 44l12 12M70 44L58 56M84 46h14M84 54h14M112 42l10 16 14-24h34M126 48l10 10M136 48l-10 10", WH, 3), wl("M30 130V82M30 130h62M34 126c14 0 18-36 34-36s14 20 22 20", BU, 3), wl("M116 88h50l-50 40zM116 118h10v10", "#efc9c4", 3), bk(R(60, 158, 80, 10, 2), WO, 2.2)]);
+  S11("compass", "فرجال ومنقلة", "Compass and protractor", "mathematics engineering design", () => [bk("M12 158a76 76 0 0 1 152 0z", SK), f("M40 146a48 48 0 0 1 96 0z", CR), k("M40 146a48 48 0 0 1 96 0z", 2.2), k(N4(9, (i) => {
+    const a = Math.PI + (i + 1) * Math.PI / 10;
+    return `M${f14(88 + Math.cos(a) * 75)} ${f14(158 + Math.sin(a) * 75)}l${f14(-Math.cos(a) * 10)} ${f14(-Math.sin(a) * 10)}`;
+  }), 2), k("M130 34l-34 132M130 34l46 126", 6), bk(O(130, 30, 12), GO), k("M130 18V6", 5), k("M112 104h46", 3), f(L2(170, 152, 182, 148, 182, 176))]);
+  S11("stats", "أعمدة ومنحنى", "Bars and a curve", "economics marketing accounting statistics", () => [k("M20 14v168h168", 4), ...[[40, 60, SK], [76, 92, SA], [112, 78, BU], [148, 126, TE]].map(([x, h2, c2]) => bk(R(x, 178 - h2, 26, h2, 2), c2, 2.4)), wl("M36 104c24-4 30-34 52-30s26 10 44-8 22-34 40-42", WI, 4.4), bk(L2(168, 12, 190, 18, 176, 36), WI, 2)]);
+  S11("ledger", "دفتر حسابات وحاسبة", "Ledger and calculator", "accounting finance", () => [ro(-7, 80, 100, [bk(R(12, 24, 118, 156, 4), WH), k("M30 24v156M30 50h100M30 70h100M30 90h100M30 110h100M30 130h100M30 150h100M96 24v156", 1.5), wl("M40 62h40M40 82h32M40 102h44M40 122h28", PE, 3), wl("M102 62h20M102 82h20M102 102h16", WI, 3)]), bk(R(112, 76, 76, 108, 8), DK), f(R(122, 86, 56, 22, 3), SA), ...Array.from({ length: 12 }, (_, i) => f(R(122 + i % 4 * 15, 118 + Math.floor(i / 4) * 20, 11, 14, 2.5), i % 4 === 3 ? TE : CR))]);
+  S11("brief", "حقيبة عمل", "Briefcase", "management business law", () => [k("M72 56V38c0-6 4-8 8-8h40c4 0 8 2 8 8v18", 6), bk(R(14, 56, 172, 116, 10), "#a06a44"), k("M14 104c50 20 122 20 172 0", 2.6), bk(R(86, 100, 28, 22, 4), GO), k("M30 56v116M170 56v116", 1.6)], [200, 186]);
+  S11("meeting", "طاولة اجتماع", "Meeting table", "management marketing business", () => [bk(O(100, 104, 74, 42), WO), ...[[40, 48, TE], [100, 36, PE], [160, 48, SA], [40, 164, BU], [100, 176, WI], [160, 164, SK]].map(([x, y, c2]) => bk(O(x, y, 17), c2)), bk(R(62, 86, 26, 18, 2), WH, 2), bk(R(110, 90, 28, 20, 2), DK, 2), bk(R(84, 112, 26, 16, 2), WH, 2), f(O(148, 108, 6), WI)]);
+  S11("megaphone", "سماعة تسويق", "Megaphone", "marketing media content", () => [ro(-16, 100, 100, [bk("M30 82h36l78-42v116l-78-42H30c-10 0-10-32 0-32z", TE), bk(O(144, 98, 12, 58), CR), bk("M50 114l12 48h22l-10-48z", DK), k("M66 82v32", 2.4)]), k("M176 60l14-10M182 92h16M176 122l14 10", 4), f(heart(40, 38, 9), WI)]);
+  S11("coins", "بنك وعملات", "Bank and coins", "finance economics money", () => [bk(L2(100, 14, 178, 54, 178, 66, 22, 66, 22, 54), CR), ...[40, 76, 112, 148].map((x) => bk(R(x - 6, 66, 24, 62, 2), WH, 2.2)), bk(R(18, 128, 164, 16), CR), bk(O(100, 44, 9), GO, 2.2), ...[[52, 176], [100, 170], [148, 178]].map(([x, y], i) => Array.from({ length: 2 + i % 2 }, (_, n) => bk(O(x, y - n * 9, 21, 8), GO, 2.2)))]);
+  S11("scales", "ميزان العدالة", "Scales of justice", "law", () => [k("M100 22v144", 7), k("M34 46h132", 5), bk(O(100, 20, 9), GO), k("M34 46L12 108M34 46l22 62M166 46l-22 62M166 46l22 62", 2.2), bk("M8 108h52c-4 24-48 24-52 0zM140 108h52c-4 24-48 24-52 0z", GO), bk(R(58, 166, 84, 14, 4), WO), bk(R(76, 154, 48, 12, 3), WO)]);
+  S11("gavel", "مطرقة قاضي", "Judge's gavel", "law", () => [ro(-34, 100, 84, [bk(R(58, 46, 84, 46, 6), "#a06a44"), bk(R(48, 42, 14, 54, 4), GO), bk(R(138, 42, 14, 54, 4), GO), bk(R(92, 92, 16, 92, 6), WO)]), bk(R(20, 160, 92, 22, 5), "#a06a44"), k("M44 130l-14-10M56 122l-6-18M76 122l4-18", 3)]);
+  S11("lawbook", "كتب قانون", "Law books", "law study politics", () => [...[[24, WI], [58, PE], [92, "#a06a44"]].map(([x, c2]) => [bk(R(x, 28, 32, 152, 3), c2), wl(`M${x + 5} 48h22M${x + 5} 56h22M${x + 5} 158h22`, GO, 3)]), ro(14, 150, 110, [bk(R(134, 30, 32, 152, 3), SA), wl("M139 50h22M139 160h22", GO, 3)]), wl("M108 88v44M96 96h24M96 96l-5 16h10zM120 96l-5 16h10z", GO, 2.4)]);
+  S11("globe", "كرة أرضية وعلاقات", "Globe of relations", "politics geography languages travel", () => [bk(O(100, 88, 66), SK), f("M58 60c14-16 34-18 46-10 4 14-12 18-10 30-10 14-30 10-36-4zM110 96c18-8 40-2 44 12-6 18-22 32-36 34-12-10-16-32-8-46zM126 40c12 2 22 10 28 20-10 6-24 2-28-6z", SA), k(O(100, 88, 66)), k("M100 22c-30 30-30 102 0 132M100 22c30 30 30 102 0 132M34 88h132", 1.6), k("M156 30c34 34 30 106-20 130M100 164v20M66 186h68", 5)]);
+  S11("podium", "منصة ومايكات", "Podium with microphones", "politics media law", () => [bk(L2(42, 84, 158, 84, 146, 188, 54, 188), WO), bk(R(32, 70, 136, 16, 3), "#a06a44"), k("M76 70c0-24 8-34 18-40M100 70V30M124 70c0-24-8-34-18-40", 3.4), bk(O(92, 24, 8, 12), DK, 2.2), bk(O(108, 24, 8, 12), DK, 2.2), bk(O(100, 18, 8, 12), TE, 2.2), bk(O(100, 130, 22), CR), f(star(100, 130, 14), GO)]);
+  S11("quill", "ريشة ومحبرة", "Quill and ink", "arabic literature history writing", () => [bk("M22 184c60-4 110-6 158 0l-6-54H34z", "#efe2c6"), k("M52 146h70M50 158h84M56 170h60", 2.2), bk("M118 134C122 78 150 30 188 10c4 50-16 96-60 118z", CR), k("M112 150c14-46 34-86 70-132M136 96l22-6M144 78l24-8", 2.2), bk("M26 96h44l8 40H18z", PE), bk(R(32, 82, 32, 16, 3), DK)]);
+  S11("arabicbook", "ديوان مزخرف", "Ornate poetry book", "arabic literature reading", () => [ro(5, 100, 100, [bk(R(36, 14, 128, 172, 5), PE), wl("M48 26h104v148H48z", GO, 3), wl("M100 52l34 48-34 48-34-48z", GO, 3), f(star(100, 100, 24, 12, 8), GO), f(O(100, 100, 8), PE), ...[[58, 36], [142, 36], [58, 164], [142, 164]].map(([x, y]) => f(star(x, y, 9, 4, 8), GO)), k("M44 14v172", 2.2)])]);
+  S11("bubbles", "لغات العالم", "Speech bubbles", "languages translation english", () => [bk("M14 24h104c8 0 10 4 10 10v52c0 6-2 10-10 10H64l-22 24 2-24H14c-8 0-8-4-8-10V34c0-6 0-10 8-10z", TE), wl("M34 78l20-44 20 44M42 62h24", WH, 5), wl("M88 74c12 0 20-6 20-18M92 46v12M108 46v10M98 84h.1", WH, 4), bk("M88 104h92c8 0 10 4 10 10v46c0 6-2 10-10 10h-8l4 20-24-20H88c-8 0-10-4-10-10v-46c0-6 2-10 10-10z", BU), k("M98 124h40M118 116v8M104 154c14-8 24-20 26-30M108 132c6 10 16 18 28 22M152 156l10-28 10 28M156 146h12", 3.4)]);
+  S11("dictionary", "قاموس", "Dictionary", "languages translation reading", () => [bk("M100 40C76 24 40 22 14 30v130c26-8 62-6 86 10 24-16 60-18 86-10V30c-26-8-62-6-86 10z", WH), k("M100 40v130", 2.6), k("M28 60c18-4 38-2 56 6M28 80c18-4 38-2 56 6M28 100c18-4 38-2 56 6M28 120c14-3 28-2 40 2M116 66c18-8 38-10 56-6M116 86c18-8 38-10 56-6M116 106c18-8 38-10 56-6", 2.2), bk(L2(150, 22, 168, 24, 168, 70, 159, 60, 150, 68), WI, 2.2)]);
+  S11("mic2", "مايك مذيع", "Reporter microphone", "media podcast", () => [ro(18, 100, 100, [bk(O(100, 46, 30, 34), DK), wl("M76 34h48M72 46h56M76 58h48M88 18v56M100 14v62M112 18v56", "#a9c7d6", 1.8), bk(R(66, 78, 68, 40, 5), WI), wl("M80 104l8-14 8 14 8-14 8 14", WH, 3.4), bk(L2(88, 118, 112, 118, 108, 190, 92, 190), DK)])]);
+  S11("cameraman", "كاميرا إعلام", "News camera", "media cinema photography", () => [bk(R(22, 62, 112, 66, 8), DK), bk(L2(134, 78, 178, 58, 178, 132, 134, 112), SK), bk(O(52, 42, 22), DK), bk(O(102, 38, 26), DK), f(O(52, 42, 7), CR), f(O(102, 38, 8), CR), f(O(40, 78, 5), WI), k("M78 128L44 190M78 128l36 62M78 128v58", 5), wl("M60 96h52M60 108h36", "#a9c7d6", 3)]);
+  S11("headmind", "أفكار بالرأس", "Mind with thoughts", "psychology education", () => [bk("M60 186v-34c-30-14-44-40-40-70 6-44 44-66 84-60 42 6 60 38 56 74l16 26-16 8c0 24-12 32-36 30v26z", BL), bk("M66 74c-10-20 12-34 28-24 14-14 40-4 36 18 14 12 4 34-14 32-10 14-34 10-38-6-14 0-22-12-12-20z", WH), wl("M82 74c6-8 16-6 16 2s-10 8-8 16 14 6 20-2-2-18 8-22", WI, 3.4)]);
+  S11("people", "ناس ومجتمع", "People and society", "sociology publichealth education", () => [...[[46, 74, TE, "#d9a27e"], [154, 74, PE, "#efc9a8"], [100, 60, BU, "#b97f58"]].map(([x, y, c2, s]) => [bk(`M${x - 34} ${y + 104}c0-66 68-66 68 0z`, c2), bk(O(x, y + 14, 21), s)]), k("M10 180h180", 4), f(heart(100, 24, 12), WI)]);
+  S11("ruins", "آثار بابل", "Ruins and brush", "archaeology history iraq", () => [bk("M20 180V70h26V54h22v16h64V54h22v16h26v110h-54v-46c0-34-52-34-52 0v46z", "#c89a5e"), k("M20 90h160M46 70v20M68 70v20M132 70v20M154 70v20M34 110h26M140 110h26M34 130h26M140 130h26", 2), f(star(47, 150, 9, 4, 8), PE), f(star(153, 150, 9, 4, 8), PE), ro(40, 160, 40, [bk(R(154, 4, 12, 44, 4), WO, 2.2), bk("M150 48h20l2 26h-24z", CR, 2.2)])]);
+  S11("tablet", "لوح مسماري", "Cuneiform tablet", "archaeology history iraq", () => [ro(-5, 100, 100, [bk("M44 16c30-8 82-8 112 0 8 50 8 118 0 168-30 8-82 8-112 0-8-50-8-118 0-168z", "#d8b27a"), k("M50 50h100M50 82h100M50 114h100M50 146h100", 1.4), f(N4(20, (i) => {
+    const x = 58 + i % 5 * 20 + Math.floor(i / 5) % 2 * 4, y = 30 + Math.floor(i / 5) * 32;
+    return i % 3 ? L2(x, y, x + 9, y + 3, x + 2, y + 13) : L2(x, y + 6, x + 4, y, x + 14, y + 6, x + 4, y + 9);
+  }))])]);
+  S11("oldmap", "خريطة تاريخ", "Old map", "history geography travel", () => [bk("M12 40c30-14 60 10 92-2s56-10 84 2v124c-28-12-52-10-84 2s-62-12-92 2z", "#efe2c6"), wl("M30 70c20-10 30 10 50 4s20-20 40-14 30 14 48 2", PE, 3), k("M40 130c10-14 20-4 30-14s20-2 30-10 14 6 26-6 16 0 26-8", 2.4), k("M150 124l20 20M170 124l-20 20", 4.4), bk(O(56, 98, 13), WH, 2.2), f(L2(56, 86, 60, 98, 56, 110, 52, 98), WI)]);
+  S11("teacher", "سبورة ومسطرة", "Teacher at the board", "education mathematics", () => [bk(R(10, 14, 150, 104, 4), "#2f5a4a"), k(R(10, 14, 150, 104, 4), 5), wl("M28 84V46h16v14H28M58 84V46l16 38V46M92 46h20M102 46v38", WH, 3.4), bk("M126 188c0-54 62-54 62 0z", TE), bk(O(157, 116, 19), "#d9a27e"), f("M138 112c0-26 38-26 38 0-10-8-26-8-38 0z", "#4b2c24"), k("M132 160L96 104", 5)]);
+  S11("blocks", "مكعبات روضة", "Nursery blocks", "kindergarten education family", () => [bk(R(20, 112, 64, 64, 6), TE), bk(R(92, 112, 64, 64, 6), PE), bk(R(56, 42, 64, 64, 6), BU), wl("M40 160V128M40 128c14 0 14 14 0 14M112 160v-32h24M112 142h18M112 160h24", WH, 5), k("M74 92l14-34 14 34M79 80h18", 5), bk(O(164, 74, 20), WI), wl("M150 66c8 8 20 8 28 0", WH, 3), k("M10 182h180", 4)]);
+  S11("sport", "كرة وصافرة", "Ball and whistle", "sports education gym", () => [bk(O(74, 116, 60), WO), k("M74 56v120M14 116h120M32 74c24 24 24 60 0 84M116 74c-24 24-24 60 0 84", 2.6), bk("M118 40h54v18h-22c6 26-34 34-40 8-2-12 0-20 8-26z", SK), f(O(128, 56, 6)), k("M118 40c-10-30-60-26-70-4", 3)]);
+  S11("mosque", "قبة ومخطوطة", "Dome and manuscript", "islamic faith arabic", () => [bk("M46 116c-8-44 30-60 54-88 24 28 62 44 54 88z", PE), k("M100 28V10", 4), f("M106 4a9 9 0 1 0 0 15 11 11 0 0 1 0-15z", GO), bk(R(36, 116, 128, 20), CR), bk("M100 150c-20-12-54-12-80-4v36c26-8 60-8 80 4 20-12 54-12 80-4v-36c-26-8-60-8-80 4z", WH), k("M100 150v36M34 158c16-4 36-4 52 2M34 168c16-4 36-4 52 2M114 160c16-6 36-6 52-2M114 170c16-6 36-6 52-2", 2), wl("M66 100c6-20 20-30 34-42M134 100c-4-14-10-22-18-30", GO, 2.4)]);
+  S11("palette", "لوحة ألوان", "Paint palette", "art design", () => [bk("M96 24c52-8 92 26 90 70-2 30-26 32-46 28-16-2-22 10-16 22 8 18-6 34-34 32C40 172 10 138 14 94 18 54 54 30 96 24z", WO), f(O(66, 128, 12), CR), k(O(66, 128, 12), 2.4), ...[[60, 74, TE], [98, 54, BU], [138, 66, PE], [156, 98, SA], [48, 100, WI]].map(([x, y, c2]) => bk(O(x, y, 12, 10), c2, 2.2)), ro(-40, 150, 150, [bk(R(144, 110, 9, 74, 3), DK, 2.2), bk("M142 110c-4-14 2-22 6-30 4 8 10 16 6 30z", WI, 2.2)])]);
+  S11("easel", "حامل رسم", "Easel", "art design", () => [k("M100 8v26M58 190l34-160M142 190L108 30M100 150v40", 6), bk(R(36, 36, 128, 96, 3), WH), f("M42 118c20-34 40-30 54-10 14-26 40-30 62 10v8H42z", SA), f(O(132, 62, 12), BU), wl("M44 100c30-12 60 6 114-10", PE, 3), bk(R(30, 132, 140, 11, 3), WO)]);
+  S11("swatches", "مروحة ألوان وقلم", "Colour fan and pen", "design art marketing", () => ['<g transform="translate(18 14) scale(.8)">', ...[[-44, TE], [-26, BU], [-8, SA], [10, PE], [28, LI]].map(([a, c2]) => ro(a, 70, 170, [bk(R(48, 40, 44, 140, 6), WH), f(R(53, 46, 34, 78, 3), c2)])), f(O(70, 168, 6)), ro(32, 160, 110, [bk(R(152, 44, 16, 104, 3), DK), bk(L2(152, 148, 168, 148, 160, 172), CR, 2.2)]), "</g>"]);
+  S11("masks", "أقنعة مسرح", "Theatre masks", "theatre art", () => [ro(-8, 70, 90, [bk("M16 34c34 12 74 12 108 0 6 60-14 104-54 118C30 138 10 94 16 34z", BU), f("M34 68c10-10 22-10 30 0-8 6-22 6-30 0zM78 68c10-10 22-10 30 0-8 6-22 6-30 0z"), f("M42 100c18 12 40 12 58 0-6 28-50 28-58 0z", WI)]), ro(12, 146, 130, [bk("M104 90c28 8 60 8 88-2 6 48-10 84-42 98-32-12-50-48-46-96z", PE), wl("M118 120c8-6 16-6 22 0M156 118c8-6 16-6 22 0", WH, 4), wl("M130 160c12-12 26-12 38-2", WH, 5)])]);
+  S11("clapper", "كلاكيت سينما", "Clapperboard", "cinema media", () => [bk(R(20, 74, 160, 106, 5), DK), ro(-12, 24, 66, [bk(R(20, 46, 162, 24, 3), WH), f([0, 1, 2, 3].map((i) => L2(32 + i * 40, 46, 52 + i * 40, 46, 40 + i * 40, 70, 20 + i * 40, 70)).join(""))]), wl("M34 100h132M34 126h132M34 152h60M88 100v52M130 100v26", "#a9c7d6", 2.4), f(O(28, 72, 5), GO)]);
+  S11("oud", "عود", "Oud", "music art arabic", () => [ro(38, 100, 110, [bk("M100 56c34 0 56 42 50 80-6 32-26 48-50 48s-44-16-50-48c-6-38 16-80 50-80z", WO), f(O(100, 120, 17), DK), k(O(100, 120, 21), 2), bk(R(91, 6, 18, 56, 2), "#6b4326"), bk(L2(91, 6, 109, 6, 122, -26, 108, -30), "#6b4326", 2.2), k("M95 6v158M100 6v158M105 6v158", 1.2), k("M82 164h36", 5)])]);
+  S11("calli", "قصبة خط وزخرفة", "Calligraphy reed", "art arabic design", () => ['<g transform="translate(9 9) scale(.91)">', bk(R(20, 20, 160, 128, 3), "#efe2c6"), wl("M150 58c-40-20-60 40-100 20M62 96c30 24 70 14 90-14M100 44v64", K2, 9), f(O(100, 124, 5), WI), f(O(114, 124, 5), WI), ro(38, 160, 140, [bk(L2(150, 60, 166, 60, 166, 164, 158, 184, 150, 172), WO), k("M150 96h16", 2)]), "</g>"]);
+  S11("tractor", "ساحبة", "Tractor", "agriculture farm", () => [bk(R(84, 34, 58, 60, 6), CR), f(R(94, 44, 38, 34, 3), SK), bk(R(22, 82, 116, 48, 6), TE), k("M38 82V50h10v32", 4), bk(O(132, 134, 44), DK), f(O(132, 134, 24), BU), k(O(132, 134, 24), 2.4), f(O(132, 134, 6)), bk(O(42, 152, 26), DK), f(O(42, 152, 13), BU), k(O(42, 152, 13), 2.2), k("M4 182h190", 4), k("M30 96h40M30 108h40", 2.4)]);
+  S11("wheat", "سنابل وأرض", "Wheat and field", "agriculture nature", () => [...[[70, -8], [104, 4], [136, 14]].map(([x, a]) => ro(a, x, 170, [k(`M${x} 170V40`, 3), ...[0, 1, 2, 3, 4].map((i) => [bk(`M${x} ${52 + i * 16}c-16-2-18-14-16-22 12 0 18 8 16 22zM${x} ${52 + i * 16}c16-2 18-14 16-22-12 0-18 8-16 22z`, GO, 2)]), bk(`M${x} 34c-8-8-6-18 0-26 6 8 8 18 0 26z`, GO, 2)])), bk("M6 168c50-14 140-14 188 0v20H6z", WO), k("M20 178h160", 2)]);
+  S11("soil", "شتلة بالتربة", "Seedling in soil", "agriculture environment nature", () => [bk("M100 118c-40 4-56-22-50-52 34-2 54 18 50 52z", SA), bk("M100 104c0-40 24-60 58-54 4 36-20 58-58 54z", PE), k("M100 138V84M100 118c-14-16-28-26-38-34M100 104c14-16 30-30 44-38", 3), bk("M20 136c40-14 120-14 160 0l-12 48H32z", "#7b4a2c"), f([[60, 154], [92, 164], [130, 152], [148, 168], [48, 170]].map(([x, y]) => O(x, y, 3.4)).join(""), CR)]);
+  S11("passport", "جواز وتذكرة سياحة", "Passport and ticket", "tourism travel", () => [ro(9, 130, 90, [bk(R(78, 24, 104, 70, 4), BU), k("M150 24v70", 2), k("M90 44h44M90 58h30M90 72h38M160 40v40M168 40v40M174 40v40", 2.8)]), ro(-8, 80, 110, [bk(R(22, 48, 104, 136, 7), WI), wl("M74 80a24 24 0 1 0 .1 0M50 104h48M74 80c-14 14-14 34 0 48M74 80c14 14 14 34 0 48", GO, 2.8), wl("M52 150h44M60 162h28", GO, 4)])]);
+  S11("hotel", "جرس فندق", "Hotel bell and key", "tourism hospitality", () => [bk("M26 132c0-84 120-84 120 0z", GO), bk(R(14, 132, 144, 16, 4), DK), k("M86 68V52", 6), bk(O(86, 46, 9), GO), wl("M48 116c4-20 16-30 30-32", WH, 4), k("M136 58l12-12M150 80l16-6M112 40l4-16", 3.4), ro(18, 160, 170, [bk(O(146, 172, 12), SK, 3), bk(R(156, 168, 38, 8, 2), SK, 2.2), k("M180 176v10M190 176v8", 4)])]);
+  var tools_default = A11;
+
+  // src/library/more.js
+  var A12 = [];
+  var N5 = (n, q) => Array.from({ length: n }, (_, i) => q(i)).join("");
+  var DK2 = "#4a4458";
+  var WH2 = "#fffaf0";
+  var f15 = (v) => Math.round(v * 10) / 10;
+  var wl2 = (d, c2 = WH2, w2 = 2.4) => `<path d="${d}" fill="none" stroke="${c2}" stroke-width="${w2}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  var CAT = "";
+  var ST = "";
+  var S12 = (id, ar2, en, c2, art, size = [200, 200]) => A12.push({ id: "n-" + id, ar: ar2, en, cat: CAT, c: c2, kw: "", st: ST, art, w: size[0], h: size[1], look: "ink" });
+  var steam = (x, y) => wl2(`M${x} ${y}c-8-10 8-16 0-26M${x + 14} ${y - 2}c-8-10 8-16 0-26`, SK, 3);
+  CAT = "party";
+  ST = "dreamy,collage,coquette";
+  S12("wrist", "أساور حفلة", "Concert wristbands", "concert ticket party", () => [bk("M20 74c30-20 130-20 160 0v30c-30 20-130 20-160 0z", WI), wl2("M34 84c34-12 98-12 132 0M34 98c34 12 98 12 132 0", BU, 2), bk(star(100, 90, 15), BU, 2.2), ro(-8, 100, 146, [bk("M26 134c30-16 118-16 148 0v24c-30 16-118 16-148 0z", PE), f(O(60, 146, 5), WH2), f(O(84, 144, 5), BL), f(O(108, 144, 5), WH2), f(O(132, 146, 5), BL)])]);
+  S12("spot", "أضواء مسرح", "Stage lights", "concert disco party", () => [k("M10 26h180", 7), ...[[44, 18, BU], [100, 0, RO], [156, -18, SK]].map(([x, a, c2]) => ro(a, x, 40, [f(L2(x - 12, 74, x + 12, 74, x + 40, 190, x - 40, 190), c2).replace("/>", ' opacity=".55"/>'), k(`M${x} 26v12`, 4), bk(R(x - 17, 38, 34, 32, 5), DK2), bk(R(x - 21, 68, 42, 9, 3), c2, 2.2)]))]);
+  S12("amp", "أمبليفاير وغيتار كهربائي", "Amp and electric guitar", "concert music singer", () => [bk(R(14, 70, 104, 112, 8), DK2), f(R(24, 96, 84, 76, 4), "#6b6480"), bk(O(66, 134, 30), DK2, 2), f(O(66, 134, 11), SK), ...[34, 52, 70, 88].map((x) => f(O(x, 83, 5), BU)), ro(14, 150, 120, [bk(R(145, 14, 10, 90), WO), bk(L2(141, 4, 159, 8, 157, 24, 143, 24), WI, 2), bk("M150 96c26-6 38 6 28 26 12 18 4 48-14 46-8 14-34 10-32-10-14-10-10-34 2-38-10-18 4-28 16-24z", WI), f(R(140, 118, 22, 10, 2), WH2), f(R(140, 138, 22, 8, 2), WH2), k("M148 24v118M152 24v118", 1)])]);
+  S12("dj", "طاولة دي جي", "DJ deck", "disco music party", () => [bk(R(8, 54, 184, 104, 10), DK2), ...[52, 148].map((x) => [bk(O(x, 104, 36), "#2b2536", 2.4), wl2(O(x, 104, 26), "#6b6480", 1.6), f(O(x, 104, 11), x < 99 ? RO : BU), f(O(x, 104, 3), WH2)]), f(R(94, 70, 12, 60, 3), "#6b6480"), bk(R(91, 92, 18, 10, 2), WH2, 1.8), ...[24, 40, 56].map((x) => f(O(x, 148, 3), SA)), ...[136, 152, 168].map((x) => f(O(x, 148, 3), BU)), k("M70 78l14 34", 3)]);
+  S12("confetti", "مدفع كونفيتي", "Confetti popper", "party birthday newyear", () => [ro(38, 60, 140, [bk(L2(36, 92, 88, 92, 66, 188, 58, 188), WI), wl2("M42 116h40M48 142h28M54 166h16", BU, 5), bk(O(62, 92, 27, 9), BU)]), ...[[118, 60, RO], [150, 40, SA], [140, 92, BU], [172, 82, SK], [104, 26, PE], [176, 126, BL], [70, 34, LI]].map(([x, y, c2], i) => ro(i * 40, x, y, f(R(x - 7, y - 4, 14, 8, 1), c2))), wl2("M110 80c18-4 6-24 26-30M126 112c20-2 14 14 34 8M88 56c-6-18 10-20 4-36", RO, 3.4), f(star(156, 64, 8), BU), f(star(96, 10, 6), WI)]);
+  S12("sparkler", "نجوم ليل بالإيد", "Sparklers", "party newyear wedding", () => [...[[70, 60, -8], [134, 44, 10]].map(([x, y, a]) => ro(a, x, 190, [k(`M${x} ${y}V190`, 3.4), wl2(N5(14, (i) => {
+    const t3 = i * Math.PI / 7, q = i % 2 ? 18 : 32;
+    return `M${f15(x + Math.cos(t3) * 8)} ${f15(y + Math.sin(t3) * 8)}L${f15(x + Math.cos(t3) * q)} ${f15(y + Math.sin(t3) * q)}`;
+  }), GO, 3), f(star(x, y, 11), WH2), f(O(x, y, 4), BU)])), ...[[30, 24], [104, 16], [176, 92], [28, 108], [102, 96]].map(([x, y]) => f(star(x, y, 6, 2, 4), GO))]);
+  S12("mirrorcap", "نظارة وقبعة حفلة", "Party hat and star glasses", "party birthday friends", () => [bk(L2(100, 8, 142, 108, 58, 108), RO), wl2("M88 40l24 10M78 66l44 16M70 90l50 16", WH2, 5), bk(O(100, 12, 11), BU), bk(star(60, 148, 34, 18), BU), bk(star(140, 148, 34, 18), BU), f(star(60, 148, 20, 11), DK2), f(star(140, 148, 20, 11), DK2), k("M86 146h28", 4)]);
+  S12("record", "مشغل أسطوانات", "Record player", "music disco concert", () => [bk(L2(20, 30, 180, 14, 180, 74, 20, 74), SA), bk(R(14, 74, 172, 90, 8), WO), bk(O(82, 118, 38), DK2), wl2(O(82, 118, 28) + O(82, 118, 20), "#6b6480", 1.6), f(O(82, 118, 11), RO), f(O(82, 118, 3), WH2), bk(O(154, 92, 8), CR, 2.2), k("M154 98l-8 30-22 6", 4), f(O(150, 148, 6), BU), f(O(166, 148, 6), WI), k("M30 164v10M170 164v10", 6)]);
+  CAT = "car";
+  ST = "luxury,film,collage";
+  S12("mirror", "مراية سيارة وغروب", "Car mirror at sunset", "car travel sun", () => [bk("M20 70c0-30 24-44 90-44 60 0 72 10 72 44 0 40-20 62-88 62-56 0-74-24-74-62z", DK2), f("M32 70c0-24 20-32 78-32 48 0 60 8 60 32 0 32-16 50-76 50-46 0-62-20-62-50z", BL), f("M34 82c20-8 34-20 50-20s20 12 40 10 30-8 45-4c-3 32-19 50-75 50-40 0-56-12-60-36z", TE), f(O(116, 62, 13), BU), f(L2(88, 118, 104, 78, 112, 78, 136, 114), DK2), wl2("M108 84l-2 8M106 98l-2 12", WH2, 2.4), k("M40 132c-8 16-8 30-20 44", 9)]);
+  S12("carwash", "غسل السيارة", "Car wash", "car carkey", () => [bk("M22 96l20-34c4-6 10-8 18-8h76c10 0 16 4 22 12l16 28c10 2 14 8 14 18v28H14v-26c0-10 2-16 8-18z", SK), bk("M52 66h42v26H38zM102 66h34l18 26h-52z", WH2, 2.2), bk(O(52, 142, 18), DK2), f(O(52, 142, 8), CR), bk(O(150, 142, 18), DK2), f(O(150, 142, 8), CR), ...[[30, 56, 9], [70, 40, 12], [96, 48, 8], [150, 48, 11], [176, 78, 8], [20, 84, 6]].map(([x, y, r]) => [bk(O(x, y, r), WH2, 2), f(O(x - r * 0.3, y - r * 0.3, r * 0.25), SK)]), f("M60 6c-8 10-8 16 0 16s8-6 0-16zM112 8c-8 10-8 16 0 16s8-6 0-16zM164 14c-8 10-8 16 0 16s8-6 0-16z", PE)]);
+  S12("charger", "شاحن سيارة كهربائية", "EV charger", "car drive", () => [bk(R(48, 20, 76, 156, 12), CR), bk(R(60, 34, 52, 40, 5), DK2, 2.2), f(L2(90, 38, 76, 58, 86, 58, 82, 72, 98, 50, 88, 50), BU), f(R(62, 88, 48, 6, 3), SA), f(R(62, 100, 32, 6, 3), SA), k("M124 70c40-4 40 30 30 60s-4 44 14 38", 5), bk(R(158, 142, 24, 30, 5), PE), k("M164 142v-10M176 142v-10", 4), k("M34 178h104", 6)]);
+  S12("fuel", "خزان وعداد بنزين", "Fuel pump", "car travel", () => [bk(R(34, 22, 88, 154, 8), WI), bk(R(48, 36, 60, 40, 4), WH2), wl2("M56 60h16M80 60h20M56 48h44", DK2, 3), f(O(78, 118, 22), BU), f("M78 102c-12 16-12 26 0 26s12-10 0-26z", WI), k("M122 60l22 20v74c0 16 24 16 24 0V92l-20-24", 5), k("M24 178h108", 7)]);
+  S12("dice", "معطر سيارة برتقالة", "Orange-slice car freshener", "car perfume carkey", () => [k("M100 4c-26 18-26 30 0 38", 3), bk("M24 84a76 76 0 0 0 152 0z", TE), f("M36 90a64 64 0 0 0 128 0z", BU), k("M100 90v62M100 90l-46 44M100 90l46 44M36 90h128", 2.4), bk(R(88, 38, 24, 46, 6), SA), wl2("M150 30c10-6 4-14 14-20M166 52c10-6 4-14 14-20M34 50c-10-6-4-14-14-20", PE, 3)]);
+  S12("roadtrip", "سيارة وجنط عالسقف", "Loaded car for a trip", "car travel suv family", () => [bk(R(52, 22, 40, 30, 4), WO), bk(R(94, 12, 46, 40, 5), RO), k("M106 12v-6h20v6M94 30h46M60 22v30M84 22v30", 2.6), k("M42 54h112", 5), bk("M18 104l22-40c2-6 8-8 14-8h84c8 0 14 4 18 10l20 34c10 2 14 8 14 16v30H12v-26c0-8 2-14 6-16z", SA), bk("M50 68h40v28H36zM98 68h38l18 28H98z", WH2, 2.2), bk(O(50, 148, 20), DK2), f(O(50, 148, 9), CR), bk(O(150, 148, 20), DK2), f(O(150, 148, 9), CR), f(R(174, 112, 14, 9, 3), BU)]);
+  S12("helmet", "خوذة ماطور", "Motorbike helmet", "motorbike drive", () => [bk("M26 104c0-52 34-80 78-80 46 0 72 34 72 78 0 14-2 24-6 34-4 14-14 20-28 20H66c-24 0-40-22-40-52z", WI), bk("M86 76h90c4 20 2 34-2 46H98c-16 0-24-34-12-46z", DK2), wl2("M106 86h50", SK, 5), wl2("M44 92c4-26 22-46 50-50M54 102c4-20 16-34 34-40", BU, 5), k("M70 156c10 10 60 12 84 0", 4)]);
+  S12("tuning", "شواحي وجنط عدد", "Toolbox and tyre", "car drive", () => [bk(O(134, 126, 52), DK2), bk(O(134, 126, 28), SK), k(N5(5, (i) => {
+    const a = (i * 72 - 90) * Math.PI / 180;
+    return `M134 126L${f15(134 + Math.cos(a) * 26)} ${f15(126 + Math.sin(a) * 26)}`;
+  }), 5), f(O(134, 126, 7), CR), bk(R(12, 106, 92, 66, 5), WI), bk(R(12, 92, 92, 20, 4), TE), k("M40 92V78h36v14", 5), bk(R(50, 106, 16, 14, 2), BU, 2)]);
+  CAT = "home";
+  ST = "clean,scrapbook,editorial";
+  S12("door", "باب البيت", "Front door", "home villa housekey", () => [bk(R(50, 24, 100, 156), CR), bk("M62 180V70c0-46 76-46 76 0v110z", PE), bk(R(74, 100, 22, 60, 2), "#2f6d6a", 2), bk(R(104, 100, 22, 60, 2), "#2f6d6a", 2), bk("M78 84c0-26 44-26 44 0z", BU, 2), f(O(128, 128, 5), GO), bk(R(40, 178, 120, 12, 2), SK), bk(L2(14, 178, 40, 178, 36, 150, 18, 150), TE), f(O(27, 134, 20), SA), k("M27 150v-22M27 140l-10-10M27 136l10-10", 2.2), bk(O(100, 46, 10), BU, 2)]);
+  S12("lampfloor", "أباجورة ومقعد", "Floor lamp and pouf", "living home decor calm", () => [bk(L2(34, 20, 90, 20, 108, 74, 16, 74), BU), k("M62 74v106M34 182h56", 5), bk("M104 128c0-14 76-14 76 0v42c0 12-76 12-76 0z", RO), wl2("M116 134v40M132 138v40M150 138v40M166 134v40", WH2, 2.2), f(O(142, 128, 38, 10), BL), k(O(142, 128, 38, 10), 2.6)]);
+  S12("fireplace", "مدفأة", "Fireplace", "living home calm family", () => [bk(R(16, 40, 168, 16, 3), WO), bk(R(28, 56, 144, 126), CR), bk("M58 182v-64c0-40 84-40 84 0v64z", DK2), f("M100 116c-24 24-26 38-18 52h36c10-16 4-30-6-36 0 8-4 12-8 12 2-10 0-20-4-28z", TE), f("M100 142c-10 12-10 18-6 26h14c4-8 2-14-2-18-2 4-4 4-6-8z", BU), k("M68 174h64M74 168l50 10", 5), bk(R(44, 14, 14, 26, 2), SA, 2.2), bk(O(142, 26, 13), BL, 2.2)]);
+  S12("bathtub", "بانيو وفقاعات", "Bathtub", "home spa calm", () => [bk("M20 98h160c0 46-18 66-46 66H66c-28 0-46-20-46-66z", WH2), bk(R(12, 88, 176, 14, 7), CR), k("M58 164l-8 18M142 164l8 18", 6), k("M160 88V50c0-16-24-16-24 0", 6), ...[[54, 76, 15], [80, 68, 19], [106, 76, 14], [68, 54, 9], [124, 80, 9], [96, 48, 6]].map(([x, y, r]) => [bk(O(x, y, r), SK, 2), f(O(x - r * 0.35, y - r * 0.35, r * 0.25), WH2)])]);
+  S12("stairs", "درج وإضاءة", "Staircase", "home villa decor", () => [f(L2(20, 184, 20, 160, 52, 160, 52, 136, 84, 136, 84, 112, 116, 112, 116, 88, 148, 88, 148, 64, 184, 64, 184, 184), CR), k(L2(20, 184, 20, 160, 52, 160, 52, 136, 84, 136, 84, 112, 116, 112, 116, 88, 148, 88, 148, 64, 184, 64, 184, 184), 3), k("M26 110L160 14M36 160v-56M68 136V80M100 112V58M132 88V36M164 64V16", 4), ...[0, 1, 2, 3].map((i) => f(R(26 + i * 32, 164 - i * 24, 22, 5, 2), BU))]);
+  S12("rug", "سجادة ووسادات", "Cushions on a rug", "living bedroom decor home", () => [bk(L2(26, 134, 174, 134, 194, 180, 6, 180), WI), wl2("M34 146h132M24 160h152", BU, 3), k(N5(12, (i) => `M${10 + i * 16} 180v8`), 2), ro(-10, 70, 90, bk("M34 56c10 6 60 6 72 0-4 20-4 50 0 70-14-4-60-4-72 0 4-20 4-50 0-70z", SA)), ro(9, 130, 100, [bk("M100 66c10 6 50 6 62 0-4 18-4 44 0 62-12-4-50-4-62 0 4-18 4-44 0-62z", BL), wl2("M112 80l38 34M150 80l-38 34", RO, 3)])]);
+  S12("washer", "غسالة ومنشفات", "Laundry", "home", () => [bk(R(30, 40, 110, 140, 8), WH2), k("M30 68h110", 2.6), f(O(48, 54, 6), RO), f(O(66, 54, 6), SA), f(R(92, 48, 36, 12, 3), SK), bk(O(85, 122, 38), SK), bk(O(85, 122, 27), PE, 2.2), wl2("M66 126c10-10 18 8 38-4", WH2, 4), bk(R(146, 150, 44, 30, 6), BU), bk(R(148, 134, 40, 18, 7), BL), bk(R(150, 118, 36, 18, 7), SA)]);
+  S12("kettle", "كتلي وفرن", "Kettle on the stove", "kitchen tea home", () => [bk("M48 116c0-50 88-50 88 0v28H48z", RO), k("M60 74c10-40 56-40 66 0", 5), bk("M136 104l34-24 6 12-40 38z", RO), bk(O(92, 78, 9), DK2), f("M58 112c2-16 12-24 24-26", WH2), wl2("M60 118c0-16 8-26 20-30", WH2, 4), bk(R(18, 144, 152, 40, 5), DK2), ...[42, 72, 116, 146].map((x) => bk(O(x, 168, 8), CR, 2)), f("M70 144c4-8 8-8 10 0M100 144c4-8 8-8 10 0", BU), steam(176, 66)]);
+  S12("mailbox", "صندوق بريد وعنوان", "Letterbox", "home letters housekey", () => [k("M92 118v70", 9), bk("M24 118V74c0-34 48-34 48 0v44z", SK), bk("M48 48h84c16 0 28 12 28 28v42H72V74c0-16-10-26-24-26z", PE), k("M34 84h28", 4), bk(R(130, 40, 8, 40), WI, 2), bk(L2(138, 40, 166, 40, 166, 58, 138, 58), WI, 2.2), ro(-10, 46, 70, [bk(R(18, 50, 44, 28, 2), WH2, 2.2), k("M18 50l22 16 22-16", 2)]), f("M80 188c-14-20-28-16-40-22 4 14 20 24 40 22zM104 188c14-20 28-16 40-22-4 14-20 24-40 22z", SA)]);
+  S12("chandelier", "ثريا", "Chandelier", "decor lux home hall", () => [k("M100 0v44", 4), bk(O(100, 52, 11), GO), k("M100 62v36M100 98c-30 10-60 4-64-20M100 98c30 10 60 4 64-20M100 98c-14 4-30-2-32-22M100 98c14 4 30-2 32-22", 4), ...[36, 68, 132, 164].map((x) => [bk(R(x - 5, x === 36 || x === 164 ? 56 : 54, 10, 22, 2), CR, 2), f(`M${x} ${x === 36 || x === 164 ? 36 : 34}c-8 10-6 18 0 18s8-8 0-18z`, BU)]), ...[52, 76, 100, 124, 148].map((x, i) => [k(`M${x} ${[92, 100, 104, 100, 92][i]}v12`, 1.8), bk(`M${x} ${[104, 112, 116, 112, 104][i]}l7 14-7 12-7-12z`, SK, 1.8)])]);
+  CAT = "wedding";
+  ST = "coquette,luxury,film";
+  S12("henna", "صينية حنة وشموع", "Henna tray", "wedding engagement party", () => [bk(O(100, 146, 88, 32), GO), f(O(100, 142, 74, 23), "#f3dc9c"), bk("M66 132c0-24 68-24 68 0 0 14-68 14-68 0z", SA), f(O(100, 122, 30, 9), "#5b7a4a"), ...[[34, 128], [166, 128], [58, 156], [142, 156]].map(([x, y]) => [bk(R(x - 7, y - 32, 14, 32, 2), WH2, 2), f(`M${x} ${y - 52}c-7 10-6 16 0 16s7-6 0-16z`, BU)]), f(heart(100, 120, 9), WI), ...[[82, 160], [116, 162], [100, 168]].map(([x, y]) => f(O(x, y, 5), RO))]);
+  S12("zaffa", "دف وزفة", "Wedding drum", "wedding music party", () => [ro(-10, 80, 90, [bk(O(80, 92, 66), WO), bk(O(80, 92, 54), CR), ...[0, 60, 120, 180, 240, 300].map((a) => bk(O(f15(80 + Math.cos(a * Math.PI / 180) * 60), f15(92 + Math.sin(a * Math.PI / 180) * 60), 7), GO, 1.8)), f(heart(80, 90, 20), WI)]), wl2("M150 40c16 10 18 28 14 44M168 24c22 18 26 44 18 70", RO, 4), bk("M118 180c20-34 40-44 66-46l-4 22c-24 2-40 10-54 28z", BL)]);
+  S12("veil", "طرحة وتاج", "Veil and tiara", "wedding wdress jewelry", () => [b("M48 70C10 110 14 160 26 192h148c12-32 16-82-22-122-18-20-86-20-104 0z", WH2), k("M48 70C10 110 14 160 26 192M152 70c38 40 34 90 22 122M70 60c-16 40-18 88-12 130M130 60c16 40 18 88 12 130", 2.2), bk("M44 74c30-20 82-20 112 0l-6-40-18 18-14-30-18 26-18-26-14 30-18-18z", GO), ...[[56, 36], [82, 24], [100, 50], [118, 24], [144, 36]].map(([x, y]) => bk(O(x, y, 5), SK, 1.8)), wl2("M30 184c10-8 14 4 24-2s14 6 24 0 14 6 24 0 14 6 24 0 14 6 24 0 10 2 18 0", BL, 3)]);
+  S12("dance", "أول رقصة", "First dance", "wedding love", () => [bk("M62 74c-10 18-12 60-20 108h64c-2-44-6-88-20-108z", WH2), bk("M108 70h32c10 10 12 40 10 58l-6 54h-14l-6-44-6 44h-14V80z", DK2), bk(O(74, 48, 17), WO), f("M56 48c0-26 36-26 36 0-6-10-26-12-30-4 0 12-2 24-8 28z", "#5b3a2a"), bk(O(122, 44, 16), WO), f("M106 42c0-22 32-22 32-2-8-6-22-8-32 2z", "#2b2130"), k("M88 86c14 4 24 0 30-10M84 98c14 10 28 6 34-2", 6), f(heart(98, 18, 10), RO), f(star(30, 60, 6), GO), f(star(170, 50, 7), GO), f(star(172, 120, 5), GO)]);
+  S12("car-wedding", "سيارة العرسان", "Just-married car", "wedding car", () => [bk("M22 92l24-36c4-6 10-8 18-8h64c10 0 16 4 22 12l18 28c10 2 16 8 16 18v30H12v-28c0-10 2-14 10-16z", WH2), bk("M54 60h40v28H36zM102 60h28l20 28h-48z", SK, 2.2), bk(O(50, 138, 19), DK2), f(O(50, 138, 9), CR), bk(O(148, 138, 19), DK2), f(O(148, 138, 9), CR), bk("M96 40c-20-16-30-4-24 8 6 8 18 4 24-4 6 8 18 12 24 4 6-12-4-24-24-8z", RO), f(O(96, 44, 5), WI), k("M8 128c-8 10 0 20-6 30M14 134c-4 12 4 20 0 32", 2), bk(R(-4, 158, 10, 14, 2), SA, 1.8), bk(R(10, 166, 10, 14, 2), BU, 1.8), wl2("M150 96c10-12 20 4 32-6", RO, 3)]);
+  S12("dates-gifts", "جهاز العروس", "Trousseau chest", "wedding gift", () => [bk("M22 92c0-34 156-34 156 0z", WO), bk(R(22, 92, 156, 86, 4), WO), k("M22 92h156M48 74v104M152 74v104", 3), bk(R(86, 84, 28, 26, 3), GO), f(O(100, 96, 4)), b("M50 92c6-24 30-22 34-4M110 90c4-22 30-26 38 2", BL), wl2("M54 88c8-14 22-14 28-4M114 86c6-14 22-16 30 2", RO, 3), bk(heart(100, 146, 16), RO, 2.2), f(star(70, 144, 6), BU), f(star(130, 144, 6), BU)]);
+  S12("petals", "سلة ورود", "Flower-girl basket", "wedding flowers bouquet", () => [k("M46 104C46 10 154 10 154 104", 5), bk(L2(34, 104, 166, 104, 146, 178, 54, 178), WO), wl2("M40 122h120M46 140h108M50 158h100M70 106l8 70M100 106v70M130 106l-8 70", CR, 2), ...[[58, 96, RO], [82, 88, BL], [106, 92, WH2], [130, 88, RO], [146, 98, BL], [94, 102, WI]].map(([x, y, c2]) => [bk(O(x, y, 14), c2, 2.2), wl2(`M${x - 6} ${y}c4-8 12-4 8 2-2 4-6 2-5-1`, K2, 1.6)]), f(O(24, 184, 6, 3), RO), f(O(176, 188, 6, 3), BL)]);
+  S12("perfumeoud", "مبخرة وعود", "Incense burner", "wedding perfume calm iraq", () => [bk(L2(66, 118, 134, 118, 146, 176, 54, 176), WI), bk(L2(54, 84, 146, 84, 132, 120, 68, 120), GO), k("M54 84l-8-16M146 84l8-16M86 84l-3-14M114 84l3-14", 4), f(R(88, 134, 24, 28, 3), GO), f(star(100, 148, 8), WH2), f(O(92, 80, 8, 5), DK2), f(O(108, 78, 8, 5), TE), wl2("M100 62c-16-14 14-22 0-40s8-14 4-20M118 58c-10-10 10-16 2-28", SK, 5)]);
+  S12("sofrah", "كوش وكراسي العرسان", "Wedding stage", "wedding hall", () => [bk("M20 170V70c0-70 160-70 160 0v100z", BL), wl2("M36 170V74c0-52 128-52 128 0v96", WH2, 5), bk("M56 96c0-22 40-22 40 0v40H56zM104 96c0-22 40-22 40 0v40h-40z", WI), bk(R(50, 134, 50, 18, 6), RO), bk(R(100, 134, 50, 18, 6), RO), k("M56 152v18M94 152v18M106 152v18M144 152v18", 4), bk(R(8, 170, 184, 14, 2), GO), ...[[30, 60, WH2], [48, 36, RO], [74, 22, WH2], [100, 18, RO], [126, 22, WH2], [152, 36, RO], [170, 60, WH2]].map(([x, y, c2]) => bk(O(x, y, 12), c2, 2))]);
+  CAT = "business";
+  ST = "clean,editorial,collage";
+  S12("kiosk", "كشك مشروعي", "Market stall", "project boutique cafe", () => [k("M28 74v110M172 74v110", 6), bk(R(22, 116, 156, 62, 3), WO), ...[0, 1, 2, 3, 4, 5].map((i) => bk(`M${16 + i * 28} 34h28v38c0 12-28 12-28 0z`, i % 2 ? WH2 : RO, 2.2)), bk(R(52, 132, 96, 28, 3), CR, 2.2), wl2("M64 146h72", WI, 5), ...[[46, 104, SA], [72, 102, BU], [100, 104, PE], [128, 102, BL], [152, 104, SA]].map(([x, y, c2]) => bk(R(x - 9, y - 10, 18, 22, 3), c2, 2))]);
+  S12("delivery", "سكوتر توصيل", "Delivery scooter", "onlineshop packaging project", () => [bk(R(18, 46, 60, 52, 5), RO), k("M18 66h60", 2.4), f(heart(48, 82, 9), WH2), bk("M66 108h52l14-46h14l-12 70c-2 14-10 18-20 18H54c0-20 2-36 12-42z", PE), k("M132 62l-8-14h22M146 62h10", 5), bk(O(48, 158, 22), DK2), f(O(48, 158, 9), CR), bk(O(148, 158, 22), DK2), f(O(148, 158, 9), CR), bk(O(148, 78, 7), BU, 2), wl2("M4 90h10M0 106h12M4 122h8", SK, 4)]);
+  S12("receipt", "فاتورة ومكينة كارت", "Card reader and receipt", "project money boutique", () => [bk("M60 6h64v70H60z", WH2), wl2("M70 20h44M70 32h30M70 44h44M70 56h20", DK2, 3), bk(R(44, 60, 96, 126, 10), DK2), f(R(56, 74, 72, 34, 3), SK), wl2("M66 92l8 8 16-18", PE, 4), ...[0, 1, 2].map((r) => [0, 1, 2].map((c2) => f(R(58 + c2 * 24, 118 + r * 18, 18, 12, 3), r === 2 && c2 === 2 ? SA : r === 2 && !c2 ? RO : CR))), ro(14, 160, 120, [bk(R(134, 96, 56, 38, 4), BU), f(R(134, 104, 56, 8), WI), f(R(142, 120, 18, 6), WH2)])]);
+  S12("sewing", "ماكينة خياطة", "Sewing machine", "fashion project art", () => [bk("M26 54h112c22 0 32 12 32 34v54h-32v-40H70c-10 0-14 8-14 18v6H34c-6 0-8-4-8-10z", PE), bk(R(14, 142, 172, 28, 5), WO), bk(O(174, 88, 15), GO), f(O(174, 88, 5)), k("M46 126v16M46 126l-6-6h12z", 3), bk(R(92, 34, 20, 20, 2), RO), k("M96 34v-8h12v8M92 44C60 20 40 40 42 100", 2), wl2("M80 72h44M80 82h30", BU, 3), bk("M14 150c-10 8-6 22 6 24l70-4-20-20z", BL)]);
+  S12("lathe", "صابون وشموع شغل إيد", "Handmade soap", "project packaging", () => [ro(-8, 70, 140, [bk(R(20, 112, 92, 52, 8), BL), wl2("M34 128h64M34 140h40", WH2, 4), f(R(20, 128, 92, 20), CR), k("M20 128h92M20 148h92", 2.2), f(O(66, 138, 5), RO)]), bk(R(118, 92, 56, 82, 6), CR), f(R(124, 122, 44, 28, 2), SA), wl2("M132 136h28", WH2, 4), k("M146 92V78", 3), f("M146 52c-10 14-8 24 0 24s10-10 0-24z", BU), ...[[36, 86, 10], [58, 72, 7], [82, 84, 12], [100, 62, 6]].map(([x, y, r]) => bk(O(x, y, r), SK, 1.8))]);
+  S12("contract", "عقد وتوقيع", "Signed contract", "office project law", () => [ro(-5, 90, 100, [bk(R(30, 14, 116, 160, 3), WH2), wl2("M46 36h84M46 52h84M46 68h62M46 84h84M46 100h50", SK, 4), wl2("M46 142c10-20 14 10 22-4s8 8 18 0 10 4 22-2", PE, 3), k("M44 154h76", 2)]), bk(O(142, 142, 19), WI), f(star(142, 142, 10), GO), k("M130 158l-6 24 16-10M154 158l6 24-16-10", 3), ro(32, 160, 90, [bk(R(154, 24, 14, 90, 3), DK2), bk(L2(154, 114, 168, 114, 161, 134), GO, 2)])]);
+  S12("chartup", "مبيعات صاعدة", "Sales going up", "project money trophy", () => [bk(R(10, 24, 180, 130, 6), WH2), wl2("M24 60h152M24 90h152M24 120h152", "#e3dccf", 2), ...[[34, 40, SA], [64, 56, BU], [94, 70, PE], [124, 88, RO]].map(([x, q, c2]) => bk(R(x, 144 - q, 20, q, 2), c2, 2.2)), k("M30 96l40-14 30-22 52-28M138 28l18 2-4 18", 4.5), k("M70 154l-20 30M130 154l20 30M100 154v24", 4)]);
+  S12("label-printer", "ليبلات وبراند", "Labels and tags", "packaging project design", () => [ro(-14, 70, 90, [bk("M28 60l28-24h62v100H28z", BL), f(O(54, 62, 7), WH2), k(O(54, 62, 7), 2.2), wl2("M46 92h54M46 106h40", WI, 4), k("M52 58C40 30 20 30 12 12", 2.2)]), ro(12, 140, 130, [bk(O(142, 128, 38), CR), k(O(142, 128, 31), 1.6), f(heart(142, 128, 13), RO)]), bk(R(24, 150, 90, 26, 13), PE), wl2("M42 163h54", WH2, 4)]);
+  S12("podiumwin", "منصة فوز", "Winner’s podium", "trophy office gym", () => [bk(R(12, 124, 58, 58), SK), bk(R(70, 92, 60, 90), BU), bk(R(130, 142, 58, 40), TE), wl2("M96 112l8-6v34M34 146c12-8 18 4 4 14l-4 4h16M152 154h14l-8 8c12 0 10 14-6 10", DK2, 3.4), bk("M80 28h40v18c0 28-40 28-40 0z", GO), k("M80 32c-16 0-14 22 4 22M120 32c16 0 14 22-4 22M100 66v14M86 82h28", 4), f(star(100, 42, 9), WH2), f(star(40, 90, 7), RO), f(star(160, 104, 7), RO)]);
+  CAT = "style";
+  ST = "editorial,coquette,clean";
+  S12("jacket", "سترة جينز", "Denim jacket", "fashion", () => [bk("M62 24l-38 24-16 90 28 8 8-34v72h112v-72l8 34 28-8-16-90-38-24-18 14H80z", PE), k("M100 38v146M62 24l24 34 14-20 14 20 24-34", 2.8), bk(R(58, 84, 30, 28, 2), "#3f7f7c", 2), bk(R(112, 84, 30, 28, 2), "#3f7f7c", 2), wl2("M56 172h88", BU, 2), ...[70, 100, 130, 158].map((y) => f(O(107, y, 3.4), GO))]);
+  S12("skirt", "تنورة وبلوزة", "Blouse and skirt", "fashion dress", () => [bk("M70 14l-34 20 6 44 18-4v34h80V74l18 4 6-44-34-20c-10 14-50 14-60 0z", WH2), bk("M60 106h80l34 80H26z", RO), wl2("M76 112l-20 70M92 112l-8 72M108 112l8 72M124 112l20 70", WI, 2.6), bk(R(58, 98, 84, 12, 3), WI, 2.2), bk("M100 26c-14-8-20 2-14 8 6 4 12 0 14-4 2 4 8 8 14 4 6-6 0-16-14-8z", DK2, 2)]);
+  S12("hanger", "علاگة ملابس", "Clothes rail", "fashion shopping boutique", () => [k("M16 24h168M26 24v160M174 24v160M14 186h24M162 186h24", 5), ...[[60, RO, "M44 52l-10 16v78h52V68L76 52z"], [104, SA, "M88 52l-8 14 6 28-14 72h64l-14-72 6-28-8-14z"], [148, BU, "M134 52l-8 14v64h44V66l-8-14z"]].map(([x, c2, d]) => [k(`M${x} 24v14M${x} 38l-20 14h40z`, 2.6), bk(d, c2)])]);
+  S12("boots", "بوت جلد", "Leather boots", "shoes fashion", () => [bk("M36 26h44v92c14 14 34 12 36 34v14H34c-4-40 6-80 2-140z", WO), bk("M112 34h42v84c12 14 32 12 34 32v14h-76c-4-36 4-76 0-130z", "#a8703f"), k("M34 166h82M112 164h76", 7), k("M36 44h44M112 52h42M66 60v34M142 66v30", 2.4), wl2("M46 36v80", BU, 2)]);
+  S12("belt", "أحزمة وساعة", "Belts", "fashion watches menswear", () => [bk("M100 100m-70 0a70 62 0 1 1 140 0a70 62 0 1 1-140 0zM100 100m-50 0a50 43 0 1 0 100 0a50 43 0 1 0-100 0z", WO), f(O(100, 100, 48, 41), "none"), wl2(O(100, 100, 60, 52), BU, 2), bk(R(78, 142, 44, 34, 5), GO), f(R(87, 150, 26, 18, 3), "#f6ead0"), k("M100 150v18", 4), ...[142, 156, 168].map((x, i) => f(O(x, 142 - i * 16, 3)))]);
+  S12("scarf", "لفاف وقفازات", "Scarf and gloves", "fashion snow", () => [bk("M40 40c30-22 90-22 120 0l-8 32c-30-16-74-16-104 0z", WI), bk("M112 60l30 6-6 116h-40z", WI), wl2("M108 84h30M106 108h30M104 132h30M102 156h30", BU, 5), k("M98 182v10M108 182v10M118 182v10M128 182v10", 2.6), bk("M22 106c0-12 14-12 14 0v18l8-10c8-6 14 2 10 10l-14 26v26H18v-40z", SA), bk("M66 112c0-10 14-10 14 0v20l-8 22v24H54v-30z", SA, 2.4)]);
+  S12("cap", "كاب ونظارة", "Cap", "fashion menswear sun", () => [bk("M24 104c0-48 34-68 76-68s66 26 66 62v14H24z", PE), bk("M24 108c50-8 100-8 142 2 18 4 28 16 24 24-40-14-110-16-160-8-10-2-10-14-6-18z", DK2), k("M96 36c-14 16-20 40-20 68M100 36c18 14 26 36 28 66", 2.2), bk(O(98, 35, 6), BU, 2), bk(star(100, 78, 14), BU, 2.2), bk(R(30, 142, 58, 30, 12), WI), bk(R(104, 142, 58, 30, 12), WI), k("M88 152c4-6 12-6 16 0", 4)]);
+  S12("necklace", "قلادة وأقراط", "Necklace and earrings", "jewelry lux gold", () => [wl2("M30 20c0 100 140 100 140 0", GO, 5), k("M30 20c0 100 140 100 140 0", 1.4), ...[[58, 72], [78, 86], [122, 86], [142, 72]].map(([x, y]) => bk(O(x, y, 6), WH2, 1.8)), bk(L2(100, 90, 116, 108, 100, 138, 84, 108), PE), wl2("M92 108h16M100 96v36", WH2, 2), ...[44, 156].map((x) => [k(`M${x} 132c-8-10 8-14 6-2`, 2.4), bk(O(x, 150, 9), GO, 2.2), bk(`M${x} 160c-9 14-8 22 0 22s9-8 0-22z`, RO, 2.2)])]);
+  CAT = "beauty";
+  ST = "coquette,clean,dreamy";
+  S12("dryer", "سشوار ومشط", "Hair dryer and brush", "hair beauty", () => [bk("M20 50h84c30 0 44 14 44 34s-14 34-44 34H20c10-22 10-46 0-68z", RO), bk(O(112, 84, 20), BL, 2.2), k("M104 84h16M112 76v16", 3), bk(L2(92, 118, 122, 116, 114, 178, 94, 178), DK2), f(R(100, 132, 10, 14, 3), RO), wl2("M2 62h10M-2 84h12M2 106h10", SK, 4), ro(20, 164, 130, [bk(R(158, 130, 12, 60, 6), WO), bk(R(146, 78, 36, 58, 16), CR), k(N5(4, (i) => `M152 ${90 + i * 11}h24`), 2)])]);
+  S12("mask-face", "ماسك وجه وخيار", "Face mask and cucumber", "skincare spa calm", () => [bk("M50 82c0-70 100-70 100 0 0 54-22 92-50 92S50 136 50 82z", WO), f("M58 88c2-24 24-30 42-30s40 6 42 30c0 44-18 74-42 74S58 132 58 88z", SA), bk("M42 74c-6-60 122-60 116 0-20-22-96-22-116 0z", WH2), k("M60 46c20-10 60-10 80 0", 2.4), ...[78, 122].map((x) => [bk(O(x, 90, 15), "#d5e8b9", 2.2), f(O(x, 90, 8), "#e9f4d4"), f(O(x - 3, 88, 1.6), SA), f(O(x + 4, 92, 1.6), SA)]), wl2("M86 134c8 8 20 8 28 0", WI, 4)]);
+  S12("lashes", "رموش وآيلاينر", "Lashes and eyeliner", "makeup beauty", () => [bk("M16 96c40-52 118-52 168 0-46 40-124 40-168 0z", WH2), bk(O(100, 94, 27), PE), f(O(100, 94, 12)), f(O(108, 84, 6), WH2), k("M16 96c40-52 118-52 168 0", 6), k("M34 78L20 58M54 64L42 40M78 54l-6-26M102 50V22M126 54l8-26M148 64l14-22M166 80l18-18", 4.5), ro(-24, 120, 160, [bk(R(66, 152, 90, 12, 4), DK2), bk(L2(66, 152, 66, 164, 40, 158), BU, 2)])]);
+  S12("jade", "رولر وحجر قوا شا", "Face roller and gua sha", "skincare spa", () => [ro(36, 80, 100, [bk(R(58, 32, 44, 26, 12), SA), k("M54 45h-6v28h32M106 45h6v28H80", 3.4), bk(R(72, 72, 16, 84, 7), GO), bk(R(66, 154, 28, 18, 8), SA)]), bk("M124 100c10-26 50-22 58 2 8 26-6 34-2 52 2 14-22 22-34 8-8-10 2-20-8-28s-18-20-14-34z", RO), wl2("M138 104c8-10 20-10 28-2", WH2, 4)]);
+  S12("sunscreen", "واقي شمس", "Sunscreen", "skincare sun beach", () => [bk(O(56, 60, 24), BU), wl2(N5(10, (i) => {
+    const a = i * Math.PI / 5;
+    return `M${f15(56 + Math.cos(a) * 31)} ${f15(60 + Math.sin(a) * 31)}L${f15(56 + Math.cos(a) * 43)} ${f15(60 + Math.sin(a) * 43)}`;
+  }), BU, 5), bk(L2(94, 56, 158, 56, 150, 160, 102, 160), TE), bk(R(106, 160, 40, 22, 4), CR), f(O(126, 98, 17), BU), wl2("M112 128h28M116 140h20", WH2, 4), wl2("M20 150c14-10 22 10 36 0s22 10 34 0", PE, 4)]);
+  S12("brushes", "فرش مكياج بكوب", "Makeup brushes", "makeup beauty", () => [...[[56, -14, RO, 26], [84, -5, BL, 34], [112, 4, TE, 28], [140, 13, LI, 22]].map(([x, a, c2, h2]) => ro(a, x, 130, [bk(`M${x - 11} ${60 - h2}c0-24 22-24 22 0l-4 32h-14z`, c2, 2.4), bk(R(x - 7, 92 - h2, 14, 18, 1), GO, 2), bk(R(x - 5, 110 - h2, 10, 60), DK2, 2)])), bk(L2(46, 112, 154, 112, 144, 184, 56, 184), CR), f(L2(50, 136, 150, 136, 147, 158, 53, 158), RO), f(heart(100, 146, 8), WH2)]);
+  S12("facialbar", "بلسم شفايف وقلب", "Lip balm", "makeup skincare", () => [bk(R(34, 84, 46, 94, 6), PE), bk(R(38, 60, 38, 26, 3), CR), bk("M42 60V38c0-18 30-24 30-4v26z", RO), wl2("M48 104h18M48 116h18", WH2, 4), bk(O(138, 122, 46, 40), BL), bk(O(138, 114, 38, 30), RO), f(O(138, 112, 28, 20), "#f3b6bd"), wl2("M120 106c6-8 16-10 24-8", WH2, 4), f(star(110, 50, 8), GO), f(star(160, 60, 6), GO)]);
+  S12("massage", "حجر ساخن وزيت", "Spa stones and oil", "spa calm beauty", () => [bk(O(74, 164, 58, 18), DK2), bk(O(76, 138, 44, 15), "#6b6480"), bk(O(74, 116, 30, 12), SK), f("M74 104c-6-26 6-40 26-44-2 22-8 36-26 44zM72 104c-20-6-28-20-26-38 16 6 26 18 26 38z", SA), bk("M140 90h30v14c12 8 14 18 14 30v42h-58v-42c0-12 2-22 14-30z", BU), bk(R(144, 72, 22, 20, 3), WO), wl2("M138 146h34", WH2, 5)]);
+  CAT = "food";
+  ST = "scrapbook,clean,film";
+  S12("icedcoffee", "آيس كوفي", "Iced coffee", "cafe drink", () => [k("M112 6l-14 60", 5), bk(L2(54, 54, 146, 54, 134, 184, 66, 184), "#efe3d3"), f(L2(60, 84, 141, 84, 132, 180, 69, 180), WO), f("M60 84c16 14 26-6 40 6s26-6 41-4l-2 22c-20 10-30-8-44 2s-24-2-33 2z", CR), ...[[78, 74, -10], [104, 78, 14], [124, 72, -4]].map(([x, y, a]) => ro(a, x, y, bk(R(x - 11, y - 11, 22, 22, 4), WH2, 2))), bk(R(48, 44, 104, 12, 5), WH2), k(L2(54, 54, 146, 54, 134, 184, 66, 184), 3)]);
+  S12("latteart", "كوب لاتيه برسمة", "Latte art from above", "cafe tea", () => [bk(O(94, 104, 82), CR), bk(O(94, 104, 62), WH2), bk(O(94, 104, 53), WO), f(heart(94, 100, 30), CR), wl2("M94 74c-22-8-34 14-20 32M94 74c22-8 34 14 20 32", WO, 3), bk(R(158, 92, 36, 22, 10), CR), ro(-28, 150, 170, bk(R(120, 172, 66, 8, 4), SK, 2.2))]);
+  S12("croissant", "كرواسون", "Croissant", "cafe meal", () => [bk("M14 142c-8-24 20-84 70-94 60-12 104 40 104 90-2 14-22 12-30 0-10-20-30-34-56-32-30 0-42 18-50 38-8 14-32 14-38-2z", BU), k("M58 60c4 18 12 34 24 48M96 46c0 20 4 40 12 58M134 58c-6 20-10 34-14 50M36 88c8 10 18 20 30 28M164 88c-8 12-16 20-24 26", 3), wl2("M40 76c10-12 24-20 38-22", WH2, 4)]);
+  S12("icecream", "آيس كريم", "Ice cream cone", "cafe sun friends", () => [bk(L2(58, 96, 142, 96, 100, 192), BU), k("M70 96l44 62M94 96l30 40M130 96l-44 62M106 96l-30 40", 1.8), bk(O(74, 76, 30), BL), bk(O(126, 76, 30), SA), bk(O(100, 46, 32), CR), f("M70 42c2-22 26-30 44-20 12 6 18 16 18 28-8 8-12-4-20 0s-12 8-20 0-16 0-22-8z", "#7a4a35"), bk(O(108, 12, 8), WI, 2), f(R(84, 28, 8, 3), BU), f(R(112, 34, 8, 3), RO), f(R(96, 38, 8, 3), SK)]);
+  S12("pizza", "بيتزا", "Pizza", "meal friends", () => [bk("M100 188L20 52c40-34 120-34 160 0z", BU), bk("M14 54c44-46 128-46 172 0-4 12-14 14-20 8-36-28-96-28-132 0-8 4-16 2-20-8z", WO), ...[[74, 84], [122, 80], [100, 124]].map(([x, y]) => [bk(O(x, y, 14), WI, 2), f(O(x - 4, y - 3, 2.4), BL), f(O(x + 5, y + 4, 2.4), BL)]), f("M96 92c6-8 14-6 16 0-6 4-12 4-16 0zM84 112c4-6 10-6 12 0-4 4-8 4-12 0z", SA), f(O(140, 104, 5), DK2), f(O(60, 104, 5), DK2)]);
+  S12("sushi", "سوشي", "Sushi", "meal friends", () => [bk(R(10, 146, 180, 16, 4), WO), k("M34 162v16M166 162v16", 7), ...[[44, RO], [100, SA], [156, BU]].map(([x, c2]) => [bk(R(x - 24, 98, 48, 46, 8), DK2), bk(O(x, 100, 24, 12), WH2, 2.2), f(O(x, 100, 11, 6), c2)]), ro(-20, 100, 50, [k("M20 44h150M24 58h144", 5)])]);
+  S12("dolma", "دولمة عراقية", "Iraqi dolma", "iraq meal family", () => [bk(O(100, 146, 92, 34), CR), k(O(100, 142, 76, 25), 2), ...[[52, 132, -18, SA], [84, 122, 10, "#6f8a55"], [120, 124, -8, SA], [150, 134, 20, "#6f8a55"], [70, 150, 6, "#6f8a55"], [106, 148, -12, SA], [138, 152, 8, SA]].map(([x, y, a, c2]) => ro(a, x, y, [bk(R(x - 20, y - 10, 40, 20, 9), c2, 2.2), wl2(`M${x - 12} ${y - 4}l8 8M${x} ${y - 6}l8 10`, "#4f6a3e", 1.8)])), bk("M88 88c0-22 34-22 34 0v22H88z", RO), f(R(98, 64, 12, 10, 3), SA), wl2("M64 96c-6-10 6-16 0-28M144 98c-6-10 6-16 0-28", SK, 3.4)]);
+  S12("kunafa", "كنافة وفستق", "Kunafa", "iraq cafe family", () => [bk(O(100, 144, 90, 32), SK), bk(L2(34, 128, 166, 128, 150, 78, 60, 62), "#e09a4a"), bk(L2(34, 128, 166, 128, 166, 148, 34, 148), WH2), wl2("M62 78l-8 40M78 74l-4 48M94 76l0 46M110 80l4 42M126 84l10 38", "#b8702c", 2.2), ...[[82, 92], [104, 98], [124, 104], [70, 108], [96, 114], [140, 116]].map(([x, y]) => f(O(x, y, 4.4, 3), SA)), wl2("M60 148c-4 12 0 18 4 18M120 148c-2 10 2 14 4 14", BU, 5)]);
+  S12("juicebar", "عصير رمان وبرتقال", "Fresh juice", "drink health iraq", () => [bk(L2(34, 62, 94, 62, 86, 182, 42, 182), WH2), f(L2(37, 84, 91, 84, 85, 179, 43, 179), WI), k("M74 62l16-48h16", 4), k(L2(34, 62, 94, 62, 86, 182, 42, 182), 2.8), bk(O(144, 92, 34), TE), bk(O(144, 92, 25), BU, 1.8), k("M144 68v48M120 92h48M127 75l34 34M161 75l-34 34", 1.6), bk(O(134, 156, 28), RO), k("M126 128l4-12 6 8 6-8 2 12", 2.8), f(O(126, 156, 4), WH2), f(O(138, 150, 4), WH2), f(O(138, 164, 4), WH2)]);
+  S12("bbq", "مشاوي وفحم", "Barbecue", "picnic family friends", () => [bk("M22 96h156c0 36-26 54-78 54S22 132 22 96z", DK2), k("M62 146l-22 44M138 146l22 44M100 150v28", 5), f("M50 92c-6-16 8-18 6-32 12 10 16 22 10 32zM96 92c-8-20 10-24 6-42 16 14 20 30 12 42zM142 92c-4-14 8-18 6-30 10 10 14 20 8 30z", TE), k("M14 84h172", 4), ...[44, 84, 124].map((x) => [k(`M${x} 78l44-6`, 2.6), bk(R(x + 4, 66, 12, 14, 3), WO, 1.8), bk(R(x + 18, 64, 10, 14, 3), WI, 1.8), bk(R(x + 30, 63, 10, 14, 3), SA, 1.8)])]);
+  CAT = "travel";
+  ST = "film,scrapbook,collage";
+  S12("camera-map", "خريطة وكاميرا", "Map and camera", "travel photography", () => [bk("M12 60l56-18 60 18 58-18v112l-58 18-60-18-56 18z", CR), k("M68 42v112M128 60v112", 2.2), wl2("M28 84c20-10 30 14 48 4s20-20 40-8 26 24 58 8", PE, 4), wl2("M30 128l24-10M40 138l14-20", SA, 4), bk("M104 92c0-20 28-20 28 0 0 12-14 26-14 26s-14-14-14-26z", RO), f(O(118, 92, 5), WH2), ro(-8, 60, 150, [bk(R(20, 126, 74, 50, 8), DK2), bk(O(57, 152, 17), SK, 2.4), f(O(57, 152, 8)), f(R(30, 120, 20, 8, 2), DK2), f(O(84, 136, 4), BU)])]);
+  S12("balloonair", "منطاد", "Hot-air balloon", "travel sun", () => [bk("M100 10c-50 0-70 34-66 66 4 30 40 50 48 68h36c8-18 44-38 48-68 4-32-16-66-66-66z", RO), f("M100 10c-26 0-36 34-34 66 2 30 20 54 24 68h20c4-14 22-38 24-68 2-32-8-66-34-66z", BU), f("M100 10c-10 0-14 34-13 66 1 30 7 54 9 68h8c2-14 8-38 9-68 1-32-3-66-13-66z", PE), k("M100 10c-50 0-70 34-66 66 4 30 40 50 48 68h36c8-18 44-38 48-68 4-32-16-66-66-66zM84 144l4 22M116 144l-4 22", 2.8), bk(R(84, 164, 32, 26, 4), WO), f("M8 150c0-12 16-14 20-4 10-4 16 8 8 12H12c-4 0-6-4-4-8zM160 40c0-10 14-12 18-4 10-4 14 8 6 12h-20c-4 0-6-4-4-8z", SK)]);
+  S12("ferry", "باخرة وبحر", "Cruise ship", "travel beach", () => [bk("M10 116h180l-20 44H34z", WI), bk(R(40, 84, 122, 32, 3), WH2), bk(R(58, 58, 88, 26, 3), WH2), bk(L2(84, 28, 108, 28, 112, 58, 80, 58), RO), f(R(80, 34, 30, 8), WH2), ...[54, 76, 98, 120, 142].map((x) => bk(O(x, 100, 6), SK, 2)), ...[70, 92, 114].map((x) => f(R(x, 66, 14, 10, 2), PE)), wl2("M96 22c6-10-4-12 4-20M108 20c8-8 0-10 6-16", SK, 4), f("M0 158c16-10 28 8 44 0s28 8 44 0 28 8 44 0 28 8 44 0 16 2 24 2v28H0z", PE), wl2("M20 176c10-6 16 6 28 0M96 178c10-6 16 6 28 0M150 174c10-6 14 4 24 0", WH2, 3)]);
+  S12("trainwin", "قطار سفر", "Train", "travel snow", () => [bk("M14 62h118c36 0 56 26 60 60v28H14z", PE), bk("M138 72c22 4 34 22 38 40h-38z", SK, 2.4), ...[26, 62, 98].map((x) => bk(R(x, 74, 28, 26, 4), WH2, 2.2)), f(R(14, 114, 176, 10), BU), k("M14 114h178M14 124h178", 1.8), ...[38, 74, 126, 160].map((x) => bk(O(x, 156, 11), DK2, 2.4)), k("M0 172h200M10 172v10M40 172v10M70 172v10M100 172v10M130 172v10M160 172v10M190 172v10", 4), f(R(184, 132, 8, 8, 2), BU)]);
+  S12("seashell", "صدف ونجمة بحر", "Shells and starfish", "beach nature sun", () => [bk("M20 130C6 60 66 20 96 90c2 24-14 46-38 50-14 2-30 0-38-10z", BL), k("M58 136C40 110 32 88 34 66M58 136c-4-30 0-52 10-72M58 136c10-24 20-36 34-44", 2.4), bk(star(142, 74, 42, 20), TE), ...[[142, 74], [142, 50], [122, 68], [162, 68], [130, 92], [154, 92]].map(([x, y]) => f(O(x, y, 3), BU)), ro(20, 130, 150, [bk("M92 150c0-24 70-28 78-2-10 24-66 28-78 2z", CR), k("M110 140c6 8 6 18 0 24M128 134c8 10 8 24 0 34M146 134c8 8 8 20 2 30", 2.2)])]);
+  S12("compassmap", "بوصلة", "Compass", "travel camping", () => [bk(O(100, 26, 12), GO), bk(O(100, 108, 78), GO), bk(O(100, 108, 63), CR), k(N5(12, (i) => {
+    const a = i * Math.PI / 6;
+    return `M${f15(100 + Math.cos(a) * 58)} ${f15(108 + Math.sin(a) * 58)}L${f15(100 + Math.cos(a) * (i % 3 ? 52 : 46))} ${f15(108 + Math.sin(a) * (i % 3 ? 52 : 46))}`;
+  }), 3), ro(28, 100, 108, [bk(L2(100, 60, 112, 108, 88, 108), WI, 2.2), bk(L2(100, 156, 112, 108, 88, 108), SK, 2.2)]), f(O(100, 108, 6), DK2), wl2("M54 78c8-14 20-22 34-26", WH2, 4)]);
+  S12("luggage", "جنط سفر مرصوصة", "Stacked suitcases", "travel", () => [bk(R(20, 122, 160, 62, 8), WO), bk(R(34, 68, 132, 54, 8), PE), bk(R(52, 26, 96, 42, 7), RO), k("M86 26V14h28v12M50 122v62M150 122v62M62 68v54M138 68v54", 3.4), bk(O(100, 152, 15), BU, 2.2), k("M92 152h16M100 144v16", 2.4), bk(R(84, 84, 32, 20, 2), WH2, 2), f(heart(100, 93, 6), WI), wl2("M66 46h30", WH2, 4)]);
+  S12("northern", "خيمة وشفق", "Tent under the aurora", "camping travel snow", () => [f(R(8, 10, 184, 176, 14), "#33335c"), wl2("M20 60c30-30 50 20 84-10s50 10 76-14", SA, 13), wl2("M24 84c34-26 50 14 84-12s44 8 66-8", PE, 10), ...[[34, 28], [80, 22], [140, 26], [176, 60], [60, 96], [168, 96]].map(([x, y]) => f(star(x, y, 4, 1.6, 4), WH2)), f("M8 150c40-20 80-8 184-18v40c0 10-4 14-14 14H22c-10 0-14-4-14-14z", WH2), bk(L2(100, 92, 148, 162, 52, 162), TE), bk(L2(100, 104, 116, 162, 84, 162), BU, 2.2), k(R(8, 10, 184, 176, 14), 3)]);
+  CAT = "money";
+  ST = "clean,luxury,editorial";
+  S12("safe", "خزنة", "Safe", "money savings", () => [bk(R(24, 24, 152, 140, 10), DK2), bk(R(40, 40, 120, 108, 6), "#6b6480", 2.4), bk(O(92, 94, 30), SK), k("M92 72v44M70 94h44M76 78l32 32M108 78l-32 32", 3), bk(O(92, 94, 10), GO, 2.2), k("M140 74v40", 7), k("M44 164v18M156 164v18", 9), ...[[176, 170], [188, 176], [180, 158]].map(([x, y]) => bk(O(x - 6, y, 11, 6), GO, 2))]);
+  S12("notes", "رزم نقود", "Bundles of notes", "money", () => [...[[20, 128, SA], [34, 92, "#8fae7f"], [24, 56, SA]].map(([x, y, c2]) => [bk(L2(x, y + 14, x + 20, y, x + 146, y, x + 126, y + 14), WH2, 2.2), bk(R(x, y + 14, 126, 30, 3), c2), k(`M${x + 6} ${y + 24}h114M${x + 6} ${y + 33}h114`, 1.4), bk(R(x + 48, y + 13, 28, 32), BU, 2.2)]), f(star(172, 40, 9), GO), f(star(16, 34, 6), GO)]);
+  S12("goldbars", "سبائك ذهب", "Gold bars", "gold lux money", () => [...[[6, 126], [102, 126], [54, 76]].map(([x, y]) => [bk(L2(x + 16, y, x + 78, y, x + 92, y + 46, x, y + 46), GO), f(L2(x + 22, y + 6, x + 72, y + 6, x + 76, y + 16, x + 18, y + 16), "#f6e2a8"), k(R(x + 30, y + 24, 34, 13, 2), 2)]), wl2("M100 60V36M66 62L54 42M134 62l12-20", GO, 5)]);
+  S12("cards-bank", "كارتات بنك", "Bank cards", "money shopping", () => [ro(-14, 100, 90, [bk(R(20, 40, 140, 86, 9), WI), f(R(20, 56, 140, 16), DK2)]), ro(8, 100, 120, [bk(R(36, 78, 146, 90, 9), PE), bk(R(52, 98, 28, 22, 4), GO, 2), k("M52 109h28M66 98v22", 1.4), wl2("M52 138h22M82 138h22M112 138h22M142 138h22M52 152h50", WH2, 4), f("M160 90l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z", BU)])]);
+  S12("envelopes", "ظروف الادخار", "Saving envelopes", "savings money", () => [...[[24, 26, BL, -6], [36, 62, SA, 4], [22, 100, BU, -3]].map(([x, y, c2, a]) => ro(a, 100, y + 36, [bk(R(x, y, 146, 76, 4), c2), k(`M${x} ${y + 2}l73 42 73-42`, 2.4), bk(R(x + 92, y + 46, 42, 18, 3), WH2, 1.8)])), f("M150 44v-34h22v34z", SA), k("M150 40V10h22v30", 2.4), f(O(161, 26, 5), WH2)]);
+  S12("housefund", "ادخار بيت", "Saving for a house", "savings home apartment", () => [bk("M58 84c-10 6-22 24-22 44 0 32 26 54 64 54s64-22 64-54c0-20-12-38-22-44z", WH2), bk(R(54, 70, 92, 16, 5), SK), ...[[70, 160], [92, 164], [116, 164], [136, 158], [80, 146], [104, 148], [126, 144]].map(([x, y]) => bk(O(x, y, 12, 7), GO, 1.8)), bk(L2(100, 92, 134, 116, 124, 116, 124, 138, 76, 138, 76, 116, 66, 116), RO, 2.4), f(R(94, 120, 12, 18), CR), k("M100 14v40M88 42l12 14 12-14", 5)]);
+  S12("budgetphone", "تطبيق مصاريفي", "Budget on a phone", "savings money phone", () => [bk(R(52, 8, 96, 184, 14), DK2), f(R(60, 24, 80, 150, 4), WH2), k("M90 16h20", 3), f("M100 66m-28 0a28 28 0 1 1 28 28l0-28z", PE), f("M100 66v28a28 28 0 0 1-28-28z", BU), k(O(100, 66, 28), 2.2), ...[[112, RO, 44], [128, SA, 58], [144, BU, 34]].map(([y, c2, w2]) => [f(O(70, y, 5), c2), f(R(80, y - 3, w2, 6, 3), c2)]), bk(R(78, 158, 44, 12, 6), WI, 2), bk(O(160, 150, 19), GO), k("M160 140v20M154 146h12", 3)]);
+  CAT = "health";
+  ST = "clean,collage,dreamy";
+  S12("jumprope", "حبل قفز", "Skipping rope", "gym running", () => [k("M40 62C0 200 200 200 160 62", 5), ...[[40, RO, 12], [160, RO, -12]].map(([x, c2, a]) => ro(a, x, 40, [bk(R(x - 9, 12, 18, 54, 8), c2), wl2(`M${x - 5} 28h10M${x - 5} 38h10M${x - 5} 48h10`, WH2, 2.4)])), bk("M74 96c8-12 24-6 26 6 2-12 18-18 26-6 8 14-10 30-26 40-16-10-34-26-26-40z", WI)]);
+  S12("tennis", "مضرب تنس", "Tennis racket", "padel gym", () => [ro(32, 90, 100, [k("M66 118l24 28 24-28", 5), bk(R(82, 138, 16, 58, 5), WO), bk(O(90, 70, 44, 54), RO), f(O(90, 70, 34, 44), WH2), k(N5(5, (i) => `M${66 + i * 12} 34v72`) + N5(6, (i) => `M58 ${42 + i * 12}h64`), 1.2), k(O(90, 70, 34, 44), 2)]), bk(O(160, 150, 19), "#d9e26a"), wl2("M146 140c12 2 16 14 12 26", WH2, 3)]);
+  S12("basketball", "كرة سلة وسلة", "Basketball hoop", "gym football", () => [bk(R(28, 8, 144, 88, 4), WH2), k(R(72, 40, 56, 38), 4), bk(R(56, 92, 88, 9, 4), TE), k("M62 101l12 50M82 101l6 50M100 101v50M118 101l-6 50M138 101l-12 50M68 118h64M72 136h56", 2), bk(O(100, 164, 29), "#e0843f"), k("M71 164h58M100 135v58M80 144c10 12 10 28 0 40M120 144c-10 12-10 28 0 40", 2.2)]);
+  S12("swim", "سباحة", "Swimming goggles", "health beach", () => [bk(R(12, 40, 76, 48, 22), PE), bk(R(112, 40, 76, 48, 22), PE), f(R(22, 48, 56, 32, 15), SK), f(R(122, 48, 56, 32, 15), SK), k("M88 58c4-6 20-6 24 0M12 60C0 50 6 30 30 22M188 60c12-10 6-30-18-38", 5), wl2("M32 62c4-6 12-8 20-6M132 62c4-6 12-8 20-6", WH2, 4), wl2("M6 124c16-12 28 10 46 0s30 10 48 0 30 10 48 0 30 8 46 0M6 148c16-12 28 10 46 0s30 10 48 0 30 10 48 0 30 8 46 0M6 172c16-12 28 10 46 0s30 10 48 0 30 10 48 0 30 8 46 0", PE, 6)]);
+  S12("horseride", "ركوب خيل", "Riding gear", "health nature lux", () => [bk("M30 108c0-56 34-76 72-76s70 26 70 66v14H30z", DK2), bk("M150 100c26 2 40 12 40 22-20 0-34-4-46-10z", DK2), wl2("M50 92c4-26 18-42 40-46", "#8b86a0", 5), k("M60 112c0 30 14 46 40 46s40-16 40-46", 5), bk(R(90, 150, 20, 14, 4), GO, 2.2), bk("M24 150c0 40 44 40 44 0h-12c0 22-20 22-20 0z", SK, 2.4), ...[30, 46, 62].map((x, i) => f(O(x, [162, 176, 162][i], 2)))]);
+  S12("steps", "ساعة وخطوات", "Step counter", "running health watch", () => [bk(R(64, 6, 40, 40, 6), RO), bk(R(64, 140, 40, 48, 6), RO), bk(R(44, 38, 80, 108, 18), DK2), f(R(52, 46, 64, 92, 12), "#2b2536"), wl2("M84 60a22 22 0 1 1-20 14", SA, 7), wl2("M66 120h36M66 128h22", BU, 4), f("M80 74c6 0 8 6 6 12h-8c-2-6-2-12 2-12zM79 90h6v5h-6z", WH2), f("M150 84c12-2 16 14 12 26-4 6-14 4-14-2-2-10-6-20 2-24zM148 116h14c2 8-2 14-7 14s-8-6-7-14zM172 134c12-2 16 14 12 26-4 6-14 4-14-2-2-10-6-20 2-24zM170 166h14c2 8-2 14-7 14s-8-6-7-14z", PE)]);
+  S12("smoothie", "سموذي بول", "Smoothie bowl", "health meal", () => [bk("M14 92h172c0 56-32 84-86 84S14 148 14 92z", PE), bk(O(100, 92, 86, 30), "#c98ab0"), ...[[56, 84], [72, 92], [56, 100]].map(([x, y]) => bk(O(x, y, 9), "#4a4a8a", 1.8)), ...[[96, 82], [112, 78], [128, 80]].map(([x, y], i) => ro(i * 14, x, y, bk(O(x, y, 11, 8), BU, 1.8))), ...[[106, 104], [128, 104]].map(([x, y]) => [bk(heart(x, y, 10), RO, 1.8), f(L2(x - 5, y - 10, x + 5, y - 10, x, y - 4), SA)]), f("M150 86c8-10 18-6 20 0-6 6-14 6-20 0z", SA), wl2("M30 118c4 20 14 34 28 42", SK, 4)]);
+  S12("meddays", "يوگا مات وماي", "Mat, bottle and towel", "yoga gym health", () => [bk(R(30, 128, 140, 46, 23), LI), bk(O(52, 151, 23), "#a58fd0"), k(O(52, 151, 14) + O(52, 151, 6), 2), k("M98 128v46M142 128v46", 5), bk(R(86, 38, 38, 88, 9), SA), bk(R(92, 20, 26, 20, 4), DK2), wl2("M96 56v50", WH2, 4), bk("M136 72c0-12 48-12 48 0v52h-48z", WH2), wl2("M136 96h48M136 106h48", RO, 4)]);
+  CAT = "friends";
+  ST = "dreamy,scrapbook,film";
+  S12("photobooth", "ستارة وفوتو بوث", "Photo booth", "memories friends photography", () => [bk(R(22, 20, 156, 164, 6), WI), bk(R(34, 44, 86, 140), DK2), bk("M34 44h44c4 40-10 70-6 116l-38 4z", RO), wl2("M46 46c2 40-4 70-2 116M60 46c4 40-6 70-4 116", WI, 2.4), bk(R(128, 58, 40, 98, 2), WH2, 2.2), ...[62, 86, 110, 133].map((y, i) => [f(R(133, y, 30, 20), [SK, BL, SA, BU][i]), f(O(143, y + 11, 5), WO), f(O(154, y + 11, 5), WO)]), bk(R(60, 26, 80, 12, 3), BU, 2)]);
+  S12("boardgame", "لعبة طاولة", "Board game night", "friends hobbygame family", () => [ro(-4, 100, 120, [bk(R(20, 60, 156, 122, 5), CR), ...[...Array(5)].map((_, i) => [bk(R(26 + i * 29, 66, 27, 20, 2), [RO, BU, SA, SK, BL][i], 1.8), bk(R(26 + i * 29, 156, 27, 20, 2), [SK, BL, RO, BU, SA][i], 1.8)]), f(star(98, 122, 22), BU)]), ...[[58, 120, PE], [146, 116, WI]].map(([x, y, c2]) => bk(`M${x - 11} ${y + 22}c0-16 6-14 6-22a9 9 0 1 1 10 0c0 8 6 6 6 22z`, c2, 2.4)), ro(14, 100, 36, [bk(R(80, 14, 38, 38, 7), WH2), f(O(90, 24, 4)), f(O(108, 42, 4)), f(O(99, 33, 4))])]);
+  S12("giftbox", "صندوق ذكريات", "Memory box", "memories letters gift", () => [ro(-10, 60, 60, bk(R(36, 20, 48, 56, 2), WH2, 2.4)), ro(-10, 60, 60, f(R(41, 25, 38, 34), SK)), ro(8, 130, 60, [bk(R(104, 26, 60, 42, 2), BL, 2.4), k("M104 26l30 22 30-22", 2)]), k("M94 74c0-30 8-40 4-56", 3), bk(O(98, 16, 11), RO, 2.2), bk(R(20, 74, 160, 106, 5), WO), bk(R(12, 66, 176, 24, 4), "#a8703f"), bk(heart(100, 138, 22), WI, 2.4), wl2("M40 112h24M136 112h24", BU, 3)]);
+  S12("bracelet", "أساور صداقة", "Friendship bracelets", "friends jewelry memories", () => [...[[70, 80, RO, BU], [128, 116, PE, WH2]].map(([x, y, c2, d]) => [`<path d="${O(x, y, 52, 46)}" fill="none" stroke="${K2}" stroke-width="19"/>`, `<path d="${O(x, y, 52, 46)}" fill="none" stroke="${c2}" stroke-width="13"/>`, `<path d="${O(x, y, 52, 46)}" fill="none" stroke="${d}" stroke-width="5" stroke-dasharray="7 9"/>`]), bk(heart(70, 128, 15), WI, 2.2), bk(star(128, 162, 15), GO, 2.2)]);
+  S12("tent-lights", "سهرة بالسطح", "Rooftop evening", "friends party home", () => [k("M4 22c50 30 140 30 192 0", 2.6), ...[24, 56, 90, 124, 158].map((x, i) => bk(O(x, [40, 50, 53, 51, 42][i], 8), [BU, RO, SK, BU, SA][i], 2)), bk(R(20, 126, 160, 12, 3), WO), k("M36 138v46M164 138v46", 5), bk(R(38, 92, 24, 34, 3), WH2, 2.2), f(R(41, 104, 18, 20), TE), bk("M78 126c0-24 44-24 44 0z", CR), f("M84 118c10-10 22-10 32 0z", SA), bk(R(136, 86, 22, 40, 5), PE), k("M140 86v-14h14v14", 2.6), bk(O(76, 156, 12, 6), BL, 2)]);
+  S12("selfie", "سيلفي جماعي", "Group selfie", "friends memories phone", () => [bk(R(40, 14, 120, 172, 14), DK2), f(R(48, 28, 104, 138, 4), SK), ...[[74, 92, "#5b3a2a", RO], [126, 92, "#2b2130", PE], [100, 76, "#a8703f", BU]].map(([x, y, h2, c2]) => [bk(`M${x - 24} 166c0-34 48-34 48 0z`, c2, 2.4), bk(O(x, y + 18, 18), WO, 2.4), f(`M${x - 20} ${y + 20}c-4-34 44-34 40 0-6-14-32-16-40 0z`, h2), wl2(`M${x - 6} ${y + 26}c4 5 8 5 12 0`, K2, 2.2)]), f(heart(140, 44, 8), WI), k(O(100, 176, 5), 2)]);
+  S12("cards-uno", "ورق لعب", "Playing cards", "friends hobbygame", () => [...[[-26, WI], [-9, PE], [8, WI], [25, DK2]].map(([a, c2], i) => ro(a, 100, 190, [bk(R(66, 36, 68, 104, 7), WH2), i % 2 ? f(star(100, 88, 20, 8, 4), c2) : f(heart(100, 88, 18), c2), f(O(77, 50, 5), c2), f(O(123, 126, 5), c2)]))]);
+  CAT = "calm";
+  ST = "clean,academia,film";
+  S12("hammock", "أرجوحة بين نخلتين", "Hammock", "calm beach sleep", () => ['<g transform="translate(24 20) scale(.76)">', ...[22, 178].map((x) => [k(`M${x} 186C${x + (x < 99 ? 8 : -8)} 130 ${x} 90 ${x} 60`, 7), f(`M${x} 62c-30-20-40-6-44 8 16-8 30-8 44-8zM${x} 62c30-20 40-6 44 8-16-8-30-8-44-8zM${x} 62c-14-30-32-30-40-24 18 2 30 12 40 24zM${x} 62c14-30 32-30 40-24-18 2-30 12-40 24z`, SA)]), bk("M28 108c40 60 104 60 144 0 6 2 6 8 2 12-36 62-112 62-148 0-4-4-4-10 2-12z", RO), wl2("M44 134c36 40 76 40 112 0", BU, 4), bk(O(66, 128, 15, 10), WH2, 2.2), "</g>"]);
+  S12("candles", "شموع وكتاب", "Candles and an open book", "calm reading spa", () => [...[[52, 70, BL], [86, 46, CR], [118, 82, SA]].map(([x, y, c2]) => [bk(R(x - 13, y, 26, 126 - y, 3), c2), k(`M${x} ${y}v-8`, 2.4), f(`M${x} ${y - 32}c-9 13-8 23 0 23s9-10 0-23z`, BU)]), bk("M100 140c-20-16-56-18-84-8v44c28-10 64-8 84 8 20-16 56-18 84-8v-44c-28-10-64-8-84 8z", WH2), k("M100 140v44", 2.6), wl2("M30 146c18-5 38-3 56 5M30 160c18-5 38-3 56 5M114 151c18-8 38-10 56-5M114 165c18-8 38-10 56-5", SK, 3)]);
+  S12("zen", "حديقة هدوء", "Zen garden", "calm nature", () => [bk(R(10, 50, 180, 126, 6), WO), f(R(22, 62, 156, 102, 2), CR), wl2("M22 80h156M22 94h60c20 0 20 0 30-10s34-10 44 4h22M22 108h54c10 22 70 22 84 0h18M22 124h50c20 22 74 22 92 0h14M22 140h156M22 153h156", "#cbb894", 2.4), bk(O(118, 100, 27, 18), DK2), bk(O(114, 84, 16, 10), "#8b86a0", 2.4), f("M52 62c-4-20 6-34 20-40 2 20-4 32-20 40zM50 62C32 56 24 44 26 28c14 6 24 16 24 34z", SA), ro(-24, 150, 40, [k("M136 14h44", 5), k("M136 14v16M146 14v16M156 14v16", 3)])]);
+  S12("rain", "شباك ومطر", "Rainy window", "calm sleep home", () => [bk(R(24, 10, 152, 150, 5), WO), f(R(36, 22, 128, 126), "#8fb0bd"), wl2("M52 34l-8 18M76 30l-10 24M104 36l-8 18M132 30l-10 24M154 42l-8 18M58 74l-8 18M88 66l-10 24M118 76l-8 18M148 72l-10 24M50 112l-6 14M108 114l-6 14", WH2, 3), k("M100 22v126M36 84h128", 5), bk(R(12, 158, 176, 16, 3), CR), bk("M126 126h34v24c0 12-34 12-34 0z", RO), k("M160 132c12-2 12 16 0 14", 3), steam(138, 118), f("M52 158c-14-12-12-26-6-34 10 6 14 20 6 34zM56 158c2-16 12-24 22-26 0 14-8 24-22 26z", SA)]);
+  S12("sunrise", "شروق وتنفس", "Sunrise breath", "calm yoga sun", () => [f("M20 126a80 80 0 0 1 160 0z", BU), f("M48 126a52 52 0 0 1 104 0z", TE), f("M74 126a26 26 0 0 1 52 0z", WH2), k("M20 126a80 80 0 0 1 160 0", 3), wl2("M100 32V10M44 54L30 38M156 54l14-16M12 96l-10-6M188 96l10-6", BU, 5), k("M4 126h192", 4), wl2("M30 144h140M50 160h100M74 176h52", PE, 6)]);
+  S12("quranstand", "سجادة ومصلى هادئ", "Prayer corner", "faith calm", () => [bk("M30 184V84c0-70 140-70 140 0v100z", PE), f("M46 184V88c0-50 108-50 108 0v96z", "#e6dcc0"), bk("M66 184v-66c0-20 34-24 34-40 0 16 34 20 34 40v66z", WI), wl2("M78 178v-54c0-10 14-16 22-26 8 10 22 16 22 26v54", GO, 3.4), k("M100 0v34", 2.6), bk("M86 34h28l6 20-20 18-20-18z", GO), f(O(100, 52, 7), WH2), f(R(60, 180, 80, 6), BU)]);
+  S12("gratitude", "مرطبان امتنان", "Gratitude jar", "calm journal faith", () => [bk("M52 58c-12 8-18 20-18 34v72c0 12 8 20 20 20h92c12 0 20-8 20-20V92c0-14-6-26-18-34z", "#e4eef0"), bk(R(48, 36, 104, 22, 5), WO), ...[[66, 150, BL, -12], [100, 158, BU, 6], [136, 150, SA, 14], [80, 124, SK, 10], [118, 126, RO, -8], [98, 100, WH2, 4]].map(([x, y, c2, a]) => ro(a, x, y, [bk(R(x - 17, y - 10, 34, 20, 2), c2, 1.8), wl2(`M${x - 11} ${y - 2}h22M${x - 11} ${y + 4}h14`, DK2, 1.6)])), wl2("M46 92c0-10 4-16 10-20", WH2, 4), f(heart(100, 20, 11), WI)]);
+  CAT = "iraq";
+  ST = "film,scrapbook,collage";
+  S12("lamassu", "ثور مجنّح", "Lamassu", "iraq archaeology history landmark", () => [bk(R(8, 172, 184, 14, 2), "#c9a878"), bk("M46 172V92c-4-6-6-14-4-24h40v104zM150 172v-60l22-8v68zM82 172v-20h66v20z", "#d9bd8e"), bk("M74 70c40-10 80 0 98 34v20c-24 20-66 26-92 14z", "#d9bd8e"), bk("M84 76c26-40 66-58 100-60-6 30-26 66-74 78z", "#e6cf9f"), k("M100 74c18-24 42-40 70-48M108 82c18-16 40-28 60-40M116 88c14-8 28-16 44-30", 2.2), bk("M40 28h34v44c0 14-34 14-34 0z", "#e6cf9f"), bk("M36 12h42v18H36z", "#c9a878"), k("M42 12v18M50 12v18M58 12v18M66 12v18M42 58h30M42 66h30M44 74h26", 1.8), f(O(52, 42, 2.6)), f(O(65, 42, 2.6)), k("M62 100v60M56 108v50", 1.6)]);
+  S12("masgouf", "سمك مسگوف", "Masgouf fish", "iraq meal family", () => [bk("M16 84c30-44 98-50 134-10l34-26c-4 22-4 42 4 66l-38-20C116 132 46 128 16 84z", "#c98a4a"), f("M40 86c24-24 70-28 98-6-26 26-74 28-98 6z", "#e8b06a"), k("M66 70c4 10 4 20 0 30M86 66c4 12 4 24 0 38M106 68c4 10 4 22 0 32", 2.4), f(O(34, 80, 4)), bk(O(150, 122, 17), BU, 2.2), k("M150 105v34M133 122h34", 1.8), k("M20 160h160M40 168l120-14M40 154l120 14", 7), f("M66 152c-6-12 6-16 4-26 12 8 14 18 8 26zM112 152c-6-12 6-16 4-26 12 8 14 18 8 26z", TE)]);
+  S12("teahouse", "گهوة وتخت", "Baghdadi café bench", "iraq tea cafe friends", () => [bk(R(16, 64, 168, 12, 3), WO), k("M24 64V30M60 64V30M100 64V30M140 64V30M176 64V30M16 30h168", 4), bk(R(12, 112, 176, 18, 4), WI), wl2("M24 121h152", BU, 3), k("M26 130v52M174 130v52M26 76v36M174 76v36", 6), bk(O(100, 104, 34, 10), GO, 2.4), bk("M84 78h16l-4 14 4 10H84l4-10z", "#f0dccb", 2), f("M86 92h12l2 10H84z", "#a8432a"), bk("M106 78h16l-4 14 4 10h-16l4-10z", "#f0dccb", 2), f("M108 92h12l2 10h-16z", "#a8432a")]);
+  S12("klim", "سجادة سدو", "Woven sadu rug", "iraq decor art", () => [bk(R(22, 14, 156, 164, 3), WI), ...[0, 1, 2, 3, 4].map((i) => [f(R(22, 26 + i * 32, 156, 5), BU), ...[0, 1, 2, 3, 4].map((j) => f(L2(38 + j * 31, 34 + i * 32, 50 + j * 31, 44 + i * 32, 38 + j * 31, 54 + i * 32, 26 + j * 31, 44 + i * 32), (i + j) % 2 ? WH2 : PE))]), k(R(22, 14, 156, 164, 3), 3), k(N5(14, (i) => `M${26 + i * 11.4} 178v14M${26 + i * 11.4} 14V2`), 2)]);
+  S12("nakhla-dates", "عثگ تمر", "Bunch of dates", "iraq nature farm", () => [k("M100 4c0 30-10 40-10 64", 7), k("M90 66C60 90 50 120 44 150M90 66C78 100 76 130 78 172M90 66c14 30 20 70 20 108M90 66c30 24 44 52 52 88", 3), ...[[70, 88], [56, 106], [48, 126], [42, 148], [80, 108], [76, 128], [74, 150], [78, 172], [100, 96], [106, 118], [110, 140], [108, 164], [118, 90], [132, 108], [140, 130], [144, 152], [92, 142], [126, 156], [58, 160]].map(([x, y], i) => bk(O(x, y, 9, 12), [WO, "#a35a2c", "#7a3f22"][i % 3], 2))]);
+  S12("boatmarsh", "جاموس ومشحوف", "Marsh buffalo", "iraq nature animals farm", () => [f("M0 132c30-10 50 8 80 0s60 8 120-2v58H0z", SK), bk("M44 100c0-30 30-40 66-36 28 2 44 16 46 44v32H50z", DK2), bk("M136 72c12-14 36-12 40 6 2 22-14 32-28 30-14-4-18-22-12-36z", "#5b5470"), k("M142 66c-20-14-34 2-28 14M168 66c18-14 32-2 24 12", 6), f(O(152, 86, 3), WH2), f(O(168, 86, 3), WH2), k("M154 100h12", 3), wl2("M10 150c14-6 24 6 38 0M96 164c14-6 24 6 38 0M150 152c14-6 20 6 34 0", WH2, 3.4), ...[14, 26, 38].map((x, i) => [k(`M${x} 136V${50 + i * 14}`, 3), bk(O(x, 50 + i * 14, 4, 11), WO, 1.8)])]);
+  S12("oldgate", "باب بغدادي قديم", "Old Baghdadi door", "iraq home decor history", () => [bk("M28 186V76c0-80 144-80 144 0v110z", "#d9bd8e"), bk("M46 186V84c0-56 108-56 108 0v102z", WO), k("M100 44v142", 3), ...[66, 134].map((x) => [bk(R(x - 13, 90, 26, 34, 2), "#a8703f", 2), bk(R(x - 13, 134, 26, 38, 2), "#a8703f", 2), f(star(x, 107, 9, 4, 8), BU)]), bk(O(90, 128, 5), GO, 1.8), bk(O(110, 128, 5), GO, 1.8), wl2("M56 76c10-26 78-26 88 0", BU, 4)]);
+  CAT = "art";
+  ST = "collage,scrapbook,editorial";
+  S12("pottery", "دولاب فخار", "Pottery wheel", "art", () => [bk("M70 104c-24-22-16-48 2-56V34h56v14c18 8 26 34 2 56z", TE), f(O(100, 34, 28, 8), "#8a3f2a"), k(O(100, 34, 28, 8), 2.6), wl2("M66 74c22 8 46 8 68 0", CR, 4), bk(O(100, 112, 74, 14), SK), bk(R(88, 126, 24, 34), DK2), bk(O(100, 168, 58, 14), WO), wl2("M20 96c-10 6-10 16 0 24M180 96c10 6 10 16 0 24", PE, 4)]);
+  S12("crochet", "كروشيه وخيوط", "Crochet", "art fashion", () => [bk(O(74, 118, 58), RO), wl2("M26 96c30-20 66-20 92 0M20 122c34-20 74-20 110-2M30 146c28-16 62-16 88 0M54 66c-14 30-14 74 4 106M84 62c14 34 14 74 0 112", WI, 3), k("M128 140c30 10 20 40 60 34", 4), ro(40, 150, 70, [bk(R(146, 10, 9, 110, 4), GO, 2.2), k("M146 14c-8 4-8 14 0 16", 3)]), ...[0, 1, 2].map((i) => bk(O(150 + i * 14, 112, 9), BL, 2))]);
+  S12("chessset", "شطرنج", "Chess board", "hobbygame", () => [bk(L2(100, 88, 192, 130, 100, 176, 8, 130), WO), ...[...Array(4)].flatMap((_, r) => [...Array(4)].map((_2, c2) => {
+    const px = (u, v) => [100 + (u - v) * 21, 96 + (u + v) * 9.6];
+    return (r + c2) % 2 ? "" : f(L2(...px(r, c2), ...px(r + 1, c2), ...px(r + 1, c2 + 1), ...px(r, c2 + 1)), CR);
+  })), bk("M56 122c0-18 8-16 8-32h-8V80h8V66h-8v-8h8V48h10v10h8v8h-8v14h8v10h-8c0 16 8 14 8 32z", WH2), bk("M118 122c0-20 8-24 8-40a12 12 0 1 1 16 0c0 16 8 20 8 40z", DK2), bk(O(134, 60, 6), DK2, 2)]);
+  S12("puzzle", "بزل", "Jigsaw pieces", "hobbygame friends", () => [...[[-6, 60, 70, RO, 0, 0], [8, 140, 70, PE, 80, 4], [4, 70, 146, BU, 8, 78]].map(([a, cx, cy, c2, dx, dy]) => ro(a, cx, cy, g(`translate(${dx} ${dy})`, bk("M30 40h20c-8-20 24-20 16 0h20v22c20-8 20 24 0 16v24H30V78c-18 8-18-24 0-16z", c2)))), f(star(160, 150, 9), GO)]);
+  S12("camera-tri", "كاميرا على ستاند", "Camera on a tripod", "photography content", () => [k("M100 100L52 190M100 100l48 90M100 100v88", 6), bk(R(82, 88, 36, 14, 3), DK2), bk(R(46, 30, 108, 60, 8), DK2), bk(R(82, 16, 36, 16, 4), DK2), bk(O(100, 60, 24), SK), bk(O(100, 60, 14), PE, 2), f(O(94, 54, 4), WH2), f(O(138, 42, 4), RO), f(R(54, 38, 18, 8, 2), BU)]);
+  S12("garden", "أدوات حديقة", "Gardening tools", "garden plant farm", () => [ro(-16, 60, 100, [bk(R(54, 96, 12, 74, 5), WO), bk("M44 96V56c0-26 32-26 32 0v40z", SK)]), ro(14, 130, 100, [bk(R(124, 98, 12, 74, 5), WO), k("M130 98V80M112 34v32c0 16 36 16 36 0V34M130 34v46", 6)]), bk(R(70, 132, 56, 48, 4), TE), bk(R(64, 122, 68, 14, 3), TE), f("M98 122c-22-8-26-28-24-44 18 6 26 22 24 44zM100 122c0-24 12-36 28-40 2 20-8 34-28 40z", SA), k("M99 122V92", 2.4)]);
+  S12("skate", "سكيت بورد", "Skateboard", "hobbygame fashion", () => [ro(-24, 100, 100, [bk("M8 84c-8-14 10-26 24-14h136c14-12 32 0 24 14-4 10-12 14-24 14H32c-12 0-20-4-24-14z", RO), wl2("M44 84h112", BU, 6), f(star(100, 84, 11), WH2), ...[48, 152].map((x) => [k(`M${x} 98v10`, 6), bk(O(x - 10, 114, 11), CR), bk(O(x + 12, 114, 11), CR), f(O(x - 10, 114, 4)), f(O(x + 12, 114, 4))])])]);
+  S12("fishing", "صيد سمك", "Fishing", "camping nature", () => [k("M20 186C50 100 90 40 168 14", 5), k("M168 14v84", 2), bk(R(40, 124, 24, 16, 4), DK2), bk(O(66, 138, 9), GO, 2), bk("M168 98c-6 10 6 16 0 24-8 4-12-4-8-8", "none", 3), bk("M96 150c16-24 48-24 66-4l20-14v36l-20-12c-18 20-50 18-66-6z", PE), f(O(114, 146, 3), WH2), wl2("M130 138c6 8 6 16 0 24", SK, 3), wl2("M90 184c12-8 20 6 32 0s20 6 32 0 20 6 32 0", SK, 5)]);
+  CAT = "decor";
+  ST = "scrapbook,coquette,film";
+  S12("ribbonroll", "بكرات أشرطة", "Ribbon rolls", "halfyear", () => [...[[56, 70, RO, BL], [130, 90, PE, SK], [70, 146, BU, CR]].map(([x, y, c2, d]) => [bk(O(x, y, 38), c2), f(O(x, y, 28), d), k(O(x, y, 28), 1.8), bk(O(x, y, 12), WH2, 2.2)]), wl2("M94 74c30-10 20 20 60-20", RO, 9), wl2("M106 156c30 10 40-20 80 10", BU, 9)]);
+  S12("pressed", "زهور مجففة", "Pressed flowers", "flowers", () => [ro(3, 100, 100, bk(R(34, 14, 132, 172, 2), "#f3e8d2")), k("M100 170C98 130 96 110 92 60M98 130c-14-8-26-20-32-40M97 110c12-6 26-16 34-36", 2.6), ...[[92, 52, RO], [64, 84, LI], [134, 68, BU]].map(([x, y, c2]) => [...[0, 72, 144, 216, 288].map((a) => f(O(f15(x + Math.cos(a * Math.PI / 180) * 10), f15(y + Math.sin(a * Math.PI / 180) * 10), 8), c2)), f(O(x, y, 5), "#7a4a35")]), f("M98 140c-20 0-28 10-32 18 16 2 26-4 32-18zM100 150c18-2 28 6 34 14-16 4-28 0-34-14z", SA), ro(-30, 50, 24, f(R(24, 16, 52, 15), BL).replace("/>", ' opacity=".8"/>'))]);
+  S12("butterflies", "ثلاث فراشات", "Three butterflies", "nature", () => [...[[64, 70, 1.15, LI, RO, -12], [146, 60, 0.8, BU, TE, 16], [130, 146, 1, SK, PE, 6]].map(([x, y, s, c2, d, a]) => ro(a, x, y, g(`translate(${x} ${y}) scale(${s})`, bk("M0 0C-12-40-54-38-48-6c2 10 14 14 24 12-20 6-22 34-6 36C-14 44-4 20 0 6 4 20 14 44 30 42c16-2 14-30-6-36 10 2 22-2 24-12C54-38 12-40 0 0z", c2), f(O(-30, -12, 7), d), f(O(30, -12, 7), d), f(O(-20, 26, 5), d), f(O(20, 26, 5), d), k("M0-8v28M0-8l-8-16M0-8l8-16", 3.4))))]);
+  S12("vine", "زاوية ورق وورد", "Leafy corner", "flowers", () => [k("M12 188C12 90 90 12 188 12", 4), ...[[16, 150, -70], [26, 112, -50], [48, 76, -30], [78, 48, -10], [116, 28, 10], [156, 16, 24]].map(([x, y, a], i) => ro(a, x, y, [bk(`M${x} ${y}c8-22 22-28 36-28-2 18-14 30-36 28z`, i % 2 ? SA : "#6f8a55", 2.2)])), ...[[40, 60, RO], [94, 30, BL], [22, 130, BU]].map(([x, y, c2]) => [bk(O(x, y, 13), c2, 2.2), f(O(x, y, 5), WH2)])]);
+  S12("wreath", "إكليل زهور", "Flower wreath", "flowers wedding", () => [`<circle cx="100" cy="100" r="68" fill="none" stroke="#6f8a55" stroke-width="7"/>`, ...[...Array(16)].map((_, i) => {
+    const a = i * Math.PI / 8, x = 100 + Math.cos(a) * 68, y = 100 + Math.sin(a) * 68;
+    return ro(a * 180 / Math.PI + (i % 2 ? 30 : 120), f15(x), f15(y), bk(`M${f15(x)} ${f15(y)}c6-14 16-18 26-18-2 12-10 20-26 18z`, i % 2 ? SA : "#6f8a55", 1.8));
+  }), ...[...Array(7)].map((_, i) => {
+    const a = i * 2 * Math.PI / 7 + 0.2, x = f15(100 + Math.cos(a) * 68), y = f15(100 + Math.sin(a) * 68);
+    return [bk(O(x, y, 14), [RO, WH2, BL][i % 3], 2.2), f(O(x, y, 5), [WI, BU, WI][i % 3])];
+  })]);
+  S12("speech", "لافتة شريط", "Ribbon banner", "halfyear", () => [bk(L2(4, 78, 44, 84, 44, 128, 4, 122, 18, 100), "#a63f52"), bk(L2(196, 78, 156, 84, 156, 128, 196, 122, 182, 100), "#a63f52"), bk("M30 62c46 14 94 14 140 0v44c-46 14-94 14-140 0z", RO), wl2("M42 74c38 10 78 10 116 0M42 98c38 10 78 10 116 0", WH2, 2)], [200, 180]);
+  S12("photo-corners", "إطار ذهبي بيضوي", "Oval gold frame", "decor", () => [bk(O(100, 100, 76, 92), GO), bk(O(100, 100, 60, 76), WH2, 2.4), wl2(O(100, 100, 68, 84), "#f6e2a8", 3), ...[[100, 8], [100, 192], [24, 100], [176, 100]].map(([x, y]) => [bk(O(x, y, 9), GO, 2), f(O(x, y, 4), WI)])]);
+  S12("gingham-tag", "تاگات ورقية", "Paper tags", "halfyear packaging", () => [...[[56, -10, BL, RO], [110, 4, CR, PE], [150, 16, SA, WH2]].map(([x, a, c2, d], i) => ro(a, x, 100, [bk(`M${x - 26} ${54 + i * 8}l16-18h20l16 18v96h-52z`, c2), bk(O(x, 54 + i * 8, 6), WH2, 2), k(`M${x} ${50 + i * 8}c-6-20 8-30 0-46`, 2), wl2(`M${x - 14} ${90 + i * 8}h28M${x - 14} ${102 + i * 8}h28M${x - 14} ${114 + i * 8}h16`, d, 3)]))]);
+  var more_default = A12;
+
+  // src/library/verses.data.js
+  var POETS = { "mutanabbi": ["المتنبي", "Al-Mutanabbi", "915–965"], "abutammam": ["أبو تمام", "Abu Tammam", "ت 845"], "buhturi": ["البحتري", "Al-Buhturi", "820–897"], "shafii": ["الإمام الشافعي", "Al-Shafi'i", "767–820"], "tughrai": ["الطغرائي", "Al-Tughra'i", "1061–1121"], "abufiras": ["أبو فراس الحمداني", "Abu Firas al-Hamdani", "932–968"], "tarafa": ["طرفة بن العبد", "Tarafa", "القرن السادس"], "zuhayr": ["زهير بن أبي سلمى", "Zuhayr ibn Abi Sulma", "520–609"], "antara": ["عنترة بن شداد", "Antara ibn Shaddad", "525–608"], "labid": ["لبيد بن ربيعة", "Labid", "ت 661"], "imru": ["امرؤ القيس", "Imru' al-Qais", "ت 544"], "maarri": ["أبو العلاء المعري", "Al-Ma'arri", "973–1057"], "ibnwardi": ["ابن الوردي", "Ibn al-Wardi", "1292–1349"], "busti": ["أبو الفتح البستي", "Al-Busti", "ت 1010"], "bashar": ["بشار بن برد", "Bashar ibn Burd", "714–784"], "ibnzaydun": ["ابن زيدون", "Ibn Zaydun", "1003–1071"], "majnun": ["قيس بن الملوح", "Qays (Majnun Layla)", "645–688"], "ibnfarid": ["ابن الفارض", "Ibn al-Farid", "1181–1235"], "husri": ["الحصري القيرواني", "Al-Husri", "1029–1095"], "ali": ["الإمام علي", "Imam Ali", "ت 661"], "abuatahiya": ["أبو العتاهية", "Abu al-Atahiya", "748–825"], "hilli": ["صفي الدين الحلي", "Safi al-Din al-Hilli", "1277–1349"], "samawal": ["السموأل", "Al-Samaw'al", "القرن السادس"], "ibnjahm": ["علي بن الجهم", "Ali ibn al-Jahm", "804–863"], "ibnzurayq": ["ابن زريق البغدادي", "Ibn Zurayq al-Baghdadi", "ت نحو 1029"], "shawqi": ["أحمد شوقي", "Ahmed Shawqi", "1868–1932"], "hafiz": ["حافظ إبراهيم", "Hafez Ibrahim", "1872–1932"], "ibnrumi": ["ابن الرومي", "Ibn al-Rumi", "836–896"], "hutaya": ["الحطيئة", "Al-Hutay'a", "ت نحو 665"], "duali": ["أبو الأسود الدؤلي", "Abu al-Aswad al-Du'ali", "603–688"], "miskin": ["مسكين الدارمي", "Miskin al-Darimi", "ت 708"], "ibnbashir": ["محمد بن بشير", "Muhammad ibn Bashir", "القرن التاسع"], "hudba": ["هدبة بن الخشرم", "Hudba ibn al-Khashram", "ت نحو 670"], "busiri": ["البوصيري", "Al-Busiri", "1213–1294"], "amr": ["عمرو بن معد يكرب", "Amr ibn Ma'adi Yakrib", "ت 642"], "hatim": ["حاتم الطائي", "Hatim al-Tai", "ت 578"], "ibnkhafaja": ["ابن خفاجة", "Ibn Khafaja", "1058–1138"], "ibnkhatib": ["لسان الدين بن الخطيب", "Ibn al-Khatib", "1313–1374"], "wallada": ["ولادة بنت المستكفي", "Wallada bint al-Mustakfi", "994–1091"], "khansa": ["الخنساء", "Al-Khansa", "575–645"], "abudhuayb": ["أبو ذؤيب الهذلي", "Abu Dhu'ayb al-Hudhali", "ت نحو 648"], "shakespeare": ["شكسبير", "Shakespeare", "1564–1616"], "dickinson": ["إميلي ديكنسون", "Emily Dickinson", "1830–1886"], "whitman": ["والت ويتمان", "Walt Whitman", "1819–1892"], "gibran": ["جبران خليل جبران", "Kahlil Gibran", "1883–1931"], "tennyson": ["ألفرد تنيسون", "Alfred Tennyson", "1809–1892"], "longfellow": ["لونغفيلو", "H. W. Longfellow", "1807–1882"], "emerson": ["إيمرسون", "R. W. Emerson", "1803–1882"], "keats": ["جون كيتس", "John Keats", "1795–1821"], "wordsworth": ["وردزورث", "William Wordsworth", "1770–1850"], "blake": ["وليم بليك", "William Blake", "1757–1827"], "austen": ["جين أوستن", "Jane Austen", "1775–1817"], "stevenson": ["ر. ل. ستيفنسون", "R. L. Stevenson", "1850–1894"], "alcott": ["لويزا ألكوت", "Louisa May Alcott", "1832–1888"], "browning": ["روبرت براوننغ", "Robert Browning", "1812–1889"], "ebb": ["إليزابيث براوننغ", "Elizabeth Barrett Browning", "1806–1861"], "burns": ["روبرت برنز", "Robert Burns", "1759–1796"], "byron": ["اللورد بايرون", "Lord Byron", "1788–1824"], "carroll": ["لويس كارول", "Lewis Carroll", "1832–1898"], "cbronte": ["شارلوت برونتي", "Charlotte Brontë", "1816–1855"], "ebronte": ["إميلي برونتي", "Emily Brontë", "1818–1848"], "clough": ["آرثر كلاف", "Arthur Hugh Clough", "1819–1861"], "donne": ["جون دَن", "John Donne", "1572–1631"], "frost": ["روبرت فروست", "Robert Frost", "1874–1963"], "henley": ["و. إ. هنلي", "W. E. Henley", "1849–1903"], "herrick": ["روبرت هيريك", "Robert Herrick", "1591–1674"], "kipling": ["كبلنغ", "Rudyard Kipling", "1865–1936"], "masefield": ["جون ميسفيلد", "John Masefield", "1878–1967"], "rossetti": ["كريستينا روزيتي", "Christina Rossetti", "1830–1894"], "shelley": ["ب. ب. شيلي", "P. B. Shelley", "1792–1822"], "teasdale": ["سارة تيزديل", "Sara Teasdale", "1884–1933"], "wilcox": ["إيلا ويلكوكس", "Ella Wheeler Wilcox", "1850–1919"], "yeats": ["و. ب. ييتس", "W. B. Yeats", "1865–1939"] };
+  var verses_data_default = [
+    ["ph-v-mutanabbi-1", "mutanabbi", 0, "", "على قدر أهل العزم تأتي العزائم\nوتأتي على قدر الكرام المكارم", "", "determination ambition"],
+    ["ph-v-mutanabbi-2", "mutanabbi", 0, "", "وتعظم في عين الصغير صغارها\nوتصغر في عين العظيم العظائم", "", "ambition confidence"],
+    ["ph-v-mutanabbi-3", "mutanabbi", 0, "", "إذا غامرت في شرف مروم\nفلا تقنع بما دون النجوم", "", "ambition success"],
+    ["ph-v-mutanabbi-4", "mutanabbi", 0, "", "وإذا كانت النفوس كبارا\nتعبت في مرادها الأجسام", "", "ambition determination"],
+    ["ph-v-mutanabbi-5", "mutanabbi", 0, "", "ما كل ما يتمنى المرء يدركه\nتجري الرياح بما لا تشتهي السفن", "", "patience"],
+    ["ph-v-mutanabbi-6", "mutanabbi", 0, "", "أعز مكان في الدنى سرج سابح\nوخير جليس في الزمان كتاب", "", "study"],
+    ["ph-v-mutanabbi-7", "mutanabbi", 0, "", "الخيل والليل والبيداء تعرفني\nوالسيف والرمح والقرطاس والقلم", "", "confidence"],
+    ["ph-v-mutanabbi-8", "mutanabbi", 0, "", "أنا الذي نظر الأعمى إلى أدبي\nوأسمعت كلماتي من به صمم", "", "confidence"],
+    ["ph-v-mutanabbi-9", "mutanabbi", 0, "", "لا يدرك المجد إلا سيد فطن\nلما يشق على السادات فعال", "", "success ambition"],
+    ["ph-v-mutanabbi-10", "mutanabbi", 0, "", "لولا المشقة ساد الناس كلهم\nالجود يفقر والإقدام قتال", "", "determination success"],
+    ["ph-v-mutanabbi-11", "mutanabbi", 0, "", "تريدين لقيان المعالي رخيصة\nولا بد دون الشهد من إبر النحل", "", "determination success patience"],
+    ["ph-v-mutanabbi-12", "mutanabbi", 0, "", "ولم أر في عيوب الناس شيئا\nكنقص القادرين على التمام", "", "ambition determination"],
+    ["ph-v-mutanabbi-13", "mutanabbi", 0, "", "وما الدهر إلا من رواة قصائدي\nإذا قلت شعرا أصبح الدهر منشدا", "", "confidence"],
+    ["ph-v-mutanabbi-14", "mutanabbi", 0, "", "إذا أنت أكرمت الكريم ملكته\nوإن أنت أكرمت اللئيم تمردا", "", "friendship"],
+    ["ph-v-mutanabbi-15", "mutanabbi", 0, "", "وما الحسن في وجه الفتى شرفا له\nإذا لم يكن في فعله والخلائق", "", "self"],
+    ["ph-v-mutanabbi-16", "mutanabbi", 0, "", "أغالب فيك الشوق والشوق أغلب\nوأعجب من ذا الهجر والوصل أعجب", "", "love"],
+    ["ph-v-mutanabbi-17", "mutanabbi", 0, "", "الرأي قبل شجاعة الشجعان\nهو أول وهي المحل الثاني", "", "success"],
+    ["ph-v-mutanabbi-18", "mutanabbi", 0, "", "وكل امرئ يولي الجميل محبب\nوكل مكان ينبت العز طيب", "", "friendship travel"],
+    ["ph-v-mutanabbi-19", "mutanabbi", 0, "", "شر البلاد مكان لا صديق به\nوشر ما يكسب الإنسان ما يصم", "", "friendship"],
+    ["ph-v-mutanabbi-20", "mutanabbi", 0, "", "وحيد من الخلان في كل بلدة\nإذا عظم المطلوب قل المساعد", "", "ambition"],
+    ["ph-v-mutanabbi-21", "mutanabbi", 0, "", "فإن تفق الأنام وأنت منهم\nفإن المسك بعض دم الغزال", "", "confidence"],
+    ["ph-v-mutanabbi-22", "mutanabbi", 0, "", "وفي النفس حاجات وفيك فطانة\nسكوتي بيان عندها وخطاب", "", "love"],
+    ["ph-v-mutanabbi-23", "mutanabbi", 0, "", "ومن يك ذا فم مر مريض\nيجد مرا به الماء الزلالا", "", "self"],
+    ["ph-v-mutanabbi-24", "mutanabbi", 0, "", "إذا رأيت نيوب الليث بارزة\nفلا تظنن أن الليث يبتسم", "", "confidence"],
+    ["ph-v-abutammam-1", "abutammam", 0, "", "السيف أصدق أنباء من الكتب\nفي حده الحد بين الجد واللعب", "", "determination"],
+    ["ph-v-abutammam-2", "abutammam", 0, "", "بصرت بالراحة الكبرى فلم ترها\nتنال إلا على جسر من التعب", "", "success determination"],
+    ["ph-v-abutammam-3", "abutammam", 0, "", "نقل فؤادك حيث شئت من الهوى\nما الحب إلا للحبيب الأول", "", "love memories"],
+    ["ph-v-abutammam-4", "abutammam", 0, "", "كم منزل في الأرض يألفه الفتى\nوحنينه أبدا لأول منزل", "", "memories home"],
+    ["ph-v-abutammam-5", "abutammam", 0, "", "وطول مقام المرء في الحي مخلق\nلديباجتيه فاغترب تتجدد", "", "travel"],
+    ["ph-v-abutammam-6", "abutammam", 0, "", "فإني رأيت الشمس زيدت محبة\nإلى الناس أن ليست عليهم بسرمد", "", "travel love"],
+    ["ph-v-abutammam-7", "abutammam", 0, "", "وإذا أراد الله نشر فضيلة\nطويت أتاح لها لسان حسود", "", "confidence"],
+    ["ph-v-abutammam-8", "abutammam", 0, "", "لولا اشتعال النار فيما جاورت\nما كان يعرف طيب عرف العود", "", "patience confidence"],
+    ["ph-v-buhturi-1", "buhturi", 0, "", "صنت نفسي عما يدنس نفسي\nوترفعت عن جدا كل جبس", "", "self"],
+    ["ph-v-buhturi-2", "buhturi", 0, "", "أتاك الربيع الطلق يختال ضاحكا\nمن الحسن حتى كاد أن يتكلما", "", "joy"],
+    ["ph-v-shafii-1", "shafii", 1, "", "سافر تجد عوضا عمن تفارقه\nوانصب فإن لذيذ العيش في النصب", "", "travel success"],
+    ["ph-v-shafii-2", "shafii", 1, "", "إني رأيت وقوف الماء يفسده\nإن ساح طاب وإن لم يجر لم يطب", "", "travel determination"],
+    ["ph-v-shafii-3", "shafii", 1, "", "دع الأيام تفعل ما تشاء\nوطب نفسا إذا حكم القضاء", "", "calm patience"],
+    ["ph-v-shafii-4", "shafii", 1, "", "ولرب نازلة يضيق لها الفتى\nذرعا وعند الله منها المخرج", "", "hope patience"],
+    ["ph-v-shafii-5", "shafii", 1, "", "ضاقت فلما استحكمت حلقاتها\nفرجت وكنت أظنها لا تفرج", "", "hope"],
+    ["ph-v-shafii-6", "shafii", 1, "", "تغرب عن الأوطان في طلب العلا\nوسافر ففي الأسفار خمس فوائد", "", "travel"],
+    ["ph-v-shafii-7", "shafii", 1, "", "بقدر الكد تكتسب المعالي\nومن طلب العلا سهر الليالي", "", "success study"],
+    ["ph-v-shafii-8", "shafii", 1, "", "نعيب زماننا والعيب فينا\nوما لزماننا عيب سوانا", "", "self"],
+    ["ph-v-shafii-9", "shafii", 1, "", "أخي لن تنال العلم إلا بستة\nسأنبيك عن تفصيلها ببيان", "", "study"],
+    ["ph-v-shafii-10", "shafii", 1, "", "ومن لم يذق مر التعلم ساعة\nتجرع ذل الجهل طول حياته", "", "study patience"],
+    ["ph-v-shafii-11", "shafii", 1, "", "سلام على الدنيا إذا لم يكن بها\nصديق صدوق صادق الوعد منصفا", "", "friendship"],
+    ["ph-v-shafii-12", "shafii", 1, "", "ما حك جلدك مثل ظفرك\nفتول أنت جميع أمرك", "", "independence"],
+    ["ph-v-shafii-13", "shafii", 1, "", "تعلم فليس المرء يولد عالما\nوليس أخو علم كمن هو جاهل", "", "study"],
+    ["ph-v-tughrai-1", "tughrai", 0, "", "أعلل النفس بالآمال أرقبها\nما أضيق العيش لولا فسحة الأمل", "", "hope"],
+    ["ph-v-tughrai-2", "tughrai", 0, "", "حب السلامة يثني عزم صاحبه\nعن المعالي ويغري المرء بالكسل", "", "ambition determination"],
+    ["ph-v-abufiras-1", "abufiras", 0, "", "سيذكرني قومي إذا جد جدهم\nوفي الليلة الظلماء يفتقد البدر", "", "confidence"],
+    ["ph-v-abufiras-2", "abufiras", 0, "", "تهون علينا في المعالي نفوسنا\nومن خطب الحسناء لم يغلها المهر", "", "ambition success"],
+    ["ph-v-tarafa-1", "tarafa", 0, "", "ستبدي لك الأيام ما كنت جاهلا\nويأتيك بالأخبار من لم تزود", "", "patience"],
+    ["ph-v-tarafa-2", "tarafa", 0, "", "إذا القوم قالوا من فتى خلت أنني\nعنيت فلم أكسل ولم أتبلد", "", "determination confidence"],
+    ["ph-v-zuhayr-1", "zuhayr", 0, "", "ومهما تكن عند امرئ من خليقة\nوإن خالها تخفى على الناس تعلم", "", "self"],
+    ["ph-v-zuhayr-2", "zuhayr", 1, "", "لسان الفتى نصف ونصف فؤاده\nفلم يبق إلا صورة اللحم والدم", "", "self"],
+    ["ph-v-antara-1", "antara", 0, "", "لا يحمل الحقد من تعلو به الرتب\nولا ينال العلا من طبعه الغضب", "", "self success"],
+    ["ph-v-labid-1", "labid", 0, "", "واكذب النفس إذا حدثتها\nإن صدق النفس يزري بالأمل", "", "hope ambition"],
+    ["ph-v-imru-1", "imru", 0, "", "ولو أن ما أسعى لأدنى معيشة\nكفاني ولم أطلب قليل من المال", "", "ambition"],
+    ["ph-v-imru-2", "imru", 0, "", "ولكنما أسعى لمجد مؤثل\nوقد يدرك المجد المؤثل أمثالي", "", "ambition success"],
+    ["ph-v-maarri-1", "maarri", 0, "", "ألا في سبيل المجد ما أنا فاعل\nعفاف وإقدام وحزم ونائل", "", "ambition"],
+    ["ph-v-maarri-2", "maarri", 0, "", "وإني وإن كنت الأخير زمانه\nلآت بما لم تستطعه الأوائل", "", "ambition confidence"],
+    ["ph-v-ibnwardi-1", "ibnwardi", 0, "", "لا تقل أصلي وفصلي أبدا\nإنما أصل الفتى ما قد حصل", "", "independence success"],
+    ["ph-v-ibnwardi-2", "ibnwardi", 0, "", "قيمة الإنسان ما يحسنه\nأكثر الإنسان منه أو أقل", "", "self success"],
+    ["ph-v-busti-1", "busti", 0, "", "أقبل على النفس واستكمل فضائلها\nفأنت بالنفس لا بالجسم إنسان", "", "self"],
+    ["ph-v-busti-2", "busti", 0, "", "أحسن إلى الناس تستعبد قلوبهم\nفطالما استعبد الإنسان إحسان", "", "friendship"],
+    ["ph-v-bashar-1", "bashar", 0, "", "إذا كنت في كل الأمور معاتبا\nصديقك لم تلق الذي لا تعاتبه", "", "friendship"],
+    ["ph-v-bashar-2", "bashar", 0, "", "يا قوم أذني لبعض الحي عاشقة\nوالأذن تعشق قبل العين أحيانا", "", "love"],
+    ["ph-v-ibnzaydun-1", "ibnzaydun", 0, "", "أضحى التنائي بديلا من تدانينا\nوناب عن طيب لقيانا تجافينا", "", "love memories"],
+    ["ph-v-ibnzaydun-2", "ibnzaydun", 0, "", "إني ذكرتك بالزهراء مشتاقا\nوالأفق طلق ومرأى الأرض قد راقا", "", "love memories"],
+    ["ph-v-majnun-1", "majnun", 0, "", "أمر على الديار ديار ليلى\nأقبل ذا الجدار وذا الجدارا", "", "love memories"],
+    ["ph-v-majnun-2", "majnun", 0, "", "وما حب الديار شغفن قلبي\nولكن حب من سكن الديارا", "", "love"],
+    ["ph-v-majnun-3", "majnun", 0, "", "وقد يجمع الله الشتيتين بعدما\nيظنان كل الظن أن لا تلاقيا", "", "love hope"],
+    ["ph-v-ibnfarid-1", "ibnfarid", 0, "", "قلبي يحدثني بأنك متلفي\nروحي فداك عرفت أم لم تعرف", "", "love"],
+    ["ph-v-husri-1", "husri", 0, "", "يا ليل الصب متى غده\nأقيام الساعة موعده", "", "love"],
+    ["ph-v-ali-1", "ali", 1, "", "دواؤك فيك وما تشعر\nوداؤك منك وما تبصر", "", "self"],
+    ["ph-v-ali-2", "ali", 1, "", "وتزعم أنك جرم صغير\nوفيك انطوى العالم الأكبر", "", "self confidence"],
+    ["ph-v-abuatahiya-1", "abuatahiya", 0, "", "ترجو النجاة ولم تسلك مسالكها\nإن السفينة لا تجري على اليبس", "", "determination"],
+    ["ph-v-hilli-1", "hilli", 0, "", "سلي الرماح العوالي عن معالينا\nواستشهدي البيض هل خاب الرجا فينا", "", "confidence iraq"],
+    ["ph-v-hilli-2", "hilli", 0, "", "لا يمتطي المجد من لم يركب الخطرا\nولا ينال العلا من قدم الحذرا", "", "ambition iraq"],
+    ["ph-v-hilli-3", "hilli", 0, "", "ومن أراد العلا عفوا بلا تعب\nقضى ولم يقض من إدراكها وطرا", "", "success determination"],
+    ["ph-v-hilli-4", "hilli", 0, "", "لا بد للشهد من نحل يمنعه\nلا يجتني النفع من لم يحمل الضررا", "", "patience success"],
+    ["ph-v-samawal-1", "samawal", 0, "", "إذا المرء لم يدنس من اللؤم عرضه\nفكل رداء يرتديه جميل", "", "self"],
+    ["ph-v-samawal-2", "samawal", 0, "", "تعيرنا أنا قليل عديدنا\nفقلت لها إن الكرام قليل", "", "confidence"],
+    ["ph-v-ibnjahm-1", "ibnjahm", 0, "", "عيون المها بين الرصافة والجسر\nجلبن الهوى من حيث أدري ولا أدري", "", "love iraq"],
+    ["ph-v-ibnzurayq-1", "ibnzurayq", 0, "", "أستودع الله في بغداد لي قمرا\nبالكرخ من فلك الأزرار مطلعه", "", "love iraq memories"],
+    ["ph-v-shawqi-1", "shawqi", 0, "", "وما نيل المطالب بالتمني\nولكن تؤخذ الدنيا غلابا", "", "ambition determination"],
+    ["ph-v-shawqi-2", "shawqi", 0, "", "وما استعصى على قوم منال\nإذا الإقدام كان لهم ركابا", "", "ambition success"],
+    ["ph-v-shawqi-3", "shawqi", 0, "", "قم للمعلم وفه التبجيلا\nكاد المعلم أن يكون رسولا", "", "study"],
+    ["ph-v-shawqi-4", "shawqi", 0, "", "دقات قلب المرء قائلة له\nإن الحياة دقائق وثواني", "", "determination"],
+    ["ph-v-shawqi-5", "shawqi", 0, "", "وإنما الأمم الأخلاق ما بقيت\nفإن هم ذهبت أخلاقهم ذهبوا", "", "self"],
+    ["ph-v-hafiz-1", "hafiz", 0, "", "الأم مدرسة إذا أعددتها\nأعددت شعبا طيب الأعراق", "", "family"],
+    ["ph-v-hafiz-2", "hafiz", 0, "", "أنا البحر في أحشائه الدر كامن\nفهل ساءلوا الغواص عن صدفاتي", "", "confidence"],
+    ["ph-v-ibnrumi-1", "ibnrumi", 0, "", "ولي وطن آليت ألا أبيعه\nوألا أرى غيري له الدهر مالكا", "", "home iraq"],
+    ["ph-v-ibnrumi-2", "ibnrumi", 0, "", "وحبب أوطان الرجال إليهم\nمآرب قضاها الشباب هنالكا", "", "memories home"],
+    ["ph-v-hutaya-1", "hutaya", 0, "", "من يفعل الخير لا يعدم جوازيه\nلا يذهب العرف بين الله والناس", "", "friendship hope"],
+    ["ph-v-duali-1", "duali", 1, "", "لا تنه عن خلق وتأتي مثله\nعار عليك إذا فعلت عظيم", "", "self"],
+    ["ph-v-miskin-1", "miskin", 0, "", "أخاك أخاك إن من لا أخا له\nكساع إلى الهيجا بغير سلاح", "", "friendship"],
+    ["ph-v-ibnbashir-1", "ibnbashir", 0, "", "لا تيأسن وإن طالت مطالبة\nإذا استعنت بصبر أن ترى فرجا", "", "patience hope"],
+    ["ph-v-ibnbashir-2", "ibnbashir", 0, "", "أخلق بذي الصبر أن يحظى بحاجته\nومدمن القرع للأبواب أن يلجا", "", "patience success"],
+    ["ph-v-hudba-1", "hudba", 0, "", "عسى الكرب الذي أمسيت فيه\nيكون وراءه فرج قريب", "", "hope"],
+    ["ph-v-busiri-1", "busiri", 0, "", "والنفس كالطفل إن تهمله شب على\nحب الرضاع وإن تفطمه ينفطم", "", "self"],
+    ["ph-v-amr-1", "amr", 0, "", "إذا لم تستطع شيئا فدعه\nوجاوزه إلى ما تستطيع", "", "calm success"],
+    ["ph-v-hatim-1", "hatim", 0, "", "أماوي إن المال غاد ورائح\nويبقى من المال الأحاديث والذكر", "", "friendship memories"],
+    ["ph-v-ibnkhafaja-1", "ibnkhafaja", 0, "", "يا أهل أندلس لله دركم\nماء وظل وأنهار وأشجار", "", "travel joy"],
+    ["ph-v-ibnkhatib-1", "ibnkhatib", 0, "", "جادك الغيث إذا الغيث همى\nيا زمان الوصل بالأندلس", "", "memories love"],
+    ["ph-v-wallada-1", "wallada", 0, "", "أنا والله أصلح للمعالي\nوأمشي مشيتي وأتيه تيها", "", "confidence independence"],
+    ["ph-v-khansa-1", "khansa", 0, "", "وإن صخرا لتأتم الهداة به\nكأنه علم في رأسه نار", "", "family"],
+    ["ph-v-abudhuayb-1", "abudhuayb", 0, "", "والنفس راغبة إذا رغبتها\nوإذا ترد إلى قليل تقنع", "", "calm self"],
+    ["ph-v-shakespeare-1", "shakespeare", 0, "The Tempest", "We are such stuff\nAs dreams are made on", "نحن من نسيج تُصنع منه الأحلام", "dreams"],
+    ["ph-v-shakespeare-2", "shakespeare", 0, "Hamlet", "to thine own self be true", "كن صادقاً مع نفسك", "self"],
+    ["ph-v-shakespeare-3", "shakespeare", 0, "A Midsummer Night's Dream", "though she be but\nlittle, she is fierce", "صغيرةٌ هي، لكنها شرسة", "confidence"],
+    ["ph-v-shakespeare-4", "shakespeare", 0, "A Midsummer Night's Dream", "The course of true love\nnever did run smooth", "طريق الحب الصادق ما كان يوماً سهلاً", "love"],
+    ["ph-v-shakespeare-5", "shakespeare", 0, "A Midsummer Night's Dream", "Love looks not with the\neyes, but with the mind", "الحب لا يرى بالعين بل بالقلب", "love"],
+    ["ph-v-shakespeare-6", "shakespeare", 0, "Sonnet 18", "Shall I compare thee\nto a summer's day?", "أأشبّهكِ بيومٍ من أيام الصيف؟", "love"],
+    ["ph-v-shakespeare-7", "shakespeare", 0, "Measure for Measure", "Our doubts are traitors", "شكوكنا تخوننا", "confidence"],
+    ["ph-v-shakespeare-8", "shakespeare", 0, "Twelfth Night", "If music be the food of love, play on", "إن كانت الموسيقى زاد الحب فاعزفوا", "love joy"],
+    ["ph-v-blake-1", "blake", 0, "Auguries of Innocence", "To see a World in a Grain of Sand\nAnd a Heaven in a Wild Flower", "أن ترى العالم في حبة رمل\nوالسماء في زهرة برية", "calm joy"],
+    ["ph-v-blake-2", "blake", 0, "The Marriage of Heaven and Hell", "What is now proved was\nonce only imagin'd", "ما ثبت اليوم كان يوماً مجرد خيال", "dreams ambition"],
+    ["ph-v-whitman-1", "whitman", 0, "Song of Myself", "I am large, I contain multitudes", "أنا رحبة، في داخلي عوالم كثيرة", "self confidence"],
+    ["ph-v-whitman-2", "whitman", 0, "Song of Myself", "I exist as I am, that is enough", "أنا موجود كما أنا، وهذا يكفي", "self"],
+    ["ph-v-whitman-3", "whitman", 0, "Song of the Open Road", "Afoot and light-hearted\nI take to the open road", "خفيف القلب أمضي في الطريق المفتوح", "travel independence"],
+    ["ph-v-whitman-4", "whitman", 0, "Song of Myself", "I celebrate myself, and sing myself", "أحتفي بنفسي وأغنّي لها", "joy self"],
+    ["ph-v-wordsworth-1", "wordsworth", 0, "My Heart Leaps Up", "My heart leaps up when I behold\nA rainbow in the sky", "يقفز قلبي حين أرى قوس قزح في السماء", "joy"],
+    ["ph-v-wordsworth-2", "wordsworth", 0, "I Wandered Lonely as a Cloud", "And then my heart with pleasure fills,\nAnd dances with the daffodils", "فيمتلئ قلبي سروراً،\nويرقص مع أزهار النرجس", "joy memories"],
+    ["ph-v-keats-1", "keats", 0, "Endymion", "A thing of beauty is a joy for ever", "الشيء الجميل فرحٌ لا ينتهي", "joy"],
+    ["ph-v-keats-2", "keats", 0, "Ode on a Grecian Urn", "Beauty is truth, truth beauty", "الجمال حقيقة والحقيقة جمال", "calm"],
+    ["ph-v-shelley-1", "shelley", 0, "Ode to the West Wind", "If Winter comes, can\nSpring be far behind?", "إذا جاء الشتاء فهل يكون الربيع بعيداً؟", "hope patience"],
+    ["ph-v-byron-1", "byron", 0, "She Walks in Beauty", "She walks in beauty, like the night", "تمشي في الجمال، كما يمشي الليل", "love"],
+    ["ph-v-tennyson-1", "tennyson", 0, "Ulysses", "To strive, to seek, to\nfind, and not to yield", "أن نسعى ونبحث ونجد ولا نستسلم", "determination"],
+    ["ph-v-tennyson-2", "tennyson", 0, "Ulysses", "I am a part of all that I have met", "أنا جزء من كل ما مررت به", "travel memories"],
+    ["ph-v-tennyson-3", "tennyson", 0, "Ring Out, Wild Bells", "Ring out the old, ring in the new", "ودّعوا القديم واستقبلوا الجديد", "newyear"],
+    ["ph-v-dickinson-1", "dickinson", 0, "Hope", '"Hope" is the thing with feathers\nThat perches in the soul', "الأمل ذلك الشيء ذو الريش\nالذي يحطّ في الروح", "hope"],
+    ["ph-v-dickinson-2", "dickinson", 0, "A Book", "There is no frigate like a book\nTo take us lands away", "لا سفينة مثل كتاب\nتأخذنا إلى بلاد بعيدة", "study travel"],
+    ["ph-v-dickinson-3", "dickinson", 0, "If I can stop one heart from breaking", "If I can stop one heart from breaking,\nI shall not live in vain", "إن منعتُ قلباً واحداً من\nالانكسار فلن تكون حياتي عبثاً", "friendship"],
+    ["ph-v-dickinson-4", "dickinson", 0, "Aspiration", "We never know how high we are\nTill we are called to rise", "لا نعرف كم نحن عالون\nحتى نُدعى إلى النهوض", "ambition confidence"],
+    ["ph-v-henley-1", "henley", 0, "Invictus", "I am the master of my fate:\nI am the captain of my soul", "أنا سيد مصيري، أنا قبطان روحي", "determination independence"],
+    ["ph-v-kipling-1", "kipling", 0, "If—", "If you can dream—and not\nmake dreams your master", "احلم ولا تجعل الأحلام سيدك", "dreams"],
+    ["ph-v-frost-1", "frost", 0, "The Road Not Taken", "Two roads diverged in a wood, and I—\nI took the one less traveled by", "طريقان افترقا في غابة،\nوأنا سلكت الأقل عبوراً", "independence"],
+    ["ph-v-longfellow-1", "longfellow", 0, "A Psalm of Life", "Let us, then, be up and doing,\nWith a heart for any fate", "فلننهض إذن ولنعمل بقلب مستعد لكل قدر", "determination"],
+    ["ph-v-longfellow-2", "longfellow", 0, "The Rainy Day", "Into each life some rain must fall", "في كل حياة لا بد من بعض المطر", "patience"],
+    ["ph-v-longfellow-3", "longfellow", 0, "A Psalm of Life", "Learn to labor and to wait", "تعلّم أن تعمل وأن تنتظر", "patience success"],
+    ["ph-v-browning-1", "browning", 0, "Andrea del Sarto", "a man's reach should exceed his grasp", "على المرء أن يمدّ يده أبعد مما تطال", "ambition"],
+    ["ph-v-ebb-1", "ebb", 0, "Sonnets from the Portuguese 43", "How do I love thee?\nLet me count the ways", "كيف أحبك؟ دعني أعدّ الطرق", "love"],
+    ["ph-v-rossetti-1", "rossetti", 0, "A Birthday", "My heart is like a singing bird", "قلبي مثل طائر يغنّي", "joy love"],
+    ["ph-v-burns-1", "burns", 0, "A Red, Red Rose", "O my Luve's like a red, red rose", "حبيبتي مثل وردة حمراء حمراء", "love"],
+    ["ph-v-donne-1", "donne", 0, "Meditation XVII", "No man is an island", "لا إنسان جزيرة وحده", "friendship"],
+    ["ph-v-herrick-1", "herrick", 0, "To the Virgins", "Gather ye rosebuds while ye may", "اقطفوا الورد ما دام الوقت معكم", "joy"],
+    ["ph-v-stevenson-1", "stevenson", 0, "Happy Thought", "The world is so full\nof a number of things,\nI'm sure we should all\nbe as happy as kings", "العالم مليء بأشياء كثيرة،\nفلنكن سعداء كالملوك", "joy"],
+    ["ph-v-stevenson-2", "stevenson", 0, "Travels with a Donkey", "I travel not to go anywhere, but to go", "لا أسافر لأصل إلى مكان، بل لأسافر", "travel"],
+    ["ph-v-masefield-1", "masefield", 0, "Sea-Fever", "And all I ask is a tall ship\nand a star to steer her by", "كل ما أطلبه سفينة\nعالية ونجمة أهتدي بها", "travel dreams"],
+    ["ph-v-yeats-1", "yeats", 0, "He Wishes for the Cloths of Heaven", "Tread softly because\nyou tread on my dreams", "امشِ بلطف فأنت تمشي على أحلامي", "dreams love"],
+    ["ph-v-clough-1", "clough", 0, "Say not the Struggle nought Availeth", "But westward, look, the land is bright", "لكن انظر غرباً، فالأرض مضيئة", "hope"],
+    ["ph-v-emerson-1", "emerson", 0, "Civilization", "Hitch your wagon to a star", "اربط عربتك بنجمة", "ambition dreams"],
+    ["ph-v-emerson-2", "emerson", 0, "Circles", "Nothing great was ever\nachieved without enthusiasm", "ما تحقق شيء عظيم بلا حماس", "determination success"],
+    ["ph-v-emerson-3", "emerson", 0, "Friendship", "A friend may well be reckoned\nthe masterpiece of nature", "الصديق تحفة الطبيعة", "friendship"],
+    ["ph-v-austen-1", "austen", 0, "Pride and Prejudice", "there is no enjoyment like reading", "لا متعة تشبه القراءة", "study calm"],
+    ["ph-v-austen-2", "austen", 0, "Emma", "There is no charm equal\nto tenderness of heart", "لا سحر يساوي رقّة القلب", "friendship"],
+    ["ph-v-cbronte-1", "cbronte", 0, "Jane Eyre", "I am no bird; and no net ensnares me", "لستُ طائراً ولا شبكة تصيدني", "independence"],
+    ["ph-v-ebronte-1", "ebronte", 0, "Wuthering Heights", "Whatever our souls are made\nof, his and mine are the same", "أياً كان ما صُنعت منه\nأرواحنا، فروحي وروحه واحدة", "love"],
+    ["ph-v-alcott-1", "alcott", 0, "Little Women", "I'm not afraid of storms, for\nI'm learning how to sail my ship", "لا أخاف العواصف، فأنا\nأتعلّم كيف أقود سفينتي", "determination confidence"],
+    ["ph-v-carroll-1", "carroll", 0, "Alice's Adventures in Wonderland", "it's no use going back to yesterday,\nbecause I was a different person then", "لا فائدة من العودة إلى\nالأمس، كنتُ شخصاً آخر حينها", "self"],
+    ["ph-v-gibran-1", "gibran", 0, "The Prophet", "Work is love made visible", "العمل حبٌّ صار مرئياً", "success"],
+    ["ph-v-gibran-2", "gibran", 0, "The Prophet", "let there be spaces\nin your togetherness", "اتركوا بينكم فسحات وأنتم معاً", "love"],
+    ["ph-v-gibran-3", "gibran", 0, "The Prophet", "When love beckons to you, follow him", "إذا أومأ إليكم الحب فاتبعوه", "love"],
+    ["ph-v-teasdale-1", "teasdale", 0, "Barter", "Life has loveliness to sell", "عند الحياة جمال كثير تعرضه", "joy"],
+    ["ph-v-wilcox-1", "wilcox", 0, "Solitude", "Laugh, and the world laughs with you", "اضحك يضحك العالم معك", "joy"]
+  ];
+
+  // src/library/verses.js
+  var TOPICS = [["hope", "الأمل", "Hope"], ["determination", "العزيمة", "Determination"], ["ambition", "الطموح", "Ambition"], ["success", "النجاح", "Success"], ["patience", "الصبر", "Patience"], ["love", "الحب", "Love"], ["friendship", "الصداقة", "Friendship"], ["memories", "الذكريات", "Memories"], ["travel", "السفر", "Travel"], ["confidence", "الثقة", "Confidence"], ["self", "النفس", "The self"], ["study", "العلم", "Learning"], ["joy", "الفرح", "Joy"], ["dreams", "الأحلام", "Dreams"], ["calm", "السكينة", "Calm"], ["independence", "الاستقلال", "Independence"], ["iraq", "العراق", "Iraq"], ["home", "البيت والأهل", "Home and family"], ["newyear", "سنة جديدة", "New year"]];
+  var WORDS2 = { hope: "امل فرج تفاؤل", determination: "عزيمه اراده اصرار", ambition: "طموح معالي", success: "نجاح تفوق", patience: "صبر", love: "حب غرام شوق", friendship: "صداقه صديق اصدقاء", memories: "ذكريات ذكرى", travel: "سفر رحله", confidence: "ثقه", self: "نفس ذات", study: "علم دراسه كتاب", joy: "فرح سعاده", dreams: "احلام حلم", calm: "راحه سكينه هدوء", independence: "استقلال اعتماد", iraq: "عراق بغداد دجله", home: "بيت اهل عائله", newyear: "سنه جديده" };
+  var LOOK = [["plain", "Amiri", "Cormorant Garamond", "#5a2338", ""], ["torn", "Aref Ruqaa", "Playfair Display", "#4a2c1a", "#f6ecd4"], ["label", "Amiri", "Playfair Display", "#33241a", "#efe2c6"], ["plain", "Katibeh", "Dancing Script", "#3f5a56", ""], ["kraft", "Mirza", "Special Elite", "#4a2c1a", "#d9b28c"]];
+  var by = (p2, old, l) => l === "ar" ? (old ? "يُنسب إلى " : "") + POETS[p2][0] : POETS[p2][1];
+  var VERSES = verses_data_default.flatMap(([id, p2, old, work, text, tr, th], n) => {
+    const k2 = LOOK[n % LOOK.length], topics = [...new Set(th.trim().split(/[ ,]+/).map((x) => x === "family" ? "home" : x))], base2 = { poet: p2, old, work, topics, verse: 1, treat: k2[0], ink: k2[3], paper: k2[4], areas: [], kw: [...POETS[p2], work, ...topics, ...topics.map((x) => WORDS2[x] || ""), "شعر مقوله اقتباس قصيده بيت حكمه poem poetry quote verse"].join(" ") };
+    return tr ? [{ ...base2, id, lang: "en", text: `${text}
+— ${by(p2, 0, "en")}`, font: k2[2] }, { ...base2, id: id + "-ar", lang: "ar", text: `${tr}
+— ${by(p2, 0, "ar")} (ترجمتنا)`, font: k2[1], of: id }] : [{ ...base2, id, lang: "ar", text: `${text}
+— ${by(p2, old, "ar")}`, font: k2[1] }];
+  });
+
   // src/library/his.js
   var w = (s) => new Set(s.trim().split(/\s+/));
   var HERS = w(`cg-bridal-gown-photo_cutout cg-beauty-brand-photo_cutout cg-boutique-front-photo_cutout cg-bridal-bouquet-photo_cutout cg-perfume-photo_cutout cg-iced-latte-photo_cutout cg-singer-female-film_scrapbook cg-birthday-friends-film_scrapbook cg-bedroom-film_scrapbook cg-bride-back-film_scrapbook cg-boutique-interior-film_scrapbook cg-jewelry-studio-film_scrapbook cg-graduation-film_scrapbook cg-makeup-vanity-film_scrapbook cg-garden-picnic-film_scrapbook
@@ -3581,10 +4450,10 @@ r-suitcase r-tulips r-pearls r-satin-bow r-heart-balloon r-perfume bow-satin bow
   // src/library/cards.js
   var PAL = { wine: ["#2b1b2e", "#fbf3ec", "#9b2347"], night: ["#f6ead0", "#241a2c", "#d6a549"], sage: ["#2f3a30", "#eef0e4", "#5f7b58"], petrol: ["#1f3338", "#e6eff0", "#3f6f78"], rose: ["#5a2338", "#fae5e6", "#c2577a"], butter: ["#3b2f1c", "#f8edc9", "#b4642d"], noir: ["#1d1a20", "#f4f2f0", "#1d1a20"], lilac: ["#33284a", "#ece6f5", "#7a5fa0"] };
   var ART = { playlist: "vinyl", "party-inv": "disco", "car-cover": "convertible", "home-cover": "armchair", wedding: "bouquet", "shop-cover": "shop", opening: "shop", "beauty-cover": "mirror", fashion: "gown", "grad-inv": "gradcap", "travel-post": "beach", friends: "friends", love: "flowers" };
-  var A11 = [];
-  var D2 = (id, ar, en, cat, c2, st4, tpl, pal, a, b2, cc, n = 0) => {
+  var A13 = [];
+  var D2 = (id, ar2, en, cat, c2, st4, tpl, pal, a, b2, cc, n = 0) => {
     const [ink, paper, acc] = PAL[pal];
-    A11.push({ id: "c-" + id, ar, en, cat, c: c2, kw: "", st: st4, look: "card", make: { tpl, ink, paper, acc, a, b: b2, c: cc, n, art: ART[id] ? "i-" + ART[id] : "" } });
+    A13.push({ id: "c-" + id, ar: ar2, en, cat, c: c2, kw: "", st: st4, look: "card", make: { tpl, ink, paper, acc, a, b: b2, c: cc, n, art: ART[id] ? "i-" + ART[id] : "" } });
   };
   D2("concert", "تذكرة حفلة", "Concert ticket", "party", "ticket concert singer party", "film,luxury,collage", "ticket", "night", "ليلة العمر", "الصف الأول", "صيف 2027، بغداد");
   D2("concert-en", "تذكرة فرونت رو", "Front row ticket", "party", "ticket concert singer party", "editorial,film,clean", "ticket", "rose", "Front Row", "one night only", "summer 2027");
@@ -3624,7 +4493,7 @@ r-suitcase r-tulips r-pearls r-satin-bow r-heart-balloon r-perfume bow-satin bow
   D2("love", "رسالة لنفسي", "Letter to me", "friends", "letters love memories calm", "vintage,coquette,academia", "postcard", "rose", "إلى أنا", "فخورة بيك، وصلتي أبعد، كمّلي", "كانون 2027");
   D2("calm", "تذكير لطيف", "Gentle reminder", "calm", "calm sleep journal beauty", "pastel,clean,film", "note", "lilac", "تذكير", "ارتاحي، سويتي اللي تگدرين عليه", "10:00");
   D2("habits", "عاداتي", "My habits", "calm", "journal calendar health sleep reading calm", "scrapbook,clean,pastel", "list", "rose", "عاداتي", "", "ماء، قراءة، مشي، نوم بدري، بلا موبايل", 60);
-  var cards_default = A11;
+  var cards_default = A13;
 
   // src/library/phrases.js
   var P2 = [
@@ -3750,6 +4619,7 @@ r-suitcase r-tulips r-pearls r-satin-bow r-heart-balloon r-perfume bow-satin bow
     ["ticket", "تذكرة", "Ticket"],
     ["stamp", "ختم", "Rubber stamp"],
     ["sticky", "ستيكي نوت", "Sticky note"],
+    ["polaroid", "بولارويد", "Polaroid"],
     ["bubble", "فقاعة كلام", "Speech bubble"],
     ["dymo", "شريط بارز", "Label maker"]
   ];
@@ -3800,10 +4670,10 @@ r-suitcase r-tulips r-pearls r-satin-bow r-heart-balloon r-perfume bow-satin bow
   var photos_default = [{ "id": "cg-car-suv-photo_cutout", "w": 298, "h": 180, "ar": "سيارة دفع رباعي بيضاء", "en": "White luxury SUV", "kw": "سيارة سياره عربية دفع رباعي SUV white luxury جيب", "c": "suv car", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-villa-modern-photo_cutout", "w": 316, "h": 285, "ar": "فيلا عصرية وحديقة", "en": "Modern villa and garden", "kw": "بيت منزل دار فيلا حديقة عقار house villa", "c": "villa home garden", "cat": "photo", "kind2": "pic", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-bridal-gown-photo_cutout", "w": 317, "h": 289, "ar": "فستان زفاف", "en": "Wedding gown", "kw": "عرس زواج عروس فستان طرحة dress wedding", "c": "wdress wedding dress", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-engagement-ring-photo_cutout", "w": 216, "h": 275, "ar": "خاتم خطوبة ألماس", "en": "Diamond engagement ring", "kw": "زواج خطوبة محبس خاتم ذهب diamond ring engagement", "c": "ring engagement wedding jewelry", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-concert-stage-photo_cutout", "w": 313, "h": 238, "ar": "حفلة موسيقية ومسرح", "en": "Concert stage and audience", "kw": "حفلة حفلات موسيقى مهرجان مسرح جمهور كونسر트 concert festival", "c": "concert party", "cat": "photo", "kind2": "pic", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-microphone-photo_cutout", "w": 204, "h": 257, "ar": "مايكروفون الحفلات", "en": "Stage microphone", "kw": "مايك ميكروفون مغني مطرب مطربة غناء microphone singer", "c": "mic singer concert podcast", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-concert-tickets-photo_cutout", "w": 303, "h": 238, "ar": "تذاكر حفلات", "en": "Concert tickets", "kw": "تذكرة تكت حفلة حفلات مهرجان ticket concert", "c": "ticket concert", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-vinyl-headphones-photo_cutout", "w": 311, "h": 254, "ar": "أسطوانة وسماعات", "en": "Vinyl record and headphones", "kw": "اغاني أغنية مغني موسيقى اسطوانة سماعات vinyl headphones", "c": "music", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-beauty-brand-photo_cutout", "w": 312, "h": 253, "ar": "منتجات مشروع العناية والجمال", "en": "Beauty brand products", "kw": "مشروع بزنس متجر سكين كير عناية مكياج beauty skincare brand", "c": "skincare packaging onlineshop beauty makeupbiz", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-creative-desk-photo_cutout", "w": 307, "h": 283, "ar": "مكتب عمل ومخطط", "en": "Creative business workspace", "kw": "مكتب شغل مشروع لابتوب فريلانسر تنظيم planner laptop freelance", "c": "office laptop freelance project", "cat": "photo", "kind2": "pic", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-boutique-front-photo_cutout", "w": 316, "h": 259, "ar": "واجهة بوتيك أزياء", "en": "Fashion boutique storefront", "kw": "بوتيك متجر ملابس ازياء مشروع boutique clothing fashion", "c": "boutique project fashion", "cat": "photo", "kind2": "pic", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-camera-photo_cutout", "w": 314, "h": 225, "ar": "كاميرا تصوير", "en": "Vintage camera", "kw": "تصوير كامرة كاميرا مصورة photography camera", "c": "photography content", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-travel-luggage-photo_cutout", "w": 260, "h": 308, "ar": "حقيبة سفر وجواز", "en": "Suitcase and passport", "kw": "سفر جنطة حقيبة جواز سياحة passport suitcase travel", "c": "travel", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-bridal-bouquet-photo_cutout", "w": 310, "h": 307, "ar": "باقة زفاف وردية", "en": "Bridal bouquet", "kw": "ورد ورود بوكيه باقة عروس زفاف engagement bouquet flowers", "c": "bouquet wedding flowers", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-perfume-photo_cutout", "w": 243, "h": 279, "ar": "عطر فاخر", "en": "Luxury perfume", "kw": "عطر عطور برفان مكياج هدية perfume fragrance", "c": "perfume beauty lux", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-iced-latte-photo_cutout", "w": 216, "h": 306, "ar": "آيس لاتيه بالفيونكة", "en": "Iced latte with ribbon", "kw": "قهوة كهوة كافيه كوڤي ستايل آيس لاتيه coffee cafe latte", "c": "cafe drink", "cat": "photo", "kind2": "cut", "st": ["editorial", "luxury", "coquette"], "grp": "photo_cutout", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-singer-female-film_scrapbook", "w": 293, "h": 292, "ar": "مغنية خيالية على المسرح", "en": "Fictional woman singer on stage", "kw": "مطربة مغنية فنانة حفلة فن غناء singer concert show artist", "c": "singer concert mic", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-singer-male-film_scrapbook", "w": 287, "h": 286, "ar": "مغنٍ خيالي مع غيتار", "en": "Fictional male singer with guitar", "kw": "مغني مطرب فنان حفلة غيتار singer musician concert", "c": "singer concert music", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-birthday-friends-film_scrapbook", "w": 294, "h": 288, "ar": "عيد ميلاد مع الصديقات", "en": "Birthday dinner with friends", "kw": "حفلة عيد ميلاد صديقات بنات تجمع birthday friends party", "c": "birthday friends party memories", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-interior-film_scrapbook", "w": 296, "h": 287, "ar": "داخلية سيارة فاخرة", "en": "Luxury car interior", "kw": "سيارة سياره عربية ستيرن سياقة داخلية car interior driving", "c": "drive car luxcar", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-villa-pool-film_scrapbook", "w": 294, "h": 290, "ar": "فيلا بمسبح وحديقة", "en": "Villa with pool and garden", "kw": "فيلا بيت دار شقة بيت العمر منزل مسبح house villa pool", "c": "villa home garden lux", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-bedroom-film_scrapbook", "w": 293, "h": 289, "ar": "غرفة نوم هادئة", "en": "Cozy bedroom", "kw": "غرفة نوم ترتيب بيت ديكور bedroom interior home", "c": "bedroom decor sleep", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-wedding-venue-film_scrapbook", "w": 297, "h": 288, "ar": "قاعة زفاف بالزهور", "en": "Wedding venue", "kw": "عرس زواج قاعة حفله كوشة زفاف engage wedding venue", "c": "hall wedding", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-bride-back-film_scrapbook", "w": 296, "h": 290, "ar": "عروس بإطلالة محتشمة", "en": "Bride with elegant modest gown", "kw": "عروس عرس زواج فستان طرحة bride wedding", "c": "wedding wdress bouquet", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-boutique-interior-film_scrapbook", "w": 289, "h": 289, "ar": "بوتيك أزياء أنيق", "en": "Fashion boutique", "kw": "مشروع بوتيك ملابس متجر business boutique fashion", "c": "boutique project fashion shopping", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-jewelry-studio-film_scrapbook", "w": 289, "h": 293, "ar": "ورشة صناعة المجوهرات", "en": "Handmade jewelry studio", "kw": "مشروع خاص اكسسوارات مجوهرات خرز صنع يدوي jewelry business handmade", "c": "jewelry project art", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-cafe-business-film_scrapbook", "w": 300, "h": 288, "ar": "مشروع كافيه", "en": "Cafe business", "kw": "مشروع كافيه مقهى قهوة كهوة coffee cafe startup business", "c": "cafe project", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-graduation-film_scrapbook", "w": 298, "h": 290, "ar": "تخرج جامعي", "en": "University graduation", "kw": "تخرج جامعة نجاح قبعة شهادة كلية graduation university", "c": "graduation study", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-paris-cafe-film_scrapbook", "w": 294, "h": 282, "ar": "مقهى في باريس وبرج إيفل", "en": "Paris Eiffel Tower cafe", "kw": "باريس فرنسا برج ايفل سفر Paris France Eiffel", "c": "paris travel cafe", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-istanbul-film_scrapbook", "w": 289, "h": 281, "ar": "اسطنبول والبوسفور", "en": "Istanbul Bosphorus", "kw": "اسطنبول تركيا البوسفور رحلة بحر سفر Istanbul Turkey", "c": "istanbul travel city", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-makeup-vanity-film_scrapbook", "w": 302, "h": 282, "ar": "ركن المكياج والعطور", "en": "Makeup vanity and perfume", "kw": "مكياج عطر ميكب تسريحة تجميل makeup vanity perfume", "c": "makeup beauty perfume", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-garden-picnic-film_scrapbook", "w": 299, "h": 283, "ar": "نزهة في الحديقة", "en": "Garden picnic", "kw": "نزهة طلعة صديقات حديقة سفرة picnic garden friends", "c": "picnic friends nature", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "academia"], "grp": "film_scrapbook", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-grad-bouquet-study_selfcare", "w": 343, "h": 349, "ar": "تخرج جامعي وباقة ورد", "en": "University graduation bouquet", "kw": "تخرج جامعة قبعة طالبات شهادة graduation", "c": "graduation study", "cat": "photo", "kind2": "cut", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-library-desk-study_selfcare", "w": 343, "h": 309, "ar": "مكتب دراسة في مكتبة", "en": "Sunlit study library", "kw": "دراسة كتب مكتبة مذاكرة study books", "c": "library study reading", "cat": "photo", "kind2": "pic", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-acceptance-study_selfcare", "w": 351, "h": 282, "ar": "ظرف قبول جامعي", "en": "Blank university acceptance envelope", "kw": "قبول جامعة دراسة كلية acceptance", "c": "study letters language", "cat": "photo", "kind2": "cut", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-cafe-study-study_selfcare", "w": 339, "h": 338, "ar": "دراسة في مقهى", "en": "Studying at cafe", "kw": "دراسة قهوة كافيه لابتوب مذاكرة cafe study", "c": "study cafe laptop", "cat": "photo", "kind2": "pic", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-journal-study_selfcare", "w": 345, "h": 347, "ar": "دفتر يوميات وشاي", "en": "Morning journal and tea", "kw": "دفتر يوميات عادات شاي راحة journal", "c": "journal tea calm", "cat": "photo", "kind2": "pic", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-reading-study_selfcare", "w": 349, "h": 341, "ar": "قراءة بجوار النافذة", "en": "Reading at window", "kw": "قراءة كتب رواية book read", "c": "reading calm", "cat": "photo", "kind2": "pic", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-pilates-study_selfcare", "w": 340, "h": 340, "ar": "استوديو بيلاتس", "en": "Pilates reformer studio", "kw": "رياضة بيلاتس يوغا pilates", "c": "yoga gym", "cat": "photo", "kind2": "cut", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-shoes-study_selfcare", "w": 355, "h": 282, "ar": "حذاء رياضي وقنينة ماء", "en": "Running shoes and water", "kw": "رياضة جري مشي running fitness", "c": "running shoes gym health", "cat": "photo", "kind2": "cut", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-strength-study_selfcare", "w": 347, "h": 340, "ar": "تمارين قوة في النادي", "en": "Woman strength training", "kw": "رياضة جيم حديد gym workout", "c": "gym", "cat": "photo", "kind2": "pic", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-makeup-study_selfcare", "w": 345, "h": 332, "ar": "عناية ومكياج", "en": "Skincare and makeup vanity", "kw": "مكياج ميكب عناية سكين كير skincare makeup", "c": "skincare makeup beauty", "cat": "photo", "kind2": "cut", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-breakfast-study_selfcare", "w": 324, "h": 339, "ar": "فطور متوازن", "en": "Healthy balanced breakfast", "kw": "طعام فطور اكل صحي breakfast", "c": "health", "cat": "photo", "kind2": "cut", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-prayer-study_selfcare", "w": 348, "h": 323, "ar": "سجادة صلاة وضوء النافذة", "en": "Prayer mat with sunlight", "kw": "صلاة قرآن دعاء سجادة روحانيات prayer", "c": "faith calm", "cat": "photo", "kind2": "pic", "st": ["clean", "pastel", "academia"], "grp": "study_selfcare", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-woman-laptop-business_clean", "w": 346, "h": 335, "ar": "صاحبة مشروع تعمل من المنزل", "en": "Woman entrepreneur working from home", "kw": "مشروع عمل شغل لابتوب بزنس business freelance", "c": "project freelance laptop office", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-boutique-business_clean", "w": 348, "h": 342, "ar": "بوتيك أزياء", "en": "Chic fashion boutique", "kw": "مشروع ملابس بوتيك متجر ازياء boutique", "c": "boutique project fashion", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-jewelry-atelier-business_clean", "w": 354, "h": 338, "ar": "ورشة مجوهرات صغيرة", "en": "Jewelry atelier", "kw": "اكسسوارات مجوهرات حرفة مشروع handmade jewelry", "c": "project jewelry art", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-skincare-business-business_clean", "w": 346, "h": 340, "ar": "مشروع منتجات العناية", "en": "Skin-care brand founder", "kw": "سكن كير عناية تجميل مكياج packaging skincare", "c": "project skincare onlineshop packaging", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-coffee-counter-business_clean", "w": 350, "h": 344, "ar": "كونتر مشروع كافيه", "en": "Cafe coffee counter", "kw": "مشروع كافيه مقهى قهوة coffee shop", "c": "cafe project", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-content-creator-business_clean", "w": 353, "h": 334, "ar": "صانعة محتوى مع كاميرا", "en": "Creative content studio", "kw": "تصوير كاميرا صانعة محتوى مونتاج creator", "c": "content photography project", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-home-bakery-business_clean", "w": 349, "h": 344, "ar": "مشروع مخبوزات منزلي", "en": "Home bakery packaging", "kw": "كيك حلويات كب كيك مشروع bakery", "c": "kitchen project packaging", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-ecommerce-pack-business_clean", "w": 348, "h": 348, "ar": "تجهيز طلبات متجر إلكتروني", "en": "E-commerce parcel packaging", "kw": "متجر الكتروني اونلاين تغليف طلبات package", "c": "onlineshop packaging project", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-designer-business_clean", "w": 352, "h": 340, "ar": "مصممة تعمل على تابلت", "en": "Creative design workspace", "kw": "تصميم ديزاين تابلت مصممة designer", "c": "design freelance office art", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-ceramics-business_clean", "w": 345, "h": 340, "ar": "صناعة أكواب فخار", "en": "Ceramics craft studio", "kw": "فخار خزف صناعة يدوية مشروع ceramics", "c": "art project", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-meeting-business_clean", "w": 350, "h": 339, "ar": "فريق سيدات في اجتماع", "en": "Women brainstorming teamwork", "kw": "اجتماع فريق مشروع عمل meeting", "c": "office project", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-savings-desk-business_clean", "w": 352, "h": 344, "ar": "دفتر ادخار ونقود", "en": "Savings planner and cash", "kw": "فلوس نقود ادخار ميزانية راتب savings money", "c": "savings money journal", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "scrapbook"], "grp": "business_clean", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-modest-bride-wedding_coquette", "w": 350, "h": 352, "ar": "عروس بإطلالة محتشمة", "en": "Modest elegant bride", "kw": "عروس زواج عرس فستان طرحة bride", "c": "wedding wdress bouquet", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-silk-rings-wedding_coquette", "w": 352, "h": 273, "ar": "خاتمان على حرير", "en": "Wedding rings on silk", "kw": "خطوبة زواج محبس خاتم rings", "c": "ring wedding engagement jewelry", "cat": "photo", "kind2": "pic", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-gown-lace-wedding_coquette", "w": 346, "h": 348, "ar": "فستان عرس دانتيل", "en": "Lace wedding gown", "kw": "فستان عروس عرس طرحة wedding dress", "c": "wdress wedding dress", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-floral-venue-wedding_coquette", "w": 344, "h": 346, "ar": "قاعة عرس بالزهور", "en": "Candlelit floral wedding venue", "kw": "عرس قاعة كوشة زفاف wedding venue", "c": "hall wedding flowers", "cat": "photo", "kind2": "pic", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-arch-wedding_coquette", "w": 355, "h": 353, "ar": "قوس زفاف في الحديقة", "en": "Outdoor wedding arch", "kw": "زفاف حديقة ورد كوشة arch", "c": "hall wedding garden", "cat": "photo", "kind2": "pic", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-wedding-couple-wedding_coquette", "w": 348, "h": 351, "ar": "ثنائي في حفل الزفاف", "en": "Wedding couple", "kw": "حب زواج عرس ثنائي couple", "c": "wedding love", "cat": "photo", "kind2": "pic", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-invitation-wedding_coquette", "w": 334, "h": 344, "ar": "دعوة عرس فارغة", "en": "Blank wedding invitation", "kw": "بطاقة دعوة عرس خطوبة invitation", "c": "hall wedding letters", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-white-roses-wedding_coquette", "w": 344, "h": 344, "ar": "باقة ورد أبيض", "en": "White bridal bouquet", "kw": "ورد باقة بوكيه عروس flowers bouquet", "c": "bouquet flowers wedding", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-pearls-wedding_coquette", "w": 351, "h": 334, "ar": "لؤلؤ واكسسوارات شعر", "en": "Pearl bridal hair accessory", "kw": "لؤلؤ اكسسوارات شعر عروس jewelry", "c": "jewelry wedding hair", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-henna-wedding_coquette", "w": 353, "h": 353, "ar": "نقش حناء وخاتم", "en": "Henna decorated hands and ring", "kw": "حنة حناء عروس خطوبة henna", "c": "engagement wedding ring", "cat": "photo", "kind2": "pic", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-wedding-cake-wedding_coquette", "w": 314, "h": 360, "ar": "كيكة زفاف", "en": "Wedding cake", "kw": "كيكة كيك عرس عيد حفلة cake", "c": "weddingcake wedding", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-engagement-table-wedding_coquette", "w": 355, "h": 348, "ar": "طاولة حفلة خطوبة", "en": "Engagement flower table", "kw": "خطوبة حفلة محبس ورد engagement", "c": "engagement hall love", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "luxury"], "grp": "wedding_coquette", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-suv-pearl-luxe_cars", "w": 339, "h": 214, "ar": "سيارة SUV لؤلؤية", "en": "White pearl luxury SUV", "kw": "سيارة سياره دفع رباعي جيب SUV luxury white", "c": "suv car", "cat": "photo", "kind2": "cut", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-pink-coupe-luxe_cars", "w": 345, "h": 167, "ar": "سيارة كوبيه وردية", "en": "Pink sports coupe", "kw": "سيارة سياره وردية رياضية coupe pink", "c": "luxcar car", "cat": "photo", "kind2": "cut", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-black-sedan-luxe_cars", "w": 352, "h": 172, "ar": "سيارة سيدان سوداء", "en": "Black luxury sedan", "kw": "سيارة سيدان سوداء sedan black", "c": "car luxcar", "cat": "photo", "kind2": "cut", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-offroad-luxe_cars", "w": 343, "h": 230, "ar": "سيارة أوف رود كريمية", "en": "Cream off-road SUV", "kw": "سيارة جيب اوف رود رنج دفع رباعي offroad", "c": "suv car", "cat": "photo", "kind2": "cut", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-blue-sport-luxe_cars", "w": 352, "h": 167, "ar": "سيارة رياضية زرقاء", "en": "Blue metallic sports car", "kw": "سيارة سبورت رياضية زرقاء sports", "c": "luxcar car", "cat": "photo", "kind2": "cut", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-convertible-luxe_cars", "w": 359, "h": 177, "ar": "سيارة كشف حمراء", "en": "Red convertible car", "kw": "سيارة كشف مكشوفة حمراء convertible", "c": "luxcar car", "cat": "photo", "kind2": "cut", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-beige-interior-luxe_cars", "w": 358, "h": 334, "ar": "داخلية سيارة بيج", "en": "Beige luxury car interior", "kw": "داخلية سيارة جلد ستيرن مقود interior", "c": "drive car luxcar", "cat": "photo", "kind2": "pic", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-night-interior-luxe_cars", "w": 339, "h": 339, "ar": "داخل سيارة في الليل", "en": "Night car interior", "kw": "داخلية ليل سيارة luxury night driving", "c": "drive luxcar car city", "cat": "photo", "kind2": "pic", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-key-luxe_cars", "w": 327, "h": 338, "ar": "مفتاح سيارة", "en": "Car key", "kw": "مفتاح سيارة سياقة رخصة key fob", "c": "carkey car", "cat": "photo", "kind2": "cut", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-green-crossover-luxe_cars", "w": 349, "h": 216, "ar": "سيارة كروس أوفر خضراء", "en": "Green crossover", "kw": "سيارة خضراء كروس اوفر crossover", "c": "suv car", "cat": "photo", "kind2": "cut", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-electric-luxe_cars", "w": 355, "h": 206, "ar": "سيارة كهربائية بيضاء", "en": "White electric car", "kw": "سيارة كهربائية electric EV", "c": "car luxcar", "cat": "photo", "kind2": "cut", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-car-roadtrip-luxe_cars", "w": 351, "h": 309, "ar": "رحلة سيارة عند الغروب", "en": "Sunset road trip", "kw": "سيارة طريق سفر رحلة road trip", "c": "drive travel car", "cat": "photo", "kind2": "pic", "st": ["luxury", "editorial", "collage"], "grp": "luxe_cars", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-birthday-social_y2k", "w": 341, "h": 314, "ar": "كيكة عيد ميلاد", "en": "Birthday cake", "kw": "عيد ميلاد حفلة كيكة birthday party", "c": "birthday party", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-dinner-friends-social_y2k", "w": 413, "h": 295, "ar": "عشاء مع الصديقات", "en": "Girlfriends candlelit dinner", "kw": "صديقات بنات طلعة عشاء friends girls night", "c": "friends party memories", "cat": "photo", "kind2": "pic", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-disco-social_y2k", "w": 327, "h": 317, "ar": "كرة ديسكو عاكسة", "en": "Mirrored disco ball", "kw": "حفلة ديسكو زينة party disco", "c": "disco party concert", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-tulips-social_y2k", "w": 340, "h": 327, "ar": "باقة تيوليب وردي", "en": "Pink tulip bouquet", "kw": "ورد باقة تيوليب flowers", "c": "flowers", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-shopping-social_y2k", "w": 386, "h": 327, "ar": "أكياس تسوق", "en": "Shopping bags", "kw": "تسوق شوبنغ ملابس shopping", "c": "shopping handbag fashion", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-makeup-kit-social_y2k", "w": 378, "h": 319, "ar": "مجموعة مكياج وعطر", "en": "Makeup kit and perfume", "kw": "مكياج عطر ميكب makeup perfume", "c": "makeup perfume beauty", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-digital-camera-social_y2k", "w": 353, "h": 283, "ar": "كاميرا رقمية فضية", "en": "Silver digital camera", "kw": "كاميرا كامرة تصوير digital camera", "c": "photography memories content", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-pastel-bag-social_y2k", "w": 369, "h": 294, "ar": "حقيبة باستيل أنيقة", "en": "Pastel fashion bag", "kw": "شنطة جنطة حقيبة موضة bag fashion", "c": "handbag fashion", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-cat-social_y2k", "w": 370, "h": 300, "ar": "قط لطيف بفيونكة", "en": "Cat with ribbon", "kw": "قط قطة بزون حيوان اليف cat pet", "c": "pet", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-butterfly-social_y2k", "w": 365, "h": 336, "ar": "فراشة فويل", "en": "Foil butterfly charm", "kw": "فراشة زينة ستيكر butterfly", "c": "nature halfyear", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-hearts-stars-social_y2k", "w": 391, "h": 316, "ar": "قلوب ونجوم كروم", "en": "Chrome hearts and stars", "kw": "قلوب نجوم زينة لامع hearts stars", "c": "love halfyear", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-heart-frame-social_y2k", "w": 379, "h": 346, "ar": "إطار صورة بشكل قلب", "en": "Heart photo frame", "kw": "إطار فريم صورة قلب heart frame", "c": "love memories halfyear", "cat": "photo", "kind2": "cut", "st": ["coquette", "pastel", "collage"], "grp": "social_y2k", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-villa-exterior-home_editorial", "w": 340, "h": 342, "ar": "واجهة فيلا حديثة", "en": "Modern villa exterior", "kw": "بيت دار فيلا منزل villa house", "c": "villa home", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-apartment-balcony-home_editorial", "w": 341, "h": 333, "ar": "بلكونة شقة أنيقة", "en": "Chic apartment balcony", "kw": "شقة بلكونة بيت سكن apartment balcony", "c": "apartment garden home city", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-villa-pool-home_editorial", "w": 346, "h": 345, "ar": "فيلا بمسبح وحديقة", "en": "Villa pool and garden", "kw": "فيلا منزل مسبح حديقة pool garden", "c": "villa home garden lux", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-cream-bedroom-home_editorial", "w": 342, "h": 335, "ar": "غرفة نوم كريمية", "en": "Cream linen bedroom", "kw": "بيت غرفة نوم ديكور bedroom", "c": "bedroom decor home", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-living-sofa-home_editorial", "w": 342, "h": 336, "ar": "غرفة معيشة وقنفة", "en": "Cozy living room", "kw": "صالة معيشة قنفة ديكور living room", "c": "living decor home", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-kitchen-marble-home_editorial", "w": 346, "h": 339, "ar": "مطبخ رخامي حديث", "en": "Modern marble kitchen", "kw": "مطبخ بيت طبخ kitchen", "c": "kitchen home decor", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-home-office-home_editorial", "w": 343, "h": 336, "ar": "مكتب منزلي أنيق", "en": "Home office", "kw": "مكتب بيت لابتوب شغل دراسة home office", "c": "office laptop decor home", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-closet-home_editorial", "w": 342, "h": 341, "ar": "غرفة ملابس", "en": "Wardrobe walk-in closet", "kw": "ملابس دولاب خزانة wardrobe closet", "c": "fashion decor home lux", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-dressing-mirror-home_editorial", "w": 345, "h": 341, "ar": "تسريحة ومراية", "en": "Dressing vanity mirror", "kw": "تسريحة مراية غرفة ديكور vanity", "c": "decor beauty makeup bedroom", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-plant-balcony-home_editorial", "w": 345, "h": 339, "ar": "شرفة نباتات", "en": "Plant balcony", "kw": "بلكونة شرفة نباتات حديقة plants", "c": "garden plant home", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-reading-corner-home_editorial", "w": 346, "h": 341, "ar": "ركن قراءة هادئ", "en": "Cozy reading corner", "kw": "قراءة مكتبة كتب كرسي reading", "c": "reading living decor", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-house-keys-home_editorial", "w": 350, "h": 344, "ar": "مفاتيح البيت الجديد", "en": "New home keys", "kw": "مفتاح مفاتيح بيت دار شراء شقة keys", "c": "housekey home apartment", "cat": "photo", "kind2": "pic", "st": ["clean", "editorial", "luxury"], "grp": "home_editorial", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-female-stage-concert_neon", "w": 352, "h": 323, "ar": "مطربة خيالية على المسرح", "en": "Fictional pop performer on stage", "kw": "مطربة مغنية فنانة حفلات مسرح singer performer concert", "c": "singer concert mic", "cat": "photo", "kind2": "cut", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-male-stage-concert_neon", "w": 342, "h": 342, "ar": "مغنٍ خيالي مع مايك", "en": "Fictional male vocalist", "kw": "مغني مطرب فنان حفلة singer artist", "c": "singer concert mic", "cat": "photo", "kind2": "cut", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-phone-crowd-concert_neon", "w": 355, "h": 323, "ar": "جمهور الحفلة واضواء الهاتف", "en": "Concert crowd phone lights", "kw": "حفلات جمهور موسيقى مهرجان concert festival", "c": "concert party", "cat": "photo", "kind2": "pic", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-orchestra-concert_neon", "w": 353, "h": 329, "ar": "مسرح أوركسترا", "en": "Live orchestra stage", "kw": "موسيقى حفلة مسرح أوركسترا orchestra", "c": "concert music", "cat": "photo", "kind2": "pic", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-festival-front-concert_neon", "w": 345, "h": 332, "ar": "الصف الأول للحفلة", "en": "Front row music festival", "kw": "حفلة حضور مهرجان جمهور front row", "c": "concert friends party", "cat": "photo", "kind2": "pic", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-ticket-concert_neon", "w": 345, "h": 269, "ar": "تذاكر حفلة فارغة", "en": "Blank concert tickets", "kw": "تذكرة تكت حفلات حجز ticket concert", "c": "ticket concert", "cat": "photo", "kind2": "cut", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-vinyl-concert_neon", "w": 359, "h": 256, "ar": "أسطوانة موسيقية", "en": "Vinyl record and blank sleeve", "kw": "اسطوانة موسيقى اغاني غلاف vinyl", "c": "music", "cat": "photo", "kind2": "cut", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-glitter-mic-concert_neon", "w": 281, "h": 361, "ar": "مايكروفون لامع", "en": "Glitter stage microphone", "kw": "مايك ميكروفون مغنية غناء microphone", "c": "mic singer concert", "cat": "photo", "kind2": "cut", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-earphones-concert_neon", "w": 338, "h": 345, "ar": "سماعات ومشغل أغاني", "en": "Headphones and music player", "kw": "سماعات اغاني موسيقى مشغل headphones", "c": "music", "cat": "photo", "kind2": "cut", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-recording-concert_neon", "w": 352, "h": 329, "ar": "مغنية خيالية في الاستوديو", "en": "Fictional singer recording", "kw": "مطربة مغنية استوديو تسجيل recording singer", "c": "singer mic music podcast", "cat": "photo", "kind2": "pic", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-friends-show-concert_neon", "w": 346, "h": 330, "ar": "صديقات في حفلة", "en": "Friends at concert", "kw": "صديقات حفلة طلعة كونسر트 friends concert", "c": "concert friends memories", "cat": "photo", "kind2": "pic", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-stage-lights-concert_neon", "w": 357, "h": 346, "ar": "إضاءة المسرح وأيادي الجمهور", "en": "Stage lights and audience", "kw": "حفلة أضواء مسرح جمهور lights stage", "c": "concert party disco", "cat": "photo", "kind2": "pic", "st": ["collage", "film", "editorial"], "grp": "concert_neon", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-paris-travel_film", "w": 338, "h": 338, "ar": "باريس وبرج إيفل", "en": "Paris Eiffel Tower travel", "kw": "باريس فرنسا برج ايفل باريس Paris France Eiffel", "c": "paris travel cafe", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-istanbul-travel_film", "w": 337, "h": 338, "ar": "إسطنبول والبوسفور", "en": "Istanbul Bosphorus", "kw": "اسطنبول تركيا غلاطة سياحة Istanbul Turkey", "c": "istanbul travel city", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-dubai-travel_film", "w": 337, "h": 338, "ar": "دبي من السطح", "en": "Dubai skyline", "kw": "دبي الامارات سفر برج Dubai UAE", "c": "dubai travel city lux", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-london-travel_film", "w": 338, "h": 336, "ar": "شارع لندن", "en": "London street travel", "kw": "لندن بريطانيا سفر London UK", "c": "city travel", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-santorini-travel_film", "w": 337, "h": 336, "ar": "سانتوريني والبحر", "en": "Santorini seaside", "kw": "اليونان سانتوريني بحر سفر Greece Santorini", "c": "city beach travel sun", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-maldives-travel_film", "w": 338, "h": 337, "ar": "فيلا شاطئية المالديف", "en": "Maldives beach villa", "kw": "مالديف المالديف بحر جزيرة سفر Maldives", "c": "beach honeymoon travel sun", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-switzerland-travel_film", "w": 337, "h": 336, "ar": "جبال سويسرا والقطار", "en": "Swiss mountains and train", "kw": "سويسرا جبال ثلج قطار Switzerland", "c": "snow travel nature", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-rome-travel_film", "w": 337, "h": 338, "ar": "ساحة روما", "en": "Rome piazza", "kw": "روما ايطاليا سفر Rome Italy", "c": "city travel", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-japan-travel_film", "w": 336, "h": 338, "ar": "زهر الكرز الياباني", "en": "Japan cherry blossom street", "kw": "اليابان طوكيو ساكورا سفر Japan Tokyo", "c": "city travel nature flowers", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-airplane-window-travel_film", "w": 338, "h": 335, "ar": "شباك الطائرة فوق الغيوم", "en": "Airplane window", "kw": "طيارة طائرة سفر غيم airplane window", "c": "travel", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-airport-travel_film", "w": 338, "h": 336, "ar": "صالة مطار وسفر", "en": "Airport departures", "kw": "مطار سفر حقيبة رحلة airport", "c": "travel", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }, { "id": "cg-mountain-road-travel_film", "w": 336, "h": 334, "ar": "طريق رحلة جبلي", "en": "Mountain road trip", "kw": "جبال طريق سفر رحلة road trip", "c": "drive travel nature", "cat": "photo", "kind2": "pic", "st": ["film", "scrapbook", "clean"], "grp": "travel_film", "pack": "chatgpt-128", "origin": "Generated image (ChatGPT ImageGen, 31 Dec 2026). Not a photograph of a real person or place.", "license": "Supplied by the SPACE EYE team as original generated artwork" }];
 
   // src/library/colors.js
-  var colors_default = { "cg-car-suv-photo_cutout": "dark", "cg-villa-modern-photo_cutout": "brown", "cg-bridal-gown-photo_cutout": "brown", "cg-engagement-ring-photo_cutout": "red", "cg-concert-stage-photo_cutout": "dark", "cg-microphone-photo_cutout": "brown", "cg-concert-tickets-photo_cutout": "light", "cg-vinyl-headphones-photo_cutout": "dark", "cg-beauty-brand-photo_cutout": "brown", "cg-creative-desk-photo_cutout": "brown", "cg-boutique-front-photo_cutout": "brown", "cg-camera-photo_cutout": "dark", "cg-travel-luggage-photo_cutout": "brown", "cg-bridal-bouquet-photo_cutout": "brown", "cg-perfume-photo_cutout": "brown", "cg-iced-latte-photo_cutout": "brown", "cg-singer-female-film_scrapbook": "dark", "cg-singer-male-film_scrapbook": "blue", "cg-birthday-friends-film_scrapbook": "brown", "cg-car-interior-film_scrapbook": "brown", "cg-villa-pool-film_scrapbook": "brown", "cg-bedroom-film_scrapbook": "brown", "cg-wedding-venue-film_scrapbook": "brown", "cg-bride-back-film_scrapbook": "brown", "cg-boutique-interior-film_scrapbook": "brown", "cg-jewelry-studio-film_scrapbook": "brown", "cg-cafe-business-film_scrapbook": "brown", "cg-graduation-film_scrapbook": "brown", "cg-paris-cafe-film_scrapbook": "brown", "cg-istanbul-film_scrapbook": "red", "cg-makeup-vanity-film_scrapbook": "brown", "cg-garden-picnic-film_scrapbook": "brown", "cg-grad-bouquet-study_selfcare": "dark", "cg-library-desk-study_selfcare": "brown", "cg-acceptance-study_selfcare": "light", "cg-cafe-study-study_selfcare": "light", "cg-journal-study_selfcare": "brown", "cg-reading-study_selfcare": "brown", "cg-pilates-study_selfcare": "brown", "cg-shoes-study_selfcare": "brown", "cg-strength-study_selfcare": "dark", "cg-makeup-study_selfcare": "brown", "cg-breakfast-study_selfcare": "brown", "cg-prayer-study_selfcare": "brown", "cg-woman-laptop-business_clean": "brown", "cg-boutique-business_clean": "brown", "cg-jewelry-atelier-business_clean": "brown", "cg-skincare-business-business_clean": "brown", "cg-coffee-counter-business_clean": "brown", "cg-content-creator-business_clean": "light", "cg-home-bakery-business_clean": "brown", "cg-ecommerce-pack-business_clean": "brown", "cg-designer-business_clean": "brown", "cg-ceramics-business_clean": "brown", "cg-meeting-business_clean": "brown", "cg-savings-desk-business_clean": "brown", "cg-modest-bride-wedding_coquette": "brown", "cg-silk-rings-wedding_coquette": "brown", "cg-gown-lace-wedding_coquette": "brown", "cg-floral-venue-wedding_coquette": "brown", "cg-arch-wedding_coquette": "brown", "cg-wedding-couple-wedding_coquette": "brown", "cg-invitation-wedding_coquette": "brown", "cg-white-roses-wedding_coquette": "brown", "cg-pearls-wedding_coquette": "brown", "cg-henna-wedding_coquette": "brown", "cg-wedding-cake-wedding_coquette": "brown", "cg-engagement-table-wedding_coquette": "brown", "cg-car-suv-pearl-luxe_cars": "dark", "cg-car-pink-coupe-luxe_cars": "red", "cg-car-black-sedan-luxe_cars": "dark", "cg-car-offroad-luxe_cars": "dark", "cg-car-blue-sport-luxe_cars": "dark", "cg-car-convertible-luxe_cars": "red", "cg-car-beige-interior-luxe_cars": "brown", "cg-car-night-interior-luxe_cars": "dark", "cg-car-key-luxe_cars": "brown", "cg-car-green-crossover-luxe_cars": "dark", "cg-car-electric-luxe_cars": "light", "cg-car-roadtrip-luxe_cars": "brown", "cg-birthday-social_y2k": "brown", "cg-dinner-friends-social_y2k": "brown", "cg-disco-social_y2k": "light", "cg-tulips-social_y2k": "pink", "cg-shopping-social_y2k": "light", "cg-makeup-kit-social_y2k": "red", "cg-digital-camera-social_y2k": "light", "cg-pastel-bag-social_y2k": "red", "cg-cat-social_y2k": "light", "cg-butterfly-social_y2k": "light", "cg-hearts-stars-social_y2k": "red", "cg-heart-frame-social_y2k": "red", "cg-villa-exterior-home_editorial": "brown", "cg-apartment-balcony-home_editorial": "brown", "cg-villa-pool-home_editorial": "brown", "cg-cream-bedroom-home_editorial": "brown", "cg-living-sofa-home_editorial": "brown", "cg-kitchen-marble-home_editorial": "brown", "cg-home-office-home_editorial": "brown", "cg-closet-home_editorial": "brown", "cg-dressing-mirror-home_editorial": "brown", "cg-plant-balcony-home_editorial": "brown", "cg-reading-corner-home_editorial": "brown", "cg-house-keys-home_editorial": "brown", "cg-female-stage-concert_neon": "pink", "cg-male-stage-concert_neon": "dark", "cg-phone-crowd-concert_neon": "dark", "cg-orchestra-concert_neon": "dark", "cg-festival-front-concert_neon": "dark", "cg-ticket-concert_neon": "pink", "cg-vinyl-concert_neon": "pink", "cg-glitter-mic-concert_neon": "pink", "cg-earphones-concert_neon": "pink", "cg-recording-concert_neon": "red", "cg-friends-show-concert_neon": "dark", "cg-stage-lights-concert_neon": "pink", "cg-paris-travel_film": "brown", "cg-istanbul-travel_film": "light", "cg-dubai-travel_film": "light", "cg-london-travel_film": "brown", "cg-santorini-travel_film": "blue", "cg-maldives-travel_film": "blue", "cg-switzerland-travel_film": "blue", "cg-rome-travel_film": "brown", "cg-japan-travel_film": "pink", "cg-airplane-window-travel_film": "brown", "cg-airport-travel_film": "brown", "cg-mountain-road-travel_film": "light", "g-phone": "pink", "g-phones": "light", "g-laptop": "pink", "g-tablet": "light", "g-watch": "brown", "g-earbuds": "pink", "g-headphones": "brown", "g-gamepad": "light", "g-screen": "brown", "g-speaker": "brown", "g-ereader": "light", "g-suit": "dark", "g-bands": "light", "g-dumbbell": "dark", "g-gloves": "red", "g-sneaker": "light", "g-boots": "dark", "g-backpack": "green", "g-passport": "blue", "g-chrono": "blue", "g-wallet": "brown", "g-groomkit": "brown", "g-oud": "brown", "g-jersey": "pink", "g-jacket": "brown", "g-motorbike": "light", "g-hardhat": "yellow", "g-stetho": "pink", "g-gears": "light", "g-heart": "red", "g-micro": "light", "i-singer": "red", "i-mic": "blue", "i-guitar": "brown", "i-vinyl": "red", "i-disco": "blue", "i-toast": "yellow", "i-cake": "pink", "i-balloons": "pink", "i-gift": "light", "i-friends": "blue", "i-gown": "red", "i-dress-day": "light", "i-abaya": "dark", "i-hijab": "blue", "i-heels": "red", "i-handbag": "red", "i-shades": "dark", "i-lipstick": "dark", "i-palette": "light", "i-perfume": "yellow", "i-serum": "pink", "i-nails": "pink", "i-mirror": "blue", "i-hair": "brown", "i-suv": "light", "i-sedan": "blue", "i-convertible": "pink", "i-carkey": "dark", "i-steering": "yellow", "i-villa": "light", "i-apartment": "pink", "i-armchair": "light", "i-lamp": "yellow", "i-pot": "red", "i-window": "blue", "i-housekey": "brown", "i-bride": "pink", "i-ring": "brown", "i-bouquet": "dark", "i-wcake": "light", "i-couple": "yellow", "i-invite": "pink", "i-shop": "light", "i-bags": "pink", "i-parcel": "brown", "i-laptop": "blue", "i-coffee": "light", "i-camera": "dark", "i-ringlight": "yellow", "i-design": "red", "i-gradcap": "dark", "i-books": "red", "i-stetho": "dark", "i-blueprint": "blue", "i-plane": "light", "i-suitcase": "brown", "i-paris": "pink", "i-istanbul": "blue", "i-tower-city": "pink", "i-beach": "blue", "i-mountain": "blue", "i-coins": "blue", "i-goldset": "brown", "i-dumbbell": "pink", "i-yoga": "yellow", "i-sneaker": "light", "i-padel": "blue", "i-bowl": "light", "i-tea": "red", "i-journal": "light", "i-lantern": "yellow", "i-sleep": "purple", "i-polaroids": "pink", "i-letter": "pink", "i-flowers": "blue", "i-cat": "brown", "i-telescope": "blue", "i-saturn": "yellow", "i-football": "light", "i-medal": "yellow", "i-tent": "blue", "i-scales": "red", "i-sprout": "brown", "i-lightstick": "purple", "i-scarves": "blue", "i-quill": "light", "i-phone": "pink", "i-phones": "purple", "i-notebook-pc": "light", "i-tablet-pen": "light", "i-smartwatch": "red", "i-earbuds": "purple", "i-overear": "pink", "i-gamepad": "light", "i-desk-setup": "pink", "i-speaker": "red", "i-ereader": "light", "i-groom": "yellow", "i-traveller": "blue", "i-lifter": "light", "i-player": "red", "i-graduate": "dark", "i-founder": "pink", "i-mates": "blue", "i-barista": "light", "i-motorbike": "dark", "i-campus": "light", "i-student-id": "light", "i-lecture": "green", "i-grade": "light", "i-capstoss": "yellow", "i-thesis": "red", "i-eng-civil": "light", "i-eng-mech": "red", "i-eng-elec": "yellow", "i-eng-petrol": "yellow", "i-eng-arch": "yellow", "i-eng-comp": "dark", "i-eng-laser": "dark", "i-eng-bio": "blue", "i-eng-chem": "light", "i-eng-aero": "blue", "i-eng-comm": "light", "i-eng-robot": "dark", "i-eng-survey": "yellow", "i-med-heart": "red", "i-med-tooth": "light", "i-med-pharma": "light", "i-med-lab": "brown", "i-med-micro": "blue", "i-med-scrubs": "blue", "i-med-dna": "pink", "i-med-brain": "pink", "i-med-syringe": "pink", "i-med-xray": "dark", "i-med-vet": "red", "i-fac-business": "red", "i-fac-lang": "blue", "i-fac-teach": "green", "i-malwiya": "brown", "i-ishtar": "blue", "i-ctesiphon": "brown", "i-ziggurat": "brown", "i-citadel": "brown", "i-pyramids": "brown", "i-petra": "red", "i-hegra": "brown", "i-domerock": "blue", "i-baalbek": "brown", "i-arcdt": "light", "i-bigben": "blue", "i-towerbridge": "blue", "i-colosseum": "brown", "i-pisa": "light", "i-parthenon": "brown", "i-taj": "light", "i-liberty": "yellow", "i-fuji": "blue", "i-greatwall": "light", "i-windmill": "blue", "i-brandenburg": "light", "i-stbasil": "red", "i-goldengate": "blue", "i-santorini": "blue", "i-galata": "pink", "i-castle": "blue", "i-chichen": "brown", "f-iq": "red", "m-iq": "red", "f-sa": "green", "m-sa": "blue", "f-ae": "green", "m-ae": "yellow", "f-kw": "red", "m-kw": "red", "f-qa": "pink", "m-qa": "green", "f-bh": "red", "m-bh": "blue", "f-om": "red", "m-om": "red", "f-ye": "red", "m-ye": "blue", "f-jo": "red", "m-jo": "yellow", "f-ps": "green", "f-lb": "red", "m-lb": "red", "f-sy": "green", "f-eg": "red", "m-eg": "green", "f-sd": "red", "m-sd": "blue", "f-ly": "dark", "m-ly": "red", "f-tn": "red", "m-tn": "blue", "f-dz": "green", "m-dz": "yellow", "f-ma": "red", "f-mr": "green", "m-mr": "red", "f-so": "blue", "f-dj": "green", "m-dj": "green", "f-km": "green", "f-tr": "red", "m-tr": "blue", "f-ir": "green", "m-ir": "red", "f-fr": "red", "m-fr": "blue", "f-it": "green", "m-it": "yellow", "f-es": "red", "m-es": "red", "f-gb": "red", "m-gb": "green", "f-de": "red", "m-de": "blue", "f-ch": "red", "m-ch": "red", "f-at": "red", "m-at": "blue", "f-nl": "red", "m-nl": "yellow", "f-be": "yellow", "m-be": "red", "f-gr": "blue", "m-gr": "green", "f-pt": "red", "m-pt": "blue", "f-se": "blue", "m-se": "red", "f-no": "red", "m-no": "blue", "f-dk": "red", "m-dk": "yellow", "f-fi": "blue", "m-fi": "red", "f-ie": "green", "m-ie": "green", "f-pl": "red", "m-pl": "blue", "f-cz": "red", "m-cz": "red", "f-hu": "red", "m-hu": "blue", "f-hr": "blue", "m-hr": "yellow", "f-ro": "yellow", "m-ro": "red", "f-ru": "blue", "f-ua": "blue", "f-ge": "red", "f-az": "blue", "f-am": "blue", "f-us": "red", "m-us": "green", "f-ca": "red", "m-ca": "blue", "f-mx": "green", "m-mx": "red", "f-br": "green", "m-br": "blue", "f-ar": "blue", "f-co": "yellow", "m-co": "yellow", "f-jp": "light", "f-kr": "light", "m-kr": "red", "f-cn": "red", "f-in": "green", "f-pk": "dark", "f-th": "red", "m-th": "green", "f-my": "red", "m-my": "blue", "f-id": "red", "m-id": "red", "f-sg": "red", "f-vn": "red", "m-vn": "blue", "f-ph": "blue", "m-ph": "yellow", "f-mv": "red", "f-lk": "yellow", "m-lk": "red", "f-au": "blue", "m-au": "green", "f-nz": "blue", "m-nz": "blue", "f-za": "green", "m-za": "red", "f-ke": "green", "m-ke": "blue", "f-tz": "green", "m-tz": "yellow", "f-et": "green", "m-et": "red", "f-ng": "green", "m-ng": "green", "f-is": "blue", "m-is": "blue", "f-cu": "blue", "m-cu": "red", "f-cy": "light", "f-al": "red", "m-al": "blue", "f-ba": "blue", "m-ba": "yellow", "f-kz": "blue", "m-kz": "red", "f-uz": "green", "m-uz": "green", "c-concert": "dark", "c-concert-en": "light", "c-playlist": "light", "c-birthday": "light", "c-party-inv": "dark", "c-car-saving": "light", "c-car-day": "light", "c-car-cover": "brown", "c-home-list": "light", "c-home-pin": "light", "c-home-cover": "light", "c-wedding": "light", "c-wedding-day": "light", "c-wedding-list": "light", "c-shop-cover": "light", "c-order": "light", "c-opening": "light", "c-biz-list": "light", "c-beauty": "light", "c-beauty-cover": "pink", "c-fashion": "brown", "c-grad": "light", "c-grad-inv": "light", "c-study-list": "light", "c-exam": "light", "c-paris": "light", "c-istanbul": "light", "c-dubai": "dark", "c-travel-post": "brown", "c-travel-pin": "light", "c-saving": "light", "c-money-list": "light", "c-gym": "light", "c-friends": "dark", "c-friends-day": "light", "c-love": "pink", "c-calm": "light", "c-habits": "light", "r-key": "brown", "r-rings": "brown", "r-istikan": "red", "r-coffee": "light", "r-books": "brown", "r-y27-foil": "brown", "r-y27-blocks": "brown", "r-heart-balloon": "red", "r-star": "yellow", "r-pearls": "light", "r-gift": "light", "r-suitcase": "red", "r-coins": "brown", "r-piggy": "pink", "r-candle": "light", "r-succulent": "brown", "r-tulips": "pink", "r-rose": "red", "r-gradcap": "light", "r-diploma": "brown", "r-camera": "dark", "r-dumbbell": "dark", "r-headphones": "brown", "r-car": "red", "r-house": "red", "r-plane": "blue", "r-lantern": "brown", "r-misbaha": "brown", "r-dallah": "brown", "r-pushpins": "blue", "r-clips": "brown", "r-pencils": "red", "r-bulb": "dark", "r-dates": "brown", "r-apple": "brown", "r-football": "light", "r-alarm": "light", "r-perfume": "red", "r-sunglasses": "dark", "r-satin-bow": "pink", "r-moon-cloud": "light", "gradcap": "dark", "diploma": "light", "books": "light", "notebook": "blue", "pencilcup": "red", "flask": "green", "microscope": "blue", "laptop": "blue", "lamp": "green", "backpack": "red", "globe": "blue", "compassset": "yellow", "stethoscope": "dark", "hardhat": "yellow", "labcoat": "light", "briefcase": "brown", "growth": "light", "trophy": "yellow", "medal": "yellow", "coffee": "light", "bulb": "yellow", "piggy": "pink", "coins": "brown", "wallet": "brown", "jar": "yellow", "shoppingbag": "pink", "house": "red", "key": "brown", "sofa": "green", "plantpot": "green", "bed": "purple", "window": "pink", "kitchen": "red", "car": "red", "steering": "dark", "license": "blue", "bicycle": "red", "plane": "blue", "suitcase": "yellow", "passport": "green", "camera": "light", "mappin": "light", "boarding": "light", "balloon": "red", "beach": "red", "tent": "brown", "malwiya": "brown", "ishtar": "blue", "shanasheel": "brown", "mudhif": "brown", "palm": "green", "istikan": "brown", "dallah": "brown", "mashhoof": "brown", "samoon": "brown", "oud": "brown", "fanous": "brown", "shoe": "blue", "dumbbell": "red", "water": "blue", "salad": "red", "apple": "red", "sleep": "yellow", "lotus": "pink", "heartbeat": "red", "family": "brown", "rings": "light", "gift": "pink", "letter": "pink", "picnic": "brown", "hands": "brown", "palette": "brown", "headphones": "purple", "gamepad": "light", "mic": "light", "clapper": "dark", "football": "light", "yarn": "purple", "chess": "dark", "gardening": "green", "kaaba": "dark", "mosque": "blue", "prayerrug": "red", "misbaha": "blue", "mushaf": "brown", "crescent": "brown", "sun": "yellow", "wave": "blue", "mountain": "blue", "sunflower": "yellow", "rainbow": "red", "tree": "green", "sc-tigris": "red", "sc-marsh": "blue", "sc-kurdistan": "blue", "sc-beach": "blue", "sc-airplane": "light", "sc-city": "blue", "sc-desk": "pink", "sc-road": "brown", "sc-room": "light", "sc-stars": "blue", "sc-garden": "blue", "sc-cap": "yellow", "hb-water": "blue", "hb-read": "purple", "hb-sleep": "blue", "hb-walk": "green", "hb-phone": "red", "hb-save": "brown", "hb-pray": "blue", "hb-family": "pink", "hb-gym": "light", "hb-food": "green", "hb-language": "blue", "hb-journal": "brown", "hb-wake": "yellow", "hb-study": "red", "hb-clean": "green", "hb-kind": "red", "y27-magazine": "yellow", "y27-balloon": "pink", "y27-gold": "dark", "y27-stamp": "red", "y27-varsity": "blue", "cal-jan": "light", "tracker30": "light", "month-strip": "blue", "num-1": "red", "num-2": "blue", "num-3": "yellow", "bow-satin": "pink", "bow-gingham": "pink", "bow-velvet": "dark", "banner": "red", "rosette": "blue", "daisy": "light", "rose": "red", "tulips": "brown", "lavender": "purple", "poppy": "red", "jasmine": "green", "eucalyptus": "green", "fern": "green", "star-gold": "brown", "stars-garland": "pink", "sparkles": "yellow", "heart-stitched": "red", "heart-doily": "pink", "hearts-trio": "pink", "butterfly-blue": "blue", "butterfly-monarch": "yellow", "dove": "light", "paperclip": "blue", "binderclip": "dark", "clothespin": "brown", "pushpin": "red", "pearl-pin": "light", "pearls": "light", "button-trio": "blue", "waxseal": "red", "crown": "yellow", "washi-corner": "dark", "lace": "light", "arrow-loop": "dark", "arrow-brush": "red", "arrow-dashed": "blue", "check": "green", "scribble-circle": "red", "underline": "yellow", "highlight": "yellow", "burst": "red", "squiggle": "red", "cloud": "light", "bubble": "light", "bolt": "brown", "smile": "yellow", "tape-gingham": "pink", "tape-dots": "green", "tape-stripes": "yellow", "tape-floral": "pink", "tape-gold": "brown", "tape-kilim": "red", "tape-kraft": "brown", "tape-ruler": "light", "torn-ruled": "light", "torn-news": "light", "torn-kraft": "brown", "torn-graph": "light", "torn-pink": "pink", "sticky": "yellow", "tag-kraft": "brown", "ticket": "red", "ticket-blank": "pink", "stamp-palm": "red", "stamp-moon": "blue", "postmark": "dark", "polaroid": "blue", "filmstrip": "blue", "envelope": "brown", "index-card": "light", "label-vintage": "light", "scallop-label": "light", "book-page": "brown" };
+  var colors_default = { "cg-car-suv-photo_cutout": "dark", "cg-villa-modern-photo_cutout": "brown", "cg-bridal-gown-photo_cutout": "brown", "cg-engagement-ring-photo_cutout": "red", "cg-concert-stage-photo_cutout": "dark", "cg-microphone-photo_cutout": "brown", "cg-concert-tickets-photo_cutout": "light", "cg-vinyl-headphones-photo_cutout": "dark", "cg-beauty-brand-photo_cutout": "brown", "cg-creative-desk-photo_cutout": "brown", "cg-boutique-front-photo_cutout": "brown", "cg-camera-photo_cutout": "dark", "cg-travel-luggage-photo_cutout": "brown", "cg-bridal-bouquet-photo_cutout": "brown", "cg-perfume-photo_cutout": "brown", "cg-iced-latte-photo_cutout": "brown", "cg-singer-female-film_scrapbook": "dark", "cg-singer-male-film_scrapbook": "blue", "cg-birthday-friends-film_scrapbook": "brown", "cg-car-interior-film_scrapbook": "brown", "cg-villa-pool-film_scrapbook": "brown", "cg-bedroom-film_scrapbook": "brown", "cg-wedding-venue-film_scrapbook": "brown", "cg-bride-back-film_scrapbook": "brown", "cg-boutique-interior-film_scrapbook": "brown", "cg-jewelry-studio-film_scrapbook": "brown", "cg-cafe-business-film_scrapbook": "brown", "cg-graduation-film_scrapbook": "brown", "cg-paris-cafe-film_scrapbook": "brown", "cg-istanbul-film_scrapbook": "red", "cg-makeup-vanity-film_scrapbook": "brown", "cg-garden-picnic-film_scrapbook": "brown", "cg-grad-bouquet-study_selfcare": "dark", "cg-library-desk-study_selfcare": "brown", "cg-acceptance-study_selfcare": "light", "cg-cafe-study-study_selfcare": "light", "cg-journal-study_selfcare": "brown", "cg-reading-study_selfcare": "brown", "cg-pilates-study_selfcare": "brown", "cg-shoes-study_selfcare": "brown", "cg-strength-study_selfcare": "dark", "cg-makeup-study_selfcare": "brown", "cg-breakfast-study_selfcare": "brown", "cg-prayer-study_selfcare": "brown", "cg-woman-laptop-business_clean": "brown", "cg-boutique-business_clean": "brown", "cg-jewelry-atelier-business_clean": "brown", "cg-skincare-business-business_clean": "brown", "cg-coffee-counter-business_clean": "brown", "cg-content-creator-business_clean": "light", "cg-home-bakery-business_clean": "brown", "cg-ecommerce-pack-business_clean": "brown", "cg-designer-business_clean": "brown", "cg-ceramics-business_clean": "brown", "cg-meeting-business_clean": "brown", "cg-savings-desk-business_clean": "brown", "cg-modest-bride-wedding_coquette": "brown", "cg-silk-rings-wedding_coquette": "brown", "cg-gown-lace-wedding_coquette": "brown", "cg-floral-venue-wedding_coquette": "brown", "cg-arch-wedding_coquette": "brown", "cg-wedding-couple-wedding_coquette": "brown", "cg-invitation-wedding_coquette": "brown", "cg-white-roses-wedding_coquette": "brown", "cg-pearls-wedding_coquette": "brown", "cg-henna-wedding_coquette": "brown", "cg-wedding-cake-wedding_coquette": "brown", "cg-engagement-table-wedding_coquette": "brown", "cg-car-suv-pearl-luxe_cars": "dark", "cg-car-pink-coupe-luxe_cars": "red", "cg-car-black-sedan-luxe_cars": "dark", "cg-car-offroad-luxe_cars": "dark", "cg-car-blue-sport-luxe_cars": "dark", "cg-car-convertible-luxe_cars": "red", "cg-car-beige-interior-luxe_cars": "brown", "cg-car-night-interior-luxe_cars": "dark", "cg-car-key-luxe_cars": "brown", "cg-car-green-crossover-luxe_cars": "dark", "cg-car-electric-luxe_cars": "light", "cg-car-roadtrip-luxe_cars": "brown", "cg-birthday-social_y2k": "brown", "cg-dinner-friends-social_y2k": "brown", "cg-disco-social_y2k": "light", "cg-tulips-social_y2k": "pink", "cg-shopping-social_y2k": "light", "cg-makeup-kit-social_y2k": "red", "cg-digital-camera-social_y2k": "light", "cg-pastel-bag-social_y2k": "red", "cg-cat-social_y2k": "light", "cg-butterfly-social_y2k": "light", "cg-hearts-stars-social_y2k": "red", "cg-heart-frame-social_y2k": "red", "cg-villa-exterior-home_editorial": "brown", "cg-apartment-balcony-home_editorial": "brown", "cg-villa-pool-home_editorial": "brown", "cg-cream-bedroom-home_editorial": "brown", "cg-living-sofa-home_editorial": "brown", "cg-kitchen-marble-home_editorial": "brown", "cg-home-office-home_editorial": "brown", "cg-closet-home_editorial": "brown", "cg-dressing-mirror-home_editorial": "brown", "cg-plant-balcony-home_editorial": "brown", "cg-reading-corner-home_editorial": "brown", "cg-house-keys-home_editorial": "brown", "cg-female-stage-concert_neon": "pink", "cg-male-stage-concert_neon": "dark", "cg-phone-crowd-concert_neon": "dark", "cg-orchestra-concert_neon": "dark", "cg-festival-front-concert_neon": "dark", "cg-ticket-concert_neon": "pink", "cg-vinyl-concert_neon": "pink", "cg-glitter-mic-concert_neon": "pink", "cg-earphones-concert_neon": "pink", "cg-recording-concert_neon": "red", "cg-friends-show-concert_neon": "dark", "cg-stage-lights-concert_neon": "pink", "cg-paris-travel_film": "brown", "cg-istanbul-travel_film": "light", "cg-dubai-travel_film": "light", "cg-london-travel_film": "brown", "cg-santorini-travel_film": "blue", "cg-maldives-travel_film": "blue", "cg-switzerland-travel_film": "blue", "cg-rome-travel_film": "brown", "cg-japan-travel_film": "pink", "cg-airplane-window-travel_film": "brown", "cg-airport-travel_film": "brown", "cg-mountain-road-travel_film": "light", "g-phone": "pink", "g-phones": "light", "g-laptop": "pink", "g-tablet": "light", "g-watch": "brown", "g-earbuds": "pink", "g-headphones": "brown", "g-gamepad": "light", "g-screen": "brown", "g-speaker": "brown", "g-ereader": "light", "g-suit": "dark", "g-bands": "light", "g-dumbbell": "dark", "g-gloves": "red", "g-sneaker": "light", "g-boots": "dark", "g-backpack": "green", "g-passport": "blue", "g-chrono": "blue", "g-wallet": "brown", "g-groomkit": "brown", "g-oud": "brown", "g-jersey": "pink", "g-jacket": "brown", "g-motorbike": "light", "g-hardhat": "yellow", "g-stetho": "pink", "g-gears": "light", "g-heart": "red", "g-micro": "light", "g-suvc-white": "light", "g-suvc-black": "dark", "g-suv-family": "dark", "g-sedan-sport": "blue", "g-sedan-silver": "light", "g-taxi": "light", "g-hatch-red": "red", "g-hatch-ev": "green", "g-super-yellow": "yellow", "g-gt-red": "red", "g-muscle": "brown", "g-pickup": "dark", "g-classic": "green", "g-steering": "dark", "g-rim": "dark", "g-fob": "dark", "g-plate": "light", "i-singer": "red", "i-mic": "blue", "i-guitar": "brown", "i-vinyl": "red", "i-disco": "blue", "i-toast": "yellow", "i-cake": "pink", "i-balloons": "pink", "i-gift": "light", "i-friends": "blue", "i-gown": "red", "i-dress-day": "light", "i-abaya": "dark", "i-hijab": "blue", "i-heels": "red", "i-handbag": "red", "i-shades": "dark", "i-lipstick": "dark", "i-palette": "light", "i-perfume": "yellow", "i-serum": "pink", "i-nails": "pink", "i-mirror": "blue", "i-hair": "brown", "i-suv": "light", "i-sedan": "blue", "i-convertible": "pink", "i-carkey": "dark", "i-steering": "yellow", "i-villa": "light", "i-apartment": "pink", "i-armchair": "light", "i-lamp": "yellow", "i-pot": "red", "i-window": "blue", "i-housekey": "brown", "i-bride": "pink", "i-ring": "brown", "i-bouquet": "dark", "i-wcake": "light", "i-couple": "yellow", "i-invite": "pink", "i-shop": "light", "i-bags": "pink", "i-parcel": "brown", "i-laptop": "blue", "i-coffee": "light", "i-camera": "dark", "i-ringlight": "yellow", "i-design": "red", "i-gradcap": "dark", "i-books": "red", "i-stetho": "dark", "i-blueprint": "blue", "i-plane": "light", "i-suitcase": "brown", "i-paris": "pink", "i-istanbul": "blue", "i-tower-city": "pink", "i-beach": "blue", "i-mountain": "blue", "i-coins": "blue", "i-goldset": "brown", "i-dumbbell": "pink", "i-yoga": "yellow", "i-sneaker": "light", "i-padel": "blue", "i-bowl": "light", "i-tea": "red", "i-journal": "light", "i-lantern": "yellow", "i-sleep": "purple", "i-polaroids": "pink", "i-letter": "pink", "i-flowers": "blue", "i-cat": "brown", "i-telescope": "blue", "i-saturn": "yellow", "i-football": "light", "i-medal": "yellow", "i-tent": "blue", "i-scales": "red", "i-sprout": "brown", "i-lightstick": "purple", "i-scarves": "blue", "i-quill": "light", "i-phone": "pink", "i-phones": "purple", "i-notebook-pc": "light", "i-tablet-pen": "light", "i-smartwatch": "red", "i-earbuds": "purple", "i-overear": "pink", "i-gamepad": "light", "i-desk-setup": "pink", "i-speaker": "red", "i-ereader": "light", "i-groom": "yellow", "i-traveller": "blue", "i-lifter": "light", "i-player": "red", "i-graduate": "dark", "i-founder": "pink", "i-mates": "blue", "i-barista": "light", "i-motorbike": "dark", "i-campus": "light", "i-student-id": "light", "i-lecture": "green", "i-grade": "light", "i-capstoss": "yellow", "i-thesis": "red", "i-eng-civil": "light", "i-eng-mech": "red", "i-eng-elec": "yellow", "i-eng-petrol": "yellow", "i-eng-arch": "yellow", "i-eng-comp": "dark", "i-eng-laser": "dark", "i-eng-bio": "blue", "i-eng-chem": "light", "i-eng-aero": "blue", "i-eng-comm": "light", "i-eng-robot": "dark", "i-eng-survey": "yellow", "i-med-heart": "red", "i-med-tooth": "light", "i-med-pharma": "light", "i-med-lab": "brown", "i-med-micro": "blue", "i-med-scrubs": "blue", "i-med-dna": "pink", "i-med-brain": "pink", "i-med-syringe": "pink", "i-med-xray": "dark", "i-med-vet": "red", "i-fac-business": "red", "i-fac-lang": "blue", "i-fac-teach": "green", "i-malwiya": "brown", "i-ishtar": "blue", "i-ctesiphon": "brown", "i-ziggurat": "brown", "i-citadel": "brown", "i-pyramids": "brown", "i-petra": "red", "i-hegra": "brown", "i-domerock": "blue", "i-baalbek": "brown", "i-arcdt": "light", "i-bigben": "blue", "i-towerbridge": "blue", "i-colosseum": "brown", "i-pisa": "light", "i-parthenon": "brown", "i-taj": "light", "i-liberty": "yellow", "i-fuji": "blue", "i-greatwall": "light", "i-windmill": "blue", "i-brandenburg": "light", "i-stbasil": "red", "i-goldengate": "blue", "i-santorini": "blue", "i-galata": "pink", "i-castle": "blue", "i-chichen": "brown", "t-crane": "yellow", "t-level": "yellow", "t-trowel": "brown", "t-roadroll": "dark", "t-bridge": "blue", "t-signs": "red", "t-dam": "blue", "t-valve": "blue", "t-gnss": "light", "t-housemodel": "red", "t-blueprint": "blue", "t-sofaplan": "light", "t-engine": "blue", "t-wrench": "blue", "t-turbine": "blue", "t-robotarm": "yellow", "t-weld": "dark", "t-micros": "purple", "t-cnc": "blue", "t-dash": "dark", "t-ac": "light", "t-gauge": "light", "t-multimeter": "yellow", "t-pylon": "dark", "t-board": "light", "t-solder": "red", "t-dish": "blue", "t-scope": "light", "t-plc": "blue", "t-code": "dark", "t-keyboard": "dark", "t-neural": "dark", "t-chatbot": "blue", "t-shield": "blue", "t-hacker": "dark", "t-server": "dark", "t-router": "dark", "t-laserbench": "dark", "t-fiber": "dark", "t-atom": "dark", "t-newton": "dark", "t-telescope": "blue", "t-rig": "brown", "t-barrel": "yellow", "t-flasks": "red", "t-molecule": "red", "t-reactor": "blue", "t-windfarm": "light", "t-solar": "blue", "t-recycle": "light", "t-sampler": "dark", "t-jet": "light", "t-windtunnel": "blue", "t-drone": "pink", "t-remote": "light", "t-heartdev": "dark", "t-prosthesis": "pink", "t-robohand": "blue", "t-stetho": "dark", "t-whitecoat": "light", "t-scrubs": "blue", "t-surgery": "light", "t-lightor": "light", "t-baby": "pink", "t-bear": "brown", "t-skin": "pink", "t-heartan": "red", "t-ecg": "pink", "t-brain": "pink", "t-hammer": "red", "t-ultrasound": "dark", "t-pregnancy": "yellow", "t-eyechart": "light", "t-eye": "light", "t-bone": "blue", "t-ent": "light", "t-stomach": "pink", "t-couch": "light", "t-micro": "blue", "t-slides": "brown", "t-cells": "light", "t-tooth": "light", "t-denture": "pink", "t-mortar": "light", "t-pills": "red", "t-nursecap": "pink", "t-syringe": "light", "t-mask": "light", "t-vent": "light", "t-xray": "dark", "t-mri": "light", "t-physio": "blue", "t-spine": "light", "t-nutrition": "light", "t-juice": "red", "t-glasses": "blue", "t-vaccine": "light", "t-ambulance": "light", "t-firstaid": "red", "t-meddevice": "light", "t-vetpaw": "brown", "t-horse": "brown", "t-dna": "blue", "t-petri": "light", "t-finger": "light", "t-geology": "brown", "t-planet": "brown", "t-formula": "green", "t-compass": "blue", "t-stats": "red", "t-ledger": "light", "t-brief": "brown", "t-meeting": "brown", "t-megaphone": "red", "t-coins": "light", "t-scales": "brown", "t-gavel": "brown", "t-lawbook": "brown", "t-globe": "blue", "t-podium": "brown", "t-quill": "light", "t-arabicbook": "blue", "t-bubbles": "red", "t-dictionary": "light", "t-mic2": "dark", "t-cameraman": "dark", "t-headmind": "pink", "t-people": "brown", "t-ruins": "brown", "t-tablet": "brown", "t-oldmap": "light", "t-teacher": "green", "t-blocks": "red", "t-sport": "brown", "t-mosque": "blue", "t-palette": "brown", "t-easel": "light", "t-swatches": "light", "t-masks": "yellow", "t-clapper": "dark", "t-oud": "brown", "t-calli": "light", "t-tractor": "dark", "t-wheat": "brown", "t-soil": "brown", "t-passport": "red", "t-hotel": "brown", "n-wrist": "red", "n-spot": "pink", "n-amp": "dark", "n-dj": "dark", "n-confetti": "red", "n-sparkler": "brown", "n-mirrorcap": "pink", "n-record": "brown", "n-mirror": "red", "n-carwash": "blue", "n-charger": "light", "n-fuel": "red", "n-dice": "yellow", "n-roadtrip": "light", "n-helmet": "red", "n-tuning": "red", "n-door": "blue", "n-lampfloor": "pink", "n-fireplace": "light", "n-bathtub": "light", "n-stairs": "light", "n-rug": "red", "n-washer": "light", "n-kettle": "pink", "n-mailbox": "blue", "n-chandelier": "dark", "n-henna": "brown", "n-zaffa": "light", "n-veil": "light", "n-dance": "dark", "n-car-wedding": "light", "n-dates-gifts": "brown", "n-petals": "brown", "n-perfumeoud": "red", "n-sofrah": "pink", "n-kiosk": "brown", "n-delivery": "blue", "n-receipt": "dark", "n-sewing": "blue", "n-lathe": "light", "n-contract": "light", "n-chartup": "light", "n-label-printer": "pink", "n-podiumwin": "yellow", "n-jacket": "blue", "n-skirt": "pink", "n-hanger": "pink", "n-boots": "brown", "n-belt": "brown", "n-scarf": "red", "n-cap": "blue", "n-necklace": "brown", "n-dryer": "pink", "n-mask-face": "light", "n-lashes": "light", "n-jade": "pink", "n-sunscreen": "red", "n-brushes": "pink", "n-facialbar": "pink", "n-massage": "yellow", "n-icedcoffee": "brown", "n-latteart": "brown", "n-croissant": "yellow", "n-icecream": "yellow", "n-pizza": "yellow", "n-sushi": "dark", "n-dolma": "light", "n-kunafa": "brown", "n-juicebar": "red", "n-bbq": "dark", "n-camera-map": "light", "n-balloonair": "pink", "n-ferry": "blue", "n-trainwin": "blue", "n-seashell": "pink", "n-compassmap": "brown", "n-luggage": "brown", "n-northern": "blue", "n-safe": "dark", "n-notes": "light", "n-goldbars": "brown", "n-cards-bank": "blue", "n-envelopes": "yellow", "n-housefund": "light", "n-budgetphone": "light", "n-jumprope": "red", "n-tennis": "light", "n-basketball": "light", "n-swim": "blue", "n-horseride": "dark", "n-steps": "dark", "n-smoothie": "blue", "n-meddays": "purple", "n-photobooth": "red", "n-boardgame": "light", "n-giftbox": "brown", "n-bracelet": "blue", "n-tent-lights": "dark", "n-selfie": "blue", "n-cards-uno": "light", "n-hammock": "dark", "n-candles": "light", "n-zen": "brown", "n-rain": "blue", "n-sunrise": "yellow", "n-quranstand": "blue", "n-gratitude": "light", "n-lamassu": "brown", "n-masgouf": "brown", "n-teahouse": "brown", "n-klim": "red", "n-nakhla-dates": "brown", "n-boatmarsh": "blue", "n-oldgate": "brown", "n-pottery": "red", "n-crochet": "pink", "n-chessset": "brown", "n-puzzle": "blue", "n-camera-tri": "dark", "n-garden": "red", "n-skate": "pink", "n-fishing": "blue", "n-ribbonroll": "pink", "n-pressed": "light", "n-butterflies": "purple", "n-vine": "dark", "n-wreath": "pink", "n-speech": "pink", "n-photo-corners": "light", "n-gingham-tag": "light", "f-iq": "red", "m-iq": "red", "f-sa": "green", "m-sa": "blue", "f-ae": "green", "m-ae": "yellow", "f-kw": "red", "m-kw": "red", "f-qa": "pink", "m-qa": "green", "f-bh": "red", "m-bh": "blue", "f-om": "red", "m-om": "red", "f-ye": "red", "m-ye": "blue", "f-jo": "red", "m-jo": "yellow", "f-ps": "green", "f-lb": "red", "m-lb": "red", "f-sy": "green", "f-eg": "red", "m-eg": "green", "f-sd": "red", "m-sd": "blue", "f-ly": "dark", "m-ly": "red", "f-tn": "red", "m-tn": "blue", "f-dz": "green", "m-dz": "yellow", "f-ma": "red", "f-mr": "green", "m-mr": "red", "f-so": "blue", "f-dj": "green", "m-dj": "green", "f-km": "green", "f-tr": "red", "m-tr": "blue", "f-ir": "green", "m-ir": "red", "f-fr": "red", "m-fr": "blue", "f-it": "green", "m-it": "yellow", "f-es": "red", "m-es": "red", "f-gb": "red", "m-gb": "green", "f-de": "red", "m-de": "blue", "f-ch": "red", "m-ch": "red", "f-at": "red", "m-at": "blue", "f-nl": "red", "m-nl": "yellow", "f-be": "yellow", "m-be": "red", "f-gr": "blue", "m-gr": "green", "f-pt": "red", "m-pt": "blue", "f-se": "blue", "m-se": "red", "f-no": "red", "m-no": "blue", "f-dk": "red", "m-dk": "yellow", "f-fi": "blue", "m-fi": "red", "f-ie": "green", "m-ie": "green", "f-pl": "red", "m-pl": "blue", "f-cz": "red", "m-cz": "red", "f-hu": "red", "m-hu": "blue", "f-hr": "blue", "m-hr": "yellow", "f-ro": "yellow", "m-ro": "red", "f-ru": "blue", "f-ua": "blue", "f-ge": "red", "f-az": "blue", "f-am": "blue", "f-us": "red", "m-us": "green", "f-ca": "red", "m-ca": "blue", "f-mx": "green", "m-mx": "red", "f-br": "green", "m-br": "blue", "f-ar": "blue", "f-co": "yellow", "m-co": "yellow", "f-jp": "light", "f-kr": "light", "m-kr": "red", "f-cn": "red", "f-in": "green", "f-pk": "dark", "f-th": "red", "m-th": "green", "f-my": "red", "m-my": "blue", "f-id": "red", "m-id": "red", "f-sg": "red", "f-vn": "red", "m-vn": "blue", "f-ph": "blue", "m-ph": "yellow", "f-mv": "red", "f-lk": "yellow", "m-lk": "red", "f-au": "blue", "m-au": "green", "f-nz": "blue", "m-nz": "blue", "f-za": "green", "m-za": "red", "f-ke": "green", "m-ke": "blue", "f-tz": "green", "m-tz": "yellow", "f-et": "green", "m-et": "red", "f-ng": "green", "m-ng": "green", "f-is": "blue", "m-is": "blue", "f-cu": "blue", "m-cu": "red", "f-cy": "light", "f-al": "red", "m-al": "blue", "f-ba": "blue", "m-ba": "yellow", "f-kz": "blue", "m-kz": "red", "f-uz": "green", "m-uz": "green", "c-concert": "dark", "c-concert-en": "light", "c-playlist": "light", "c-birthday": "light", "c-party-inv": "dark", "c-car-saving": "light", "c-car-day": "light", "c-car-cover": "brown", "c-home-list": "light", "c-home-pin": "light", "c-home-cover": "light", "c-wedding": "light", "c-wedding-day": "light", "c-wedding-list": "light", "c-shop-cover": "light", "c-order": "light", "c-opening": "light", "c-biz-list": "light", "c-beauty": "light", "c-beauty-cover": "pink", "c-fashion": "brown", "c-grad": "light", "c-grad-inv": "light", "c-study-list": "light", "c-exam": "light", "c-paris": "light", "c-istanbul": "light", "c-dubai": "dark", "c-travel-post": "brown", "c-travel-pin": "light", "c-saving": "light", "c-money-list": "light", "c-gym": "light", "c-friends": "dark", "c-friends-day": "light", "c-love": "pink", "c-calm": "light", "c-habits": "light", "r-key": "brown", "r-rings": "brown", "r-istikan": "red", "r-coffee": "light", "r-books": "brown", "r-y27-foil": "brown", "r-y27-blocks": "brown", "r-heart-balloon": "red", "r-star": "yellow", "r-pearls": "light", "r-gift": "light", "r-suitcase": "red", "r-coins": "brown", "r-piggy": "pink", "r-candle": "light", "r-succulent": "brown", "r-tulips": "pink", "r-rose": "red", "r-gradcap": "light", "r-diploma": "brown", "r-camera": "dark", "r-dumbbell": "dark", "r-headphones": "brown", "r-car": "red", "r-house": "red", "r-plane": "blue", "r-lantern": "brown", "r-misbaha": "brown", "r-dallah": "brown", "r-pushpins": "blue", "r-clips": "brown", "r-pencils": "red", "r-bulb": "dark", "r-dates": "brown", "r-apple": "brown", "r-football": "light", "r-alarm": "light", "r-perfume": "red", "r-sunglasses": "dark", "r-satin-bow": "pink", "r-moon-cloud": "light", "gradcap": "dark", "diploma": "light", "books": "light", "notebook": "blue", "pencilcup": "red", "flask": "green", "microscope": "blue", "laptop": "blue", "lamp": "green", "backpack": "red", "globe": "blue", "compassset": "yellow", "stethoscope": "dark", "hardhat": "yellow", "labcoat": "light", "briefcase": "brown", "growth": "light", "trophy": "yellow", "medal": "yellow", "coffee": "light", "bulb": "yellow", "piggy": "pink", "coins": "brown", "wallet": "brown", "jar": "yellow", "shoppingbag": "pink", "house": "red", "key": "brown", "sofa": "green", "plantpot": "green", "bed": "purple", "window": "pink", "kitchen": "red", "car": "red", "steering": "dark", "license": "blue", "bicycle": "red", "plane": "blue", "suitcase": "yellow", "passport": "green", "camera": "light", "mappin": "light", "boarding": "light", "balloon": "red", "beach": "red", "tent": "brown", "malwiya": "brown", "ishtar": "blue", "shanasheel": "brown", "mudhif": "brown", "palm": "green", "istikan": "brown", "dallah": "brown", "mashhoof": "brown", "samoon": "brown", "oud": "brown", "fanous": "brown", "shoe": "blue", "dumbbell": "red", "water": "blue", "salad": "red", "apple": "red", "sleep": "yellow", "lotus": "pink", "heartbeat": "red", "family": "brown", "rings": "light", "gift": "pink", "letter": "pink", "picnic": "brown", "hands": "brown", "palette": "brown", "headphones": "purple", "gamepad": "light", "mic": "light", "clapper": "dark", "football": "light", "yarn": "purple", "chess": "dark", "gardening": "green", "kaaba": "dark", "mosque": "blue", "prayerrug": "red", "misbaha": "blue", "mushaf": "brown", "crescent": "brown", "sun": "yellow", "wave": "blue", "mountain": "blue", "sunflower": "yellow", "rainbow": "red", "tree": "green", "sc-tigris": "red", "sc-marsh": "blue", "sc-kurdistan": "blue", "sc-beach": "blue", "sc-airplane": "light", "sc-city": "blue", "sc-desk": "pink", "sc-road": "brown", "sc-room": "light", "sc-stars": "blue", "sc-garden": "blue", "sc-cap": "yellow", "hb-water": "blue", "hb-read": "purple", "hb-sleep": "blue", "hb-walk": "green", "hb-phone": "red", "hb-save": "brown", "hb-pray": "blue", "hb-family": "pink", "hb-gym": "light", "hb-food": "green", "hb-language": "blue", "hb-journal": "brown", "hb-wake": "yellow", "hb-study": "red", "hb-clean": "green", "hb-kind": "red", "y27-magazine": "yellow", "y27-balloon": "pink", "y27-gold": "dark", "y27-stamp": "red", "y27-varsity": "blue", "cal-jan": "light", "tracker30": "light", "month-strip": "blue", "num-1": "red", "num-2": "blue", "num-3": "yellow", "bow-satin": "pink", "bow-gingham": "pink", "bow-velvet": "dark", "banner": "red", "rosette": "blue", "daisy": "light", "rose": "red", "tulips": "brown", "lavender": "purple", "poppy": "red", "jasmine": "green", "eucalyptus": "green", "fern": "green", "star-gold": "brown", "stars-garland": "pink", "sparkles": "yellow", "heart-stitched": "red", "heart-doily": "pink", "hearts-trio": "pink", "butterfly-blue": "blue", "butterfly-monarch": "yellow", "dove": "light", "paperclip": "blue", "binderclip": "dark", "clothespin": "brown", "pushpin": "red", "pearl-pin": "light", "pearls": "light", "button-trio": "blue", "waxseal": "red", "crown": "yellow", "washi-corner": "dark", "lace": "light", "arrow-loop": "dark", "arrow-brush": "red", "arrow-dashed": "blue", "check": "green", "scribble-circle": "red", "underline": "yellow", "highlight": "yellow", "burst": "red", "squiggle": "red", "cloud": "light", "bubble": "light", "bolt": "brown", "smile": "yellow", "tape-gingham": "pink", "tape-dots": "green", "tape-stripes": "yellow", "tape-floral": "pink", "tape-gold": "brown", "tape-kilim": "red", "tape-kraft": "brown", "tape-ruler": "light", "torn-ruled": "light", "torn-news": "light", "torn-kraft": "brown", "torn-graph": "light", "torn-pink": "pink", "sticky": "yellow", "tag-kraft": "brown", "ticket": "red", "ticket-blank": "pink", "stamp-palm": "red", "stamp-moon": "blue", "postmark": "dark", "polaroid": "blue", "filmstrip": "blue", "envelope": "brown", "index-card": "light", "label-vintage": "light", "scallop-label": "light", "book-page": "brown" };
 
   // src/library/bounds.js
-  var bounds_default = { "gradcap": [9, 47.5, 182, 128.33], "diploma": [11.5, 44.83, 176.83, 114.17], "books": [25.5, 36.83, 152.67, 141], "notebook": [21.5, 16.33, 150.33, 170.5], "pencilcup": [48.5, 3.5, 141.67, 186.33], "flask": [35.33, 17.5, 131, 170], "microscope": [35.5, 8.5, 129.5, 177.33], "laptop": [13.17, 43.5, 173.67, 120.33], "lamp": [18, 22.67, 161, 167.17], "backpack": [29.5, 16.5, 141.5, 167.33], "globe": [33.5, 27.5, 152, 162.33], "compassset": [22.33, 7.5, 170.67, 177], "stethoscope": [41, 17.5, 129, 153.83], "hardhat": [13, 37.5, 174.5, 118.33], "labcoat": [15.5, 23.5, 169.5, 162.33], "briefcase": [19.5, 31.5, 162.67, 142.33], "growth": [19.5, 23.5, 161.5, 154.33], "trophy": [29.17, 25.5, 141.67, 158.33], "medal": [47.83, 13.5, 104.83, 169.83], "coffee": [19.5, 5.5, 159.17, 180.33], "bulb": [5, -11, 190, 190.17], "piggy": [14.83, 12.5, 169.17, 163.33], "coins": [19.5, 20.67, 168.67, 168.17], "wallet": [21.5, 26.33, 158.67, 151.5], "jar": [31.5, 29.5, 137.5, 154.33], "shoppingbag": [21.5, 46, 155.5, 139.83], "house": [10.67, 19.33, 178.67, 169.83], "key": [20, 41, 162.5, 146.17], "sofa": [13.5, 59.5, 173.5, 118.33], "plantpot": [35.17, 31.5, 129.67, 154.33], "bed": [23.5, 46, 154.67, 135.83], "window": [18.5, 17.5, 163, 162.33], "kitchen": [11.5, 9.5, 177.5, 168.33], "car": [7.5, 47.5, 187.5, 115.17], "steering": [13.5, 13.5, 173.5, 174.33], "license": [6, 8.67, 188.83, 125.83], "bicycle": [9, 36.5, 182, 118.5], "plane": [-3.67, 49.33, 194.67, 133.67], "suitcase": [29.5, 14, 141.5, 172.83], "passport": [33.33, 8.17, 140.5, 184.17], "camera": [15.5, 27.5, 170.67, 136.33], "mappin": [13.5, 13.5, 173.5, 178.17], "boarding": [3.33, -1, 214, 112.83], "balloon": [31.83, 11.5, 136.83, 176.33], "beach": [13.5, 17.67, 173.67, 174.17], "tent": [11.17, 12, 177.83, 167], "malwiya": [21.5, 9.5, 157.5, 178], "ishtar": [17.5, 39.5, 165.5, 146], "shanasheel": [19.5, 13.5, 161.5, 174], "mudhif": [7.5, 19, 185.5, 166.83], "palm": [20.17, -1.83, 159.83, 189.67], "istikan": [25.5, 5.5, 155.67, 181.33], "dallah": [19, 4.5, 157.83, 179.33], "mashhoof": [3.5, 27.5, 213.5, 124.33], "samoon": [11, 63.5, 175.33, 104.33], "oud": [28.17, 13, 140.83, 172.5], "fanous": [50, 7, 100, 174.83], "shoe": [9.5, 39.5, 185.67, 104.33], "dumbbell": [6.83, 30.67, 187.5, 139.33], "water": [32.83, 11.5, 130.5, 176], "salad": [16.67, 29.83, 167, 144], "apple": [29.5, 19, 141.5, 163], "sleep": [31.17, 20.17, 147, 154.17], "lotus": [15.33, 31.33, 169.33, 142], "heartbeat": [24, 36.17, 152, 135.33], "family": [27.5, 25.5, 155.5, 159.5], "rings": [23, 11.5, 161.5, 165.5], "gift": [23.5, 26.67, 153.5, 158.83], "letter": [16, 12.5, 174.67, 157.33], "picnic": [19.5, 28.5, 161.5, 149.33], "hands": [3.5, 24.5, 193.5, 120.67], "palette": [13.5, 25.5, 176, 156.33], "headphones": [17.5, 38, 165.5, 135.83], "gamepad": [13, 57.17, 174.5, 112.83], "mic": [51, 20.17, 107.67, 167], "clapper": [16.33, 14.17, 163.83, 165.67], "football": [17.5, 17.5, 165.5, 166.33], "yarn": [37.33, 12.17, 142.5, 181.83], "chess": [41.5, 13, 117.5, 172.83], "gardening": [2.33, 25.67, 158.67, 146.17], "kaaba": [11.5, 29.33, 177.5, 158.5], "mosque": [21.5, 14.17, 154.5, 171.33], "prayerrug": [39.5, 6.67, 121.5, 224.67], "misbaha": [29.5, 13.5, 141.5, 180.33], "mushaf": [23.5, 33.33, 153.5, 152.5], "crescent": [33.5, 3, 137.67, 172.17], "sun": [7.83, 7.67, 184.33, 184.67], "wave": [9.5, 22.5, 182.67, 161.33], "mountain": [2.5, 27, 193.5, 148.67], "sunflower": [16.17, -1.83, 167.67, 220.33], "rainbow": [-2.5, 43.5, 210.5, 109.33], "tree": [27.5, 13.5, 145.5, 174], "bow-satin": [15.17, 37.83, 170.33, 151.83], "bow-gingham": [15.17, 37.83, 170.33, 151.83], "bow-velvet": [15.17, 37.83, 170.33, 151.83], "banner": [3.17, 15.5, 253.67, 68.33], "rosette": [28.67, 10.17, 143.17, 185.5], "daisy": [5.83, 6, 188.17, 188], "rose": [39.5, 12.5, 121.5, 187], "tulips": [14.5, 11, 171, 186.83], "lavender": [-3, 9.5, 120.33, 188.17], "poppy": [19, 13, 122.5, 189], "jasmine": [12, 19.5, 196, 121.17], "eucalyptus": [18.33, 1.5, 79.33, 210.33], "fern": [6.67, 14.17, 86.67, 193.67], "star-gold": [7.67, 9, 184.67, 176.33], "stars-garland": [2.67, 12.67, 254.67, 89.83], "sparkles": [4, 6, 192.33, 173], "heart-stitched": [20.5, 40.5, 159.5, 138.33], "heart-doily": [9.83, 24.5, 180.83, 169.5], "hearts-trio": [14, 34.67, 171, 149], "butterfly-blue": [8.83, 25.83, 182.33, 144], "butterfly-monarch": [8.83, 25.83, 182.33, 144], "dove": [8.5, 7.17, 217.67, 137], "paperclip": [17.5, 11.5, 63, 176], "binderclip": [3.5, 9, 133.5, 139.83], "clothespin": [3.5, 7.5, 57.5, 172.33], "pushpin": [27.33, 15.67, 62.5, 103.33], "pearl-pin": [11.5, 9.5, 78.5, 142.5], "pearls": [4.5, 10.5, 253.17, 64.17], "button-trio": [11.5, 19.5, 171.5, 166.33], "waxseal": [11.5, 10.33, 179.33, 180.67], "crown": [2.5, 4.5, 195.5, 129.33], "washi-corner": [9.5, 9.5, 181.5, 182.33], "lace": [5.5, 9.5, 250.5, 45.33], "arrow-loop": [8.5, 31, 191, 68.5], "arrow-brush": [7.5, 13, 199.33, 84.5], "arrow-dashed": [4.5, 6.5, 194.5, 110.33], "check": [9.5, 5.17, 138, 131.33], "scribble-circle": [11, 10.33, 207.5, 108.83], "underline": [4, 3, 232, 31], "highlight": [2, 8, 250, 46], "burst": [3.5, 19.67, 193, 89.33], "squiggle": [7, 6.5, 204, 55], "cloud": [15.17, 20.5, 151.67, 85.67], "bubble": [9.5, 9.5, 181.5, 131.83], "bolt": [13.17, 5.5, 103.67, 185.67], "smile": [7.33, 7.17, 145.67, 146.67], "tape-gingham": [2.67, 6, 255, 44], "tape-dots": [2.17, 6, 255.17, 44], "tape-stripes": [3.17, 6, 254.83, 44], "tape-floral": [3, 6, 253.83, 44], "tape-gold": [3.33, 6, 254.17, 44], "tape-kilim": [3.33, 6, 254.67, 44], "tape-kraft": [2.17, 6, 254, 44], "tape-ruler": [3.5, 5, 253.83, 45], "torn-ruled": [9.5, 9.5, 225.83, 157.17], "torn-news": [5, 4.5, 230.33, 152], "torn-kraft": [2.17, 3.33, 236.33, 144], "torn-graph": [9.5, 9.5, 201.5, 167.83], "torn-pink": [1.5, 3.5, 236.67, 138.17], "sticky": [11.5, 11.5, 177.5, 178.33], "tag-kraft": [0.5, 8.5, 196.5, 111.33], "ticket": [9.5, 11.5, 221.5, 98.33], "ticket-blank": [9.5, 11.5, 221.5, 98.33], "stamp-palm": [7.5, 7.5, 145.5, 182.33], "stamp-moon": [7.5, 7.5, 181.5, 146.33], "postmark": [10, 9.83, 231.83, 128.33], "polaroid": [9.5, 9.5, 161.5, 194.33], "filmstrip": [7.5, 7.5, 265.5, 94.33], "envelope": [8.67, 19.5, 203.5, 130], "index-card": [6.83, 7.5, 226.5, 138.33], "label-vintage": [9.5, 9.5, 221.5, 102.33], "scallop-label": [7.67, 7.67, 185.33, 186], "book-page": [9.5, 9.5, 157.33, 202.33], "sc-tigris": [0, 0, 240, 180], "sc-marsh": [0, 0, 240, 180], "sc-kurdistan": [0, 0, 240, 180], "sc-beach": [0, 0, 240, 180], "sc-airplane": [0, 0, 240, 180], "sc-city": [0, 0, 240, 180], "sc-desk": [0, 0, 240, 180], "sc-road": [0, 0, 240, 180], "sc-room": [0, 0, 240, 180], "sc-stars": [0, 0, 240, 180], "sc-garden": [0, 0, 240, 180], "sc-cap": [0, 0, 240, 180], "hb-water": [9, 9, 182.5, 183.17], "hb-read": [9, 9, 182.5, 183.17], "hb-sleep": [9, 9, 182.5, 183.17], "hb-walk": [9, 9, 182.5, 183.17], "hb-phone": [9, 9, 182.5, 183.17], "hb-save": [9, 9, 182.5, 183.17], "hb-pray": [9, 9, 182.5, 183.17], "hb-family": [9, 9, 182.5, 183.17], "hb-gym": [9, 9, 182.5, 183.17], "hb-food": [9, 9, 182.5, 183.17], "hb-language": [9, 9, 182.5, 183.17], "hb-journal": [9, 9, 182.5, 183.17], "hb-wake": [9, 9, 182.5, 183.17], "hb-study": [9, 9, 182.5, 183.17], "hb-clean": [9, 9, 182.5, 183.17], "hb-kind": [9, 9, 182.5, 183.17], "y27-magazine": [3.17, 10.5, 258, 103.17], "y27-balloon": [9.67, 20, 246, 127], "y27-gold": [7.5, 7.5, 245.5, 106.33], "y27-stamp": [4.67, -1.83, 210.67, 113.67], "y27-varsity": [19.5, 12, 221.5, 110.83], "cal-jan": [7.5, 2, 186.67, 193.83], "tracker30": [7.5, 7.5, 226.67, 186.33], "month-strip": [5.5, 7.5, 309.5, 62.33], "num-1": [8.17, 6.83, 124.17, 127.67], "num-2": [7.83, 6.83, 125, 126.17], "num-3": [8.17, 6.83, 124.17, 127.67], "i-singer": [18, 18, 162, 199.5], "i-mic": [25.83, 16.33, 145.17, 189], "i-guitar": [29, 7.5, 128.33, 183.33], "i-vinyl": [18, 38.67, 168, 137.33], "i-disco": [17.17, -1.33, 168.67, 180.17], "i-toast": [20.17, 6.67, 161.67, 174], "i-cake": [18.67, 36.5, 162.67, 174.83], "i-balloons": [31.67, 0.67, 140, 214.33], "i-gift": [22, 27.5, 153.33, 172.5], "i-friends": [13, 18, 174, 183], "i-gown": [24, 16.67, 149.33, 198.33], "i-dress-day": [44, 14.67, 109.33, 188.33], "i-abaya": [22, 18.67, 153.33, 197.33], "i-hijab": [22, 26, 160, 164], "i-heels": [18, 44.67, 155.5, 117.33], "i-handbag": [18, 33.5, 161.33, 153.5], "i-shades": [10, 30, 176, 70], "i-lipstick": [20, 10.67, 159, 197.33], "i-palette": [16.33, 17.67, 175.5, 170.17], "i-perfume": [32, 15, 151, 185], "i-serum": [42, 18.67, 146.67, 177.83], "i-nails": [40, 28.17, 125.33, 163.33], "i-mirror": [40, 12.67, 117.33, 201.33], "i-hair": [40.5, 14, 118.83, 198.5], "i-suv": [-1, 16.83, 264, 144.17], "i-sedan": [-1, 34.67, 268, 106.33], "i-convertible": [-1, 32.5, 268, 102.5], "i-carkey": [26.67, 12, 141.67, 171.67], "i-steering": [-4, 28.83, 245.5, 211.17], "i-villa": [-1.17, 20.67, 268.5, 163.83], "i-apartment": [18.83, 16.5, 164.33, 189.5], "i-armchair": [29.83, 34.67, 177.5, 162.83], "i-lamp": [7, 22.83, 170.33, 183], "i-pot": [18.67, 24.67, 178.67, 165.33], "i-window": [22, 14.5, 153.33, 157.5], "i-housekey": [38.33, 26, 144.33, 165.83], "i-bride": [10, 21.5, 174.83, 197], "i-ring": [38, -1.33, 121.33, 199.33], "i-bouquet": [-10.67, 13.83, 222.67, 197.67], "i-wcake": [16.5, 9, 167, 198.5], "i-couple": [9, 20, 182, 189], "i-invite": [16, 28.67, 165.33, 161.33], "i-shop": [6.83, 16.67, 208.33, 181.33], "i-bags": [20, 33.5, 159.33, 170.5], "i-parcel": [20, 8.67, 157.33, 197.33], "i-laptop": [0, 34.67, 233.33, 133.33], "i-coffee": [16, 20.67, 153.33, 169.33], "i-camera": [12, 8.33, 173.33, 163.67], "i-ringlight": [10.67, 12.67, 178.67, 195], "i-design": [-12, 22.67, 224, 190.17], "i-gradcap": [8, 20.17, 181.33, 154.83], "i-books": [16, 22.83, 159.33, 169.17], "i-stetho": [18.83, 8, 151.5, 165.33], "i-blueprint": [14, 10.67, 171.33, 177], "i-plane": [7, 20, 185, 146], "i-suitcase": [24, 19.5, 149.33, 158.5], "i-paris": [22, 4.5, 149.33, 200.83], "i-istanbul": [-4, 15, 215.17, 183], "i-tower-city": [7, -0.83, 186, 202.83], "i-beach": [-4, 0, 215.17, 208], "i-mountain": [2.83, 48.67, 198.33, 128.33], "i-coins": [40, -0.33, 117.33, 196.33], "i-goldset": [14, 12.5, 169, 183], "i-dumbbell": [17.33, 14.67, 184.17, 140.83], "i-yoga": [6, 18, 185.33, 174], "i-sneaker": [-12, 46.67, 193.33, 105.33], "i-padel": [13, 14.33, 154.83, 181], "i-bowl": [20, 33.67, 165.33, 132.33], "i-tea": [20, 2.67, 166, 180.83], "i-journal": [18, 27.83, 188, 159.33], "i-lantern": [8.67, 0.5, 182.5, 177.5], "i-sleep": [10, 12.67, 181.33, 170.5], "i-polaroids": [8.67, 27, 180.33, 165.67], "i-letter": [18, 13.5, 161.33, 168.5], "i-flowers": [36.67, 11.33, 124.67, 188.67], "i-cat": [22.83, 40.67, 164.67, 140.83], "i-telescope": [17.17, 18.17, 167.67, 187.83], "i-saturn": [7.5, 18.33, 189.5, 175.5], "i-football": [4.83, 24.5, 171.17, 168.67], "i-medal": [48, 4.67, 101.33, 185.33], "i-tent": [0, 18.17, 197.33, 175.83], "i-scales": [4, 13.67, 191.33, 192.33], "i-sprout": [8, 21, 183.33, 169], "i-lightstick": [12.83, 12.5, 174.33, 189.5], "i-scarves": [6, 34.67, 181.33, 160.33], "i-quill": [12.5, 16.33, 188.5, 186.5], "i-phone": [13.17, 11.67, 176.67, 219.83], "i-phones": [8.5, 21.17, 191.17, 169.67], "i-notebook-pc": [7.17, 30.67, 223, 145.33], "i-tablet-pen": [10, 18.67, 204.5, 176.67], "i-smartwatch": [42, 6.67, 122, 199.33], "i-earbuds": [16.17, 16, 170.83, 178], "i-overear": [7.5, 15.5, 184.17, 164.83], "i-gamepad": [3.83, 41.17, 205.67, 112.67], "i-desk-setup": [8, 20.67, 233.33, 177.33], "i-speaker": [24, 28, 184.83, 152], "i-ereader": [16.17, 12.5, 179.5, 187.5], "i-groom": [11, 18, 178, 192.83], "i-traveller": [-4, 25.17, 205.33, 186.17], "i-lifter": [5, 0.67, 189.5, 211.33], "i-player": [-4, 19.17, 200, 196.83], "i-graduate": [13, -1, 174, 213], "i-founder": [2, 15, 193.33, 198.5], "i-mates": [7, 18, 186, 193], "i-barista": [22, 30, 155.17, 171.83], "i-motorbike": [6.83, 49.5, 230.33, 135.83], "i-campus": [0.83, 20, 218.33, 175.33], "i-student-id": [11.33, 1.5, 173.83, 170], "i-lecture": [0, 12, 217.17, 170], "i-grade": [11.17, 5.5, 155.83, 203.83], "i-capstoss": [3.83, 16.83, 192.67, 147.17], "i-thesis": [32.67, 12.83, 126.67, 182.5], "i-eng-civil": [2.83, 8.83, 196.33, 199.17], "i-eng-mech": [1.67, 21, 191.67, 214.33], "i-eng-elec": [-1.33, 4.67, 190.5, 199.33], "i-eng-petrol": [0.83, 22, 208.33, 172], "i-eng-arch": [5, 0.67, 188, 192.33], "i-eng-comp": [8, 22.67, 198.17, 137.33], "i-eng-laser": [0, 29, 215, 132], "i-eng-bio": [54, 23.17, 143, 170.83], "i-eng-chem": [20, -1, 159.17, 189], "i-eng-aero": [20, 22.67, 156.83, 167.33], "i-eng-comm": [21.83, 22.17, 151.5, 177.83], "i-eng-robot": [2.83, 31.67, 178.33, 164.33], "i-eng-survey": [18.83, 26.67, 186.33, 175.83], "i-med-heart": [26.33, 4.67, 141, 195.67], "i-med-tooth": [18, 20.17, 174.83, 170], "i-med-pharma": [13, 8.17, 185.83, 181.83], "i-med-lab": [10, 9, 177.33, 167], "i-med-micro": [18.83, 10.17, 154.33, 185.83], "i-med-scrubs": [6, 22.67, 185.33, 177.33], "i-med-dna": [20, -0.5, 132, 205], "i-med-brain": [14.83, 25, 167.5, 159], "i-med-syringe": [30, 32.83, 151.83, 143], "i-med-xray": [18, 12.67, 155.33, 187.33], "i-med-vet": [20, 31.83, 144, 144.33], "i-fac-business": [8.67, 12, 178.67, 176], "i-fac-lang": [2, 20.67, 191.33, 159.33], "i-fac-teach": [10, 17.67, 178.33, 168.33], "i-malwiya": [2.83, 24.33, 194.33, 183.67], "i-ishtar": [-1.17, 26.67, 204.33, 181.33], "i-ctesiphon": [-1.17, 18, 190.33, 166], "i-ziggurat": [-1.17, 18, 226.33, 150], "i-citadel": [-1.17, 20, 226.33, 152], "i-pyramids": [-1.17, 18, 230.33, 164], "i-petra": [6, 1.83, 185.33, 208.17], "i-hegra": [2.83, 16.33, 202.33, 177.67], "i-domerock": [-1.17, 2, 212.33, 195.33], "i-baalbek": [2.83, 18.67, 198.33, 176], "i-arcdt": [0.83, 20.67, 198.33, 173.33], "i-bigben": [8.83, -1, 182.33, 213], "i-towerbridge": [-4, 15, 245.17, 191], "i-colosseum": [-1.17, 18, 232.33, 162], "i-pisa": [4.83, 2.17, 170.33, 209.83], "i-parthenon": [-2, 16.67, 221, 167.33], "i-taj": [0, 4.67, 227, 201.33], "i-liberty": [18.83, 3, 166.33, 213], "i-fuji": [-4, 28, 213.33, 174], "i-greatwall": [-4, 18, 205.33, 176], "i-windmill": [0.83, 6.5, 206.33, 190.83], "i-brandenburg": [-1.17, 10.67, 222.33, 174.67], "i-stbasil": [4.83, 29.5, 192.33, 174.5], "i-goldengate": [-4, 16.67, 246, 171.33], "i-santorini": [-1.67, 20, 208.83, 180.67], "i-galata": [-4, 1, 197.17, 207], "i-castle": [-4, 24.83, 225.33, 177.17], "i-chichen": [-1.17, 22, 212.33, 152.17], "g-suit": [33.83, 50, 412.33, 534.67], "g-bands": [23.83, 73.5, 467.83, 276.17], "g-dumbbell": [90.67, 19.67, 441, 366.33], "g-gloves": [41.17, 39.17, 496, 430.17], "g-sneaker": [37.17, 52.5, 531.67, 275.5], "g-boots": [48.83, 52.5, 509.33, 264], "g-backpack": [38.17, 16.5, 363.5, 523.5], "g-passport": [66, 11.83, 340.5, 584.17], "g-chrono": [46, 17, 290, 614.5], "g-wallet": [36, 34.83, 440, 345.17], "g-groomkit": [48.67, 33.5, 401.33, 460.5], "g-oud": [34, 24, 262, 430], "g-jersey": [22, 46, 516, 491], "g-jacket": [30, 52, 480, 503.5], "g-motorbike": [28, 93, 744, 385], "g-hardhat": [20.33, 40, 482.17, 273.5], "g-stetho": [74.33, 44, 323.67, 458.5], "g-gears": [19.5, 30.33, 481.33, 428.67], "g-heart": [75.17, 10, 344.83, 484.67], "g-micro": [70, 41.83, 290, 462.17], "g-suvc-white": [36.5, 33.83, 802.33, 283.33], "g-suvc-black": [36.5, 33.83, 805.5, 285.17], "g-suv-family": [39.17, 21.5, 799.5, 295.67], "g-sedan-sport": [35.5, 51.83, 816.5, 242.33], "g-sedan-silver": [35.5, 51.83, 816.5, 242.33], "g-taxi": [35.5, 41.17, 816.5, 273], "g-hatch-red": [35.5, 39, 650.5, 253], "g-hatch-ev": [35.5, 39, 650.5, 253], "g-super-yellow": [39.67, 83.5, 822.67, 216.67], "g-gt-red": [41.67, 62, 808.33, 237.17], "g-muscle": [39.17, 66, 810.83, 233.17], "g-pickup": [39.17, 34, 853.83, 285], "g-classic": [22, 47, 858, 245], "g-steering": [24, 24, 392, 392], "g-rim": [14, 14, 392, 392], "g-fob": [62, 17.5, 176, 428.5], "g-plate": [10, 10, 600, 170] };
+  var bounds_default = { "gradcap": [9, 47.5, 182, 128.33], "diploma": [11.5, 44.83, 176.83, 114.17], "books": [25.5, 36.83, 152.67, 141], "notebook": [21.5, 16.33, 150.33, 170.5], "pencilcup": [48.5, 3.5, 141.67, 186.33], "flask": [35.33, 17.5, 131, 170], "microscope": [35.5, 8.5, 129.5, 177.33], "laptop": [13.17, 43.5, 173.67, 120.33], "lamp": [18, 22.67, 161, 167.17], "backpack": [29.5, 16.5, 141.5, 167.33], "globe": [33.5, 27.5, 152, 162.33], "compassset": [22.33, 7.5, 170.67, 177], "stethoscope": [41, 17.5, 129, 153.83], "hardhat": [13, 37.5, 174.5, 118.33], "labcoat": [15.5, 23.5, 169.5, 162.33], "briefcase": [19.5, 31.5, 162.67, 142.33], "growth": [19.5, 23.5, 161.5, 154.33], "trophy": [29.17, 25.5, 141.67, 158.33], "medal": [47.83, 13.5, 104.83, 169.83], "coffee": [19.5, 5.5, 159.17, 180.33], "bulb": [5, -11, 190, 190.17], "piggy": [14.83, 12.5, 169.17, 163.33], "coins": [19.5, 20.67, 168.67, 168.17], "wallet": [21.5, 26.33, 158.67, 151.5], "jar": [31.5, 29.5, 137.5, 154.33], "shoppingbag": [21.5, 46, 155.5, 139.83], "house": [10.67, 19.33, 178.67, 169.83], "key": [20, 41, 162.5, 146.17], "sofa": [13.5, 59.5, 173.5, 118.33], "plantpot": [35.17, 31.5, 129.67, 154.33], "bed": [23.5, 46, 154.67, 135.83], "window": [18.5, 17.5, 163, 162.33], "kitchen": [11.5, 9.5, 177.5, 168.33], "car": [7.5, 47.5, 187.5, 115.17], "steering": [13.5, 13.5, 173.5, 174.33], "license": [6, 8.67, 188.83, 125.83], "bicycle": [9, 36.5, 182, 118.5], "plane": [-3.67, 49.33, 194.67, 133.67], "suitcase": [29.5, 14, 141.5, 172.83], "passport": [33.33, 8.17, 140.5, 184.17], "camera": [15.5, 27.5, 170.67, 136.33], "mappin": [13.5, 13.5, 173.5, 178.17], "boarding": [3.33, -1, 214, 112.83], "balloon": [31.83, 11.5, 136.83, 176.33], "beach": [13.5, 17.67, 173.67, 174.17], "tent": [11.17, 12, 177.83, 167], "malwiya": [21.5, 9.5, 157.5, 178], "ishtar": [17.5, 39.5, 165.5, 146], "shanasheel": [19.5, 13.5, 161.5, 174], "mudhif": [7.5, 19, 185.5, 166.83], "palm": [20.17, -1.83, 159.83, 189.67], "istikan": [25.5, 5.5, 155.67, 181.33], "dallah": [19, 4.5, 157.83, 179.33], "mashhoof": [3.5, 27.5, 213.5, 124.33], "samoon": [11, 63.5, 175.33, 104.33], "oud": [28.17, 13, 140.83, 172.5], "fanous": [50, 7, 100, 174.83], "shoe": [9.5, 39.5, 185.67, 104.33], "dumbbell": [6.83, 30.67, 187.5, 139.33], "water": [32.83, 11.5, 130.5, 176], "salad": [16.67, 29.83, 167, 144], "apple": [29.5, 19, 141.5, 163], "sleep": [31.17, 20.17, 147, 154.17], "lotus": [15.33, 31.33, 169.33, 142], "heartbeat": [24, 36.17, 152, 135.33], "family": [27.5, 25.5, 155.5, 159.5], "rings": [23, 11.5, 161.5, 165.5], "gift": [23.5, 26.67, 153.5, 158.83], "letter": [16, 12.5, 174.67, 157.33], "picnic": [19.5, 28.5, 161.5, 149.33], "hands": [3.5, 24.5, 193.5, 120.67], "palette": [13.5, 25.5, 176, 156.33], "headphones": [17.5, 38, 165.5, 135.83], "gamepad": [13, 57.17, 174.5, 112.83], "mic": [51, 20.17, 107.67, 167], "clapper": [16.33, 14.17, 163.83, 165.67], "football": [17.5, 17.5, 165.5, 166.33], "yarn": [37.33, 12.17, 142.5, 181.83], "chess": [41.5, 13, 117.5, 172.83], "gardening": [2.33, 25.67, 158.67, 146.17], "kaaba": [11.5, 29.33, 177.5, 158.5], "mosque": [21.5, 14.17, 154.5, 171.33], "prayerrug": [39.5, 6.67, 121.5, 224.67], "misbaha": [29.5, 13.5, 141.5, 180.33], "mushaf": [23.5, 33.33, 153.5, 152.5], "crescent": [33.5, 3, 137.67, 172.17], "sun": [7.83, 7.67, 184.33, 184.67], "wave": [9.5, 22.5, 182.67, 161.33], "mountain": [2.5, 27, 193.5, 148.67], "sunflower": [16.17, -1.83, 167.67, 220.33], "rainbow": [-2.5, 43.5, 210.5, 109.33], "tree": [27.5, 13.5, 145.5, 174], "bow-satin": [15.17, 37.83, 170.33, 151.83], "bow-gingham": [15.17, 37.83, 170.33, 151.83], "bow-velvet": [15.17, 37.83, 170.33, 151.83], "banner": [3.17, 15.5, 253.67, 68.33], "rosette": [28.67, 10.17, 143.17, 185.5], "daisy": [5.83, 6, 188.17, 188], "rose": [39.5, 12.5, 121.5, 187], "tulips": [14.5, 11, 171, 186.83], "lavender": [-3, 9.5, 120.33, 188.17], "poppy": [19, 13, 122.5, 189], "jasmine": [12, 19.5, 196, 121.17], "eucalyptus": [18.33, 1.5, 79.33, 210.33], "fern": [6.67, 14.17, 86.67, 193.67], "star-gold": [7.67, 9, 184.67, 176.33], "stars-garland": [2.67, 12.67, 254.67, 89.83], "sparkles": [4, 6, 192.33, 173], "heart-stitched": [20.5, 40.5, 159.5, 138.33], "heart-doily": [9.83, 24.5, 180.83, 169.5], "hearts-trio": [14, 34.67, 171, 149], "butterfly-blue": [8.83, 25.83, 182.33, 144], "butterfly-monarch": [8.83, 25.83, 182.33, 144], "dove": [8.5, 7.17, 217.67, 137], "paperclip": [17.5, 11.5, 63, 176], "binderclip": [3.5, 9, 133.5, 139.83], "clothespin": [3.5, 7.5, 57.5, 172.33], "pushpin": [27.33, 15.67, 62.5, 103.33], "pearl-pin": [11.5, 9.5, 78.5, 142.5], "pearls": [4.5, 10.5, 253.17, 64.17], "button-trio": [11.5, 19.5, 171.5, 166.33], "waxseal": [11.5, 10.33, 179.33, 180.67], "crown": [2.5, 4.5, 195.5, 129.33], "washi-corner": [9.5, 9.5, 181.5, 182.33], "lace": [5.5, 9.5, 250.5, 45.33], "arrow-loop": [8.5, 31, 191, 68.5], "arrow-brush": [7.5, 13, 199.33, 84.5], "arrow-dashed": [4.5, 6.5, 194.5, 110.33], "check": [9.5, 5.17, 138, 131.33], "scribble-circle": [11, 10.33, 207.5, 108.83], "underline": [4, 3, 232, 31], "highlight": [2, 8, 250, 46], "burst": [3.5, 19.67, 193, 89.33], "squiggle": [7, 6.5, 204, 55], "cloud": [15.17, 20.5, 151.67, 85.67], "bubble": [9.5, 9.5, 181.5, 131.83], "bolt": [13.17, 5.5, 103.67, 185.67], "smile": [7.33, 7.17, 145.67, 146.67], "tape-gingham": [2.67, 6, 255, 44], "tape-dots": [2.17, 6, 255.17, 44], "tape-stripes": [3.17, 6, 254.83, 44], "tape-floral": [3, 6, 253.83, 44], "tape-gold": [3.33, 6, 254.17, 44], "tape-kilim": [3.33, 6, 254.67, 44], "tape-kraft": [2.17, 6, 254, 44], "tape-ruler": [3.5, 5, 253.83, 45], "torn-ruled": [9.5, 9.5, 225.83, 157.17], "torn-news": [5, 4.5, 230.33, 152], "torn-kraft": [2.17, 3.33, 236.33, 144], "torn-graph": [9.5, 9.5, 201.5, 167.83], "torn-pink": [1.5, 3.5, 236.67, 138.17], "sticky": [11.5, 11.5, 177.5, 178.33], "tag-kraft": [0.5, 8.5, 196.5, 111.33], "ticket": [9.5, 11.5, 221.5, 98.33], "ticket-blank": [9.5, 11.5, 221.5, 98.33], "stamp-palm": [7.5, 7.5, 145.5, 182.33], "stamp-moon": [7.5, 7.5, 181.5, 146.33], "postmark": [10, 9.83, 231.83, 128.33], "polaroid": [9.5, 9.5, 161.5, 194.33], "filmstrip": [7.5, 7.5, 265.5, 94.33], "envelope": [8.67, 19.5, 203.5, 130], "index-card": [6.83, 7.5, 226.5, 138.33], "label-vintage": [9.5, 9.5, 221.5, 102.33], "scallop-label": [7.67, 7.67, 185.33, 186], "book-page": [9.5, 9.5, 157.33, 202.33], "sc-tigris": [0, 0, 240, 180], "sc-marsh": [0, 0, 240, 180], "sc-kurdistan": [0, 0, 240, 180], "sc-beach": [0, 0, 240, 180], "sc-airplane": [0, 0, 240, 180], "sc-city": [0, 0, 240, 180], "sc-desk": [0, 0, 240, 180], "sc-road": [0, 0, 240, 180], "sc-room": [0, 0, 240, 180], "sc-stars": [0, 0, 240, 180], "sc-garden": [0, 0, 240, 180], "sc-cap": [0, 0, 240, 180], "hb-water": [9, 9, 182.5, 183.17], "hb-read": [9, 9, 182.5, 183.17], "hb-sleep": [9, 9, 182.5, 183.17], "hb-walk": [9, 9, 182.5, 183.17], "hb-phone": [9, 9, 182.5, 183.17], "hb-save": [9, 9, 182.5, 183.17], "hb-pray": [9, 9, 182.5, 183.17], "hb-family": [9, 9, 182.5, 183.17], "hb-gym": [9, 9, 182.5, 183.17], "hb-food": [9, 9, 182.5, 183.17], "hb-language": [9, 9, 182.5, 183.17], "hb-journal": [9, 9, 182.5, 183.17], "hb-wake": [9, 9, 182.5, 183.17], "hb-study": [9, 9, 182.5, 183.17], "hb-clean": [9, 9, 182.5, 183.17], "hb-kind": [9, 9, 182.5, 183.17], "y27-magazine": [3.17, 10.5, 258, 103.17], "y27-balloon": [9.67, 20, 246, 127], "y27-gold": [7.5, 7.5, 245.5, 106.33], "y27-stamp": [4.67, -1.83, 210.67, 113.67], "y27-varsity": [19.5, 12, 221.5, 110.83], "cal-jan": [7.5, 2, 186.67, 193.83], "tracker30": [7.5, 7.5, 226.67, 186.33], "month-strip": [5.5, 7.5, 309.5, 62.33], "num-1": [8.17, 6.83, 124.17, 127.67], "num-2": [7.83, 6.83, 125, 126.17], "num-3": [8.17, 6.83, 124.17, 127.67], "i-singer": [18, 18, 162, 199.5], "i-mic": [25.83, 16.33, 145.17, 189], "i-guitar": [29, 7.5, 128.33, 183.33], "i-vinyl": [18, 38.67, 168, 137.33], "i-disco": [17.17, -1.33, 168.67, 180.17], "i-toast": [20.17, 6.67, 161.67, 174], "i-cake": [18.67, 36.5, 162.67, 174.83], "i-balloons": [31.67, 0.67, 140, 214.33], "i-gift": [22, 27.5, 153.33, 172.5], "i-friends": [13, 18, 174, 183], "i-gown": [24, 16.67, 149.33, 198.33], "i-dress-day": [44, 14.67, 109.33, 188.33], "i-abaya": [22, 18.67, 153.33, 197.33], "i-hijab": [22, 26, 160, 164], "i-heels": [18, 44.67, 155.5, 117.33], "i-handbag": [18, 33.5, 161.33, 153.5], "i-shades": [10, 30, 176, 70], "i-lipstick": [20, 10.67, 159, 197.33], "i-palette": [16.33, 17.67, 175.5, 170.17], "i-perfume": [32, 15, 151, 185], "i-serum": [42, 18.67, 146.67, 177.83], "i-nails": [40, 28.17, 125.33, 163.33], "i-mirror": [40, 12.67, 117.33, 201.33], "i-hair": [40.5, 14, 118.83, 198.5], "i-suv": [-1, 16.83, 264, 144.17], "i-sedan": [-1, 34.67, 268, 106.33], "i-convertible": [-1, 32.5, 268, 102.5], "i-carkey": [26.67, 12, 141.67, 171.67], "i-steering": [-4, 28.83, 245.5, 211.17], "i-villa": [-1.17, 20.67, 268.5, 163.83], "i-apartment": [18.83, 16.5, 164.33, 189.5], "i-armchair": [29.83, 34.67, 177.5, 162.83], "i-lamp": [7, 22.83, 170.33, 183], "i-pot": [18.67, 24.67, 178.67, 165.33], "i-window": [22, 14.5, 153.33, 157.5], "i-housekey": [38.33, 26, 144.33, 165.83], "i-bride": [10, 21.5, 174.83, 197], "i-ring": [38, -1.33, 121.33, 199.33], "i-bouquet": [-10.67, 13.83, 222.67, 197.67], "i-wcake": [16.5, 9, 167, 198.5], "i-couple": [9, 20, 182, 189], "i-invite": [16, 28.67, 165.33, 161.33], "i-shop": [6.83, 16.67, 208.33, 181.33], "i-bags": [20, 33.5, 159.33, 170.5], "i-parcel": [20, 8.67, 157.33, 197.33], "i-laptop": [0, 34.67, 233.33, 133.33], "i-coffee": [16, 20.67, 153.33, 169.33], "i-camera": [12, 8.33, 173.33, 163.67], "i-ringlight": [10.67, 12.67, 178.67, 195], "i-design": [-12, 22.67, 224, 190.17], "i-gradcap": [8, 20.17, 181.33, 154.83], "i-books": [16, 22.83, 159.33, 169.17], "i-stetho": [18.83, 8, 151.5, 165.33], "i-blueprint": [14, 10.67, 171.33, 177], "i-plane": [7, 20, 185, 146], "i-suitcase": [24, 19.5, 149.33, 158.5], "i-paris": [22, 4.5, 149.33, 200.83], "i-istanbul": [-4, 15, 215.17, 183], "i-tower-city": [7, -0.83, 186, 202.83], "i-beach": [-4, 0, 215.17, 208], "i-mountain": [2.83, 48.67, 198.33, 128.33], "i-coins": [40, -0.33, 117.33, 196.33], "i-goldset": [14, 12.5, 169, 183], "i-dumbbell": [17.33, 14.67, 184.17, 140.83], "i-yoga": [6, 18, 185.33, 174], "i-sneaker": [-12, 46.67, 193.33, 105.33], "i-padel": [13, 14.33, 154.83, 181], "i-bowl": [20, 33.67, 165.33, 132.33], "i-tea": [20, 2.67, 166, 180.83], "i-journal": [18, 27.83, 188, 159.33], "i-lantern": [8.67, 0.5, 182.5, 177.5], "i-sleep": [10, 12.67, 181.33, 170.5], "i-polaroids": [8.67, 27, 180.33, 165.67], "i-letter": [18, 13.5, 161.33, 168.5], "i-flowers": [36.67, 11.33, 124.67, 188.67], "i-cat": [22.83, 40.67, 164.67, 140.83], "i-telescope": [17.17, 18.17, 167.67, 187.83], "i-saturn": [7.5, 18.33, 189.5, 175.5], "i-football": [4.83, 24.5, 171.17, 168.67], "i-medal": [48, 4.67, 101.33, 185.33], "i-tent": [0, 18.17, 197.33, 175.83], "i-scales": [4, 13.67, 191.33, 192.33], "i-sprout": [8, 21, 183.33, 169], "i-lightstick": [12.83, 12.5, 174.33, 189.5], "i-scarves": [6, 34.67, 181.33, 160.33], "i-quill": [12.5, 16.33, 188.5, 186.5], "i-phone": [13.17, 11.67, 176.67, 219.83], "i-phones": [8.5, 21.17, 191.17, 169.67], "i-notebook-pc": [7.17, 30.67, 223, 145.33], "i-tablet-pen": [10, 18.67, 204.5, 176.67], "i-smartwatch": [42, 6.67, 122, 199.33], "i-earbuds": [16.17, 16, 170.83, 178], "i-overear": [7.5, 15.5, 184.17, 164.83], "i-gamepad": [3.83, 41.17, 205.67, 112.67], "i-desk-setup": [8, 20.67, 233.33, 177.33], "i-speaker": [24, 28, 184.83, 152], "i-ereader": [16.17, 12.5, 179.5, 187.5], "i-groom": [11, 18, 178, 192.83], "i-traveller": [-4, 25.17, 205.33, 186.17], "i-lifter": [5, 0.67, 189.5, 211.33], "i-player": [-4, 19.17, 200, 196.83], "i-graduate": [13, -1, 174, 213], "i-founder": [2, 15, 193.33, 198.5], "i-mates": [7, 18, 186, 193], "i-barista": [22, 30, 155.17, 171.83], "i-motorbike": [6.83, 49.5, 230.33, 135.83], "i-campus": [0.83, 20, 218.33, 175.33], "i-student-id": [11.33, 1.5, 173.83, 170], "i-lecture": [0, 12, 217.17, 170], "i-grade": [11.17, 5.5, 155.83, 203.83], "i-capstoss": [3.83, 16.83, 192.67, 147.17], "i-thesis": [32.67, 12.83, 126.67, 182.5], "i-eng-civil": [2.83, 8.83, 196.33, 199.17], "i-eng-mech": [1.67, 21, 191.67, 214.33], "i-eng-elec": [-1.33, 4.67, 190.5, 199.33], "i-eng-petrol": [0.83, 22, 208.33, 172], "i-eng-arch": [5, 0.67, 188, 192.33], "i-eng-comp": [8, 22.67, 198.17, 137.33], "i-eng-laser": [0, 29, 215, 132], "i-eng-bio": [54, 23.17, 143, 170.83], "i-eng-chem": [20, -1, 159.17, 189], "i-eng-aero": [20, 22.67, 156.83, 167.33], "i-eng-comm": [21.83, 22.17, 151.5, 177.83], "i-eng-robot": [2.83, 31.67, 178.33, 164.33], "i-eng-survey": [18.83, 26.67, 186.33, 175.83], "i-med-heart": [26.33, 4.67, 141, 195.67], "i-med-tooth": [18, 20.17, 174.83, 170], "i-med-pharma": [13, 8.17, 185.83, 181.83], "i-med-lab": [10, 9, 177.33, 167], "i-med-micro": [18.83, 10.17, 154.33, 185.83], "i-med-scrubs": [6, 22.67, 185.33, 177.33], "i-med-dna": [20, -0.5, 132, 205], "i-med-brain": [14.83, 25, 167.5, 159], "i-med-syringe": [30, 32.83, 151.83, 143], "i-med-xray": [18, 12.67, 155.33, 187.33], "i-med-vet": [20, 31.83, 144, 144.33], "i-fac-business": [8.67, 12, 178.67, 176], "i-fac-lang": [2, 20.67, 191.33, 159.33], "i-fac-teach": [10, 17.67, 178.33, 168.33], "i-malwiya": [2.83, 24.33, 194.33, 183.67], "i-ishtar": [-1.17, 26.67, 204.33, 181.33], "i-ctesiphon": [-1.17, 18, 190.33, 166], "i-ziggurat": [-1.17, 18, 226.33, 150], "i-citadel": [-1.17, 20, 226.33, 152], "i-pyramids": [-1.17, 18, 230.33, 164], "i-petra": [6, 1.83, 185.33, 208.17], "i-hegra": [2.83, 16.33, 202.33, 177.67], "i-domerock": [-1.17, 2, 212.33, 195.33], "i-baalbek": [2.83, 18.67, 198.33, 176], "i-arcdt": [0.83, 20.67, 198.33, 173.33], "i-bigben": [8.83, -1, 182.33, 213], "i-towerbridge": [-4, 15, 245.17, 191], "i-colosseum": [-1.17, 18, 232.33, 162], "i-pisa": [4.83, 2.17, 170.33, 209.83], "i-parthenon": [-2, 16.67, 221, 167.33], "i-taj": [0, 4.67, 227, 201.33], "i-liberty": [18.83, 3, 166.33, 213], "i-fuji": [-4, 28, 213.33, 174], "i-greatwall": [-4, 18, 205.33, 176], "i-windmill": [0.83, 6.5, 206.33, 190.83], "i-brandenburg": [-1.17, 10.67, 222.33, 174.67], "i-stbasil": [4.83, 29.5, 192.33, 174.5], "i-goldengate": [-4, 16.67, 246, 171.33], "i-santorini": [-1.67, 20, 208.83, 180.67], "i-galata": [-4, 1, 197.17, 207], "i-castle": [-4, 24.83, 225.33, 177.17], "i-chichen": [-1.17, 22, 212.33, 152.17], "t-crane": [14, 9, 177.17, 187], "t-level": [31, 24.67, 144.33, 169.83], "t-trowel": [18, 41.33, 171.17, 151.67], "t-roadroll": [0, 31, 200, 159], "t-bridge": [-4, 22.67, 205.5, 167.33], "t-signs": [16, 12.67, 159.33, 181.83], "t-dam": [-4, 38.5, 204, 153.5], "t-valve": [-4, 22.5, 205.33, 160.5], "t-gnss": [10, 34.67, 177.33, 149.33], "t-housemodel": [6, 20.67, 185.33, 151.33], "t-blueprint": [9.17, 28.5, 183.83, 138.67], "t-sofaplan": [12, 16.67, 173.33, 169.33], "t-engine": [24, 22.83, 155.33, 149.17], "t-wrench": [14, 25, 167.33, 145.33], "t-turbine": [14, 16.67, 169.33, 169.33], "t-robotarm": [12, 4.83, 161.17, 183.17], "t-weld": [25.5, 19.17, 143.67, 179.83], "t-micros": [16.17, 18.67, 165.83, 155.33], "t-cnc": [16, 28.67, 165.33, 158.33], "t-dash": [6, 22.67, 185.33, 167.33], "t-ac": [16, 38.67, 178, 133.33], "t-gauge": [28, 18.67, 141.33, 175.33], "t-multimeter": [10, 12.67, 177, 172.33], "t-pylon": [-1, 1, 202, 192.5], "t-board": [16, 18.17, 165.33, 161.83], "t-solder": [16, 31.17, 174.83, 152.83], "t-dish": [22.67, 8.17, 156.33, 182.17], "t-scope": [10, 38.67, 177.33, 132.33], "t-plc": [26, 10.67, 145.33, 181.33], "t-code": [14, 32.67, 169.33, 139.33], "t-keyboard": [1.17, 49.17, 195.83, 106.83], "t-neural": [16, 13.17, 174.83, 174.83], "t-chatbot": [26, 8, 145.17, 185.5], "t-shield": [23.83, 10.67, 149.67, 181.33], "t-hacker": [14, 32.67, 169.33, 139.33], "t-server": [34, 20.67, 129.33, 170.83], "t-router": [20, 4.5, 157.33, 181.5], "t-laserbench": [4, 4.67, 189.33, 165.33], "t-fiber": [16, 2.17, 181.83, 163], "t-atom": [12.5, 19, 180.5, 162], "t-newton": [2.83, 21.5, 178.5, 166.5], "t-telescope": [16, 5.17, 175.17, 187.33], "t-rig": [16, 2, 165.33, 191], "t-barrel": [12, 11.67, 173.33, 165.33], "t-flasks": [5, 18, 183, 168], "t-molecule": [3, 9.67, 192.17, 182.33], "t-reactor": [8, 32.83, 188, 153.67], "t-windfarm": [-1.17, 9.83, 201.17, 182.17], "t-solar": [6.5, 0.5, 180.83, 180], "t-recycle": [24.17, 32.83, 144, 140.17], "t-sampler": [16, 18.67, 168.5, 159.33], "t-jet": [10, 4.67, 177.33, 183.33], "t-windtunnel": [2.67, 50.67, 194.67, 121.67], "t-drone": [4, 54, 189, 117.17], "t-remote": [15.83, 12.67, 165.67, 157.33], "t-heartdev": [14, 24.67, 169.33, 155.83], "t-prosthesis": [58, 6.67, 104.67, 187.33], "t-robohand": [51, 16.67, 115.33, 177.33], "t-stetho": [32.83, 16, 141.5, 159], "t-whitecoat": [6, 18, 185.33, 174], "t-scrubs": [10, 2.83, 177.33, 189.17], "t-surgery": [6, 26.67, 185.33, 149.33], "t-lightor": [-6, -3, 199.33, 189.5], "t-baby": [28.33, 49.17, 140.83, 141.83], "t-bear": [35, 17.67, 129.33, 183.33], "t-skin": [18, 13.17, 171.33, 172.83], "t-heartan": [34, -1, 157.17, 193], "t-ecg": [-3, 49, 203.83, 139.67], "t-brain": [21, 21, 155.17, 167.5], "t-hammer": [18.33, 17.5, 167.5, 160.83], "t-ultrasound": [16, 16.67, 167.67, 173.33], "t-pregnancy": [12, 18.67, 173.33, 173.33], "t-eyechart": [34.5, 6.67, 131, 194.33], "t-eye": [6, 12.5, 185.33, 168.5], "t-bone": [21.5, 27.5, 169.67, 166.5], "t-ent": [33, 22, 167.5, 160.5], "t-stomach": [8, 12.67, 181.83, 167.33], "t-couch": [6, 28.67, 183.67, 141.83], "t-micro": [32, 11.67, 121.33, 180.33], "t-slides": [4, 20.67, 189.33, 153.33], "t-cells": [10, 11, 185.33, 177], "t-tooth": [24.33, 17, 169, 161.17], "t-denture": [15.83, 45.67, 165.5, 131.33], "t-mortar": [20, 1.83, 157.33, 192.17], "t-pills": [14, 30.67, 169.33, 159.33], "t-nursecap": [18, 26.17, 161.33, 161.83], "t-syringe": [23.17, 30.5, 160.33, 155.83], "t-mask": [0, 19.17, 200, 170.33], "t-vent": [14.67, 12.67, 154.67, 174.83], "t-xray": [20, 12.67, 157.33, 177.33], "t-mri": [0, 10.67, 191.33, 174.83], "t-physio": [10, 17.67, 185.5, 164.33], "t-spine": [54.67, 16.83, 117.67, 181.17], "t-nutrition": [16, 22.67, 165.33, 165.33], "t-juice": [16, 17, 165.33, 159], "t-glasses": [6, 41, 188, 143], "t-vaccine": [5, 13, 190, 175], "t-ambulance": [6, 10.5, 181.33, 155.5], "t-firstaid": [14, 23, 169.33, 159], "t-meddevice": [26, 30.5, 170.83, 137.17], "t-vetpaw": [30.83, 24.67, 138.33, 170.33], "t-horse": [12.83, 14.67, 151.33, 177.33], "t-dna": [51.17, 1, 97.67, 197.67], "t-petri": [10, 29.83, 177.33, 154.17], "t-finger": [10, 14.67, 187.33, 161.33], "t-geology": [6, 0.17, 185.33, 191.83], "t-planet": [7, 11.17, 192.17, 170.67], "t-formula": [4, 19, 191, 153], "t-compass": [8, 3.5, 174, 172.5], "t-stats": [18, 11, 173, 173], "t-ledger": [0.17, 17.5, 189.17, 174.33], "t-brief": [10, 27, 177.33, 149], "t-meeting": [19, 17.67, 159.33, 179.33], "t-megaphone": [20.83, 28.67, 179.17, 146.33], "t-coins": [14, 12.67, 169.33, 177.33], "t-scales": [4, 9.67, 189.33, 174.33], "t-gavel": [16, 20.33, 145.5, 165.67], "t-lawbook": [20, 26.67, 165.67, 159.33], "t-globe": [30, 20.67, 150.67, 167.83], "t-podium": [28, 4.83, 141.33, 187.17], "t-quill": [14, 8.67, 175.83, 179.33], "t-arabicbook": [24.83, 7.83, 147.33, 186.67], "t-bubbles": [1.83, 22.67, 189.5, 171.33], "t-dictionary": [10, 20.83, 177.33, 153.17], "t-mic2": [58.33, 13.67, 90.17, 177], "t-cameraman": [18, 10.67, 161.33, 181.83], "t-headmind": [15.33, 19.67, 162, 170.33], "t-people": [8, 16.17, 184, 165.83], "t-ruins": [16, 9, 171.17, 175], "t-tablet": [32.17, 7.83, 133.33, 187.33], "t-oldmap": [8, 28.5, 181.33, 145], "t-teacher": [6, 11.5, 183.33, 180.5], "t-blocks": [8, 40.67, 184, 143.33], "t-sport": [10, 17, 163.33, 163], "t-mosque": [16, 2.5, 165.33, 187.5], "t-palette": [9.67, 21.5, 177.83, 162.83], "t-easel": [26, 5, 145.33, 188], "t-swatches": [-10, 44, 189.67, 126.5], "t-masks": [5.33, 25.67, 195.67, 163.17], "t-clapper": [13.33, 12.83, 168, 171.17], "t-oud": [30.5, 3.33, 171.67, 176.5], "t-calli": [23.5, 26, 181.5, 142], "t-tractor": [2, 32.67, 194, 151.33], "t-wheat": [2, 7.33, 193.33, 184.67], "t-soil": [16, 47.5, 165.33, 140.5], "t-passport": [11.33, 15.83, 181.17, 179.17], "t-hotel": [10, 22.17, 183.67, 172.5], "n-wrist": [16, 57.67, 165.33, 119.67], "n-spot": [-12, 22.5, 224, 172.5], "n-amp": [10, 4.17, 176.83, 181.83], "n-dj": [4, 52.67, 189.33, 109.33], "n-confetti": [23.17, 4, 160.5, 179], "n-sparkler": [19.83, 10.17, 172.5, 181.67], "n-mirrorcap": [23.67, -0.33, 150, 179.83], "n-record": [10, 12.67, 177.33, 164.33], "n-mirror": [15.5, 24.67, 167.83, 155.83], "n-carwash": [10, 6, 179.33, 158], "n-charger": [31, 18.67, 152.33, 162.33], "n-fuel": [20.5, 20.67, 150, 160.83], "n-dice": [18.5, 2.5, 163, 161.5], "n-roadtrip": [8, 4.67, 183.33, 167.33], "n-helmet": [21.83, 22.67, 157.67, 143.67], "n-tuning": [8, 72.67, 179.33, 109.33], "n-door": [7, 22.67, 154.33, 171.33], "n-lampfloor": [12, 18.67, 169.33, 165.83], "n-fireplace": [12, 11.83, 173.33, 174.17], "n-bathtub": [8, 35, 181.33, 150], "n-stairs": [18.5, 12, 167, 173.5], "n-rug": [2, 48.83, 193.33, 140.17], "n-washer": [26, 38.67, 165.33, 145.33], "n-kettle": [14, 36.5, 179.83, 151.5], "n-mailbox": [12, 38.83, 155.17, 153.67], "n-chandelier": [27, -2, 143, 148], "n-henna": [8, 76, 181.33, 106], "n-zaffa": [11, 22, 180.83, 166], "n-veil": [13.5, 18, 170, 178], "n-dance": [24.33, 11.5, 152.5, 174.5], "n-car-wedding": [-8, 30.83, 193.33, 153.17], "n-dates-gifts": [18, 65.17, 161.5, 116.83], "n-petals": [18, 31, 164, 160], "n-perfumeoud": [44, -0.5, 112, 180.5], "n-sofrah": [4, 5, 189.33, 183], "n-kiosk": [12, 32.83, 173.17, 154.17], "n-delivery": [-2, 44.67, 173.33, 139.33], "n-receipt": [40, 4.67, 155.5, 185.33], "n-sewing": [4.33, 25, 186, 153], "n-lathe": [14.17, 52, 161.17, 126], "n-contract": [19.33, 8.33, 182.67, 175.17], "n-chartup": [6, 22.67, 185.33, 163.33], "n-label-printer": [-6.33, 24.67, 188, 155.33], "n-podiumwin": [8, 26.67, 181.33, 159.33], "n-jacket": [4, 22.5, 189.33, 165.5], "n-skirt": [22, 12.67, 153.33, 177.33], "n-hanger": [11.5, 21.5, 177, 167], "n-boots": [29, 24.67, 162.5, 145.33], "n-belt": [26, 36.67, 145.33, 143.33], "n-scarf": [14, 22.17, 147.33, 171.17], "n-cap": [17.5, 28, 174.67, 148], "n-necklace": [27.5, 17.5, 145, 168.5], "n-dryer": [-4, 48.67, 199.5, 140.5], "n-mask-face": [37.67, 27.67, 121.83, 150.33], "n-lashes": [12, 19.67, 175, 176.33], "n-jade": [23.83, 35, 162, 138.33], "n-sunscreen": [10.5, 16.5, 148.83, 169.5], "n-brushes": [18.17, 7.17, 155.33, 180.83], "n-facialbar": [30, 20.17, 155.33, 161.83], "n-massage": [12, 60, 173.33, 126], "n-icedcoffee": [44, 3.5, 109.33, 184.5], "n-latteart": [8, 20.67, 187.33, 176.33], "n-croissant": [8.5, 44.5, 180.83, 113.83], "n-icecream": [40, 3, 117.33, 193], "n-pizza": [10, 18.17, 177.33, 173.83], "n-sushi": [6, 17.83, 185.33, 163.67], "n-dolma": [4, 64, 189.33, 120], "n-kunafa": [6, 60.67, 185.33, 119.33], "n-juicebar": [30, 12, 149.33, 176], "n-bbq": [12, 50, 176, 142.5], "n-camera-map": [8, 40.67, 179.33, 144.17], "n-balloonair": [7.17, 8.5, 181.17, 185.5], "n-ferry": [0, 0, 200, 188], "n-trainwin": [-2, 60.67, 204, 123.33], "n-seashell": [13.83, 30.67, 169.33, 142], "n-compassmap": [18, 12.67, 161.33, 177.33], "n-luggage": [16, 12.17, 165.33, 175.83], "n-northern": [6.5, 8.5, 187, 179], "n-safe": [20, 22.67, 174, 163.83], "n-notes": [10.33, 28, 170.83, 149], "n-goldbars": [2, 33.5, 193.33, 142.5], "n-cards-bank": [9.17, 27.5, 178, 153.67], "n-envelopes": [16.67, 8.67, 168.67, 175.5], "n-housefund": [32, 11.5, 133.33, 174.5], "n-budgetphone": [48, 6.67, 132.33, 189.33], "n-jumprope": [22.5, 10.83, 151.67, 157.17], "n-tennis": [28.67, 21.83, 151.67, 163.33], "n-basketball": [24, 6.67, 149.33, 190.33], "n-swim": [3, 19.5, 194, 158.5], "n-horseride": [20, 30.67, 171.33, 153.33], "n-steps": [40, 4.67, 145.5, 187.33], "n-smoothie": [10, 60.67, 177.33, 119.33], "n-meddays": [25, 18.67, 161, 159.33], "n-photobooth": [18, 18.67, 161.33, 169.33], "n-boardgame": [12.67, 10, 168.5, 181.5], "n-giftbox": [8, 3.83, 181.33, 180.17], "n-bracelet": [8.5, 24.5, 181, 153.67], "n-tent-lights": [2.67, 20.67, 194.67, 165.83], "n-selfie": [36, 12.67, 125.33, 177.33], "n-cards-uno": [2.33, 32.17, 192.67, 130.83], "n-hammock": [7.17, 46.5, 185.5, 117.67], "n-candles": [12, 14, 173.33, 174], "n-zen": [6, 1.5, 185.33, 178.5], "n-rain": [8, 8.67, 181.33, 169.33], "n-sunrise": [-0.5, 7.5, 201, 171.5], "n-quranstand": [26, -1.33, 145.33, 189.33], "n-gratitude": [30, 12.83, 137.33, 175.17], "n-lamassu": [4, 10.67, 189.33, 179.33], "n-masgouf": [12, 45.83, 177.33, 125.67], "n-teahouse": [8, 28, 181.33, 157], "n-klim": [18, 1, 161.5, 192], "n-nakhla-dates": [29, 0.5, 125, 187.5], "n-boatmarsh": [0, 38, 200, 150], "n-oldgate": [24, 14.67, 149.33, 175.33], "n-pottery": [10.5, 24.67, 179, 161.33], "n-crochet": [12, 22, 179.83, 158], "n-chessset": [4, 46.67, 189.33, 133.33], "n-puzzle": [13, 24, 168.5, 161.33], "n-camera-tri": [42, 14.67, 113.33, 178.33], "n-garden": [28.67, 28.5, 137.83, 155.5], "n-skate": [1.83, 32.67, 177.17, 121.67], "n-fishing": [17.5, 11.5, 171, 177], "n-ribbonroll": [14, 30.67, 176.5, 157.33], "n-pressed": [23.5, 4.17, 148.17, 188.83], "n-butterflies": [2.33, 26.67, 185.5, 167.83], "n-vine": [-1.67, 0.5, 203.17, 189.5], "n-wreath": [6.17, 6.17, 187.67, 187.67], "n-speech": [0, 60.67, 197.33, 71.33], "n-photo-corners": [11, -2, 175, 207], "n-gingham-tag": [19.17, 4.33, 165.5, 169], "g-suit": [33.83, 50, 412.33, 534.67], "g-bands": [23.83, 73.5, 467.83, 276.17], "g-dumbbell": [90.67, 19.67, 441, 366.33], "g-gloves": [41.17, 39.17, 496, 430.17], "g-sneaker": [37.17, 52.5, 531.67, 275.5], "g-boots": [48.83, 52.5, 509.33, 264], "g-backpack": [38.17, 16.5, 363.5, 523.5], "g-passport": [66, 11.83, 340.5, 584.17], "g-chrono": [46, 17, 290, 614.5], "g-wallet": [36, 34.83, 440, 345.17], "g-groomkit": [48.67, 33.5, 401.33, 460.5], "g-oud": [34, 24, 262, 430], "g-jersey": [22, 46, 516, 491], "g-jacket": [30, 52, 480, 503.5], "g-motorbike": [28, 93, 744, 385], "g-hardhat": [20.33, 40, 482.17, 273.5], "g-stetho": [74.33, 44, 323.67, 458.5], "g-gears": [19.5, 30.33, 481.33, 428.67], "g-heart": [75.17, 10, 344.83, 484.67], "g-micro": [70, 41.83, 290, 462.17], "g-suvc-white": [36.5, 33.83, 802.33, 283.33], "g-suvc-black": [36.5, 33.83, 805.5, 285.17], "g-suv-family": [39.17, 21.5, 799.5, 295.67], "g-sedan-sport": [35.5, 51.83, 816.5, 242.33], "g-sedan-silver": [35.5, 51.83, 816.5, 242.33], "g-taxi": [35.5, 41.17, 816.5, 273], "g-hatch-red": [35.5, 39, 650.5, 253], "g-hatch-ev": [35.5, 39, 650.5, 253], "g-super-yellow": [39.67, 83.5, 822.67, 216.67], "g-gt-red": [41.67, 62, 808.33, 237.17], "g-muscle": [39.17, 66, 810.83, 233.17], "g-pickup": [39.17, 34, 853.83, 285], "g-classic": [22, 47, 858, 245], "g-steering": [24, 24, 392, 392], "g-rim": [14, 14, 392, 392], "g-fob": [62, 17.5, 176, 428.5], "g-plate": [10, 10, 600, 170] };
 
   // src/library/tags.js
   var t2 = `mic mic singer concert podcast|headphones music podcast|r-headphones music podcast|oud music iraq|rings ring wedding engagement|r-rings ring wedding engagement|gift gift birthday|r-gift gift birthday|r-heart-balloon balloon love party birthday|r-y27-foil newyear balloon party|y27-balloon newyear balloon|y27-magazine newyear|y27-gold newyear|y27-stamp newyear|y27-varsity newyear|num-1 calendar|num-2 calendar|num-3 calendar|cal-jan calendar newyear|tracker30 journal calendar|month-strip calendar newyear
@@ -3825,7 +4695,7 @@ ticket ticket|ticket-blank ticket|ticket-pink ticket|envelope letters|polaroid p
   var UNTAGGED = "halfyear";
 
   // src/library/artists.data.js
-  var T3 = `
+  var T6 = `
 majid|iq|ماجد المهندس|Majid Al Mohandis|ماجد مهندس, مجد المهندس, المهندس ماجد, majed al mohandes, majid almohandis, majed almohandis, majid mohandis|ماجد, المهندس, majid, majed
 kadim|iq|كاظم الساهر|Kadim Al Sahir|كاظم, كاضم الساهر, كاظم الساهير, كاظم ساهر, القيصر كاظم, الساهر, kadim al saher, kazem al saher, kathem al saher, kadhim al sahir, kazim al sahir, kadim, kazem el saher, kathim alsaher|القيصر, kazem, kadhim
 aseel|iq|أصيل هميم|Aseel Hameem|اصيل هميم, اصيل حميم, أصيل همیم, aseel hamim, aseel hameem, asil hameem, aseel hmeem|اصيل, هميم, aseel
@@ -3878,9 +4748,9 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
 `;
   var cut = (s) => s.split(",").map((q) => q.trim()).filter(Boolean);
   var GROUPS = [["iq", "عراقيين", "Iraqi"], ["ar", "عرب", "Arab"], ["en", "أجانب", "International"]];
-  var artists_data_default = T3.trim().split("\n").map((l) => {
-    const [id, grp, ar, en, sure, loose] = l.split("|");
-    return { id, grp, ar, en, sure: [ar, en, ...cut(sure)], loose: cut(loose || "") };
+  var artists_data_default = T6.trim().split("\n").map((l) => {
+    const [id, grp, ar2, en, sure, loose] = l.split("|");
+    return { id, grp, ar: ar2, en, sure: [ar2, en, ...cut(sure)], loose: cut(loose || "") };
   });
 
   // src/library/artists.js
@@ -3972,7 +4842,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     const rtl = a.grp !== "en", nm = rtl ? a.ar : a.en, P3 = (k2) => {
       const [ink, paper, acc] = PAL2[(n + k2) % PAL2.length];
       return { ink, paper, acc };
-    }, card2 = (id, ar, en, tpl, k2, o) => ({ id: `a-${a.id}-${id}`, artist: a.id, kind: "sticker", src: "card", look: "card", cat: "artists", st: [], c: "", kw: "", color: "", short: [ar, en], ar: `${ar}: ${a.ar}`, en: `${en}: ${a.en}`, make: { tpl, n: 0, art: "", a: nm, b: "", c: "", ...P3(k2), ...o } });
+    }, card2 = (id, ar2, en, tpl, k2, o) => ({ id: `a-${a.id}-${id}`, artist: a.id, kind: "sticker", src: "card", look: "card", cat: "artists", st: [], c: "", kw: "", color: "", short: [ar2, en], ar: `${ar2}: ${a.ar}`, en: `${en}: ${a.en}`, make: { tpl, n: 0, art: "", a: nm, b: "", c: "", ...P3(k2), ...o } });
     return [card2("sign", "لوحة مسرح", "Stage sign", "sign", 0, { b: rtl ? "حفلة أحلامي" : "my dream concert" }), card2("scarf", "وشاح جمهور", "Fan scarf", "scarf", 3, { b: "2027" }), card2("wish", "أمنية حفلة", "Concert wish", "ticket", 5, { b: rtl ? "حفلة أتمنى أحضرها" : "a concert I wish to see", c: rtl ? "هدفي 2027" : "my 2027 goal" }), card2("songs", "أغانيّ المفضلة", "My favourite songs", "playlist", 2, { b: rtl ? "أغانيّ المفضلة" : "my favourite songs", c: rtl ? "أغنيتي الأولى، أغنية الطريق، أغنية السهرة، أغنية الفرح" : "my first song, the road song, the late song, the happy song", art: "i-vinyl" })];
   };
   var ARTIST_CARDS = artists_data_default.flatMap(make);
@@ -3987,22 +4857,27 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   });
   var flat = (x) => ({ ...x, kind: "sticker", src: "card", w: 100, h: 100 / CARD_AR[x.make.tpl], text: [x.make.a, x.make.b].join(" ") });
   var deck = cards_default.map(flat);
-  var world = world_data_default.map(([id, ar, en, w2, h2, cc, kw]) => ({ id, ar, en, w: w2, h: h2, cat: id[0] === "f" ? "flag" : "map", c: `${id[0] === "f" ? "flag" : "map"} c-${cc}${id[0] === "m" ? " travel" : ""}`, kw, st: "scrapbook,film,academia", look: id[0] === "f" ? "gloss" : "ink", kind: "sticker", src: "svg", file: id, origin: id[0] === "f" ? "flag-icons 7.10.0" : "Natural Earth 1:50m via world-atlas", license: id[0] === "f" ? "MIT" : "Public domain" }));
-  var ASSETS = [...photos_default.filter((a) => !a.artist).map((a) => ({ ...a, kind: "sticker", look: "photo", src: "raster" })), ...vec([...gloss_default, ...men_default, ...pro_default, ...cars_default], "gloss"), ...vec([...ink_default, ...uni_default, ...places_default], "ink"), ...world, ...deck, ...raster_default, ...vec(goals_default, "paper"), ...vec(marks_default, "paper"), ...vec(decor_default, "paper")].map((a) => ({ ...a, cat: OLD[a.cat] || a.cat, st: styles(a.st), c: a.c || tags_default[a.id] || (["decor", "tape", "doodle", "paper"].includes(a.cat) ? UNTAGGED : ""), color: colors_default[a.id] || "", kwv: tags_default[a.id] || a.look === "photo" && a.c ? 0.34 : 0.72 }));
-  var PHRASES = phrases_default.map((p2) => ({ ...p2, cat: "phrase" }));
+  var world = world_data_default.map(([id, ar2, en, w2, h2, cc, kw]) => ({ id, ar: ar2, en, w: w2, h: h2, cat: id[0] === "f" ? "flag" : "map", c: `${id[0] === "f" ? "flag" : "map"} c-${cc}${id[0] === "m" ? " travel" : ""}`, kw, st: "scrapbook,film,academia", look: id[0] === "f" ? "gloss" : "ink", kind: "sticker", src: "svg", file: id, origin: id[0] === "f" ? "flag-icons 7.10.0" : "Natural Earth 1:50m via world-atlas", license: id[0] === "f" ? "MIT" : "Public domain" }));
+  var ASSETS = [...photos_default.filter((a) => !a.artist).map((a) => ({ ...a, kind: "sticker", look: "photo", src: "raster" })), ...vec([...gloss_default, ...men_default, ...pro_default, ...cars_default], "gloss"), ...vec([...ink_default, ...uni_default, ...places_default, ...tools_default.map((a) => ({ ...a, cat: "uni" })), ...more_default], "ink"), ...world, ...deck, ...raster_default, ...vec(goals_default, "paper"), ...vec(marks_default, "paper"), ...vec(decor_default, "paper")].map((a) => ({ ...a, cat: OLD[a.cat] || a.cat, st: styles(a.st), c: a.c || tags_default[a.id] || (["decor", "tape", "doodle", "paper"].includes(a.cat) ? UNTAGGED : ""), color: colors_default[a.id] || "", kwv: tags_default[a.id] || a.look === "photo" && a.c ? 0.34 : 0.72 }));
+  var say = (p2) => ({ kind: "phrase", cat: "phrase", ar: p2.text, en: p2.text, st: "", areas: [], lang: /[\u0600-\u06ff]/.test(p2.text) ? "ar" : "en", ...p2, kw: p2.kw || [p2.him, ...p2.areas || [], "عبارة كلام quote phrase"].filter(Boolean).join(" ") });
+  var PHRASES = [...phrases_default.map((p2) => ({ ...p2, cat: "phrase" })), ...LINES.map(say)];
+  var VERSE = VERSES.map(say);
+  var MAJOR_LINES = MAJORS.flatMap((m) => linesOf(m).map((l) => say({ ...l, id: "ph-" + l.id, major: m.id, kw: [m.ar, m.en, m.he, ...m.also].join(" ") })));
+  var majorLines = (id) => MAJOR_LINES.filter((l) => l.major === id);
   var ARTIST_ASSETS = [...photos_default.filter((a) => a.artist && artist(a.artist) && a.credit).map((a) => ({ ...a, kind: "sticker", look: "photo", src: "raster", cat: "artists", st: a.st || [], c: "", kw: "", color: "" })), ...ARTIST_CARDS.map(flat)];
   var FIGURES = /* @__PURE__ */ new Set(["cg-singer-female-film_scrapbook", "cg-singer-male-film_scrapbook", "cg-female-stage-concert_neon", "cg-male-stage-concert_neon", "cg-recording-concert_neon", "cg-orchestra-concert_neon", "i-singer", "p-singer-back"]);
-  var ALL = [...ASSETS, ...ARTIST_ASSETS, ...PHRASES];
+  var ALL = [...ASSETS, ...ARTIST_ASSETS, ...PHRASES, ...VERSE, ...MAJOR_LINES];
   var map = new Map(ALL.map((a) => [a.id, a]));
   var artistAssets = (id) => ARTIST_ASSETS.filter((a) => a.artist === id);
   var creditsOf = (doc) => [...new Map(doc.items.filter((i) => i.type === "sticker").map((i) => asset(i.asset)).filter((a) => a?.credit).map((a) => [a.id, a])).values()];
-  var creditLine = ({ en, ar, credit: c2 }) => `${c2.drawing ? "[رسم / Drawing" + (c2.drawing === "ai" ? ", AI" : "") + "] " : ""}${c2.title || en || ar} © ${c2.author}, ${c2.license}${c2.license_url ? " " + c2.license_url : ""}. ${c2.changes}`;
+  var creditLine = ({ en, ar: ar2, credit: c2 }) => `${c2.drawing ? "[رسم / Drawing" + (c2.drawing === "ai" ? ", AI" : "") + "] " : ""}${c2.title || en || ar2} © ${c2.author}, ${c2.license}${c2.license_url ? " " + c2.license_url : ""}. ${c2.changes}`;
   var CREDITED = photos_default.filter((a) => a.credit);
   var asset = (id) => map.get(id);
   var IDX = makeIndex(ASSETS);
-  var PIDX = makeIndex(PHRASES.map((p2) => ({ ...p2, kw: p2.areas.join(" "), c: "" })));
+  var PIDX = makeIndex(PHRASES.map((p2) => ({ ...p2, kw: p2.areas.join(" ") + " " + (p2.him || ""), c: "" })));
   var conceptsOf = (id) => IDX.concepts.get(id) || /* @__PURE__ */ new Map();
   var CATS = [
+    ["uni", "حلمي الجامعي", "My degree", "g-stetho", "university engineering medicine civil mechanical electrical petroleum architecture programming laser biomedical chemistry aerospace communications robotics anatomy dentistry pharmacy nursing laboratory biology psychology radiology veterinary " + Object.keys(fields_default).filter((k2) => !["gaming", "farm", "animals", "writing", "hospitality"].includes(k2)).join(" ")],
     ["artists", "فنانين بالاسم", "Artists by name", "a-kadim-sign", ""],
     ["party", "حفلات وأجواء", "Concerts and parties", "cg-phone-crowd-concert_neon", "concert singer mic ticket music party disco birthday balloon newyear drink"],
     ["car", "سيارات", "Cars", "cg-car-suv-pearl-luxe_cars", "car suv luxcar carkey drive motorbike"],
@@ -4013,11 +4888,11 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     ["tech", "أجهزة", "Devices", "g-phone", "phone laptop tablet watch earbuds speaker monitor"],
     ["beauty", "مكياج وعناية", "Beauty", "cg-makeup-kit-social_y2k", "makeup beauty skincare nails hair spa perfume makeupbiz grooming"],
     ["study", "دراسة وتخرج", "Study", "cg-graduation-film_scrapbook", "study graduation library reading medicine engineering language"],
-    ["uni", "جامعة وتخصصات", "University and degrees", "g-stetho", "university engineering medicine civil mechanical electrical petroleum architecture programming laser biomedical chemistry aerospace communications robotics anatomy dentistry pharmacy nursing laboratory biology psychology radiology veterinary"],
     ["travel", "سفر ومدن", "Travel", "cg-paris-travel_film", "travel paris istanbul dubai city beach sun snow honeymoon"],
     ["landmark", "معالم مشهورة", "Landmarks", "i-colosseum", "landmark"],
     ["flag", "أعلام الدول", "Flags", "f-iq", "flag"],
     ["map", "خرائط", "Maps", "m-iq", "map"],
+    ["food", "أكل وقهوة", "Food and coffee", "n-latteart", "meal cafe kitchen tea drink picnic"],
     ["money", "فلوس وذهب", "Money and gold", "cg-savings-desk-business_clean", "savings money gold"],
     ["health", "رياضة وصحة", "Health", "cg-pilates-study_selfcare", "gym yoga running padel health football boxing"],
     ["friends", "صديقات وذكريات", "Friends and memories", "cg-dinner-friends-social_y2k", "friends memories polaroid letters love family picnic gift"],
@@ -4045,45 +4920,77 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   };
   var MEMBERS = Object.fromEntries(CATS.map(([id]) => [id, (id === "artists" ? ARTIST_ASSETS : ASSETS).filter((a) => inCat(a, id))]));
   var members = (cat) => MEMBERS[cat] || [];
-  var LOOKS = [["photo", "صور", "Pictures"], ["gloss", "رسم واقعي", "Realistic drawings"], ["ink", "رسم أزياء", "Fashion sketch"], ["card", "بطاقات", "Cards"], ["real", "مجسّم 3D", "3D"], ["paper", "ورق مقصوص", "Cut paper"]].filter(([id]) => ASSETS.some((a) => a.look === id));
+  var MOODS = [["calm", "هدوء", "Calm", "calm sleep spa nature yoga tea reading journal faith plant garden letters"], ["joy", "فرح واحتفال", "Joyful", "party birthday balloon disco concert newyear friends picnic drink"], ["romance", "رومانسي", "Romantic", "wedding engagement love ring honeymoon bouquet wdress weddingcake"], ["ambition", "طموح", "Ambitious", "office study graduation trophy project university engineering medicine business management money savings"], ["adventure", "مغامرة", "Adventurous", "travel motorbike camping suv beach snow space football drive aerospace"], ["cozy", "دافئ وعائلي", "Cosy", "home family cafe kitchen living bedroom pet memories"], ["glam", "فخامة وأناقة", "Glamorous", "lux jewelry gold perfume fashion makeup dress luxcar shoes handbag"], ["creative", "إبداع", "Creative", "art design photography writing music theatre cinema content podcast"]].map(([id, ar2, en, c2]) => [id, ar2, en, new Set(c2.split(" "))]);
+  var inMood = (a, id) => {
+    const m = MOODS.find((x) => x[0] === id)?.[3];
+    if (!m) return true;
+    for (const [c2, w2] of conceptsOf(a.id)) if (w2 >= 0.72 && m.has(c2)) return true;
+    return false;
+  };
+  var LOOKS2 = [["photo", "صور", "Pictures"], ["gloss", "رسم واقعي", "Realistic drawings"], ["ink", "رسم أزياء", "Fashion sketch"], ["card", "بطاقات", "Cards"], ["real", "مجسّم 3D", "3D"], ["paper", "ورق مقصوص", "Cut paper"]].filter(([id]) => ASSETS.some((a) => a.look === id));
   var lean = (id) => V.g === "m" ? HIS.has(id) ? 0.3 : HERS.has(id) ? -0.45 : 0 : HIS.has(id) ? -0.12 : 0;
   var offhand = (id) => (V.g === "m" ? HERS : HIS).has(id);
   var RANK = { photo: 0.16, gloss: 0.3, ink: 0.06, card: 0.03, real: 0.02, paper: 0 };
   var DEC = /* @__PURE__ */ new Set(["decor", "tape", "doodle", "paper", "habit", "date", "scene"]);
-  function search(q, { scope = "all", cat = "", color = "", look = "", style = "", fav = [], recent = [], mine = [] } = {}) {
-    const S12 = scope === "fav" ? new Set(fav) : scope === "recent" ? new Set(recent) : null, words3 = fold(q || "");
+  function search(q, { scope = "all", cat = "", color = "", look = "", style = "", mood = "", fav = [], recent = [], mine = [] } = {}) {
+    const S14 = scope === "fav" ? new Set(fav) : scope === "recent" ? new Set(recent) : null, words3 = fold(q || "");
     if (scope === "mine") {
-      const I2 = makeIndex(mine.map((m) => ({ ...m, ar: m.ar || "", en: m.en || "", kw: [m.kw, ...artist(m.artist)?.sure || []].filter(Boolean).join(" ") }))), r2 = words3 ? I2.find(q) : { list: mine };
+      const I3 = makeIndex(mine.map((m) => ({ ...m, ar: m.ar || "", en: m.en || "", kw: [m.kw, ...artist(m.artist)?.sure || []].filter(Boolean).join(" ") }))), r2 = words3 ? I3.find(q) : { list: mine };
       return { list: r2.list, partial: !!r2.partial, tips: [], outside: words3 && !r2.list.length ? search(q, { cat }).list.length : 0 };
     }
     const stage = !words3 || parse(q).some((u) => ["word", "prefix"].includes(u.how) && ["singer", "mic", "concert", "music", "podcast"].some((c2) => u.c.has(c2)));
-    const keep2 = (a) => (stage || S12 || !FIGURES.has(a.id)) && (!S12 || S12.has(a.id)) && (!cat || inCat(a, cat)) && (!look || a.look === look) && (!color || a.color === color) && (!style || a.st.includes(style));
-    const A12 = words3 ? matchArtist(q) : { hits: [], sure: false };
+    const keep2 = (a) => (stage || S14 || !FIGURES.has(a.id)) && (!S14 || S14.has(a.id)) && (!cat || inCat(a, cat)) && (!look || a.look === look) && (!color || a.color === color) && (!style || a.st.includes(style)) && (!mood || inMood(a, mood));
+    const A14 = words3 ? matchArtist(q) : { hits: [], sure: false };
     const named = () => {
-      const ids = new Set(A12.hits.map((a) => a.id)), own2 = A12.hits.flatMap((a) => artistAssets(a.id)).filter((a) => (!S12 || S12.has(a.id)) && (!look || a.look === look)), general = S12 || look ? [] : IDX.find("concert", { keep: (a) => !FIGURES.has(a.id) && !DEC.has(a.cat) && a.look !== "card" && (!color || a.color === color) && (!style || a.st.includes(style)), floor: 0.7, boost: (a) => RANK[a.look] }).list.slice(0, 9);
-      return { list: own2, partial: false, tips: [], outside: S12 && !own2.length ? A12.hits.flatMap((a) => artistAssets(a.id)).length : 0, artists: A12.hits, sure: true, general, photos: S12 ? [] : mine.filter((m) => ids.has(m.artist)) };
+      const ids = new Set(A14.hits.map((a) => a.id)), own2 = A14.hits.flatMap((a) => artistAssets(a.id)).filter((a) => (!S14 || S14.has(a.id)) && (!look || a.look === look)), general = S14 || look ? [] : IDX.find("concert", { keep: (a) => !FIGURES.has(a.id) && !DEC.has(a.cat) && a.look !== "card" && (!color || a.color === color) && (!style || a.st.includes(style)), floor: 0.7, boost: (a) => RANK[a.look] }).list.slice(0, 9);
+      return { list: own2, partial: false, tips: [], outside: S14 && !own2.length ? A14.hits.flatMap((a) => artistAssets(a.id)).length : 0, artists: A14.hits, sure: true, general, photos: S14 ? [] : mine.filter((m) => ids.has(m.artist)) };
     };
-    if (A12.sure && (!cat || cat === "artists" || cat === "party")) return named();
+    if (A14.sure && (!cat || cat === "artists" || cat === "party")) return named();
     if (!words3) {
-      let l = S12 ? [...S12].map(asset).filter((a) => a && a.kind !== "phrase" && keep2(a)) : (cat ? members(cat) : ASSETS).filter(cat === "artists" ? (a) => !look || a.look === look : keep2);
-      if (!S12) l = [...l].sort((a, b2) => DEC.has(a.cat) - DEC.has(b2.cat) || RANK[b2.look] + 2 * lean(b2.id) - RANK[a.look] - 2 * lean(a.id));
+      let l = S14 ? [...S14].map(asset).filter((a) => a && a.kind !== "phrase" && keep2(a)) : (cat ? members(cat) : ASSETS).filter(cat === "artists" ? (a) => !look || a.look === look : keep2);
+      if (!S14) l = [...l].sort((a, b2) => DEC.has(a.cat) - DEC.has(b2.cat) || RANK[b2.look] + 2 * lean(b2.id) - RANK[a.look] - 2 * lean(a.id));
       return { list: l, partial: false, tips: [], outside: 0 };
     }
     const r = IDX.find(q, { keep: keep2, boost: (a) => (a.look === "gloss" && a.cat !== "tech" ? 0.08 : RANK[a.look]) + lean(a.id) + (DEC.has(a.cat) ? -0.12 : 0) - (FIGURES.has(a.id) ? 0.6 : 0) });
     let tips = [], outside2 = 0;
     if (!r.list.length) {
-      if (S12 || cat || look || color || style) outside2 = IDX.find(q).list.length;
-      if (!outside2 && A12.hits.length && ["loose", "typing", "typo"].includes(A12.how)) return named();
+      if (S14 || cat || look || color || style || mood) outside2 = IDX.find(q).list.length;
+      if (!outside2 && A14.hits.length && ["loose", "typing", "typo"].includes(A14.how)) return named();
       if (!outside2) tips = suggest(q).map((id) => ({ id, ar: CONCEPTS[id][0], en: CONCEPTS[id][1] }));
     }
-    return { list: r.list, partial: r.partial, tips, outside: outside2, maker: words3 && r.list.some((a) => a.cat === "car" || / (car|suv|luxcar)/.test(" " + a.c)) ? makerIn(q) : null, device: words3 && parse(q).some((u) => ["word", "prefix"].includes(u.how) && ["phone", "laptop", "tablet", "watch", "earbuds", "hobbygame"].some((c2) => u.c.get(c2) >= 0.9)), artists: S12 || look || color || style ? [] : A12.hits };
+    return { list: r.list, partial: r.partial, tips, outside: outside2, maker: words3 && r.list.some((a) => a.cat === "car" || / (car|suv|luxcar)/.test(" " + a.c)) ? makerIn(q) : null, device: words3 && parse(q).some((u) => ["word", "prefix"].includes(u.how) && ["phone", "laptop", "tablet", "watch", "earbuds", "hobbygame"].some((c2) => u.c.get(c2) >= 0.9)), artists: S14 || look || color || style || mood ? [] : A14.hits };
   }
-  var searchPhrases = (q, lang = "all") => {
-    const l = PHRASES.filter((p2) => lang === "all" || p2.lang === lang), w2 = fold(q || "");
+  var searchPhrases = (q, lang = "all", from = PHRASES) => {
+    const l = from.filter((p2) => lang === "all" || p2.lang === lang), w2 = fold(q || "").replace(/(^| )ال(?=\S{2})/g, "$1");
     if (!w2) return l;
-    const plain = l.filter((p2) => fold(p2.text).includes(w2)), ids = new Set(PIDX.find(q).list.map((p2) => p2.id));
+    const text = (p2) => fold([p2.text, p2.him, p2.verse || p2.major ? p2.kw : ""].filter(Boolean).join(" ")), ws = w2.split(" "), plain = l.filter((p2) => {
+      const t3 = " " + text(p2);
+      return t3.includes(w2) || ws.every((x) => t3.includes(" " + x) || t3.includes(" ال" + x));
+    });
+    if (from !== PHRASES) return plain;
+    const ids = new Set(PIDX.find(q).list.map((p2) => p2.id));
     return [...plain, ...l.filter((p2) => ids.has(p2.id) && !plain.includes(p2))];
   };
+  var MN = MAJORS.map((m) => ({ m, names: [...new Set([m.ar, m.en, m.she, m.he, ...m.also].map(fold))] }));
+  function matchMajor(q) {
+    const w2 = fold(q || "").replace(/^(اريد|احب|حلمي|ادرس|كليه|قسم) (?=\S)/, "");
+    if (w2.length < 2) return { list: [], sure: false, group: "" };
+    const group = { هندسه: "eng", engineering: "eng", "مجموعه طبيه": "med", "علوم صحيه": "health", علوم: "sci", اداره: "biz", لغات: "lang", فنون: "art", "فنون جميله": "art", تربيه: "edu", اختصاص: "board", "اختصاص طبي": "board", بورد: "board", تخصص: "*", تخصصات: "*", كليات: "*", جامعه: "*", university: "*", degree: "*", major: "*" }[w2] || "";
+    const bare = (s) => s.replace(/(^| )ال/g, "$1"), b2 = bare(w2), hit = [];
+    for (const { m, names } of MN) {
+      let v = 0;
+      for (const n of names) {
+        const k2 = bare(n);
+        if (n === w2 || k2 === b2) v = Math.max(v, n === names[0] || n === names[1] ? 1 : 0.98);
+        else if (k2.length >= 5 && k2.includes(" ") && ` ${b2} `.includes(` ${k2} `)) v = Math.max(v, 0.9);
+        else if (b2.length >= 4 && k2.startsWith(b2)) v = Math.max(v, 0.6);
+      }
+      if (v) hit.push([m, v]);
+    }
+    hit.sort((x, y) => y[1] - x[1]);
+    const top = hit[0]?.[1] || 0;
+    return { list: hit.filter((h2) => top >= 0.9 ? h2[1] >= 0.6 : true).map((h2) => h2[0]).slice(0, 12), sure: top >= 0.9, group };
+  }
   var catsFor = (q) => {
     const c2 = new Set(parse(q).flatMap((u) => [...u.c.keys()]));
     return CATS.filter(([id]) => [...c2].some((x) => MEM[id].has(x))).slice(0, 3);
@@ -4576,11 +5483,11 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
 
   // src/render/board.js
   var BG_META = { paper: ["ورق فني", "Art paper"], cork: ["فلين", "Cork"], kraft: ["كرافت", "Kraft"], linen: ["كتان", "Linen"], grid: ["مربعات", "Grid"], ruled: ["دفتر", "Notebook"], dots: ["منقط", "Dotted"], gingham: ["كاروهات", "Gingham"], news: ["جريدة", "Newsprint"], clouds: ["غيوم ناعمة", "Soft clouds"], velvet: ["مخمل", "Velvet"], wood: ["خشب", "Wood"], chalk: ["سبورة", "Chalkboard"], plain: ["لون سادة", "Plain"] };
-  var T4 = 1024;
+  var T7 = 1024;
   var TCM = 12;
   var tiles = /* @__PURE__ */ new Map();
   var wrapDot = (x, a, b2, r) => {
-    for (const i of [0, -T4, T4]) for (const j of [0, -T4, T4]) if (a + i > -r && a + i < T4 + r && b2 + j > -r && b2 + j < T4 + r) {
+    for (const i of [0, -T7, T7]) for (const j of [0, -T7, T7]) if (a + i > -r && a + i < T7 + r && b2 + j > -r && b2 + j < T7 + r) {
       x.beginPath();
       x.arc(a + i, b2 + j, r, 0, 7);
       x.fill();
@@ -4593,15 +5500,15 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   function tile(kind, col) {
     const key2 = kind + col;
     if (tiles.has(key2)) return tiles.get(key2);
-    const c2 = mk(T4, T4), x = c2.getContext("2d"), r = rng(kind.length * 77 + 3);
+    const c2 = mk(T7, T7), x = c2.getContext("2d"), r = rng(kind.length * 77 + 3);
     x.fillStyle = col;
-    x.fillRect(0, 0, T4, T4);
+    x.fillRect(0, 0, T7, T7);
     const d = "#000000", w2 = "#ffffff";
     if (kind === "cork") {
       for (let i = 0; i < 5200; i++) {
         x.fillStyle = [mix(col, "#5a3312", 0.55), mix(col, "#f7d9a4", 0.6), mix(col, "#8a5526", 0.5), mix(col, "#3d200a", 0.6)][i % 4];
         x.globalAlpha = 0.16 + r() * 0.36;
-        wrapDot(x, r() * T4, r() * T4, 1.5 + r() ** 3 * 11);
+        wrapDot(x, r() * T7, r() * T7, 1.5 + r() ** 3 * 11);
       }
     }
     if (kind === "kraft") {
@@ -4609,7 +5516,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       for (let i = 0; i < 3400; i++) {
         x.strokeStyle = i % 2 ? mix(col, "#4a2a0d", 0.7) : mix(col, w2, 0.7);
         x.globalAlpha = 0.13 + r() * 0.16;
-        const a = r() * T4, b2 = r() * T4, q = r() * 6.28, l = 5 + r() * 18;
+        const a = r() * T7, b2 = r() * T7, q = r() * 6.28, l = 5 + r() * 18;
         x.beginPath();
         x.moveTo(a, b2);
         x.lineTo(a + Math.cos(q) * l, b2 + Math.sin(q) * l);
@@ -4617,13 +5524,13 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       }
     }
     if (kind === "linen" || kind === "velvet") {
-      for (let i = 0; i < T4; i += 4) {
+      for (let i = 0; i < T7; i += 4) {
         x.globalAlpha = 0.05 + r() * (kind === "linen" ? 0.1 : 0.05);
         x.fillStyle = r() > 0.5 ? d : w2;
-        x.fillRect(i, 0, 2, T4);
+        x.fillRect(i, 0, 2, T7);
         x.globalAlpha = 0.05 + r() * (kind === "linen" ? 0.1 : 0.05);
         x.fillStyle = r() > 0.5 ? d : w2;
-        x.fillRect(0, i, T4, 2);
+        x.fillRect(0, i, T7, 2);
       }
     }
     if (kind === "wood") {
@@ -4631,41 +5538,41 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         const y0 = p2 * 256;
         x.globalAlpha = 0.12;
         x.fillStyle = p2 % 2 ? d : w2;
-        x.fillRect(0, y0, T4, 256);
+        x.fillRect(0, y0, T7, 256);
         for (let i = 0; i < 46; i++) {
           x.globalAlpha = 0.07 + r() * 0.13;
           x.strokeStyle = mix(col, "#2b1405", 0.8);
           x.lineWidth = 0.8 + r() * 2.4;
           const y = y0 + r() * 256, k2 = r() * 6;
           x.beginPath();
-          for (let a = 0; a <= T4; a += 32) x.lineTo(a, y + Math.sin(a / T4 * 6.283 * (1 + i % 3) + k2) * 4);
+          for (let a = 0; a <= T7; a += 32) x.lineTo(a, y + Math.sin(a / T7 * 6.283 * (1 + i % 3) + k2) * 4);
           x.stroke();
         }
         x.globalAlpha = 0.5;
         x.fillStyle = mix(col, "#1b0c02", 0.85);
-        x.fillRect(0, y0, T4, 3);
+        x.fillRect(0, y0, T7, 3);
       }
     }
     if (kind === "chalk") {
       for (let i = 0; i < 60; i++) {
         x.globalAlpha = 0.012 + r() * 0.02;
         x.fillStyle = w2;
-        wrapDot(x, r() * T4, r() * T4, 60 + r() * 150);
+        wrapDot(x, r() * T7, r() * T7, 60 + r() * 150);
       }
     }
     if (kind === "news") {
       x.fillStyle = "#4a4744";
-      const cw = T4 / 4;
+      const cw = T7 / 4;
       for (let q = 0; q < 4; q++) {
         let y = 14;
-        while (y < T4 - 12) {
-          if (r() < 0.06 && y < T4 - 90) {
+        while (y < T7 - 12) {
+          if (r() < 0.06 && y < T7 - 90) {
             x.globalAlpha = 0.3;
             x.fillRect(q * cw + 14, y, cw * (0.45 + r() * 0.4), 12);
             y += 26;
             continue;
           }
-          if (r() < 0.012 && y < T4 - 170) {
+          if (r() < 0.012 && y < T7 - 170) {
             x.globalAlpha = 0.13;
             x.fillRect(q * cw + 14, y, cw - 28, 120);
             y += 134;
@@ -4685,13 +5592,13 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     }
     if (kind === "clouds") {
       for (let i = 0; i < 46; i++) {
-        const a = r() * T4, b2 = r() * T4, q = 110 + r() * 210;
-        for (const u of [0, -T4, T4]) for (const v of [0, -T4, T4]) {
+        const a = r() * T7, b2 = r() * T7, q = 110 + r() * 210;
+        for (const u of [0, -T7, T7]) for (const v of [0, -T7, T7]) {
           const g2 = x.createRadialGradient(a + u, b2 + v, 0, a + u, b2 + v, q), k2 = i % 3 ? "255,255,255" : i % 2 ? "255,196,222" : "190,214,255";
           g2.addColorStop(0, `rgba(${k2},.34)`);
           g2.addColorStop(1, `rgba(${k2},0)`);
           x.fillStyle = g2;
-          x.fillRect(0, 0, T4, T4);
+          x.fillRect(0, 0, T7, T7);
         }
       }
     }
@@ -4700,12 +5607,12 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       x.lineWidth = 1.6;
       x.globalAlpha = 0.55;
       for (let i = 0; i < 24; i++) {
-        const p2 = i * T4 / 24 + 1;
+        const p2 = i * T7 / 24 + 1;
         x.beginPath();
         x.moveTo(p2, 0);
-        x.lineTo(p2, T4);
+        x.lineTo(p2, T7);
         x.moveTo(0, p2);
-        x.lineTo(T4, p2);
+        x.lineTo(T7, p2);
         x.stroke();
       }
     }
@@ -4714,10 +5621,10 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       x.lineWidth = 2;
       x.globalAlpha = 0.6;
       for (let i = 0; i < 15; i++) {
-        const p2 = i * T4 / 15 + 2;
+        const p2 = i * T7 / 15 + 2;
         x.beginPath();
         x.moveTo(0, p2);
-        x.lineTo(T4, p2);
+        x.lineTo(T7, p2);
         x.stroke();
       }
     }
@@ -4726,23 +5633,23 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       x.globalAlpha = 0.6;
       for (let a = 0; a < 24; a++) for (let b2 = 0; b2 < 24; b2++) {
         x.beginPath();
-        x.arc((a + 0.5) * T4 / 24, (b2 + 0.5) * T4 / 24, 2.7, 0, 7);
+        x.arc((a + 0.5) * T7 / 24, (b2 + 0.5) * T7 / 24, 2.7, 0, 7);
         x.fill();
       }
     }
     if (kind === "gingham") {
       x.fillStyle = "#ffffff";
       x.globalAlpha = 0.42;
-      const s = T4 / 16;
+      const s = T7 / 16;
       for (let i = 0; i < 16; i += 2) {
-        x.fillRect(i * s, 0, s, T4);
-        x.fillRect(0, i * s, T4, s);
+        x.fillRect(i * s, 0, s, T7);
+        x.fillRect(0, i * s, T7, s);
       }
     }
     x.globalAlpha = kind === "clouds" ? 0.25 : 0.55;
     x.globalCompositeOperation = "multiply";
     x.fillStyle = x.createPattern(grainTile(), "repeat");
-    x.fillRect(0, 0, T4, T4);
+    x.fillRect(0, 0, T7, T7);
     tiles.set(key2, c2);
     if (tiles.size > 6) {
       const k2 = tiles.keys().next().value;
@@ -4751,10 +5658,10 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     return c2;
   }
   function drawBg(x, bg, wcm, hcm, ppc) {
-    const c2 = tile(bg.kind, bg.color), k2 = TCM * ppc / T4;
+    const c2 = tile(bg.kind, bg.color), k2 = TCM * ppc / T7;
     x.save();
     x.imageSmoothingQuality = "high";
-    for (let a = 0; a * TCM < wcm; a++) for (let b2 = 0; b2 * TCM < hcm; b2++) x.drawImage(c2, Math.floor(a * T4 * k2), Math.floor(b2 * T4 * k2), Math.ceil(T4 * k2) + 1, Math.ceil(T4 * k2) + 1);
+    for (let a = 0; a * TCM < wcm; a++) for (let b2 = 0; b2 * TCM < hcm; b2++) x.drawImage(c2, Math.floor(a * T7 * k2), Math.floor(b2 * T7 * k2), Math.ceil(T7 * k2) + 1, Math.ceil(T7 * k2) + 1);
     if (bg.kind !== "plain") {
       const W3 = wcm * ppc, H = hcm * ppc, g2 = x.createRadialGradient(W3 / 2, H * 0.42, Math.min(W3, H) * 0.3, W3 / 2, H / 2, Math.hypot(W3, H) * 0.62);
       g2.addColorStop(0, "rgba(255,255,255,.05)");
@@ -4849,7 +5756,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       i.tape = one(r.tape, TAPES, "none");
       i.cap = str(r.cap, 60);
     }
-    if (type === "text") Object.assign(i, { text: str(r.text, 600, "نص"), font: str(r.font, 40, "Lalezar"), size: num2(r.size, 0.15, 60, 1.6), ink: hex(r.ink, "#1d2238"), paper: hex(r.paper, "#fffdf8"), treat: str(r.treat, 20, "plain"), align: one(r.align, ["center", "start", "end"], "center"), lh: num2(r.lh, 0.8, 2.5, 1.25), wrap: num2(r.wrap, 0, 400, 0), digits: one(r.digits, ["keep", "latin", "arabic"], "keep"), seed: num2(r.seed, 0, 1e6, 1) | 0, ls: num2(r.ls, -0.05, 1, 0), sw: num2(r.sw, 0, 0.3, 0), sc: hex(r.sc, "#ffffff"), fx: one(r.fx, TEXT_FX, "none"), fc: hex(r.fc, "#1d2238"), cv: num2(r.cv, -100, 100, 0) }, r.base ? { base: num2(r.base, 0.15, 60, 1.6) } : {}, r.fs ? { fs: num2(r.fs, 0.15, 60, 1.6) } : {}, r.hand ? { hand: true } : {}, r.apart ? { apart: true } : {});
+    if (type === "text") Object.assign(i, { text: str(r.text, 600, "نص"), font: str(r.font, 40, "Lalezar"), size: num2(r.size, 0.15, 60, 1.6), ink: hex(r.ink, "#1d2238"), paper: hex(r.paper, "#fffdf8"), treat: str(r.treat, 20, "plain"), align: one(r.align, ["center", "start", "end"], "center"), lh: num2(r.lh, 0.8, 2.5, 1.25), wrap: num2(r.wrap, 0, 400, 0), digits: one(r.digits, ["keep", "latin", "arabic"], "keep"), seed: num2(r.seed, 0, 1e6, 1) | 0, ls: num2(r.ls, -0.05, 1, 0), sw: num2(r.sw, 0, 0.3, 0), sc: hex(r.sc, "#ffffff"), fx: one(r.fx, TEXT_FX, "none"), fc: hex(r.fc, "#1d2238"), cv: num2(r.cv, -100, 100, 0) }, r.base ? { base: num2(r.base, 0.15, 60, 1.6) } : {}, r.fs ? { fs: num2(r.fs, 0.15, 60, 1.6) } : {}, r.hand ? { hand: true } : {}, r.apart ? { apart: true } : {}, ["own", "perm"].includes(r.rt) ? { rt: r.rt, rb: str(r.rb, 80) } : {}, /^https:\/\/[^\s"<>]+$/.test(r.u || "") ? { u: str(r.u, 200) } : {});
     if (type === "card") Object.assign(i, { tpl: one(r.tpl, CARDS, "ticket"), a: str(r.a, 80), b: str(r.b, 80), c: str(r.c, 160), n: num2(r.n, 0, 100, 0), art: idOk(r.art) ? r.art : "", ink: hex(r.ink, "#2b1b2e"), paper: hex(r.paper, "#fbf3ec"), acc: hex(r.acc, "#9b2347") });
     if (type === "shape") Object.assign(i, { shape: one(r.shape, SHAPES, "torn"), color: hex(r.color, "#f59ab8"), pat: one(r.pat, PATTERNS, "none"), seed: num2(r.seed, 0, 1e6, 1) | 0 });
     return i;
@@ -5314,7 +6221,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     step(e) {
       const g2 = this.g;
       if (!g2) return;
-      const T6 = performance.now(), k2 = U * this.v.z, P3 = [...this.pts.values()], p2 = P3[0];
+      const T9 = performance.now(), k2 = U * this.v.z, P3 = [...this.pts.values()], p2 = P3[0];
       if (!p2) return;
       const dx = p2.x - p2.sx, dy = p2.y - p2.sy;
       if (!g2.moved && !["pinch", "zoom"].includes(g2.type)) {
@@ -5366,8 +6273,8 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         this.select([...g2.base, ...this.doc.items.filter((i) => !i.lock && !i.hidden && i.x > x0 && i.x < x1 && i.y > y0 && i.y < y1).map((i) => i.id)], true);
       }
       this.drawSel();
-      if (this.last) this.stats.frames.push(T6 - this.last);
-      this.last = T6;
+      if (this.last) this.stats.frames.push(T9 - this.last);
+      this.last = T9;
       if (this.stats.frames.length > 2e3) this.stats.frames.shift();
     }
     /** one hand: the button "move", then a press on the place */
@@ -5496,9 +6403,9 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       const mv = g2.moved && ["move", "scale", "rotate", "pinch"].includes(g2.type) && g2.st.length;
       if ((["pan", "marquee"].includes(g2.type) || g2.blank) && !g2.moved && !this.multi) this.select([]);
       if (e.pointerType === "touch" && !g2.moved && this.tap) {
-        const T6 = performance.now(), L4 = this.lastTap;
-        this.lastTap = { t: T6, ...this.tap, id: g2.blank ? "" : [...this.sel][0] };
-        if (L4 && T6 - L4.t < 320 && Math.hypot(L4.x - this.tap.x, L4.y - this.tap.y) < 24 && L4.id === this.lastTap.id) {
+        const T9 = performance.now(), L4 = this.lastTap;
+        this.lastTap = { t: T9, ...this.tap, id: g2.blank ? "" : [...this.sel][0] };
+        if (L4 && T9 - L4.t < 320 && Math.hypot(L4.x - this.tap.x, L4.y - this.tap.y) < 24 && L4.id === this.lastTap.id) {
           this.lastTap = null;
           this.end();
           this.pts.clear();
@@ -5605,11 +6512,11 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   };
   var FILL2 = ["i-flowers", "i-coffee", "i-camera", "i-polaroids", "i-books", "i-lamp", "i-tea", "r-candle", "r-coffee", "r-tulips", "r-succulent", "i-perfume", "r-sunglasses", "i-window"];
   function pools(areas, style, r, lang = "ar") {
-    const S12 = styleOf(style), A0 = (areas.length ? areas : firstGoals()).map((x) => AREA_ALIAS[x] || x).filter((x) => CONCEPTS[x]), k0 = A0.length > 6 ? Math.floor(r() * A0.length) : 0, A12 = [...A0.slice(k0), ...A0.slice(0, k0)], fam = V.g === "m" ? { gloss: 2.4, ...S12.fam } : S12.fam, score = (a, g2) => {
+    const S14 = styleOf(style), A0 = (areas.length ? areas : firstGoals()).map((x) => AREA_ALIAS[x] || x).filter((x) => CONCEPTS[x]), k0 = A0.length > 6 ? Math.floor(r() * A0.length) : 0, A14 = [...A0.slice(k0), ...A0.slice(0, k0)], fam = V.g === "m" ? { gloss: 2.4, ...S14.fam } : S14.fam, score = (a, g2) => {
       const v = serves(a.id, g2), f3 = fam[a.look] ?? 0;
-      return v < 0.33 || !f3 ? 0 : v * 2 + f3 * 0.7 + (a.st.includes(S12.id) ? 0.9 : 0) + r() * 0.7;
+      return v < 0.33 || !f3 ? 0 : v * 2 + f3 * 0.7 + (a.st.includes(S14.id) ? 0.9 : 0) + r() * 0.7;
     };
-    const pick = (test) => A12.map((g2) => {
+    const pick = (test) => A14.map((g2) => {
       const l = ASSETS.filter((a) => !DEC2.has(a.cat) && !FIGURES.has(a.id) && !a.file && !offhand(a.id) && test(a)).map((a) => [score(a, g2), a]).filter((q) => q[0] > 0).sort((x, y) => y[0] - x[0]), o = [], seen = {};
       while (l.length) {
         let n = l.findIndex(([, a2]) => (seen[a2.look] || 0) <= Math.min(...Object.values({ x: 9, ...Object.fromEntries([...new Set(l.map((q) => q[1].look))].map((k2) => [k2, seen[k2] || 0])) })));
@@ -5626,11 +6533,11 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       twin.add(k2);
       return true;
     };
-    const pics = turn(pick(isPic)), cards = turn(pick((a) => a.src === "card")).filter(once), drawn = cards.slice(0, 2).map((c2) => asset(c2).make.art).filter(Boolean).forEach(once), goals2 = turn(pick((a) => a.src !== "card" && !isPic(a))).filter(once), P22 = A12.map((x) => PHRASE_AREA[x] || x);
-    const have = /* @__PURE__ */ new Set([...goals2, ...cards]), calm = shuffle(FILL2.filter((x) => asset(x) && !offhand(x) && !have.has(x) && (S12.fam[asset(x).look] ?? 0) > 0), r);
+    const pics = turn(pick(isPic)), cards = turn(pick((a) => a.src === "card")).filter(once), drawn = cards.slice(0, 2).map((c2) => asset(c2).make.art).filter(Boolean).forEach(once), goals2 = turn(pick((a) => a.src !== "card" && !isPic(a))).filter(once), P22 = A14.map((x) => PHRASE_AREA[x] || x);
+    const have = /* @__PURE__ */ new Set([...goals2, ...cards]), calm = shuffle(FILL2.filter((x) => asset(x) && !offhand(x) && !have.has(x) && (S14.fam[asset(x).look] ?? 0) > 0), r);
     for (const x of calm) if (goals2.length < 9 && once(x)) goals2.push(x);
     const ph = turn(P22.map((x) => shuffle(PHRASES.filter((p2) => p2.lang === lang && p2.areas.includes(x)), r))), gen = shuffle(PHRASES.filter((p2) => p2.lang === lang && !p2.areas.length), r);
-    return { S: S12, goals: goals2, cards, pics, scenes: pics, phrases: turn([ph, gen]), decor: shuffle(S12.decor.filter((x) => !offhand(x)), r) };
+    return { S: S14, goals: goals2, cards, pics, scenes: pics, phrases: turn([ph, gen]), decor: shuffle(S14.decor.filter((x) => !offhand(x)), r) };
   }
   function honest(items, board, P3) {
     const doc = { board }, spare = [.../* @__PURE__ */ new Set([...P3.goals, ...P3.cards, ...FILL2])].filter((id) => !offhand(id) && asset(id).look !== "photo" && widest(asset(id), doc) > board.w * 0.4 && !items.some((q) => q.asset === id || q.art && q.art === id));
@@ -5648,38 +6555,38 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   }
   var compose = (o) => honest(arrange(o), { preset: "custom", ...o.board }, pools(o.areas || [], o.style || "editorial", rng((o.seed || 1) * 7919 + 11), o.lang || "ar"));
   function arrange({ areas = [], style = "editorial", board, word: word3 = "", lang = "ar", seed = 1, photos: photos2 = [] }) {
-    const r = rng(seed * 7919 + 11), P3 = pools(areas, style, r, lang), { S: S12 } = P3, W3 = board.w, H = board.h, u = Math.sqrt(W3 * H) / 24.97, items = [], ar = W3 / H, j = (v) => (r() - 0.5) * 2 * v, out = S12.out * u;
-    const pics = [...P3.pics], cset = [...P3.cards], card2 = (id, o = {}) => stickerItem(id, { ink: S12.card[0], paper: S12.card[1], acc: S12.card[2], ...o });
+    const r = rng(seed * 7919 + 11), P3 = pools(areas, style, r, lang), { S: S14 } = P3, W3 = board.w, H = board.h, u = Math.sqrt(W3 * H) / 24.97, items = [], ar2 = W3 / H, j = (v) => (r() - 0.5) * 2 * v, out = S14.out * u;
+    const pics = [...P3.pics], cset = [...P3.cards], card2 = (id, o = {}) => stickerItem(id, { ink: S14.card[0], paper: S14.card[1], acc: S14.card[2], ...o });
     const pic = (n, extra = {}) => {
-      const f3 = S12.frames[n % S12.frames.length], t3 = S12.tapes[n % S12.tapes.length], o = { frame: f3, tape: t3, out: f3 === "none" && S12.outpic ? S12.outpic * u : f3 === "round" || f3 === "arch" || f3 === "circle" || f3 === "heart" ? S12.mode === "gallery" ? 0 : out : 0, fin: S12.fin === "vintage" ? "vintage" : "auto", ...extra };
+      const f3 = S14.frames[n % S14.frames.length], t3 = S14.tapes[n % S14.tapes.length], o = { frame: f3, tape: t3, out: f3 === "none" && S14.outpic ? S14.outpic * u : f3 === "round" || f3 === "arch" || f3 === "circle" || f3 === "heart" ? S14.mode === "gallery" ? 0 : out : 0, fin: S14.fin === "vintage" ? "vintage" : "auto", ...extra };
       if (photos2[n]) return mkItem({ type: "image", img: photos2[n].id, ar: photos2[n].w / photos2[n].h, ...o });
       const id = pics.shift();
       if (id) return stickerItem(id, asset(id).look === "photo" && asset(id).grp !== "astra" ? { ...o, frame: "none", tape: "none", out: 0, fin: "auto" } : o);
       const k3 = n % 2 === 0 || n < 2 ? cset.shift() : null;
       return k3 ? card2(k3) : stk(next() || "eucalyptus");
     };
-    const stk = (id, o = {}) => asset(id).src === "card" ? card2(id) : stickerItem(id, { out: asset(id).cat === "scene" ? 0 : out, outc: S12.outc || "#ffffff", fin: S12.fin === "print" && asset(id).look !== "real" ? "print" : "auto", ...o });
+    const stk = (id, o = {}) => asset(id).src === "card" ? card2(id) : stickerItem(id, { out: asset(id).cat === "scene" ? 0 : out, outc: S14.outc || "#ffffff", fin: S14.fin === "print" && asset(id).look !== "real" ? "print" : "auto", ...o });
     let tn = 0;
-    const say = (p2, o = {}) => {
-      const t3 = S12.treats[tn % S12.treats.length], [ink, paper] = S12.recolor ? S12.recolor[tn % S12.recolor.length] : [p2.ink, p2.paper];
+    const say2 = (p2, o = {}) => {
+      const t3 = S14.treats[tn % S14.treats.length], [ink, paper] = S14.recolor ? S14.recolor[tn % S14.recolor.length] : [p2.ink, p2.paper];
       tn++;
       const mk1 = t3 === "marker" && !["#ffe08a", "#fbd3de", "#a5dcc4", "#ffd9e6", "#cdeefb"].includes(paper);
-      return phraseItem(p2, { treat: t3, ink: t3 === "marker" ? "#1d2238" : ink, paper: mk1 ? "#ffe08a" : paper, ...S12.mode === "gallery" ? { font: S12.title[1] } : {}, ...o });
+      return phraseItem(p2, { treat: t3, ink: t3 === "marker" ? "#1d2238" : ink, paper: mk1 ? "#ffe08a" : paper, ...S14.mode === "gallery" ? { font: S14.title[1] } : {}, ...o });
     };
     const sh2 = (n, x, y, w2, h2, rot = 0) => {
-      const [c2, pat2] = S12.shapes[n % S12.shapes.length];
-      items.push(mkItem({ type: "shape", shape: S12.shape && n % 2 ? S12.shape : S12.mode === "gallery" ? S12.shape : S12.shape === "rect" ? "rect" : "torn", color: c2, pat: pat2, x, y, w: w2, h: h2, rot, sh: 0.35, seed: seed * 10 + n, role: "decor" }));
+      const [c2, pat2] = S14.shapes[n % S14.shapes.length];
+      items.push(mkItem({ type: "shape", shape: S14.shape && n % 2 ? S14.shape : S14.mode === "gallery" ? S14.shape : S14.shape === "rect" ? "rect" : "torn", color: c2, pat: pat2, x, y, w: w2, h: h2, rot, sh: 0.35, seed: seed * 10 + n, role: "decor" }));
     };
-    const T6 = lang === "ar" ? word3 || { editorial: "سنتي 2027", coquette: "أحلامي الحلوة", clean: "سنة أهدأ", luxury: "سنة تليق بي", film: "حكاية سنتي", scrapbook: "خطة 2027", pastel: "أحلم وأوصل", academia: "فصل جديد", collage: "هاي سنتي" }[S12.id] : word3 || { editorial: "My 2027", coquette: "my sweet year", clean: "a calmer year", luxury: "a golden year", film: "the story of my year", scrapbook: "the 2027 plan", pastel: "dream it, do it", academia: "a new chapter", collage: "THIS IS MY YEAR" }[S12.id];
-    const EN = { editorial: "Playfair Display", coquette: "Dancing Script", clean: "Cormorant Garamond", luxury: "Playfair Display", film: "Abril Fatface", scrapbook: "Special Elite", pastel: "Pacifico", academia: "Playfair Display", collage: "Bebas Neue" }, title = (o = {}) => mkItem({ type: "text", text: T6, treat: S12.title[0], font: lang === "ar" ? S12.title[1] : EN[S12.id], ink: S12.title[2] || "#1d2238", paper: S12.title[3] || "#fffdf8", size: 2.6 * u, seed: seed + 4, sh: 0.55, ...S12.fx || {}, ...o });
+    const T9 = lang === "ar" ? word3 || { editorial: "سنتي 2027", coquette: "أحلامي الحلوة", clean: "سنة أهدأ", luxury: "سنة تليق بي", film: "حكاية سنتي", scrapbook: "خطة 2027", pastel: "أحلم وأوصل", academia: "فصل جديد", collage: "هاي سنتي" }[S14.id] : word3 || { editorial: "My 2027", coquette: "my sweet year", clean: "a calmer year", luxury: "a golden year", film: "the story of my year", scrapbook: "the 2027 plan", pastel: "dream it, do it", academia: "a new chapter", collage: "THIS IS MY YEAR" }[S14.id];
+    const EN2 = { editorial: "Playfair Display", coquette: "Dancing Script", clean: "Cormorant Garamond", luxury: "Playfair Display", film: "Abril Fatface", scrapbook: "Special Elite", pastel: "Pacifico", academia: "Playfair Display", collage: "Bebas Neue" }, title = (o = {}) => mkItem({ type: "text", text: T9, treat: S14.title[0], font: lang === "ar" ? S14.title[1] : EN2[S14.id], ink: S14.title[2] || "#1d2238", paper: S14.title[3] || "#fffdf8", size: 2.6 * u, seed: seed + 4, sh: 0.55, ...S14.fx || {}, ...o });
     const gset = [...P3.goals];
     let gn = 0;
     const next = () => ++gn % 5 === 0 && cset.length ? cset.shift() : gset.shift() || cset.shift(), nextPh = () => P3.phrases.shift(), dc = () => P3.decor.shift();
     const rect = (x, y, w2, h2, col, pat2 = "none") => mkItem({ type: "shape", shape: "rect", color: col, pat: pat2, x, y, w: w2, h: h2, sh: 0, seed: 3, role: "decor" });
-    if (S12.mode === "mag") {
+    if (S14.mode === "mag") {
       const pf = { cover: 0, playlist: 1, invite: 2, day: 3 };
       cset.sort((a, b2) => (pf[asset(a).make.tpl] ?? 9) - (pf[asset(b2).make.tpl] ?? 9));
-      const tight = pics[0] && widest(asset(pics[0]), { board: { preset: "custom", ...board } }) < W3 * 0.45, wide2 = ar > 1.05, X = (a) => a * W3, Y = (b2) => b2 * H, [c0, c1, c2] = S12.shapes.map((q2) => q2[0]), put3 = (i, x, y, w2, h2, rot = 0) => i && items.push(place(i, X(x), Y(y), X(w2), Y(h2), rot)), T1 = (o) => title({ sh: 0, ...o }), big2 = photos2.length || pics.length && !tight, hero = () => photos2.length || !tight ? pic(0, { frame: "none" }) : cset.length ? (() => {
+      const tight = pics[0] && widest(asset(pics[0]), { board: { preset: "custom", ...board } }) < W3 * 0.45, wide2 = ar2 > 1.05, X = (a) => a * W3, Y = (b2) => b2 * H, [c0, c1, c2] = S14.shapes.map((q2) => q2[0]), put3 = (i, x, y, w2, h2, rot = 0) => i && items.push(place(i, X(x), Y(y), X(w2), Y(h2), rot)), T1 = (o) => title({ sh: 0, ...o }), big2 = photos2.length || pics.length && !tight, hero = () => photos2.length || !tight ? pic(0, { frame: "none" }) : cset.length ? (() => {
         const c3 = cset.shift(), art = asset(c3).make.art, at = gset.indexOf(art);
         if (at >= 0) gset.splice(at, 1);
         return card2(c3);
@@ -5697,7 +6604,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         put3(stk(next()), 0.88, 0.76, 0.17, 0.36);
         put3(mkItem({ type: "text", text: "2027", font: "Playfair Display", ink: "#ffffff", treat: "plain", size: 3, ls: 0.04, sh: 0 }), 0.93, 0.27, 0.2, 0.12, 90);
         const p3 = nextPh();
-        if (p3) put3(say(p3, { font: S12.title[1] }), 0.79, 0.475, 0.2, 0.06);
+        if (p3) put3(say2(p3, { font: S14.title[1] }), 0.79, 0.475, 0.2, 0.06);
         return items;
       }
       items.push(rect(X(0.36), Y(0.4), X(0.76), Y(0.5), c0), rect(X(0.84), Y(0.72), X(0.34), Y(0.3), c1), rect(X(0.5), Y(0.965), W3 * 1.02, Y(0.075), c2));
@@ -5709,13 +6616,13 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       put3(stk(next()), 0.5, 0.785, 0.27, 0.2);
       put3(stk(next()), 0.835, 0.72, 0.27, 0.25);
       const p2 = nextPh(), q = nextPh();
-      if (p2) put3(say(p2, { font: lang === "ar" ? "El Messiri" : "Playfair Display", ink: "#ffffff" }), 0.36, 0.966, 0.6, 0.045);
+      if (p2) put3(say2(p2, { font: lang === "ar" ? "El Messiri" : "Playfair Display", ink: "#ffffff" }), 0.36, 0.966, 0.6, 0.045);
       put3(mkItem({ type: "text", text: "2027", font: "Playfair Display", ink: "#ffffff", treat: "plain", size: 3, ls: 0.06, sh: 0 }), 0.86, 0.966, 0.2, 0.045);
-      if (q) put3(say(q, { font: lang === "ar" ? "El Messiri" : "Cormorant Garamond" }), 0.5, 0.668, 0.3, 0.034);
+      if (q) put3(say2(q, { font: lang === "ar" ? "El Messiri" : "Cormorant Garamond" }), 0.5, 0.668, 0.3, 0.034);
       return items;
     }
-    if (S12.mode === "mosaic") {
-      const wide2 = ar > 1.05, cols2 = wide2 ? 4 : 3, g2 = 0.012 * Math.min(W3, H), cw2 = (W3 - g2 * (cols2 + 1)) / cols2, plan = wide2 ? [[0.62, 0.38], [0.4, 0.6], [0.6, 0.4], [0.45, 0.55]] : ar < 0.62 ? [[0.24, 0.3, 0.2, 0.26], [0.32, 0.18, 0.28, 0.22], [0.2, 0.3, 0.26, 0.24]] : [[0.3, 0.42, 0.28], [0.44, 0.22, 0.34], [0.26, 0.36, 0.38]];
+    if (S14.mode === "mosaic") {
+      const wide2 = ar2 > 1.05, cols2 = wide2 ? 4 : 3, g2 = 0.012 * Math.min(W3, H), cw2 = (W3 - g2 * (cols2 + 1)) / cols2, plan = wide2 ? [[0.62, 0.38], [0.4, 0.6], [0.6, 0.4], [0.45, 0.55]] : ar2 < 0.62 ? [[0.24, 0.3, 0.2, 0.26], [0.32, 0.18, 0.28, 0.22], [0.2, 0.3, 0.26, 0.24]] : [[0.3, 0.42, 0.28], [0.44, 0.22, 0.34], [0.26, 0.36, 0.38]];
       let n = 0, pn2 = 0;
       const tc = wide2 ? 1 : 1, tr2 = wide2 ? 0 : 1;
       plan.forEach((col, x) => {
@@ -5724,7 +6631,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         col.forEach((f3, y) => {
           const h0 = total * f3, cx = g2 + cw2 / 2 + x * (cw2 + g2), cy = y0 + h0 / 2;
           y0 += h0 + g2;
-          const colr = S12.shapes[n % S12.shapes.length][0];
+          const colr = S14.shapes[n % S14.shapes.length][0];
           items.push(rect(cx, cy, cw2, h0, x === tc && y === tr2 ? "#3b443c" : colr));
           if (x === tc && y === tr2) {
             items.push(place(title({ ink: "#ffffff", sh: 0, wrap: 0 }), cx, cy - h0 * 0.08, cw2 * 0.86, h0 * 0.5));
@@ -5742,36 +6649,36 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       });
       return items;
     }
-    if (S12.mode === "gallery") {
-      const wide2 = ar > 1.05, m = 0.052 * Math.min(W3, H), cols2 = wide2 ? 4 : 2, rows2 = wide2 ? 2 : ar < 0.62 ? 4 : 3, th2 = wide2 ? H * 0.2 : H * 0.17, cw2 = (W3 - m * (cols2 + 1)) / cols2, ch = (H - th2 - m * (rows2 + 1)) / rows2;
-      items.push(place(title(), W3 / 2, m * 0.6 + th2 * (wide2 || !S12.y27.length ? 0.5 : 0.4), W3 * 0.86, th2 * (wide2 || !S12.y27.length ? 0.86 : 0.7)));
+    if (S14.mode === "gallery") {
+      const wide2 = ar2 > 1.05, m = 0.052 * Math.min(W3, H), cols2 = wide2 ? 4 : 2, rows3 = wide2 ? 2 : ar2 < 0.62 ? 4 : 3, th2 = wide2 ? H * 0.2 : H * 0.17, cw2 = (W3 - m * (cols2 + 1)) / cols2, ch = (H - th2 - m * (rows3 + 1)) / rows3;
+      items.push(place(title(), W3 / 2, m * 0.6 + th2 * (wide2 || !S14.y27.length ? 0.5 : 0.4), W3 * 0.86, th2 * (wide2 || !S14.y27.length ? 0.86 : 0.7)));
       let n = 0, pn2 = 0;
-      for (let y2 = 0; y2 < rows2; y2++) for (let x = 0; x < cols2; x++, n++) {
+      for (let y2 = 0; y2 < rows3; y2++) for (let x = 0; x < cols2; x++, n++) {
         const cx = m + cw2 / 2 + x * (cw2 + m), cy = th2 + m + ch / 2 + y2 * (ch + m) - m * 0.3, q = (x + y2) % 2;
         if (q === 0) {
-          const f3 = pic(pn2, { frame: S12.frames[pn2 % S12.frames.length], sh: 0.3 });
+          const f3 = pic(pn2, { frame: S14.frames[pn2 % S14.frames.length], sh: 0.3 });
           pn2++;
           items.push(place(f3, cx, cy - ch * 0.08, cw2, ch * 0.8));
           const p2 = nextPh();
-          if (p2) items.push(place(say(p2, { treat: "plain", sh: 0 }), cx, f3.y + f3.h / 2 + ch * 0.1, cw2 * 0.98, ch * 0.23));
+          if (p2) items.push(place(say2(p2, { treat: "plain", sh: 0 }), cx, f3.y + f3.h / 2 + ch * 0.1, cw2 * 0.98, ch * 0.23));
         } else {
           sh2(pn2, cx, cy, cw2 * 0.98, ch * 0.96);
           const a = next();
           if (a) items.push(place(stk(a, { sh: 0.55 }), cx, cy + ch * 0.05, cw2 * 0.78, ch * 0.7));
         }
       }
-      const y = S12.y27[0];
+      const y = S14.y27[0];
       if (y) items.push(place(stk(y), W3 * (wide2 ? 0.13 : 0.5), m * 0.6 + th2 * (wide2 ? 0.5 : 0.92), W3 * (wide2 ? 0.17 : 0.3), th2 * (wide2 ? 0.6 : 0.36)));
       const d = dc();
       if (d && wide2) items.push(place(stk(d), W3 * 0.9, m * 0.6 + th2 / 2, W3 * 0.12, th2 * 0.7));
       return items;
     }
-    if (S12.mode === "type") {
-      const words3 = T6.split(" "), big2 = words3.length > 3 ? [words3.slice(0, 2).join(" "), words3.slice(2).join(" ")] : words3, wide2 = ar > 1.05, zone = wide2 ? { x: 0, y: 0, w: W3 * 0.52, h: H } : { x: 0, y: 0, w: W3, h: H * 0.42 };
+    if (S14.mode === "type") {
+      const words3 = T9.split(" "), big2 = words3.length > 3 ? [words3.slice(0, 2).join(" "), words3.slice(2).join(" ")] : words3, wide2 = ar2 > 1.05, zone = wide2 ? { x: 0, y: 0, w: W3 * 0.52, h: H } : { x: 0, y: 0, w: W3, h: H * 0.42 };
       sh2(0, zone.w * 0.5, zone.h * 0.52, zone.w * 0.9, zone.h * 0.86, -2.5);
       sh2(2, wide2 ? W3 * 0.78 : W3 * 0.5, wide2 ? H * 0.5 : H * 0.73, wide2 ? W3 * 0.38 : W3 * 0.9, wide2 ? H * 0.84 : H * 0.44, 2);
-      big2.forEach((w2, n2) => items.push(place(title({ text: w2, seed: n2 + 2, ink: n2 % 2 ? S12.shapes[1][0] === "#241a2c" ? "#e6b93f" : "#1d2238" : "#fffdf8", sh: 0 }), zone.w * 0.5, zone.h * (0.14 + (n2 + 0.5) * 0.74 / big2.length), zone.w * 0.86, zone.h * 0.74 / big2.length * 1.45, -2.5)));
-      const box = wide2 ? [W3 * 0.56, 0, W3 * 0.44, H] : [0, H * 0.46, W3, H * 0.54], C2 = wide2 ? 2 : 3, Rr = wide2 ? 3 : ar < 0.62 ? 3 : 2;
+      big2.forEach((w2, n2) => items.push(place(title({ text: w2, seed: n2 + 2, ink: n2 % 2 ? S14.shapes[1][0] === "#241a2c" ? "#e6b93f" : "#1d2238" : "#fffdf8", sh: 0 }), zone.w * 0.5, zone.h * (0.14 + (n2 + 0.5) * 0.74 / big2.length), zone.w * 0.86, zone.h * 0.74 / big2.length * 1.45, -2.5)));
+      const box = wide2 ? [W3 * 0.56, 0, W3 * 0.44, H] : [0, H * 0.46, W3, H * 0.54], C2 = wide2 ? 2 : 3, Rr = wide2 ? 3 : ar2 < 0.62 ? 3 : 2;
       let n = 0;
       for (let y2 = 0; y2 < Rr; y2++) for (let x = 0; x < C2; x++, n++) {
         const cx = box[0] + box[2] * (x + 0.5) / C2, cy = box[1] + box[3] * (y2 + 0.5) / Rr;
@@ -5783,9 +6690,9 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       }
       for (const [x, y2] of wide2 ? [[0.52, 0.5], [0.78, 0.96], [0.24, 0.965]] : [[0.27, 0.455], [0.72, 0.725], [0.33, 0.955]]) {
         const p2 = nextPh();
-        if (p2) items.push(place(say(p2, { font: lang === "ar" ? "Lalezar" : "Anton" }), W3 * x, H * y2, W3 * (wide2 ? 0.24 : 0.46), H * 0.06, j(3)));
+        if (p2) items.push(place(say2(p2, { font: lang === "ar" ? "Lalezar" : "Anton" }), W3 * x, H * y2, W3 * (wide2 ? 0.24 : 0.46), H * 0.06, j(3)));
       }
-      const y = S12.y27[0];
+      const y = S14.y27[0];
       if (y) items.push(place(stk(y), W3 * (wide2 ? 0.5 : 0.8), H * (wide2 ? 0.1 : 0.427), W3 * (wide2 ? 0.2 : 0.3), H * (wide2 ? 0.13 : 0.08), 5));
       [[0.93, 0.05], [0.06, 0.44]].forEach(([x, y2]) => {
         const d = dc();
@@ -5793,61 +6700,61 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       });
       return items;
     }
-    const cols = (ar < 0.9 ? 3 : ar < 1.25 ? 4 : 5) + (areas.length > 9 && Math.min(W3, H) > 18 ? 1 : 0), rows = Math.max(2, Math.round(cols / ar * (ar < 0.62 ? 0.72 : 0.94))), tr = Math.floor(rows / 2) - (rows % 2 ? 0 : 1) + (ar > 1.05 ? 1 : 0), th = H * (ar > 1.05 ? 0.24 : ar < 0.62 ? 0.14 : 0.17), mg = 0.022 * Math.min(W3, H), chh = (H - th - 2 * mg) / rows, cw = (W3 - 2 * mg) / cols, k2 = 0.93, low = [], mid = [], top = [];
+    const cols = (ar2 < 0.9 ? 3 : ar2 < 1.25 ? 4 : 5) + (areas.length > 9 && Math.min(W3, H) > 18 ? 1 : 0), rows2 = Math.max(2, Math.round(cols / ar2 * (ar2 < 0.62 ? 0.72 : 0.94))), tr = Math.floor(rows2 / 2) - (rows2 % 2 ? 0 : 1) + (ar2 > 1.05 ? 1 : 0), th = H * (ar2 > 1.05 ? 0.24 : ar2 < 0.62 ? 0.14 : 0.17), mg = 0.022 * Math.min(W3, H), chh = (H - th - 2 * mg) / rows2, cw = (W3 - 2 * mg) / cols, k2 = 0.93, low = [], mid = [], top = [];
     let pn = 0, sn = 0;
-    const yOf = (row) => mg + (row < tr ? row * chh : row * chh + th) + chh / 2;
-    if (S12.mode === "collage") {
+    const yOf = (row2) => mg + (row2 < tr ? row2 * chh : row2 * chh + th) + chh / 2;
+    if (S14.mode === "collage") {
       sh2(0, W3 * 0.24, H * 0.2, W3 * 0.5, H * 0.3, -5);
-      sh2(1, W3 * 0.8, H * 0.78, W3 * 0.44, S12.shape === "circle" || S12.shape === "scallop" ? W3 * 0.44 : H * 0.3, 6);
+      sh2(1, W3 * 0.8, H * 0.78, W3 * 0.44, S14.shape === "circle" || S14.shape === "scallop" ? W3 * 0.44 : H * 0.3, 6);
       sh2(2, W3 * 0.22, H * 0.83, W3 * 0.42, H * 0.22, 4);
       sh2(3, W3 * 0.8, H * 0.2, W3 * 0.4, H * 0.2, -3);
     } else {
       sh2(0, W3 * 0.2, H * 0.16, W3 * 0.36, W3 * 0.4, -4);
       sh2(2, W3 * 0.82, H * 0.84, W3 * 0.34, W3 * 0.4, 5);
     }
-    const small2 = ar < 0.62;
+    const small2 = ar2 < 0.62;
     const fitIn = (i) => {
       const [aw, ah] = aabb(i.w, i.h, i.rot);
       i.x = Math.min(W3 - mg - aw / 2, Math.max(mg + aw / 2, i.x));
       i.y = Math.min(H - mg - ah / 2, Math.max(mg + ah / 2, i.y));
       return i;
-    }, quote = rows * cols - 2;
-    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+    }, quote = rows2 * cols - 2;
+    for (let y = 0; y < rows2; y++) for (let x = 0; x < cols; x++) {
       const cx = mg + cw * (x + 0.5) + j(cw * 0.03), cy = yOf(y) + j(chh * 0.03) + (x % 2 ? chh * 0.02 : -chh * 0.02), isPic2 = (x + y) % 2 === 0 && pn < Math.max(4, photos2.length);
       if (y * cols + x === quote && !small2) {
         const p2 = nextPh();
         if (p2) {
-          mid.push(fitIn(place(say(p2, { wrap: 0 }), cx, cy, cw * 1, chh * 0.62, j(S12.tilt))));
+          mid.push(fitIn(place(say2(p2, { wrap: 0 }), cx, cy, cw * 1, chh * 0.62, j(S14.tilt))));
           continue;
         }
       }
       if (isPic2) {
         const i = pic(pn++);
-        low.push(fitIn(place(i, cx, cy, cw * k2, chh * k2, S12.tilt ? j(S12.tilt * 0.6) : 0)));
-        if (S12.mode === "pinned" && i.tape === "none") top.push(place(stk("pushpin", { out: 0 }), i.x + 0.1 * u, i.y - i.h * 0.46, 1.5 * u, 1.7 * u, 0));
+        low.push(fitIn(place(i, cx, cy, cw * k2, chh * k2, S14.tilt ? j(S14.tilt * 0.6) : 0)));
+        if (S14.mode === "pinned" && i.tape === "none") top.push(place(stk("pushpin", { out: 0 }), i.x + 0.1 * u, i.y - i.h * 0.46, 1.5 * u, 1.7 * u, 0));
       } else {
         const a = next();
         sn++;
         if (!a) {
           const p2 = nextPh();
-          if (p2) mid.push(fitIn(place(say(p2), cx, cy, cw * 0.95, chh * 0.6, j(S12.tilt))));
-        } else mid.push(fitIn(place(stk(a), cx, cy, cw * 0.92, chh * 0.92, j(S12.tilt * 0.8))));
+          if (p2) mid.push(fitIn(place(say2(p2), cx, cy, cw * 0.95, chh * 0.6, j(S14.tilt))));
+        } else mid.push(fitIn(place(stk(a), cx, cy, cw * 0.92, chh * 0.92, j(S14.tilt * 0.8))));
       }
     }
-    const ty = mg + tr * chh + th / 2, y27 = S12.y27[Math.floor(r() * S12.y27.length)], wide = ar > 1.05, side = lang === "ar" ? 1 : -1;
-    top.push(place(title(), W3 * (0.5 + (y27 ? side * (wide ? 0.09 : 0.16) : 0)), ty, W3 * (y27 ? wide ? 0.5 : 0.6 : 0.84), th * 0.84, S12.title[0] === "magazine" ? 0 : -2));
+    const ty = mg + tr * chh + th / 2, y27 = S14.y27[Math.floor(r() * S14.y27.length)], wide = ar2 > 1.05, side = lang === "ar" ? 1 : -1;
+    top.push(place(title(), W3 * (0.5 + (y27 ? side * (wide ? 0.09 : 0.16) : 0)), ty, W3 * (y27 ? wide ? 0.5 : 0.6 : 0.84), th * 0.84, S14.title[0] === "magazine" ? 0 : -2));
     if (y27) top.push(place(stk(y27), W3 * (0.5 - side * (wide ? 0.31 : 0.325)), ty, W3 * (wide ? 0.24 : 0.3), th * 0.8, side * -4));
     const inBand = (y, hh) => y + hh / 2 > ty - th * 0.42 && y - hh / 2 < ty + th * 0.42;
     low.filter((i) => i.type === "image" || i.type === "sticker" && !["card"].includes(asset(i.asset)?.src)).slice(0, 2).forEach((q, n) => {
       const p2 = nextPh();
       if (!p2) return;
-      const i = place(say(p2), q.x + (n % 2 ? -1 : 1) * cw * 0.12, q.y + q.h * 0.42, cw * 0.96, chh * (p2.treat && S12.treats[(tn - 1) % S12.treats.length] === "sticky" ? 0.5 : 0.38), j(S12.tilt * 0.6));
+      const i = place(say2(p2), q.x + (n % 2 ? -1 : 1) * cw * 0.12, q.y + q.h * 0.42, cw * 0.96, chh * (p2.treat && S14.treats[(tn - 1) % S14.treats.length] === "sticky" ? 0.5 : 0.38), j(S14.tilt * 0.6));
       if (inBand(i.y, i.h)) i.y = q.y - q.h * 0.36;
       i.x = Math.min(W3 - i.w * 0.5 - 0.02 * W3, Math.max(i.w * 0.5 + 0.02 * W3, i.x));
       i.y = Math.max(i.h * 0.6, Math.min(H - i.h * 0.62, i.y));
       if (!inBand(i.y, i.h * 0.7)) top.push(i);
     });
-    const holes = ar > 1.05 ? [[0.96, 0.08], [0.04, 0.6], [0.62, 0.08], [0.93, 0.94]] : [[0.93, 0.03], [0.05, 0.5], [0.95, 0.56], [0.05, 0.8], [0.5, 0.03]];
+    const holes = ar2 > 1.05 ? [[0.96, 0.08], [0.04, 0.6], [0.62, 0.08], [0.93, 0.94]] : [[0.93, 0.03], [0.05, 0.5], [0.95, 0.56], [0.05, 0.8], [0.5, 0.03]];
     holes.forEach(([x, y]) => {
       const d = dc();
       if (!d) return;
@@ -5861,20 +6768,20 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     return [...items, ...low, ...mid, ...top];
   }
   function freeSpot(doc, it, view) {
-    const { w: W3, h: H } = doc.board, N6 = 30, c2 = W3 / N6, M3 = Math.max(4, Math.round(H / c2)), occ = new Float32Array(N6 * M3), L4 = doc.items.filter((i) => !i.hidden);
+    const { w: W3, h: H } = doc.board, N8 = 30, c2 = W3 / N8, M3 = Math.max(4, Math.round(H / c2)), occ = new Float32Array(N8 * M3), L4 = doc.items.filter((i) => !i.hidden);
     if (!L4.length) return null;
     for (const i of L4) {
       const [a, b2] = aabb(i.w, i.h, i.rot), v = i.type === "shape" ? i.w * i.h > W3 * H * 0.06 ? 0.08 : 0.3 : i.type === "text" ? 1.7 : i.role === "decor" ? 0.5 : 1;
-      for (let y = Math.max(0, Math.floor((i.y - b2 / 2) / c2)); y < Math.min(M3, (i.y + b2 / 2) / c2); y++) for (let x = Math.max(0, Math.floor((i.x - a / 2) / c2)); x < Math.min(N6, (i.x + a / 2) / c2); x++) occ[y * N6 + x] += v;
+      for (let y = Math.max(0, Math.floor((i.y - b2 / 2) / c2)); y < Math.min(M3, (i.y + b2 / 2) / c2); y++) for (let x = Math.max(0, Math.floor((i.x - a / 2) / c2)); x < Math.min(N8, (i.x + a / 2) / c2); x++) occ[y * N8 + x] += v;
     }
-    const [aw, ah] = aabb(it.w, it.h, it.rot), bw = Math.min(N6, Math.max(1, Math.round(aw / c2))), bh = Math.min(M3, Math.max(1, Math.round(ah / c2))), cost = (x, y) => {
+    const [aw, ah] = aabb(it.w, it.h, it.rot), bw = Math.min(N8, Math.max(1, Math.round(aw / c2))), bh = Math.min(M3, Math.max(1, Math.round(ah / c2))), cost = (x, y) => {
       let s = 0;
-      for (let b2 = 0; b2 < bh; b2++) for (let a = 0; a < bw; a++) s += occ[(y + b2) * N6 + x + a];
+      for (let b2 = 0; b2 < bh; b2++) for (let a = 0; a < bw; a++) s += occ[(y + b2) * N8 + x + a];
       return s / (bw * bh);
     }, V2 = view || { x0: 0, y0: 0, x1: W3, y1: H }, mx = Math.round(it.x / c2 - bw / 2), my = Math.round(it.y / c2 - bh / 2), cl = (v, hi) => Math.max(0, Math.min(hi, v));
-    if (cost(cl(mx, N6 - bw), cl(my, M3 - bh)) < 0.22) return null;
+    if (cost(cl(mx, N8 - bw), cl(my, M3 - bh)) < 0.22) return null;
     let best = null;
-    for (let y = 0; y <= M3 - bh; y++) for (let x = 0; x <= N6 - bw; x++) {
+    for (let y = 0; y <= M3 - bh; y++) for (let x = 0; x <= N8 - bw; x++) {
       const px = (x + bw / 2) * c2, py = (y + bh / 2) * c2;
       if (px < V2.x0 || px > V2.x1 || py < V2.y0 || py > V2.y1) continue;
       const s = cost(x, y) + 0.12 * Math.hypot((px - it.x) / W3, (py - it.y) / H);
@@ -5883,23 +6790,23 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     return best && { x: Math.min(W3 - Math.min(W3, aw) / 2, Math.max(Math.min(W3, aw) / 2, best.x)), y: Math.min(H - Math.min(H, ah) / 2, Math.max(Math.min(H, ah) / 2, best.y)) };
   }
   function inspire(doc, { n = 3, lang = "ar", seed = Date.now() % 1e6 } = {}) {
-    const r = rng(seed), P3 = pools(doc.areas, doc.style || "editorial", r, lang), used = new Set(doc.items.map((i) => i.asset || i.text)), { w: W3, h: H } = doc.board, N6 = 26, M3 = Math.max(4, Math.round(N6 * H / W3)), occ = new Float32Array(N6 * M3), c2 = W3 / N6;
+    const r = rng(seed), P3 = pools(doc.areas, doc.style || "editorial", r, lang), used = new Set(doc.items.map((i) => i.asset || i.text)), { w: W3, h: H } = doc.board, N8 = 26, M3 = Math.max(4, Math.round(N8 * H / W3)), occ = new Float32Array(N8 * M3), c2 = W3 / N8;
     const mark = (i, v) => {
       const [aw, ah] = aabb(i.w, i.h, i.rot);
-      for (let y = 0; y < M3; y++) for (let x = 0; x < N6; x++) if (Math.abs((x + 0.5) * c2 - i.x) < aw / 2 && Math.abs((y + 0.5) * c2 - i.y) < ah / 2) occ[y * N6 + x] += v;
+      for (let y = 0; y < M3; y++) for (let x = 0; x < N8; x++) if (Math.abs((x + 0.5) * c2 - i.x) < aw / 2 && Math.abs((y + 0.5) * c2 - i.y) < ah / 2) occ[y * N8 + x] += v;
     };
     doc.items.forEach((i) => !i.hidden && mark(i, i.type === "shape" ? 0.25 : i.type === "text" ? 1.6 : 1));
-    const u = Math.sqrt(W3 * H) / 24.97, S12 = P3.S, cand = turn([turn([P3.goals, P3.cards]).filter((g2) => !used.has(g2)).map((g2) => ["s", g2]), P3.phrases.filter((p2) => !used.has(p2.text)).map((p2) => ["p", p2]), P3.goals.filter((g2) => !used.has(g2)).slice(6).map((g2) => ["s", g2]), P3.decor.filter((d) => !used.has(d)).map((d) => ["s", d])]), out = [];
+    const u = Math.sqrt(W3 * H) / 24.97, S14 = P3.S, cand = turn([turn([P3.goals, P3.cards]).filter((g2) => !used.has(g2)).map((g2) => ["s", g2]), P3.phrases.filter((p2) => !used.has(p2.text)).map((p2) => ["p", p2]), P3.goals.filter((g2) => !used.has(g2)).slice(6).map((g2) => ["s", g2]), P3.decor.filter((d) => !used.has(d)).map((d) => ["s", d])]), out = [];
     for (const [t3, v] of cand.slice(0, n)) {
       let best = null;
       const bw = Math.max(3, Math.round(5 * u / c2));
-      for (let y = 0; y <= M3 - bw; y++) for (let x = 0; x <= N6 - bw; x++) {
+      for (let y = 0; y <= M3 - bw; y++) for (let x = 0; x <= N8 - bw; x++) {
         let s = 0;
-        for (let b2 = 0; b2 < bw; b2++) for (let a = 0; a < bw; a++) s += occ[(y + b2) * N6 + x + a];
+        for (let b2 = 0; b2 < bw; b2++) for (let a = 0; a < bw; a++) s += occ[(y + b2) * N8 + x + a];
         s += r() * 0.4;
         if (!best || s < best[0]) best = [s, x, y];
       }
-      const cx = (best[1] + bw / 2) * c2, cy = (best[2] + bw / 2) * c2, sz = bw * c2 * 0.92, i = t3 === "s" ? place(stickerItem(v, { out: S12.out * u, outc: S12.outc || "#ffffff" }), cx, cy, sz, sz, (r() - 0.5) * S12.tilt) : place(phraseItem(v, { treat: S12.treats[0], ...S12.recolor ? { ink: S12.recolor[0][0], paper: S12.recolor[0][1] } : {} }), cx, cy, sz, sz * 0.5, (r() - 0.5) * S12.tilt);
+      const cx = (best[1] + bw / 2) * c2, cy = (best[2] + bw / 2) * c2, sz = bw * c2 * 0.92, i = t3 === "s" ? place(stickerItem(v, { out: S14.out * u, outc: S14.outc || "#ffffff" }), cx, cy, sz, sz, (r() - 0.5) * S14.tilt) : place(phraseItem(v, { treat: S14.treats[0], ...S14.recolor ? { ink: S14.recolor[0][0], paper: S14.recolor[0][1] } : {} }), cx, cy, sz, sz * 0.5, (r() - 0.5) * S14.tilt);
       mark(i, 2);
       out.push(i);
     }
@@ -5969,7 +6876,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     return { ...r, alpha: p2.alpha };
   }
   function floodErase(px, mask, w2, h2, tol, from = null) {
-    const seen = new Uint8Array(w2 * h2), st4 = [], T6 = tol * tol * 3, push = (i) => {
+    const seen = new Uint8Array(w2 * h2), st4 = [], T9 = tol * tol * 3, push = (i) => {
       if (!seen[i]) {
         seen[i] = 1;
         st4.push(i);
@@ -6003,7 +6910,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       if (px[o + 3] < 20) return true;
       for (const r of refs) {
         const a = px[o] - r[0], b2 = px[o + 1] - r[1], c2 = px[o + 2] - r[2];
-        if (a * a + b2 * b2 + c2 * c2 <= T6) return true;
+        if (a * a + b2 * b2 + c2 * c2 <= T9) return true;
       }
       return false;
     }
@@ -6141,12 +7048,12 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     const one2 = (on) => {
       const n = w2 * h2, f3 = new Float32Array(n), L4 = Math.max(w2, h2), v = new Int32Array(L4), z = new Float32Array(L4 + 1), g2 = new Float32Array(L4), o = new Float32Array(L4);
       for (let i = 0; i < n; i++) f3[i] = m[i] > 127 === on ? 1e9 : 0;
-      const line2 = (N6) => {
+      const line2 = (N8) => {
         let k2 = 0;
         v[0] = 0;
         z[0] = -1e20;
         z[1] = 1e20;
-        for (let q = 1; q < N6; q++) {
+        for (let q = 1; q < N8; q++) {
           let s;
           do {
             const r = v[k2];
@@ -6158,7 +7065,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
           z[k2 + 1] = 1e20;
         }
         k2 = 0;
-        for (let q = 0; q < N6; q++) {
+        for (let q = 0; q < N8; q++) {
           while (z[k2 + 1] < q) k2++;
           const r = v[k2];
           o[q] = (q - r) * (q - r) + g2[r];
@@ -6210,9 +7117,9 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     return o;
   }
   function guided(px, m, w2, h2, r = 8, eps = 1e-3) {
-    const n = w2 * h2, I2 = new Float32Array(n), p2 = new Float32Array(n);
+    const n = w2 * h2, I3 = new Float32Array(n), p2 = new Float32Array(n);
     for (let i = 0; i < n; i++) {
-      I2[i] = (px[i * 4] * 0.3 + px[i * 4 + 1] * 0.59 + px[i * 4 + 2] * 0.11) / 255;
+      I3[i] = (px[i * 4] * 0.3 + px[i * 4 + 1] * 0.59 + px[i * 4 + 2] * 0.11) / 255;
       p2[i] = m[i] / 255;
     }
     const box = (a2) => {
@@ -6239,14 +7146,14 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       }
       return o2;
     };
-    const mul = (a2, b3) => a2.map((v, i) => v * b3[i]), mI = box(I2), mp = box(p2), cI = box(mul(I2, I2)), cp = box(mul(I2, p2)), a = new Float32Array(n), b2 = new Float32Array(n);
+    const mul = (a2, b3) => a2.map((v, i) => v * b3[i]), mI = box(I3), mp = box(p2), cI = box(mul(I3, I3)), cp = box(mul(I3, p2)), a = new Float32Array(n), b2 = new Float32Array(n);
     for (let i = 0; i < n; i++) {
       a[i] = (cp[i] - mI[i] * mp[i]) / (cI[i] - mI[i] * mI[i] + eps);
       b2[i] = mp[i] - a[i] * mI[i];
     }
-    const A12 = box(a), B = box(b2), o = new Uint8ClampedArray(n);
+    const A14 = box(a), B = box(b2), o = new Uint8ClampedArray(n);
     for (let i = 0; i < n; i++) {
-      const v = A12[i] * I2[i] + B[i];
+      const v = A14[i] * I3[i] + B[i];
       o[i] = Math.min(1, Math.max(0, (v - 0.12) / 0.76)) * 255;
     }
     return o;
@@ -6305,15 +7212,15 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   }
 
   // src/ai/refine.js
-  var K3 = 5;
+  var K4 = 5;
   function mixture(px, idx, seed = 7) {
     const n = idx.length;
-    if (n < K3 * 12) return null;
+    if (n < K4 * 12) return null;
     const at = (j, c2) => px[idx[j] * 4 + c2] / 255, C2 = [];
     let r = seed;
     const rnd = () => (r = r * 16807 % 2147483647) / 2147483647;
     C2.push([0, 1, 2].map((c2) => at(Math.floor(rnd() * n), c2)));
-    while (C2.length < K3) {
+    while (C2.length < K4) {
       let far = -1, k2 = 0;
       for (let t3 = 0; t3 < 400; t3++) {
         const j = Math.floor(rnd() * n), d = Math.min(...C2.map((q) => (at(j, 0) - q[0]) ** 2 + (at(j, 1) - q[1]) ** 2 + (at(j, 2) - q[2]) ** 2)) * (0.3 + rnd());
@@ -6326,11 +7233,11 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     }
     const lab = new Uint8Array(n);
     for (let it = 0; it < 8; it++) {
-      const S12 = C2.map(() => [0, 0, 0, 0]);
+      const S14 = C2.map(() => [0, 0, 0, 0]);
       for (let j = 0; j < n; j++) {
         const a = at(j, 0), b2 = at(j, 1), c2 = at(j, 2);
         let m = 9, k2 = 0;
-        for (let q = 0; q < K3; q++) {
+        for (let q = 0; q < K4; q++) {
           const d = (a - C2[q][0]) ** 2 + (b2 - C2[q][1]) ** 2 + (c2 - C2[q][2]) ** 2;
           if (d < m) {
             m = d;
@@ -6338,13 +7245,13 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
           }
         }
         lab[j] = k2;
-        const s = S12[k2];
+        const s = S14[k2];
         s[0] += a;
         s[1] += b2;
         s[2] += c2;
         s[3]++;
       }
-      S12.forEach((s, k2) => {
+      S14.forEach((s, k2) => {
         if (s[3]) C2[k2] = [s[0] / s[3], s[1] / s[3], s[2] / s[3]];
       });
     }
@@ -6367,9 +7274,9 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       V2[0] += e;
       V2[3] += e;
       V2[5] += e;
-      const [a, b2, c2, d, f3, g2] = V2, A12 = d * g2 - f3 * f3, B = c2 * f3 - b2 * g2, D3 = b2 * f3 - c2 * d, det = a * A12 + b2 * B + c2 * D3;
+      const [a, b2, c2, d, f3, g2] = V2, A14 = d * g2 - f3 * f3, B = c2 * f3 - b2 * g2, D3 = b2 * f3 - c2 * d, det = a * A14 + b2 * B + c2 * D3;
       if (!(det > 1e-14)) return null;
-      return { m, l: Math.log(w2 / n) - 0.5 * Math.log(det), i: [A12 / det, B / det, D3 / det, (a * g2 - c2 * c2) / det, (b2 * c2 - a * f3) / det, (a * d - b2 * b2) / det] };
+      return { m, l: Math.log(w2 / n) - 0.5 * Math.log(det), i: [A14 / det, B / det, D3 / det, (a * g2 - c2 * c2) / det, (b2 * c2 - a * f3) / det, (a * d - b2 * b2) / det] };
     }).filter(Boolean);
     if (!G2.length) return null;
     return (R2, Gg, B) => {
@@ -6384,7 +7291,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   function gridCut(n, src, snk, E) {
     const head = new Int32Array(n + 2).fill(-1), next = new Int32Array(E.length * 2 + n * 4), to = new Int32Array(next.length), cap = new Float32Array(next.length);
     let m = 0;
-    const S12 = n, T6 = n + 1, add2 = (a, b2, c2, d) => {
+    const S14 = n, T9 = n + 1, add2 = (a, b2, c2, d) => {
       to[m] = b2;
       cap[m] = c2;
       next[m] = head[a];
@@ -6397,16 +7304,16 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     for (const [a, b2, c2] of E) add2(a, b2, c2, c2);
     for (let i = 0; i < n; i++) {
       const f3 = Math.min(src[i], snk[i]), s = src[i] - f3, t3 = snk[i] - f3;
-      if (s > 0) add2(S12, i, s, 0);
-      if (t3 > 0) add2(i, T6, t3, 0);
+      if (s > 0) add2(S14, i, s, 0);
+      if (t3 > 0) add2(i, T9, t3, 0);
     }
     const lev = new Int32Array(n + 2), it = new Int32Array(n + 2), Q = new Int32Array(n + 2), path = new Int32Array(n + 2);
     const eps = 1e-4;
     for (; ; ) {
       lev.fill(-1);
-      lev[S12] = 0;
+      lev[S14] = 0;
       let h2 = 0, q = 0;
-      Q[q++] = S12;
+      Q[q++] = S14;
       while (h2 < q) {
         const u2 = Q[h2++];
         for (let e = head[u2]; e >= 0; e = next[e]) if (cap[e] > eps && lev[to[e]] < 0) {
@@ -6414,11 +7321,11 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
           Q[q++] = to[e];
         }
       }
-      if (lev[T6] < 0) break;
+      if (lev[T9] < 0) break;
       it.set(head);
-      let d = 0, u = S12;
+      let d = 0, u = S14;
       for (; ; ) {
-        if (u === T6) {
+        if (u === T9) {
           let f3 = Infinity, k2 = 0;
           for (let i = 0; i < d; i++) if (cap[path[i]] < f3) {
             f3 = cap[path[i]];
@@ -6439,7 +7346,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
           path[d++] = e;
           u = to[e];
         } else {
-          if (u === S12) break;
+          if (u === S14) break;
           lev[u] = -1;
           u = to[path[--d] ^ 1];
         }
@@ -6492,11 +7399,11 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       }
       return d;
     };
-    const K1 = reach(1), D1 = reach(-1), T6 = 0.42;
+    const K1 = reach(1), D1 = reach(-1), T9 = 0.42;
     for (let i = 0; i < n; i++) {
       const a = K1 ? K1[i] : 1e9, b2 = D1 ? D1[i] : 1e9;
-      if (a < T6 && a <= b2) q[i] = Math.max(q[i], 0.99 - 0.42 * a / T6);
-      else if (b2 < T6 && b2 < a) q[i] = Math.min(q[i], 0.01 + 0.42 * b2 / T6);
+      if (a < T9 && a <= b2) q[i] = Math.max(q[i], 0.99 - 0.42 * a / T9);
+      else if (b2 < T9 && b2 < a) q[i] = Math.min(q[i], 0.01 + 0.42 * b2 / T9);
     }
     if (D1) {
       const lab = new Int32Array(n), size = [0], hit = /* @__PURE__ */ new Set();
@@ -6699,7 +7606,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     }
     return o;
   }
-  var N4 = 320;
+  var N6 = 320;
   var ctx = (c2) => c2.getContext("2d", { willReadFrequently: true });
   function engine(signal, onProgress) {
     const w2 = new Worker(cache.u);
@@ -6790,7 +7697,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         drop2();
         E = engine(signal, onProgress);
         try {
-          const first = p2 = stretch(await E.ask({ base: "https://localhost/", rgb: shrink(canvas, all2, N4, N4), model: model.slice(), wasm: cache.w.slice() }), N4, N4, w2, h2);
+          const first = p2 = stretch(await E.ask({ base: "https://localhost/", rgb: shrink(canvas, all2, N6, N6), model: model.slice(), wasm: cache.w.slice() }), N6, N6, w2, h2);
           let x0 = w2, y0 = h2, x1 = -1, y1 = -1;
           for (let i = 0; i < p2.length; i++) if (p2[i] > 0.4) {
             const x = i % w2, y = i / w2 | 0;
@@ -6807,7 +7714,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
             y1 = Math.min(h2, Math.ceil(y1 + py));
             const bw = x1 - x0, bh = y1 - y0;
             if (bw * bh < w2 * h2 * 0.5) {
-              const q = stretch(await E.ask({ rgb: shrink(canvas, { x: x0 / k2, y: y0 / k2, w: bw / k2, h: bh / k2 }, N4, N4) }), N4, N4, bw, bh);
+              const q = stretch(await E.ask({ rgb: shrink(canvas, { x: x0 / k2, y: y0 / k2, w: bw / k2, h: bh / k2 }, N6, N6) }), N6, N6, bw, bh);
               let a = 0, b2 = 0;
               for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
                 const m = p2[(y + y0) * w2 + x + x0] > 0.5, n = q[y * bw + x] > 0.5;
@@ -6857,6 +7764,154 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     };
   }
   var segment = (canvas, o) => cutter(canvas).run(o);
+
+  // src/ui/degrees.js
+  var nameOf2 = (m) => t(m.ar, m.en);
+  var btnOf = (m, open2) => h("button", { type: "button", class: "artb", "data-major": m.id, onclick: () => open2(m.id) }, h("b", { dir: "auto" }, nameOf2(m)), h("small", { dir: "auto" }, t(titleOf(m, V.g), m.ar)));
+  var directory = (open2, group = "") => [h("p", { class: "hint" }, t("الأسماء حسب دليل القبول المركزي 2025–2026. القبول والأقسام المتوفرة تتغير، فتأكدي من موقع الوزارة.", "Names follow Iraq’s central admission guide 2025–2026. Check the ministry’s site for current places.")), ...MAJOR_GROUPS.filter(([g2]) => !group || group === "*" || g2 === group).flatMap(([g2, ar2, en]) => [h("h3", {}, t(ar2, en)), g2 === "board" ? h("p", { class: "hint" }, t("هاي تخصصات البورد العراقي بعد ما تكملين الطب أو الصيدلة، مو أقسام قبول.", "These are Iraqi Board specialties taken after medicine or pharmacy, not admission departments.")) : "", h("div", { class: "arts" }, MAJORS.filter((m) => m.grp === g2).map((m) => btnOf(m, open2)))])];
+  function page(id, { tile: tile3, word: word3, back, add: add2 }) {
+    const m = MAJORS.find((x) => x.id === id);
+    if (!m) return [];
+    const art = m.art.map(asset).filter(Boolean), lines = majorLines(id);
+    return [
+      h("button", { type: "button", class: "btn back", "data-act": "major-back", onclick: back }, icon("next"), t("كل التخصصات", "All degrees")),
+      h("h3", { class: "artn", dir: "auto" }, nameOf2(m), h("small", { dir: "auto" }, t(m.en, m.ar))),
+      m.grp === "board" ? h("p", { class: "hint" }, t("تخصص بعد التخرج (البورد العراقي).", "A specialty after graduation (Iraqi Board).")) : "",
+      h("button", { type: "button", class: "btn pri wide", "data-act": "major-set", onclick: () => add2(m, art, lines) }, icon("magic"), t("حطي مجموعة التخصص على اللوحة", "Put a ready set on the board")),
+      h("h4", {}, t("رسومات التخصص", "Drawings")),
+      h("div", { class: "grid", role: "list" }, art.map(tile3)),
+      h("h4", {}, t("عباراته", "Its words")),
+      h("div", { class: "grid words", role: "list" }, lines.map(word3)),
+      h("p", { class: "hint" }, t("الرسومات والعبارات من شغلنا، وماكو بيها شعار جامعة أو وزارة. تكدرين تعدلين أي عبارة.", "The drawings and words are ours, with no university or ministry emblem. Every line can be edited."))
+    ];
+  }
+
+  // src/library/idents.js
+  var I2 = [
+    ["magazine", "قص مجلات", "Magazine collage", [["Lalezar", "Anton", "magazine", "#1d2238", "#fffdf8"]]],
+    ["coquette", "كوكيت", "Coquette", [["Aref Ruqaa", "Dancing Script", "label", "#a8325a", "#fff1f3"], ["Lemonada", "Pacifico", "plain", "#c2577a", "", { sw: 0.09, sc: "#ffffff", fx: "soft", fc: "#a8325a" }], ["Aref Ruqaa", "Dancing Script", "torn", "#7a2a48", "#f7d5dc"]]],
+    ["vintage", "عتيق", "Vintage", [["Katibeh", "Special Elite", "torn", "#5b2d14", "#f4ead2"], ["Rakkas", "Abril Fatface", "label", "#4a2c1a", "#e9d8b4"], ["Katibeh", "Special Elite", "ticket", "#f4ead2", "#3f5a56"]]],
+    ["polaroid", "بولارويد", "Polaroid", [["Playpen Sans Arabic", "Caveat", "polaroid", "#2b1b2e", "#f3cdd3"], ["Playpen Sans Arabic", "Caveat", "polaroid", "#2b1b2e", "#cfe0e6"], ["Playpen Sans Arabic", "Caveat", "polaroid", "#2b1b2e", "#efe0b8"], ["Playpen Sans Arabic", "Caveat", "polaroid", "#2b1b2e", "#d5e2cf"]]],
+    ["minimal", "بسيط", "Minimal", [["Mirza", "Cormorant Garamond", "plain", "#3b443c", "", { ls: 0.06 }], ["Readex Pro", "Cormorant Garamond", "plain", "#2b1b2e", "", { ls: 0.02 }]]],
+    ["bold", "خط جريء", "Bold type", [["Lalezar", "Bebas Neue", "plain", "#ffffff", "", { sw: 0.05, sc: "#2b1b2e", fx: "hard", fc: "#9b2347" }], ["Lalezar", "Anton", "strip", "#ffffff", "#2b1b2e"], ["Rakkas", "Abril Fatface", "plain", "#b8293d", "", { fx: "echo", fc: "#e6b93f" }]]],
+    ["hand", "خط اليد", "Handwriting", [["Playpen Sans Arabic", "Caveat", "plain", "#33405e", ""], ["Playpen Sans Arabic", "Caveat", "plain", "#8a2f43", ""], ["Aref Ruqaa", "Dancing Script", "plain", "#2b1b2e", ""]]],
+    ["pastel", "باستيل", "Pastel", [["Marhey", "Pacifico", "strip", "#5a4470", "#e2d8f3"], ["Marhey", "Pacifico", "strip", "#7a3350", "#fbd3de"], ["Marhey", "Pacifico", "strip", "#2f5a4a", "#cfeadd"], ["Marhey", "Pacifico", "strip", "#6b4a1e", "#ffe9b0"]]]
+  ];
+  var IDENTS = I2.map(([id, ar2, en, looks]) => ({ id, ar: ar2, en, looks }));
+  var identOf = (id, text, n = 0) => {
+    const s = IDENTS.find((q) => q.id === id);
+    if (!s) return {};
+    const [ar2, en, treat, ink, paper, x] = s.looks[n % s.looks.length];
+    return { ls: 0, sw: 0, fx: "none", cv: 0, paper: paper || "#fffdf8", ink, treat, font: /[\u0600-\u06ff]/.test(text) ? ar2 : en, ...x };
+  };
+
+  // src/ui/words.js
+  var paint = (c2, i, w2 = 260, hh = 120) => {
+    const l = layout(i), k2 = Math.min(w2 / l.w, hh / l.h), q = drawText(i, k2);
+    c2.width = q.width;
+    c2.height = q.height;
+    c2.getContext("2d").drawImage(q, 0, 0);
+  };
+  var dressed = (app2, p2, n = 0) => phraseItem(p2, app2.ui.ident ? identOf(app2.ui.ident, p2.text, n) : {});
+  function wordTile(app2, p2, n = 0) {
+    const c2 = h("canvas", {}), i = dressed(app2, p2, n), pale = i.treat === "plain" && !i.sw && /^#f/i.test(i.ink);
+    const b2 = h("button", { type: "button", class: "stk w" + (pale ? " dk" : ""), "data-phrase": p2.id, "aria-label": i.text, onclick: () => app2.add(dressed(app2, p2, n)) }, c2);
+    lazy(b2, async () => {
+      await app2.fonts();
+      paint(c2, i, 260, p2.verse ? 170 : 120);
+    });
+    return h("div", { class: "cell", role: "listitem" }, b2);
+  }
+  var DARK = /* @__PURE__ */ new Set(["neon", "poster"]);
+  var lettering = (app2, own2) => h("div", { class: "grid words" }, LETTERING.map(([id, a, e, o]) => {
+    const c2 = h("canvas", {}), o2 = theme(o, t("ا", "a")), i = phraseItem({ id: "th" + id, text: t("سنتي الحلوة", "my year"), font: "El Messiri", ink: "#2b1b2e", paper: "#fffdf8", treat: "plain" }, o2);
+    const b2 = h("button", { type: "button", class: "stk w" + (DARK.has(id) ? " dk" : ""), "data-theme": id, "aria-label": t(a, e), onclick: () => own2(o2) }, c2, h("span", { class: "cap" }, t(a, e)));
+    lazy(b2, async () => {
+      await app2.fonts();
+      paint(c2, i, 260, 90);
+    });
+    return h("div", { class: "cell" }, b2);
+  }));
+  var row = (label, act, cur, list, on) => h("div", { class: "chips", role: "group", "aria-label": label, "data-act": act }, list.map(([id, a, e]) => h("button", { type: "button", class: "chip", "data-val": id, "aria-pressed": String((cur || "") === id), onclick: () => on(id) }, t(a, e))));
+  function words2(app2) {
+    const s = app2.ui, kind = s.wkind ||= "phrase", verse = kind === "verse", grid = h("div", { class: "grid words" + (verse ? " verses" : ""), role: "list" }), count = h("p", { class: "count", role: "status" });
+    const own2 = (o = {}) => {
+      app2.add(phraseItem({ id: "own", text: t("اكتبي هنا", "Type here"), font: "El Messiri", ink: "#2b1b2e", paper: "#fffdf8", treat: "plain" }, { ...s.ident ? identOf(s.ident, t("ا", "a")) : {}, ...o }));
+      app2.ui.sec = "write";
+      app2.open("props", "text");
+    };
+    const find = () => {
+      const q2 = s.wq || "", mj = !verse && q2 ? matchMajor(q2) : null, deg = mj?.sure ? MAJOR_LINES.filter((p2) => mj.list.slice(0, 2).some((m) => m.id === p2.major)) : [];
+      return [...deg, ...searchPhrases(q2, "all", verse ? VERSE : void 0)].filter((p2) => (s.words === "all" || p2.lang === s.words) && (!s.wth || (verse ? p2.topics.includes(s.wth) : p2.theme === s.wth)));
+    };
+    const fill = () => {
+      const l = find(), more = (n) => {
+        l.slice(n, n + 40).forEach((p2, k2) => grid.append(wordTile(app2, p2, n + k2)));
+        if (l.length > n + 40) {
+          const m = h("span", { class: "cell" });
+          grid.append(m);
+          lazy(m, () => {
+            m.remove();
+            more(n + 40);
+          });
+        }
+      };
+      count.textContent = l.length ? verse ? t(`${l.length} بيت ومقولة`, `${l.length} verses and quotes`) : t(`${l.length} عبارة`, `${l.length} phrases`) : "";
+      grid.replaceChildren(...l.length ? [] : [h("p", { class: "hint" }, verse ? t("ماكو بيت بهذا المعنى. جرّبي اسم شاعر أو كلمة مثل: الأمل، الصبر، السفر.", "No verse like that. Try a poet’s name or a word such as hope, patience, travel.") : t("ماكو عبارة بهذا المعنى. اكتبيها إنتِ من زر «اكتبي نصك».", "No phrase like that. Write your own with the button above."))]);
+      if (l.length) more(0);
+    };
+    const ph = verse ? t("شاعر أو كلمة: المتنبي، الأمل…", "A poet or a word: hope…") : t("دوّري بالعبارات: زواج، سفر، نجاح…", "Search phrases: wedding, travel…"), q = h("input", { type: "search", "data-act": "word-q", placeholder: ph, "aria-label": t("دوّري بالعبارات", "Search phrases"), oninput: () => {
+      s.wq = q.value;
+      fill();
+    } });
+    q.value = s.wq || "";
+    fill();
+    const texts = app2.doc?.items.filter((i) => i.type === "text" && !i.lock).length || 0;
+    return {
+      head: [many(app2), verse ? "" : h("div", { class: "two" }, btn("edit", t("اكتبي نصك", "Write your own"), () => own2(), { class: "big", act: "own-text" }), btn("target", t("أهدافي وخطواتي", "My goals and steps"), () => app2.open("goals"), { class: "big", act: "goals" })), seg(t("نوع الكلام", "Kind of words"), [["phrase", t("عبارات", "Phrases"), "w-phrase"], ["verse", t("شعر ومقولات", "Poetry and quotes"), "w-verse"]], kind, (v) => {
+        s.wkind = v;
+        s.wth = "";
+        app2.panel(true);
+      }), h("div", { class: "find" }, icon("search"), q)],
+      body: [
+        h("h3", {}, t("شكل الكتابة", "Look of the words")),
+        row(t("شكل الكتابة", "Look of the words"), "idents", s.ident, [["", "الأصلي", "Original"], ...IDENTS.map((x) => [x.id, x.ar, x.en])], (v) => {
+          s.ident = v;
+          app2.panel();
+        }),
+        s.ident && texts ? btn("magic", t(`طبّقي الشكل على كل نصوص اللوحة (${texts})`, `Use this look on all board texts (${texts})`), () => app2.dressAll(s.ident), { class: "big wide", act: "ident-all" }) : "",
+        s.wq || verse || s.ident ? "" : [h("h3", {}, t("ستايل جاهز للكتابة", "Ready lettering")), lettering(app2, own2)],
+        h("h3", {}, verse ? t("أبيات ومقولات موثّقة", "Documented verses and quotes") : t("عبارات تكدرين تعدلينها", "Phrases you can edit")),
+        row(t("الموضوع", "Topic"), "themes", s.wth, [["", "الكل", "All"], ...verse ? TOPICS : THEMES], (v) => {
+          s.wth = v;
+          app2.panel();
+        }),
+        verse ? h("p", { class: "hint" }, t("كلها منشورة قبل 1929، واسم صاحبها ينطبع ويه البيت. «يُنسب إلى» يعني النسبة متداولة ومو مؤكدة. الترجمات العربية من عدنا.", "All first published before 1929, and the author’s name is printed with the line. “Attributed” marks a traditional attribution. The Arabic translations are ours.")) : "",
+        seg(t("اللغة", "Language"), [["all", t("الكل", "All")], ["ar", "عربي"], ["en", "English"]], s.words, (v) => {
+          s.words = v;
+          app2.panel();
+        }),
+        count,
+        grid,
+        verse ? "" : songForm(app2)
+      ]
+    };
+  }
+  function songForm(app2) {
+    const f3 = (name, ph, max, x = {}) => h("input", { type: "text", maxlength: String(max), placeholder: ph, "aria-label": ph, "data-act": name, dir: "auto", ...x });
+    const a = f3("song-t", t("اسم الأغنية", "Song title"), 80), b2 = f3("song-a", t("اسم الفنان", "Artist"), 60), w2 = f3("song-w", t("كلام من عندك (اختياري)", "Your own words (optional)"), 160), by2 = f3("song-by", t("منو انطاج الإذن؟", "Who gave permission?"), 80, { hidden: true }), u = f3("song-u", t("رابط رسمي للاستماع (اختياري)", "Official listening link (optional)"), 200, { type: "url", dir: "ltr" });
+    const sel = h("select", { "data-act": "song-r", "aria-label": t("حق الكلام", "Right to the words"), onchange: () => {
+      by2.hidden = sel.value !== "perm";
+    } }, [["", t("حق الكلام: اختاري", "Right to the words: choose")], ["own", t("هذا كلامي أني", "I wrote these words")], ["perm", t("عندي إذن مكتوب من صاحب الحق", "I have written permission")]].map(([v, n]) => h("option", { value: v }, n))), err = h("p", { class: "hint err", role: "alert" });
+    const problem = (T9, A14, W3, U2) => !T9 && !A14 && !W3 ? t("اكتبي اسم الأغنية أو الفنان.", "Write a song title or an artist.") : W3 && !sel.value ? t("حددي حق الكلام أول. كلمات الأغاني المعروفة ما نقدر نضيفها.", "Choose your right to these words first. Lyrics of known songs cannot be added.") : W3 && sel.value === "perm" && !by2.value.trim() ? t("اكتبي منو انطاج الإذن.", "Write who gave permission.") : U2 && !/^https:\/\/[^\s"<>]+\.[^\s"<>]+$/.test(U2) ? t("الرابط لازم يبدي بـ https://", "The link must start with https://") : "";
+    const make2 = () => {
+      const [T9, A14, W3, U2] = [a, b2, w2, u].map((x) => x.value.trim());
+      if (err.textContent = problem(T9, A14, W3, U2)) return;
+      const text = [W3, T9, A14].filter(Boolean).join("\n");
+      app2.add(phraseItem({ id: "song", text, font: "El Messiri", ink: "#fffaf7", paper: "#2b1b2e", treat: "ticket" }, { ...app2.ui.ident ? identOf(app2.ui.ident, text) : {}, ...W3 ? { rt: sel.value, rb: by2.value.trim() } : {}, ...U2 ? { u: U2 } : {} }));
+    };
+    return h("details", { class: "song", "data-act": "song" }, h("summary", {}, t("ستكر أغنية: الاسم والفنان", "Song sticker: title and artist")), h("p", { class: "hint" }, t("كلمات الأغاني محمية، فما نوفرها ولا ننقلها. اسم الأغنية والفنان، أو كلامك إنتِ، مسموح.", "Lyrics are protected, so we do not supply them. A title, an artist, or your own words are fine.")), h("div", { class: "stackf" }, a, b2, w2, sel, by2, u), err, h("button", { type: "button", class: "btn pri", "data-act": "song-add", onclick: make2 }, t("سوّي الستكر", "Make the sticker")));
+  }
 
   // src/render/textfit.js
   var EDGE = 0.04;
@@ -6917,6 +7972,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   }
 
   // src/ui/panels.js
+  var CLEAN = { q: "", cat: "", look: "", color: "", style: "", mood: "", major: "" };
   var io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting && e.target._draw) {
       const f3 = e.target._draw;
@@ -7000,13 +8056,14 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     };
     const go = (q2) => {
       s.q = q2;
+      s.major = "";
       s.open = "";
       app2.panel(true);
-    };
+    }, any = () => Object.keys(CLEAN).some((k2) => s[k2]), openMajor = (id) => reset({ ...CLEAN, scope: "all", cat: "uni", major: id });
     const index = () => {
       const d = app2.doc, P3 = pools(d.areas, d.style, rng(7), "ar"), sug = [];
       for (let k2 = 0; k2 < 8; k2++) for (const l of [P3.pics, P3.goals, P3.cards]) if (l[k2] && !sug.includes(l[k2])) sug.push(l[k2]);
-      const S12 = styleOf(d.style);
+      const S14 = styleOf(d.style);
       body.replaceChildren(h("button", { type: "button", class: "upbig slim", "data-act": "lib-upload", onclick: () => pickFile(IMG, false, ([f3]) => f3 && app2.addSticker(f3), "file") }, icon("upload", 22), h("b", {}, t("حوّلي صورتك إلى ستكر", "Turn your photo into a sticker"))), h("h3", {}, t("الأقسام", "Sections")), h("div", { class: "cats" }, CATS.map(([id, a, e, cv0]) => {
         const cv = shelfCover(id, cv0);
         const im = h("img", { alt: "", decoding: "async" }), b2 = h("button", { type: "button", class: "catb", "data-cat": id, onclick: () => reset({ cat: id }) }, im, h("b", {}, t(a, e)), h("small", {}, id === "artists" ? t(`${artists_data_default.length} اسم`, `${artists_data_default.length} names`) : String(members(id).length)));
@@ -7017,11 +8074,11 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
           im.src = await thumb(q2);
         });
         return b2;
-      })), sug.length ? h("h3", {}, t(`يناسب هدفك و«${S12.ar}»`, `For your goals in ${S12.en}`)) : "", h("div", { class: "grid", role: "list" }, sug.slice(0, 18).map((id) => tile2(app2, asset(id)))), h("h3", {}, t("ينطلب هواية", "Often searched")), h("div", { class: "wrap" }, (t("a", "b") === "a" ? V.g === "m" ? POPULAR_M : POPULAR : POPULAR_EN).map((q2) => h("button", { type: "button", class: "chip", onclick: () => go(q2) }, q2))));
+      })), sug.length ? h("h3", {}, t(`يناسب هدفك و«${S14.ar}»`, `For your goals in ${S14.en}`)) : "", h("div", { class: "grid", role: "list" }, sug.slice(0, 18).map((id) => tile2(app2, asset(id)))), h("h3", {}, t("ينطلب هواية", "Often searched")), h("div", { class: "wrap" }, (t("a", "b") === "a" ? V.g === "m" ? POPULAR_M : POPULAR : POPULAR_EN).map((q2) => h("button", { type: "button", class: "chip", onclick: () => go(q2) }, q2))));
     };
     const nameBtn = (a) => h("button", { type: "button", class: "artb", "data-artist": a.id, onclick: () => go(t(a.ar, a.en)) }, h("b", { dir: "auto" }, t(a.ar, a.en)), h("small", { dir: "auto" }, t(a.en, a.ar)));
-    const roll = () => body.replaceChildren(...GROUPS.flatMap(([g2, ar, en]) => [h("h3", {}, t(ar, en)), h("div", { class: "arts" }, artists_data_default.filter((a) => a.grp === g2).map(nameBtn))]), h("p", { class: "hint" }, t("ماكو اسم فنانتك؟ اكتبي أي اسم من «نص»، أو ارفعي صورتك من «صوري».", "Not on the list? Write any name from Text, or add your own picture from Photos.")));
-    const page = (r) => {
+    const roll = () => body.replaceChildren(...GROUPS.flatMap(([g2, ar2, en]) => [h("h3", {}, t(ar2, en)), h("div", { class: "arts" }, artists_data_default.filter((a) => a.grp === g2).map(nameBtn))]), h("p", { class: "hint" }, t("ماكو اسم فنانتك؟ اكتبي أي اسم من «نص»، أو ارفعي صورتك من «صوري».", "Not on the list? Write any name from Text, or add your own picture from Photos.")));
+    const page2 = (r) => {
       const one2 = r.artists.length === 1 ? r.artists[0] : null, nm2 = one2 ? t(one2.ar, one2.en) : "", pics = r.list.filter((a) => a.look === "photo"), paper = r.list.filter((a) => a.look !== "photo"), grid = (l, f3) => h("div", { class: "grid", role: "list" }, l.map(f3)), out = [];
       for (const a of r.artists) {
         const own2 = r.photos.filter((m) => m.artist === a.id), pp = pics.filter((x) => x.artist === a.id), cd = paper.filter((x) => x.artist === a.id), n = t(a.ar, a.en);
@@ -7031,20 +8088,49 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       if (s.scope === "all") out.push(h("p", { class: "hint" }, t("الاسم للبحث والكتابة على لوحتك. ما يعني إن الفنان يتعاون ويانا أو يدعم التطبيق.", "Names are for searching and writing on your board. They do not mean the artist works with us or endorses this app.")));
       return out;
     };
+    const uni = () => {
+      const all2 = members("uni"), g2 = h("div", { class: "grid", role: "list" }), more = (n) => {
+        for (const a of all2.slice(n, n + 60)) g2.append(tile2(app2, a));
+        if (all2.length > n + 60) {
+          const m = h("span", { class: "cell" });
+          g2.append(m);
+          lazy(m, () => {
+            m.remove();
+            more(n + 60);
+          });
+        }
+      };
+      more(0);
+      return [...directory(openMajor), h("h3", {}, t(`كل رسومات الجامعة (${all2.length})`, `All university drawings (${all2.length})`)), g2];
+    };
+    const degrees = () => {
+      const m = matchMajor(s.q);
+      return m.list.length || m.group ? h("div", { class: "wrap ask", "data-act": "major-ask" }, h("span", {}, t("حلمي الجامعي:", "Degrees:")), m.list.slice(0, 8).map((x, k2) => h("button", { type: "button", class: "chip" + (m.sure && !k2 ? " hot" : ""), "data-major": x.id, onclick: () => openMajor(x.id) }, t(x.ar, x.en))), m.group || m.list.length > 8 ? h("button", { type: "button", class: "chip", "data-act": "major-all", onclick: () => reset({ ...CLEAN, cat: "uni" }) }, t("كل التخصصات", "All degrees")) : "") : "";
+    };
     const fill = () => {
+      const bare = s.scope === "all" && !s.q.trim() && !s.look && !s.color && !s.style && !s.mood;
+      if (bare && s.major) {
+        foot.textContent = "";
+        return body.replaceChildren(...page(s.major, { tile: (a) => tile2(app2, a), word: (p2) => wordTile(app2, p2), back: () => reset({ ...CLEAN, cat: "uni" }), add: app2.addSet }));
+      }
+      if (bare && s.cat === "uni") {
+        foot.textContent = "";
+        return body.replaceChildren(...uni());
+      }
       if (s.scope === "all" && s.cat === "artists" && !s.q.trim() && !s.look) {
         foot.textContent = "";
         return roll();
       }
-      if (s.scope === "all" && !s.q.trim() && !s.cat && !s.look && !s.color && !s.style) {
+      if (s.scope === "all" && !s.q.trim() && !s.cat && !s.look && !s.color && !s.style && !s.mood) {
         foot.textContent = "";
         return index();
       }
-      const r = search(s.q, { ...s, fav: app2.prefs.fav, recent: app2.prefs.recent, mine: app2.prefs.mine }), n = r.list.length, grid = h("div", { class: "grid", role: "list" }), out = [];
+      const r = search(s.q, { ...s, fav: app2.prefs.fav, recent: app2.prefs.recent, mine: app2.prefs.mine }), n = r.list.length, grid = h("div", { class: "grid", role: "list" }), out = [], dg = s.scope === "all" && s.q.trim() && (!s.cat || s.cat === "uni") ? degrees() : "";
+      if (dg) out.push(dg);
       foot.textContent = n ? r.partial ? t(`ماكو شي يجمع الكلمات كلها. هاي أقرب ${n} نتيجة.`, `Nothing matches every word. Here are the closest ${n}.`) : t(`${n} نتيجة`, `${n} results`) : "";
       if (r.sure && (n || r.photos.length)) {
         foot.textContent = "";
-        return body.replaceChildren(...page(r));
+        return body.replaceChildren(...page2(r));
       }
       if (r.artists?.length && s.scope === "all") out.push(h("div", { class: "wrap ask", "data-act": "artist-ask" }, h("span", {}, t("تقصدين فنان؟", "An artist?")), r.artists.map((a) => h("button", { type: "button", class: "chip", "data-artist": a.id, onclick: () => go(t("الفنان " + a.ar, "artist " + a.en)) }, t(a.ar, a.en)))));
       else if (s.scope === "all" && !s.cat && r.list.some((a) => FIGURES.has(a.id)) && s.q.trim()) out.push(h("button", { type: "button", class: "moreb arl", "data-act": "to-artists", onclick: () => reset({ cat: "artists", q: "" }) }, t("شوفي الفنانين بالاسم", "See artists by name")));
@@ -7066,7 +8152,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         if (r.device && s.scope === "all") out.push(h("div", { class: "artup dev" }, h("p", {}, t("رسوماتنا للأجهزة عامة وبلا اسم شركة. تريدين موديل معيّن؟ حطي صورته من جهازك واضغطي «ستكر».", "Our devices are general drawings with no maker’s name. Want an exact model? Add its picture from your device and press Sticker.")), h("button", { type: "button", class: "btn", "data-act": "device-photo", onclick: () => pickFile(IMG, true, (f3) => app2.addFiles(f3), "file") }, icon("image"), t("حطي صورة من جهازك", "Add a picture from your device"))));
       } else {
         const none = { fav: t("ماكو شي بالمفضلة. اضغطي القلب على أي ستكر.", "No favourites yet. Tap the heart on any sticker."), recent: t("الستكرات اللي تستعملينها تطلع هنا.", "Stickers you use show up here."), mine: t("ماكو ستكرات منك لهسه.", "You have no stickers of your own yet.") }[s.scope], q2 = s.q.trim(), cs = q2 ? catsFor(q2) : [];
-        out.push(h("div", { class: "none" }, h("p", {}, h("b", {}, q2 ? t(`ماكو نتيجة لـ«${q2}»`, `No results for "${q2}"`) + (s.scope !== "all" ? t(" هنا", " here") : "") : none || t("ماكو نتيجة بهذي الفلاتر.", "Nothing matches these filters."))), r.outside ? h("button", { type: "button", class: "btn pri", "data-act": "search-all", onclick: () => reset({ scope: "all", cat: "", look: "", color: "", style: "" }) }, t(`شوفي ${r.outside} نتيجة بكل المكتبة`, `See ${r.outside} in the whole library`)) : "", r.tips.length ? [h("p", { class: "hint" }, t("تقصدين:", "Did you mean:")), h("div", { class: "wrap" }, r.tips.map((x) => h("button", { type: "button", class: "chip", "data-act": "tip", onclick: () => go(t(x.ar, x.en)) }, t(x.ar, x.en))))] : "", cs.length ? h("div", { class: "wrap" }, cs.map((c2) => h("button", { type: "button", class: "chip", onclick: () => reset({ cat: c2[0], q: "" }) }, t(c2[1], c2[2])))) : "", h("button", { type: "button", class: "btn", "data-act": "none-upload", onclick: () => pickFile(IMG, true, (f3) => app2.addFiles(f3), "file") }, icon("image"), t("ارفعي صورتك بدالها", "Use your own picture"))));
+        out.push(h("div", { class: "none" }, h("p", {}, h("b", {}, q2 ? t(`ماكو نتيجة لـ«${q2}»`, `No results for "${q2}"`) + (s.scope !== "all" ? t(" هنا", " here") : "") : none || t("ماكو نتيجة بهذي الفلاتر.", "Nothing matches these filters."))), r.outside ? h("button", { type: "button", class: "btn pri", "data-act": "search-all", onclick: () => reset({ ...CLEAN, q: s.q, scope: "all" }) }, t(`شوفي ${r.outside} نتيجة بكل المكتبة`, `See ${r.outside} in the whole library`)) : "", r.tips.length ? [h("p", { class: "hint" }, t("تقصدين:", "Did you mean:")), h("div", { class: "wrap" }, r.tips.map((x) => h("button", { type: "button", class: "chip", "data-act": "tip", onclick: () => go(t(x.ar, x.en)) }, t(x.ar, x.en))))] : "", cs.length ? h("div", { class: "wrap" }, cs.map((c2) => h("button", { type: "button", class: "chip", onclick: () => reset({ cat: c2[0], q: "" }) }, t(c2[1], c2[2])))) : "", h("button", { type: "button", class: "btn", "data-act": "none-upload", onclick: () => pickFile(IMG, true, (f3) => app2.addFiles(f3), "file") }, icon("image"), t("ارفعي صورتك بدالها", "Use your own picture"))));
       }
       if (s.scope === "mine") out.push(h("div", { class: "two" }, btn("cut", t("فصل شيت ستكرات", "Split a sticker sheet"), () => pickFile("image/jpeg,image/png,image/webp", false, (f3) => app2.sheet(f3[0]), "sheet-file"), { class: "big", act: "sheet" }), btn("folder", t("فتح حزمة صور ZIP", "Open a picture pack (ZIP)"), () => pickFile(".zip,application/zip", true, (f3) => app2.importPacks(f3), "pack-file"), { class: "big", act: "pack" })));
       body.replaceChildren(...out);
@@ -7085,19 +8171,33 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       s.open = s.open === k2 ? "" : k2;
       app2.panel();
     } }, h("span", {}, on ? val : label), icon("down", 13));
-    const opt = (id, cur, name, set, x) => h("button", { type: "button", class: "opt", "aria-pressed": String(id === cur), onclick: () => reset(set) }, x || null, name), menu2 = { cat: () => [opt("", s.cat, t("كل الأقسام", "All sections"), { cat: "" }), ...CATS.map(([id, a, e]) => opt(id, s.cat, t(a, e), { cat: id }))], style: () => [opt("", s.style, t("كل الستايلات", "Any style"), { style: "" }), ...STYLES.map((x) => opt(x.id, s.style, t(x.ar, x.en), { style: x.id }))], color: () => [opt("", s.color, t("كل الألوان", "Any colour"), { color: "" }), ...COL.map(([id, c2, a, e]) => opt(id, s.color, t(a, e), { color: id }, h("i", { class: "dot", style: { background: c2 } })))], look: () => [opt("", s.look, t("كل الأنواع", "Any kind"), { look: "" }), ...LOOKS.map(([id, a, e]) => opt(id, s.look, t(a, e), { look: id }))] };
+    const opt = (id, cur, name, set, x) => h("button", { type: "button", class: "opt", "aria-pressed": String(id === cur), onclick: () => {
+      const keep2 = s.open === "filter";
+      Object.assign(s, set);
+      if (keep2) app2.panel();
+      else reset({});
+    } }, x || null, name), menu2 = { mood: () => [opt("", s.mood, t("كل الأمزجة", "Any mood"), { mood: "" }), ...MOODS.map(([id, a, e]) => opt(id, s.mood, t(a, e), { mood: id }))], artist: () => artists_data_default.map((a) => h("button", { type: "button", class: "opt", "data-artist": a.id, onclick: () => {
+      Object.assign(s, CLEAN);
+      go(t("الفنان " + a.ar, "artist " + a.en));
+    } }, t(a.ar, a.en))), cat: () => [opt("", s.cat, t("كل الأقسام", "All sections"), { cat: "" }), ...CATS.map(([id, a, e]) => opt(id, s.cat, t(a, e), { cat: id }))], style: () => [opt("", s.style, t("كل الستايلات", "Any style"), { style: "" }), ...STYLES.map((x) => opt(x.id, s.style, t(x.ar, x.en), { style: x.id }))], color: () => [opt("", s.color, t("كل الألوان", "Any colour"), { color: "" }), ...COL.map(([id, c2, a, e]) => opt(id, s.color, t(a, e), { color: id }, h("i", { class: "dot", style: { background: c2 } })))], look: () => [opt("", s.look, t("كل الأنواع", "Any kind"), { look: "" }), ...LOOKS2.map(([id, a, e]) => opt(id, s.look, t(a, e), { look: id }))] };
     const nm = (l, id) => {
       const x = l.find((y) => (y.id || y[0]) === id);
       return x ? t(x.ar || (x.length > 3 ? x[2] : x[1]), x.en || (x.length > 3 ? x[3] : x[2])) : "";
     };
     fill();
-    const clr = h("button", { type: "button", class: "clr", "data-act": "clear", "aria-label": t("مسح البحث والفلاتر", "Clear search and filters"), onclick: () => reset({ q: "", cat: "", look: "", color: "", style: "" }) }, icon("close", 16)), sync = () => clr.hidden = !(s.q || s.cat || s.look || s.color || s.style);
+    const clr = h("button", { type: "button", class: "clr", "data-act": "clear", "aria-label": t("مسح البحث والفلاتر", "Clear search and filters"), onclick: () => reset({ ...CLEAN }) }, icon("close", 16)), sync = () => clr.hidden = !any();
     q.addEventListener("input", () => {
       s.q = q.value;
       sync();
     });
     sync();
-    return { top: h("div", { class: "find" }, icon("search"), q, clr), head: [seg(t("وين أدوّر", "Where to search"), scopes, s.scope, (v) => reset({ scope: v, q: "", cat: "", look: "", color: "", style: "" })), s.scope === "mine" ? "" : h("div", { class: "drops" }, drop2("cat", t("القسم", "Section"), s.cat, cat && t(cat[1], cat[2])), drop2("style", t("الستايل", "Style"), s.style, nm(STYLES, s.style)), drop2("color", t("اللون", "Colour"), s.color, nm(COL, s.color)), drop2("look", t("النوع", "Kind"), s.look, nm(LOOKS, s.look))), s.open ? h("div", { class: "menu", role: "group" }, menu2[s.open]()) : ""], body: [h("div", { class: "frow" }, foot, many(app2)), body] };
+    const groups = [["look", t("النوع", "Kind")], ["mood", t("المزاج", "Mood")], ["color", t("اللون", "Colour")], ["style", t("الستايل", "Style")], ...s.scope === "all" ? [["artist", t("الفنان", "Artist")]] : []], used = ["look", "mood", "color", "style"].filter((k2) => s[k2]).length;
+    const filters = () => groups.map(([k2, name]) => h("fieldset", { class: "fgrp", "data-act": "f-" + k2 }, h("legend", {}, name), h("div", { class: "fopts" }, menu2[k2]())));
+    const shutF = h("button", { type: "button", class: "btn pri wide", "data-act": "f-done", onclick: () => {
+      s.open = "";
+      app2.panel();
+    } }, t("شوفي النتائج", "Show results"));
+    return { top: h("div", { class: "find" }, icon("search"), q, clr), head: [seg(t("وين أدوّر", "Where to search"), scopes, s.scope === "all" && any() ? "" : s.scope, (v) => reset({ ...CLEAN, scope: v })), s.scope === "mine" ? "" : h("div", { class: "drops", role: "group", "aria-label": t("الفلاتر", "Filters") }, drop2("cat", t("القسم", "Section"), s.cat, cat && t(cat[1], cat[2])), drop2("filter", t("تصفية", "Filter"), used, t(`تصفية (${used})`, `Filter (${used})`))), s.open ? h("div", { class: "menu " + s.open, role: "group" }, s.open === "filter" ? [...filters(), shutF] : menu2[s.open]()) : ""], body: [h("div", { class: "frow" }, foot, many(app2)), body] };
   }
   function photos(app2) {
     const s = app2.ui, all2 = app2.doc.items.filter((i) => i.type === "image"), ids = /* @__PURE__ */ new Map();
@@ -7132,48 +8232,6 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     q.value = s.phq || "";
     fill();
     return { head: [h("button", { type: "button", class: "upbig", "data-act": "make-sticker-up", onclick: () => pickFile(IMG, false, ([f3]) => f3 && app2.addSticker(f3), "file") }, icon("upload", 30), h("b", {}, t("ارفعي صورة وحوّليها ستكر", "Upload a photo and make it a sticker")), h("small", {}, t("نشيل الخلفية ونحط حافة بيضاء، على جهازك", "Background off, white edge on, all on your device"))), h("div", { class: "two" }, btn("image", t("صور كاملة", "Whole photos"), () => pickFile(IMG, true, (f3) => app2.addFiles(f3), "file"), { class: "big", act: "gallery" }), btn("camera", t("الكاميرا", "Camera"), () => pickFile(IMG, false, (f3) => app2.addFiles(f3), "file", true), { class: "big", act: "camera" })), ids.size ? h("div", { class: "find" }, icon("search"), q) : ""], body: [ids.size ? h("h3", {}, t("صور هذا المشروع", "Photos in this project")) : "", grid, h("p", { class: "hint" }, t("صورك تبقى على جهازك وما تنرفع لأي مكان. نشيل منها الموقع وبيانات الكاميرا. تكدرين تلصقين أو تسحبين صورة على اللوحة.", "Your photos stay on this device and are never uploaded. Location and camera data are removed. You can also paste or drop a picture on the board."))] };
-  }
-  function words2(app2) {
-    const s = app2.ui, grid = h("div", { class: "grid words", role: "list" }), own2 = (o = {}) => {
-      app2.add(phraseItem({ id: "own", text: t("اكتبي هنا", "Type here"), font: "El Messiri", ink: "#2b1b2e", paper: "#fffdf8", treat: "plain" }, o));
-      app2.ui.sec = "write";
-      app2.open("props", "text");
-    };
-    const paint = (c2, i, w2 = 260, hh = 120) => {
-      const l = layout(i), k2 = Math.min(w2 / l.w, hh / l.h), q2 = drawText(i, k2);
-      c2.width = q2.width;
-      c2.height = q2.height;
-      c2.getContext("2d").drawImage(q2, 0, 0);
-    };
-    const fill = () => {
-      const l = searchPhrases(s.wq || "", s.words);
-      grid.replaceChildren(...l.length ? l.map((p2) => {
-        const c2 = h("canvas", {}), b2 = h("button", { type: "button", class: "stk w", "data-phrase": p2.id, "aria-label": p2.text, onclick: () => app2.add(phraseItem(p2)) }, c2);
-        lazy(b2, async () => {
-          await app2.fonts();
-          paint(c2, phraseItem(p2));
-        });
-        return h("div", { class: "cell", role: "listitem" }, b2);
-      }) : [h("p", { class: "hint" }, t("ماكو عبارة بهذا المعنى. اكتبيها إنتِ من زر «اكتبي نصك».", "No phrase like that. Write your own with the button above."))]);
-    };
-    const themes = h("div", { class: "grid words" }, LETTERING.map(([id, a, e, o]) => {
-      const c2 = h("canvas", {}), i = phraseItem({ id: "th" + id, text: t("سنتي الحلوة", "my year"), font: "El Messiri", ink: "#2b1b2e", paper: "#fffdf8", treat: "plain" }, theme(o, t("ا", "a"))), b2 = h("button", { type: "button", class: "stk w" + (id === "neon" || id === "poster" ? " dk" : ""), "data-theme": id, "aria-label": t(a, e), onclick: () => own2(theme(o, t("ا", "a"))) }, c2, h("span", { class: "cap" }, t(a, e)));
-      lazy(b2, async () => {
-        await app2.fonts();
-        paint(c2, i, 260, 90);
-      });
-      return h("div", { class: "cell" }, b2);
-    }));
-    const q = h("input", { type: "search", "data-act": "word-q", placeholder: t("دوّري بالعبارات: زواج، سفر، نجاح…", "Search phrases: wedding, travel…"), "aria-label": t("دوّري بالعبارات", "Search phrases"), oninput: () => {
-      s.wq = q.value;
-      fill();
-    } });
-    q.value = s.wq || "";
-    fill();
-    return { head: [many(app2), h("div", { class: "two" }, btn("edit", t("اكتبي نصك", "Write your own"), () => own2(), { class: "big", act: "own-text" }), btn("target", t("أهدافي وخطواتي", "My goals and steps"), () => app2.open("goals"), { class: "big", act: "goals" })), h("div", { class: "find" }, icon("search"), q)], body: [s.wq ? "" : [h("h3", {}, t("ستايل جاهز للكتابة", "Ready lettering")), themes, h("h3", {}, t("عبارات تكدرين تعدلينها", "Phrases you can edit"))], seg(t("اللغة", "Language"), [["all", t("الكل", "All")], ["ar", "عربي"], ["en", "English"]], s.words, (v) => {
-      s.words = v;
-      app2.panel();
-    }), grid] };
   }
   var theme = (o, text) => {
     const { en, ...r } = o;
@@ -7328,7 +8386,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       return h("li", { class: q === i ? "on" : "" }, h("button", { type: "button", class: "nm", dir: "auto", "data-near": q.id, disabled: q === i, onclick: () => app2.pass(i, q) }, c2, h("span", {}, nameOf(q)), h("small", {}, q === i ? t("هاي القطعة", "This piece") : k2 < me ? t("فوقها", "Above it") : t("تحتها", "Under it"))));
     })));
   }
-  var N5 = { frame: { none: ["بدون", "None"], polaroid: ["بولارويد", "Polaroid"], round: ["زوايا ناعمة", "Rounded"], circle: ["دائرة", "Circle"], torn: ["ممزق", "Torn"], stamp: ["طابع", "Stamp"], arch: ["قوس", "Arch"], heart: ["قلب", "Heart"], film: ["فلم", "Film"] }, tape: { none: ["بدون", "None"], gingham: ["كاروهات", "Gingham"], kraft: ["كرافت", "Kraft"], floral: ["ورود", "Floral"], dots: ["منقط", "Dots"], stripes: ["مخطط", "Stripes"], gold: ["ذهبي", "Gold"], kilim: ["سدو", "Kilim"] }, fin: { auto: ["طبيعي", "Natural"], none: ["صافي", "Clean"], paper: ["ورق", "Paper"], gloss: ["لامع", "Glossy"], puffy: ["منفوخ", "Puffy"], print: ["مطبوع", "Halftone"], vintage: ["قديم", "Vintage"] }, shape: { torn: ["ممزق", "Torn"], rect: ["مستطيل", "Rectangle"], circle: ["دائرة", "Circle"], scallop: ["وردة", "Scallop"], arch: ["قوس", "Arch"], tag: ["بطاقة", "Tag"], heart: ["قلب", "Heart"] }, pat: { none: ["سادة", "Plain"], dots: ["نقاط", "Dots"], stripes: ["خطوط", "Stripes"], gingham: ["كاروهات", "Gingham"], grid: ["مربعات", "Grid"], ruled: ["سطور", "Ruled"], news: ["جريدة", "News"] }, fx: { none: ["بدون", "None"], soft: ["ظل ناعم", "Soft shadow"], hard: ["ظل حاد", "Hard shadow"], glow: ["نيون", "Glow"], echo: ["صدى خطوط", "Echo lines"] } };
+  var N7 = { frame: { none: ["بدون", "None"], polaroid: ["بولارويد", "Polaroid"], round: ["زوايا ناعمة", "Rounded"], circle: ["دائرة", "Circle"], torn: ["ممزق", "Torn"], stamp: ["طابع", "Stamp"], arch: ["قوس", "Arch"], heart: ["قلب", "Heart"], film: ["فلم", "Film"] }, tape: { none: ["بدون", "None"], gingham: ["كاروهات", "Gingham"], kraft: ["كرافت", "Kraft"], floral: ["ورود", "Floral"], dots: ["منقط", "Dots"], stripes: ["مخطط", "Stripes"], gold: ["ذهبي", "Gold"], kilim: ["سدو", "Kilim"] }, fin: { auto: ["طبيعي", "Natural"], none: ["صافي", "Clean"], paper: ["ورق", "Paper"], gloss: ["لامع", "Glossy"], puffy: ["منفوخ", "Puffy"], print: ["مطبوع", "Halftone"], vintage: ["قديم", "Vintage"] }, shape: { torn: ["ممزق", "Torn"], rect: ["مستطيل", "Rectangle"], circle: ["دائرة", "Circle"], scallop: ["وردة", "Scallop"], arch: ["قوس", "Arch"], tag: ["بطاقة", "Tag"], heart: ["قلب", "Heart"] }, pat: { none: ["سادة", "Plain"], dots: ["نقاط", "Dots"], stripes: ["خطوط", "Stripes"], gingham: ["كاروهات", "Gingham"], grid: ["مربعات", "Grid"], ruled: ["سطور", "Ruled"], news: ["جريدة", "News"] }, fx: { none: ["بدون", "None"], soft: ["ظل ناعم", "Soft shadow"], hard: ["ظل حاد", "Hard shadow"], glow: ["نيون", "Glow"], echo: ["صدى خطوط", "Echo lines"] } };
   function props(app2) {
     const s = app2.stage.selected();
     if (!s.length) return { head: [], body: [h("p", { class: "hint" }, t("اختاري عنصر من اللوحة حتى تعدّلينه.", "Select something on the board to edit it."))] };
@@ -7347,13 +8405,13 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       app2.stage.sync(new Set(s.map((q) => q.id)));
       app2.stage.drawSel();
       if (!live2) app2.commit();
-    }, wrap2 = (label, list, cur, on) => h("div", { class: "fld" }, h("span", { class: "fl" }, label), h("div", { class: "wrap", role: "group", "aria-label": label }, list.map(([id, name]) => h("button", { type: "button", class: "chip", "aria-pressed": String(id === cur), "data-v": id, onclick: () => on(id) }, name)))), pick = (label, key2, list) => wrap2(label, list.map((v) => [v, t(...N5[key2][v])]), i[key2], (v) => {
+    }, wrap2 = (label, list, cur, on) => h("div", { class: "fld" }, h("span", { class: "fl" }, label), h("div", { class: "wrap", role: "group", "aria-label": label }, list.map(([id, name]) => h("button", { type: "button", class: "chip", "aria-pressed": String(id === cur), "data-v": id, onclick: () => on(id) }, name)))), pick = (label, key2, list) => wrap2(label, list.map((v) => [v, t(...N7[key2][v])]), i[key2], (v) => {
       set(key2, v);
       app2.panel();
     });
     const txt = one2 && i.type === "text", card2 = one2 && i.type === "card", framed = i.type === "image" || i.type === "sticker" && (asset(i.asset)?.cat === "scene" || asset(i.asset)?.kind2 === "pic"), secs = [...txt ? [["write", t("اكتبي", "Write")], ["theme", t("ستايل", "Style")], ["font", t("الخط", "Font")], ["color", t("لون", "Colour")], ["fx", t("تأثير", "Effects")]] : card2 ? [["write", t("اكتبي", "Write")], ["color", t("لون", "Colour")]] : framed ? [["frame", t("الإطار", "Frame")]] : one2 && i.type === "shape" ? [["form", t("الشكل", "Shape")]] : [], ["look", t("مظهر", "Look")], ["pos", t("الترتيب", "Arrange")]], sec = secs.some((q) => q[0] === app2.ui.sec) ? app2.ui.sec : secs[0][0];
-    const area = (v, on, label, id, rows = 2) => {
-      const a = h("textarea", { id, rows: String(rows), maxlength: "600", dir: "auto", "aria-label": label, oninput: () => {
+    const area = (v, on, label, id, rows2 = 2) => {
+      const a = h("textarea", { id, rows: String(rows2), maxlength: "600", dir: "auto", "aria-label": label, oninput: () => {
         on(a.value);
         if (i.type === "text") {
           app2.refit(i);
@@ -7454,7 +8512,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       out.push(slider(t("حد حول الحرف", "Outline"), Math.round(i.sw * 100), 0, 30, 1, (v) => set("sw", v / 100, true), () => {
         app2.commit();
         app2.panel();
-      }), wrap2(t("ظل", "Shadow"), TEXT_FX.map((v) => [v, t(...N5.fx[v])]), i.fx, (v) => {
+      }), wrap2(t("ظل", "Shadow"), TEXT_FX.map((v) => [v, t(...N7.fx[v])]), i.fx, (v) => {
         set("fx", v);
         app2.panel();
       }), slider(t("تباعد", "Spacing"), Math.round(i.ls * 100), 0, 60, 2, (v) => set("ls", v / 100, true), () => app2.commit()), slider(t("تقويس", "Curve"), i.cv, -100, 100, 5, (v) => set("cv", v, true), () => app2.commit()));
@@ -7498,8 +8556,8 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       if (i.type !== "shape") out.push(pick(t("الملمس", "Finish"), "fin", FINISHES));
     }
     if (sec === "pos") {
-      const A12 = (ic, l, f3, a, d) => btn(ic, l, f3, { act: a, disabled: d }), al = (k2, l) => A12("align-" + k2, l, () => app2.align(k2), "al-" + k2);
-      out.push(h("div", { class: "ltools" }, A12("top", t("للأعلى", "To top"), () => app2.order(2), "p-top"), A12("up", t("خطوة فوق", "Up one"), () => app2.order(1), "p-up"), A12("down", t("خطوة تحت", "Down one"), () => app2.order(-1), "p-down"), A12("bottom", t("للأسفل", "To bottom"), () => app2.order(-2), "p-bottom"), A12("flip", t("عكس", "Flip"), () => app2.each((q) => q.type !== "text" && q.type !== "card" && (q.flip = !q.flip)), "p-flip", s.every((q) => ["text", "card"].includes(q.type))), A12("group", t("تجميع", "Group"), app2.group, "p-group", s.length < 2), A12("edit", t("تسمية", "Rename"), () => app2.rename(i), "p-name", !one2), A12("layers", t("الطبقات", "Layers"), () => app2.open("layers"), "p-layers")), one2 ? near(app2, i) : "", h("h3", {}, one2 ? t("محاذاة على اللوحة", "Align to the board") : t("محاذاة القطع", "Align the pieces")), h("div", { class: "ltools six" }, al("l", t("يسار", "Left")), al("c", t("وسط", "Centre")), al("r", t("يمين", "Right")), al("t", t("فوق", "Top")), al("m", t("نص", "Middle")), al("b", t("تحت", "Bottom"))));
+      const A14 = (ic, l, f3, a, d) => btn(ic, l, f3, { act: a, disabled: d }), al = (k2, l) => A14("align-" + k2, l, () => app2.align(k2), "al-" + k2);
+      out.push(h("div", { class: "ltools" }, A14("top", t("للأعلى", "To top"), () => app2.order(2), "p-top"), A14("up", t("خطوة فوق", "Up one"), () => app2.order(1), "p-up"), A14("down", t("خطوة تحت", "Down one"), () => app2.order(-1), "p-down"), A14("bottom", t("للأسفل", "To bottom"), () => app2.order(-2), "p-bottom"), A14("flip", t("عكس", "Flip"), () => app2.each((q) => q.type !== "text" && q.type !== "card" && (q.flip = !q.flip)), "p-flip", s.every((q) => ["text", "card"].includes(q.type))), A14("group", t("تجميع", "Group"), app2.group, "p-group", s.length < 2), A14("edit", t("تسمية", "Rename"), () => app2.rename(i), "p-name", !one2), A14("layers", t("الطبقات", "Layers"), () => app2.open("layers"), "p-layers")), one2 ? near(app2, i) : "", h("h3", {}, one2 ? t("محاذاة على اللوحة", "Align to the board") : t("محاذاة القطع", "Align the pieces")), h("div", { class: "ltools six" }, al("l", t("يسار", "Left")), al("c", t("وسط", "Centre")), al("r", t("يمين", "Right")), al("t", t("فوق", "Top")), al("m", t("نص", "Middle")), al("b", t("تحت", "Bottom"))));
       if (one2) {
         const nm = (l, v, on, min, max, step) => h("label", { class: "nm2" }, h("span", {}, l), h("input", { type: "number", value: String(Math.round(v * 10) / 10), min: String(min), max: String(max), step: String(step), inputmode: "decimal", onchange: (e) => {
           const x = +e.target.value;
@@ -7632,7 +8690,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   }
 
   // packs/plan.mjs
-  var T5 = `
+  var T8 = `
 1|p-stage|مسرح حفلة|Concert stage|concert singer party music|pic|film,bold|A sold-out arena concert seen from the crowd: raised hands in silhouette, warm golden and magenta light beams, haze, bright empty stage in the distance, no performer in view
 1|p-crowd-confetti|كونفيتي بالحفلة|Confetti over the crowd|concert party disco|pic|collage,film|Gold confetti falling over a concert crowd, flash photography look, faces out of focus
 1|p-mic|مايك كلاسيكي|Vintage microphone|mic singer concert podcast|cut|luxury,vintage|A chrome 1950s style stage microphone on a short stand
@@ -7841,9 +8899,9 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
 9|p-desk-tech|مكتب أجهزة مرتب|Tidy tech desk|monitor laptop office decor|pic|clean,film|A calm oak desk with a large plain monitor showing a mountain photo, a small keyboard, over-ear headphones on a stand, a lamp and a plant, soft evening light
 9|p-game-corner|ركن الألعاب|Gaming corner|hobbygame monitor|pic|bold,film|A cosy gaming corner with a wireless controller of an invented design on a cushion, a wide screen glowing with abstract colours and soft violet light
 9|p-camera-new|كاميرا حديثة|Modern camera|photography content|cut|editorial,film|One compact modern mirrorless camera of an invented design with a brown leather strap, complete, no lettering`;
-  var plan_default = T5.trim().split("\n").map((l) => {
-    const [b2, id, ar, en, c2, kind, st4, brief] = l.split("|");
-    return { batch: +b2, id, ar, en, c: c2, kind, st: st4.split(","), brief };
+  var plan_default = T8.trim().split("\n").map((l) => {
+    const [b2, id, ar2, en, c2, kind, st4, brief] = l.split("|");
+    return { batch: +b2, id, ar: ar2, en, c: c2, kind, st: st4.split(","), brief };
   });
 
   // src/order/config.js
@@ -7952,7 +9010,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       toast(t("الصورة الأصلية ما موجودة", "The original photo is missing"));
       return null;
     }
-    const K4 = Math.min(1, 1500 / Math.max(src.width, src.height)), W3 = Math.round(src.width * K4), H = Math.round(src.height * K4), base2 = mk(W3, H), bx = base2.getContext("2d", { willReadFrequently: true });
+    const K5 = Math.min(1, 1500 / Math.max(src.width, src.height)), W3 = Math.round(src.width * K5), H = Math.round(src.height * K5), base2 = mk(W3, H), bx = base2.getContext("2d", { willReadFrequently: true });
     bx.drawImage(src, 0, 0, W3, H);
     const px = bx.getImageData(0, 0, W3, H).data, srcA = Uint8ClampedArray.from({ length: W3 * H }, (_, i) => px[i * 4 + 3]);
     let mask = new Uint8ClampedArray(W3 * H).fill(255);
@@ -7994,10 +9052,10 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     const draw = () => {
       if (!raf) raf = requestAnimationFrame(() => {
         raf = 0;
-        paint();
+        paint2();
       });
     };
-    const paint = () => {
+    const paint2 = () => {
       const d2 = Math.min(2, devicePixelRatio || 1), w2 = pad.clientWidth, q = pad.clientHeight;
       if (view.width !== Math.round(w2 * d2) || view.height !== Math.round(q * d2)) {
         view.width = Math.round(w2 * d2);
@@ -8134,12 +9192,12 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       return n ? s.map((v2) => v2 / n) : null;
     };
     const mark = () => {
-      const S12 = stroke;
+      const S14 = stroke;
       stroke = [];
-      if (!S12.length) return;
+      if (!S14.length) return;
       const m = new Int8Array(desk.w * desk.h), sign = tool === "markKeep" ? 1 : -1, R2 = Math.max(1.5, markSize() / 2 * desk.k);
-      for (let i = 0; i < S12.length; i++) {
-        const [x0, y0] = S12[Math.max(0, i - 1)], [x1, y1] = S12[i], n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * desk.k));
+      for (let i = 0; i < S14.length; i++) {
+        const [x0, y0] = S14[Math.max(0, i - 1)], [x1, y1] = S14[i], n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * desk.k));
         for (let q = 0; q <= n; q++) {
           const cx = (x0 + (x1 - x0) * q / n) * desk.k, cy = (y0 + (y1 - y0) * q / n) * desk.k;
           for (let y = Math.max(0, Math.floor(cy - R2)); y <= Math.min(desk.h - 1, cy + R2); y++) for (let x = Math.max(0, Math.floor(cx - R2)); x <= Math.min(desk.w - 1, cx + R2); x++) if (Math.hypot(x - cx, y - cy) <= R2) m[y * desk.w + x] = sign;
@@ -8240,8 +9298,8 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         lasso.push([x, y]);
         draw();
       } else if (g2.type === "corner") {
-        const c2 = (q) => Math.min(1, Math.max(0, q)), X = c2(x / W3), Y = c2(y / H), r = g2.r, L4 = g2.k % 2 ? r.x : r.x + r.w, T6 = g2.k > 1 ? r.y : r.y + r.h;
-        crop = { x: Math.min(X, L4), y: Math.min(Y, T6), w: Math.max(0.04, Math.abs(X - L4)), h: Math.max(0.04, Math.abs(Y - T6)) };
+        const c2 = (q) => Math.min(1, Math.max(0, q)), X = c2(x / W3), Y = c2(y / H), r = g2.r, L4 = g2.k % 2 ? r.x : r.x + r.w, T9 = g2.k > 1 ? r.y : r.y + r.h;
+        crop = { x: Math.min(X, L4), y: Math.min(Y, T9), w: Math.max(0.04, Math.abs(X - L4)), h: Math.max(0.04, Math.abs(Y - T9)) };
         draw();
       } else if (g2.type === "cropmove") {
         crop = { ...g2.r, x: Math.min(1 - g2.r.w, Math.max(0, g2.r.x + x / W3 - g2.x)), y: Math.min(1 - g2.r.h, Math.max(0, g2.r.y + y / H - g2.y)) };
@@ -8457,8 +9515,8 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       for (const f3 of this.free) for (const r of rot && Math.abs(w2 - h2) > EPS ? [0, 1] : [0]) {
         const a = r ? h2 : w2, b2 = r ? w2 : h2;
         if (a > f3.w + EPS || b2 > f3.h + EPS) continue;
-        const dw = f3.w - a, dh = f3.h - b2, s = Math.min(dw, dh), l = Math.max(dw, dh), ar = f3.w * f3.h - a * b2;
-        const sc = rule === "BAF" ? [ar, s] : rule === "BSSF" ? [s, l] : [f3.y + b2, f3.x];
+        const dw = f3.w - a, dh = f3.h - b2, s = Math.min(dw, dh), l = Math.max(dw, dh), ar2 = f3.w * f3.h - a * b2;
+        const sc = rule === "BAF" ? [ar2, s] : rule === "BSSF" ? [s, l] : [f3.y + b2, f3.x];
         if (!best || sc[0] < best.sc[0] - EPS || Math.abs(sc[0] - best.sc[0]) <= EPS && sc[1] < best.sc[1] - EPS) best = { x: f3.x, y: f3.y, w: a, h: b2, r, sc };
       }
       return best;
@@ -8482,7 +9540,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   var SORTS = { area: (a, b2) => b2.w * b2.h - a.w * a.h, longSide: (a, b2) => Math.max(b2.w, b2.h) - Math.max(a.w, a.h) || Math.min(b2.w, b2.h) - Math.min(a.w, a.h), height: (a, b2) => b2.h - a.h || b2.w - a.w, perimeter: (a, b2) => b2.w + b2.h - a.w - a.h };
   var usable = (o) => ({ W: o.pageW - 2 * o.margin, H: o.pageH - 2 * o.margin });
   var apart = (a, b2, gap) => Math.max(b2.x - a.x - a.w, a.x - b2.x - b2.w, b2.y - a.y - a.h, a.y - b2.y - b2.h) >= gap - 0.01;
-  var footOn = (page, o) => !!o.foot && page.every((q) => apart(q, o.foot, o.gap ?? 3));
+  var footOn = (page2, o) => !!o.foot && page2.every((q) => apart(q, o.foot, o.gap ?? 3));
   var onFoot = (p2, others, o) => !!o.foot && !apart(p2, o.foot, o.gap ?? 3) && footOn(others, o) && !!spot([o.foot], p2.w, p2.h, { ...o, foot: null, rotate: false });
   var stats = (pages, o) => {
     const { W: W3, H } = usable(o), used = pages.map((p2) => p2.reduce((s, q) => s + q.w * q.h, 0)), sum = used.reduce((a, b2) => a + b2, 0);
@@ -8533,15 +9591,15 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     }));
     return bad;
   }
-  function spot(page, w2, h2, opt, near2) {
+  function spot(page2, w2, h2, opt, near2) {
     const o = { pageW: 210, pageH: 297, margin: 5, gap: 3, rotate: true, ...opt };
-    if (footOn(page, o)) return spot([...page, o.foot], w2, h2, { ...o, foot: null }, near2) || (page.length ? null : spot([], w2, h2, { ...o, foot: null }, near2));
+    if (footOn(page2, o)) return spot([...page2, o.foot], w2, h2, { ...o, foot: null }, near2) || (page2.length ? null : spot([], w2, h2, { ...o, foot: null }, near2));
     let best = null;
     for (const r of o.rotate && Math.abs(w2 - h2) > EPS ? [0, 1] : [0]) {
       const a = r ? h2 : w2, b2 = r ? w2 : h2, X = o.pageW - o.margin - a, Y = o.pageH - o.margin - b2;
       if (X < o.margin - EPS || Y < o.margin - EPS) continue;
       const xs = /* @__PURE__ */ new Set([o.margin, X]), ys = /* @__PURE__ */ new Set([o.margin, Y]);
-      for (const q of page) {
+      for (const q of page2) {
         xs.add(q.x + q.w + o.gap);
         xs.add(q.x - o.gap - a);
         ys.add(q.y + q.h + o.gap);
@@ -8555,7 +9613,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         if (x < o.margin - EPS || x > X + EPS) continue;
         for (const y of ys) {
           if (y < o.margin - EPS || y > Y + EPS) continue;
-          if (page.some((q) => Math.max(q.x - x - a, x - q.x - q.w) < o.gap - 1e-4 && Math.max(q.y - y - b2, y - q.y - q.h) < o.gap - 1e-4)) continue;
+          if (page2.some((q) => Math.max(q.x - x - a, x - q.x - q.w) < o.gap - 1e-4 && Math.max(q.y - y - b2, y - q.y - q.h) < o.gap - 1e-4)) continue;
           const sc = near2 ? Math.hypot(x + a / 2 - near2[0], y + b2 / 2 - near2[1]) : y * 1e3 + x;
           if (!best || sc < best.sc) best = { x, y, w: a, h: b2, r, sc };
         }
@@ -8617,10 +9675,10 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     keep2[far] = 1;
     const st4 = [[0, far], [far, p2.length]];
     while (st4.length) {
-      const [a, b2] = st4.pop(), A12 = p2[a], B = p2[b2 % p2.length], dx = B[0] - A12[0], dy = B[1] - A12[1], l = Math.hypot(dx, dy) || 1;
+      const [a, b2] = st4.pop(), A14 = p2[a], B = p2[b2 % p2.length], dx = B[0] - A14[0], dy = B[1] - A14[1], l = Math.hypot(dx, dy) || 1;
       let m = 0, mi = -1;
       for (let i = a + 1; i < b2; i++) {
-        const d = Math.abs((p2[i][0] - A12[0]) * dy - (p2[i][1] - A12[1]) * dx) / l;
+        const d = Math.abs((p2[i][0] - A14[0]) * dy - (p2[i][1] - A14[1]) * dx) / l;
         if (d > m) {
           m = d;
           mi = i;
@@ -9013,9 +10071,9 @@ ${x}
     }
     pdf.draw(p2, await pdf.image(c2.width, c2.height, rgb, a), 15, 14, w2 / s, h2 / s);
     free(c2);
-    const bx = 15, by = 118;
-    pdf.path(p2, [[bx, by], [bx + 50, by], [bx + 50, by + 50], [bx, by + 50]], { width: 0.25, gray: 0 });
-    const ry = by + 66;
+    const bx = 15, by2 = 118;
+    pdf.path(p2, [[bx, by2], [bx + 50, by2], [bx + 50, by2 + 50], [bx, by2 + 50]], { width: 0.25, gray: 0 });
+    const ry = by2 + 66;
     pdf.path(p2, [[bx, ry], [bx + 100, ry]], { close: false, width: 0.25, gray: 0 });
     for (let i = 0; i <= 100; i++) pdf.path(p2, [[bx + i, ry], [bx + i, ry - (i % 10 ? i % 5 ? 2 : 3.2 : 5)]], { close: false, width: 0.15, gray: 0 });
   }
@@ -9034,7 +10092,7 @@ ${x}
     out.set(c2, 12);
     return { body: out, key: b642(key2) };
   }
-  async function send(api, page, info, bytes2, signal) {
+  async function send(api, page2, info, bytes2, signal) {
     const { body, key: key2 } = await lock(info, bytes2), post = () => fetch(api + "/f", { method: "POST", body, headers: { "content-type": "application/octet-stream" }, signal, referrerPolicy: "no-referrer" });
     let r = await post();
     if ([502, 503, 504].includes(r.status)) {
@@ -9043,7 +10101,7 @@ ${x}
     }
     if (!r.ok) throw Object.assign(new Error("files-" + r.status), { status: r.status });
     const q = await r.json();
-    return { ...q, url: `${page}#${q.id}.${key2}` };
+    return { ...q, url: `${page2}#${q.id}.${key2}` };
   }
   var drop = (api, { id, del: del2 }) => fetch(`${api}/f/${id}`, { method: "DELETE", headers: { "x-del": del2 }, referrerPolicy: "no-referrer" }).then((r) => r.ok);
 
@@ -9087,8 +10145,8 @@ ${x}
     return [...m];
   };
   function orderId(now = /* @__PURE__ */ new Date(), rnd = crypto.getRandomValues(new Uint8Array(5))) {
-    const A12 = "23456789ABCDEFGHJKMNPQRSTUVWXYZ", p2 = (n) => String(n).padStart(2, "0");
-    return `VB-${p2(now.getFullYear() % 100)}${p2(now.getMonth() + 1)}${p2(now.getDate())}-${[...rnd].map((x) => A12[x % A12.length]).join("")}`;
+    const A14 = "23456789ABCDEFGHJKMNPQRSTUVWXYZ", p2 = (n) => String(n).padStart(2, "0");
+    return `VB-${p2(now.getFullYear() % 100)}${p2(now.getMonth() + 1)}${p2(now.getDate())}-${[...rnd].map((x) => A14[x % A14.length]).join("")}`;
   }
   function message(id, f3, pages, file = null) {
     const p2 = price(pages, f3.gov), b2 = phone(f3.phone2), q = (k2) => line(f3[k2], LIMITS[k2] || 60);
@@ -9197,8 +10255,8 @@ ${x}
       } else prev.replaceChildren(h("p", { class: "wait" }, pv.failed ? t("ما كدرنا نجهّز القطع. ارجعي لشاشة الطباعة وجرّبي مرة ثانية.", "Could not prepare the pieces. Go back to the print screen and try again.") : t("نحسب عدد الصفحات…", "Counting the pages…")));
       bill.replaceChildren(h("b", { class: "otot", "data-act": "o-total" }, pv.ready ? money(p2.print) : "…"), h("span", {}, pv.ready ? t(`${pgs(n)} × ${money(p2.each)}`, `${pgs(n)} × ${money(p2.each)}`) : ""), n && p2.all != null ? h("span", { class: "oall", "data-act": "o-all" }, h("span", {}, f3.gov ? t(`التوصيل إلى ${govName(f3.gov)} ${about(p2.delivery, p2)}`, `Delivery to ${govName(f3.gov)} ${about(p2.delivery, p2)}`) : t(`التوصيل ${about(p2.delivery, p2)}`, `Delivery ${about(p2.delivery, p2)}`)), h("b", {}, f3.gov || !exc() ? t(`المجموع ${about(p2.all, p2)}`, `Total ${about(p2.all, p2)}`) : t(`المجموع يبدأ من ${about(p2.all, p2)}`, `Total from ${about(p2.all, p2)}`)), !f3.gov && exc() ? h("small", {}, t(`التوصيل حسب المحافظة: ${exc()}، والباقي ${money(p2.delivery)}`, `By governorate: ${exc()}; the rest ${money(p2.delivery)}`)) : "") : "", lost ? h("span", { class: "bad" }, t(`${lost} قطع أكبر من ورقة A4 وما راح تنطبع. صغّري عرضها من القائمة.`, `${lost} piece(s) are larger than A4 and will not be printed. Reduce their width in the list.`)) : "");
       if (hold) {
-        const T6 = [...hold[0] ? list.querySelectorAll("[data-piece]") : [ctl]].find((e2) => !hold[0] || e2.dataset.piece === hold[0]), e = T6 && [...T6.querySelectorAll("button,input")].find((q) => (hold[0] ? q.getAttribute("aria-label") : q.textContent) === hold[1]);
-        (e?.disabled ? T6.querySelector("button:not(:disabled)") : e)?.focus({ preventScroll: true });
+        const T9 = [...hold[0] ? list.querySelectorAll("[data-piece]") : [ctl]].find((e2) => !hold[0] || e2.dataset.piece === hold[0]), e = T9 && [...T9.querySelectorAll("button,input")].find((q) => (hold[0] ? q.getAttribute("aria-label") : q.textContent) === hold[1]);
+        (e?.disabled ? T9.querySelector("button:not(:disabled)") : e)?.focus({ preventScroll: true });
       }
       paintFoot();
     }
@@ -9255,7 +10313,7 @@ ${x}
       tried = false;
       draw();
     } }, t("مسح معلوماتي", "Clear my details")))];
-    const files2 = () => linkOn() && canLock() ? ORDER2.files : null, text = () => message(id, f3, made.pages, linked), row = (a, b2, o = {}) => h("div", {}, h("dt", {}, a), h("dd", { dir: o.ltr ? "ltr" : o.num ? null : "auto" }, b2));
+    const files2 = () => linkOn() && canLock() ? ORDER2.files : null, text = () => message(id, f3, made.pages, linked), row2 = (a, b2, o = {}) => h("div", {}, h("dt", {}, a), h("dd", { dir: o.ltr ? "ltr" : o.num ? null : "auto" }, b2));
     async function copy() {
       const m = text();
       try {
@@ -9345,7 +10403,7 @@ ${x}
           draw();
         } }, t("جرّبي مرة ثانية", "Try again")) : h("progress", {}))];
       }
-      const p2 = fee(made.pages), b2 = phone(f3.phone2), W3 = whatsapp(), T6 = telegram(), edit = (n) => h("button", { type: "button", class: "lnk", "data-act": "o-edit" + n, onclick: () => go(n) }, t("تعديل", "Edit")), dest = (k2, name, on) => h("label", { class: "odest" + (on ? "" : " off") }, h("input", { type: "radio", name: "odest", value: k2, checked: app22 === k2, disabled: !on, onchange: () => {
+      const p2 = fee(made.pages), b2 = phone(f3.phone2), W3 = whatsapp(), T9 = telegram(), edit = (n) => h("button", { type: "button", class: "lnk", "data-act": "o-edit" + n, onclick: () => go(n) }, t("تعديل", "Edit")), dest = (k2, name, on) => h("label", { class: "odest" + (on ? "" : " off") }, h("input", { type: "radio", name: "odest", value: k2, checked: app22 === k2, disabled: !on, onchange: () => {
         app22 = k2;
         draw();
       } }), h("span", {}, h("b", {}, name), on ? h("small", {}, t(`${ORDER2.library.ar} `, `${ORDER2.library.en} `), h("bdi", { dir: "ltr" }, k2 === "wa" ? phone(on)?.local || "+" + on : "@" + on)) : h("small", {}, t("غير متاح: رقم المكتبة ما مضاف بعد", "Not available: the library has not been added yet"))));
@@ -9353,12 +10411,12 @@ ${x}
       return [h(
         "div",
         { class: "o3" },
-        h("section", { class: "osum" }, h("header", {}, h("h3", {}, t("الطباعة", "Printing")), edit(1)), h("dl", {}, row(t("رقم الطلب", "Order number"), id, { ltr: true }), row(t("صفحات A4 لاصقة", "A4 sticker pages"), String(made.pages), { num: true }), row(t("سعر الصفحة", "Price per page"), money(p2.each)), h("div", {}, h("dt", {}, t("إجمالي الطباعة", "Printing total")), h("dd", { "data-act": "o-grand" }, money(p2.print))), row(t(`التوصيل إلى ${govName(f3.gov)}`, `Delivery to ${govName(f3.gov)}`), p2.delivery == null ? t("يتحدد من المكتبة", "Set by the library") : about(p2.delivery, p2))), p2.all == null ? "" : h("p", { class: "ogrand" }, h("span", {}, t("المجموع ويا التوصيل", "Total with delivery")), h("b", { "data-act": "o-sum" }, about(p2.all, p2))), lost ? h("p", { class: "bad" }, t(`${lost} قطع أكبر من A4 وما موجودة بالملف.`, `${lost} piece(s) larger than A4 are not in the file.`)) : "", h("header", {}, h("h3", {}, t("الاستلام", "Recipient")), edit(2)), h("dl", {}, row(t("الاسم", "Name"), line(f3.name, LIMITS.name)), row(t("الهاتف", "Phone"), phone(f3.phone).local, { ltr: true }), b2 || line(f3.phone2) ? row(t("رقم ثاني", "Second number"), b2 ? b2.local : line(f3.phone2, LIMITS.phone2), { ltr: true }) : "", row(t("العنوان", "Address"), t(`${f3.gov}، ${line(f3.area, LIMITS.area)}`, `${line(f3.area, LIMITS.area)}, ${GOVS.find(([g2]) => g2 === f3.gov)[1]}`)), row(t("نقطة دالة", "Landmark"), line(f3.landmark, LIMITS.landmark)))),
+        h("section", { class: "osum" }, h("header", {}, h("h3", {}, t("الطباعة", "Printing")), edit(1)), h("dl", {}, row2(t("رقم الطلب", "Order number"), id, { ltr: true }), row2(t("صفحات A4 لاصقة", "A4 sticker pages"), String(made.pages), { num: true }), row2(t("سعر الصفحة", "Price per page"), money(p2.each)), h("div", {}, h("dt", {}, t("إجمالي الطباعة", "Printing total")), h("dd", { "data-act": "o-grand" }, money(p2.print))), row2(t(`التوصيل إلى ${govName(f3.gov)}`, `Delivery to ${govName(f3.gov)}`), p2.delivery == null ? t("يتحدد من المكتبة", "Set by the library") : about(p2.delivery, p2))), p2.all == null ? "" : h("p", { class: "ogrand" }, h("span", {}, t("المجموع ويا التوصيل", "Total with delivery")), h("b", { "data-act": "o-sum" }, about(p2.all, p2))), lost ? h("p", { class: "bad" }, t(`${lost} قطع أكبر من A4 وما موجودة بالملف.`, `${lost} piece(s) larger than A4 are not in the file.`)) : "", h("header", {}, h("h3", {}, t("الاستلام", "Recipient")), edit(2)), h("dl", {}, row2(t("الاسم", "Name"), line(f3.name, LIMITS.name)), row2(t("الهاتف", "Phone"), phone(f3.phone).local, { ltr: true }), b2 || line(f3.phone2) ? row2(t("رقم ثاني", "Second number"), b2 ? b2.local : line(f3.phone2, LIMITS.phone2), { ltr: true }) : "", row2(t("العنوان", "Address"), t(`${f3.gov}، ${line(f3.area, LIMITS.area)}`, `${line(f3.area, LIMITS.area)}, ${GOVS.find(([g2]) => g2 === f3.gov)[1]}`)), row2(t("نقطة دالة", "Landmark"), line(f3.landmark, LIMITS.landmark)))),
         h(
           "section",
           { class: "ohand" },
           h("h3", {}, t("وين ترسلين الطلب؟", "Where to send the order")),
-          h("div", { role: "radiogroup", "aria-label": t("وين ترسلين الطلب؟", "Where to send the order"), class: "odests" }, dest("wa", t("واتساب المكتبة", "Library on WhatsApp"), W3), dest("tg", t("تليغرام المكتبة", "Library on Telegram"), T6)),
+          h("div", { role: "radiogroup", "aria-label": t("وين ترسلين الطلب؟", "Where to send the order"), class: "odests" }, dest("wa", t("واتساب المكتبة", "Library on WhatsApp"), W3), dest("tg", t("تليغرام المكتبة", "Library on Telegram"), T9)),
           h("p", { class: "owarn" }, icon("lock", 20), h("span", {}, t("لحد هسه ما انرسل شي. من تفتحين المحادثة أو تشاركين الملف، اسمك ورقمك وعنوانك ينتقلون للتطبيق اللي تختارينه. الرسالة تبقى مسودة، وأنتِ تدوسين إرسال.", "Nothing has been sent yet. When you open the chat or share the file, your name, number and address pass to the app you choose. The message stays a draft until you press send."))),
           uploads() ? h("p", { class: "hint", "data-act": "o-rights" }, t("الصور المرفوعة لازم تكون صورك أو عندك إذن بطباعتها.", "Pictures you uploaded should be yours, or ones you may print.")) : "",
           h("ol", { class: "odo" }, files2() ? linkRow() : "", files2() ? "" : h("li", {}, h("span", {}, t("نزّلي ملف الستكرات", "Download the sticker file")), h("button", { type: "button", class: "btn", "data-act": "o-pdf", onclick: down }, icon("print"), t("تنزيل PDF الطلب", "Download order PDF"))), h("li", {}, h("span", {}, t("افتحي المحادثة، الرسالة مكتوبة وجاهزة", "Open the chat; the message is already written")), url2 ? h("a", { class: "btn pri", "data-act": "o-open", href: url2, target: "_blank", rel: "noopener noreferrer", referrerpolicy: "no-referrer", onclick: () => {
@@ -9495,10 +10553,10 @@ ${x}
         })),
         list
       );
-      if (job) rows();
+      if (job) rows2();
     }
     const own2 = (id) => doc.items.find((q) => q.id === id.split("#")[0]);
-    const rows = () => list.replaceChildren(h("h3", {}, t("القطع والنسخ", "Pieces and copies")), ...rowEls());
+    const rows2 = () => list.replaceChildren(h("h3", {}, t("القطع والنسخ", "Pieces and copies")), ...rowEls());
     function rowEls() {
       return job.order.map((id) => {
         const p2 = job.pieces.get(id);
@@ -9506,7 +10564,7 @@ ${x}
         const n = copies[id] ?? 1, set = (v) => {
           copies[id] = Math.max(0, Math.min(99, v));
           relayout();
-          rows();
+          rows2();
         }, big2 = job.oversize.includes(id), low = p2.dpi && p2.dpi < 148, rim2 = p2.rim * 2, i = p2.item, w2 = h("input", { type: "number", min: "0.5", max: "100", step: "0.1", value: cm(p2.wmm), inputmode: "decimal", "aria-label": t("العرض بالسنتيمتر", "Width in cm"), onchange: (e) => {
           const v = +e.target.value;
           if (!(v >= 0.5 && v <= 100)) {
@@ -9567,7 +10625,7 @@ ${x}
         manual = false;
         dirty = false;
         show();
-        rows();
+        rows2();
       } catch (e) {
         if (e.name === "AbortError") return;
         console.error(e);
@@ -9682,7 +10740,7 @@ ${x}
     }
     function pageEl(pg, k2) {
       const { pageW: W3, pageH: H, margin } = job.geo, q = 3.2, c2 = h("canvas", { width: String(Math.round(W3 * q)), height: String(Math.round(H * q)), class: "pg", role: "img", "aria-label": t(`صفحة ${k2 + 1}، ${pg.length} قطعة`, `Page ${k2 + 1}, ${pg.length} pieces`) }), x = c2.getContext("2d");
-      const paint = (drag, bad, plain) => {
+      const paint2 = (drag, bad, plain) => {
         const cutv = o.cutview && !plain;
         x.setTransform(q, 0, 0, q, 0, 0);
         x.fillStyle = cutv ? MAT : "#fff";
@@ -9759,8 +10817,8 @@ ${x}
         const F2 = job.geo.foot;
         if (!cutv && F2 && (footOn(pg, job.geo) || bad && drag && footOn(pg.filter((p2) => p2 !== drag), job.geo))) x.drawImage(job.mark.canvas, F2.x, F2.y, F2.w, F2.h);
       };
-      paint(picked && pg.includes(picked) ? picked : null);
-      c2._paint = paint;
+      paint2(picked && pg.includes(picked) ? picked : null);
+      c2._paint = paint2;
       c2._k = k2;
       const hit = (e) => {
         const [a, b2] = at(c2, e);
@@ -9786,7 +10844,7 @@ ${x}
         } catch {
         }
         g2 = { p: p2, a, b: b2, x: p2.x, y: p2.y, from: k2, to: k2 };
-        paint(p2);
+        paint2(p2);
       });
       c2.addEventListener("pointermove", (e) => g2 && g2.from === k2 && follow2(e));
       c2.addEventListener("pointerup", (e) => g2 && g2.from === k2 && drop2(e));
@@ -9920,10 +10978,10 @@ ${x}
     return { blob: await stampDpi(b2, Math.round(ppc * 2.54)), w: W3, h: H, dpi: Math.round(ppc * 2.54), reduced };
   }
   async function exportPDF(doc, { dpi = 300, onItem } = {}) {
-    const ppc = dpi / 2.54, pdf = new PDF(doc.name), p2 = pdf.page(doc.board.w * 10, doc.board.h * 10), S12 = 1600, W3 = Math.round(doc.board.w * ppc), H = Math.round(doc.board.h * ppc), n = Math.ceil(W3 / S12) * Math.ceil(H / S12);
+    const ppc = dpi / 2.54, pdf = new PDF(doc.name), p2 = pdf.page(doc.board.w * 10, doc.board.h * 10), S14 = 1600, W3 = Math.round(doc.board.w * ppc), H = Math.round(doc.board.h * ppc), n = Math.ceil(W3 / S14) * Math.ceil(H / S14);
     let k2 = 0;
-    for (let y = 0; y < H; y += S12) for (let x = 0; x < W3; x += S12) {
-      const w2 = Math.min(S12, W3 - x), q = Math.min(S12, H - y), c2 = mk(w2, q);
+    for (let y = 0; y < H; y += S14) for (let x = 0; x < W3; x += S14) {
+      const w2 = Math.min(S14, W3 - x), q = Math.min(S14, H - y), c2 = mk(w2, q);
       await drawBoard(c2.getContext("2d"), doc, ppc, { ox: x, oy: y, vw: w2, vh: q, full: true });
       const b2 = new Uint8Array(await (await toBlob(c2, "image/jpeg", 0.93)).arrayBuffer());
       free(c2);
@@ -10024,7 +11082,7 @@ ${x}
   // src/ui/app.js
   if (self.VBS_RASTER) setRasterURL((id) => self.VBS_RASTER[id] || `raster/${id}.webp`);
   else setThumbURL((id) => `raster/t/${id}.webp`);
-  var BUILD = false ? "dev" : "ebf7b8f";
+  var BUILD = false ? "dev" : "986b6ee";
   var styleThumb = (id) => {
     const k2 = V.g === "m" ? id + "-m" : id;
     return self.VBS_THUMBS ? self.VBS_THUMBS[k2] || self.VBS_THUMBS[id] : `styles/${k2}.webp`;
@@ -10035,7 +11093,7 @@ ${x}
   var fontsP;
   var FF = ['400 20px "Lalezar"', '400 20px "Rakkas"', '700 20px "IBM Plex Sans Arabic"', '400 20px "IBM Plex Sans Arabic"', '700 20px "Amiri"', '700 20px "Aref Ruqaa"', '700 20px "Marhey"', '400 20px "Playpen Sans Arabic"', '700 20px "Reem Kufi"', '400 20px "Anton"', '400 20px "Abril Fatface"', '400 20px "Special Elite"', '400 20px "Pacifico"', '600 20px "El Messiri"', '600 20px "Readex Pro"', '400 20px "Katibeh"', '600 20px "Lemonada"', '600 20px "Mirza"', '700 20px "Playfair Display"', '600 20px "Dancing Script"', '600 20px "Caveat"', '600 20px "Cormorant Garamond"', '400 20px "Bebas Neue"'];
   var app = {
-    ui: { st: { q: "", scope: "all", cat: "", color: "", look: "", style: "", open: "" }, words: "all", tab: "stickers", open: true, tall: false },
+    ui: { st: { q: "", scope: "all", cat: "", color: "", look: "", style: "", mood: "", major: "", open: "" }, words: "all", tab: "stickers", open: true, tall: false },
     prefs: PF,
     hist: new History(),
     doc: null,
@@ -10047,6 +11105,45 @@ ${x}
     fonts: () => fontsP ||= Promise.all(FF.map((f3) => document.fonts.load(f3, "ابجد َ 123 ABC").catch(() => null))),
     savePrefs: () => put2("prefs", "prefs", JSON.parse(JSON.stringify(PF))).catch(() => {
     }),
+    /** a ready group of one degree: its title, two lines and four drawings, in free places, undone in one step */
+    addSet(m, art, lines) {
+      const u = Math.sqrt(app.doc.board.w * app.doc.board.h) / 24.97, [cx, cy] = app.doc.items.length && innerWidth >= 900 ? app.stage.center() : [app.doc.board.w / 2, app.doc.board.h / 2], S14 = styleOf(app.doc.style), have = new Set(app.doc.items.map((i) => i.asset)), pics = [...art.filter((a) => !have.has(a.id)), ...art.filter((a) => have.has(a.id))].slice(0, 4), out = [], put3 = (i, w2, hh, dx, dy, rot = 0) => {
+        place(i, cx + dx * u, cy + dy * u, w2 * u, hh * u, rot);
+        if (i.type === "text") {
+          i.base = i.fs = i.size;
+          app.refit(i);
+        }
+        const q = freeSpot(app.doc, i, null);
+        if (q) {
+          i.x = q.x;
+          i.y = q.y;
+        }
+        app.doc.items.push(i);
+        out.push(i.id);
+      };
+      put3(phraseItem(lines[0]), 11, 3.4, 0, -7.4);
+      pics.forEach((a, k2) => put3(stickerItem(a.id, { out: (S14.out || 0) * u, outc: S14.outc || "#ffffff" }), 5.6, 5.6, [-3.4, 3.4, -3.4, 3.4][k2], [-2.4, -2.4, 3.6, 3.6][k2], [-4, 4, 3, -3][k2]));
+      put3(phraseItem(lines[2]), 8, 2.6, 0, 8);
+      put3(phraseItem(lines[4]), 7.4, 2.2, 0, 10.6);
+      pics.forEach((a) => app.used(a.id));
+      app.commit();
+      app.stage.select(out);
+      if (innerWidth < 900) {
+        app.ui.open = false;
+        app.panel();
+      }
+      toast(t(`انضافت مجموعة «${m.ar}».`, `The ${m.en} set is on your board.`), [t("تراجع", "Undo"), app.undo]);
+    },
+    dressAll(id) {
+      let n = 0;
+      for (const i of app.doc.items) if (i.type === "text" && !i.lock) {
+        Object.assign(i, identOf(id, i.text, n++));
+        app.refit(i);
+      }
+      app.commit();
+      app.panel();
+      toast(t(`تغيّر شكل ${n} نص، والكلام نفسه بقى.`, `${n} texts changed look. The words are the same.`), [t("تراجع", "Undo"), app.undo]);
+    },
     used(id) {
       PF.recent = [id, ...PF.recent.filter((x) => x !== id)].slice(0, 40);
       app.savePrefs();
@@ -10283,15 +11380,15 @@ ${x}
       const B = app.doc.board, bx = (i) => {
         const [w2, q] = aabb(i.w, i.h, i.rot);
         return { l: i.x - w2 / 2, r: i.x + w2 / 2, t: i.y - q / 2, b: i.y + q / 2 };
-      }, all2 = s.map(bx), T6 = s.length === 1 ? { l: 0, r: B.w, t: 0, b: B.h } : { l: Math.min(...all2.map((q) => q.l)), r: Math.max(...all2.map((q) => q.r)), t: Math.min(...all2.map((q) => q.t)), b: Math.max(...all2.map((q) => q.b)) };
+      }, all2 = s.map(bx), T9 = s.length === 1 ? { l: 0, r: B.w, t: 0, b: B.h } : { l: Math.min(...all2.map((q) => q.l)), r: Math.max(...all2.map((q) => q.r)), t: Math.min(...all2.map((q) => q.t)), b: Math.max(...all2.map((q) => q.b)) };
       s.forEach((i, n) => {
         const b2 = all2[n];
-        if (k2 === "l") i.x += T6.l - b2.l;
-        if (k2 === "r") i.x += T6.r - b2.r;
-        if (k2 === "c") i.x += (T6.l + T6.r) / 2 - (b2.l + b2.r) / 2;
-        if (k2 === "t") i.y += T6.t - b2.t;
-        if (k2 === "b") i.y += T6.b - b2.b;
-        if (k2 === "m") i.y += (T6.t + T6.b) / 2 - (b2.t + b2.b) / 2;
+        if (k2 === "l") i.x += T9.l - b2.l;
+        if (k2 === "r") i.x += T9.r - b2.r;
+        if (k2 === "c") i.x += (T9.l + T9.r) / 2 - (b2.l + b2.r) / 2;
+        if (k2 === "t") i.y += T9.t - b2.t;
+        if (k2 === "b") i.y += T9.b - b2.b;
+        if (k2 === "m") i.y += (T9.t + T9.b) / 2 - (b2.t + b2.b) / 2;
       });
       app.commit();
     },
@@ -10381,8 +11478,8 @@ ${x}
       els.panel.dataset.tab = app.ui.tab;
       els.ed.classList.toggle("tall", app.ui.open && app.ui.tall);
       if (!app.ui.open) return els.panel.replaceChildren();
-      const T6 = TABS().find((x) => x[0] === app.ui.tab), P3 = PANELS[app.ui.tab](app), body = h("div", { class: "pbody" }, P3.body);
-      els.panel.replaceChildren(grab2(), h("header", { class: P3.top ? "wtop" : "" }, P3.top || h("h2", {}, T6 ? T6[1] : app.ui.tab === "goals" ? t("أهدافي", "My goals") : t("تعديل القطعة", "Edit piece")), btn("grow", app.ui.tall ? t("تصغير اللوحة", "Smaller panel") : t("توسيع اللوحة", "Taller panel"), () => {
+      const T9 = TABS().find((x) => x[0] === app.ui.tab), P3 = PANELS[app.ui.tab](app), body = h("div", { class: "pbody" }, P3.body);
+      els.panel.replaceChildren(grab2(), h("header", { class: P3.top ? "wtop" : "" }, P3.top || h("h2", {}, T9 ? T9[1] : app.ui.tab === "goals" ? t("أهدافي", "My goals") : t("تعديل القطعة", "Edit piece")), btn("grow", app.ui.tall ? t("تصغير اللوحة", "Smaller panel") : t("توسيع اللوحة", "Taller panel"), () => {
         app.ui.tall = !app.ui.tall;
         app.ui.snap = app.ui.tall ? "full" : "half";
         if (phone2()) {
@@ -10639,7 +11736,7 @@ ${x}
         setVoice(g2);
         veil.remove();
         if (g2 === "m") {
-          if (!S11.picked) S11.areas = null;
+          if (!S13.picked) S13.areas = null;
           home();
         }
         ok(g2);
@@ -10667,7 +11764,7 @@ ${x}
     ], {});
   }
   function credits() {
-    const P3 = (ar, en) => h("p", {}, t(ar, en));
+    const P3 = (ar2, en) => h("p", {}, t(ar2, en));
     dialog(t("مصادر الصور والحقوق", "Picture sources and rights"), [h("div", { class: "own", "data-act": "own" }, spaceEye(), h("b", {}, t("⁦© 2026 SPACE EYE⁩. جميع الحقوق محفوظة.", "© 2026 SPACE EYE. All rights reserved.")), h("span", {}, t("إنتاج: المهندس أنس محمود", "By Anas Mahmood"))), P3(`${ASSETS.filter((a) => a.look === "photo").length} صورة بالمكتبة مولّدة بالذكاء الاصطناعي (ChatGPT). مو تصوير لأشخاص أو أماكن حقيقية.`, `${ASSETS.filter((a) => a.look === "photo").length} library pictures are AI-generated (ChatGPT). They are not photographs of real people or places.`), P3("الرسوم والبطاقات من إنتاج SPACE EYE، وما تمثل ماركة أو نادي.", "Drawings and cards are made by SPACE EYE and stand for no brand or club."), P3("الأعلام من مجموعة flag-icons المفتوحة (رخصة MIT). حدود الخرائط من بيانات Natural Earth العامة، وهي حدود الأمر الواقع بدون رأي سياسي.", "Flags are from the open flag-icons set (MIT). Map outlines come from Natural Earth public data, which shows de facto borders and takes no political side."), P3("أسماء الفنانين موجودة للبحث والكتابة على لوحتك الشخصية. ماكو تعاون أو تأييد من أي فنان.", "Artists’ names are here to search and to write on your own board. No artist works with us or endorses this app."), CREDITED.length ? h("ul", { class: "crl" }, CREDITED.map((a) => h("li", { dir: "auto" }, creditLine(a), " ", h("a", { href: a.credit.source, target: "_blank", rel: "noopener noreferrer" }, t("المصدر", "Source"))))) : P3("ماكو بالتطبيق أي صورة لفنان حقيقي هسه.", "The app holds no picture of a real artist at the moment.")], {});
   }
   function packMeta(z) {
@@ -10676,8 +11773,8 @@ ${x}
     try {
       if (at("assets.json")) L4 = JSON.parse(txt(at("assets.json")));
       else if (at("assets.csv")) {
-        const T6 = csv(txt(at("assets.csv"))), H = T6.shift();
-        L4 = T6.filter((r) => r.length > 1).map((r) => Object.fromEntries(H.map((k2, n) => [k2, r[n]])));
+        const T9 = csv(txt(at("assets.csv"))), H = T9.shift();
+        L4 = T9.filter((r) => r.length > 1).map((r) => Object.fromEntries(H.map((k2, n) => [k2, r[n]])));
       }
       if (at("map.json")) tags = JSON.parse(txt(at("map.json"))).items || {};
     } catch (e) {
@@ -10691,7 +11788,7 @@ ${x}
     return out;
   }
   function csv(s) {
-    const T6 = [[]];
+    const T9 = [[]];
     let c2 = "", q = false;
     for (let i = 0; i < s.length; i++) {
       const x = s[i];
@@ -10704,16 +11801,16 @@ ${x}
         } else c2 += x;
       } else if (x === '"') q = true;
       else if (x === ",") {
-        T6.at(-1).push(c2);
+        T9.at(-1).push(c2);
         c2 = "";
       } else if (x === "\n") {
-        T6.at(-1).push(c2.replace(/\r$/, ""));
+        T9.at(-1).push(c2.replace(/\r$/, ""));
         c2 = "";
-        T6.push([]);
+        T9.push([]);
       } else c2 += x;
     }
-    T6.at(-1).push(c2);
-    return T6;
+    T9.at(-1).push(c2);
+    return T9;
   }
   var cleanName = (n) => {
     const s = String(n || "").replace(/\.\w{2,5}$/, "").replace(/[_-]+/g, " ").trim();
@@ -10774,14 +11871,14 @@ ${x}
     });
     return b2;
   }
-  function pop(title, rows) {
+  function pop(title, rows2) {
     const shut = () => {
       m.remove();
       removeEventListener("pointerdown", out, true);
       els.pop = null;
     }, out = (e) => !m.contains(e.target) && !e.target.closest?.("[data-pop]") && shut();
     els.pop?.();
-    const m = h("div", { class: "popm", role: "menu", "aria-label": title, onkeydown: (e) => e.key === "Escape" && shut() }, rows.filter(Boolean).map(([ic, label, f3, act, keep2]) => h("button", { type: "button", role: "menuitem", class: "popb", "data-act": act, onclick: () => {
+    const m = h("div", { class: "popm", role: "menu", "aria-label": title, onkeydown: (e) => e.key === "Escape" && shut() }, rows2.filter(Boolean).map(([ic, label, f3, act, keep2]) => h("button", { type: "button", role: "menuitem", class: "popb", "data-act": act, onclick: () => {
       if (!keep2) shut();
       f3();
     } }, icon(ic, 20), h("span", {}, label))));
@@ -10875,7 +11972,7 @@ ${x}
     if (!n) return;
     const lock2 = s.every((i) => i.lock);
     const under = () => {
-      const v = app.stage.v, T6 = app.stage.tap, i = one2, k2 = 20 * v.z, c2 = [i.x * k2 + v.x, i.y * k2 + v.y], p2 = T6 && app.stage.touches(i, T6.x, T6.y, 4, true) ? [T6.x, T6.y] : c2;
+      const v = app.stage.v, T9 = app.stage.tap, i = one2, k2 = 20 * v.z, c2 = [i.x * k2 + v.x, i.y * k2 + v.y], p2 = T9 && app.stage.touches(i, T9.x, T9.y, 4, true) ? [T9.x, T9.y] : c2;
       app.under(...p2);
     }, edit = btn("edit", t("تعديل", "Edit"), () => app.open("props", one2?.type === "text" || one2?.type === "card" ? "text" : ""), { act: "edit" }), pic = one2?.type === "image" && (one2.orig || !available() ? btn("cut", t("تعديل القص", "Edit cut"), () => app.cut(one2), { act: "ctx-cut" }) : btn("sticker", mob ? t("ستكر", "Sticker") : t("حوّليها ستكر", "Make sticker"), () => app.cut(one2, { run: true }), { act: "ctx-sticker", class: "hot" }));
     if (mob) {
@@ -10940,7 +12037,7 @@ ${x}
     status("ok");
   }
   async function menu() {
-    const row = (ic, label, f3, act) => h("button", { type: "button", class: "mrow", "data-act": act, onclick: () => {
+    const row2 = (ic, label, f3, act) => h("button", { type: "button", class: "mrow", "data-act": act, onclick: () => {
       d.close();
       f3();
     } }, icon(ic), label), nm = h("input", { type: "text", maxlength: "80", dir: "auto", "data-act": "name-m", "aria-label": t("اسم المشروع", "Project name"), onchange: () => {
@@ -10950,7 +12047,7 @@ ${x}
       app.saveSoon();
     } });
     nm.value = app.doc.name;
-    const d = dialog(t("خيارات", "Options"), [phone2() ? h("label", { class: "fld" }, h("span", { class: "fl" }, t("اسم اللوحة", "Board name")), nm) : "", phone2() ? h("div", { class: "two" }, btn("plus", t("تكبير العرض", "Zoom in"), () => app.stage.zoomAt(app.stage.host.clientWidth / 2, app.stage.host.clientHeight / 2, 1.4), { class: "big", act: "zin" }), btn("minus", t("تصغير العرض", "Zoom out"), () => app.stage.zoomAt(app.stage.host.clientWidth / 2, app.stage.host.clientHeight / 2, 1 / 1.4), { class: "big", act: "zout" })) : "", h("label", { class: "swl" }, h("input", { type: "checkbox", checked: app.stage.snap, onchange: (e) => app.stage.snap = e.target.checked }), h("span", {}, t("خطوط مساعدة للمحاذاة", "Alignment guides"))), row("target", t("أهدافي وخطواتي", "My goals and steps"), () => app.open("goals"), "m-goals"), row("folder", t("تنزيل نسخة من المشروع", "Download project copy"), () => app.exportProject(), "proj-export"), row("image", t("English", "Switch to العربية"), () => setLang(L.lang === "ar" ? "en" : "ar"), "lang")]);
+    const d = dialog(t("خيارات", "Options"), [phone2() ? h("label", { class: "fld" }, h("span", { class: "fl" }, t("اسم اللوحة", "Board name")), nm) : "", phone2() ? h("div", { class: "two" }, btn("plus", t("تكبير العرض", "Zoom in"), () => app.stage.zoomAt(app.stage.host.clientWidth / 2, app.stage.host.clientHeight / 2, 1.4), { class: "big", act: "zin" }), btn("minus", t("تصغير العرض", "Zoom out"), () => app.stage.zoomAt(app.stage.host.clientWidth / 2, app.stage.host.clientHeight / 2, 1 / 1.4), { class: "big", act: "zout" })) : "", h("label", { class: "swl" }, h("input", { type: "checkbox", checked: app.stage.snap, onchange: (e) => app.stage.snap = e.target.checked }), h("span", {}, t("خطوط مساعدة للمحاذاة", "Alignment guides"))), row2("target", t("أهدافي وخطواتي", "My goals and steps"), () => app.open("goals"), "m-goals"), row2("folder", t("تنزيل نسخة من المشروع", "Download project copy"), () => app.exportProject(), "proj-export"), row2("image", t("English", "Switch to العربية"), () => setLang(L.lang === "ar" ? "en" : "ar"), "lang")]);
   }
   function setLang(l) {
     app.ui.words = l === "en" ? "en" : "all";
@@ -10968,9 +12065,9 @@ ${x}
       chrome();
     }
   }
-  var S11 = { areas: null, all: false, style: "editorial", size: "a4", land: false, seed: 3, word: "", photos: [], w: 40, h: 60 };
+  var S13 = { areas: null, all: false, style: "editorial", size: "a4", land: false, seed: 3, word: "", photos: [], w: 40, h: 60 };
   async function home() {
-    S11.areas ??= firstGoals();
+    S13.areas ??= firstGoals();
     if (app.doc && app.sv) await app.save();
     if (app.doc) await thumb2();
     els = {};
@@ -10979,11 +12076,11 @@ ${x}
     const cv = h("canvas", { class: "hero", role: "img", "aria-label": t("معاينة لوحتك", "Preview of your board") }), hold = h("div", { class: "holder" }, cv);
     let tok = 0;
     const board = () => {
-      const p2 = PRESETS.find((q) => q[0] === S11.size), b2 = p2 ? [p2[3], p2[4]] : [S11.w, S11.h];
-      return S11.land ? { w: b2[1], h: b2[0], preset: S11.size } : { w: b2[0], h: b2[1], preset: S11.size };
+      const p2 = PRESETS.find((q) => q[0] === S13.size), b2 = p2 ? [p2[3], p2[4]] : [S13.w, S13.h];
+      return S13.land ? { w: b2[1], h: b2[0], preset: S13.size } : { w: b2[0], h: b2[1], preset: S13.size };
     }, make2 = () => {
-      const st4 = STYLES.find((q) => q.id === S11.style), b2 = board();
-      return newDoc({ name: t("لوحة أحلامي 2027", "My 2027 board"), board: b2, bg: { kind: st4.bg[0], color: st4.bg[1] }, items: compose({ areas: S11.areas, style: S11.style, board: b2, word: S11.word, lang: L.lang, seed: S11.seed, photos: S11.photos }), areas: S11.areas, style: S11.style, goals: { word: S11.word, list: [] } });
+      const st4 = STYLES.find((q) => q.id === S13.style), b2 = board();
+      return newDoc({ name: t("لوحة أحلامي 2027", "My 2027 board"), board: b2, bg: { kind: st4.bg[0], color: st4.bg[1] }, items: compose({ areas: S13.areas, style: S13.style, board: b2, word: S13.word, lang: L.lang, seed: S13.seed, photos: S13.photos }), areas: S13.areas, style: S13.style, goals: { word: S13.word, list: [] } });
     };
     const draw = async () => {
       const my = ++tok;
@@ -11005,47 +12102,47 @@ ${x}
       app.previewReady = my;
     };
     const areas = () => {
-      const G2 = goalsFor(), L32 = S11.all ? G2 : [...G2.slice(0, 12), ...G2.slice(12).filter((g2) => S11.areas.includes(g2[0]))];
+      const G2 = goalsFor(), L32 = S13.all ? G2 : [...G2.slice(0, 12), ...G2.slice(12).filter((g2) => S13.areas.includes(g2[0]))];
       return h("div", { class: "areas", role: "group", "aria-label": t("أهدافك", "Your goals") }, L32.map(([id, a, e, st4]) => {
         const im = h("img", { alt: "", src: thumbURL(asset(st4)) });
-        return h("button", { type: "button", class: "area", "data-area": id, "aria-pressed": String(S11.areas.includes(id)), onclick: () => {
-          const on = S11.areas.includes(id);
-          S11.picked = true;
-          S11.areas = on ? S11.areas.filter((x) => x !== id) : [...S11.areas, id];
-          ar.replaceWith(ar = areas());
+        return h("button", { type: "button", class: "area", "data-area": id, "aria-pressed": String(S13.areas.includes(id)), onclick: () => {
+          const on = S13.areas.includes(id);
+          S13.picked = true;
+          S13.areas = on ? S13.areas.filter((x) => x !== id) : [...S13.areas, id];
+          ar2.replaceWith(ar2 = areas());
           draw();
         } }, im, h("span", {}, t(a, e)));
-      }), h("button", { type: "button", class: "area moreb", "data-act": "all-goals", "aria-expanded": String(S11.all), onclick: () => {
-        S11.all = !S11.all;
-        ar.replaceWith(ar = areas());
-      } }, S11.all ? t("أقل", "Fewer") : t(`كل الأهداف (${GOALS.length})`, `All goals (${GOALS.length})`)));
+      }), h("button", { type: "button", class: "area moreb", "data-act": "all-goals", "aria-expanded": String(S13.all), onclick: () => {
+        S13.all = !S13.all;
+        ar2.replaceWith(ar2 = areas());
+      } }, S13.all ? t("أقل", "Fewer") : t(`كل الأهداف (${GOALS.length})`, `All goals (${GOALS.length})`)));
     };
-    const styles2 = () => h("div", { class: "ids", role: "group", "aria-label": t("الستايل", "Style") }, stylesFor().map((s) => h("button", { type: "button", class: "styl", "data-style": s.id, "aria-pressed": String(s.id === S11.style), onclick: () => {
-      S11.style = s.id;
+    const styles2 = () => h("div", { class: "ids", role: "group", "aria-label": t("الستايل", "Style") }, stylesFor().map((s) => h("button", { type: "button", class: "styl", "data-style": s.id, "aria-pressed": String(s.id === S13.style), onclick: () => {
+      S13.style = s.id;
       sy.replaceWith(sy = styles2());
       draw();
     } }, h("img", { alt: "", src: styleThumb(s.id), width: "84", height: "119" }), h("span", {}, t(s.ar, s.en)))));
-    let ar = areas(), sy = styles2();
-    const sizes = () => h("div", {}, h("div", { class: "wrap", role: "group", "aria-label": t("القياس", "Size") }, [...PRESETS.map((p2) => [p2[0], t(p2[1], p2[2])]), ["custom", t("قياسك", "Custom")]].map(([id, n]) => h("button", { type: "button", class: "chip", "data-size": id, "aria-pressed": String(S11.size === id), onclick: () => {
-      S11.size = id;
+    let ar2 = areas(), sy = styles2();
+    const sizes = () => h("div", {}, h("div", { class: "wrap", role: "group", "aria-label": t("القياس", "Size") }, [...PRESETS.map((p2) => [p2[0], t(p2[1], p2[2])]), ["custom", t("قياسك", "Custom")]].map(([id, n]) => h("button", { type: "button", class: "chip", "data-size": id, "aria-pressed": String(S13.size === id), onclick: () => {
+      S13.size = id;
       sz.replaceWith(sz = sizes());
       draw();
-    } }, n))), h("div", { class: "row" }, S11.size === "custom" ? [["w", t("العرض", "Width")], ["h", t("الارتفاع", "Height")]].map(([k2, l]) => h("label", { class: "nm2" }, h("span", {}, l + " " + t("سم", "cm")), h("input", { type: "number", min: "5", max: "200", value: String(S11[k2]), inputmode: "decimal", onchange: (e) => {
-      S11[k2] = Math.min(200, Math.max(5, +e.target.value || S11[k2]));
-      e.target.value = S11[k2];
+    } }, n))), h("div", { class: "row" }, S13.size === "custom" ? [["w", t("العرض", "Width")], ["h", t("الارتفاع", "Height")]].map(([k2, l]) => h("label", { class: "nm2" }, h("span", {}, l + " " + t("سم", "cm")), h("input", { type: "number", min: "5", max: "200", value: String(S13[k2]), inputmode: "decimal", onchange: (e) => {
+      S13[k2] = Math.min(200, Math.max(5, +e.target.value || S13[k2]));
+      e.target.value = S13[k2];
       draw();
-    } }))) : "", h("label", { class: "swl" }, h("input", { type: "checkbox", checked: S11.land, onchange: (e) => {
-      S11.land = e.target.checked;
+    } }))) : "", h("label", { class: "swl" }, h("input", { type: "checkbox", checked: S13.land, onchange: (e) => {
+      S13.land = e.target.checked;
       draw();
     } }), h("span", {}, t("عرضي", "Landscape")))));
     let sz = sizes();
     const word3 = h("input", { type: "text", maxlength: "40", id: "word", dir: "auto", placeholder: t("مثلاً: سنة التخرّج", "e.g. my graduation year"), onchange: () => {
-      S11.word = word3.value.trim();
+      S13.word = word3.value.trim();
       draw();
     } });
-    word3.value = S11.word;
+    word3.value = S13.word;
     const start = async (blank) => {
-      const d = blank ? newDoc({ name: t("لوحة جديدة", "New board"), board: board(), areas: S11.areas, style: S11.style }) : make2();
+      const d = blank ? newDoc({ name: t("لوحة جديدة", "New board"), board: board(), areas: S13.areas, style: S13.style }) : make2();
       app.edit(d);
       if (blank) {
         app.ui.open = true;
@@ -11053,7 +12150,7 @@ ${x}
         chrome();
       }
       await app.save();
-      S11.photos = [];
+      S13.photos = [];
     };
     const plist = h("div", { class: "projs" }), pk = h("input", { type: "file", accept: ".zip,.vboard,application/zip", hidden: true, "data-act": "import-file", onchange: () => pk.files[0] && app.importProject(pk.files[0]) });
     const addPh = async () => {
@@ -11065,16 +12162,16 @@ ${x}
         i.remove();
         for (const f3 of fl.slice(0, 8)) {
           try {
-            S11.photos.push(await importPhoto(f3));
+            S13.photos.push(await importPhoto(f3));
           } catch (e) {
             toast(photoMsg(e, f3));
           }
         }
-        pb.querySelector(".lb").textContent = t(`صوري (${S11.photos.length})`, `My photos (${S11.photos.length})`);
+        pb.querySelector(".lb").textContent = t(`صوري (${S13.photos.length})`, `My photos (${S13.photos.length})`);
         draw();
       };
       i.click();
-    }, pb = btn("image", S11.photos.length ? t(`صوري (${S11.photos.length})`, `My photos (${S11.photos.length})`) : t("صور كاملة للوحة", "Whole photos for the board"), addPh, { act: "home-photos" });
+    }, pb = btn("image", S13.photos.length ? t(`صوري (${S13.photos.length})`, `My photos (${S13.photos.length})`) : t("صور كاملة للوحة", "Whole photos for the board"), addPh, { act: "home-photos" });
     const oneUp = () => {
       document.querySelectorAll(".pickf").forEach((e) => e.remove());
       const i = h("input", { type: "file", accept: "image/jpeg,image/png,image/webp,image/heic,image/heif", "data-act": "home-sticker-file", class: "pickf", tabindex: "-1" });
@@ -11100,11 +12197,11 @@ ${x}
       } }, h("div", { class: "mkv", "aria-hidden": "true" }, pic("was"), icon("next", 24), pic("now")), h("div", { class: "mkt" }, h("h2", {}, t("حوّلي صورتك إلى ستكر", "Turn your photo into a sticker")), h("p", {}, t("نشيل الخلفية ونحط حافة بيضاء. الصورة تبقى على جهازك.", "We remove the background and add a white edge. The photo stays on your device."))), h("div", { class: "mkb" }, btn("upload", t("ارفعي صورة", "Upload a photo"), oneUp, { act: "home-sticker", class: "cta" }), pb));
     };
     root.replaceChildren(h("div", { class: "st" }, h("section", { class: "show" }, h("header", { class: "top" }, h("h1", {}, t("لوحة أحلامي", "Vision Board Studio")), btn("text", L.lang === "ar" ? "English" : "العربية", () => setLang(L.lang === "ar" ? "en" : "ar"), { act: "lang", class: "lang" })), hold, h("button", { type: "button", class: "reroll", "data-act": "reroll", onclick: () => {
-      S11.seed++;
+      S13.seed++;
       draw();
-    } }, icon("magic"), t("ترتيب ثاني", "Another layout"))), h("section", { class: "pick" }, makeCard(), h("h2", {}, t("شنو حلمك بـ2027؟", "What is your 2027 dream?")), ar, h("h2", {}, t("أي ستايل يشبهك؟", "Which style is you?")), sy, h("h2", {}, t("القياس", "Size")), sz, h("div", { class: "row wd" }, h("label", { for: "word" }, t("عنوانك", "Your title")), word3), h("div", { class: "go" }, h("button", { type: "button", class: "btn pri", "data-act": "start", onclick: () => start(false) }, t("افتحي لوحتي وعدّليها", "Open and edit my board")), h("button", { type: "button", class: "btn", "data-act": "blank", onclick: () => start(true) }, t("لوحة فارغة", "Empty board"))), h("div", { class: "mine" }, h("h2", {}, t("مشاريعي", "My projects")), plist, h("button", { type: "button", class: "lnk", "data-act": "import", onclick: () => pk.click() }, t("فتح ملف مشروع محفوظ", "Open a saved project file")), pk), h("footer", { class: "legal" }, L.lang === "ar" ? h("div", { class: "fld" }, h("span", { class: "fl" }, "صيغة المخاطبة"), h("div", { class: "chips", role: "group", "aria-label": "صيغة المخاطبة" }, [["f", "أنثى"], ["m", "ذكر"]].map(([g2, n]) => h("button", { type: "button", class: "chip", "data-act": "voice-" + g2, "aria-pressed": String(V.g === g2), onclick: () => {
+    } }, icon("magic"), t("ترتيب ثاني", "Another layout"))), h("section", { class: "pick" }, makeCard(), h("h2", {}, t("شنو حلمك بـ2027؟", "What is your 2027 dream?")), ar2, h("h2", {}, t("أي ستايل يشبهك؟", "Which style is you?")), sy, h("h2", {}, t("القياس", "Size")), sz, h("div", { class: "row wd" }, h("label", { for: "word" }, t("عنوانك", "Your title")), word3), h("div", { class: "go" }, h("button", { type: "button", class: "btn pri", "data-act": "start", onclick: () => start(false) }, t("افتحي لوحتي وعدّليها", "Open and edit my board")), h("button", { type: "button", class: "btn", "data-act": "blank", onclick: () => start(true) }, t("لوحة فارغة", "Empty board"))), h("div", { class: "mine" }, h("h2", {}, t("مشاريعي", "My projects")), plist, h("button", { type: "button", class: "lnk", "data-act": "import", onclick: () => pk.click() }, t("فتح ملف مشروع محفوظ", "Open a saved project file")), pk), h("footer", { class: "legal" }, L.lang === "ar" ? h("div", { class: "fld" }, h("span", { class: "fl" }, "صيغة المخاطبة"), h("div", { class: "chips", role: "group", "aria-label": "صيغة المخاطبة" }, [["f", "أنثى"], ["m", "ذكر"]].map(([g2, n]) => h("button", { type: "button", class: "chip", "data-act": "voice-" + g2, "aria-pressed": String(V.g === g2), onclick: () => {
       setVoice(g2);
-      if (!S11.picked) S11.areas = null;
+      if (!S13.picked) S13.areas = null;
       home();
     } }, n)))) : "", h("p", {}, t("بدون حساب. لوحاتك وصورك تبقى على هذا الجهاز، وتنحذف إذا مسحتي بيانات المتصفح. نزّلي نسخة من المشروع للاحتياط.", "No account. Your boards and photos stay on this device and are lost if you clear browser data. Download a project copy as a backup.")), h("p", {}, t(`رسوم وبطاقات من إنتاج SPACE EYE. الصور مولّدة بالذكاء الاصطناعي، والأشخاص بيها خياليين. نسخة 0.4.5، بناء ${BUILD}.`, `Drawings and cards by SPACE EYE. Pictures are AI-generated and the people in them are fictional. Version 0.4.5, build ${BUILD}.`)), h("div", { class: "own", "data-act": "own" }, spaceEye(), h("b", {}, t("⁦© 2026 SPACE EYE⁩. جميع الحقوق محفوظة.", "© 2026 SPACE EYE. All rights reserved.")), h("span", {}, t("إنتاج: المهندس أنس محمود", "By Anas Mahmood"))), h("div", { class: "row lg2" }, h("button", { type: "button", class: "lnk", "data-act": "credits", onclick: credits }, t("مصادر الصور والحقوق", "Picture sources and rights")), h("button", { type: "button", class: "lnk", "data-act": "privacy", onclick: privacy }, t("الخصوصية", "Privacy")))))));
     const projs = async () => {
@@ -11217,7 +12314,7 @@ ${x}
     warmDownloads();
     await home();
     if (location.hash === "#privacy") privacy();
-    self.VBS = { segment, cutter, V, goalsFor, conceptsOf, HISHERS: { HERS, HIS }, ORDER: ORDER2, app, store: store_exports, compose, STYLES, ASSETS, PHRASES, GOALS, CATS, PLAN: plan_default, S: S11, ALL, ARTISTS: artists_data_default, ARTIST_ASSETS, FIGURES, matchArtist, asset, home, sanitize, search, members, build: BUILD, test: { fitText, cropped, outside, dpiOf, thumbURL, thumb: async (q) => {
+    self.VBS = { VERSE, MAJOR_LINES, MAJORS, matchMajor, searchPhrases, segment, cutter, V, goalsFor, conceptsOf, HISHERS: { HERS, HIS }, ORDER: ORDER2, app, store: store_exports, compose, STYLES, ASSETS, PHRASES, GOALS, CATS, PLAN: plan_default, S: S13, ALL, ARTISTS: artists_data_default, ARTIST_ASSETS, FIGURES, matchArtist, asset, home, sanitize, search, members, build: BUILD, test: { fitText, cropped, outside, dpiOf, thumbURL, thumb: async (q) => {
       await app.fonts();
       return thumb(q);
     }, place, layout, render, stickerItem, phraseItem, exportImage, exportPDF, splitSheet, boardCanvas: async (d, k2) => {
