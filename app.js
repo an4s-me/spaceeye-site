@@ -172,7 +172,7 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
 
   // src/core/voice.js
   var V = { g: "f" };
-  var W = Object.fromEntries(`حرّكي حرّك|أضيفي أضيف|ابدي ابدأ|إنتِ إنت|اختاري اختار|ارجعي ارجع|ارسمي ارسم|ارفعي ارفع|استعملي استعمل|اسحبي اسحب|اضغطي اضغط|اطبعي اطبع|اطبعيه اطبعه|افتحي افتح|افحصي افحص|اكتبي اكتب|اكتبيها اكتبها|المسي المس|المسيها المسها|فتأكدي فتأكد|تكملين تكمل|تعدلين تعدل|طبّقي طبّق|حددي حدد|انشري انشر|بدّلي بدّل|بدّليها بدّلها|تجمعين تجمع|تحذفين تحذف|تحذفينها تحذفها|تختارين تختار|تراجعي تراجع|تريدين تريد|تريدينها تريدها|تستعملينها تستعملها|تسحبين تسحب|تسوين تسوي|تضيفين تضيف|تطبعين تطبع|تطلعين تطلع|تعدلينها تعدلها|تعدّلينه تعدّله|تقصدين تقصد|تكتبيها تكتبها|تكدرين تكدر|تلصقين تلصق|تلكينها تلكاها|توصلين توصل|جرّبي جرّب|حطي حط|حطيها حطها|حوّليها حوّلها|خلّي خلّ|دوّري دوّر|رتّبي رتّب|رجّعيها رجّعها|زيدي زيد|سدي سد|شاركي شارك|شوفي شوف|شيلي شيل|صدّري صدّر|صغّري صغّر|صلّحي صلّح|طلبتِ طلبت|قسّميه قسّمه|قصي قص|قصّريه قصّره|قلّلي قلّل|قيسي قيس|كبّري كبّر|كمّلي كمّل|مسحتي مسحت|نزّلي نزّل|نشرتي نشرت|احذفي احذف|الصقي الصق|عدّليها عدّلها|فنانتك فنانك|غيّري غيّر|صلّحيها صلّحها|اطلبي اطلب|حدديها حددها|حددي حدد|صفّري صفّر|تفتحين تفتح|تشاركين تشارك|تختارينه تختاره|تدوسين تدوس|تسدين تسد|ترسلين ترسل|أنتِ أنت|خلّيه خلّه|صلّحيه صلّحه|الصقيه الصقه|انسخيه انسخه|تأكدي تأكد|أرفقيه أرفقه|أرفقي أرفق|نزّليه نزّله|أرسلي أرسل|راسلي راسل|خطّي خطّ|نعّمي نعّم|حوّلي حوّل|حوّليه حوّله|تلمسين تلمس|تشوفين تشوف|سوّي سوّ|دوسي دوس|ضغطتي ضغطت|ارفعيها ارفعها`.split("|").map((p2) => p2.split(" ")));
+  var W = Object.fromEntries(`حرّكي حرّك|رجّعي رجّع|ضيفي ضيف|تريدينه تريده|ترجعين ترجع|أضيفي أضيف|ابدي ابدأ|إنتِ إنت|اختاري اختار|ارجعي ارجع|ارسمي ارسم|ارفعي ارفع|استعملي استعمل|اسحبي اسحب|اضغطي اضغط|اطبعي اطبع|اطبعيه اطبعه|افتحي افتح|افحصي افحص|اكتبي اكتب|اكتبيها اكتبها|المسي المس|المسيها المسها|المسيه المسه|فتأكدي فتأكد|تكملين تكمل|تعدلين تعدل|طبّقي طبّق|حددي حدد|انشري انشر|بدّلي بدّل|بدّليها بدّلها|تجمعين تجمع|تحذفين تحذف|تحذفينها تحذفها|تختارين تختار|تراجعي تراجع|تريدين تريد|تريدينها تريدها|تستعملينها تستعملها|تسحبين تسحب|تسوين تسوي|تضيفين تضيف|تطبعين تطبع|تطلعين تطلع|تعدلينها تعدلها|تعدّلينه تعدّله|تقصدين تقصد|تكتبيها تكتبها|تكدرين تكدر|تلصقين تلصق|تلكينها تلكاها|توصلين توصل|جرّبي جرّب|حطي حط|حطيها حطها|حوّليها حوّلها|خلّي خلّ|دوّري دوّر|رتّبي رتّب|رجّعيها رجّعها|زيدي زيد|سدي سد|شاركي شارك|شوفي شوف|شيلي شيل|صدّري صدّر|صغّري صغّر|صلّحي صلّح|طلبتِ طلبت|قسّميه قسّمه|قصي قص|قصّريه قصّره|قلّلي قلّل|قيسي قيس|كبّري كبّر|كمّلي كمّل|مسحتي مسحت|نزّلي نزّل|نشرتي نشرت|احذفي احذف|الصقي الصق|عدّليها عدّلها|فنانتك فنانك|غيّري غيّر|صلّحيها صلّحها|اطلبي اطلب|حدديها حددها|حددي حدد|صفّري صفّر|تفتحين تفتح|تشاركين تشارك|تختارينه تختاره|تدوسين تدوس|تسدين تسد|ترسلين ترسل|أنتِ أنت|خلّيه خلّه|صلّحيه صلّحه|الصقيه الصقه|انسخيه انسخه|تأكدي تأكد|أرفقيه أرفقه|أرفقي أرفق|نزّليه نزّله|أرسلي أرسل|راسلي راسل|خطّي خطّ|نعّمي نعّم|حوّلي حوّل|حوّليه حوّله|تلمسين تلمس|تشوفين تشوف|سوّي سوّ|دوسي دوس|ضغطتي ضغطت|ارفعيها ارفعها`.split("|").map((p2) => p2.split(" ")));
   var LABEL = { "حفلة مغنيتي": "حفلة أحلامي", صديقاتي: "أصدقائي", "صديقات وذكريات": "أصدقاء وذكريات", "يوم البنات": "يوم الشباب", "جمال وعناية": "عناية رجالية", "مكياج وعناية": "عطور وعناية" };
   var OWN = { "طالبة جامعة": "طالب جامعة", "دكتورة المستقبل": "دكتور المستقبل", "طبيبة أسنان قريباً": "طبيب أسنان قريباً", "صيدلانية قريباً": "صيدلاني قريباً", "مهندسة مدني قريباً": "مهندس مدني قريباً", "مهندسة معمارية": "مهندس معماري", "مهندسة حاسبات": "مهندس حاسبات", "مبرمجة": "مبرمج", "مهندسة نفط": "مهندس نفط", "مهندسة ليزر": "مهندس ليزر", "محامية قريباً": "محامي قريباً", "ممرضة وأفتخر": "ممرض وأفتخر", "أول طبيبة بالعائلة": "أول طبيب بالعائلة", "صاحبة المشروع": "صاحب المشروع", "عروس 2027": "عريس 2027", "صديقات العمر": "أصدقاء العمر", "مهندسة قريباً": "مهندس قريباً", "أنام مرتاحة": "أنام مرتاح", "ممتنّة على كل شي": "ممتنّ على كل شي", "bride to be": "groom to be", "حفلة بنات": "حفلة شباب", "ويه البنات": "ويه الشباب", "يوم البنات": "يوم الشباب", "ارتاحي، سويتي اللي تگدرين عليه": "ارتاح، سويت اللي تگدر عليه", "فخورة بيك، وصلتي أبعد، كمّلي": "فخور بيك، وصلت أبعد، كمّل", "أول سيارة، وين نروح؟، أغاني الطريق، مفتاحي بجنطتي": "أول سيارة، وين نروح؟، أغاني الطريق، مفتاحي بجيبي", "الفستان، القاعة، المصورة، المسكة، الدعوات، شهر العسل": "البدلة، القاعة، المصور، المحابس، الدعوات، شهر العسل", "اسم المشروع، أول منتج، صور المنتجات، صفحة البيع، أول زبونة": "اسم المشروع، أول منتج، صور المنتجات، صفحة البيع، أول زبون", "قطع أقل، ألوان أهدأ، جنطة حلمي، كعب واحد مريح": "قطع أقل، ألوان أهدأ، ساعة حلمي، حذاء واحد مريح" };
   var word = (w2) => W[w2] || (w2[0] === "و" && W[w2.slice(1)] ? "و" + W[w2.slice(1)] : w2);
@@ -434,7 +434,7 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
     free(t3);
   }
   function dilate(c2, r, color, pad = Math.ceil(r)) {
-    const W3 = c2.width + pad * 2, H = c2.height + pad * 2, steps = r < 14 ? 1 : 3, q = r / steps, N8 = steps === 1 ? Math.max(16, Math.round(r * 2.2)) : 12;
+    const W3 = c2.width + pad * 2, H = c2.height + pad * 2, steps = r < 14 ? 1 : 3, q = r / steps, N7 = steps === 1 ? Math.max(16, Math.round(r * 2.2)) : 12;
     let o = mk(W3, H), x = o.getContext("2d");
     x.drawImage(c2, pad, pad);
     x.drawImage(c2, pad, pad);
@@ -443,8 +443,8 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
       o = mk(W3, H);
       x = o.getContext("2d");
       x.drawImage(p2, 0, 0);
-      for (let i = 0; i < N8; i++) {
-        const a = (i + k2 / 3) / N8 * Math.PI * 2;
+      for (let i = 0; i < N7; i++) {
+        const a = (i + k2 / 3) / N7 * Math.PI * 2;
         x.drawImage(p2, Math.cos(a) * q, Math.sin(a) * q);
       }
       free(p2);
@@ -455,6 +455,23 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
       x.fillRect(0, 0, o.width, o.height);
       x.globalCompositeOperation = "source-over";
     }
+    return o;
+  }
+  function dilateRound(c2, r, s, color, pad) {
+    const q = Math.ceil(s) + 2, a = dilate(c2, r + s, null, pad + q), inv = mk(a.width, a.height), x = inv.getContext("2d");
+    x.fillStyle = "#000";
+    x.fillRect(0, 0, inv.width, inv.height);
+    x.globalCompositeOperation = "destination-out";
+    x.drawImage(a, 0, 0);
+    free(a);
+    const b2 = dilate(inv, s, null, 0), o = mk(b2.width - 2 * q, b2.height - 2 * q), y = o.getContext("2d");
+    free(inv);
+    y.fillStyle = color;
+    y.fillRect(0, 0, o.width, o.height);
+    y.globalCompositeOperation = "destination-out";
+    y.drawImage(b2, -q, -q);
+    y.globalCompositeOperation = "source-over";
+    free(b2);
     return o;
   }
 
@@ -669,12 +686,12 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
         l.lines.forEach((t3, n) => {
           const w2 = l.ws[n] * e + l.ph * 1.7 * e, cx = lineX(n), cy = (y0 + l.asc + n * l.lh - 0.18) * e, h2 = 0.62 * e;
           x.beginPath();
-          const N8 = 5;
+          const N7 = 5;
           x.moveTo(cx - w2 / 2, cy - h2 / 2 + r() * h2 * 0.2);
           x.lineTo(cx + w2 / 2 - r() * h2 * 0.2, cy - h2 / 2 - h2 * 0.08);
-          for (let k2 = 1; k2 <= N8; k2++) x.lineTo(cx + w2 / 2 - (k2 % 2 ? 0 : h2 * 0.18), cy - h2 / 2 + h2 * k2 / N8);
+          for (let k2 = 1; k2 <= N7; k2++) x.lineTo(cx + w2 / 2 - (k2 % 2 ? 0 : h2 * 0.18), cy - h2 / 2 + h2 * k2 / N7);
           x.lineTo(cx - w2 / 2 + h2 * 0.15, cy + h2 / 2 + h2 * 0.06);
-          for (let k2 = N8 - 1; k2 > 0; k2--) x.lineTo(cx - w2 / 2 + (k2 % 2 ? 0 : h2 * 0.18), cy - h2 / 2 + h2 * k2 / N8);
+          for (let k2 = N7 - 1; k2 > 0; k2--) x.lineTo(cx - w2 / 2 + (k2 % 2 ? 0 : h2 * 0.18), cy - h2 / 2 + h2 * k2 / N7);
           x.closePath();
           x.fillStyle = P3;
           x.fill();
@@ -910,8 +927,8 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
     shadow(x, e, false);
     if (i.treat === "stamp") {
       x.globalCompositeOperation = "destination-out";
-      const q = rng(i.seed + 3), N8 = Math.min(900, Math.round(l.w * l.h * 42));
-      for (let k2 = 0; k2 < N8; k2++) {
+      const q = rng(i.seed + 3), N7 = Math.min(900, Math.round(l.w * l.h * 42));
+      for (let k2 = 0; k2 < N7; k2++) {
         x.globalAlpha = 0.35 + q() * 0.5;
         x.beginPath();
         x.arc(q() * W3, q() * H, e * (6e-3 + q() * 0.022), 0, 7);
@@ -981,10 +998,10 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
     const box = (a, b2, cc, d, rad = 0) => {
       x.beginPath();
       rad ? x.roundRect(a * u, b2 * u, cc * u, d * u, rad * u) : x.rect(a * u, b2 * u, cc * u, d * u);
-    }, fill = (col) => {
+    }, fill2 = (col) => {
       x.fillStyle = col;
       x.fill();
-    }, line2 = (a, b2, cc, d, col, lw = 0.4, dash) => {
+    }, line3 = (a, b2, cc, d, col, lw = 0.4, dash) => {
       x.save();
       if (dash) x.setLineDash(dash.map((q) => q * u));
       x.beginPath();
@@ -1008,18 +1025,18 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
       x.moveTo(a * u, (b2 + s * 0.9) * u);
       x.bezierCurveTo((a - s * 1.5) * u, (b2 - s * 0.05) * u, (a - s * 0.85) * u, (b2 - s * 1.15) * u, a * u, (b2 - s * 0.4) * u);
       x.bezierCurveTo((a + s * 0.85) * u, (b2 - s * 1.15) * u, (a + s * 1.5) * u, (b2 - s * 0.05) * u, a * u, (b2 + s * 0.9) * u);
-      fill(col);
+      fill2(col);
     };
     const scenery = (a, b2, cc, d, k2 = 0) => {
       if (art) {
         x.save();
         box(a, b2, cc, d);
         x.clip();
-        fill(A14);
+        fill2(A14);
         x.globalAlpha = 0.16;
         x.beginPath();
         x.arc((a + cc / 2) * u, (b2 + d / 2) * u, Math.min(cc, d) * 0.47 * u, 0, 7);
-        fill(P3);
+        fill2(P3);
         x.globalAlpha = 1;
         const aw = art.naturalWidth || art.width, ah = art.naturalHeight || art.height, q = Math.min(cc * 0.78 / aw, d * 0.82 / ah), e = Math.max(0.6, 1.1);
         x.shadowColor = "rgba(20,10,20,.35)";
@@ -1032,10 +1049,10 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
       x.save();
       box(a, b2, cc, d);
       x.clip();
-      fill(A14);
+      fill2(A14);
       x.beginPath();
       x.arc((a + cc * (0.32 + 0.36 * (k2 % 2))) * u, (b2 + d * 0.42) * u, Math.min(cc, d) * 0.24 * u, 0, 7);
-      fill(P3);
+      fill2(P3);
       x.globalAlpha = 0.85;
       x.beginPath();
       x.moveTo(a * u, (b2 + d) * u);
@@ -1043,7 +1060,7 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
       x.quadraticCurveTo((a + cc * 0.3) * u, (b2 + d * (0.5 + 0.1 * (k2 % 3))) * u, (a + cc * 0.6) * u, (b2 + d * 0.74) * u);
       x.quadraticCurveTo((a + cc * 0.8) * u, (b2 + d * 0.86) * u, (a + cc) * u, (b2 + d * 0.6) * u);
       x.lineTo((a + cc) * u, (b2 + d) * u);
-      fill(K5);
+      fill2(K5);
       x.restore();
     };
     switch (i.tpl) {
@@ -1059,8 +1076,8 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
         x.arc(70 * u, h2, n * u, 0, Math.PI, true);
         x.lineTo(0, h2);
         x.closePath();
-        fill(P3);
-        line2(70, 5, 70, hh - 5, K5, 0.35, [1.2, 1.4]);
+        fill2(P3);
+        line3(70, 5, 70, hh - 5, K5, 0.35, [1.2, 1.4]);
         box(2.2, 2.2, 65.6, hh - 4.4);
         x.strokeStyle = A14;
         x.lineWidth = 0.35 * u;
@@ -1083,7 +1100,7 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
       }
       case "playlist": {
         box(0, 0, 100, hh, 5);
-        fill(P3);
+        fill2(P3);
         scenery(9, 9, 82, 52);
         T9(i.a, S14(9), 71, 9, HF, K5, 80, al, sd);
         T9(i.b, S14(9), 80, 4.6, BF, A14, 80, al, sd);
@@ -1098,15 +1115,15 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
         break;
       }
       case "cover": {
-        fill(P3);
+        fill2(P3);
         box(0, 0, 100, hh);
-        fill(P3);
+        fill2(P3);
         scenery(0, 26, 100, hh * 0.66 - 26, 1);
         x.globalAlpha = 1;
         T9(i.a, 50, 15, 21, HF, A14, 86);
         const L4 = split(i.c).slice(0, 4);
         box(0, hh * 0.66, 100, hh * 0.34);
-        fill(P3);
+        fill2(P3);
         T9(i.b, 50, hh * 0.735, 11, HF, K5, 88);
         L4.forEach((q, n) => T9(q, n % 2 === (rtl ? 0 : 1) ? 74 : 26, hh * (0.83 + 0.07 * Math.floor(n / 2)), 4.6, BF, n % 3 ? K5 : A14, 42));
         code(rtl ? 6 : 78, hh * 0.945, 16, 4);
@@ -1115,7 +1132,7 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
       }
       case "day": {
         box(0, 3, 100, hh - 3, 5);
-        fill(P3);
+        fill2(P3);
         x.save();
         box(0, 3, 100, hh - 3, 5);
         x.clip();
@@ -1124,37 +1141,37 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
         x.restore();
         for (const q of [24, 76]) {
           box(q - 2, 0, 4, 11, 2);
-          fill(K5);
+          fill2(K5);
         }
         T9(i.a, 50, 18, 11, BF, P3, 80);
         T9(i.b, 50, 60, 50, "Abril Fatface", K5, 80);
-        line2(16, 88, 84, 88, A14, 0.6);
+        line3(16, 88, 84, 88, A14, 0.6);
         T9(i.c, 50, hh - 13, 9, HF, A14, 84);
         break;
       }
       case "saving": {
         box(0, 0, 100, hh, 5);
-        fill(P3);
+        fill2(P3);
         T9(i.a, S14(7), 12, 9, HF, K5, 62, al, sd);
         T9(i.b, S14(7), 24, 5.4, BF, A14, 62, al, sd);
         T9(Math.round(i.n) + "%", rtl ? 7 : 93, 17, 15, "Bebas Neue", A14, 28, 0, rtl ? 0 : 1);
-        const N8 = 10, cw = 86 / N8, on = Math.round(i.n / 100 * N8);
-        for (let k2 = 0; k2 < N8; k2++) {
+        const N7 = 10, cw = 86 / N7, on = Math.round(i.n / 100 * N7);
+        for (let k2 = 0; k2 < N7; k2++) {
           const cx = rtl ? 93 - cw * (k2 + 0.5) : 7 + cw * (k2 + 0.5);
           x.beginPath();
           x.arc(cx * u, 41 * u, 3.4 * u, 0, 7);
           x.lineWidth = 0.5 * u;
           x.strokeStyle = A14;
-          if (k2 < on) fill(A14);
+          if (k2 < on) fill2(A14);
           x.stroke();
           if (k2 < on) heart2(cx, 41, 1.5, P3);
         }
-        line2(7, 50, 93, 50, K5, 0.25, [1, 1.4]);
+        line3(7, 50, 93, 50, K5, 0.25, [1, 1.4]);
         break;
       }
       case "boarding": {
         box(0, 0, 100, hh, 3);
-        fill(P3);
+        fill2(P3);
         x.save();
         box(0, 0, 100, hh, 3);
         x.clip();
@@ -1165,23 +1182,23 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
         T9(i.a, rtl ? 60 : 17, 21, 10, HF, K5, 24);
         T9(i.b, rtl ? 17 : 60, 21, 10, HF, K5, 28);
         const d = rtl ? -1 : 1, mx = 38.5;
-        line2(mx - 7 * d, 21, mx + 6 * d, 21, A14, 0.6, [1.4, 1.4]);
+        line3(mx - 7 * d, 21, mx + 6 * d, 21, A14, 0.6, [1.4, 1.4]);
         x.beginPath();
         x.moveTo((mx + 8 * d) * u, 21 * u);
         x.lineTo((mx + 4 * d) * u, 18.6 * u);
         x.lineTo((mx + 4 * d) * u, 23.4 * u);
-        fill(A14);
+        fill2(A14);
         T9(i.c, 38.5, 34.5, 4, BF, K5, 66);
-        line2(76, 11, 76, hh - 2, K5, 0.35, [1.2, 1.4]);
+        line3(76, 11, 76, hh - 2, K5, 0.35, [1.2, 1.4]);
         code(80, 13, 15, 18);
         T9("2027", 87.5, 37, 5.4, "Bebas Neue", A14, 15);
         break;
       }
       case "note": {
         box(0, 0, 100, hh, 6);
-        fill(P3);
+        fill2(P3);
         box(rtl ? 82 : 4, hh / 2 - 7, 14, 14, 4);
-        fill(A14);
+        fill2(A14);
         heart2(rtl ? 89 : 11, hh / 2 - 0.2, 3.4, P3);
         T9(i.a, rtl ? 78 : 22, hh * 0.36, 6, HF, K5, 56, 0, sd);
         T9(i.b, rtl ? 78 : 22, hh * 0.67, 4.6, BF, K5, 70, 0, sd);
@@ -1190,9 +1207,9 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
       }
       case "list": {
         box(0, 0, 100, hh, 2);
-        fill(P3);
+        fill2(P3);
         T9(i.a, 50, 15, 11, HF, A14, 84);
-        line2(12, 24, 88, 24, K5, 0.4);
+        line3(12, 24, 88, 24, K5, 0.4);
         const L4 = split(i.c).slice(0, 7), st4 = Math.min(16, (hh - 34) / Math.max(1, L4.length)), on = Math.round(i.n / 100 * L4.length);
         L4.forEach((q, n) => {
           const y = 34 + st4 * n, bx = rtl ? 82 : 11;
@@ -1209,13 +1226,13 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
             x.stroke();
           }
           T9(q, rtl ? 77 : 23, y, 6.4, rtl ? "Playpen Sans Arabic" : "Caveat", K5, 66, 0, sd);
-          line2(rtl ? 11 : 23, y + 5.4, rtl ? 77 : 89, y + 5.4, K5 + "55", 0.25);
+          line3(rtl ? 11 : 23, y + 5.4, rtl ? 77 : 89, y + 5.4, K5 + "55", 0.25);
         });
         break;
       }
       case "invite": {
         box(0, 0, 100, hh);
-        fill(P3);
+        fill2(P3);
         x.beginPath();
         x.moveTo(12 * u, (hh - 9) * u);
         x.lineTo(12 * u, 50 * u);
@@ -1233,7 +1250,7 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
           x.beginPath();
           x.ellipse(0, 0, s * 1.6 * u, s * 0.7 * u, k2, 0, 7);
           x.globalAlpha = 0.75;
-          fill(k2 % 2 ? A14 : K5);
+          fill2(k2 % 2 ? A14 : K5);
           x.restore();
         }
         x.globalAlpha = 1;
@@ -1248,7 +1265,7 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
       }
       case "booth": {
         box(0, 0, 100, hh);
-        fill(P3);
+        fill2(P3);
         const n = 4, gh = (hh - 40) / n;
         for (let k2 = 0; k2 < n; k2++) scenery(8, 8 + k2 * gh, 84, gh - 6, k2);
         T9(i.a, 50, hh - 17, 15, rtl ? "Playpen Sans Arabic" : "Caveat", K5, 86);
@@ -1256,10 +1273,10 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
       }
       case "postcard": {
         box(0, 0, 100, hh);
-        fill(P3);
+        fill2(P3);
         scenery(4, 4, 50, hh - 8, 2);
         T9(i.a, 77, 17, 8.5, HF, A14, 38);
-        line2(60, 25, 94, 25, K5, 0.25);
+        line3(60, 25, 94, 25, K5, 0.25);
         const L4 = split(i.b).slice(0, 3);
         L4.forEach((q, n) => T9(q, 77, 33 + n * 8, 5, rtl ? "Playpen Sans Arabic" : "Caveat", K5, 38));
         T9(i.c, 77, hh - 7, 4, BF, A14, 38);
@@ -1267,7 +1284,7 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
       }
       case "pin": {
         box(0, 0, 100, hh, 5);
-        fill(P3);
+        fill2(P3);
         x.save();
         box(0, 0, 100, hh, 5);
         x.clip();
@@ -1286,7 +1303,7 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
         x.arc(px * u, 19 * u, 9 * u, Math.PI * 0.85, Math.PI * 0.15);
         x.lineTo(px * u, 40 * u);
         x.closePath();
-        fill(A14);
+        fill2(A14);
         heart2(px, 18.4, 3.6, P3);
         T9(i.a, rtl ? 68 : 32, 19, 11, HF, K5, 60, 0, sd);
         T9(i.b, rtl ? 68 : 32, 33, 5.4, BF, A14, 60, 0, sd);
@@ -1295,7 +1312,7 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
       case "sign": {
         const X0 = 2, Y0 = 2, W0 = 96, H0 = hh - 4;
         box(X0, Y0, W0, H0, 7);
-        fill(P3);
+        fill2(P3);
         box(X0 + 6.5, Y0 + 6.5, W0 - 13, H0 - 13, 3);
         x.strokeStyle = A14;
         x.lineWidth = 0.6 * u;
@@ -1303,7 +1320,7 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
         const n = 15, m = Math.round(n * (H0 - 7) / (W0 - 7)), dot = (a, b2) => {
           x.beginPath();
           x.arc(a * u, b2 * u, 1.35 * u, 0, 7);
-          fill(A14);
+          fill2(A14);
         };
         for (let k2 = 0; k2 <= n; k2++) {
           const a = X0 + 3.5 + (W0 - 7) * k2 / n;
@@ -1325,7 +1342,7 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
       }
       case "scarf": {
         box(5, 0, 90, hh);
-        fill(P3);
+        fill2(P3);
         for (const e of [0, 1]) {
           const S22 = (a, w22) => {
             x.fillStyle = A14;
@@ -1452,7 +1469,7 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
     const id = "k" + ++uid;
     return `<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs><g clip-path="url(#${id})">${s.flat(9).join("")}</g>`;
   };
-  var T3 = (str2, font, size, x, y, fill, o = {}) => {
+  var T3 = (str2, font, size, x, y, fill2, o = {}) => {
     const F2 = glyphs_default[font], k2 = size / 1e3;
     let w2 = 0;
     const out = [], sp2 = (o.sp || 0) / k2;
@@ -1467,7 +1484,7 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
       w2 += q[0] + sp2;
     }
     const ax = o.a === "l" ? 0 : o.a === "r" ? -w2 * k2 : -w2 * k2 / 2;
-    return `<g transform="translate(${f1(x + ax)} ${y}) scale(${k2})" fill="${fill}" ${o.x || ""}>${out.join("")}</g>`;
+    return `<g transform="translate(${f1(x + ax)} ${y}) scale(${k2})" fill="${fill2}" ${o.x || ""}>${out.join("")}</g>`;
   };
   var petals = (cx, cy, r, n, w2, col, cut2 = c) => {
     let s = "";
@@ -2383,8 +2400,8 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
   DT("y27-gold", "2027 ذهبي", "2027 gold", "2027 ذهب فخم luxe", "luxe,vintage", () => [c(R(8, 8, 244, 104, 4), "#17152b"), ln(R(16, 16, 228, 88, 2), C.gold, 2), T3("2027", "F", 84, 130, 88, "#8a5a14", { sp: 4 }), T3("2027", "F", 84, 128, 85, C.mus, { sp: 4 }), [[30, 30], [230, 30], [30, 90], [230, 90]].map(([x, y]) => p(star(x, y, 9, 2.6, 4), C.butter))], [260, 120]);
   DT("y27-stamp", "ختم 2027", "2027 rubber stamp", "2027 ختم stamp", "editorial,student,kraft", () => [ro(-8, 110, 55, ln(R(12, 14, 196, 82, 8), C.red, 7), ln(R(22, 24, 176, 62, 4), C.red, 2.5), T3("2027", "A", 58, 110, 78, C.red, { sp: 9 }))], [220, 112]);
   DT("y27-varsity", "2027 جامعي", "2027 varsity patch", "2027 جامعة تخرج college", "student,bold", () => [c("M20 30Q130 -4 240 30V104Q130 138 20 104z", C.navy), ln("M28 36Q130 6 232 36V98Q130 128 28 98z", C.mus, 3), T3("2027", "A", 72, 130, 92, C.mus, { sp: 6 }), T3("CLASS OF", "A", 15, 130, 25, C.white, { sp: 3 })], [260, 134]);
-  var cal = (id, ar2, en, name, first, days, k2) => DT(id, ar2, en, "تقويم شهر جدول calendar " + name, "student,minimal,pastel", () => [c(R(8, 14, 184, 180, 6), C.white), c("M8 20q0 -6 6 -6H186q6 0 6 6V56H8z", k2), T3(name, "A", 26, 100, 46, C.white, { sp: 3 }), [40, 76, 124, 160].map((x) => [c(O(x, 14, 5), C.ink), ln(`M${x} 4v12`, C.gray, 4)]), Array.from({ length: days }, (_, i) => {
-    const q = i + first;
+  var cal = (id, ar2, en, name, first2, days, k2) => DT(id, ar2, en, "تقويم شهر جدول calendar " + name, "student,minimal,pastel", () => [c(R(8, 14, 184, 180, 6), C.white), c("M8 20q0 -6 6 -6H186q6 0 6 6V56H8z", k2), T3(name, "A", 26, 100, 46, C.white, { sp: 3 }), [40, 76, 124, 160].map((x) => [c(O(x, 14, 5), C.ink), ln(`M${x} 4v12`, C.gray, 4)]), Array.from({ length: days }, (_, i) => {
+    const q = i + first2;
     return T3(String(i + 1), "A", 13, 26 + q % 7 * 24.6, 80 + Math.floor(q / 7) * 21, q % 7 === 6 ? k2 : C.ink);
   })], [200, 200]);
   cal("cal-jan", "تقويم كانون الثاني 2027", "January 2027 calendar", "JANUARY", 6, 31, C.red);
@@ -2559,10 +2576,10 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
     return [`<defs>${defs.join("")}</defs>`, body];
   } });
   var S5 = maker(A5, "tech");
-  var P = (d, fill, x = "") => `<path d="${d}" fill="${fill}" ${x}/>`;
+  var P = (d, fill2, x = "") => `<path d="${d}" fill="${fill2}" ${x}/>`;
   var K3 = (d, s, w2, x = "") => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w2}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
   var G = (t3, ...c2) => `<g ${t3}>${c2.flat(9).join("")}</g>`;
-  var T4 = (x, y, s, t3, fill, w2 = 300) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-weight="${w2}" font-size="${s}" fill="${fill}">${t3}</text>`;
+  var T4 = (x, y, s, t3, fill2, w2 = 300) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-weight="${w2}" font-size="${s}" fill="${fill2}">${t3}</text>`;
   var STEEL = [[0, "#6f7480"], [0.12, "#f3f5f8"], [0.3, "#a9aeb9"], [0.55, "#e4e7ec"], [0.8, "#8d929e"], [1, "#d5d8de"]];
   var GOLD = [[0, "#8d7762"], [0.12, "#fdf4e9"], [0.3, "#c4ad95"], [0.55, "#efe2d2"], [0.8, "#a38c75"], [1, "#e2d2bf"]];
   var dusk = (k2, n, x, y, w2, h2, clip2, o = {}) => {
@@ -2696,7 +2713,7 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
   var A6 = [];
   var S6 = maker(A6, "style");
   var flip = (w2, ...c2) => G(`transform="translate(${w2} 0) scale(-1 1)"`, ...c2);
-  var soft = (k2, n, d, fill, blur, o) => P(d, fill, `opacity="${o}" filter="${k2.blur(n, blur)}"`);
+  var soft = (k2, n, d, fill2, blur, o) => P(d, fill2, `opacity="${o}" filter="${k2.blur(n, blur)}"`);
   var inside = (k2, n, d, ...c2) => G(`clip-path="${k2.clip(n, ...[d].flat())}"`, ...c2);
   var stitch = (d, c2 = "#e8c9a4", w2 = 1.8, o = 0.8) => K3(d, c2, w2, `stroke-dasharray="6 5" opacity="${o}"`);
   S6("suit", "بدلة عريس واقعية", "Groom’s suit, realistic", "suit wedding engagement fashion", "luxury,editorial,film", 480, 600, (k2) => {
@@ -2974,7 +2991,7 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
   var A7 = [];
   var S7 = maker(A7, "study");
   var st = "academia,clean,editorial";
-  var soft2 = (k2, n, d, fill, blur, o) => P(d, fill, `opacity="${o}" filter="${k2.blur(n, blur)}"`);
+  var soft2 = (k2, n, d, fill2, blur, o) => P(d, fill2, `opacity="${o}" filter="${k2.blur(n, blur)}"`);
   var inside2 = (k2, n, d, ...c2) => G(`clip-path="${k2.clip(n, d)}"`, ...c2);
   S7("hardhat", "خوذة مهندس واقعية", "Engineer’s helmet, realistic", "engineering civil university", st, 520, 360, (k2) => {
     const d = "M70 262C60 130 140 44 262 40 390 42 462 134 452 262z", br = "M40 256C120 236 404 236 482 256 506 266 510 292 488 300 360 318 160 318 34 300 14 290 16 266 40 256z";
@@ -3012,13 +3029,13 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
   // src/library/cars.js
   var A8 = [];
   var S8 = maker(A8, "car");
-  var soft3 = (k2, n, d, fill, blur, o) => P(d, fill, `opacity="${o}" filter="${k2.blur(n, blur)}"`);
+  var soft3 = (k2, n, d, fill2, blur, o) => P(d, fill2, `opacity="${o}" filter="${k2.blur(n, blur)}"`);
   var inside3 = (k2, n, d, ...c2) => G(`clip-path="${k2.clip(n, d)}"`, ...c2);
   var polar = (x, y, r, a) => `${f12(x + Math.cos(a) * r)} ${f12(y + Math.sin(a) * r)}`;
   function wheel2(k2, n, x, y, r, o) {
-    const q = r * (o.rim || 0.74), c2 = o.c || ["#eef0f4", "#8b909c"], sp2 = [], N8 = o.n || 5;
-    for (let i = 0; i < N8; i++) for (const s of o.split ? [-0.5, 0.5] : [0]) {
-      const a = i / N8 * Math.PI * 2 - Math.PI / 2 + s * (o.split || 0), w2 = o.w || 0.16, t3 = o.twist || 0;
+    const q = r * (o.rim || 0.74), c2 = o.c || ["#eef0f4", "#8b909c"], sp2 = [], N7 = o.n || 5;
+    for (let i = 0; i < N7; i++) for (const s of o.split ? [-0.5, 0.5] : [0]) {
+      const a = i / N7 * Math.PI * 2 - Math.PI / 2 + s * (o.split || 0), w2 = o.w || 0.16, t3 = o.twist || 0;
       sp2.push(`M${polar(x, y, q * 0.16, a - w2 * 1.9)}L${polar(x, y, q * 0.95, a + t3 - w2 * 0.62)}L${polar(x, y, q * 0.95, a + t3 + w2 * 0.62)}L${polar(x, y, q * 0.16, a + w2 * 1.9)}z`);
     }
     return [
@@ -3053,8 +3070,8 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
       wheel2(k2, "wb", x2, y, r, o.wh)
     ];
   }
-  var lampF = (k2, n, d, x0, x1, y0, y1, line2) => [P(d, k2.lg(n, x0, y0, x1, y1, [[0, "#3a4250"], [0.5, "#aeb8c6"], [1, "#f6f9fc"]]), 'stroke="#14161a" stroke-width="1.6"'), K3(line2, "#fff", 4), soft3(k2, n + "g", line2.replace("M", "M") + "", "none", 3, 0)];
-  var lampR = (k2, n, d, line2) => [P(d, k2.lg(n, 0, 0, 60, 0, [[0, "#ff5a4d"], [1, "#7c0c10"]]), 'stroke="#3d0508" stroke-width="1.4"'), K3(line2, "#ffb1a6", 2.4, 'opacity=".95"')];
+  var lampF = (k2, n, d, x0, x1, y0, y1, line3) => [P(d, k2.lg(n, x0, y0, x1, y1, [[0, "#3a4250"], [0.5, "#aeb8c6"], [1, "#f6f9fc"]]), 'stroke="#14161a" stroke-width="1.6"'), K3(line3, "#fff", 4), soft3(k2, n + "g", line3.replace("M", "M") + "", "none", 3, 0)];
+  var lampR = (k2, n, d, line3) => [P(d, k2.lg(n, 0, 0, 60, 0, [[0, "#ff5a4d"], [1, "#7c0c10"]]), 'stroke="#3d0508" stroke-width="1.4"'), K3(line3, "#ffb1a6", 2.4, 'opacity=".95"')];
   var WHITE = ["#ffffff", "#e9ebee", "#c3c7ce", "#80858f"];
   var BLACK = ["#6d7079", "#34363c", "#1d1e22", "#08090b"];
   var RED = ["#ff7d6b", "#c7202a", "#8a0f1a", "#3f040a"];
@@ -4794,7 +4811,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         return false;
       }
       return !FILL.has(x);
-    }), kept = w2.length ? w2 : raw.filter((x) => EVERYDAY.has(x)), s = kept.join("");
+    }), kept2 = w2.length ? w2 : raw.filter((x) => EVERYDAY.has(x)), s = kept2.join("");
     if (!s) return none;
     const bare = raw.filter((x) => !FAN.has(x)).join("");
     if (SURE.has(bare)) return { hits: SURE.get(bare), sure: true, how: "exact" };
@@ -4804,10 +4821,10 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       return { hits, sure: fan || !known && !EVERYDAY.has(s), how: "loose" };
     }
     const found = [];
-    for (let i = 0; i < kept.length; ) {
-      let n = Math.min(4, kept.length - i);
+    for (let i = 0; i < kept2.length; ) {
+      let n = Math.min(4, kept2.length - i);
       for (; n > 0; n--) {
-        const h2 = SURE.get(kept.slice(i, i + n).join(""));
+        const h2 = SURE.get(kept2.slice(i, i + n).join(""));
         if (h2) {
           h2.forEach((a) => found.includes(a) || found.push(a));
           break;
@@ -4816,7 +4833,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       i += Math.max(1, n);
     }
     if (found.length) return { hits: found, sure: true, how: "inside" };
-    if (s.length >= 5 && !kept.some((x) => wordConcepts(x).how === "word")) {
+    if (s.length >= 5 && !kept2.some((x) => wordConcepts(x).how === "word")) {
       let best = 9, hits = [];
       for (const [k2, l] of SURE) {
         if (k2.length < 5) continue;
@@ -4830,7 +4847,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       }
       if (hits.length) return { hits, sure: hits.length === 1, how: "typo" };
     }
-    if (s.length >= 3 && kept.length === raw.length && !kept.some((x) => wordConcepts(x).how === "word")) {
+    if (s.length >= 3 && kept2.length === raw.length && !kept2.some((x) => wordConcepts(x).how === "word")) {
       const hits = [];
       for (const [k2, l] of SURE) if (k2.startsWith(s)) l.forEach((a) => hits.includes(a) || hits.push(a));
       if (hits.length) return { hits: hits.slice(0, 6), sure: false, how: "typing" };
@@ -5047,12 +5064,15 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     decode: () => decode,
     del: () => del,
     dropProject: () => dropProject,
+    forget: () => forget,
     get: () => get,
     image: () => image,
     init: () => init,
     keys: () => keys,
     put: () => put2,
     saveBlob: () => saveBlob,
+    sizeOf: () => sizeOf,
+    view: () => view,
     volatile: () => volatile
   });
   var db = null;
@@ -5102,6 +5122,48 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     p2.catch(() => bmp.delete(id));
     return p2;
   }
+  var VIEW = 1400;
+  var sizes = /* @__PURE__ */ new Map();
+  async function sizeOf(id) {
+    if (!sizes.has(id)) {
+      const r = await get("blobs", id);
+      if (!r) return null;
+      if (r.w && r.h) sizes.set(id, [r.w, r.h]);
+      else {
+        const b2 = await image(id);
+        sizes.set(id, [b2.width || b2.naturalWidth, b2.height || b2.naturalHeight]);
+      }
+    }
+    return sizes.get(id);
+  }
+  async function view(id, px) {
+    const z = await sizeOf(id);
+    if (!z) return null;
+    const k2 = VIEW / Math.max(...z);
+    if (k2 > 0.75 || px > z[0] * k2 * 1.05 || bmp.has(id)) return image(id);
+    const key2 = id + "~";
+    if (bmp.has(key2)) return bmp.get(key2);
+    const p2 = (async () => {
+      const r = await get("blobs", id), blob = new Blob([r.buf], { type: r.type });
+      try {
+        return await createImageBitmap(blob, { resizeWidth: Math.round(z[0] * k2), resizeHeight: Math.round(z[1] * k2), resizeQuality: "high" });
+      } catch {
+        return image(id);
+      }
+    })();
+    bmp.set(key2, p2);
+    p2.catch(() => bmp.delete(key2));
+    return p2;
+  }
+  var forget = (ids) => {
+    for (const id of [...ids].flatMap((q) => [q, q + "~"])) {
+      const p2 = bmp.get(id);
+      if (!p2) continue;
+      bmp.delete(id);
+      p2.then((b2) => b2?.close?.()).catch(() => {
+      });
+    }
+  };
   async function decode(blob) {
     if (self.createImageBitmap) {
       try {
@@ -5130,6 +5192,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     for (const k2 of await keys("blobs")) if (!used.has(k2)) {
       await del("blobs", k2);
       bmp.delete(k2);
+      bmp.delete(k2 + "~");
     }
   }
 
@@ -5238,7 +5301,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       sw = s.naturalWidth || s.width;
       sh2 = s.naturalHeight || s.height;
     } else {
-      s = await image(i.img);
+      s = await (full ? image(i.img) : view(i.img, W3 / (i.crop ? i.crop.w : 1)));
       if (!s) return missing(c2, x);
       sw = s.width;
       sh2 = s.height;
@@ -5422,7 +5485,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       ay += up;
     }
     if (i.out > 0) {
-      const r = i.out * ppc, p2 = Math.ceil(r) + 1, hard = i.type === "image" && (!i.frame || i.frame === "none") ? solid(c2) : null, o = dilate(hard || c2, r, i.outc, p2);
+      const r = i.out * ppc, p2 = Math.ceil(r) + 1, hard = i.type === "image" && (!i.frame || i.frame === "none") ? solid(c2) : null, o = i.outr ? dilateRound(hard || c2, r, i.outr * ppc, i.outc, p2) : dilate(hard || c2, r, i.outc, p2);
       hard && free(hard);
       o.getContext("2d").drawImage(c2, p2, p2);
       free(c2);
@@ -5464,15 +5527,15 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     return o;
   }
   var lookKey = (i) => {
-    const { x, y, op, lock: lock2, group, id, hidden, pw, role, name, base: base2, fs, hand, cutok, apart: apart2, was, ...r } = i;
+    const { x, y, op, lock: lock2, group, id, hidden, pw, role, name, base: base2, fs, hand, cutok, apart: apart3, was, ...r } = i;
     r.rot = Math.round(i.rot / 12);
     return JSON.stringify(r);
   };
   async function sourcePPC(i) {
     if (i.type === "image") {
-      const s = await image(i.img);
+      const s = await sizeOf(i.img);
       if (!s) return 0;
-      return (i.crop ? i.crop.w : 1) * s.width / (i.w * (i.frame === "polaroid" ? 0.88 : 1));
+      return (i.crop ? i.crop.w : 1) * s[0] / (i.w * (i.frame === "polaroid" ? 0.88 : 1));
     }
     if (i.type === "sticker") {
       const a = asset(i.asset);
@@ -5732,7 +5795,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     if (!r || typeof r !== "object") return null;
     const type = one(r.type, ["sticker", "image", "text", "shape", "card"], null);
     if (!type) return null;
-    const i = { id: idOk(r.id) ? r.id : uid2(), type, x: num2(r.x, -500, 1e3, 5), y: num2(r.y, -500, 1e3, 5), w: num2(r.w, 0.3, 400, 5), h: num2(r.h, 0.1, 400, 5), rot: num2(r.rot, -1e5, 1e5, 0) % 360, op: num2(r.op, 0.05, 1, 1), flip: !!r.flip, lock: !!r.lock, group: idOk(r.group) ? r.group : "", out: num2(r.out, 0, 1, 0), outc: hex(r.outc, "#ffffff"), sh: num2(r.sh, 0, 1, 0.5), role: one(r.role, ["", "decor"], ""), fin: one(r.fin, FINISHES, "auto") };
+    const i = { id: idOk(r.id) ? r.id : uid2(), type, x: num2(r.x, -500, 1e3, 5), y: num2(r.y, -500, 1e3, 5), w: num2(r.w, 0.3, 400, 5), h: num2(r.h, 0.1, 400, 5), rot: num2(r.rot, -1e5, 1e5, 0) % 360, op: num2(r.op, 0.05, 1, 1), flip: !!r.flip, lock: !!r.lock, group: idOk(r.group) ? r.group : "", out: num2(r.out, 0, 1, 0), outc: hex(r.outc, "#ffffff"), ...num2(r.outr, 0, 0.6, 0) ? { outr: num2(r.outr, 0, 0.6, 0) } : {}, sh: num2(r.sh, 0, 1, 0.5), role: one(r.role, ["", "decor"], ""), fin: one(r.fin, FINISHES, "auto") };
     if (r.pw) i.pw = num2(r.pw, 0.5, 200, 0) || void 0;
     if (r.hidden) i.hidden = true;
     if (r.cutok) i.cutok = true;
@@ -6154,12 +6217,12 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
           const c2 = this.bounds(), [u, v] = this.toCm(p2.x, p2.y), q = -c2.rot * Math.PI / 180, dx = u - c2.x, dy = v - c2.y;
           return Math.abs(dx * Math.cos(q) - dy * Math.sin(q)) < c2.w / 2 && Math.abs(dx * Math.sin(q) + dy * Math.cos(q)) < c2.h / 2;
         });
-        const near2 = !onSel && this.sel.size && (() => {
+        const near3 = !onSel && this.sel.size && (() => {
           const c2 = this.bounds(), k2 = U * this.v.z;
           if (!c2 || Math.max(c2.w, c2.h) * k2 > 120 || !this.selected().some((i2) => !i2.lock)) return false;
           return Math.hypot((a.x + b2.x) / 2 - (c2.x * k2 + this.v.x), (a.y + b2.y) / 2 - (c2.y * k2 + this.v.y)) < 70;
         })();
-        this.begin(onSel || near2 ? "pinch" : "zoom", { d: Math.hypot(a.x - b2.x, a.y - b2.y) || 1, a: Math.atan2(b2.y - a.y, b2.x - a.x), mx: (a.x + b2.x) / 2, my: (a.y + b2.y) / 2, v0: { ...this.v } });
+        this.begin(onSel || near3 ? "pinch" : "zoom", { d: Math.hypot(a.x - b2.x, a.y - b2.y) || 1, a: Math.atan2(b2.y - a.y, b2.x - a.x), mx: (a.x + b2.x) / 2, my: (a.y + b2.y) / 2, v0: { ...this.v } });
         return;
       }
       if (this.pts.size > 2) return;
@@ -6182,7 +6245,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
           this.k.under?.(x, y, true);
         }
       }, 520);
-      const small2 = e.pointerType === "touch" && this.sel.size === 1 && !this.multi && !e.shiftKey ? this.selected()[0] : null, i = (small2 && Math.min(small2.w, small2.h) * U * this.v.z < 60 && this.inside([small2], x, y, 12) ? small2 : null) || this.hit(x, y, e.pointerType === "touch" ? 6 : 0), add2 = e.shiftKey || this.multi;
+      const small3 = e.pointerType === "touch" && this.sel.size === 1 && !this.multi && !e.shiftKey ? this.selected()[0] : null, i = (small3 && Math.min(small3.w, small3.h) * U * this.v.z < 60 && this.inside([small3], x, y, 12) ? small3 : null) || this.hit(x, y, e.pointerType === "touch" ? 6 : 0), add2 = e.shiftKey || this.multi;
       if (i) {
         const was = this.sel.has(i.id);
         if (add2) {
@@ -6247,9 +6310,9 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       } else if (g2.type === "scale") this.xform(clamp(Math.hypot(p2.x - g2.cx, p2.y - g2.cy) / g2.r0, 0.05, 20), 0, 0, 0);
       else if (g2.type === "rotate") {
         let a = (Math.atan2(p2.y - g2.cy, p2.x - g2.cx) - g2.a0) * 180 / Math.PI;
-        const base2 = g2.b.rot + a, near2 = Math.round(base2 / 45) * 45;
+        const base2 = g2.b.rot + a, near3 = Math.round(base2 / 45) * 45;
         if (e.shiftKey) a = Math.round(base2 / 15) * 15 - g2.b.rot;
-        else if (Math.abs(base2 - near2) < 3) a = near2 - g2.b.rot;
+        else if (Math.abs(base2 - near3) < 3) a = near3 - g2.b.rot;
         this.xform(1, a, 0, 0);
       } else if (g2.type === "pinch" && P3[1]) {
         g2.moved = true;
@@ -6712,7 +6775,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       sh2(0, W3 * 0.2, H * 0.16, W3 * 0.36, W3 * 0.4, -4);
       sh2(2, W3 * 0.82, H * 0.84, W3 * 0.34, W3 * 0.4, 5);
     }
-    const small2 = ar2 < 0.62;
+    const small3 = ar2 < 0.62;
     const fitIn = (i) => {
       const [aw, ah] = aabb(i.w, i.h, i.rot);
       i.x = Math.min(W3 - mg - aw / 2, Math.max(mg + aw / 2, i.x));
@@ -6721,7 +6784,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     }, quote = rows2 * cols - 2;
     for (let y = 0; y < rows2; y++) for (let x = 0; x < cols; x++) {
       const cx = mg + cw * (x + 0.5) + j(cw * 0.03), cy = yOf(y) + j(chh * 0.03) + (x % 2 ? chh * 0.02 : -chh * 0.02), isPic2 = (x + y) % 2 === 0 && pn < Math.max(4, photos2.length);
-      if (y * cols + x === quote && !small2) {
+      if (y * cols + x === quote && !small3) {
         const p2 = nextPh();
         if (p2) {
           mid.push(fitIn(place(say2(p2, { wrap: 0 }), cx, cy, cw * 1, chh * 0.62, j(S14.tilt))));
@@ -6767,21 +6830,21 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     });
     return [...items, ...low, ...mid, ...top];
   }
-  function freeSpot(doc, it, view) {
-    const { w: W3, h: H } = doc.board, N8 = 30, c2 = W3 / N8, M3 = Math.max(4, Math.round(H / c2)), occ = new Float32Array(N8 * M3), L4 = doc.items.filter((i) => !i.hidden);
+  function freeSpot(doc, it, view2) {
+    const { w: W3, h: H } = doc.board, N7 = 30, c2 = W3 / N7, M3 = Math.max(4, Math.round(H / c2)), occ = new Float32Array(N7 * M3), L4 = doc.items.filter((i) => !i.hidden);
     if (!L4.length) return null;
     for (const i of L4) {
       const [a, b2] = aabb(i.w, i.h, i.rot), v = i.type === "shape" ? i.w * i.h > W3 * H * 0.06 ? 0.08 : 0.3 : i.type === "text" ? 1.7 : i.role === "decor" ? 0.5 : 1;
-      for (let y = Math.max(0, Math.floor((i.y - b2 / 2) / c2)); y < Math.min(M3, (i.y + b2 / 2) / c2); y++) for (let x = Math.max(0, Math.floor((i.x - a / 2) / c2)); x < Math.min(N8, (i.x + a / 2) / c2); x++) occ[y * N8 + x] += v;
+      for (let y = Math.max(0, Math.floor((i.y - b2 / 2) / c2)); y < Math.min(M3, (i.y + b2 / 2) / c2); y++) for (let x = Math.max(0, Math.floor((i.x - a / 2) / c2)); x < Math.min(N7, (i.x + a / 2) / c2); x++) occ[y * N7 + x] += v;
     }
-    const [aw, ah] = aabb(it.w, it.h, it.rot), bw = Math.min(N8, Math.max(1, Math.round(aw / c2))), bh = Math.min(M3, Math.max(1, Math.round(ah / c2))), cost = (x, y) => {
+    const [aw, ah] = aabb(it.w, it.h, it.rot), bw = Math.min(N7, Math.max(1, Math.round(aw / c2))), bh = Math.min(M3, Math.max(1, Math.round(ah / c2))), cost = (x, y) => {
       let s = 0;
-      for (let b2 = 0; b2 < bh; b2++) for (let a = 0; a < bw; a++) s += occ[(y + b2) * N8 + x + a];
+      for (let b2 = 0; b2 < bh; b2++) for (let a = 0; a < bw; a++) s += occ[(y + b2) * N7 + x + a];
       return s / (bw * bh);
-    }, V2 = view || { x0: 0, y0: 0, x1: W3, y1: H }, mx = Math.round(it.x / c2 - bw / 2), my = Math.round(it.y / c2 - bh / 2), cl = (v, hi) => Math.max(0, Math.min(hi, v));
-    if (cost(cl(mx, N8 - bw), cl(my, M3 - bh)) < 0.22) return null;
+    }, V2 = view2 || { x0: 0, y0: 0, x1: W3, y1: H }, mx = Math.round(it.x / c2 - bw / 2), my = Math.round(it.y / c2 - bh / 2), cl = (v, hi) => Math.max(0, Math.min(hi, v));
+    if (cost(cl(mx, N7 - bw), cl(my, M3 - bh)) < 0.22) return null;
     let best = null;
-    for (let y = 0; y <= M3 - bh; y++) for (let x = 0; x <= N8 - bw; x++) {
+    for (let y = 0; y <= M3 - bh; y++) for (let x = 0; x <= N7 - bw; x++) {
       const px = (x + bw / 2) * c2, py = (y + bh / 2) * c2;
       if (px < V2.x0 || px > V2.x1 || py < V2.y0 || py > V2.y1) continue;
       const s = cost(x, y) + 0.12 * Math.hypot((px - it.x) / W3, (py - it.y) / H);
@@ -6790,19 +6853,19 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     return best && { x: Math.min(W3 - Math.min(W3, aw) / 2, Math.max(Math.min(W3, aw) / 2, best.x)), y: Math.min(H - Math.min(H, ah) / 2, Math.max(Math.min(H, ah) / 2, best.y)) };
   }
   function inspire(doc, { n = 3, lang = "ar", seed = Date.now() % 1e6 } = {}) {
-    const r = rng(seed), P3 = pools(doc.areas, doc.style || "editorial", r, lang), used = new Set(doc.items.map((i) => i.asset || i.text)), { w: W3, h: H } = doc.board, N8 = 26, M3 = Math.max(4, Math.round(N8 * H / W3)), occ = new Float32Array(N8 * M3), c2 = W3 / N8;
+    const r = rng(seed), P3 = pools(doc.areas, doc.style || "editorial", r, lang), used = new Set(doc.items.map((i) => i.asset || i.text)), { w: W3, h: H } = doc.board, N7 = 26, M3 = Math.max(4, Math.round(N7 * H / W3)), occ = new Float32Array(N7 * M3), c2 = W3 / N7;
     const mark = (i, v) => {
       const [aw, ah] = aabb(i.w, i.h, i.rot);
-      for (let y = 0; y < M3; y++) for (let x = 0; x < N8; x++) if (Math.abs((x + 0.5) * c2 - i.x) < aw / 2 && Math.abs((y + 0.5) * c2 - i.y) < ah / 2) occ[y * N8 + x] += v;
+      for (let y = 0; y < M3; y++) for (let x = 0; x < N7; x++) if (Math.abs((x + 0.5) * c2 - i.x) < aw / 2 && Math.abs((y + 0.5) * c2 - i.y) < ah / 2) occ[y * N7 + x] += v;
     };
     doc.items.forEach((i) => !i.hidden && mark(i, i.type === "shape" ? 0.25 : i.type === "text" ? 1.6 : 1));
     const u = Math.sqrt(W3 * H) / 24.97, S14 = P3.S, cand = turn([turn([P3.goals, P3.cards]).filter((g2) => !used.has(g2)).map((g2) => ["s", g2]), P3.phrases.filter((p2) => !used.has(p2.text)).map((p2) => ["p", p2]), P3.goals.filter((g2) => !used.has(g2)).slice(6).map((g2) => ["s", g2]), P3.decor.filter((d) => !used.has(d)).map((d) => ["s", d])]), out = [];
     for (const [t3, v] of cand.slice(0, n)) {
       let best = null;
       const bw = Math.max(3, Math.round(5 * u / c2));
-      for (let y = 0; y <= M3 - bw; y++) for (let x = 0; x <= N8 - bw; x++) {
+      for (let y = 0; y <= M3 - bw; y++) for (let x = 0; x <= N7 - bw; x++) {
         let s = 0;
-        for (let b2 = 0; b2 < bw; b2++) for (let a = 0; a < bw; a++) s += occ[(y + b2) * N8 + x + a];
+        for (let b2 = 0; b2 < bw; b2++) for (let a = 0; a < bw; a++) s += occ[(y + b2) * N7 + x + a];
         s += r() * 0.4;
         if (!best || s < best[0]) best = [s, x, y];
       }
@@ -6811,6 +6874,107 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       out.push(i);
     }
     return out;
+  }
+
+  // src/core/apart.js
+  var shape = (b2) => [b2.width || b2.naturalWidth, b2.height || b2.naturalHeight];
+  async function jpegSize(blob) {
+    const u = new Uint8Array(await blob.slice(0, 4e5).arrayBuffer());
+    if (u[0] !== 255 || u[1] !== 216) return null;
+    for (let i = 2; i + 9 < u.length; ) {
+      if (u[i] !== 255) return null;
+      const m = u[i + 1];
+      if (m === 255) {
+        i++;
+        continue;
+      }
+      if (m >= 192 && m <= 207 && m !== 196 && m !== 200 && m !== 204) return [u[i + 7] << 8 | u[i + 8], u[i + 5] << 8 | u[i + 6]];
+      i += 2 + (u[i + 2] << 8 | u[i + 3]);
+    }
+    return null;
+  }
+  async function smaller(blob, w2, h2) {
+    if (!self.createImageBitmap) return null;
+    try {
+      const b2 = await createImageBitmap(blob, { resizeWidth: w2, ...h2 ? { resizeHeight: h2 } : {}, resizeQuality: "high" });
+      if (b2.width === w2 && (!h2 || b2.height === h2)) return b2;
+      b2.close();
+    } catch {
+    }
+    return null;
+  }
+  async function apart({ op, blob, max, jpeg, W: W3, H, alpha, ed, box, w: w2, h: h2 }) {
+    const ctx2 = (c3) => c3.getContext("2d", { willReadFrequently: true }), out = async (c3, type) => {
+      const b2 = await new Promise((ok, no) => c3.toBlob((r2) => r2 ? ok(r2) : no(new Error("encode")), type, 0.92));
+      return { buf: await b2.arrayBuffer(), type: b2.type, w: c3.width, h: c3.height };
+    };
+    let src = null;
+    if (op === "view") src = await smaller(blob, W3, H);
+    if (op === "read" && jpeg) {
+      const z = await jpegSize(blob), k2 = z && max / Math.max(...z);
+      if (k2 && k2 < 0.9) {
+        const long = Math.round(Math.max(...z) * k2), short = Math.round(Math.min(...z) * k2);
+        src = await smaller(blob, short);
+        if (src && Math.abs(src.height - long) > 2) {
+          src.close();
+          src = await smaller(blob, long);
+          if (src && Math.abs(src.height - short) > 2) {
+            src.close();
+            src = null;
+          }
+        }
+      }
+    }
+    src ||= await decode(blob);
+    const [sw, sh2] = shape(src);
+    if (!sw || !sh2) throw new Error("empty");
+    if (op === "read") {
+      const k2 = Math.min(1, max / Math.max(sw, sh2)), c3 = mk(sw * k2, sh2 * k2), x2 = ctx2(c3);
+      x2.imageSmoothingQuality = "high";
+      x2.drawImage(src, 0, 0, c3.width, c3.height);
+      src.close?.();
+      let clear = false;
+      if (!jpeg) {
+        const q = mk(64, 64), y = ctx2(q);
+        y.drawImage(c3, 0, 0, 64, 64);
+        const d = y.getImageData(0, 0, 64, 64).data;
+        for (let i = 3; i < d.length; i += 4) if (d[i] < 250) {
+          clear = true;
+          break;
+        }
+      }
+      const r2 = { ...await out(c3, clear ? "image/png" : "image/jpeg"), alpha: clear };
+      c3.width = c3.height = 1;
+      return r2;
+    }
+    if (op === "view") {
+      const c3 = mk(W3, H), x2 = ctx2(c3);
+      x2.imageSmoothingQuality = "high";
+      x2.drawImage(src, 0, 0, W3, H);
+      src.close?.();
+      const d = x2.getImageData(0, 0, W3, H).data;
+      c3.width = c3.height = 1;
+      return { px: d };
+    }
+    const [L4, T9, R2, B] = box, c2 = mk(R2 - L4, B - T9), x = ctx2(c2), lay = (d) => {
+      const q = mk(W3, H);
+      ctx2(q).putImageData(new ImageData(d, W3, H), 0, 0);
+      x.drawImage(q, -L4, -T9, w2, h2);
+      q.width = q.height = 1;
+    }, m = new Uint8ClampedArray(W3 * H * 4);
+    for (let i = 0; i < alpha.length; i++) m[i * 4 + 3] = alpha[i];
+    x.imageSmoothingQuality = "high";
+    lay(m);
+    x.globalCompositeOperation = "source-in";
+    x.drawImage(src, -L4, -T9, w2, h2);
+    src.close?.();
+    if (ed) {
+      x.globalCompositeOperation = "source-atop";
+      lay(ed);
+    }
+    const r = await out(c2, "image/png");
+    c2.width = c2.height = 1;
+    return r;
   }
 
   // src/core/photos.js
@@ -6836,11 +7000,15 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       this.code = code;
     }
   };
-  async function readPhoto(file) {
+  var check = async (file) => {
     if (file.size > 6e7) throw new PhotoError("too-big");
     const kind = await magic(file);
     if (!kind) throw new PhotoError("type");
     if (await cutShort(file, kind)) throw new PhotoError("broken");
+    return kind;
+  };
+  async function readPhoto(file) {
+    const kind = await check(file);
     let src;
     try {
       src = await decode(file);
@@ -6870,10 +7038,20 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     await saveBlob(id, b2, c2.width, c2.height);
     return r;
   }
+  async function storeMade(r, p2 = "b") {
+    const id = uid2(p2);
+    await saveBlob(id, { type: r.type, arrayBuffer: async () => r.buf }, r.w, r.h);
+    return { id, w: r.w, h: r.h };
+  }
   async function importPhoto(file) {
-    const p2 = await readPhoto(file), r = await storeCanvas(p2.canvas, p2.alpha);
-    free(p2.canvas);
-    return { ...r, alpha: p2.alpha };
+    const kind = await check(file);
+    let r;
+    try {
+      r = await apart({ op: "read", blob: file, max: maxSide(), jpeg: kind === "jpeg" });
+    } catch {
+      throw new PhotoError(kind === "heic" ? "heic" : "broken");
+    }
+    return { ...await storeMade(r), alpha: r.alpha };
   }
   function floodErase(px, mask, w2, h2, tol, from = null) {
     const seen = new Uint8Array(w2 * h2), st4 = [], T9 = tol * tol * 3, push = (i) => {
@@ -7000,31 +7178,14 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     let [lab, size] = run3(true);
     const big2 = Math.max(...size);
     if (!big2) return 0;
-    const crumb = size.map((n) => n < big2 * share), parts = size.filter((n) => n >= big2 * share).length;
+    const crumb = size.map((n) => n < big2 * share), parts2 = size.filter((n) => n >= big2 * share).length;
     let crumbs = 0;
     size.forEach((n, k2) => k2 && crumb[k2] && crumbs++);
     for (let i = 0; i < w2 * h2; i++) if (lab[i] && crumb[lab[i]]) mask[i] = 0;
     [lab, size] = run3(false);
     const pin = size.map((n) => n < big2 * share * 0.25);
     for (let i = 0; i < w2 * h2; i++) if (lab[i] && pin[lab[i]]) mask[i] = 255;
-    return { parts, crumbs };
-  }
-  function cleanEdge(px, mask, w2, h2) {
-    const R2 = Math.max(2, Math.round(Math.max(w2, h2) / 240)), ch = [0, 1, 2].map((c2) => {
-      const a = new Uint8ClampedArray(w2 * h2);
-      for (let i = 0; i < w2 * h2; i++) a[i] = mask[i] > 246 ? px[i * 4 + c2] : 0;
-      return a;
-    }), on = new Uint8ClampedArray(w2 * h2);
-    for (let i = 0; i < w2 * h2; i++) on[i] = mask[i] > 246 ? 255 : 0;
-    const W3 = blurMask(on, w2, h2, R2), C2 = ch.map((a) => blurMask(a, w2, h2, R2)), o = mk(w2, h2), y = o.getContext("2d"), d = y.createImageData(w2, h2);
-    for (let i = 0; i < w2 * h2; i++) {
-      const a = mask[i];
-      if (a > 246 || a < 6 || W3[i] < 6) continue;
-      for (let c2 = 0; c2 < 3; c2++) d.data[i * 4 + c2] = Math.min(255, C2[c2][i] * 255 / W3[i]);
-      d.data[i * 4 + 3] = Math.min(255, (255 - a) * 1.5) * Math.min(1, W3[i] / 40);
-    }
-    y.putImageData(d, 0, 0);
-    return o;
+    return { parts: parts2, crumbs };
   }
   function blurMask(m, w2, h2, r) {
     if (r < 1) return m;
@@ -7048,12 +7209,12 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     const one2 = (on) => {
       const n = w2 * h2, f3 = new Float32Array(n), L4 = Math.max(w2, h2), v = new Int32Array(L4), z = new Float32Array(L4 + 1), g2 = new Float32Array(L4), o = new Float32Array(L4);
       for (let i = 0; i < n; i++) f3[i] = m[i] > 127 === on ? 1e9 : 0;
-      const line2 = (N8) => {
+      const line3 = (N7) => {
         let k2 = 0;
         v[0] = 0;
         z[0] = -1e20;
         z[1] = 1e20;
-        for (let q = 1; q < N8; q++) {
+        for (let q = 1; q < N7; q++) {
           let s;
           do {
             const r = v[k2];
@@ -7065,7 +7226,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
           z[k2 + 1] = 1e20;
         }
         k2 = 0;
-        for (let q = 0; q < N8; q++) {
+        for (let q = 0; q < N7; q++) {
           while (z[k2 + 1] < q) k2++;
           const r = v[k2];
           o[q] = (q - r) * (q - r) + g2[r];
@@ -7073,12 +7234,12 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       };
       for (let x = 0; x < w2; x++) {
         for (let y = 0; y < h2; y++) g2[y] = f3[y * w2 + x];
-        line2(h2);
+        line3(h2);
         for (let y = 0; y < h2; y++) f3[y * w2 + x] = o[y];
       }
       for (let y = 0; y < h2; y++) {
         for (let x = 0; x < w2; x++) g2[x] = f3[y * w2 + x];
-        line2(w2);
+        line3(w2);
         for (let x = 0; x < w2; x++) f3[y * w2 + x] = o[x];
       }
       return f3;
@@ -7442,7 +7603,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     }, plain = () => out((i) => p2[i] > 0.5), R2 = Math.max(3, Math.round(Math.max(w2, h2) * band));
     let lab = new Uint8Array(n);
     for (let i = 0; i < n; i++) lab[i] = p2[i] > 0.5 ? 1 : 0;
-    const near2 = (L4, r) => {
+    const near3 = (L4, r) => {
       const d = new Int16Array(n).fill(999);
       for (let y = 0; y < h2; y++) for (let x = 0; x < w2; x++) {
         const i = y * w2 + x;
@@ -7456,7 +7617,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       }
       return d;
     };
-    let sum = 0, c2 = 0;
+    let sum2 = 0, c2 = 0;
     const D22 = (a, b2) => {
       let s = 0;
       for (let k2 = 0; k2 < 3; k2++) {
@@ -7467,17 +7628,17 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     };
     for (let i = 0; i < n; i += 3) {
       if (i % w2 < w2 - 1) {
-        sum += D22(i, i + 1);
+        sum2 += D22(i, i + 1);
         c2++;
       }
       if (i + w2 < n) {
-        sum += D22(i, i + w2);
+        sum2 += D22(i, i + w2);
         c2++;
       }
     }
-    const beta = 1 / (2 * (sum / c2) + 1e-6);
+    const beta = 1 / (2 * (sum2 / c2) + 1e-6);
     for (let round = 0; round < 2; round++) {
-      const d = near2(lab, R2), F2 = [], B = [];
+      const d = near3(lab, R2), F2 = [], B = [];
       for (let i = 0; i < n; i++) {
         if (lab[i] ? p2[i] > 0.75 && d[i] > 1 : false) F2.push(i);
         if (!lab[i] && p2[i] < 0.25 && d[i] > 1 && (d[i] < R2 * 5 || i % 5 === 0)) B.push(i);
@@ -7531,20 +7692,239 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     return !marks && was && (now < was * 0.6 || now > was * 1.5) ? plain() : out((i) => lab[i]);
   }
 
+  // src/ai/parts.js
+  function line(f3, n, d, v, z) {
+    let k2 = 0;
+    v[0] = 0;
+    z[0] = -1e20;
+    z[1] = 1e20;
+    for (let q = 1; q < n; q++) {
+      let s = (f3[q] + q * q - (f3[v[k2]] + v[k2] * v[k2])) / (2 * q - 2 * v[k2]);
+      while (s <= z[k2]) {
+        k2--;
+        s = (f3[q] + q * q - (f3[v[k2]] + v[k2] * v[k2])) / (2 * q - 2 * v[k2]);
+      }
+      v[++k2] = q;
+      z[k2] = s;
+      z[k2 + 1] = 1e20;
+    }
+    k2 = 0;
+    for (let q = 0; q < n; q++) {
+      while (z[k2 + 1] < q) k2++;
+      d[q] = (q - v[k2]) ** 2 + f3[v[k2]];
+    }
+  }
+  function depth(on, w2, h2) {
+    const n = Math.max(w2, h2), f3 = new Float64Array(n), d = new Float64Array(n), v = new Int32Array(n), z = new Float64Array(n + 1), o = new Float32Array(w2 * h2);
+    for (let i = 0; i < o.length; i++) o[i] = on[i] ? 1e9 : 0;
+    for (let x = 0; x < w2; x++) {
+      for (let y = 0; y < h2; y++) f3[y] = o[y * w2 + x];
+      line(f3, h2, d, v, z);
+      for (let y = 0; y < h2; y++) o[y * w2 + x] = d[y];
+    }
+    for (let y = 0; y < h2; y++) {
+      for (let x = 0; x < w2; x++) f3[x] = o[y * w2 + x];
+      line(f3, w2, d, v, z);
+      for (let x = 0; x < w2; x++) o[y * w2 + x] = Math.sqrt(d[x]);
+    }
+    return o;
+  }
+  function fill(on, w2, h2, want = () => true) {
+    const seen = new Uint8Array(w2 * h2);
+    for (let q = 0; q < on.length; q++) {
+      if (on[q] || seen[q]) continue;
+      const st4 = [q], got = [];
+      let rim = false;
+      seen[q] = 1;
+      while (st4.length) {
+        const i = st4.pop(), x = i % w2;
+        got.push(i);
+        if (!x || x === w2 - 1 || i < w2 || i >= w2 * (h2 - 1)) rim = true;
+        if (x && !on[i - 1] && !seen[i - 1]) {
+          seen[i - 1] = 1;
+          st4.push(i - 1);
+        }
+        if (x < w2 - 1 && !on[i + 1] && !seen[i + 1]) {
+          seen[i + 1] = 1;
+          st4.push(i + 1);
+        }
+        if (i >= w2 && !on[i - w2] && !seen[i - w2]) {
+          seen[i - w2] = 1;
+          st4.push(i - w2);
+        }
+        if (i + w2 < on.length && !on[i + w2] && !seen[i + w2]) {
+          seen[i + w2] = 1;
+          st4.push(i + w2);
+        }
+      }
+      if (!rim && want(got)) for (const i of got) on[i] = 1;
+    }
+    return on;
+  }
+  function core(a, w2, h2, { r = 0.02, at = 0.5, holes = 0.02 } = {}) {
+    const on = Uint8Array.from(a, (v) => v > at ? 1 : 0);
+    let all2 = 0;
+    for (const v of on) all2 += v;
+    fill(on, w2, h2, (g2) => g2.length < all2 * holes && g2.reduce((s, i) => s + a[i], 0) > g2.length * 0.2);
+    const d = depth(on, w2, h2), R2 = Math.max(2, Math.max(w2, h2) * r), o = new Uint8Array(w2 * h2);
+    for (let i = 0; i < o.length; i++) o[i] = d[i] > R2 ? 1 : 0;
+    return o;
+  }
+  function parts(p2, w2, h2, { vert = 0.55, solid: solid2 = 0.62, rise = 0.08 } = {}) {
+    const n = w2 * h2, on = Uint8Array.from(p2, (v) => v > 0.5 ? 1 : 0);
+    fill(on, w2, h2);
+    const d0 = depth(on, w2, h2), d = new Float32Array(n);
+    let top = 0;
+    for (let y = 0; y < h2; y++) for (let x = 0; x < w2; x++) {
+      const i = y * w2 + x;
+      if (!on[i]) continue;
+      let s = 0, c2 = 0;
+      for (let b2 = -2; b2 < 3; b2++) for (let a = -2; a < 3; a++) {
+        const X = x + a, Y = y + b2;
+        if (X < 0 || Y < 0 || X >= w2 || Y >= h2) continue;
+        const g2 = 9 - a * a - b2 * b2;
+        s += g2 * d0[Y * w2 + X];
+        c2 += g2;
+      }
+      d[i] = s / c2;
+      if (d[i] > top) top = d[i];
+    }
+    const H = Math.max(2, top * rise), idx = [];
+    for (let i = 0; i < n; i++) if (on[i]) idx.push(i);
+    idx.sort((a, b2) => d[b2] - d[a]);
+    const lab = new Int32Array(n), up = [0], peak = [0], find = (a) => {
+      while (up[a] !== a) a = up[a] = up[up[a]];
+      return a;
+    };
+    for (const i of idx) {
+      const x = i % w2, near3 = /* @__PURE__ */ new Set();
+      let to = 0, high = -1;
+      for (let b2 = -1; b2 < 2; b2++) for (let a = -1; a < 2; a++) {
+        const X = x + a, j = i + b2 * w2 + a;
+        if (X < 0 || X >= w2 || j < 0 || j >= n || !lab[j]) continue;
+        near3.add(find(lab[j]));
+        if (d[j] > high) {
+          high = d[j];
+          to = lab[j];
+        }
+      }
+      if (!near3.size) {
+        up.push(up.length);
+        peak.push(d[i]);
+        lab[i] = up.length - 1;
+        continue;
+      }
+      const s = [...near3].sort((a, b2) => peak[b2] - peak[a]);
+      for (const q of s.slice(1)) if (peak[q] - d[i] < H) up[q] = s[0];
+      lab[i] = find(to);
+    }
+    for (let i = 0; i < n; i++) if (lab[i]) lab[i] = find(lab[i]);
+    const S14 = /* @__PURE__ */ new Map();
+    for (let i = 0; i < n; i++) if (lab[i]) {
+      let q = S14.get(lab[i]);
+      if (!q) S14.set(lab[i], q = { n: 0, x0: w2, x1: 0, sx: 0, sy: 0, r: 0 });
+      const x = i % w2;
+      q.n++;
+      q.sx += x;
+      q.sy += i / w2 | 0;
+      q.x0 = Math.min(q.x0, x);
+      q.x1 = Math.max(q.x1, x);
+      q.r = Math.max(q.r, d[i]);
+    }
+    const all2 = idx.length, C2 = /* @__PURE__ */ new Map(), key2 = (a, b2) => a < b2 ? a * 65536 + b2 : b2 * 65536 + a;
+    for (let i = 0; i < n; i++) if (lab[i]) {
+      for (const j of [i % w2 < w2 - 1 ? i + 1 : -1, i + w2 < n ? i + w2 : -1]) if (j >= 0 && lab[j] && lab[j] !== lab[i]) {
+        const k2 = key2(lab[i], lab[j]);
+        C2.set(k2, (C2.get(k2) || 0) + 1);
+      }
+    }
+    for (; ; ) {
+      let best = null;
+      for (const [k2, c2] of C2) {
+        const a2 = Math.floor(k2 / 65536), b3 = k2 % 65536, A15 = S14.get(a2), B2 = S14.get(b3), ov = (Math.min(A15.x1, B2.x1) - Math.max(A15.x0, B2.x0)) / Math.min(A15.x1 - A15.x0 + 1, B2.x1 - B2.x0 + 1), ratio = c2 * 0.8 / (2 * Math.min(A15.r, B2.r)), dy = Math.abs(A15.sy / A15.n - B2.sy / B2.n), dx = Math.abs(A15.sx / A15.n - B2.sx / B2.n);
+        let v = ratio > solid2 ? ratio : ov > vert && dy > dx && ratio > 0.12 ? ratio + 0.5 : 0;
+        if (Math.min(A15.n, B2.n) < 0.03 * all2) v = Math.max(v, 0.3 + ratio);
+        if (v && (!best || v > best[0])) best = [v, a2, b3];
+      }
+      if (!best) break;
+      const [, a, b2] = best, A14 = S14.get(a), B = S14.get(b2);
+      Object.assign(A14, { n: A14.n + B.n, sx: A14.sx + B.sx, sy: A14.sy + B.sy, x0: Math.min(A14.x0, B.x0), x1: Math.max(A14.x1, B.x1), r: Math.max(A14.r, B.r) });
+      S14.delete(b2);
+      for (let i = 0; i < n; i++) if (lab[i] === b2) lab[i] = a;
+      for (const [k2, c2] of [...C2]) {
+        const x = Math.floor(k2 / 65536), y = k2 % 65536;
+        if (x !== b2 && y !== b2) continue;
+        C2.delete(k2);
+        const o = x === b2 ? y : x;
+        if (o === a) continue;
+        const q = key2(a, o);
+        C2.set(q, (C2.get(q) || 0) + c2);
+      }
+    }
+    for (const [id, q] of [...S14]) if (q.n < all2 * 4e-3) {
+      for (let i = 0; i < n; i++) if (lab[i] === id) lab[i] = 0;
+      S14.delete(id);
+    }
+    return { label: lab, list: [...S14].map(([id, q]) => ({ id, size: q.n })).sort((a, b2) => b2.size - a.size) };
+  }
+  function owners(label, w2, h2) {
+    const o = label.slice(), q = new Int32Array(o.length);
+    let a = 0, b2 = 0;
+    for (let i = 0; i < o.length; i++) if (o[i]) q[b2++] = i;
+    while (a < b2) {
+      const i = q[a++], x = i % w2;
+      for (const j of [x ? i - 1 : -1, x < w2 - 1 ? i + 1 : -1, i - w2, i + w2]) if (j >= 0 && j < o.length && !o[j]) {
+        o[j] = o[i];
+        q[b2++] = j;
+      }
+    }
+    return o;
+  }
+
   // src/ai/smart.js
   var cfg = () => self.VBS_AI || null;
-  var cache = {};
+  var mem2 = /* @__PURE__ */ new Map();
+  var kept = /* @__PURE__ */ new Set();
+  var MB = (n) => Math.max(1, Math.round((n || 0) / 1e6));
+  var sum = (...k2) => {
+    const c2 = cfg();
+    return k2.reduce((a, q) => a + ((q === "run" ? c2?.wasm : q === "mini" ? c2?.mini : c2?.nets?.[q])?.size || 0), 0);
+  };
   var slow = () => {
     const n = navigator.connection;
     return !!n && (n.saveData || /2g|3g/.test(n.effectiveType || ""));
   };
-  var kinds = () => {
-    const c2 = cfg() || {};
-    return { both: !!c2.lite, best: Math.round(((c2.modelSize || 0) + (c2.wasmSize || 0)) / 1e6), lite: Math.round(((c2.liteSize || 0) + (c2.wasmSize || 0)) / 1e6) };
+  var KEY = "vbs-cut-busy";
+  var flag = (v) => {
+    try {
+      v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY);
+    } catch {
+    }
   };
-  var available = () => !!cfg() && typeof Worker !== "undefined" && typeof WebAssembly !== "undefined" && (!cfg().gz || typeof DecompressionStream !== "undefined");
+  var fell = () => {
+    try {
+      return localStorage.getItem(KEY) || "";
+    } catch {
+      return "";
+    }
+  };
+  var weak = fell() === "best";
+  if (weak) flag("weak");
+  var failed = () => weak || fell() === "weak";
+  var pocket = () => (navigator.deviceMemory || 8) <= 4 || matchMedia("(pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches || /iPhone|iPad|Android/.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || "");
+  var small2 = () => failed() || !navigator.deviceMemory || pocket();
+  var kinds = () => {
+    const n = cfg()?.nets || {};
+    return { both: !!(n.best && n.small), best: MB(sum("run", "best")), lite: MB(sum("mini", "small", "face")), more: MB(sum("run", "best")), pick: n.enc ? MB(sum("run", "enc", "dec")) : 0 };
+  };
+  var first = () => kinds().both && !slow() && !small2() ? "best" : "lite";
+  var available = () => !!cfg() && typeof Worker !== "undefined" && typeof WebAssembly !== "undefined" && typeof DecompressionStream !== "undefined";
+  var canPick = () => available();
+  var canPart = () => available() && !!cfg().nets.enc && !pocket();
   var builtIn = () => !!cfg()?.inline;
-  var gunzip = async (u) => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
+  var NEED = { best: ["run", "best"], lite: ["mini", "small", "face"], enc: ["run", "enc", "dec"] };
+  var ready = (k2) => builtIn() || NEED[k2].every((q) => mem2.has(q) || kept.has(q));
+  var stop = () => new DOMException("aborted", "AbortError");
   var unb64 = (t3) => {
     const r = atob(t3), o = new Uint8Array(r.length);
     for (let i = 0; i < r.length; i++) o[i] = r.charCodeAt(i);
@@ -7553,85 +7933,225 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   var tag = (url2) => new Promise((ok, no) => {
     const s = document.createElement("script");
     s.src = url2;
-    s.onload = ok;
-    s.onerror = () => no(new Error("model-script"));
+    s.onload = () => {
+      s.remove();
+      ok();
+    };
+    s.onerror = () => {
+      s.remove();
+      no(new Error("model-script"));
+    };
     document.head.append(s);
   });
-  async function b64(url2, key2, total, on, signal) {
-    let t3;
+  var db2 = () => new Promise((ok) => {
     try {
-      t3 = new TextDecoder().decode(await bytes(url2, total, on, signal));
-      t3 = t3.slice(t3.indexOf('="') + 2, t3.lastIndexOf('"'));
-    } catch (e) {
-      if (e.name === "AbortError") throw e;
-      await tag(url2);
-      t3 = self.VBS_BIN?.[key2];
-      if (!t3) throw e;
+      const q = indexedDB.open("vbs-nets", 1);
+      q.onupgradeneeded = () => q.result.createObjectStore("f");
+      q.onsuccess = () => ok(q.result);
+      q.onerror = q.onblocked = () => ok(null);
+    } catch {
+      ok(null);
     }
-    on(1);
-    const r = atob(t3), o = new Uint8Array(r.length);
-    for (let i = 0; i < r.length; i++) o[i] = r.charCodeAt(i);
-    if (self.VBS_BIN) delete self.VBS_BIN[key2];
-    return o;
-  }
-  var grab = async (c2, k2, on, signal) => {
-    if (c2.inline) {
-      const e = document.getElementById(c2[k2]);
-      if (!e) throw new Error("model-inline");
-      on(0.5);
-      return gunzip(unb64(e.textContent.trim()));
-    }
-    const u = await grab1(c2, k2, on, signal);
-    return c2.gz ? gunzip(u) : u;
+  });
+  var shelf = async (mode, k2, v) => {
+    const d = await db2();
+    if (!d) return null;
+    return new Promise((ok) => {
+      try {
+        const t3 = d.transaction("f", mode), q = v ? t3.objectStore("f").put(v, k2) : t3.objectStore("f").get(k2);
+        t3.oncomplete = () => {
+          ok(q.result ?? null);
+          d.close();
+        };
+        t3.onerror = t3.onabort = () => {
+          ok(null);
+          d.close();
+        };
+      } catch {
+        ok(null);
+      }
+    });
   };
-  var grab1 = (c2, k2, on, signal) => c2.text ? b64(c2[k2], k2, c2[k2 + "Size"], on, signal) : bytes(c2[k2], c2[k2 + "Size"], on, signal);
-  async function bytes(url2, total, on, signal) {
-    const r = await fetch(url2, { signal });
-    if (!r.ok) throw new Error("model-" + r.status);
-    if (!r.body) return new Uint8Array(await r.arrayBuffer());
-    const rd = r.body.getReader(), parts = [];
-    let n = 0;
-    for (; ; ) {
-      const { done, value } = await rd.read();
-      if (done) break;
-      parts.push(value);
-      n += value.length;
-      on(Math.min(1, n / total));
+  var nets = async () => {
+    try {
+      return await caches.open("cutout-nets");
+    } catch {
+      return null;
     }
-    const o = new Uint8Array(n);
-    let p2 = 0;
-    for (const q of parts) {
-      o.set(q, p2);
-      p2 += q.length;
+  };
+  var spec = (k2) => k2 === "run" ? cfg().wasm : k2 === "mini" ? cfg().mini : cfg().nets[k2];
+  async function stored(k2) {
+    const f3 = spec(k2);
+    if (mem2.has(k2)) return mem2.get(k2);
+    if (cfg().inline) {
+      const e = document.getElementById(f3.url);
+      return e ? new Blob([unb64(e.textContent.trim())]) : null;
     }
-    return o;
+    let b2 = null;
+    if (f3.key) {
+      const r = await shelf("readonly", k2);
+      b2 = r?.size === f3.size && r.buf ? new Blob([r.buf]) : null;
+    } else {
+      const r = await (await nets())?.match(f3.url);
+      b2 = r ? await r.blob() : null;
+    }
+    if (b2 && f3.size && b2.size !== f3.size) b2 = null;
+    if (b2) {
+      kept.add(k2);
+      mem2.set(k2, b2);
+    }
+    return b2;
   }
-  var N6 = 320;
-  var ctx = (c2) => c2.getContext("2d", { willReadFrequently: true });
-  function engine(signal, onProgress) {
-    const w2 = new Worker(cache.u);
-    let wait = null;
-    const stop = () => {
+  async function fetched(k2, on, signal) {
+    const f3 = spec(k2), parts2 = [];
+    if (f3.key) {
+      let n = 0;
+      for (const u of f3.url) {
+        if (signal?.aborted) throw stop();
+        await tag(u);
+        const t3 = self.VBS_BIN?.[f3.key];
+        if (!t3?.[n]) throw new Error("model-script");
+        parts2.push(new Blob([unb64(t3[n])]));
+        t3[n] = "";
+        on(++n / f3.url.length);
+      }
+      delete self.VBS_BIN[f3.key];
+    } else {
+      const r = await fetch(f3.url, { signal });
+      if (!r.ok) throw new Error("model-" + r.status);
+      const rd = r.body?.getReader();
+      if (!rd) parts2.push(await r.blob());
+      else {
+        let n = 0, pack2 = [];
+        for (; ; ) {
+          const { done, value } = await rd.read();
+          if (value) {
+            pack2.push(value);
+            n += value.length;
+            on(Math.min(1, n / f3.size));
+          }
+          if (done || pack2.length > 60) {
+            if (pack2.length) parts2.push(new Blob(pack2));
+            pack2 = [];
+          }
+          if (done) break;
+        }
+      }
+    }
+    const b2 = new Blob(parts2, { type: "application/octet-stream" });
+    if (f3.size && b2.size !== f3.size) throw new Error("model-size");
+    mem2.set(k2, b2);
+    try {
+      if (f3.key) await shelf("readwrite", k2, { size: b2.size, buf: await b2.arrayBuffer() });
+      else {
+        const c2 = await nets(), path = (u) => new URL(u, location.href).pathname;
+        if (c2) {
+          for (const q of await c2.keys()) if (path(q.url) === path(f3.url) && q.url !== new URL(f3.url, location.href).href) await c2.delete(q);
+          await c2.put(f3.url, new Response(b2, { headers: { "Content-Length": String(b2.size) } }));
+        }
+      }
+      mem2.delete(k2);
+      if (!await stored(k2)) mem2.set(k2, b2);
+    } catch {
+      mem2.set(k2, b2);
+    }
+    return mem2.get(k2);
+  }
+  var warm = async () => {
+    if (!available() || cfg().inline) return;
+    for (const k2 of ["mini", "run", ...Object.keys(cfg().nets)]) if (!mem2.has(k2)) await stored(k2).catch(() => null);
+  };
+  async function load(list, signal, on) {
+    const got = {}, miss = [];
+    for (const k2 of list) (got[k2] = await stored(k2).catch(() => null)) || miss.push(k2);
+    const total = miss.reduce((a, k2) => a + (spec(k2).size || 0), 0) || 1;
+    let done = 0;
+    for (const k2 of miss) {
+      if (signal?.aborted) throw stop();
+      on("load", done / total);
+      const z = spec(k2).size || 0;
+      try {
+        got[k2] = await fetched(k2, (v) => on("load", (done + v * z) / total), signal);
+      } catch (e) {
+        if (e.name === "AbortError" || signal?.aborted) throw stop();
+        got[k2] = await fetched(k2, (v) => on("load", (done + v * z) / total), signal);
+      }
+      done += z;
+    }
+    return got;
+  }
+  var js = {};
+  var script = async (signal, k2 = "worker") => {
+    if (js[k2]) return js[k2];
+    const c2 = cfg();
+    let t3;
+    if (c2.inline) t3 = document.getElementById(c2[k2]).textContent;
+    else {
+      const r = await fetch(c2[k2], { signal });
+      if (!r.ok) throw new Error("worker-" + r.status);
+      t3 = await r.text();
+    }
+    return js[k2] = URL.createObjectURL(new Blob([t3], { type: "text/javascript" }));
+  };
+  var unpack = async (b2) => new Uint8Array(await new Response(b2.stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
+  var closed = -1e9;
+  function engine(signal, on = () => {
+  }, k2 = "worker") {
+    const w2 = new Worker(js[k2]), wait = /* @__PURE__ */ new Map();
+    let n = 0, dead = null;
+    const kill = (e) => {
+      if (dead) return;
+      dead = e;
       w2.terminate();
-      wait?.no(new DOMException("aborted", "AbortError"));
-    };
-    signal?.addEventListener("abort", stop, { once: true });
+      closed = performance.now();
+      signal?.removeEventListener("abort", ab);
+      for (const q of wait.values()) q.no(e);
+      wait.clear();
+    }, ab = () => kill(stop());
+    signal?.addEventListener("abort", ab, { once: true });
     w2.onmessage = ({ data }) => {
-      if (data.step) return onProgress(data.step, 1);
-      const q = wait;
-      wait = null;
-      data.error ? q.no(new Error(data.error)) : q.ok(data.mask);
+      if (data.step) return on(data.step, data.k ?? 1);
+      const q = wait.get(data.id);
+      wait.delete(data.id);
+      data.error ? q?.no(new Error(data.error)) : q?.ok(data);
     };
-    w2.onerror = (e) => wait?.no(new Error(e.message || "worker"));
-    return { ask: (m) => new Promise((ok, no) => {
-      if (signal?.aborted) return no(new DOMException("aborted", "AbortError"));
-      wait = { ok, no };
-      w2.postMessage(m);
-    }), end: () => {
-      signal?.removeEventListener("abort", stop);
-      w2.terminate();
-    } };
+    w2.onerror = (e) => {
+      e.preventDefault?.();
+      kill(new Error(e.message || "worker"));
+    };
+    return { ask: (op, m, move = []) => new Promise((ok, no) => {
+      if (signal?.aborted) return no(stop());
+      if (dead) return no(dead);
+      const id = ++n;
+      wait.set(id, { ok, no });
+      w2.postMessage({ op, id, ...m }, move);
+    }), end: () => kill(stop()) };
   }
+  async function mind(list, signal, on, mark = () => {
+  }, run3 = "run") {
+    await script(signal, run3 === "mini" ? "light" : "worker");
+    const got = await load([run3, ...list], signal, on);
+    mark("load");
+    const e = await begin(got, signal, on);
+    mark("start");
+    return e;
+  }
+  async function begin(got, signal, on) {
+    on("init", 0);
+    const rest = 350 - (performance.now() - closed);
+    if (rest > 0) await new Promise((r) => setTimeout(r, rest));
+    if (signal?.aborted) throw stop();
+    const e = engine(signal, on, got.mini ? "light" : "worker");
+    try {
+      const wasm = await unpack(got.mini || got.run);
+      await e.ask("init", { wasm }, [wasm.buffer]);
+    } catch (x) {
+      e.end();
+      throw x;
+    }
+    return { ...e, got };
+  }
+  var ctx = (c2) => c2.getContext("2d", { willReadFrequently: true });
   var shrink = (canvas, r, w2, h2) => {
     const s = mk(w2, h2), x = ctx(s);
     x.fillStyle = "#fff";
@@ -7653,114 +8173,387 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     }
     return o;
   };
-  async function load(kind, signal, on) {
-    const c2 = cfg(), k2 = c2.lite && kind === "lite" ? "lite" : "model";
-    if (!cache.w) cache.w = await grab(c2, "wasm", (v) => on("load", v * 0.25), signal);
-    if (!cache[k2]) cache[k2] = await grab(c2, k2, (v) => on("load", 0.25 + v * 0.75), signal);
-    if (!cache.u) {
-      const js = c2.inline ? document.getElementById(c2.worker).textContent.replace(/<\\\/script/gi, "<\/script") : await bytes(c2.worker, 1e6, () => {
-      }, signal);
-      cache.u = URL.createObjectURL(new Blob([js], { type: "text/javascript" }));
+  var near = (on, w2, h2, r) => {
+    const o = new Uint8Array(on.length), t3 = new Uint8Array(on.length);
+    for (let y = 0; y < h2; y++) {
+      let l = -1e9;
+      for (let x = 0; x < w2; x++) {
+        if (on[y * w2 + x]) l = x;
+        if (x - l <= r) t3[y * w2 + x] = 1;
+      }
+      l = 1e9;
+      for (let x = w2 - 1; x >= 0; x--) {
+        if (on[y * w2 + x]) l = x;
+        if (l - x <= r) t3[y * w2 + x] = 1;
+      }
     }
-    return cache[k2];
-  }
+    for (let x = 0; x < w2; x++) {
+      let l = -1e9;
+      for (let y = 0; y < h2; y++) {
+        if (t3[y * w2 + x]) l = y;
+        if (y - l <= r) o[y * w2 + x] = 1;
+      }
+      l = 1e9;
+      for (let y = h2 - 1; y >= 0; y--) {
+        if (t3[y * w2 + x]) l = y;
+        if (l - y <= r) o[y * w2 + x] = 1;
+      }
+    }
+    return o;
+  };
+  var flood = (on, w2, start) => {
+    const seen = new Uint8Array(on.length), st4 = on[start] ? [start] : [];
+    if (st4.length) seen[start] = 1;
+    while (st4.length) {
+      const i = st4.pop(), x = i % w2;
+      for (const j of [x ? i - 1 : -1, x < w2 - 1 ? i + 1 : -1, i - w2, i + w2]) if (j >= 0 && j < on.length && on[j] && !seen[j]) {
+        seen[j] = 1;
+        st4.push(j);
+      }
+    }
+    return seen;
+  };
   function cutter(canvas) {
-    const W3 = canvas.width, H = canvas.height, all2 = { x: 0, y: 0, w: W3, h: H }, k2 = Math.min(1, 440 / Math.max(W3, H)), w2 = Math.max(8, Math.round(W3 * k2)), h2 = Math.max(8, Math.round(H * k2));
-    let E = null, p2 = null, small2 = null, photo = null, seen = null;
-    const full = (lab) => {
-      const f3 = new Float32Array(w2 * h2);
-      for (let i = 0; i < f3.length; i++) f3[i] = lab[i];
-      const m = new Uint8ClampedArray(stretch(f3, w2, h2, W3, H)), G2 = guided(photo ||= ctx(canvas).getImageData(0, 0, W3, H).data, m, W3, H, Math.max(3, Math.round(1.6 / k2)), 4e-4);
-      for (let i = 0; i < G2.length; i++) G2[i] = Math.max(0, Math.min(255, (G2[i] - 92) * 3.2));
-      return G2;
-    }, drop2 = () => {
+    const W3 = canvas.width, H = canvas.height, all2 = { x: 0, y: 0, w: W3, h: H }, K5 = Math.min(1, 900 / Math.max(W3, H)), w2 = Math.max(8, Math.round(W3 * K5)), h2 = Math.max(8, Math.round(H * K5)), k2 = Math.min(1, 440 / Math.max(W3, H)), sw = Math.max(8, Math.round(W3 * k2)), sh2 = Math.max(8, Math.round(H * k2));
+    let C2 = null, D3 = null, E = null, emb = null, net = null, p2 = null, tiny = null, photo = null, last = null, whole = null, split3 = null;
+    const px = () => photo ||= ctx(canvas).getImageData(0, 0, W3, H).data, drop2 = () => {
       E?.end();
       E = null;
+    }, calc = async () => {
+      await script();
+      return C2 ||= engine();
+    }, small1 = () => tiny ||= shrink(canvas, all2, sw, sh2);
+    const matte = async (a0, on, signal, lock2) => {
+      await script(signal);
+      const e = engine(signal, on), small3 = shrink(canvas, all2, w2, h2);
+      try {
+        return await e.ask("matte", { small: small3, a0, lock: lock2, core: core(a0, w2, h2), w: w2, h: h2, big: px(), W: W3, H });
+      } finally {
+        e.end();
+      }
+    };
+    const things = () => {
+      if (split3) return split3;
+      const P3 = parts(p2, sw, sh2), own2 = owners(P3.label, sw, sh2), ids = P3.list.map((q) => q.id);
+      if (ids.length > 1) {
+        const R2 = Math.max(4, Math.round(Math.max(sw, sh2) * 0.045));
+        for (const id of ids.slice(1)) {
+          const a = Uint8Array.from(P3.label, (v) => v === id ? 1 : 0), b2 = Uint8Array.from(P3.label, (v) => v && v !== id ? 1 : 0), na = near(a, sw, sh2, R2), nb = near(b2, sw, sh2, R2);
+          let c2 = 0;
+          const q = new Float32Array(sw * sh2);
+          for (let i = 0; i < q.length; i++) {
+            const open2 = P3.label[i] && na[i] && nb[i];
+            c2 += open2;
+            q[i] = open2 ? a[i] ? 0.62 : 0.38 : a[i] ? 0.98 : 0.02;
+          }
+          if (!c2) continue;
+          const o = refine(small1(), q, sw, sh2, { band: 0.012, smooth: 9 }), keep2 = new Uint8Array(sw * sh2);
+          for (let i = 0; i < o.length; i++) keep2[i] = P3.label[i] && (na[i] && nb[i] ? o[i] > 127 : a[i]) ? 1 : 0;
+          const mid = keep2.indexOf(1) < 0 ? null : keep2;
+          if (!mid) continue;
+          const other = new Int32Array(sw * sh2);
+          for (let i = 0; i < other.length; i++) if (na[i] && nb[i] && P3.label[i]) {
+            if (mid[i]) other[i] = id;
+            else if (P3.label[i] === id) {
+              let best = 0, d = 1e9;
+              for (let y = -R2; y <= R2; y++) for (let x = -R2; x <= R2; x++) {
+                const j = i + y * sw + x;
+                if (j < 0 || j >= other.length) continue;
+                if (P3.label[j] && P3.label[j] !== id && x * x + y * y < d) {
+                  d = x * x + y * y;
+                  best = P3.label[j];
+                }
+              }
+              other[i] = best || id;
+            }
+          }
+          for (let i = 0; i < other.length; i++) if (other[i]) P3.label[i] = other[i];
+        }
+        own2.set(owners(P3.label, sw, sh2));
+      }
+      return split3 = { ...P3, own: own2 };
+    };
+    const only = (id) => {
+      const { own: own2 } = things(), f3 = Float32Array.from(own2, (v) => v === id ? 1 : 0), m = stretch(f3, sw, sh2, W3, H), o = new Uint8ClampedArray(W3 * H), share = new Float32Array(W3 * H);
+      for (let i = 0; i < o.length; i++) o[i] = whole[i] * (share[i] = Math.max(0, Math.min(1, (m[i] - 0.5) * 2.4 + 0.5)));
+      return Object.assign(o, { share });
     };
     return {
-      w: w2,
-      h: h2,
+      w: sw,
+      h: sh2,
       k: k2,
       get ready() {
         return !!p2;
       },
+      get found() {
+        return !!net;
+      },
+      get count() {
+        return p2 ? things().list.length : 0;
+      },
+      get times() {
+        return this.time;
+      },
       async run({ signal, onProgress = () => {
-      }, kind = slow() ? "lite" : "best" } = {}) {
+      }, kind = first() } = {}) {
         if (!cfg()) throw new Error("unavailable");
-        let model;
-        try {
-          model = await load(kind, signal, onProgress);
-        } catch (e) {
-          if (e.name === "AbortError" || kind === "lite" || !cfg().lite) throw e;
-          model = await load("lite", signal, onProgress);
-        }
-        drop2();
-        E = engine(signal, onProgress);
-        try {
-          const first = p2 = stretch(await E.ask({ base: "https://localhost/", rgb: shrink(canvas, all2, N6, N6), model: model.slice(), wasm: cache.w.slice() }), N6, N6, w2, h2);
+        if (!cfg().nets.best) kind = "lite";
+        let used = kind;
+        const time = this.time = {};
+        let at = performance.now();
+        const mark = (n) => {
+          const t3 = performance.now();
+          time[n] = Math.round((time[n] || 0) + t3 - at);
+          at = t3;
+        };
+        const closer = async (a, look, limit) => {
           let x0 = w2, y0 = h2, x1 = -1, y1 = -1;
-          for (let i = 0; i < p2.length; i++) if (p2[i] > 0.4) {
+          for (let i = 0; i < a.length; i++) if (a[i] > 0.4) {
             const x = i % w2, y = i / w2 | 0;
             x0 = Math.min(x0, x);
             x1 = Math.max(x1, x);
             y0 = Math.min(y0, y);
             y1 = Math.max(y1, y);
           }
-          if (x1 > x0 && y1 > y0) {
-            const px = Math.max(8, (x1 - x0) * 0.12), py = Math.max(8, (y1 - y0) * 0.12);
-            x0 = Math.max(0, Math.floor(x0 - px));
-            y0 = Math.max(0, Math.floor(y0 - py));
-            x1 = Math.min(w2, Math.ceil(x1 + px));
-            y1 = Math.min(h2, Math.ceil(y1 + py));
-            const bw = x1 - x0, bh = y1 - y0;
-            if (bw * bh < w2 * h2 * 0.5) {
-              const q = stretch(await E.ask({ rgb: shrink(canvas, { x: x0 / k2, y: y0 / k2, w: bw / k2, h: bh / k2 }, N6, N6) }), N6, N6, bw, bh);
-              let a = 0, b2 = 0;
-              for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
-                const m = p2[(y + y0) * w2 + x + x0] > 0.5, n = q[y * bw + x] > 0.5;
-                a += m && n;
-                b2 += m || n;
-              }
-              if (a / (b2 || 1) > 0.6) {
-                p2 = new Float32Array(w2 * h2);
-                for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
-                  const i = (y + y0) * w2 + x + x0;
-                  p2[i] = q[y * bw + x] * 0.65 + first[i] * 0.35;
-                }
-              }
+          if (x1 <= x0 || y1 <= y0) return a;
+          const ex = Math.max(10, (x1 - x0) * 0.14), ey = Math.max(10, (y1 - y0) * 0.14);
+          x0 = Math.max(0, Math.floor(x0 - ex));
+          y0 = Math.max(0, Math.floor(y0 - ey));
+          x1 = Math.min(w2, Math.ceil(x1 + ex));
+          y1 = Math.min(h2, Math.ceil(y1 + ey));
+          const bw = x1 - x0, bh = y1 - y0;
+          if (bw * bh >= w2 * h2 * limit) return a;
+          const b2 = await look({ x: x0 / K5, y: y0 / K5, w: bw / K5, h: bh / K5 }, bw, bh);
+          let i1 = 0, u1 = 0;
+          for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
+            const m = a[(y + y0) * w2 + x + x0] > 0.5, v = b2[y * bw + x] > 0.5;
+            i1 += m && v;
+            u1 += m || v;
+          }
+          if (i1 / (u1 || 1) <= 0.6) return a;
+          const c2 = new Float32Array(w2 * h2);
+          for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) c2[(y + y0) * w2 + x + x0] = b2[y * bw + x];
+          return c2;
+        };
+        const go = async (q) => {
+          used = q;
+          if (q === "best") flag("best");
+          try {
+            E = await mind(q === "best" ? ["best"] : ["small", "face"], signal, onProgress, mark, q === "best" ? "run" : "mini");
+            const ask2 = async (id, r2, X = w2, Y = h2) => {
+              const n = cfg().nets[id].n;
+              return stretch((await E.ask("net", { box: E.got[id], rgb: shrink(canvas, r2, n, n) })).a, n, n, X, Y);
+            };
+            if (q === "best") return await closer(await ask2("best", all2), (r2, x, y) => ask2("best", r2, x, y), 0.3);
+            const a = await ask2("small", all2), { got } = E;
+            drop2();
+            E = await begin(got, signal, onProgress);
+            const b2 = await ask2("face", all2);
+            let i1 = 0, u1 = 0;
+            for (let i = 0; i < a.length; i++) {
+              const x = a[i] > 0.5, y = b2[i] > 0.5;
+              i1 += x && y;
+              u1 += x || y;
+            }
+            if (i1 > u1 * 0.7) return await closer(b2, (r2, x, y) => ask2("face", r2, x, y), 0.3);
+            const c2 = await closer(a, (r2, x, y) => ask2("small", r2, x, y), 0.5);
+            drop2();
+            await calc();
+            const g2 = (await C2.ask("edge", { px: small1(), p: stretch(c2, w2, h2, sw, sh2), w: sw, h: sh2 })).mask, f3 = stretch(Float32Array.from(g2, (v) => v / 255), sw, sh2, w2, h2);
+            return c2.map((v, i) => v * 0.35 + f3[i] * 0.65);
+          } finally {
+            if (q === "best") flag(failed() ? "weak" : "");
+            drop2();
+            mark("infer");
+          }
+        };
+        let raw;
+        try {
+          raw = await go(kind);
+        } catch (e) {
+          if (e.name === "AbortError" || signal?.aborted) {
+            if (kind === "best") flag(failed() ? "weak" : "");
+            throw stop();
+          }
+          if (kind === "lite") throw e;
+          console.warn("cut-out: the exact network failed, the light pair instead", e);
+          weak = true;
+          raw = await go("lite");
+          flag("weak");
+        }
+        net = raw;
+        p2 = stretch(raw, w2, h2, sw, sh2);
+        split3 = null;
+        const r = await matte(raw.slice(), onProgress, signal);
+        mark("refine");
+        last = r;
+        whole = r.mask.slice();
+        return Object.assign(r.mask, { fuzz: r.fuzz, kind: used, time });
+      },
+      /** what is under the finger, at (x, y) in photo pixels. scope 'whole': the complete person or object, taken from the first answer. scope 'part': a face, a hand, a shirt; level 0 the best guess, -1 smaller, 1 larger. @returns mask or null */
+      async pick(x, y, { level = 0, scope = "whole", signal, onProgress = () => {
+      } } = {}) {
+        if (!canPart()) {
+          scope = "whole";
+          if (!p2) await this.run({ signal, onProgress, kind: "lite" });
+        }
+        const here = Math.min(sh2 - 1, Math.floor(y * k2)) * sw + Math.min(sw - 1, Math.floor(x * k2));
+        let mine = 0;
+        if (p2) {
+          const T10 = things();
+          mine = T10.label[here];
+          if (!mine) {
+            const R2 = Math.round(Math.max(sw, sh2) * 0.02), X = here % sw, Y = here / sw | 0;
+            for (let b2 = -R2; b2 <= R2 && !mine; b2++) for (let a = -R2; a <= R2 && !mine; a++) if (X + a >= 0 && X + a < sw && Y + b2 >= 0 && Y + b2 < sh2) mine = T10.label[(Y + b2) * sw + X + a];
+          }
+        }
+        if (scope === "whole" && mine) return Object.assign(only(mine), { fuzz: last?.fuzz, whole: true, sizes: 1, at: 0 });
+        if (!canPart()) return null;
+        if (!emb) {
+          E = await mind(["enc"], signal, onProgress);
+          const q = 1024 / Math.max(W3, H), a = Math.round(W3 * q), b2 = Math.round(H * q);
+          try {
+            emb = { e: (await E.ask("embed", { box: E.got.enc, rgb: shrink(canvas, all2, a, b2), w: a, h: b2 })).e, a, b: b2 };
+          } finally {
+            drop2();
+          }
+        }
+        if (!D3) {
+          const e = await mind(["dec"], signal, onProgress);
+          try {
+            await e.ask("tapper", { box: e.got.dec });
+          } catch (q) {
+            e.end();
+            throw q;
+          }
+          D3 = e;
+        }
+        let r;
+        try {
+          r = await D3.ask("point", { e: emb.e.slice(), x: (x / W3 * emb.a + 0.5) / 1024, y: (y / H * emb.b + 0.5) / 1024 });
+        } catch (e) {
+          D3?.end();
+          D3 = null;
+          throw e;
+        }
+        const mw = Math.round(emb.a / 4), mh = Math.round(emb.b / 4), sets = [0, 1, 2, 3].map((n2) => {
+          const o = new Float32Array(mw * mh);
+          let c2 = 0, hi = 0, lo = 0;
+          for (let j = 0; j < mh; j++) for (let i = 0; i < mw; i++) {
+            let v = 0, q = 0;
+            for (let b2 = -1; b2 < 2; b2++) for (let a = -1; a < 2; a++) {
+              const X = i + a, Y = j + b2;
+              if (X < 0 || Y < 0 || X >= mw || Y >= mh) continue;
+              const g2 = (2 - Math.abs(a)) * (2 - Math.abs(b2));
+              v += g2 * r.m[n2 * 65536 + Y * 256 + X];
+              q += g2;
+            }
+            v /= q;
+            o[j * mw + i] = 1 / (1 + Math.exp(-v * 1.4));
+            c2 += v > 0;
+            hi += v > 1.5;
+            lo += v > -1.5;
+          }
+          return { o, share: c2 / o.length, iou: r.iou[n2], firm: hi / (lo || 1) };
+        }).filter((q) => q.share > 4e-4 && q.iou > 0.6 && q.firm > 0.7).sort((a, b2) => a.share - b2.share);
+        const T9 = mine ? things() : null, room = T9 && near(Uint8Array.from(T9.label, (v) => v === mine ? 1 : 0), sw, sh2, 3), mineShare = T9 ? T9.list.find((q) => q.id === mine).size / (sw * sh2) : 1, tx = Math.min(w2 - 1, Math.floor(x * K5)), ty = Math.min(h2 - 1, Math.floor(y * K5)), list = [];
+        for (const q of sets) {
+          const S15 = stretch(q.o, mw, mh, w2, h2);
+          if (room) for (let i = 0; i < S15.length; i++) {
+            const j = Math.min(sh2 - 1, (i / w2 | 0) * sh2 / h2 | 0) * sw + Math.min(sw - 1, i % w2 * sw / w2 | 0);
+            if (!room[j]) S15[i] = 0;
+          }
+          const bit = Uint8Array.from(S15, (v) => v > 0.5 ? 1 : 0);
+          let c0 = 0;
+          for (const v of bit) c0 += v;
+          let s = ty * w2 + tx;
+          if (!bit[s]) {
+            const R2 = Math.round(Math.max(w2, h2) * 0.012);
+            out: for (let b2 = -R2; b2 <= R2; b2++) for (let a = -R2; a <= R2; a++) if (tx + a >= 0 && tx + a < w2 && ty + b2 >= 0 && ty + b2 < h2 && bit[(ty + b2) * w2 + tx + a]) {
+              s = (ty + b2) * w2 + tx + a;
+              break out;
             }
           }
-          small2 = shrink(canvas, all2, w2, h2);
-          return full(seen = await E.ask({ edge: { px: small2, p: p2, w: w2, h: h2 } }));
-        } finally {
-          drop2();
+          const on2 = flood(bit, w2, s);
+          let c1 = 0;
+          for (const v of on2) c1 += v;
+          if (c1 < w2 * h2 * 4e-4 || c1 < c0 * 0.55 || c1 > mineShare * w2 * h2 * 1.05) continue;
+          const share = c1 / (w2 * h2), good = share > 0.8 ? -1 : q.iou + (q.firm - 1) * 0.6 + Math.min(0, Math.log10(share / 0.03)) * 0.18, l = list.at(-1);
+          if (l && share < l.share * 1.25) {
+            if (good > l.good) list[list.length - 1] = { S: S15, on: on2, share, good };
+          } else list.push({ S: S15, on: on2, share, good });
         }
+        if (!list.length) {
+          if (mine) return Object.assign(only(mine), { fuzz: last?.fuzz, whole: true, sizes: 1, at: 0 });
+          return null;
+        }
+        let best = list.reduce((m2, q, i) => q.good > list[m2].good ? i : m2, 0);
+        const n = list.length + (mine ? 1 : 0), i0 = Math.max(0, Math.min(n - 1, best + level));
+        if (i0 === list.length) return Object.assign(only(mine), { fuzz: last?.fuzz, whole: true, sizes: n, at: i0 });
+        const { S: S14, on } = list[i0], solid2 = core(Float32Array.from(on), w2, h2, { r: 4e-3, holes: 0.05 }), keep2 = near(on, w2, h2, Math.round(Math.max(w2, h2) * 0.012)), a0 = new Float32Array(w2 * h2);
+        let lock2 = null;
+        for (let i = 0; i < a0.length; i++) a0[i] = solid2[i] ? 1 : keep2[i] ? on[i] ? Math.max(S14[i], 0.55) : Math.min(S14[i], 0.45) : 0;
+        if (net) {
+          const deep = near(Uint8Array.from(net, (v) => v < 0.5 ? 1 : 0), w2, h2, Math.round(Math.max(w2, h2) * 0.02));
+          lock2 = deep.map((v) => v ? 0 : 1);
+          for (let i = 0; i < a0.length; i++) if (!lock2[i] && !solid2[i] && keep2[i]) a0[i] = on[i] ? Math.max(net[i], a0[i]) : Math.min(net[i], a0[i] * 1.2);
+        }
+        const m = await matte(a0, onProgress, signal, lock2);
+        last = m;
+        return Object.assign(m.mask, { fuzz: m.fuzz, sizes: n, at: i0 });
       },
-      /** marks: Int8Array(w*h), 1 keep, -1 remove; mask: what is on screen now, at full size. Only what the strokes changed is touched. */
+      /** two selections into one: the line between them is closed where the first answer saw the subject, and nothing well inside the result stays see-through */
+      join(a, b2) {
+        const o = new Uint8ClampedArray(a.length);
+        for (let i = 0; i < o.length; i++) o[i] = Math.max(a[i], b2[i]);
+        const R2 = Math.max(3, Math.round(Math.max(W3, H) * 0.016)), one2 = near(Uint8Array.from(a, (v) => v > 127 ? 1 : 0), W3, H, R2), two2 = near(Uint8Array.from(b2, (v) => v > 127 ? 1 : 0), W3, H, R2);
+        for (let i = 0; i < o.length; i++) if (one2[i] && two2[i]) o[i] = Math.max(o[i], whole ? whole[i] : 0);
+        const f3 = new Float32Array(sw * sh2);
+        for (let y = 0; y < sh2; y++) for (let x = 0; x < sw; x++) f3[y * sw + x] = o[Math.min(H - 1, Math.floor((y + 0.5) / k2)) * W3 + Math.min(W3 - 1, Math.floor((x + 0.5) / k2))] / 255;
+        const c2 = core(f3, sw, sh2, { r: 0.012, at: 0.45, holes: 0.03 });
+        if (p2) {
+          for (let i = 0; i < c2.length; i++) if (c2[i] && p2[i] < 0.35 && f3[i] < 0.45) c2[i] = 0;
+        }
+        const S14 = stretch(Float32Array.from(c2), sw, sh2, W3, H);
+        for (let i = 0; i < o.length; i++) if (S14[i] > 0.5) o[i] = 255;
+        return o;
+      },
+      async clean(mask) {
+        await calc();
+        const q = await C2.ask("clean", { px: px(), mask, w: W3, h: H });
+        return q.rgba;
+      },
+      /** marks: Int8Array(sw*sh), 1 keep, -1 remove; mask: what is on screen now, at full size. Only what the strokes changed is touched. */
       mark(marks, mask) {
-        small2 ||= shrink(canvas, all2, w2, h2);
-        const now = new Float32Array(w2 * h2);
-        for (let y = 0; y < h2; y++) for (let x = 0; x < w2; x++) now[y * w2 + x] = mask[Math.min(H - 1, Math.floor((y + 0.5) / k2)) * W3 + Math.min(W3 - 1, Math.floor((x + 0.5) / k2))] / 255;
-        const base2 = new Float32Array(w2 * h2);
+        const w3 = sw, h3 = sh2;
+        small1();
+        const now = new Float32Array(w3 * h3);
+        for (let y = 0; y < h3; y++) for (let x = 0; x < w3; x++) now[y * w3 + x] = mask[Math.min(H - 1, Math.floor((y + 0.5) / k2)) * W3 + Math.min(W3 - 1, Math.floor((x + 0.5) / k2))] / 255;
+        const base2 = new Float32Array(w3 * h3);
         for (let i = 0; i < base2.length; i++) base2[i] = p2 && now[i] > 0.5 === p2[i] > 0.5 ? p2[i] : now[i] > 0.5 ? 0.9 : 0.1;
-        const touched = new Uint8Array(w2 * h2), lab = refine(small2, base2, w2, h2, { marks, touched }), diff = new Float32Array(w2 * h2);
+        const touched = new Uint8Array(w3 * h3), lab = refine(tiny, base2, w3, h3, { marks, touched }), diff = new Float32Array(w3 * h3);
         let n = 0;
         for (let i = 0; i < lab.length; i++) if (touched[i] && lab[i] > 127 !== now[i] > 0.5) {
           diff[i] = 1;
           n++;
         }
         if (!n) return null;
-        p2 = base2.map((v, i) => diff[i] ? lab[i] / 255 : v);
-        const wide = new Uint8ClampedArray(w2 * h2);
-        for (let i = 0; i < wide.length; i++) if (diff[i]) for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
-          const x = i % w2 + dx, y = (i / w2 | 0) + dy;
-          if (x >= 0 && y >= 0 && x < w2 && y < h2) wide[y * w2 + x] = 1;
-        }
-        const G2 = full(lab), o = mask.slice();
-        for (let y = 0; y < H; y++) for (let x = 0; x < W3; x++) if (wide[Math.min(h2 - 1, Math.floor(y * k2)) * w2 + Math.min(w2 - 1, Math.floor(x * k2))]) o[y * W3 + x] = G2[y * W3 + x];
+        const wide = near(Uint8Array.from(diff), w3, h3, 2);
+        const f3 = Float32Array.from(lab), m = new Uint8ClampedArray(stretch(f3, w3, h3, W3, H)), G2 = guided(px(), m, W3, H, Math.max(3, Math.round(1.6 / k2)), 4e-4);
+        for (let i = 0; i < G2.length; i++) G2[i] = Math.max(0, Math.min(255, (G2[i] - 92) * 3.2));
+        const o = mask.slice();
+        for (let y = 0; y < H; y++) for (let x = 0; x < W3; x++) if (wide[Math.min(h3 - 1, Math.floor(y * k2)) * w3 + Math.min(w3 - 1, Math.floor(x * k2))]) o[y * W3 + x] = G2[y * W3 + x];
         return o;
       },
-      end: drop2
+      end() {
+        drop2();
+        C2?.end();
+        D3?.end();
+        C2 = D3 = emb = photo = tiny = null;
+      },
+      get last() {
+        return last;
+      }
     };
   }
   var segment = (canvas, o) => cutter(canvas).run(o);
@@ -7844,7 +8637,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       const q2 = s.wq || "", mj = !verse && q2 ? matchMajor(q2) : null, deg = mj?.sure ? MAJOR_LINES.filter((p2) => mj.list.slice(0, 2).some((m) => m.id === p2.major)) : [];
       return [...deg, ...searchPhrases(q2, "all", verse ? VERSE : void 0)].filter((p2) => (s.words === "all" || p2.lang === s.words) && (!s.wth || (verse ? p2.topics.includes(s.wth) : p2.theme === s.wth)));
     };
-    const fill = () => {
+    const fill2 = () => {
       const l = find(), more = (n) => {
         l.slice(n, n + 40).forEach((p2, k2) => grid.append(wordTile(app2, p2, n + k2)));
         if (l.length > n + 40) {
@@ -7862,10 +8655,10 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     };
     const ph = verse ? t("شاعر أو كلمة: المتنبي، الأمل…", "A poet or a word: hope…") : t("دوّري بالعبارات: زواج، سفر، نجاح…", "Search phrases: wedding, travel…"), q = h("input", { type: "search", "data-act": "word-q", placeholder: ph, "aria-label": t("دوّري بالعبارات", "Search phrases"), oninput: () => {
       s.wq = q.value;
-      fill();
+      fill2();
     } });
     q.value = s.wq || "";
-    fill();
+    fill2();
     const texts = app2.doc?.items.filter((i) => i.type === "text" && !i.lock).length || 0;
     return {
       head: [many(app2), verse ? "" : h("div", { class: "two" }, btn("edit", t("اكتبي نصك", "Write your own"), () => own2(), { class: "big", act: "own-text" }), btn("target", t("أهدافي وخطواتي", "My goals and steps"), () => app2.open("goals"), { class: "big", act: "goals" })), seg(t("نوع الكلام", "Kind of words"), [["phrase", t("عبارات", "Phrases"), "w-phrase"], ["verse", t("شعر ومقولات", "Poetry and quotes"), "w-verse"]], kind, (v) => {
@@ -8082,7 +8875,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       const one2 = r.artists.length === 1 ? r.artists[0] : null, nm2 = one2 ? t(one2.ar, one2.en) : "", pics = r.list.filter((a) => a.look === "photo"), paper = r.list.filter((a) => a.look !== "photo"), grid = (l, f3) => h("div", { class: "grid", role: "list" }, l.map(f3)), out = [];
       for (const a of r.artists) {
         const own2 = r.photos.filter((m) => m.artist === a.id), pp = pics.filter((x) => x.artist === a.id), cd = paper.filter((x) => x.artist === a.id), n = t(a.ar, a.en);
-        out.push(h("section", { class: "artp", "data-page": a.id }, h("h3", { class: "artn", dir: "auto" }, n, h("small", { dir: "auto" }, t(a.en, a.ar))), pp.length ? grid(pp, (x) => tile2(app2, x)) : "", own2.length ? [h("h4", {}, t("صورك إنتِ", "Your pictures")), grid(own2, (x) => mineTile(app2, x, fill))] : "", s.scope === "all" ? h("div", { class: "artup" }, pp.length ? "" : h("p", {}, t(`ما عدنا صورة مرخصة لـ${n} بعد.`, `We have no licensed picture of ${n} yet.`)), h("button", { type: "button", class: "btn", "data-act": "artist-photo", onclick: () => pickFile(IMG, true, (f3) => app2.addArtist(f3, a.id), "file") }, icon("image"), t("حطي صورة من جهازك", "Add a picture from your device")), h("p", { class: "hint" }, t("تبقى على جهازك وتنحفظ باسم الفنان. للوحتك الشخصية، مو للبيع.", "It stays on your device under this name. For your own board, not for sale."))) : "", cd.length ? [h("h4", {}, t("قطع بالاسم", "Pieces with the name")), grid(cd, (x) => tile2(app2, x))] : ""));
+        out.push(h("section", { class: "artp", "data-page": a.id }, h("h3", { class: "artn", dir: "auto" }, n, h("small", { dir: "auto" }, t(a.en, a.ar))), pp.length ? grid(pp, (x) => tile2(app2, x)) : "", own2.length ? [h("h4", {}, t("صورك إنتِ", "Your pictures")), grid(own2, (x) => mineTile(app2, x, fill2))] : "", s.scope === "all" ? h("div", { class: "artup" }, pp.length ? "" : h("p", {}, t(`ما عدنا صورة مرخصة لـ${n} بعد.`, `We have no licensed picture of ${n} yet.`)), h("button", { type: "button", class: "btn", "data-act": "artist-photo", onclick: () => pickFile(IMG, true, (f3) => app2.addArtist(f3, a.id), "file") }, icon("image"), t("حطي صورة من جهازك", "Add a picture from your device")), h("p", { class: "hint" }, t("تبقى على جهازك وتنحفظ باسم الفنان. للوحتك الشخصية، مو للبيع.", "It stays on your device under this name. For your own board, not for sale."))) : "", cd.length ? [h("h4", {}, t("قطع بالاسم", "Pieces with the name")), grid(cd, (x) => tile2(app2, x))] : ""));
       }
       if (r.general.length) out.push(h("section", { class: "artg" }, h("h3", {}, t("أجواء حفلات عامة", "General concert scenes")), h("p", { class: "hint" }, one2 ? t(`هاي صور مولّدة، وماكو بيها ${nm2}.`, `These pictures are generated. ${nm2} is not in them.`) : t("هاي صور مولّدة، وماكو بيها أي فنان حقيقي.", "These pictures are generated. No real artist is in them.")), grid(r.general, (x) => tile2(app2, x))));
       if (s.scope === "all") out.push(h("p", { class: "hint" }, t("الاسم للبحث والكتابة على لوحتك. ما يعني إن الفنان يتعاون ويانا أو يدعم التطبيق.", "Names are for searching and writing on your board. They do not mean the artist works with us or endorses this app.")));
@@ -8107,7 +8900,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       const m = matchMajor(s.q);
       return m.list.length || m.group ? h("div", { class: "wrap ask", "data-act": "major-ask" }, h("span", {}, t("حلمي الجامعي:", "Degrees:")), m.list.slice(0, 8).map((x, k2) => h("button", { type: "button", class: "chip" + (m.sure && !k2 ? " hot" : ""), "data-major": x.id, onclick: () => openMajor(x.id) }, t(x.ar, x.en))), m.group || m.list.length > 8 ? h("button", { type: "button", class: "chip", "data-act": "major-all", onclick: () => reset({ ...CLEAN, cat: "uni" }) }, t("كل التخصصات", "All degrees")) : "") : "";
     };
-    const fill = () => {
+    const fill2 = () => {
       const bare = s.scope === "all" && !s.q.trim() && !s.look && !s.color && !s.style && !s.mood;
       if (bare && s.major) {
         foot.textContent = "";
@@ -8135,7 +8928,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       if (r.artists?.length && s.scope === "all") out.push(h("div", { class: "wrap ask", "data-act": "artist-ask" }, h("span", {}, t("تقصدين فنان؟", "An artist?")), r.artists.map((a) => h("button", { type: "button", class: "chip", "data-artist": a.id, onclick: () => go(t("الفنان " + a.ar, "artist " + a.en)) }, t(a.ar, a.en)))));
       else if (s.scope === "all" && !s.cat && r.list.some((a) => FIGURES.has(a.id)) && s.q.trim()) out.push(h("button", { type: "button", class: "moreb arl", "data-act": "to-artists", onclick: () => reset({ cat: "artists", q: "" }) }, t("شوفي الفنانين بالاسم", "See artists by name")));
       const more = (from) => {
-        for (const a of r.list.slice(from, from + 60)) grid.append(s.scope === "mine" ? mineTile(app2, a, fill) : tile2(app2, a, () => s.scope === "fav" && fill()));
+        for (const a of r.list.slice(from, from + 60)) grid.append(s.scope === "mine" ? mineTile(app2, a, fill2) : tile2(app2, a, () => s.scope === "fav" && fill2()));
         if (r.list.length > from + 60) {
           const m = h("span", { class: "cell" });
           grid.append(m);
@@ -8162,7 +8955,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       clearTimeout(tm);
       tm = setTimeout(() => {
         s.q = q.value;
-        fill();
+        fill2();
         els2().scrollTop = 0;
       }, 120);
     }, onkeydown: (e) => e.key === "Enter" && q.blur() }), els2 = () => app2.els.panel.querySelector(".pbody");
@@ -8184,7 +8977,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       const x = l.find((y) => (y.id || y[0]) === id);
       return x ? t(x.ar || (x.length > 3 ? x[2] : x[1]), x.en || (x.length > 3 ? x[3] : x[2])) : "";
     };
-    fill();
+    fill2();
     const clr = h("button", { type: "button", class: "clr", "data-act": "clear", "aria-label": t("مسح البحث والفلاتر", "Clear search and filters"), onclick: () => reset({ ...CLEAN }) }, icon("close", 16)), sync = () => clr.hidden = !any();
     q.addEventListener("input", () => {
       s.q = q.value;
@@ -8205,7 +8998,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       const k2 = i.orig || i.img;
       if (!ids.has(k2)) ids.set(k2, i.name || i.cap || "");
     }
-    const grid = h("div", { class: "grid", role: "list" }), fill = () => {
+    const grid = h("div", { class: "grid", role: "list" }), fill2 = () => {
       const q2 = (s.phq || "").trim(), l = [...ids].filter(([, n]) => !q2 || search(q2, { scope: "mine", mine: [{ id: "x", ar: n }] }).list.length);
       grid.replaceChildren(...l.map(([id, n]) => {
         const c2 = h("canvas", {}), name = n || t("صورة بلا اسم", "Untitled photo"), b2 = h("button", { type: "button", class: "stk ph", "aria-label": t("أضيفي مرة ثانية: ", "Add again: ") + name, onclick: async () => {
@@ -8227,10 +9020,10 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     };
     const q = h("input", { type: "search", "data-act": "photo-q", placeholder: t("دوّري بأسماء صورك", "Search your photos by name"), "aria-label": t("دوّري بصورك", "Search your photos"), oninput: () => {
       s.phq = q.value;
-      fill();
+      fill2();
     } });
     q.value = s.phq || "";
-    fill();
+    fill2();
     return { head: [h("button", { type: "button", class: "upbig", "data-act": "make-sticker-up", onclick: () => pickFile(IMG, false, ([f3]) => f3 && app2.addSticker(f3), "file") }, icon("upload", 30), h("b", {}, t("ارفعي صورة وحوّليها ستكر", "Upload a photo and make it a sticker")), h("small", {}, t("نشيل الخلفية ونحط حافة بيضاء، على جهازك", "Background off, white edge on, all on your device"))), h("div", { class: "two" }, btn("image", t("صور كاملة", "Whole photos"), () => pickFile(IMG, true, (f3) => app2.addFiles(f3), "file"), { class: "big", act: "gallery" }), btn("camera", t("الكاميرا", "Camera"), () => pickFile(IMG, false, (f3) => app2.addFiles(f3), "file", true), { class: "big", act: "camera" })), ids.size ? h("div", { class: "find" }, icon("search"), q) : ""], body: [ids.size ? h("h3", {}, t("صور هذا المشروع", "Photos in this project")) : "", grid, h("p", { class: "hint" }, t("صورك تبقى على جهازك وما تنرفع لأي مكان. نشيل منها الموقع وبيانات الكاميرا. تكدرين تلصقين أو تسحبين صورة على اللوحة.", "Your photos stay on this device and are never uploaded. Location and camera data are removed. You can also paste or drop a picture on the board."))] };
   }
   var theme = (o, text) => {
@@ -8267,8 +9060,8 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     }
     if (sec === "paper") {
       const g2 = h("div", { class: "grid" });
-      [["torn", 0, "none"], ["rect", 4, "gingham"], ["circle", 2, "dots"], ["scallop", 1, "none"], ["arch", 3, "none"], ["torn", 6, "ruled"], ["tag", 7, "none"], ["heart", 1, "stripes"], ["torn", 5, "stripes"], ["rect", 6, "grid"], ["torn", 6, "news"], ["scallop", 2, "none"]].forEach(([shape, c2, pat2], n) => {
-        const hh = ["circle", "scallop", "heart"].includes(shape) ? 7 : shape === "tag" ? 4 : 5.5, i = sanitizeItem({ id: uid2(), type: "shape", shape, color: pal[c2], pat: pat2, w: 7, h: hh, seed: n + 3, role: "decor" });
+      [["torn", 0, "none"], ["rect", 4, "gingham"], ["circle", 2, "dots"], ["scallop", 1, "none"], ["arch", 3, "none"], ["torn", 6, "ruled"], ["tag", 7, "none"], ["heart", 1, "stripes"], ["torn", 5, "stripes"], ["rect", 6, "grid"], ["torn", 6, "news"], ["scallop", 2, "none"]].forEach(([shape2, c2, pat2], n) => {
+        const hh = ["circle", "scallop", "heart"].includes(shape2) ? 7 : shape2 === "tag" ? 4 : 5.5, i = sanitizeItem({ id: uid2(), type: "shape", shape: shape2, color: pal[c2], pat: pat2, w: 7, h: hh, seed: n + 3, role: "decor" });
         g2.append(h("div", { class: "cell" }, h("button", { type: "button", class: "stk", "aria-label": t("ورقة ملونة", "Coloured paper"), onclick: () => app2.add({ ...i, id: uid2(), seed: Math.random() * 999 | 0 }, "low") }, h("img", { alt: "", src: url(shapeSvg(i)) }))));
       });
       out.push(g2);
@@ -8377,7 +9170,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     }
     return { head: [h("div", { class: "ltools" }, act("top", t("للأعلى", "To top"), () => app2.order(2), "l-top"), act("up", t("خطوة فوق", "Up one"), () => app2.order(1), "l-up"), act("down", t("خطوة تحت", "Down one"), () => app2.order(-1), "l-down"), act("bottom", t("للأسفل", "To bottom"), () => app2.order(-2), "l-bottom"), act("edit", t("تسمية", "Rename"), () => app2.rename(one2), "l-name", !one2), act("copy", t("نسخة", "Copy"), app2.dup, "l-dup"), act("group", n > 1 && st4.selected().every((i) => i.group && i.group === st4.selected()[0].group) ? t("فك", "Ungroup") : t("تجميع", "Group"), app2.group, "l-group", n < 2), act("trash", t("حذف", "Delete"), app2.del, "l-del")), h("label", { class: "swl" }, h("input", { type: "checkbox", checked: st4.multi, "data-act": "l-multi", onchange: (e) => app2.setMulti(e.target.checked) }), h("span", {}, n > 1 ? t(`محدد ${n} قطع`, `${n} selected`) : t("تحديد أكثر من قطعة", "Select several")))], body: [L4.length ? h("p", { class: "hint" }, t("الأول بالقائمة هو الأعلى باللوحة. اسحبي من النقاط.", "First in the list is on top of the board. Drag by the dots.")) : h("p", { class: "hint" }, t("اللوحة فارغة. ابدي من المكتبة.", "The board is empty. Start from the library.")), list] };
   }
-  function near(app2, i) {
+  function near2(app2, i) {
     const L4 = app2.around(i), me = L4.indexOf(i);
     if (L4.length < 2) return h("p", { class: "hint", "data-act": "near-none" }, t("ماكو قطعة تلامسها، فما بيها فوق وتحت هنا.", "No other piece touches it, so there is nothing to go above or below here."));
     return h("div", { class: "near" }, h("h3", {}, t("اللي يلامسها", "Pieces touching it")), h("p", { class: "hint" }, t("من الأعلى للأسفل. المسي قطعة حتى تصير هاي فوقها أو تحتها.", "Top to bottom. Tap a piece to move this one past it.")), h("ol", { class: "lay" }, L4.map((q, k2) => {
@@ -8386,13 +9179,13 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       return h("li", { class: q === i ? "on" : "" }, h("button", { type: "button", class: "nm", dir: "auto", "data-near": q.id, disabled: q === i, onclick: () => app2.pass(i, q) }, c2, h("span", {}, nameOf(q)), h("small", {}, q === i ? t("هاي القطعة", "This piece") : k2 < me ? t("فوقها", "Above it") : t("تحتها", "Under it"))));
     })));
   }
-  var N7 = { frame: { none: ["بدون", "None"], polaroid: ["بولارويد", "Polaroid"], round: ["زوايا ناعمة", "Rounded"], circle: ["دائرة", "Circle"], torn: ["ممزق", "Torn"], stamp: ["طابع", "Stamp"], arch: ["قوس", "Arch"], heart: ["قلب", "Heart"], film: ["فلم", "Film"] }, tape: { none: ["بدون", "None"], gingham: ["كاروهات", "Gingham"], kraft: ["كرافت", "Kraft"], floral: ["ورود", "Floral"], dots: ["منقط", "Dots"], stripes: ["مخطط", "Stripes"], gold: ["ذهبي", "Gold"], kilim: ["سدو", "Kilim"] }, fin: { auto: ["طبيعي", "Natural"], none: ["صافي", "Clean"], paper: ["ورق", "Paper"], gloss: ["لامع", "Glossy"], puffy: ["منفوخ", "Puffy"], print: ["مطبوع", "Halftone"], vintage: ["قديم", "Vintage"] }, shape: { torn: ["ممزق", "Torn"], rect: ["مستطيل", "Rectangle"], circle: ["دائرة", "Circle"], scallop: ["وردة", "Scallop"], arch: ["قوس", "Arch"], tag: ["بطاقة", "Tag"], heart: ["قلب", "Heart"] }, pat: { none: ["سادة", "Plain"], dots: ["نقاط", "Dots"], stripes: ["خطوط", "Stripes"], gingham: ["كاروهات", "Gingham"], grid: ["مربعات", "Grid"], ruled: ["سطور", "Ruled"], news: ["جريدة", "News"] }, fx: { none: ["بدون", "None"], soft: ["ظل ناعم", "Soft shadow"], hard: ["ظل حاد", "Hard shadow"], glow: ["نيون", "Glow"], echo: ["صدى خطوط", "Echo lines"] } };
+  var N6 = { frame: { none: ["بدون", "None"], polaroid: ["بولارويد", "Polaroid"], round: ["زوايا ناعمة", "Rounded"], circle: ["دائرة", "Circle"], torn: ["ممزق", "Torn"], stamp: ["طابع", "Stamp"], arch: ["قوس", "Arch"], heart: ["قلب", "Heart"], film: ["فلم", "Film"] }, tape: { none: ["بدون", "None"], gingham: ["كاروهات", "Gingham"], kraft: ["كرافت", "Kraft"], floral: ["ورود", "Floral"], dots: ["منقط", "Dots"], stripes: ["مخطط", "Stripes"], gold: ["ذهبي", "Gold"], kilim: ["سدو", "Kilim"] }, fin: { auto: ["طبيعي", "Natural"], none: ["صافي", "Clean"], paper: ["ورق", "Paper"], gloss: ["لامع", "Glossy"], puffy: ["منفوخ", "Puffy"], print: ["مطبوع", "Halftone"], vintage: ["قديم", "Vintage"] }, shape: { torn: ["ممزق", "Torn"], rect: ["مستطيل", "Rectangle"], circle: ["دائرة", "Circle"], scallop: ["وردة", "Scallop"], arch: ["قوس", "Arch"], tag: ["بطاقة", "Tag"], heart: ["قلب", "Heart"] }, pat: { none: ["سادة", "Plain"], dots: ["نقاط", "Dots"], stripes: ["خطوط", "Stripes"], gingham: ["كاروهات", "Gingham"], grid: ["مربعات", "Grid"], ruled: ["سطور", "Ruled"], news: ["جريدة", "News"] }, fx: { none: ["بدون", "None"], soft: ["ظل ناعم", "Soft shadow"], hard: ["ظل حاد", "Hard shadow"], glow: ["نيون", "Glow"], echo: ["صدى خطوط", "Echo lines"] } };
   function props(app2) {
     const s = app2.stage.selected();
     if (!s.length) return { head: [], body: [h("p", { class: "hint" }, t("اختاري عنصر من اللوحة حتى تعدّلينه.", "Select something on the board to edit it."))] };
     const i = s[0], one2 = s.length === 1, out = [];
     const set = (k2, v, live2) => {
-      for (const q of s) if (k2 in q || ["out", "sh", "op", "fin"].includes(k2)) {
+      for (const q of s) if (k2 in q || ["out", "outr", "sh", "op", "fin"].includes(k2)) {
         q[k2] = v;
         if (q.type === "text" && ["font", "ls", "sw", "fx", "cv", "treat", "lh", "digits"].includes(k2)) app2.refit(q);
         else fit(q);
@@ -8405,7 +9198,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       app2.stage.sync(new Set(s.map((q) => q.id)));
       app2.stage.drawSel();
       if (!live2) app2.commit();
-    }, wrap2 = (label, list, cur, on) => h("div", { class: "fld" }, h("span", { class: "fl" }, label), h("div", { class: "wrap", role: "group", "aria-label": label }, list.map(([id, name]) => h("button", { type: "button", class: "chip", "aria-pressed": String(id === cur), "data-v": id, onclick: () => on(id) }, name)))), pick = (label, key2, list) => wrap2(label, list.map((v) => [v, t(...N7[key2][v])]), i[key2], (v) => {
+    }, wrap2 = (label, list, cur, on) => h("div", { class: "fld" }, h("span", { class: "fl" }, label), h("div", { class: "wrap", role: "group", "aria-label": label }, list.map(([id, name]) => h("button", { type: "button", class: "chip", "aria-pressed": String(id === cur), "data-v": id, onclick: () => on(id) }, name)))), pick = (label, key2, list) => wrap2(label, list.map((v) => [v, t(...N6[key2][v])]), i[key2], (v) => {
       set(key2, v);
       app2.panel();
     });
@@ -8512,7 +9305,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       out.push(slider(t("حد حول الحرف", "Outline"), Math.round(i.sw * 100), 0, 30, 1, (v) => set("sw", v / 100, true), () => {
         app2.commit();
         app2.panel();
-      }), wrap2(t("ظل", "Shadow"), TEXT_FX.map((v) => [v, t(...N7.fx[v])]), i.fx, (v) => {
+      }), wrap2(t("ظل", "Shadow"), TEXT_FX.map((v) => [v, t(...N6.fx[v])]), i.fx, (v) => {
         set("fx", v);
         app2.panel();
       }), slider(t("تباعد", "Spacing"), Math.round(i.ls * 100), 0, 60, 2, (v) => set("ls", v / 100, true), () => app2.commit()), slider(t("تقويس", "Curve"), i.cv, -100, 100, 5, (v) => set("cv", v, true), () => app2.commit()));
@@ -8546,18 +9339,21 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       l || app2.panel();
     }), slider(t("الطول", "Height"), i.h, 1, Math.round(app2.doc.board.h), 0.5, (v) => set("h", v, true), () => app2.commit(), (v) => (+v).toFixed(1) + " cm"));
     if (sec === "look") {
-      out.push(h("div", { class: "fld" }, h("span", { class: "fl" }, t("حافة بيضاء حول الشكل", "White edge around the shape")), h("div", { class: "chips", role: "group", "aria-label": t("سُمك الحافة", "Edge width") }, [0, 1.5, 2, 3].map((v) => h("button", { type: "button", class: "chip", "data-act": "edge-" + v, "aria-pressed": String(Math.abs(i.out * 10 - v) < 0.05), onclick: () => {
+      out.push(h("div", { class: "fld" }, h("span", { class: "fl" }, t("حافة حول الشكل", "Edge around the shape")), h("div", { class: "chips", role: "group", "aria-label": t("سُمك الحافة", "Edge width") }, [0, 1.5, 2, 3].map((v) => h("button", { type: "button", class: "chip", "data-act": "edge-" + v, "aria-pressed": String(Math.abs(i.out * 10 - v) < 0.05), onclick: () => {
         set("out", v / 10);
         app2.panel();
       } }, v ? t(`${v} ملم`, `${v} mm`) : t("بدون", "None"))))), slider(t("مقاس ثاني", "Another width"), Math.round(i.out * 100) / 10, 0, 6, 0.5, (v) => set("out", v / 10, true), () => {
         app2.commit();
         app2.panel();
-      }, (v) => v + " mm"), slider(t("ظل القطعة", "Piece shadow"), Math.round(i.sh * 100), 0, 100, 5, (v) => set("sh", v / 100, true), () => app2.commit(), (v) => v + "%"), slider(t("الشفافية", "Opacity"), Math.round(i.op * 100), 10, 100, 5, (v) => set("op", v / 100, true), () => app2.commit(), (v) => v + "%"));
+      }, (v) => v + " mm"), ...i.out > 0 ? [colors(t("لون الحافة", "Edge colour"), i.outc || "#ffffff", (c2, l) => {
+        set("outc", c2, l);
+        l || app2.panel();
+      }), slider(t("تنعيم الحافة", "Round the edge"), Math.round((i.outr || 0) * 100) / 10, 0, 4, 0.5, (v) => set("outr", v / 10, true), () => app2.commit(), (v) => v + " mm")] : [], slider(t("ظل القطعة", "Piece shadow"), Math.round(i.sh * 100), 0, 100, 5, (v) => set("sh", v / 100, true), () => app2.commit(), (v) => v + "%"), slider(t("الشفافية", "Opacity"), Math.round(i.op * 100), 10, 100, 5, (v) => set("op", v / 100, true), () => app2.commit(), (v) => v + "%"));
       if (i.type !== "shape") out.push(pick(t("الملمس", "Finish"), "fin", FINISHES));
     }
     if (sec === "pos") {
       const A14 = (ic, l, f3, a, d) => btn(ic, l, f3, { act: a, disabled: d }), al = (k2, l) => A14("align-" + k2, l, () => app2.align(k2), "al-" + k2);
-      out.push(h("div", { class: "ltools" }, A14("top", t("للأعلى", "To top"), () => app2.order(2), "p-top"), A14("up", t("خطوة فوق", "Up one"), () => app2.order(1), "p-up"), A14("down", t("خطوة تحت", "Down one"), () => app2.order(-1), "p-down"), A14("bottom", t("للأسفل", "To bottom"), () => app2.order(-2), "p-bottom"), A14("flip", t("عكس", "Flip"), () => app2.each((q) => q.type !== "text" && q.type !== "card" && (q.flip = !q.flip)), "p-flip", s.every((q) => ["text", "card"].includes(q.type))), A14("group", t("تجميع", "Group"), app2.group, "p-group", s.length < 2), A14("edit", t("تسمية", "Rename"), () => app2.rename(i), "p-name", !one2), A14("layers", t("الطبقات", "Layers"), () => app2.open("layers"), "p-layers")), one2 ? near(app2, i) : "", h("h3", {}, one2 ? t("محاذاة على اللوحة", "Align to the board") : t("محاذاة القطع", "Align the pieces")), h("div", { class: "ltools six" }, al("l", t("يسار", "Left")), al("c", t("وسط", "Centre")), al("r", t("يمين", "Right")), al("t", t("فوق", "Top")), al("m", t("نص", "Middle")), al("b", t("تحت", "Bottom"))));
+      out.push(h("div", { class: "ltools" }, A14("top", t("للأعلى", "To top"), () => app2.order(2), "p-top"), A14("up", t("خطوة فوق", "Up one"), () => app2.order(1), "p-up"), A14("down", t("خطوة تحت", "Down one"), () => app2.order(-1), "p-down"), A14("bottom", t("للأسفل", "To bottom"), () => app2.order(-2), "p-bottom"), A14("flip", t("عكس", "Flip"), () => app2.each((q) => q.type !== "text" && q.type !== "card" && (q.flip = !q.flip)), "p-flip", s.every((q) => ["text", "card"].includes(q.type))), A14("group", t("تجميع", "Group"), app2.group, "p-group", s.length < 2), A14("edit", t("تسمية", "Rename"), () => app2.rename(i), "p-name", !one2), A14("layers", t("الطبقات", "Layers"), () => app2.open("layers"), "p-layers")), one2 ? near2(app2, i) : "", h("h3", {}, one2 ? t("محاذاة على اللوحة", "Align to the board") : t("محاذاة القطع", "Align the pieces")), h("div", { class: "ltools six" }, al("l", t("يسار", "Left")), al("c", t("وسط", "Centre")), al("r", t("يمين", "Right")), al("t", t("فوق", "Top")), al("m", t("نص", "Middle")), al("b", t("تحت", "Bottom"))));
       if (one2) {
         const nm = (l, v, on, min, max, step) => h("label", { class: "nm2" }, h("span", {}, l), h("input", { type: "number", value: String(Math.round(v * 10) / 10), min: String(min), max: String(max), step: String(step), inputmode: "decimal", onchange: (e) => {
           const x = +e.target.value;
@@ -8602,7 +9398,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   var enc = new TextEncoder();
   var dec = new TextDecoder();
   function zip(files2) {
-    const parts = [], cd = [];
+    const parts2 = [], cd = [];
     let off = 0;
     for (const [name, data] of files2) {
       const n = enc.encode(name), crc = crc32(data), h2 = new DataView(new ArrayBuffer(30));
@@ -8625,7 +9421,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       c2.setUint32(24, data.length, true);
       c2.setUint16(28, n.length, true);
       c2.setUint32(42, off, true);
-      parts.push(new Uint8Array(h2.buffer), n, data);
+      parts2.push(new Uint8Array(h2.buffer), n, data);
       cd.push(new Uint8Array(c2.buffer), n);
       off += 30 + n.length + data.length;
     }
@@ -8635,7 +9431,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     e.setUint16(10, files2.length, true);
     e.setUint32(12, size, true);
     e.setUint32(16, off, true);
-    const all2 = [...parts, ...cd, new Uint8Array(e.buffer)], out = new Uint8Array(all2.reduce((a, b2) => a + b2.length, 0));
+    const all2 = [...parts2, ...cd, new Uint8Array(e.buffer)], out = new Uint8Array(all2.reduce((a, b2) => a + b2.length, 0));
     let p2 = 0;
     for (const a of all2) {
       out.set(a, p2);
@@ -9004,15 +9800,20 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   }
 
   // src/ui/cutout.js
+  var lastCut = {};
   async function cutout(item, { run: auto = false } = {}) {
-    const src = await image(item.orig || item.img);
+    const rec = await get("blobs", item.orig || item.img), blob = rec && new Blob([rec.buf], { type: rec.type }), src = rec && { width: rec.w, height: rec.h };
+    if (src && !(src.width && src.height)) {
+      const b2 = await image(rec.id);
+      [src.width, src.height] = [b2.width || b2.naturalWidth, b2.height || b2.naturalHeight];
+    }
     if (!src) {
       toast(t("الصورة الأصلية ما موجودة", "The original photo is missing"));
       return null;
     }
-    const K5 = Math.min(1, 1500 / Math.max(src.width, src.height)), W3 = Math.round(src.width * K5), H = Math.round(src.height * K5), base2 = mk(W3, H), bx = base2.getContext("2d", { willReadFrequently: true });
-    bx.drawImage(src, 0, 0, W3, H);
-    const px = bx.getImageData(0, 0, W3, H).data, srcA = Uint8ClampedArray.from({ length: W3 * H }, (_, i) => px[i * 4 + 3]);
+    const K5 = Math.min(1, (small2() ? 1280 : 1500) / Math.max(src.width, src.height)), W3 = Math.round(src.width * K5), H = Math.round(src.height * K5), base2 = mk(W3, H), bx = base2.getContext("2d", { willReadFrequently: true }), { px } = await apart({ op: "view", blob, W: W3, H });
+    bx.putImageData(new ImageData(px, W3, H), 0, 0);
+    const srcA = Uint8ClampedArray.from({ length: W3 * H }, (_, i) => px[i * 4 + 3]);
     let mask = new Uint8ClampedArray(W3 * H).fill(255);
     if (item.mask) {
       const m = await image(item.mask);
@@ -9025,11 +9826,11 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       }
     }
     let tool = available() ? "smart" : "auto", size = Math.round(Math.max(W3, H) * 0.05), soft4 = 0.35, tol = 28, snap = true, back = 0, before = false, crop = null, hist = [mask.slice()], hi = 0, v = { x: 0, y: 0, z: 1 }, pts = /* @__PURE__ */ new Map(), g2 = null, abort = null;
-    const view = h("canvas", { class: "cut-cv" }), maskCv = mk(W3, H), mx = maskCv.getContext("2d"), mim = mx.createImageData(W3, H), work = mk(W3, H), wx = work.getContext("2d"), pad = h("div", { class: "cut-stage", tabindex: "0", "aria-label": t("منطقة التفريغ", "Cut-out area") }, view), opts = h("div", { class: "cut-opts" }), info = h("div", { class: "cut-info", role: "status", "data-act": "cut-info" });
+    const view2 = h("canvas", { class: "cut-cv" }), maskCv = mk(W3, H), mx = maskCv.getContext("2d"), mim = mx.createImageData(W3, H), work = mk(W3, H), wx = work.getContext("2d"), pad = h("div", { class: "cut-stage", tabindex: "0", "aria-label": t("منطقة التفريغ", "Cut-out area") }, view2), opts = h("div", { class: "cut-opts" }), info = h("div", { class: "cut-info", role: "status", "data-act": "cut-info" });
     const U2 = Math.max(W3, H) / 1e3, edge = { round: 0, grow: 0, soft: item.mask ? 0 : 1 }, desk = cutter(base2);
-    let shown = mask, stroke = [];
+    let shown = mask, stroke = [], hues = null, hueN = 0, tint = 0, op = "only", scope = "whole", extra = false, level = 0, tapAt = null, tapBase = null, taps = 0, tapHist = -1, sizes2 = null, busy = false, more = false;
     const ring = h("div", { class: "cut-ring", hidden: true }), lasso = [];
-    pad.append(ring);
+    pad.append(ring, h("div", { class: "cut-zoom", onpointerdown: (e) => e.stopPropagation() }, btn("plus", t("تكبير", "Zoom in"), () => zoom(1.4), { show: false, act: "cut-zin" }), btn("minus", t("تصغير", "Zoom out"), () => zoom(1 / 1.4), { show: false, act: "cut-zout" }), btn("fit", t("الصورة كلها", "Whole photo"), () => fitV(), { show: false, act: "cut-fit" })));
     const paintMask = (x0 = 0, y0 = 0, x1 = W3, y1 = H) => {
       x0 = Math.max(0, x0 | 0);
       y0 = Math.max(0, y0 | 0);
@@ -9039,9 +9840,24 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       if (x1 > x0 && y1 > y0) mx.putImageData(mim, 0, 0, x0, y0, x1 - x0, y1 - y0);
       draw();
     };
+    const tone = () => {
+      clearTimeout(tint);
+      const n = ++hueN;
+      tint = setTimeout(async () => {
+        try {
+          const d2 = await desk.clean(Uint8ClampedArray.from(shown));
+          if (n !== hueN) return;
+          hues ||= mk(W3, H);
+          hues.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(d2.buffer), W3, H), 0, 0);
+          draw();
+        } catch {
+        }
+      }, 160);
+    };
     const reshape = () => {
       shown = outline(mask, W3, H, { round: edge.round * U2 * 1.6, grow: edge.grow * U2, soft: edge.soft });
       paintMask();
+      if (shown.some((v2) => v2 > 2 && v2 < 251)) tone();
     };
     let lazy2 = 0;
     const later = () => {
@@ -9057,11 +9873,11 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     };
     const paint2 = () => {
       const d2 = Math.min(2, devicePixelRatio || 1), w2 = pad.clientWidth, q = pad.clientHeight;
-      if (view.width !== Math.round(w2 * d2) || view.height !== Math.round(q * d2)) {
-        view.width = Math.round(w2 * d2);
-        view.height = Math.round(q * d2);
+      if (view2.width !== Math.round(w2 * d2) || view2.height !== Math.round(q * d2)) {
+        view2.width = Math.round(w2 * d2);
+        view2.height = Math.round(q * d2);
       }
-      const c2 = view.getContext("2d");
+      const c2 = view2.getContext("2d");
       c2.setTransform(d2, 0, 0, d2, 0, 0);
       c2.clearRect(0, 0, w2, q);
       const X = v.x, Y = v.y, Z = v.z;
@@ -9083,6 +9899,10 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         wx.drawImage(maskCv, 0, 0);
         wx.globalCompositeOperation = "source-in";
         wx.drawImage(base2, 0, 0);
+        if (hues) {
+          wx.globalCompositeOperation = "source-atop";
+          wx.drawImage(hues, 0, 0);
+        }
         c2.imageSmoothingQuality = "high";
         c2.drawImage(work, X, Y, W3 * Z, H * Z);
         if (tool === "restore" || tool === "lassoKeep") {
@@ -9128,7 +9948,11 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         c2.setLineDash([]);
       }
     };
-    const fitV = () => {
+    const zoom = (k2) => {
+      const w2 = pad.clientWidth / 2, q = pad.clientHeight / 2, z = Math.min(12, Math.max(0.05, v.z * k2)), e = z / v.z;
+      v = { z, x: w2 - (w2 - v.x) * e, y: q - (q - v.y) * e };
+      draw();
+    }, fitV = () => {
       const w2 = pad.clientWidth, q = pad.clientHeight, z = Math.min((w2 - 28) / W3, (q - 28) / H);
       v = { z, x: (w2 - W3 * z) / 2, y: (q - H * z) / 2 };
       draw();
@@ -9144,6 +9968,8 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       if (hi + n < 0 || hi + n >= hist.length) return;
       hi += n;
       mask = hist[hi].slice();
+      more = false;
+      info.textContent = "";
       reshape();
       bar();
     };
@@ -9260,6 +10086,8 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       if (tool === "erase" || tool === "restore") {
         g2 = { type: "dab", x, y };
         dab(x, y, x, y);
+      } else if (tool === "pick") {
+        g2 = { type: "tap", x, y, p: p2 };
       } else if (tool.startsWith("mark")) {
         g2 = { type: "mark" };
         stroke = [[x, y]];
@@ -9294,6 +10122,11 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       } else if (g2.type === "mark") {
         stroke.push([x, y]);
         draw();
+      } else if (g2.type === "tap" && Math.hypot(p2.x - g2.p.x, p2.y - g2.p.y) > 10) {
+        g2 = { type: "slide", x: p2.x - v.x, y: p2.y - v.y };
+      } else if (g2.type === "slide") {
+        v = { ...v, x: p2.x - g2.x, y: p2.y - g2.y };
+        draw();
       } else if (g2.type === "lasso") {
         lasso.push([x, y]);
         draw();
@@ -9325,6 +10158,15 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         setTimeout(mark, 30);
         return;
       }
+      if (g2?.type === "tap" && g2.x >= 0 && g2.y >= 0 && g2.x < W3 && g2.y < H) {
+        level = 0;
+        tapAt = [g2.x, g2.y];
+        tapBase = mask.slice();
+        g2 = null;
+        more = false;
+        take();
+        return;
+      }
       if (g2?.type === "lasso") closeLasso();
       if (g2?.type === "pick" && g2.x >= 0 && g2.y >= 0 && g2.x < W3 && g2.y < H) {
         floodErase(px, mask, W3, H, tol, g2);
@@ -9349,20 +10191,70 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       if (e.key === "[") size = Math.max(4, size * 0.85);
       if (e.key === "]") size = Math.min(W3, size * 1.18);
     });
-    const TOOLS = [["smart", "تفريغ ذكي", "Smart cut-out", "target"], ["markDrop", "شيلي هذا", "Remove this", "minus"], ["markKeep", "خلّي هذا", "Keep this", "plus"], ["edge", "نعّمي الحافة", "Smooth edge", "size"], ["erase", "فرشاة مسح", "Erase", "trash"], ["restore", "فرشاة إرجاع", "Restore", "undo"], ["auto", "خلفية موحّدة", "Plain background", "magic"], ["lassoKeep", "قص حول الشكل", "Cut around", "cut"], ["lassoDrop", "حذف منطقة", "Remove area", "select"], ["crop", "قص مستطيل", "Crop", "crop"]], tools = h("div", { class: "cut-tools", role: "toolbar", "aria-label": t("أدوات التفريغ", "Cut-out tools") }), top = h("div", { class: "cut-top" });
+    const take = async () => {
+      if (busy || !tapAt) return;
+      busy = true;
+      abort = new AbortController();
+      pad.classList.add("taking");
+      const [x, y] = tapAt, dl2 = canPart() && (scope === "part" || !desk.found) && !ready("enc"), t0 = performance.now();
+      info.textContent = dl2 ? t(`ينزّل أداة الاختيار (${kinds().pick} ميكا، مرة وحدة)…`, `Downloading the picker (${kinds().pick} MB, once)…`) : t("لحظة…", "One moment…");
+      if (dl2) bar();
+      try {
+        const m = await desk.pick(x, y, { level, scope, signal: abort.signal, onProgress: (s, q) => {
+          info.textContent = s === "load" ? t(`ينزّل أداة الاختيار ${Math.round(q * 100)}%`, `Downloading the picker ${Math.round(q * 100)}%`) : s === "edge" ? t("ينعّم الحافة…", "Refining the edge…") : t("يشوف الصورة…", "Looking at the photo…");
+        } });
+        if (!m) {
+          info.textContent = t("ما لكيت شي واضح هنا. المسي بنص الشي نفسه.", "Nothing clear there. Press the middle of the object.");
+        } else {
+          const from = tapBase, got = new Uint8ClampedArray(W3 * H);
+          for (let i = 0; i < got.length; i++) got[i] = Math.min(m[i], srcA[i]);
+          mask = op === "add" ? desk.join(from, got) : op === "drop" ? from.map((v2, i) => m.share ? v2 * (1 - m.share[i]) : Math.min(v2, 255 - Math.min(255, got[i] * 6))) : got;
+          if (op === "only") tidy(mask, W3, H, 4e-3);
+          for (let i = 0; i < mask.length; i++) mask[i] = Math.min(mask[i], srcA[i]);
+          if (op === "drop") tidy(mask, W3, H, 4e-3);
+          if (more && tapHist === hi) {
+            hi--;
+          }
+          taps++;
+          Object.assign(edge, { round: 0, grow: 0, soft: 0 });
+          commit();
+          tapHist = hi;
+          more = true;
+          sizes2 = scope === "part" && m.sizes > 1 ? { less: m.at > 0, more: m.at < m.sizes - 1 } : null;
+          d.box._cut.pickMs = Math.round(performance.now() - t0);
+          info.textContent = op === "drop" ? t("انشال.", "Removed.") : scope === "whole" ? m.whole ? canPart() ? t("أخذنا الشي كامل. تريدين جزء بس، مثل الوجه؟ اضغطي «جزء منه».", "The whole thing is selected. Want only a part, such as the face? Press “Part of it”.") : t("أخذنا الشي كامل. تريدين جزء بس، مثل الوجه؟ من «أدوات أكثر» اختاري «قص حول الشكل».", "The whole thing is selected. Want only a part, such as the face? Choose “Cut around” in “More tools”.") : t("خلص.", "Done.") : sizes2 ? t("أكثر أو أقل من اللي تريدينه؟ «أصغر» و«أكبر».", "Too much or too little? “Smaller” and “Larger”.") : t("خلص.", "Done.");
+          bar();
+        }
+      } catch (e) {
+        if (e.name !== "AbortError") {
+          console.warn("pick", e);
+          info.textContent = t("الاختيار باللمس ما اشتغل على هذا الجهاز. «قص حول الشكل» والفرشاة شغالين.", 'Picking did not run on this device. "Cut around" and the brushes still work.');
+        } else info.textContent = t("انلغى، وما تغيّر شي.", "Cancelled. Nothing changed.");
+      }
+      busy = false;
+      pad.classList.remove("taking");
+      bar();
+    };
+    const TOOLS = [["smart", "تلقائي", "Automatic", "magic"], ...canPick() ? [["pick", "اختيار باللمس", "Pick by touch", "target"]] : [], ["restore", "إرجاع", "Restore", "undo"], ["erase", "مسح", "Erase", "trash"]], EXTRA = [["edge", "الحافة", "Edge", "size"], ["markDrop", "شيلي بخط", "Remove by line", "minus"], ["markKeep", "رجّعي بخط", "Keep by line", "plus"], ["lassoKeep", "قص حول الشكل", "Cut around", "cut"], ["lassoDrop", "حذف منطقة", "Remove area", "select"], ["auto", "خلفية موحّدة", "Plain background", "image"], ["crop", "قص مستطيل", "Crop", "crop"]], tools = h("div", { class: "cut-tools", role: "toolbar", "aria-label": t("أدوات التفريغ", "Cut-out tools") }), top = h("div", { class: "cut-top" });
     const bar = () => {
-      tools.replaceChildren(...TOOLS.map(([id, a, e, ic]) => btn(ic, t(a, e), () => {
+      tools.replaceChildren(...[...TOOLS, ...extra ? EXTRA : []].map(([id, a, e, ic]) => btn(ic, t(a, e), () => {
         tool = id;
         info.textContent = "";
         if (id === "crop") crop ||= item.crop || { x: 0, y: 0, w: 1, h: 1 };
         bar();
         draw();
-      }, { pressed: tool === id, act: "cut-" + id })));
-      top.replaceChildren(btn("undo", t("تراجع", "Undo"), () => go(-1), { show: false, disabled: hi === 0, act: "cut-undo" }), btn("redo", t("إعادة", "Redo"), () => go(1), { show: false, disabled: hi >= hist.length - 1 }), h("button", { type: "button", class: "b hold", "data-act": "cut-before", "aria-pressed": String(before), "aria-label": t("قبل وبعد", "Before / after"), onclick: () => {
+      }, { pressed: tool === id, act: "cut-" + id })), btn(extra ? "minus" : "more", extra ? t("أقل", "Less") : t("أدوات أكثر", "More tools"), () => {
+        extra = !extra;
+        if (!extra && EXTRA.some(([id]) => id === tool)) tool = "smart";
+        bar();
+        draw();
+        if (extra) requestAnimationFrame(() => tools.querySelector("[data-act=cut-edge]")?.scrollIntoView({ inline: "start", block: "nearest" }));
+      }, { pressed: extra, act: "cut-more" }));
+      top.replaceChildren(btn("undo", t("تراجع", "Undo"), () => go(-1), { show: false, disabled: hi === 0, act: "cut-undo" }), btn("redo", t("إعادة", "Redo"), () => go(1), { show: false, disabled: hi >= hist.length - 1, act: "cut-redo" }), h("button", { type: "button", class: "b hold", "data-act": "cut-before", "aria-pressed": String(before), "aria-label": t("قبل وبعد", "Before / after"), onclick: () => {
         before = !before;
         bar();
         draw();
-      } }, icon("eye"), h("span", { class: "lb" }, before ? t("هاي قبل", "Showing before") : t("قبل وبعد", "Before / after"))), btn("fit", t("ملء الشاشة", "Fit"), fitV, { show: false }), h("button", { type: "button", class: "b cbg", "data-act": "cut-bg", "aria-label": t("لون الخلفية للفحص", "Backdrop for checking"), title: t("لون الخلفية للفحص", "Backdrop for checking"), onclick: () => {
+      } }, icon("eye"), h("span", { class: "lb" }, before ? t("هاي قبل", "Showing before") : t("قبل وبعد", "Before / after"))), h("button", { type: "button", class: "b cbg", "data-act": "cut-bg", "aria-label": t("لون الخلفية للفحص", "Backdrop for checking"), title: t("لون الخلفية للفحص", "Backdrop for checking"), onclick: () => {
         back = (back + 1) % 3;
         bar();
         draw();
@@ -9377,7 +10269,11 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         commit();
         info.textContent = q && (q.crumbs > 40 || q.parts > 9) ? t("لون القطعة قريب من لون الخلفية، فالقص طلع ممزق. تراجعي وجرّبي «تفريغ ذكي».", 'The object is close to the background colour, so the cut came out torn. Undo and try "Smart cut-out".') : n < W3 * H * 0.01 ? t("ما لكيت خلفية موحّدة. جرّبي «قص حول الشكل» أو الفرشاة.", 'No plain background found. Try "Cut around" or the brush.') : "";
       } }, t("إزالة الخلفية", "Remove background"));
-      opts.replaceChildren(...{ auto: [h("p", {}, t("للصور اللي وراها لون واحد. اضغطي الزر، أو المسي المنطقة اللي تريدينها تنشال.", "For photos on one plain colour. Press the button, or tap the area to remove.")), slider(t("الحساسية", "Sensitivity"), tol, 4, 90, 1, (x) => tol = x), run3], smart: smartUI(), markDrop: [h("p", {}, t("خطّي خط فوق الشي الزايد، ويروح كله.", "Draw a line over what should go, and the whole of it goes."))], markKeep: [h("p", {}, t("خطّي خط فوق الجزء اللي انقص، ويرجع كله.", "Draw a line over a missing part, and the whole of it comes back."))], edge: [slider(t("تنعيم المنحنى", "Smooth the curve"), edge.round, 0, 10, 1, (x) => {
+      opts.replaceChildren(...{ auto: [h("p", {}, t("للصور اللي وراها لون واحد. اضغطي الزر، أو المسي المنطقة اللي تريدينها تنشال.", "For photos on one plain colour. Press the button, or tap the area to remove.")), slider(t("الحساسية", "Sensitivity"), tol, 4, 90, 1, (x) => tol = x), run3], smart: smartUI(), pick: pickUI(), markDrop: [h("p", {}, t("خطّي خط فوق الشي الزايد، ويروح كله.", "Draw a line over what should go, and the whole of it goes."))], markKeep: [h("p", {}, t("خطّي خط فوق الجزء اللي انقص، ويرجع كله.", "Draw a line over a missing part, and the whole of it comes back."))], edge: [h("div", { class: "chips" }, ...[["hair", "مثل الأصل (شعر وفرو)", "As it is (hair, fur)", { round: 0, grow: 0, soft: 0 }], ["clean", "حافة ستكر ناعمة", "Smooth sticker edge", { round: 1, grow: -1, soft: 0 }]].map(([id, a, e, q]) => h("button", { type: "button", class: "chip", "data-act": "edge-" + id, "aria-pressed": String(Object.keys(q).every((k2) => edge[k2] === q[k2])), onclick: () => {
+        Object.assign(edge, q);
+        reshape();
+        bar();
+      } }, t(a, e)))), slider(t("تنعيم المنحنى", "Smooth the curve"), edge.round, 0, 10, 1, (x) => {
         edge.round = x;
         later();
       }), slider(t("تضييق / توسيع", "Tighter / wider"), edge.grow, -8, 8, 0.5, (x) => {
@@ -9388,45 +10284,107 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         later();
       })], erase: brush(), restore: brush(), lassoKeep: [h("p", {}, t("ارسمي حول الشكل بإصبعك. اللي برّه الخط ينقص.", "Draw around the shape. Everything outside is cut."))], lassoDrop: [h("p", {}, t("ارسمي حول المنطقة اللي تريدين تحذفينها.", "Draw around the area to remove."))], crop: [h("p", {}, t("اسحبي الزوايا الحمراء.", "Drag the red corners."))] }[tool]);
     };
+    const chip = (id, on, a, e, f3) => h("button", { type: "button", class: "chip", "data-act": "pick-" + id, ...on === null ? {} : { "aria-pressed": String(on) }, onclick: f3 }, t(a, e));
+    const again = (f3) => () => {
+      f3();
+      bar();
+      if (more && tapAt && !busy) take();
+    };
+    const pickUI = () => [
+      h("p", {}, t("المسي الشخص أو الشي اللي تريدينه بالصورة.", "Press the person or object you want in the photo.")),
+      h("div", { class: "chips", role: "group", "aria-label": t("شنو نسوي", "What to do") }, chip("only", op === "only", "هذا بس", "Only this", () => {
+        op = "only";
+        more = false;
+        bar();
+      }), chip("add", op === "add", "ضيفي هذا", "Add this", () => {
+        op = "add";
+        more = false;
+        bar();
+      }), chip("drop", op === "drop", "شيلي هذا", "Remove this", () => {
+        op = "drop";
+        more = false;
+        bar();
+      })),
+      !canPart() ? "" : h("div", { class: "chips", role: "group", "aria-label": t("كم ناخذ", "How much") }, chip("whole", scope === "whole", "الشي كامل", "The whole thing", again(() => {
+        scope = "whole";
+        level = 0;
+      })), chip("part", scope === "part", "جزء منه (وجه، إيد)", "Part of it (face, hand)", again(() => {
+        scope = "part";
+        level = 0;
+      })), more && sizes2 && scope === "part" ? [sizes2.less ? chip("less", null, "أصغر", "Smaller", () => {
+        level--;
+        take();
+      }) : "", sizes2.more ? chip("more", null, "أكبر", "Larger", () => {
+        level++;
+        take();
+      }) : ""] : ""),
+      busy ? h("button", { type: "button", class: "btn", "data-act": "pick-stop", onclick: () => abort?.abort() }, t("إلغاء", "Cancel")) : ""
+    ];
     const brush = () => [h("label", { class: "swl" }, h("input", { type: "checkbox", checked: snap, "data-act": "cut-snap", onchange: (e) => snap = e.target.checked }), h("span", {}, t("فرشاة ذكية: توقف عند حدود اللون", "Smart brush: stops where the colour changes"))), slider(t("حجم الفرشاة", "Brush size"), size, 6, Math.round(Math.max(W3, H) * 0.3), 1, (x) => size = x), slider(t("نعومة الفرشاة", "Brush softness"), Math.round(soft4 * 100), 0, 100, 5, (x) => soft4 = x / 100, null, (x) => x + "%")];
+    const d0 = () => cover2() < 0.985;
     const smartUI = () => {
       if (!available()) return [h("p", { class: "warn", "data-act": "smart-off" }, t("التفريغ الذكي غير متاح حالياً بهاي النسخة. استعملي «خلفية موحّدة» أو «قص حول الشكل» أو الفرشاة.", 'Smart cut-out is not available in this build. Use the plain-background tool, "Cut around" or the brush.'))];
-      const Z = kinds(), size1 = slow() && Z.both ? Z.lite : Z.best, pr = h("progress", { max: "1", value: "0", hidden: true }), msg = h("p", {}, builtIn() ? t("يشتغل على جهازك بلا إنترنت، والصورة ما تطلع منه.", "Runs on your device without internet; the photo never leaves it.") : t(`يشتغل على جهازك، والصورة ما تطلع منه. أول مرة ينزّل ${size1} ميكا.`, `Runs on your device; the photo never leaves it. The first use downloads about ${size1} MB.`)), go2 = h("button", { type: "button", class: "btn pri", "data-act": "smart-run" }, t("تفريغ الصورة", "Cut out")), stop = h("button", { type: "button", class: "btn", hidden: true, "data-act": "smart-stop", onclick: () => abort?.abort() }, t("إلغاء", "Cancel"));
-      const alt = h("button", { type: "button", class: "btn pri", "data-act": "smart-alt", onclick: () => {
+      const Z = kinds(), kind1 = first(), other = kind1 === "best" ? "lite" : "best", phone3 = kind1 === "lite", pr = h("progress", { max: "1", value: "0", hidden: true }), msg = h("p", {}, d0() ? t("الأصل محفوظ، وتكدرين ترجعين له بأي وقت.", "The original is kept; you can go back to it at any time.") : builtIn() ? t("يشتغل على جهازك بلا إنترنت، والصورة ما تطلع منه.", "Runs on your device without internet; the photo never leaves it.") : ready(kind1) ? t("يشتغل على جهازك، والصورة ما تطلع منه.", "Runs on your device; the photo never leaves it.") : t(`يشتغل على جهازك، والصورة ما تطلع منه. أول مرة ينزّل ${Z[kind1]} ميكا، وبعدها يبقى محفوظ.`, `Runs on your device; the photo never leaves it. The first use downloads ${Z[kind1]} MB, then it is kept.`));
+      const go2 = h("button", { type: "button", class: d0() ? "btn" : "btn pri", "data-act": "smart-run" }, d0() ? t("إعادة التفريغ", "Cut out again") : t("تفريغ الصورة", "Cut out")), stop2 = h("button", { type: "button", class: "btn", hidden: true, "data-act": "smart-stop", onclick: () => abort?.abort() }, t("إلغاء", "Cancel")), alt = h("button", { type: "button", class: "btn pri", "data-act": "smart-alt", onclick: () => {
         tool = "lassoKeep";
         bar();
         draw();
       } }, t("قص حول الشكل بإصبعك", "Cut around it by hand"));
-      const lite = Z.both ? h("button", { type: "button", class: "lnk", "data-act": "smart-lite", onclick: () => go3(slow() ? "best" : "lite") }, slow() ? t(`دقة أعلى (${Z.best} ميكا)`, `Higher accuracy (${Z.best} MB)`) : t(`النت ضعيف؟ نسخة خفيفة (${Z.lite} ميكا)`, `Slow connection? Lite version (${Z.lite} MB)`)) : "";
-      go2.onclick = () => go3();
-      const go3 = async (kind) => {
+      const need2 = other === "best" ? Z.more : Z.lite, size2 = ready(other) ? "" : t(`، ينزّل ${need2} ميكا مرة وحدة`, `, downloads ${need2} MB once`), lite = Z.both && !(other === "best" && pocket()) && (phone3 ? d0() || failed() : !d0()) ? h("button", { type: "button", class: "lnk", "data-act": "smart-" + (other === "best" ? "best" : "lite"), onclick: () => run3(other) }, other === "best" ? t(`جودة أعلى (أبطأ، وتحتاج جهاز قوي${size2})`, `Higher quality (slower, needs a strong device${size2})`) : t(`جهاز أو نت ضعيف؟ النسخة السريعة (${need2} ميكا)`, `Weak device or connection? The quick version (${need2} MB)`)) : "";
+      const run3 = async (kind) => {
+        if (busy) return;
+        busy = true;
         alt.remove();
         abort = new AbortController();
         go2.disabled = true;
-        stop.hidden = pr.hidden = false;
+        stop2.hidden = pr.hidden = false;
+        info.textContent = "";
+        const t0 = performance.now();
         try {
           const m = await desk.run({ signal: abort.signal, ...kind ? { kind } : {}, onProgress: (s, q2) => {
-            if (s === "load") pr.value = q2;
+            if (s === "load" || s === "run" && q2 > 0) pr.value = q2;
             else pr.removeAttribute("value");
-            msg.textContent = s === "load" ? t("ينزّل النموذج…", "Downloading the model…") : t("يحلل الصورة…", "Analysing the photo…");
+            msg.textContent = s === "load" ? t(`ينزّل… ${Math.round(q2 * 100)}%`, `Downloading… ${Math.round(q2 * 100)}%`) : s === "edge" ? t("ينعّم الشعر والحواف…", "Refining hair and edges…") : s === "init" ? t("يجهّز الأداة…", "Getting the tool ready…") : s === "run" && q2 > 0 ? t(`يحلل الصورة… ${Math.round(q2 * 100)}%`, `Analysing the photo… ${Math.round(q2 * 100)}%`) : t("يحلل الصورة… ثواني على الحاسبة، وأكثر على الموبايل.", "Analysing the photo… seconds on a computer, longer on a phone.");
           } });
           for (let i = 0; i < mask.length; i++) mask[i] = Math.min(m[i], srcA[i]);
-          tidy(mask, W3, H, 0.01);
-          if (!edge.round && !edge.grow) Object.assign(edge, { round: 1, grow: -1, soft: 0 });
+          const q0 = cover2(), T9 = tidy(mask, W3, H, 0.01);
+          Object.assign(edge, { round: 0, grow: 0, soft: 0 });
           commit();
           const q = cover2();
-          info.textContent = q < 0.02 || q > 0.98 ? t("ما كدر يميّز الشكل. كمّلي بالفرشاة أو «قص حول الشكل».", 'It could not find a subject. Continue with the brush or "Cut around".') : t("خلص. بقى شي زايد؟ «شيلي هذا». نقص شي؟ «خلّي هذا». والحافة من «نعّمي الحافة».", 'Done. Something extra left? "Remove this". Something missing? "Keep this". The outline is under "Smooth edge".');
+          d.box._cut.ms = Math.round(performance.now() - t0);
+          d.box._cut.kind = m.kind;
+          d.box._cut.fuzz = m.fuzz;
+          d.box._cut.time = m.time;
+          Object.assign(lastCut, m.time, { total: d.box._cut.ms, kind: m.kind });
+          const none = q < 4e-3 || q0 > 0.985;
+          if (none && canPick()) {
+            mask.fill(255);
+            hist.length = hi;
+            hi = hist.length - 1;
+            reshape();
+            tool = "pick";
+            busy = false;
+            bar();
+            info.textContent = t("ما بيّن شي واحد واضح. المسي اللي تريدينه.", "No single clear subject. Press the one you want.");
+            return;
+          }
+          info.textContent = (none ? t("ما كدر يميّز الشكل. كمّلي بالفرشاة أو «قص حول الشكل».", 'It could not find a subject. Continue with the brush or "Cut around".') : (T9.parts > 1 || desk.count > 1) && canPick() ? t("خلص. أكو أكثر من شي بالصورة. تريدين واحد بس؟ اضغطي «اختيار باللمس» والمسيه.", "Done. There is more than one thing. Want just one? Press “Pick by touch” and touch it.") : t("خلص. بقى شي زايد أو نقص؟ «مسح» و«إرجاع».", 'Done. Something extra or missing? "Erase" and "Restore".')) + (m.kind === "lite" && (kind || kind1) === "best" ? " " + t("استعملنا النسخة السريعة لأن الجهاز ما كفّى للأدق.", "The quick version was used because the device could not run the finer one.") : "");
+          if (self.VBS_DEMO) info.textContent += ` [${m.kind}، ${(d.box._cut.ms / 1e3).toFixed(1)} ث: تنزيل/قراءة ${(m.time.load / 1e3).toFixed(1)}، تشغيل ${(m.time.start / 1e3).toFixed(1)}، تحليل ${(m.time.infer / 1e3).toFixed(1)}، حافة ${(m.time.refine / 1e3).toFixed(1)}]`;
+          msg.textContent = t("الأصل محفوظ، وتكدرين ترجعين له بأي وقت.", "The original is kept; you can go back to it at any time.");
         } catch (e) {
           msg.textContent = e.name === "AbortError" ? t("انلغى التفريغ، والصورة مثل ما كانت.", "Cancelled. The photo is unchanged.") : t("ما اشتغل التفريغ الذكي على هذا الجهاز. استعملي الأدوات اليدوية.", "Smart cut-out did not run on this device. Use the manual tools.");
           if (e.name !== "AbortError") {
             console.warn("smart", e);
-            if (!alt.isConnected) stop.after(alt);
+            if (!alt.isConnected) stop2.after(alt);
           }
         }
+        busy = false;
         go2.disabled = false;
-        stop.hidden = pr.hidden = true;
+        stop2.hidden = pr.hidden = true;
+        if (tool === "smart" && d0()) bar();
       };
-      return [msg, pr, go2, stop, lite];
+      go2.onclick = () => run3();
+      return [msg, pr, go2, stop2, lite];
     };
     const d = dialog(t("قص وتفريغ الصورة", "Cut out the photo"), h("div", { class: "cut" }, top, pad, tools, opts, info), { full: true, cls: "cutdlg", onclose: () => {
       abort?.abort();
@@ -9436,6 +10394,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     const save = async () => {
       if (saving) return;
       saving = true;
+      const t9 = performance.now();
       info.textContent = t("يحفظ القصة…", "Saving the cut-out…");
       clearTimeout(lazy2);
       reshape();
@@ -9446,36 +10405,36 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         info.textContent = t("الصورة كلها انمسحت. تراجعي خطوة أو ارجعي من البداية.", "Everything was erased. Undo a step or start over.");
         return;
       }
-      const fw = src.width, fh = src.height, mc2 = mk(W3, H), y = mc2.getContext("2d"), q = y.createImageData(W3, H);
-      for (let i = 0; i < mask.length; i++) q.data[i * 4 + 3] = shown[i];
-      y.putImageData(q, 0, 0);
-      const o = mk(fw, fh), z = o.getContext("2d");
-      z.imageSmoothingQuality = "high";
-      z.drawImage(mc2, 0, 0, fw, fh);
-      const ph = mk(fw, fh), pz = ph.getContext("2d"), ed = cleanEdge(px, q.data.filter((_, k2) => k2 % 4 === 3), W3, H);
-      pz.drawImage(src, 0, 0);
-      pz.imageSmoothingQuality = "high";
-      pz.drawImage(ed, 0, 0, fw, fh);
-      z.globalCompositeOperation = "source-in";
-      z.drawImage(ph, 0, 0);
-      free(ph);
-      free(ed);
-      let out = o;
-      const rc = cr ? { x: cr.x * fw, y: cr.y * fh, w: cr.w * fw, h: cr.h * fh } : { x: 0, y: 0, w: fw, h: fh }, k0 = mk(rc.w, rc.h);
-      k0.getContext("2d").drawImage(o, -rc.x, -rc.y);
-      const b2 = alphaBox(k0, 12);
-      if (!b2) {
+      const fw = src.width, fh = src.height, kx = fw / W3, ky = fh / H, lim = cr ? [cr.x * W3, cr.y * H, (cr.x + cr.w) * W3, (cr.y + cr.h) * H] : [0, 0, W3, H];
+      let x0 = W3, y0 = H, x1 = -1, y1 = -1;
+      for (let i = 0; i < shown.length; i++) if (shown[i] > 12) {
+        const x = i % W3, y = i / W3 | 0;
+        if (x + 1 <= lim[0] || x >= lim[2] || y + 1 <= lim[1] || y >= lim[3]) continue;
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+      if (x1 < 0) {
         saving = false;
         info.textContent = t("المنطقة المقصوصة فارغة.", "The cropped area is empty.");
         return;
       }
-      out = mk(b2.w, b2.h);
-      out.getContext("2d").drawImage(k0, -b2.x, -b2.y);
+      let ed = null;
+      if (shown.some((v2) => v2 > 2 && v2 < 251)) {
+        try {
+          ed = new Uint8ClampedArray((await desk.clean(Uint8ClampedArray.from(shown))).buffer);
+        } catch {
+        }
+      }
+      desk.end();
+      const L4 = Math.floor(Math.max(lim[0], x0 - 1) * kx), T9 = Math.floor(Math.max(lim[1], y0 - 1) * ky), R2 = Math.ceil(Math.min(lim[2], x1 + 2) * kx), B = Math.ceil(Math.min(lim[3], y1 + 2) * ky), r = await storeMade(await apart({ op: "save", blob, W: W3, H, alpha: Uint8ClampedArray.from(shown), ed, box: [L4, T9, Math.max(L4 + 1, R2), Math.max(T9 + 1, B)], w: fw, h: fh }), "c");
       const raw = mk(W3, H), rx = raw.getContext("2d");
       paintMask();
       rx.drawImage(maskCv, 0, 0);
-      const [r, m] = [await storeCanvas(out, true, "c"), await storeCanvas(raw, true, "m")];
-      [mc2, o, k0, out, raw].forEach(free);
+      const m = await storeCanvas(raw, true, "m");
+      free(raw);
+      lastCut.export = Math.round(performance.now() - t9);
       d.close({ img: r.id, ar: r.w / r.h, orig: item.orig || item.img, mask: m.id, crop: null, cut: true });
     };
     new ResizeObserver(() => pad.clientWidth && fitV()).observe(pad);
@@ -9486,6 +10445,9 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     }, get shown() {
       return shown;
     }, edge, desk, W: W3, H, view: () => v };
+    if (available()) warm().then(() => {
+      if (tool === "smart" && !busy && !auto) bar();
+    });
     if (auto && available()) requestAnimationFrame(() => d.box.querySelector("[data-act=smart-run]")?.click());
     const res = await d.done;
     [base2, maskCv, work].forEach(free);
@@ -9539,12 +10501,12 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   };
   var SORTS = { area: (a, b2) => b2.w * b2.h - a.w * a.h, longSide: (a, b2) => Math.max(b2.w, b2.h) - Math.max(a.w, a.h) || Math.min(b2.w, b2.h) - Math.min(a.w, a.h), height: (a, b2) => b2.h - a.h || b2.w - a.w, perimeter: (a, b2) => b2.w + b2.h - a.w - a.h };
   var usable = (o) => ({ W: o.pageW - 2 * o.margin, H: o.pageH - 2 * o.margin });
-  var apart = (a, b2, gap) => Math.max(b2.x - a.x - a.w, a.x - b2.x - b2.w, b2.y - a.y - a.h, a.y - b2.y - b2.h) >= gap - 0.01;
-  var footOn = (page2, o) => !!o.foot && page2.every((q) => apart(q, o.foot, o.gap ?? 3));
-  var onFoot = (p2, others, o) => !!o.foot && !apart(p2, o.foot, o.gap ?? 3) && footOn(others, o) && !!spot([o.foot], p2.w, p2.h, { ...o, foot: null, rotate: false });
+  var apart2 = (a, b2, gap) => Math.max(b2.x - a.x - a.w, a.x - b2.x - b2.w, b2.y - a.y - a.h, a.y - b2.y - b2.h) >= gap - 0.01;
+  var footOn = (page2, o) => !!o.foot && page2.every((q) => apart2(q, o.foot, o.gap ?? 3));
+  var onFoot = (p2, others, o) => !!o.foot && !apart2(p2, o.foot, o.gap ?? 3) && footOn(others, o) && !!spot([o.foot], p2.w, p2.h, { ...o, foot: null, rotate: false });
   var stats = (pages, o) => {
-    const { W: W3, H } = usable(o), used = pages.map((p2) => p2.reduce((s, q) => s + q.w * q.h, 0)), sum = used.reduce((a, b2) => a + b2, 0);
-    return { pages: pages.length, util: pages.length ? sum / (pages.length * W3 * H) : 0, last: used.length ? used[used.length - 1] / (W3 * H) : 0 };
+    const { W: W3, H } = usable(o), used = pages.map((p2) => p2.reduce((s, q) => s + q.w * q.h, 0)), sum2 = used.reduce((a, b2) => a + b2, 0);
+    return { pages: pages.length, util: pages.length ? sum2 / (pages.length * W3 * H) : 0, last: used.length ? used[used.length - 1] / (W3 * H) : 0 };
   };
   function pack(pieces2, opt) {
     const o = { pageW: 210, pageH: 297, margin: 5, gap: 3, rotate: true, ...opt }, { W: W3, H } = usable(o), fits = (p2) => p2.w <= W3 + EPS && p2.h <= H + EPS || o.rotate && p2.h <= W3 + EPS && p2.w <= H + EPS, oversize = pieces2.filter((p2) => !fits(p2)), ok = pieces2.filter(fits).map((p2, i) => ({ ...p2, i }));
@@ -9591,9 +10553,9 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     }));
     return bad;
   }
-  function spot(page2, w2, h2, opt, near2) {
+  function spot(page2, w2, h2, opt, near3) {
     const o = { pageW: 210, pageH: 297, margin: 5, gap: 3, rotate: true, ...opt };
-    if (footOn(page2, o)) return spot([...page2, o.foot], w2, h2, { ...o, foot: null }, near2) || (page2.length ? null : spot([], w2, h2, { ...o, foot: null }, near2));
+    if (footOn(page2, o)) return spot([...page2, o.foot], w2, h2, { ...o, foot: null }, near3) || (page2.length ? null : spot([], w2, h2, { ...o, foot: null }, near3));
     let best = null;
     for (const r of o.rotate && Math.abs(w2 - h2) > EPS ? [0, 1] : [0]) {
       const a = r ? h2 : w2, b2 = r ? w2 : h2, X = o.pageW - o.margin - a, Y = o.pageH - o.margin - b2;
@@ -9605,16 +10567,16 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         ys.add(q.y + q.h + o.gap);
         ys.add(q.y - o.gap - b2);
       }
-      if (near2) {
-        xs.add(near2[0] - a / 2);
-        ys.add(near2[1] - b2 / 2);
+      if (near3) {
+        xs.add(near3[0] - a / 2);
+        ys.add(near3[1] - b2 / 2);
       }
       for (const x of xs) {
         if (x < o.margin - EPS || x > X + EPS) continue;
         for (const y of ys) {
           if (y < o.margin - EPS || y > Y + EPS) continue;
           if (page2.some((q) => Math.max(q.x - x - a, x - q.x - q.w) < o.gap - 1e-4 && Math.max(q.y - y - b2, y - q.y - q.h) < o.gap - 1e-4)) continue;
-          const sc = near2 ? Math.hypot(x + a / 2 - near2[0], y + b2 / 2 - near2[1]) : y * 1e3 + x;
+          const sc = near3 ? Math.hypot(x + a / 2 - near3[0], y + b2 / 2 - near3[1]) : y * 1e3 + x;
           if (!best || sc < best.sc) best = { x, y, w: a, h: b2, r, sc };
         }
       }
@@ -9762,11 +10724,11 @@ stream
       });
       this.obj[this.root] = `<</Type/Pages/Count ${kids.length}/Kids[${kids.map((k2) => k2 + " 0 R").join(" ")}]>>`;
       this.obj[this.cat] = `<</Type/Catalog/Pages ${this.root} 0 R/ViewerPreferences<</PrintScaling/None/PickTrayByPDFSize true>>>>`;
-      const t3 = [...this.title].map((c2) => c2.charCodeAt(0).toString(16).padStart(4, "0")).join(""), info = this.add(`<</Title<feff${t3}>/Producer(Vision Board Studio)>>`), parts = [enc2.encode("%PDF-1.4\n%âãÏÓ\n")], off = [];
-      let pos = parts[0].length;
+      const t3 = [...this.title].map((c2) => c2.charCodeAt(0).toString(16).padStart(4, "0")).join(""), info = this.add(`<</Title<feff${t3}>/Producer(Vision Board Studio)>>`), parts2 = [enc2.encode("%PDF-1.4\n%âãÏÓ\n")], off = [];
+      let pos = parts2[0].length;
       const push = (b2) => {
         b2 = typeof b2 === "string" ? enc2.encode(b2) : b2;
-        parts.push(b2);
+        parts2.push(b2);
         pos += b2.length;
       };
       for (let i = 1; i < this.obj.length; i++) {
@@ -9788,7 +10750,7 @@ ${x}
 `);
       const out = new Uint8Array(pos);
       let p2 = 0;
-      for (const b2 of parts) {
+      for (const b2 of parts2) {
         out.set(b2, p2);
         p2 += b2.length;
       }
@@ -10020,9 +10982,9 @@ ${x}
   async function toPDF(job, title, labels) {
     const pdf = new PDF(title), ids = /* @__PURE__ */ new Map(), o = job.o;
     if (o.calib) await calibration(pdf, job, labels);
-    let line2 = 0;
+    let line3 = 0;
     const F2 = job.geo.foot, stamp = async (p2) => {
-      if (!line2) {
+      if (!line3) {
         const c2 = job.mark.canvas, d = c2.getContext("2d").getImageData(0, 0, c2.width, c2.height).data, n = c2.width * c2.height, rgb = new Uint8Array(n * 3), a = new Uint8Array(n);
         for (let i = 0; i < n; i++) {
           rgb[i * 3] = 10;
@@ -10030,9 +10992,9 @@ ${x}
           rgb[i * 3 + 2] = 28;
           a[i] = d[i * 4 + 3];
         }
-        line2 = await pdf.image(c2.width, c2.height, rgb, a);
+        line3 = await pdf.image(c2.width, c2.height, rgb, a);
       }
-      pdf.draw(p2, line2, F2.x, F2.y, F2.w, F2.h);
+      pdf.draw(p2, line3, F2.x, F2.y, F2.w, F2.h);
     };
     for (const pg of job.pages) {
       const p2 = pdf.page(job.geo.pageW, job.geo.pageH);
@@ -10079,21 +11041,21 @@ ${x}
   }
 
   // src/order/locked.js
-  var b642 = (u) => btoa(String.fromCharCode(...u)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  var b64 = (u) => btoa(String.fromCharCode(...u)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   var canLock = () => !!globalThis.crypto?.subtle && typeof fetch === "function";
-  async function lock(info, bytes2) {
-    const key2 = crypto.getRandomValues(new Uint8Array(32)), iv = crypto.getRandomValues(new Uint8Array(12)), head = new TextEncoder().encode(JSON.stringify(info)), plain = new Uint8Array(2 + head.length + bytes2.length);
+  async function lock(info, bytes) {
+    const key2 = crypto.getRandomValues(new Uint8Array(32)), iv = crypto.getRandomValues(new Uint8Array(12)), head = new TextEncoder().encode(JSON.stringify(info)), plain = new Uint8Array(2 + head.length + bytes.length);
     plain[0] = head.length >> 8;
     plain[1] = head.length & 255;
     plain.set(head, 2);
-    plain.set(bytes2, 2 + head.length);
+    plain.set(bytes, 2 + head.length);
     const k2 = await crypto.subtle.importKey("raw", key2, "AES-GCM", false, ["encrypt"]), c2 = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k2, plain)), out = new Uint8Array(12 + c2.length);
     out.set(iv);
     out.set(c2, 12);
-    return { body: out, key: b642(key2) };
+    return { body: out, key: b64(key2) };
   }
-  async function send(api, page2, info, bytes2, signal) {
-    const { body, key: key2 } = await lock(info, bytes2), post = () => fetch(api + "/f", { method: "POST", body, headers: { "content-type": "application/octet-stream" }, signal, referrerPolicy: "no-referrer" });
+  async function send(api, page2, info, bytes, signal) {
+    const { body, key: key2 } = await lock(info, bytes), post = () => fetch(api + "/f", { method: "POST", body, headers: { "content-type": "application/octet-stream" }, signal, referrerPolicy: "no-referrer" });
     let r = await post();
     if ([502, 503, 504].includes(r.status)) {
       await new Promise((ok) => setTimeout(ok, 4e3));
@@ -10109,7 +11071,7 @@ ${x}
   var GOVS = [["بغداد", "Baghdad"], ["البصرة", "Basra"], ["نينوى", "Nineveh"], ["أربيل", "Erbil"], ["السليمانية", "Sulaymaniyah"], ["دهوك", "Duhok"], ["حلبجة", "Halabja"], ["كركوك", "Kirkuk"], ["الأنبار", "Anbar"], ["بابل", "Babylon"], ["كربلاء", "Karbala"], ["النجف", "Najaf"], ["القادسية (الديوانية)", "Al-Qadisiyyah (Diwaniyah)"], ["واسط", "Wasit"], ["ديالى", "Diyala"], ["صلاح الدين", "Saladin"], ["ذي قار", "Dhi Qar"], ["ميسان", "Maysan"], ["المثنى", "Muthanna"]];
   var LIMITS = { name: 60, area: 60, landmark: 120, phone2: 30 };
   var latin = (s) => String(s ?? "").replace(/[٠-٩]/g, (c2) => c2.charCodeAt(0) - 1632).replace(/[۰-۹]/g, (c2) => c2.charCodeAt(0) - 1776);
-  var line = (s, max = 200) => String(s ?? "").replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, " ").replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, "").replace(/\s+/g, " ").trim().slice(0, max);
+  var line2 = (s, max = 200) => String(s ?? "").replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, " ").replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, "").replace(/\s+/g, " ").trim().slice(0, max);
   function phone(s) {
     let d = latin(s).replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, "").replace(/[\s().\-–_/]/g, "").replace(/^＋/, "+");
     if (!/^\+?\d+$/.test(d)) return null;
@@ -10120,15 +11082,15 @@ ${x}
     else d = d.replace(/^0/, "");
     return /^7\d{9}$/.test(d) ? { local: "0" + d, intl: "+964" + d } : null;
   }
-  function check(f3) {
-    const e = {}, name = line(f3.name), a = phone(f3.phone);
+  function check2(f3) {
+    const e = {}, name = line2(f3.name), a = phone(f3.phone);
     if (!name) e.name = "empty";
     else if (!new RegExp("\\p{L}", "u").test(name) || /\d/.test(latin(name)) || name.split(" ").filter((w2) => new RegExp("\\p{L}{2}", "u").test(w2)).length < 2) e.name = "full";
-    if (!line(f3.phone)) e.phone = "empty";
+    if (!line2(f3.phone)) e.phone = "empty";
     else if (!a) e.phone = "bad";
     if (!GOVS.some(([g2]) => g2 === f3.gov)) e.gov = "empty";
-    if ((line(f3.area).match(new RegExp("\\p{L}", "gu")) || []).length < 2) e.area = "empty";
-    if ((line(f3.landmark).match(new RegExp("\\p{L}", "gu")) || []).length < 3) e.landmark = "empty";
+    if ((line2(f3.area).match(new RegExp("\\p{L}", "gu")) || []).length < 2) e.area = "empty";
+    if ((line2(f3.landmark).match(new RegExp("\\p{L}", "gu")) || []).length < 3) e.landmark = "empty";
     return e;
   }
   var product = (id = "sticker-a4") => ORDER2.products.find((p2) => p2.id === id);
@@ -10149,7 +11111,7 @@ ${x}
     return `VB-${p2(now.getFullYear() % 100)}${p2(now.getMonth() + 1)}${p2(now.getDate())}-${[...rnd].map((x) => A14[x % A14.length]).join("")}`;
   }
   function message(id, f3, pages, file = null) {
-    const p2 = price(pages, f3.gov), b2 = phone(f3.phone2), q = (k2) => line(f3[k2], LIMITS[k2] || 60);
+    const p2 = price(pages, f3.gov), b2 = phone(f3.phone2), q = (k2) => line2(f3[k2], LIMITS[k2] || 60);
     return ["مرحباً، أريد طلب طباعة ستكرات من لوحة الأمنيات.", "", `رقم الطلب: ${id}`, `الاسم: ${q("name")}`, `الرقم الأساسي: ${phone(f3.phone)?.local || ""}`, (b2 || q("phone2")) && `الرقم الثاني: ${b2 ? b2.local : q("phone2")}`, `المحافظة: ${q("gov")}`, `المنطقة: ${q("area")}`, `أقرب نقطة دالة: ${q("landmark")}`, "", `عدد صفحات A4 اللاصقة: ${pages}`, `سعر الصفحة: ${dinar(p2.each)} د.ع`, `إجمالي الطباعة: ${dinar(p2.print)} د.ع`, p2.delivery == null ? "التوصيل: يتحدد من المكتبة" : `التوصيل: ${dinar(p2.delivery)} د.ع${p2.approx ? " تقريباً، والمكتبة تأكده" : ""}`, p2.all != null && `المجموع ويا التوصيل: ${dinar(p2.all)} د.ع${p2.approx ? " تقريباً" : ""}`, "", ...file ? ["ملف الطباعة، يفتح وينطبع من هذا الرابط:", file.url, `الرابط شغال لحد ${new Date(file.until).toLocaleDateString("en-GB", { timeZone: "Asia/Baghdad" })}. الطباعة بحجم 100%.`] : [`ملف الطباعة: ${id}.pdf، أرفقه ويا هاي الرسالة. الطباعة بحجم 100%.`]].filter((x) => x !== void 0 && x !== null && x !== false).join("\n");
   }
   var whatsapp = () => {
@@ -10172,11 +11134,11 @@ ${x}
   }
 
   // src/ui/orderview.js
-  var KEY = "vbs-order-draft";
+  var KEY2 = "vbs-order-draft";
   var EMPTY = { name: "", phone: "", phone2: "", gov: "", area: "", landmark: "" };
   var load2 = () => {
     try {
-      const d = JSON.parse(sessionStorage.getItem(KEY) || "null");
+      const d = JSON.parse(sessionStorage.getItem(KEY2) || "null");
       return d && typeof d === "object" ? { ...EMPTY, ...Object.fromEntries(Object.keys(EMPTY).map((k2) => [k2, String(d[k2] ?? "").slice(0, 200)])) } : { ...EMPTY };
     } catch {
       return { ...EMPTY };
@@ -10184,13 +11146,13 @@ ${x}
   };
   var keep = (f3) => {
     try {
-      sessionStorage.setItem(KEY, JSON.stringify(f3));
+      sessionStorage.setItem(KEY2, JSON.stringify(f3));
     } catch {
     }
   };
-  var forget = () => {
+  var forget2 = () => {
     try {
-      sessionStorage.removeItem(KEY);
+      sessionStorage.removeItem(KEY2);
     } catch {
     }
   };
@@ -10218,13 +11180,13 @@ ${x}
       return making = (async () => {
         try {
           if (!n) throw new Error("empty");
-          const bytes2 = await pv.orderPDF(my), real = pdfPages(bytes2);
+          const bytes = await pv.orderPDF(my), real = pdfPages(bytes);
           if (rev !== pv.rev || my !== id) {
             making = null;
             return prepare();
           }
           if (real !== n) throw new Error(`pages ${real} vs ${n}`);
-          made = { rev, id: my, pages: real, file: new File([bytes2], my + ".pdf", { type: "application/pdf" }) };
+          made = { rev, id: my, pages: real, file: new File([bytes], my + ".pdf", { type: "application/pdf" }) };
         } catch (e) {
           console.error("order file", e.message);
           fail = true;
@@ -10296,20 +11258,20 @@ ${x}
           govTip();
           paintFoot();
         }
-        if (tried || e.target.getAttribute("aria-invalid") === "true") mark(k2, check(f3));
+        if (tried || e.target.getAttribute("aria-invalid") === "true") mark(k2, check2(f3));
       }, onchange: (e) => {
         const q = /^phone/.test(k2) && phone(e.target.value);
         if (q) {
           e.target.value = f3[k2] = q.local;
           keep(f3);
         }
-        if (line(f3[k2])) mark(k2, check(f3));
+        if (line2(f3[k2])) mark(k2, check2(f3));
       } }, i = k2 === "gov" ? h("select", p2, h("option", { value: "" }, t("اختاري المحافظة", "Choose")), GOVS.map(([v, en]) => h("option", { value: v }, t(v, en)))) : h("input", { type: "text", ...p2 });
       i.value = f3[k2];
       return h("div", { class: "ofld" + (k2 === "landmark" ? " owide" : "") }, h("label", { for: "o-" + k2 }, name), i, (tip || k2 === "gov") && h("small", { id: "ot-" + k2 }, k2 === "gov" ? govText() : tip), h("small", { id: "oe-" + k2, class: "bad", hidden: true }, ""));
     }), h("button", { type: "submit", hidden: true }), h("button", { type: "button", class: "lnk owide", "data-act": "o-clear", onclick: () => {
       Object.assign(f3, EMPTY);
-      forget();
+      forget2();
       tried = false;
       draw();
     } }, t("مسح معلوماتي", "Clear my details")))];
@@ -10411,7 +11373,7 @@ ${x}
       return [h(
         "div",
         { class: "o3" },
-        h("section", { class: "osum" }, h("header", {}, h("h3", {}, t("الطباعة", "Printing")), edit(1)), h("dl", {}, row2(t("رقم الطلب", "Order number"), id, { ltr: true }), row2(t("صفحات A4 لاصقة", "A4 sticker pages"), String(made.pages), { num: true }), row2(t("سعر الصفحة", "Price per page"), money(p2.each)), h("div", {}, h("dt", {}, t("إجمالي الطباعة", "Printing total")), h("dd", { "data-act": "o-grand" }, money(p2.print))), row2(t(`التوصيل إلى ${govName(f3.gov)}`, `Delivery to ${govName(f3.gov)}`), p2.delivery == null ? t("يتحدد من المكتبة", "Set by the library") : about(p2.delivery, p2))), p2.all == null ? "" : h("p", { class: "ogrand" }, h("span", {}, t("المجموع ويا التوصيل", "Total with delivery")), h("b", { "data-act": "o-sum" }, about(p2.all, p2))), lost ? h("p", { class: "bad" }, t(`${lost} قطع أكبر من A4 وما موجودة بالملف.`, `${lost} piece(s) larger than A4 are not in the file.`)) : "", h("header", {}, h("h3", {}, t("الاستلام", "Recipient")), edit(2)), h("dl", {}, row2(t("الاسم", "Name"), line(f3.name, LIMITS.name)), row2(t("الهاتف", "Phone"), phone(f3.phone).local, { ltr: true }), b2 || line(f3.phone2) ? row2(t("رقم ثاني", "Second number"), b2 ? b2.local : line(f3.phone2, LIMITS.phone2), { ltr: true }) : "", row2(t("العنوان", "Address"), t(`${f3.gov}، ${line(f3.area, LIMITS.area)}`, `${line(f3.area, LIMITS.area)}, ${GOVS.find(([g2]) => g2 === f3.gov)[1]}`)), row2(t("نقطة دالة", "Landmark"), line(f3.landmark, LIMITS.landmark)))),
+        h("section", { class: "osum" }, h("header", {}, h("h3", {}, t("الطباعة", "Printing")), edit(1)), h("dl", {}, row2(t("رقم الطلب", "Order number"), id, { ltr: true }), row2(t("صفحات A4 لاصقة", "A4 sticker pages"), String(made.pages), { num: true }), row2(t("سعر الصفحة", "Price per page"), money(p2.each)), h("div", {}, h("dt", {}, t("إجمالي الطباعة", "Printing total")), h("dd", { "data-act": "o-grand" }, money(p2.print))), row2(t(`التوصيل إلى ${govName(f3.gov)}`, `Delivery to ${govName(f3.gov)}`), p2.delivery == null ? t("يتحدد من المكتبة", "Set by the library") : about(p2.delivery, p2))), p2.all == null ? "" : h("p", { class: "ogrand" }, h("span", {}, t("المجموع ويا التوصيل", "Total with delivery")), h("b", { "data-act": "o-sum" }, about(p2.all, p2))), lost ? h("p", { class: "bad" }, t(`${lost} قطع أكبر من A4 وما موجودة بالملف.`, `${lost} piece(s) larger than A4 are not in the file.`)) : "", h("header", {}, h("h3", {}, t("الاستلام", "Recipient")), edit(2)), h("dl", {}, row2(t("الاسم", "Name"), line2(f3.name, LIMITS.name)), row2(t("الهاتف", "Phone"), phone(f3.phone).local, { ltr: true }), b2 || line2(f3.phone2) ? row2(t("رقم ثاني", "Second number"), b2 ? b2.local : line2(f3.phone2, LIMITS.phone2), { ltr: true }) : "", row2(t("العنوان", "Address"), t(`${f3.gov}، ${line2(f3.area, LIMITS.area)}`, `${line2(f3.area, LIMITS.area)}, ${GOVS.find(([g2]) => g2 === f3.gov)[1]}`)), row2(t("نقطة دالة", "Landmark"), line2(f3.landmark, LIMITS.landmark)))),
         h(
           "section",
           { class: "ohand" },
@@ -10448,7 +11410,7 @@ ${x}
         if (pagesOf()) go(2);
         return;
       }
-      const e = check(f3);
+      const e = check2(f3);
       tried = true;
       for (const [k2] of FIELDS) mark(k2, e);
       const bad = FIELDS.find(([k2]) => e[k2]);
@@ -10486,13 +11448,13 @@ ${x}
   var cm = (mm) => (mm / 10).toFixed(1);
   function printView(app2) {
     const doc = app2.doc, sel = [...app2.stage.sel], o = { ...DEFAULTS, ...app2.printOpts || {}, which: "all", skip: [], mark: { dir: t("rtl", "ltr"), lines: [t("⁦© 2026 SPACE EYE⁩. جميع الحقوق محفوظة.", "© 2026 SPACE EYE. All rights reserved."), "By Anas Mahmood"] } }, copies = {};
-    let job = null, busy = null, picked = null, manual = false, pdf = null, dirty = true, token = 0, failed = false, rev = 0;
+    let job = null, busy = null, picked = null, manual = false, pdf = null, dirty = true, token = 0, failed2 = false, rev = 0;
     const subs = /* @__PURE__ */ new Set(), emit = () => {
       rev++;
       for (const f3 of subs) f3();
     };
     o.real = doc.real || (isPhysical(doc) ? { w: doc.board.w, h: doc.board.h } : { w: 50, h: 70 });
-    const side = h("div", { class: "pv-side" }), pages = h("div", { class: "pv-pages", "aria-label": t("معاينة الصفحات", "Page preview") }), sum = h("div", { class: "pv-sum", role: "status", "aria-live": "polite" }), list = h("div", { class: "pv-list" }), bar = h("div", { class: "pv-bar", role: "toolbar", "aria-label": t("أدوات القطعة على الورقة", "Tools for this piece"), hidden: true });
+    const side = h("div", { class: "pv-side" }), pages = h("div", { class: "pv-pages", "aria-label": t("معاينة الصفحات", "Page preview") }), sum2 = h("div", { class: "pv-sum", role: "status", "aria-live": "polite" }), list = h("div", { class: "pv-list" }), bar = h("div", { class: "pv-bar", role: "toolbar", "aria-label": t("أدوات القطعة على الورقة", "Tools for this piece"), hidden: true });
     const REAL = [[21, 29.7, "A4"], [29.7, 42, "A3"], [30, 40, "30×40"], [40, 60, "40×60"], [50, 70, "50×70"], [60, 90, "60×90"]], seg2 = (label, opts, key2, f3) => h("div", { class: "fld" }, h("span", { class: "fl" }, label), chips(label, opts, o[key2], (v) => {
       o[key2] = v;
       f3 ? f3() : again();
@@ -10611,7 +11573,7 @@ ${x}
       app2.saveSoon();
       job && job.pieces.forEach((p2) => free(p2.preview));
       job = null;
-      failed = false;
+      failed2 = false;
       emit();
       pages.replaceChildren(h("div", { class: "wait" }, t("يجهّز القطع بدقة الطباعة…", "Preparing pieces at print quality…"), h("progress", { max: "1", value: "0" })));
       const pr = pages.querySelector("progress");
@@ -10629,7 +11591,7 @@ ${x}
       } catch (e) {
         if (e.name === "AbortError") return;
         console.error(e);
-        failed = true;
+        failed2 = true;
         emit();
         pages.replaceChildren(h("div", { class: "wait bad" }, e.name === "PictureError" ? t("أكو صورة بعدها ما نزلت بدقتها الكاملة. ارجعي للإنترنت وجرّبي مرة ثانية.", "A picture has not downloaded at full quality yet. Go online and try again.") : t("ما كدرنا نجهّز القطع. قلّلي العدد أو سدي تطبيقات ثانية وجرّبي مرة لخ.", "Could not prepare the pieces. Use fewer pieces or close other apps, then try again."), h("button", { type: "button", class: "btn", onclick: run3 }, t("جرّبي مرة ثانية", "Try again"))));
       }
@@ -10637,7 +11599,7 @@ ${x}
     function show() {
       pdf = null;
       const n = job.pages.length, placed = job.pages.flat().length;
-      sum.replaceChildren(h("div", { class: "seg cv", role: "group", "aria-label": t("طريقة العرض", "View") }, [[false, t("ورقة الطباعة", "Print sheet"), "view-sheet"], [true, t("بعد القص", "After cutting"), "view-cut"]].map(([v, l, a]) => h("button", { type: "button", "aria-pressed": String(!!o.cutview === v), "data-act": a, onclick: () => {
+      sum2.replaceChildren(h("div", { class: "seg cv", role: "group", "aria-label": t("طريقة العرض", "View") }, [[false, t("ورقة الطباعة", "Print sheet"), "view-sheet"], [true, t("بعد القص", "After cutting"), "view-cut"]].map(([v, l, a]) => h("button", { type: "button", "aria-pressed": String(!!o.cutview === v), "data-act": a, onclick: () => {
         o.cutview = v;
         show();
       } }, l))), h("b", {}, t(`${pcs(placed)} على ${pgs2(n)} A4`, `${placed} pieces on ${n} A4 page${n === 1 ? "" : "s"}`)), h("span", {}, placed ? t(`استغلال الورق ${Math.round(job.util * 100)}%`, `${Math.round(job.util * 100)}% of the paper used`) : ""), job.oversizeCount ? h("span", { class: "bad" }, t(`${pcs(job.oversizeCount)} أكبر من الصفحة وما انضافت`, `${job.oversizeCount} piece(s) larger than the page, not included`)) : "", (() => {
@@ -10875,9 +11837,9 @@ ${x}
         const bad = verify(job.pages, job.geo);
         if (bad.length) throw new Error("layout: " + bad[0]);
         await document.fonts.load("40px Lalezar", "افحصي");
-        const bytes2 = pdf || (pdf = await toPDF(job, doc.name, labels()));
-        app2.lastPDF = { bytes: bytes2, job };
-        if (await saveFile(`stickers-A4-${job.pages.length}p.pdf`, new Blob([bytes2], { type: "application/pdf" }))) toast(t("بدأ تنزيل الـPDF. اطبعيه بحجم 100%.", "The PDF is downloading. Print it at 100%."));
+        const bytes = pdf || (pdf = await toPDF(job, doc.name, labels()));
+        app2.lastPDF = { bytes, job };
+        if (await saveFile(`stickers-A4-${job.pages.length}p.pdf`, new Blob([bytes], { type: "application/pdf" }))) toast(t("بدأ تنزيل الـPDF. اطبعيه بحجم 100%.", "The PDF is downloading. Print it at 100%."));
       } catch (e) {
         console.error(e);
         toast(t("ما كدرنا نسوي الـPDF. جرّبي قطع أقل.", "Could not create the PDF. Try fewer pieces."));
@@ -10891,7 +11853,7 @@ ${x}
       go.disabled = !job || !job.pages.length || busy2;
       go.replaceChildren(icon("print"), busy2 ? t("يكتب الملف…", "Writing file…") : t("تنزيل PDF للطباعة", "Download print PDF"));
     };
-    const d = dialog(t("اطبع ستكراتي", "Print my stickers"), h("div", { class: "pv" }, side, h("div", { class: "pv-main" }, sum, pages, bar)), { full: true, cls: "pvdlg", foot: [go, ord, h("span", { class: "hint" }, t("الطباعة بحجم 100% (Actual size)", "Print at 100% (Actual size)"))], onclose: () => {
+    const d = dialog(t("اطبع ستكراتي", "Print my stickers"), h("div", { class: "pv" }, side, h("div", { class: "pv-main" }, sum2, pages, bar)), { full: true, cls: "pvdlg", foot: [go, ord, h("span", { class: "hint" }, t("الطباعة بحجم 100% (Actual size)", "Print at 100% (Actual size)"))], onclose: () => {
       busy?.abort();
       job?.pieces.forEach((p2) => free(p2.preview));
       app2.pv = null;
@@ -10904,7 +11866,7 @@ ${x}
     }, pickOne, moveTo, turn: turn2, o, run: run3, copies, relayout, make: make2, labels, seg: seg2, sw, realFld, rowEls, still, sel, doc, get ready() {
       return !!job && !dirty;
     }, get failed() {
-      return failed;
+      return failed2;
     }, get rev() {
       return rev;
     }, watch: (f3) => {
@@ -11082,8 +12044,8 @@ ${x}
   // src/ui/app.js
   if (self.VBS_RASTER) setRasterURL((id) => self.VBS_RASTER[id] || `raster/${id}.webp`);
   else setThumbURL((id) => `raster/t/${id}.webp`);
-  var VERSION2 = false ? "dev" : "0.5.2";
-  var BUILD = false ? "dev" : "5363e05";
+  var VERSION2 = false ? "dev" : "0.6.0";
+  var BUILD = false ? "dev" : "d09badc";
   var styleThumb = (id) => {
     const k2 = V.g === "m" ? id + "-m" : id;
     return self.VBS_THUMBS ? self.VBS_THUMBS[k2] || self.VBS_THUMBS[id] : `styles/${k2}.webp`;
@@ -11480,7 +12442,7 @@ ${x}
       els.ed.classList.toggle("tall", app.ui.open && app.ui.tall);
       if (!app.ui.open) return els.panel.replaceChildren();
       const T9 = TABS().find((x) => x[0] === app.ui.tab), P3 = PANELS[app.ui.tab](app), body = h("div", { class: "pbody" }, P3.body);
-      els.panel.replaceChildren(grab2(), h("header", { class: P3.top ? "wtop" : "" }, P3.top || h("h2", {}, T9 ? T9[1] : app.ui.tab === "goals" ? t("أهدافي", "My goals") : t("تعديل القطعة", "Edit piece")), btn("grow", app.ui.tall ? t("تصغير اللوحة", "Smaller panel") : t("توسيع اللوحة", "Taller panel"), () => {
+      els.panel.replaceChildren(grab(), h("header", { class: P3.top ? "wtop" : "" }, P3.top || h("h2", {}, T9 ? T9[1] : app.ui.tab === "goals" ? t("أهدافي", "My goals") : t("تعديل القطعة", "Edit piece")), btn("grow", app.ui.tall ? t("تصغير اللوحة", "Smaller panel") : t("توسيع اللوحة", "Taller panel"), () => {
         app.ui.tall = !app.ui.tall;
         app.ui.snap = app.ui.tall ? "full" : "half";
         if (phone2()) {
@@ -11647,7 +12609,8 @@ ${x}
       return { n, known, bad };
     },
     async cut(i, o) {
-      const r = await cutout(i, o);
+      const old = [i.orig, i.mask, i.img], r = await cutout(i, o), shown = new Set(app.doc.items.flatMap((q) => q.id === i.id && r ? [r.img] : [q.img]));
+      forget(new Set([...old, r?.orig, r?.mask].filter((k2) => k2 && !shown.has(k2))));
       if (!r) return;
       const live2 = app.doc.items.find((q) => q.id === i.id);
       if (!live2) return;
@@ -11835,7 +12798,7 @@ ${x}
     els.panel.style.height = kb || !on ? "" : Math.round(s === "peek" ? Math.max(124, H * SNAP.peek) : H * SNAP[s] - (s === "full" ? 6 : 0)) + "px";
     app.stage?.cover(on && !kb && s !== "full" ? els.panel.offsetHeight : 0);
   }
-  function grab2() {
+  function grab() {
     const b2 = h("button", { type: "button", class: "grab", "data-act": "grab", "aria-label": t("اسحبي الدرج للأعلى أو للأسفل", "Drag the sheet up or down") }, h("i", {}));
     let g2 = null, moved = false;
     b2.addEventListener("pointerdown", (e) => {
@@ -11899,7 +12862,7 @@ ${x}
     const st4 = app.stage, s = st4?.selected() || [], one2 = s.length === 1 ? s[0] : null, d = one2 && app.physical() ? dpiOf(one2) : null, soft4 = d && d < OKAY * 0.97;
     const free2 = s.some((i) => !i.lock), step = (ic, label, act, k2, a) => {
       let tm, rp;
-      const stop = () => {
+      const stop2 = () => {
         clearTimeout(tm);
         clearInterval(rp);
         if (tm) st4.nudged();
@@ -11918,7 +12881,7 @@ ${x}
           rp = setInterval(() => st4.nudge(k2 > 1 ? 1.02 : k2 < 1 ? 0.98 : 1, Math.sign(a)), 40);
         }, 380);
       });
-      for (const n of ["pointerup", "pointercancel", "lostpointercapture"]) b2.addEventListener(n, stop);
+      for (const n of ["pointerup", "pointercancel", "lostpointercapture"]) b2.addEventListener(n, stop2);
       return b2;
     };
     els.hud.classList.toggle("one", !!s.length);
@@ -12124,9 +13087,9 @@ ${x}
       draw();
     } }, h("img", { alt: "", src: styleThumb(s.id), width: "84", height: "119" }), h("span", {}, t(s.ar, s.en)))));
     let ar2 = areas(), sy = styles2();
-    const sizes = () => h("div", {}, h("div", { class: "wrap", role: "group", "aria-label": t("القياس", "Size") }, [...PRESETS.map((p2) => [p2[0], t(p2[1], p2[2])]), ["custom", t("قياسك", "Custom")]].map(([id, n]) => h("button", { type: "button", class: "chip", "data-size": id, "aria-pressed": String(S13.size === id), onclick: () => {
+    const sizes2 = () => h("div", {}, h("div", { class: "wrap", role: "group", "aria-label": t("القياس", "Size") }, [...PRESETS.map((p2) => [p2[0], t(p2[1], p2[2])]), ["custom", t("قياسك", "Custom")]].map(([id, n]) => h("button", { type: "button", class: "chip", "data-size": id, "aria-pressed": String(S13.size === id), onclick: () => {
       S13.size = id;
-      sz.replaceWith(sz = sizes());
+      sz.replaceWith(sz = sizes2());
       draw();
     } }, n))), h("div", { class: "row" }, S13.size === "custom" ? [["w", t("العرض", "Width")], ["h", t("الارتفاع", "Height")]].map(([k2, l]) => h("label", { class: "nm2" }, h("span", {}, l + " " + t("سم", "cm")), h("input", { type: "number", min: "5", max: "200", value: String(S13[k2]), inputmode: "decimal", onchange: (e) => {
       S13[k2] = Math.min(200, Math.max(5, +e.target.value || S13[k2]));
@@ -12136,7 +13099,7 @@ ${x}
       S13.land = e.target.checked;
       draw();
     } }), h("span", {}, t("عرضي", "Landscape")))));
-    let sz = sizes();
+    let sz = sizes2();
     const word3 = h("input", { type: "text", maxlength: "40", id: "word", dir: "auto", placeholder: t("مثلاً: سنة التخرّج", "e.g. my graduation year"), onchange: () => {
       S13.word = word3.value.trim();
       draw();
@@ -12186,6 +13149,14 @@ ${x}
       };
       i.click();
     };
+    const loadBlob = async (u) => {
+      const g2 = new Image();
+      g2.src = u;
+      await g2.decode();
+      const c2 = mk(g2.naturalWidth, g2.naturalHeight);
+      c2.getContext("2d").drawImage(g2, 0, 0);
+      return new Promise((r) => c2.toBlob(r, "image/jpeg", 0.95));
+    };
     const makeCard = () => {
       const pic = (c2) => h("span", { class: "mk " + c2 }, h("img", { alt: "", src: thumbURL(asset(V.g === "m" ? "cg-car-offroad-luxe_cars" : "cg-cat-social_y2k")) }));
       return h("div", { class: "make", ondragover: (e) => e.preventDefault(), ondrop: async (e) => {
@@ -12195,7 +13166,11 @@ ${x}
           await start(false);
           await app.addSticker(f3);
         }
-      } }, h("div", { class: "mkv", "aria-hidden": "true" }, pic("was"), icon("next", 24), pic("now")), h("div", { class: "mkt" }, h("h2", {}, t("حوّلي صورتك إلى ستكر", "Turn your photo into a sticker")), h("p", {}, t("نشيل الخلفية ونحط حافة بيضاء. الصورة تبقى على جهازك.", "We remove the background and add a white edge. The photo stays on your device."))), h("div", { class: "mkb" }, btn("upload", t("ارفعي صورة", "Upload a photo"), oneUp, { act: "home-sticker", class: "cta" }), pb));
+      } }, h("div", { class: "mkv", "aria-hidden": "true" }, pic("was"), icon("next", 24), pic("now")), h("div", { class: "mkt" }, h("h2", {}, t("حوّلي صورتك إلى ستكر", "Turn your photo into a sticker")), h("p", {}, t("نشيل الخلفية ونحط حافة بيضاء. الصورة تبقى على جهازك.", "We remove the background and add a white edge. The photo stays on your device."))), h("div", { class: "mkb" }, btn("upload", t("ارفعي صورة", "Upload a photo"), oneUp, { act: "home-sticker", class: "cta" }), pb, self.VBS_DEMO ? btn("target", t("تجربة على صورة جاهزة", "Try a sample photo"), async () => {
+        const b2 = await loadBlob(self.VBS_DEMO);
+        await start(false);
+        await app.addSticker(new File([b2], "sample.jpg", { type: "image/jpeg" }));
+      }, { act: "home-demo" }) : ""));
     };
     root.replaceChildren(h("div", { class: "st" }, h("section", { class: "show" }, h("header", { class: "top" }, h("h1", {}, t("لوحة أحلامي", "Vision Board Studio")), btn("text", L.lang === "ar" ? "English" : "العربية", () => setLang(L.lang === "ar" ? "en" : "ar"), { act: "lang", class: "lang" })), hold, h("button", { type: "button", class: "reroll", "data-act": "reroll", onclick: () => {
       S13.seed++;
@@ -12330,7 +13305,7 @@ ${x}
     warmDownloads();
     await home();
     if (location.hash === "#privacy") privacy();
-    self.VBS = { VERSE, MAJOR_LINES, MAJORS, matchMajor, searchPhrases, segment, cutter, V, goalsFor, conceptsOf, HISHERS: { HERS, HIS }, ORDER: ORDER2, app, store: store_exports, compose, STYLES, ASSETS, PHRASES, GOALS, CATS, PLAN: plan_default, S: S13, ALL, ARTISTS: artists_data_default, ARTIST_ASSETS, FIGURES, matchArtist, asset, home, sanitize, search, members, build: BUILD, test: { fitText, cropped, outside, dpiOf, thumbURL, thumb: async (q) => {
+    self.VBS = { lastCut, VERSE, MAJOR_LINES, MAJORS, matchMajor, searchPhrases, segment, cutter, V, goalsFor, conceptsOf, HISHERS: { HERS, HIS }, ORDER: ORDER2, app, store: store_exports, compose, STYLES, ASSETS, PHRASES, GOALS, CATS, PLAN: plan_default, S: S13, ALL, ARTISTS: artists_data_default, ARTIST_ASSETS, FIGURES, matchArtist, asset, home, sanitize, search, members, build: BUILD, test: { fitText, cropped, outside, dpiOf, thumbURL, thumb: async (q) => {
       await app.fonts();
       return thumb(q);
     }, place, layout, render, stickerItem, phraseItem, exportImage, exportPDF, splitSheet, boardCanvas: async (d, k2) => {

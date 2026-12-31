@@ -168,3 +168,5 @@ input[type=text],input[type=search],input[type=number],input[type=date],textarea
 .menu.filter{display:grid;gap:10px;align-content:start}.fgrp{border:0;margin:0;padding:0;min-width:0}.fgrp legend{font-weight:700;font-size:14px;padding:0 0 4px}.fopts{display:flex;flex-wrap:wrap;gap:6px}.fopts .opt{width:auto;min-height:44px;padding:0 12px;border-radius:22px;background:#fff}.menu.filter{max-height:min(46vh,420px)}.fgrp[data-act=f-artist] .fopts{flex-wrap:nowrap;overflow-x:auto}.fgrp[data-act=f-artist] .opt{flex:none}.menu.filter .btn{position:sticky;bottom:0}
 .fopts .opt[aria-pressed=true]{background:var(--ink);color:#fff}
 .menu.filter{grid-template-columns:minmax(0,1fr)}
+.cut-zoom{position:absolute;bottom:10px;left:10px;display:grid;background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(20,10,30,.35)}.cut-zoom .b{min-width:44px;min-height:44px}.cut-stage.taking{cursor:progress}.cut-stage.taking .cut-cv{opacity:.6}.cut-opts .chips{flex-wrap:wrap;overflow:visible}
+@media(max-height:500px){.cut-zoom{display:flex}}
