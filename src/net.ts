@@ -67,7 +67,7 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
   type Wait = { op: Op; done: (a: Ack) => void; tries: number; out: boolean }
   const waiting = useRef(new Map<string, Wait>()), fly = useRef(new Set<string>()), next = useRef(new Map<string, Partial<Item>>()), undo = useRef<(() => void)[]>([])
 
-  const stop = useCallback((why: Status, e = '') => { const c = seat.current?.code; if (c) { dropSeat(c, seat.current!.id); ls.del(sealKey(c)) } release(); seat.current = null; seated.current = false; forget.current(); sock.current?.disconnect(); sock.current = null; setStatus(why); setErr(e); setCursors({}); if (why === 'idle') { St.current = null; setState(null) } }, [])
+  const stop = useCallback((why: Status, e = '') => { const c = seat.current?.code; if (c) { dropSeat(c, seat.current!.id); ls.del(sealKey(c)) } release(); seat.current = null; seated.current = false; forget.current(); sock.current?.disconnect(); sock.current = null; setStatus(why); setErr(e); setCursors({}); /* a round belongs to its room and does not follow anybody into the next */ setWar(null); setRace(null); if (why === 'idle') { St.current = null; setState(null) } }, [])
   const entered = (r: Extract<Entry, { ok: true }>, name: string) => { seat.current = { id: r.you, key: r.key, name, code: r.state.code }; keepSeat(r.state.code, { id: r.you, key: r.key, name }); void claim(r.you); You.current = r.you; setYou(r.you); stale.current = waiting.current.size > 0; set(r.state)
     // a round that ended while this phone was asleep still has its result to show
     const was = WarNow.current, same = r.state.town === TOWN, now = same ? r.state.war : null, last = same ? r.state.last : null, over = was && last?.id === was.id ? last : null
@@ -245,7 +245,7 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
   useEffect(() => { if (!going) return; const f = () => { const t = performance.now(); sock.current?.volatile.emit('t', () => { rtt.current += (Math.min(900, performance.now() - t) - rtt.current) * 0.4 }) }; f(); const i = setInterval(f, 1000); return () => clearInterval(i) }, [going])
   useEffect(() => { const t = setInterval(() => setCursors(c => { const n = Object.fromEntries(Object.entries(c).filter(([, v]) => Date.now() - v.t < 6000)); return Object.keys(n).length === Object.keys(c).length ? c : n }), 2000); return () => { clearInterval(t); sock.current?.disconnect(); sock.current = null } }, [])
   return {
-    status, err, state, you, slow, cursors, floats, roomCtl, pals: view?.pals ?? [], setErr,
+    status, err, state, you, slow, cursors, floats, roomCtl, pals: view?.pals ?? [], setErr, /** puts away what was said about the last room */ clear: () => { setStatus('idle'); setErr('') },
     create: (name: string, man: Man) => enter('create', { name, man }, name),
     join: (code: string, name: string, man: Man) => enter('join', { code, name, man }, name),
     resume: (code: string, s = tabSeat(code)) => (s ? enter('rejoin', { code, id: s.id, key: s.key, seal: ls.get(sealKey(code)) ?? undefined }, s.name) : Promise.resolve(null)),

@@ -57,7 +57,8 @@ export const Room = ({ code, lang, solo: mine0, pins, go, toast, guard }: Props)
   })() }
   const back = async () => { const s = was!; setWas(null); if (!(await claim(s.id)) || !(await r.resume(code, s))) fresh() }
   const [again0, setAgain] = useState(false)
-  useEffect(() => { if (!code || tried.current === code || r.status !== 'idle') return; if (left.has(invited)) { tried.current = code; setAgain(true) } else enter() }, [code, r.status])
+  // The link of another room is followed also from the closing words of the last one: they are about that room, not this one
+  useEffect(() => { if (!code || tried.current === code || !['idle', 'ended', 'elsewhere'].includes(r.status)) return; const ask = left.has(invited); setWas(null); setAgain(ask); if (ask) { tried.current = code; r.clear() } else enter() }, [code, r.status])
   useEffect(() => { if (r.state && r.status === 'in' && code !== r.state.code) { tried.current = r.state.code; go('room-' + r.state.code, true) } }, [r.state?.code, r.status])
   if (r.state && (r.status === 'in' || r.status === 'lost')) return <Live r={r} lang={lang} toast={toast} go={go} guard={guard} />
   if (r.status === 'elsewhere') return <main className="lobby"><img className="back" src={asset('bg/night.webp')} alt="" /><div className="card"><button className="rb x" aria-label={t('home')} onClick={() => go('')}><Ico n="home" /></button><h1>{t('elseT')}</h1><p>{t('elseB')}</p><button className="felt big" onClick={async () => { const s = oldSeat(code); if (s && await r.resume(code, s)) return }}>{t('takeBack')}</button><button className="felt quiet" onClick={fresh}>{t('asGuest')}</button></div></main>
