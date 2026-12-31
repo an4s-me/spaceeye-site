@@ -138,3 +138,6 @@ input[type=text],input[type=search],input[type=number],input[type=date],textarea
 .cbg .sw0,.cbg .sw1,.cbg .sw2{display:block;width:22px;height:22px;border-radius:6px;border:1.5px solid #8d7f90}.sw0{background:conic-gradient(#d5dae4 25%,#fff 0 50%,#d5dae4 0 75%,#fff 0) 0/11px 11px}.sw1{background:#2b2833}.sw2{background:#fff}
 @media(min-width:900px){.ed:has(.ctx:not([hidden])) .zoom{bottom:84px}}
 .odo .olink small,.odo .olink .lnk{grid-column:2/-1;justify-self:start}.odo .olink small{color:var(--mut);font-size:14px;line-height:1.55}.odo a.btn:not(.pri){color:var(--ink);text-decoration:none}
+/* the maker: official lockup, 42 px high, clear space as in the brand guide */
+.own{display:grid;gap:2px;justify-items:start;border-top:1.5px solid var(--edge);padding-top:6px;margin-top:6px}.own b{color:var(--ink)}.own span{color:var(--ink)}.own .selogo{color:#0a0e1c;padding:14px 0;line-height:0}.selogo svg{height:42px;width:149px;display:block}dialog .own{border-top:0;padding-top:0;margin-top:0}
+.upbar{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));margin-inline:auto;max-width:560px;z-index:90;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 14px;background:#fff;color:var(--ink);border:1.5px solid var(--edge);border-radius:12px;box-shadow:0 6px 24px rgba(30,15,35,.28)}.upbar span{flex:1 1 220px}
