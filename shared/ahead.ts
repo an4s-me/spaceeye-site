@@ -5,7 +5,7 @@ export type Slip = { x: number; y: number; z: number; a: number; /** how fast he
 export type Send = (c: number, l: [number, number, number, number][]) => void
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a)), clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v)
 /** wishes go out from this many seconds before the light: by then the referee has a few in hand */
-const EARLY = 1.2, /** this many should be waiting for him at the worst moment */ SPARE = 1, PACK = 12, KEEP = 120
+const EARLY = 1.2, /** this many should be waiting for him at the worst moment */ SPARE = 0, PACK = 12, KEEP = 120
 export class Ahead {
   readonly sim: Race; /** how far each picture is still behind the truth; it melts away */ readonly slip = new Map<string, Slip>()
   acc = 0; rate = 1; /** the last correction, in units */ off = 0; replay = 0; c = 0; private sent = 0; private cmds: { c: number; i: Input }[] = []; private low: number[] = []; private lead = 6; private owe = 0; private calm = 0; /** pictures in a row in which he had nothing of mine left */ private dry = 0

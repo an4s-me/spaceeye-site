@@ -1,7 +1,7 @@
 import { B, drive, KART, type Input, type Kart } from '../../shared/race'
 import type { Track } from '../../shared/track'
 /** What lies between a thumb and the runners. No screen and no clock in here, so the lab can drive with it (tests/lab/kart-lab.ts). */
-export const FEEL = { /** share of the way that does nothing */ dead: 0.07, /** over 1: finer round the middle */ curve: 1.5, /** ms */ soft: 14, /** a key's quick part, its end, and its slow part */ tap: 9, mid: 0.6, on: 6, off: 16 }
+export const FEEL = { /** share of the way that does nothing */ dead: 0.07, /** over 1: finer round the middle */ curve: 1.5, /** ms */ soft: 6, /** a key's quick part, its end, and its slow part */ tap: 9, mid: 0.6, on: 6, off: 16 }
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v)
 /** -1 to 1 of thumb to -1 to 1 of steering: a small dead middle, fine control round it, all of it at the end. */
 export const thumb = (d: number) => Math.sign(d) * Math.max(0, (Math.min(1, Math.abs(d)) - FEEL.dead) / (1 - FEEL.dead)) ** FEEL.curve

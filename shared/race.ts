@@ -4,7 +4,7 @@ import { GRIP, trackOf, type Track, type TrackId } from './track'
 export const TICK = 1 / 60
 export const KART = {
   top: 1500, acc: 1.25, brake: 2300, back: 520, coast: 0.45, r: 62, /** gravity on slopes and in the air */ g: 2300, hill: 900,
-  yaw: 2.35, fast: 0.72, /** turning on the spot, with a pedal down: enough to get the nose off a wall */ spot: 0.34, /** a hard turn costs this much of the top speed, so that a bend can be taken without the brake */ scrub: 0.05, /** the brake helps him round */ trail: 0.16, grip: 9, slip: 3.1, /** a drift needs this much speed */ slideFrom: 620, driftYaw: 1.55, driftSteer: 1.12, /** seconds of a real slide for each colour */ charge: [0.75, 1.6, 2.6] as const, push: [0.55, 1.0, 1.55] as const, boost: 1.27, kick: 5.5,
+  yaw: 2.35, fast: 0.84, /** turning on the spot, with a pedal down: enough to get the nose off a wall */ spot: 0.34, /** a hard turn costs this much of the top speed, so that a bend can be taken without the brake */ scrub: 0.05, /** the brake helps him round */ trail: 0.16, grip: 10, slip: 3.1, /** a drift needs this much speed */ slideFrom: 620, driftYaw: 1.55, driftSteer: 1.12, /** seconds of a real slide for each colour */ charge: [0.75, 1.6, 2.6] as const, push: [0.55, 1.0, 1.55] as const, boost: 1.27, kick: 5.5,
   /** leaning on a wall slows by this much a second; running into one costs this much at the most, but never all of it */ rub: 0.55, wall: 0.42, keep: 0.34, spin: 0.95, guard: 1.7, count: 4.4, patience: 9, away: 20, /** after the first one is home the others have this long */ tail: 30, limit: 330, draft: 0.05
 }
 /** What a box can hold: a push, a shell, a big snowball, a way of not being seen. */
@@ -45,7 +45,8 @@ export const drive = (T: Track, k: Kart, inp: Input, t: number, ev?: (e: RaceEve
   else if (ground) {
     // the brake comes first, also in the middle of a push: he slows exactly as without one. The push's time runs on meanwhile, and what is left of it works again once he lets go
     if (rush && !brake) fwd += (top - fwd) * Math.min(1, K.kick * dt)
-    else if (brake) fwd = fwd > 0 ? Math.max(0, fwd - K.brake * dt) : Math.max(-K.back, fwd - 1000 * dt)
+    // held on through the stop he backs up. A creep of less than 20 (a gentle slope, or the last digit of a sum) is standing: taken for driving, it kept him where he was for good
+    else if (brake) fwd = fwd > 20 ? Math.max(0, fwd - K.brake * dt) : Math.max(-K.back, fwd - 1000 * dt)
     else if (gas) fwd += fwd < top ? K.acc * (top * 1.04 - fwd) * dt + 140 * dt * (fwd < 500 ? 1.8 : 1) : (top - fwd) * 1.8 * dt
     else fwd -= fwd * K.coast * dt
     fwd -= r.slope[i] * (cx * r.tx[i] + cy * r.ty[i]) * K.hill * dt
@@ -131,6 +132,8 @@ export class Race {
       const got = inputs?.get(k.id), robot = this.mind && (this.bot(k.id) || k.done > 0 || !k.online); if (robot) k.inp = { ...this.mind!(this, k), ...(this.bot(k.id) ? {} : { u: k.used, h: k.helped }) }; else if (got) { k.inp = got; if (k.fresh) { /* what he had pressed before the line broke is not pressed again */ k.used = got.u; k.helped = got.h; k.fresh = false } }
       if (k.inp.u !== k.used) { if (k.inp.u > k.used) this.use(k); k.used = k.inp.u } if (k.inp.h !== k.helped) { if (k.inp.h > k.helped && !k.back) this.rescue(k); k.helped = k.inp.h }
       if (k.roll > 0) { k.roll = less(k.roll, TICK); if (!k.roll && !this.copy) { k.item = this.draw(k); this.say({ e: 'got', id: k.id, k: k.item }) } }
+      // the page does not know what the others are pressing now. The last it heard is soon out of date, so its guess goes over to what the bend asks for
+      if (this.copy && !got) { const r = T.ribs[k.k], v = Math.hypot(k.vx, k.vy), s = clamp((r.bend[k.i] * v) / (KART.yaw - KART.fast * Math.min(1.27, v / KART.top)), -1, 1); k.inp = { ...k.inp, s: s + (k.inp.s - s) * 0.8 } }
       drive(T, k, k.inp, this.t, this.say); if (k.air <= 0) k.stand = k.k ? T.join[k.k].from - 50 : k.s; this.along(k)
       // on the road again after a fall, or when nothing moves
       if (!this.copy) { if (k.z < T.ribs[k.k].h[k.i] - 420) { this.say({ e: 'fall', id: k.id }); this.rescue(k) } else if (!k.back && k.spin <= 0 && Math.hypot(k.vx, k.vy) < 70 && k.inp.b & B.gas) { k.stuck += TICK; if (k.stuck > 1.6) this.rescue(k) } else k.stuck = 0 }
