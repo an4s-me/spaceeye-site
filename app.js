@@ -11082,8 +11082,8 @@ ${x}
   // src/ui/app.js
   if (self.VBS_RASTER) setRasterURL((id) => self.VBS_RASTER[id] || `raster/${id}.webp`);
   else setThumbURL((id) => `raster/t/${id}.webp`);
-  var VERSION2 = false ? "dev" : "0.5.1";
-  var BUILD = false ? "dev" : "e70d190";
+  var VERSION2 = false ? "dev" : "0.5.2";
+  var BUILD = false ? "dev" : "5363e05";
   var styleThumb = (id) => {
     const k2 = V.g === "m" ? id + "-m" : id;
     return self.VBS_THUMBS ? self.VBS_THUMBS[k2] || self.VBS_THUMBS[id] : `styles/${k2}.webp`;
@@ -12220,6 +12220,17 @@ ${x}
           projs();
         }
       }, { show: false }))) : [h("p", { class: "hint" }, t("بعد ما تسوين أول لوحة تلكينها هنا.", "Your boards will appear here."))]);
+      await app.fonts();
+      for (const p2 of L22.filter((q) => !q.thumb).slice(0, 12)) {
+        const at = plist.querySelector(`[data-project="${p2.id}"] .noth`);
+        if (!at?.isConnected) continue;
+        try {
+          const src = await little(sanitize(p2.doc));
+          at.replaceWith(h("img", { alt: "", src }));
+        } catch (e) {
+          console.warn("thumb", e);
+        }
+      }
     };
     projs();
     new ResizeObserver(() => {
@@ -12231,13 +12242,17 @@ ${x}
     scrollTo(0, 0);
     if (L.lang === "ar" && !PF.voice && !document.querySelector(".voice")) askVoice();
   }
+  var little = async (d) => {
+    const k2 = 190 / Math.max(d.board.w, d.board.h), c2 = mk(d.board.w * k2, d.board.h * k2);
+    await drawBoard(c2.getContext("2d"), d, k2, {});
+    const u = c2.toDataURL("image/jpeg", 0.75);
+    free(c2);
+    return u;
+  };
   async function thumb2() {
     const d = app.doc;
     try {
-      const k2 = 190 / Math.max(d.board.w, d.board.h), c2 = mk(d.board.w * k2, d.board.h * k2);
-      await drawBoard(c2.getContext("2d"), d, k2, {});
-      (app.thumbs ||= {})[d.id] = c2.toDataURL("image/jpeg", 0.75);
-      free(c2);
+      (app.thumbs ||= {})[d.id] = await little(d);
       await app.save();
     } catch (e) {
       console.warn("thumb", e);
