@@ -84,8 +84,10 @@ export const useRoom = (say: (k: string, extra?: string) => void) => {
   const open = async () => {
     if (sock.current) return sock.current
     const { io } = await import('socket.io-client')
-    const s = io(ROOMS_URL || undefined, { transports: ['websocket', 'polling'], reconnectionDelay: 600, reconnectionDelayMax: 5000, timeout: 20000, auth: (cb: (a: object) => void) => cb({ town: TOWN, gone: notes() }) })
+    const s = io(ROOMS_URL || undefined, { transports: ['websocket', 'polling'], reconnectionDelay: 600, reconnectionDelayMax: 5000, timeout: 10000, auth: (cb: (a: object) => void) => cb({ town: TOWN, gone: notes() }) })
     sock.current = s
+    // Some networks refuse or swallow WebSocket lines, and the library alone would knock on that same door for ever. Each failed try is followed by one through the other door: plain requests first, moved to a WebSocket only once that is seen to work.
+    s.on('connect_error', () => { const o = s.io.opts; o.transports = [...(o.transports as string[])].reverse() as typeof o.transports })
     s.on('connect', () => {
       const q = seat.current; if (!q) return
       s.emit('rejoin', { code: q.code, id: q.id, key: q.key, seal: ls.get(sealKey(q.code)) ?? undefined }, (r: Entry) => { if (r.ok) { entered(r, q.name); Say.current('back2') } else if (r.err === 'wait_host') { if (asleep.current !== q.code) { asleep.current = q.code; Say.current('roomAsleep') } setTimeout(() => { if (sock.current === s && s.connected && !seated.current) s.disconnect().connect() }, 5000) } else if (r.err === 'rate') setTimeout(() => s.disconnect().connect(), 3000); else stop('ended', r.err === 'seat' ? 'room_not_found' : r.err) })
