@@ -7480,7 +7480,8 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       // username without @, exactly as registered (no final y). Empty = switched off.
     },
     // the locked link to the print file: address of the small server in /server. Empty = no link is offered and nothing is ever uploaded.
-    files: { api: "", days: 14, page: "open.html" },
+    // sites: the only addresses that offer the link; the server (SITES) refuses uploads from anywhere else. A copy opened from disk downloads the PDF instead.
+    files: { api: "https://lawhat-files.onrender.com", sites: ["https://lawhat-ahlami.onrender.com"], days: 14, page: "open.html" },
     products: [
       { id: "sticker-a4", on: true, unit: "page", price: 1e3, ar: "صفحة A4 لاصقة", en: "A4 sticker page" },
       { id: "board", on: false, soon: true, unit: "piece", price: null, sizes: [], ar: "البوردات", en: "Boards" }
@@ -7490,6 +7491,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     // approx: true adds «تقريباً» to delivery and total. price: null = no delivery amount is shown at all.
     delivery: { price: 5e3, overrides: { أربيل: 6e3, دهوك: 6e3, السليمانية: 6e3 }, approx: false }
   };
+  var linkOn = () => !!ORDER2.files.api && ORDER2.files.sites.includes(globalThis.location?.origin);
 
   // src/ui/cutout.js
   async function cutout(item, { run: auto = false } = {}) {
@@ -8523,7 +8525,12 @@ ${x}
     return { body: out, key: b642(key2) };
   }
   async function send(api, page, info, bytes2, signal) {
-    const { body, key: key2 } = await lock(info, bytes2), r = await fetch(api + "/f", { method: "POST", body, headers: { "content-type": "application/octet-stream" }, signal, referrerPolicy: "no-referrer" });
+    const { body, key: key2 } = await lock(info, bytes2), post = () => fetch(api + "/f", { method: "POST", body, headers: { "content-type": "application/octet-stream" }, signal, referrerPolicy: "no-referrer" });
+    let r = await post();
+    if ([502, 503, 504].includes(r.status)) {
+      await new Promise((ok) => setTimeout(ok, 4e3));
+      r = await post();
+    }
     if (!r.ok) throw Object.assign(new Error("files-" + r.status), { status: r.status });
     const q = await r.json();
     return { ...q, url: `${page}#${q.id}.${key2}` };
@@ -8738,7 +8745,7 @@ ${x}
       tried = false;
       draw();
     } }, t("مسح معلوماتي", "Clear my details")))];
-    const files2 = () => ORDER2.files.api && canLock() ? ORDER2.files : null, text = () => message(id, f3, made.pages, linked), row = (a, b2, o = {}) => h("div", {}, h("dt", {}, a), h("dd", { dir: o.ltr ? "ltr" : o.num ? null : "auto" }, b2));
+    const files2 = () => linkOn() && canLock() ? ORDER2.files : null, text = () => message(id, f3, made.pages, linked), row = (a, b2, o = {}) => h("div", {}, h("dt", {}, a), h("dd", { dir: o.ltr ? "ltr" : o.num ? null : "auto" }, b2));
     async function copy() {
       const m = text();
       try {
@@ -8809,7 +8816,17 @@ ${x}
         draw();
       } else toast(t("ما انحذف. جرّبي مرة ثانية.", "Not deleted. Try again."));
     } }, t("حذف الملف من السيرفر", "Delete the file from the server")) : "");
+    let woke = false;
+    const wake = () => {
+      if (!woke && files2()) {
+        woke = true;
+        fetch(files2().api + "/healthz", { referrerPolicy: "no-referrer", credentials: "omit" }).catch(() => {
+          woke = false;
+        });
+      }
+    };
     function step3() {
+      wake();
       if (!made) {
         if (!fail) prepare();
         return [h("div", { class: "owait" }, h("p", {}, fail ? t("ما كدرنا نسوي ملف الطباعة، فما نكدر نثبت السعر. جرّبي مرة ثانية أو قلّلي القطع.", "The print file could not be made, so the price cannot be confirmed. Try again or use fewer pieces.") : t("نجهّز ملف الطباعة ونتأكد من عدد الصفحات…", "Preparing the print file and checking the page count…")), fail ? h("button", { type: "button", class: "btn", onclick: () => {
@@ -9493,7 +9510,7 @@ ${x}
   // src/ui/app.js
   if (self.VBS_RASTER) setRasterURL((id) => self.VBS_RASTER[id] || `raster/${id}.webp`);
   else setThumbURL((id) => `raster/t/${id}.webp`);
-  var BUILD = false ? "dev" : "06d294c";
+  var BUILD = false ? "dev" : "2e93895";
   var styleThumb = (id) => {
     const k2 = V.g === "m" ? id + "-m" : id;
     return self.VBS_THUMBS ? self.VBS_THUMBS[k2] || self.VBS_THUMBS[id] : `styles/${k2}.webp`;
@@ -10107,7 +10124,7 @@ ${x}
     dialog(t("الخصوصية", "Privacy"), [
       P3("لوحاتك وصورك", "Your boards and photos", "تبقى بهذا المتصفح على جهازك. الموقع ما يرفعها وما يشوفها. التفريغ الذكي يشتغل على جهازك هم. مسح بيانات المتصفح يحذفها.", "They stay in this browser on your device. The site does not upload or see them. The smart cut-out also runs on your device. Clearing browser data deletes them."),
       P3("طلب الطباعة", "Print order", `الاسم والهاتف والعنوان ينكتبون بمسودة داخل هاي التبويبة بس، وزر «مسح معلوماتي» يحذفها. تنتقل المعلومات من تفتحين محادثة ${lib} أو تشاركين الملف، وتوصل لواتساب أو تليغرام وللمكتبة حتى تطبع وتوصّل. للحذف من عدهم راسلي المكتبة.`, `Your name, phone and address are written to a draft in this tab only, and "Clear my details" removes it. They pass on when you open the chat with ${lib} or share the file: to WhatsApp or Telegram, and to the library for printing and delivery. To have them deleted there, message the library.`),
-      ORDER2.files.api ? P3("رابط ملف الطباعة", "Link to the print file", `إذا ضغطتي «سوّي الرابط»، ملف الستكرات ينقفل على جهازك وينرفع مقفول لسيرفرنا (Render). السيرفر ما يكدر يفتحه، والاسم والعنوان مو بيه. بس اللي عنده الرابط يفتحه، وينحذف بعد ${ORDER2.files.days} يوم، أو هسه من زر الحذف.`, `If you press "Make the link", the sticker file is locked on your device and uploaded locked to our server (Render). The server cannot open it, and your name and address are not in it. Only someone with the link can open it. It is deleted after ${ORDER2.files.days} days, or at once with the delete button.`) : "",
+      linkOn() ? P3("رابط ملف الطباعة", "Link to the print file", `إذا ضغطتي «سوّي الرابط»، ملف الستكرات ينقفل على جهازك وينرفع مقفول لسيرفرنا (Render وNeon). السيرفر ما يكدر يفتحه، والاسم والعنوان مو بيه. بس اللي عنده الرابط يفتحه، وينحذف بعد ${ORDER2.files.days} يوم، أو هسه من زر الحذف.`, `If you press "Make the link", the sticker file is locked on your device and uploaded locked to our server (Render and Neon). The server cannot open it, and your name and address are not in it. Only someone with the link can open it. It is deleted after ${ORDER2.files.days} days, or at once with the delete button.`) : "",
       P3("تتبع وإعلانات", "Tracking and ads", "ماكو حساب ولا إعلانات ولا أدوات تتبع. شركة الاستضافة (Render) تستلم عنوان الإنترنت مالك مثل أي موقع تفتحه.", "No account, no ads and no tracking tools. The hosting company (Render) receives your internet address, as with any site you open.")
     ], {});
   }
@@ -10398,7 +10415,7 @@ ${x}
       setVoice(g2);
       if (!S10.picked) S10.areas = null;
       home();
-    } }, n)))) : "", h("p", {}, t("بدون حساب. لوحاتك وصورك تبقى على هذا الجهاز، وتنحذف إذا مسحتي بيانات المتصفح. نزّلي نسخة من المشروع للاحتياط.", "No account. Your boards and photos stay on this device and are lost if you clear browser data. Download a project copy as a backup.")), h("p", {}, t(`رسوم وبطاقات من إنتاج SPACE EYE. الصور مولّدة بالذكاء الاصطناعي، والأشخاص بيها خياليين. نسخة 0.4.0، بناء ${BUILD}.`, `Drawings and cards by SPACE EYE. Pictures are AI-generated and the people in them are fictional. Version 0.4.0, build ${BUILD}.`)), h("div", { class: "row lg2" }, h("button", { type: "button", class: "lnk", "data-act": "credits", onclick: credits }, t("مصادر الصور والحقوق", "Picture sources and rights")), h("button", { type: "button", class: "lnk", "data-act": "privacy", onclick: privacy }, t("الخصوصية", "Privacy")))))));
+    } }, n)))) : "", h("p", {}, t("بدون حساب. لوحاتك وصورك تبقى على هذا الجهاز، وتنحذف إذا مسحتي بيانات المتصفح. نزّلي نسخة من المشروع للاحتياط.", "No account. Your boards and photos stay on this device and are lost if you clear browser data. Download a project copy as a backup.")), h("p", {}, t(`رسوم وبطاقات من إنتاج SPACE EYE. الصور مولّدة بالذكاء الاصطناعي، والأشخاص بيها خياليين. نسخة 0.4.1، بناء ${BUILD}.`, `Drawings and cards by SPACE EYE. Pictures are AI-generated and the people in them are fictional. Version 0.4.1, build ${BUILD}.`)), h("div", { class: "row lg2" }, h("button", { type: "button", class: "lnk", "data-act": "credits", onclick: credits }, t("مصادر الصور والحقوق", "Picture sources and rights")), h("button", { type: "button", class: "lnk", "data-act": "privacy", onclick: privacy }, t("الخصوصية", "Privacy")))))));
     const projs = async () => {
       const L22 = (await all("projects")).sort((a, b2) => b2.updated - a.updated);
       plist.replaceChildren(...L22.length ? L22.map((p2) => h("div", { class: "proj" }, h("button", { type: "button", class: "pj", "data-project": p2.id, onclick: async () => {
