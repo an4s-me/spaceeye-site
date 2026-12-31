@@ -1,7 +1,7 @@
 // Keeps locked print files for a few days. It never sees a picture, a name or a key: files arrive already encrypted by the customer's browser,
 // and the key travels only inside the link (after the #), which browsers do not send to servers.
 import http from 'node:http'; import crypto from 'node:crypto';
-const env = process.env, MAX = +(env.MAX_MB || 20) * 1048576, DAYS = +(env.DAYS || 14), TOTAL = +(env.TOTAL_MB || 600) * 1048576, SITES = (env.SITES || 'https://lawhat-ahlami.onrender.com').split(','), PORT = env.PORT || 4180;
+const env = process.env, MAX = +(env.MAX_MB || 40) * 1048576, DAYS = +(env.DAYS || 14), TOTAL = +(env.TOTAL_MB || 600) * 1048576, SITES = (env.SITES || 'https://lawhat-ahlami.onrender.com').split(','), PORT = env.PORT || 4180;
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex'), id = (n) => crypto.randomBytes(n).toString('base64url');
 async function postgres() {
   const { default: pg } = await import('pg'), db = new pg.Pool({ connectionString: env.DATABASE_URL, max: 4, ssl: /localhost|127\.0\.0\.1/.test(env.DATABASE_URL) ? false : { rejectUnauthorized: true } }); db.on('error', (e) => console.error('db', e.message));
@@ -13,7 +13,7 @@ if (!env.DATABASE_URL && env.STORE !== 'memory') { console.error('DATABASE_URL i
 const store = env.DATABASE_URL ? await postgres() : memory(); await store.purge(); setInterval(() => store.purge().catch((e) => console.error('purge', e.message)), 36e5).unref();
 const seen = new Map(); setInterval(() => seen.clear(), 36e5).unref();
 /** uploads per address per hour; the address is kept hashed, in memory only */
-const often = (q) => { const k = sha(String(q.headers['x-forwarded-for'] || q.socket.remoteAddress).split(',')[0]), n = (seen.get(k) || 0) + 1; seen.set(k, n); return n > +(env.PER_HOUR || 20); };
+const often = (q) => { const k = sha(String(q.headers['x-forwarded-for'] || q.socket.remoteAddress).split(',')[0]), n = (seen.get(k) || 0) + 1; seen.set(k, n); return n > +(env.PER_HOUR || 60); };
 export const server = http.createServer(async (q, r) => {
   const site = SITES.includes(q.headers.origin) ? q.headers.origin : '', say = (s, o, h = {}) => { const b = Buffer.isBuffer(o) ? o : Buffer.from(JSON.stringify(o)); r.writeHead(s, { 'content-type': Buffer.isBuffer(o) ? 'application/octet-stream' : 'application/json', 'content-length': b.length, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'x-robots-tag': 'noindex', vary: 'origin', ...(site ? { 'access-control-allow-origin': site, 'access-control-expose-headers': 'x-until' } : {}), ...h }); r.end(b); };
   try {
