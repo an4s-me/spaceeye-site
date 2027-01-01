@@ -9363,6 +9363,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         } else fit(i);
         app2.stage.sync(/* @__PURE__ */ new Set([i.id]));
         app2.stage.drawSel();
+        app2.saveSoon();
       }, onchange: () => app2.commit() });
       a.value = v;
       return a;
@@ -12195,8 +12196,8 @@ ${x}
   // src/ui/app.js
   if (self.VBS_RASTER) setRasterURL((id) => self.VBS_RASTER[id] || `raster/${id}.webp`);
   else setThumbURL((id) => `raster/t/${id}.webp`);
-  var VERSION2 = false ? "dev" : "0.6.2";
-  var BUILD = false ? "dev" : "04c21e1";
+  var VERSION2 = false ? "dev" : "0.6.3";
+  var BUILD = false ? "dev" : "ab59b0f";
   var styleThumb = (id) => {
     const k2 = V.g === "m" ? id + "-m" : id;
     return self.VBS_THUMBS ? self.VBS_THUMBS[k2] || self.VBS_THUMBS[id] : `styles/${k2}.webp`;
