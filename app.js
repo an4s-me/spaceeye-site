@@ -159,7 +159,7 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
   var LOOKS = [["strip", "El Messiri", "#ffffff", "#3f6f78"], ["label", "Katibeh", "#33241a", "#efe2c6"], ["torn", "El Messiri", "#8a2f43", "#fbf3ec"], ["stamp", "Lalezar", "#8a2f43", ""], ["kraft", "Marhey", "#5b2d14", "#d9b28c"], ["sticky", "Playpen Sans Arabic", "#1f3338", "#dfe9ee"], ["dymo", "Lalezar", "#fffdf8", "#2b1b2e"], ["strip", "Readex Pro", "#2b1b2e", "#efc9c4"]];
   var EN = [["plain", "Playfair Display", "#8a2f43", ""], ["strip", "Bebas Neue", "#ffffff", "#2b1b2e"], ["kraft", "Caveat", "#5b2d14", "#d9b28c"], ["label", "Dancing Script", "#8a2f43", "#fbf3ec"], ["dymo", "Bebas Neue", "#ffffff", "#3f6f78"]];
   var linesOf = (m, g2 = "f") => {
-    const n = MAJORS.indexOf(m), L4 = (k2) => LOOKS[(n * 3 + k2 * 2 + (k2 > 1 ? 1 : 0)) % LOOKS.length], [et, ef, ei, ep] = EN[n % EN.length], mk2 = (k2, text, l) => ({ id: `mj-${m.id}-${k2}`, text, treat: l[0], font: l[1], ink: l[2], paper: l[3] || "#fffdf8" });
+    const n = MAJORS.indexOf(m), L4 = (k2) => LOOKS[(n * 3 + k2 * 2 + (k2 > 1 ? 1 : 0)) % LOOKS.length], [et, ef, ei, ep] = EN[n % EN.length], mk2 = (k2, text2, l) => ({ id: `mj-${m.id}-${k2}`, text: text2, treat: l[0], font: l[1], ink: l[2], paper: l[3] || "#fffdf8" });
     return [mk2("t", `${titleOf(m, g2)} ${m.grp === "board" ? "إن شاء الله" : "2027"}`, L4(0)), mk2("n", m.ar.replace(/ \(.*/, ""), L4(1)), mk2("iq", m.iq[g2 === "m" ? 1 : 0], L4(2)), mk2("fu", m.fus, ["plain", "Amiri", L4(3)[2] === "#ffffff" || L4(3)[2] === "#fffdf8" ? "#3f4a3a" : L4(3)[2], ""]), mk2("en", m.eng, [et, ef, ei, ep])];
   };
 
@@ -260,12 +260,12 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
   };
   var btn = (ic, label, onclick, o = {}) => h("button", { type: "button", class: "b " + (o.class || ""), "aria-label": label, title: label, onclick, disabled: !!o.disabled, "aria-pressed": o.pressed == null ? null : String(!!o.pressed), "data-act": o.act }, ic && icon(ic), o.show === false ? null : h("span", { class: "lb" }, label));
   var slider = (label, v, min, max, step, on, done, fmt = (x) => x) => {
-    const out = h("output", {}, String(fmt(v))), i = h("input", { type: "range", min: String(min), max: String(max), step: String(step), "aria-label": label, oninput: () => {
-      out.textContent = fmt(+i.value);
+    const out2 = h("output", {}, String(fmt(v))), i = h("input", { type: "range", min: String(min), max: String(max), step: String(step), "aria-label": label, oninput: () => {
+      out2.textContent = fmt(+i.value);
       on(+i.value);
     }, onchange: () => done?.(+i.value) });
     i.value = v;
-    return h("label", { class: "sl" }, h("span", {}, label), i, out);
+    return h("label", { class: "sl" }, h("span", {}, label), i, out2);
   };
   var chips = (label, list, cur, on) => h("div", { class: "chips", role: "group", "aria-label": label }, list.map(([id, name, x]) => h("button", { type: "button", class: "chip", "aria-pressed": String(id === cur), onclick: () => on(id) }, x || null, name)));
   var SW = ["#1d2238", "#fffdf8", "#e8432b", "#f59ab8", "#fbd3de", "#c23a66", "#f4b62c", "#ffe08a", "#3f9062", "#a5dcc4", "#2e62bd", "#93cbec", "#6b3a6e", "#c3b1ec", "#7b4a2c", "#c99c69", "#d9a441", "#98a2b6"];
@@ -285,11 +285,11 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
     while (live.children.length > 1) live.firstChild.remove();
     setTimeout(() => e.remove(), act ? 7e3 : 3600);
   }
-  function dialog(title, body, { wide = false, full = false, foot = [], onclose, cls = "" } = {}) {
+  function dialog(title, body2, { wide = false, full = false, foot = [], onclose, cls = "" } = {}) {
     live?.replaceChildren();
     const prev = document.activeElement;
     let close;
-    const x = btn("close", t("إغلاق", "Close"), () => close(null), { show: false }), box = h("div", { class: `dlg ${wide ? "wide" : ""} ${full ? "full" : ""} ${cls}`, role: "dialog", "aria-modal": "true", "aria-label": title, tabindex: "-1" }, h("header", {}, h("h2", {}, title), x), h("div", { class: "body" }, body), foot.length ? h("footer", {}, foot) : null), veil = h("div", { class: "veil", onpointerdown: (e) => e.target === veil && !full && close(null) }, box);
+    const x = btn("close", t("إغلاق", "Close"), () => close(null), { show: false }), box = h("div", { class: `dlg ${wide ? "wide" : ""} ${full ? "full" : ""} ${cls}`, role: "dialog", "aria-modal": "true", "aria-label": title, tabindex: "-1" }, h("header", {}, h("h2", {}, title), x), h("div", { class: "body" }, body2), foot.length ? h("footer", {}, foot) : null), veil = h("div", { class: "veil", onpointerdown: (e) => e.target === veil && !full && close(null) }, box);
     const p2 = new Promise((ok) => {
       close = (v) => {
         if (!veil.isConnected) return;
@@ -1472,7 +1472,7 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
   var T3 = (str2, font, size, x, y, fill2, o = {}) => {
     const F2 = glyphs_default[font], k2 = size / 1e3;
     let w2 = 0;
-    const out = [], sp2 = (o.sp || 0) / k2;
+    const out2 = [], sp2 = (o.sp || 0) / k2;
     for (const ch of str2) {
       if (ch === " ") {
         w2 += 260;
@@ -1480,11 +1480,11 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
       }
       const q = F2[ch];
       if (!q) continue;
-      out.push(`<path transform="translate(${w2} 0)" d="${q[1]}"/>`);
+      out2.push(`<path transform="translate(${w2} 0)" d="${q[1]}"/>`);
       w2 += q[0] + sp2;
     }
     const ax = o.a === "l" ? 0 : o.a === "r" ? -w2 * k2 : -w2 * k2 / 2;
-    return `<g transform="translate(${f1(x + ax)} ${y}) scale(${k2})" fill="${fill2}" ${o.x || ""}>${out.join("")}</g>`;
+    return `<g transform="translate(${f1(x + ax)} ${y}) scale(${k2})" fill="${fill2}" ${o.x || ""}>${out2.join("")}</g>`;
   };
   var petals = (cx, cy, r, n, w2, col, cut2 = c) => {
     let s = "";
@@ -1492,7 +1492,7 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
     return s;
   };
   var leaf = (x, y, l, w2, a, col, vein = "#ffffff66") => g(`translate(${x} ${y}) rotate(${a})`, c(`M0 0C${w2} ${-l * 0.3} ${w2} ${-l * 0.75} 0 ${-l}C${-w2} ${-l * 0.75} ${-w2} ${-l * 0.3} 0 0z`, col), ln(`M0 ${-l * 0.08}V${-l * 0.86}`, vein, 1.2));
-  var wrap = (w2, h2, body, x = 0, y = 0) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w2} ${h2}" width="${w2}" height="${h2}">${body.flat(9).join("")}</svg>`;
+  var wrap = (w2, h2, body2, x = 0, y = 0) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w2} ${h2}" width="${w2}" height="${h2}">${body2.flat(9).join("")}</svg>`;
 
   // src/render/shapes.js
   var dark = (h2) => {
@@ -2572,8 +2572,8 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
       defs.push(`<clipPath id="${p2}${n}">${d.map((q) => q[0] === "<" ? q : `<path d="${q}"/>`).join("")}</clipPath>`);
       return u(n);
     } };
-    const body = art(k2).flat(9).join("");
-    return [`<defs>${defs.join("")}</defs>`, body];
+    const body2 = art(k2).flat(9).join("");
+    return [`<defs>${defs.join("")}</defs>`, body2];
   } });
   var S5 = maker(A5, "tech");
   var P = (d, fill2, x = "") => `<path d="${d}" fill="${fill2}" ${x}/>`;
@@ -2660,8 +2660,8 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
     return [K3("M82 214C70 96 144 36 240 36S410 96 398 214", k2.lg("b1", 80, 0, 400, 0, [[0, "#8c7a62"], [0.2, "#f4e9d8"], [0.5, "#fffaf0"], [0.8, "#dccbb2"], [1, "#85735b"]]), 32), K3("M92 208C84 108 152 52 240 52S396 108 388 208", k2.lg("b2", 90, 0, 390, 0, [[0, "#5b3826"], [0.3, "#b27a58"], [0.6, "#c99370"], [1, "#5f3b29"]]), 11), K3("M112 112C140 62 188 34 244 30", "#fff", 6, `opacity=".9" filter="${k2.blur("bh", 2.5)}"`), cup(0, "a"), cup(1, "b")];
   });
   S5("gamepad", "يد ألعاب واقعية", "Game controller, realistic", "hobbygame", "bold,clean,film", 640, 440, (k2) => {
-    const body = "M168 86C196 74 220 82 240 90H400C420 82 444 74 472 86 540 100 592 208 606 314 614 376 584 408 546 400 508 392 482 348 452 314 440 302 428 298 412 298H228C212 298 200 302 188 314 158 348 132 392 94 400 56 408 26 376 34 314 48 208 100 100 168 86z", stick = (x, y, n) => [P(O(x, y + 3, 44), "#20302a", `opacity=".45" filter="${k2.blur("ks" + n, 4)}"`), P(O(x, y, 42), k2.lg("kr" + n, x, y - 42, x, y + 42, [[0, "#5e7467"], [1, "#c5d6c9"]])), P(O(x, y, 37), "#15171c"), P(O(x, y - 4, 30), k2.rg("kt" + n, x, y - 4, 30, [[0, "#23262e"], [0.62, "#30343e"], [0.72, "#565b69"], [0.84, "#2a2d36"], [1, "#101216"]], x - 6, y - 14))], bt = (x, y, q, n) => [P(O(x, y + 2, 18), "#22332c", 'opacity=".4"'), P(O(x, y, 16.5), k2.rg("b" + n, x, y, 17, [[0, "#fff", 1], [0.25, q], [0.85, q], [1, "#2a2020"]], x - 7, y - 9))];
-    return [P("M150 96C156 62 200 52 238 66L244 96zM490 96C484 62 440 52 402 66L396 96z", k2.lg("sh1", 0, 56, 0, 96, [[0, "#7b8f82"], [0.4, "#4a5a50"], [1, "#2b362f"]])), P(body, k2.lg("bd", 120, 80, 420, 410, [[0, "#eaf2ea"], [0.3, "#b9cdbd"], [0.7, "#8ea896"], [1, "#5d7566"]])), G(`clip-path="${k2.clip("b", body)}"`, P(O(170, 110, 130, 34), "#fff", `opacity=".75" filter="${k2.blur("h1", 16)}" transform="rotate(-24 170 110)"`), P(O(480, 104, 90, 22), "#fff", `opacity=".5" filter="${k2.blur("h2", 13)}" transform="rotate(22 480 104)"`), P("M20 330C60 420 130 420 200 306L220 440H0z", "#33463b", `opacity=".35" filter="${k2.blur("h3", 18)}"`), P("M620 330C580 420 510 420 440 306L420 440H640z", "#33463b", `opacity=".45" filter="${k2.blur("h4", 18)}"`)), K3(body, "#fff", 1.6, 'opacity=".45"'), P("M150 146h30v-0h0v0h0v30h30v30h-30v30h-30v-30h-30v-30h30z", "#20302a", `opacity=".5" filter="${k2.blur("ds", 3)}" transform="translate(0 4)"`), P("M155 142h20c3 0 5 2 5 5v29h29c3 0 5 2 5 5v20c0 3-2 5-5 5h-29v29c0 3-2 5-5 5h-20c-3 0-5-2-5-5v-29h-29c-3 0-5-2-5-5v-20c0-3 2-5 5-5h29v-29c0-3 2-5 5-5z", k2.lg("dp", 116, 142, 214, 240, [[0, "#4c505c"], [0.4, "#262931"], [1, "#111318"]])), K3("M156 144.500h18M122 178.500h28".replace(/00\b/g, ""), "#8b90a0", 1.4), stick(238, 262, "a"), stick(402, 262, "b"), bt(474, 142, "#e0a53d", 1), bt(512, 180, "#c9543f", 2), bt(474, 218, "#4f7fa8", 3), bt(436, 180, "#8a6fb0", 4), P(R(276, 134, 34, 11, 5.5), k2.lg("m1", 0, 134, 0, 145, [[0, "#2c2f38"], [1, "#5a5f6d"]])), P(R(330, 134, 34, 11, 5.5), k2.lg("m2", 0, 134, 0, 145, [[0, "#2c2f38"], [1, "#5a5f6d"]])), P(R(268, 178, 104, 5, 2.5), "#ffe3b0"), P(R(268, 176, 104, 9, 4.5), "#ffd48a", `opacity=".7" filter="${k2.blur("lb", 4)}"`)];
+    const body2 = "M168 86C196 74 220 82 240 90H400C420 82 444 74 472 86 540 100 592 208 606 314 614 376 584 408 546 400 508 392 482 348 452 314 440 302 428 298 412 298H228C212 298 200 302 188 314 158 348 132 392 94 400 56 408 26 376 34 314 48 208 100 100 168 86z", stick = (x, y, n) => [P(O(x, y + 3, 44), "#20302a", `opacity=".45" filter="${k2.blur("ks" + n, 4)}"`), P(O(x, y, 42), k2.lg("kr" + n, x, y - 42, x, y + 42, [[0, "#5e7467"], [1, "#c5d6c9"]])), P(O(x, y, 37), "#15171c"), P(O(x, y - 4, 30), k2.rg("kt" + n, x, y - 4, 30, [[0, "#23262e"], [0.62, "#30343e"], [0.72, "#565b69"], [0.84, "#2a2d36"], [1, "#101216"]], x - 6, y - 14))], bt = (x, y, q, n) => [P(O(x, y + 2, 18), "#22332c", 'opacity=".4"'), P(O(x, y, 16.5), k2.rg("b" + n, x, y, 17, [[0, "#fff", 1], [0.25, q], [0.85, q], [1, "#2a2020"]], x - 7, y - 9))];
+    return [P("M150 96C156 62 200 52 238 66L244 96zM490 96C484 62 440 52 402 66L396 96z", k2.lg("sh1", 0, 56, 0, 96, [[0, "#7b8f82"], [0.4, "#4a5a50"], [1, "#2b362f"]])), P(body2, k2.lg("bd", 120, 80, 420, 410, [[0, "#eaf2ea"], [0.3, "#b9cdbd"], [0.7, "#8ea896"], [1, "#5d7566"]])), G(`clip-path="${k2.clip("b", body2)}"`, P(O(170, 110, 130, 34), "#fff", `opacity=".75" filter="${k2.blur("h1", 16)}" transform="rotate(-24 170 110)"`), P(O(480, 104, 90, 22), "#fff", `opacity=".5" filter="${k2.blur("h2", 13)}" transform="rotate(22 480 104)"`), P("M20 330C60 420 130 420 200 306L220 440H0z", "#33463b", `opacity=".35" filter="${k2.blur("h3", 18)}"`), P("M620 330C580 420 510 420 440 306L420 440H640z", "#33463b", `opacity=".45" filter="${k2.blur("h4", 18)}"`)), K3(body2, "#fff", 1.6, 'opacity=".45"'), P("M150 146h30v-0h0v0h0v30h30v30h-30v30h-30v-30h-30v-30h30z", "#20302a", `opacity=".5" filter="${k2.blur("ds", 3)}" transform="translate(0 4)"`), P("M155 142h20c3 0 5 2 5 5v29h29c3 0 5 2 5 5v20c0 3-2 5-5 5h-29v29c0 3-2 5-5 5h-20c-3 0-5-2-5-5v-29h-29c-3 0-5-2-5-5v-20c0-3 2-5 5-5h29v-29c0-3 2-5 5-5z", k2.lg("dp", 116, 142, 214, 240, [[0, "#4c505c"], [0.4, "#262931"], [1, "#111318"]])), K3("M156 144.500h18M122 178.500h28".replace(/00\b/g, ""), "#8b90a0", 1.4), stick(238, 262, "a"), stick(402, 262, "b"), bt(474, 142, "#e0a53d", 1), bt(512, 180, "#c9543f", 2), bt(474, 218, "#4f7fa8", 3), bt(436, 180, "#8a6fb0", 4), P(R(276, 134, 34, 11, 5.5), k2.lg("m1", 0, 134, 0, 145, [[0, "#2c2f38"], [1, "#5a5f6d"]])), P(R(330, 134, 34, 11, 5.5), k2.lg("m2", 0, 134, 0, 145, [[0, "#2c2f38"], [1, "#5a5f6d"]])), P(R(268, 178, 104, 5, 2.5), "#ffe3b0"), P(R(268, 176, 104, 9, 4.5), "#ffd48a", `opacity=".7" filter="${k2.blur("lb", 4)}"`)];
   });
   S5("screen", "شاشة ومكتب واقعي", "Screen on a desk, realistic", "monitor office laptop decor content", "clean,editorial,film", 800, 580, (k2) => {
     const c2 = k2.clip("s", R(148, 32, 504, 292, 4)), r = rng2(5), grain2 = Array.from({ length: 26 }, (_, i) => K3(`M${f12(24 + r() * 200)} ${f12(476 + i * 1.7)}C${f12(260 + r() * 60)} ${f12(475 + i * 1.7 + r() * 3)} ${f12(480 + r() * 60)} ${f12(474 + i * 1.7 + r() * 3)} ${f12(560 + r() * 200)} ${f12(476 + i * 1.7)}`, "#7d4f2c", 0.7, 'opacity=".32"')), keys2 = [];
@@ -2717,13 +2717,13 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
   var inside = (k2, n, d, ...c2) => G(`clip-path="${k2.clip(n, ...[d].flat())}"`, ...c2);
   var stitch = (d, c2 = "#e8c9a4", w2 = 1.8, o = 0.8) => K3(d, c2, w2, `stroke-dasharray="6 5" opacity="${o}"`);
   S6("suit", "بدلة عريس واقعية", "Groom’s suit, realistic", "suit wedding engagement fashion", "luxury,editorial,film", 480, 600, (k2) => {
-    const cloth = [[0, "#12131a"], [0.35, "#2b2e3b"], [0.6, "#1f212b"], [1, "#0c0d12"]], sl = "M112 98C78 112 62 150 56 214L34 452C33 462 40 466 50 468L88 474C96 475 101 471 102 462L134 236z", body = "M190 58C160 76 128 88 108 100 116 150 126 190 126 240L118 400 104 566C150 584 200 588 236 582L240 340 244 582C282 588 330 584 376 566L362 400 354 240C354 190 364 150 372 100 352 88 320 76 290 58z", lap = "M190 54C172 82 162 96 150 112L122 182 160 188 146 214 236 346 240 330C222 250 204 150 200 66z";
+    const cloth = [[0, "#12131a"], [0.35, "#2b2e3b"], [0.6, "#1f212b"], [1, "#0c0d12"]], sl = "M112 98C78 112 62 150 56 214L34 452C33 462 40 466 50 468L88 474C96 475 101 471 102 462L134 236z", body2 = "M190 58C160 76 128 88 108 100 116 150 126 190 126 240L118 400 104 566C150 584 200 588 236 582L240 340 244 582C282 588 330 584 376 566L362 400 354 240C354 190 364 150 372 100 352 88 320 76 290 58z", lap = "M190 54C172 82 162 96 150 112L122 182 160 188 146 214 236 346 240 330C222 250 204 150 200 66z";
     const arm = (n) => [P(sl, k2.lg("sl" + n, 40, 0, 130, 0, cloth)), inside(k2, "sc" + n, sl, soft(k2, "sh" + n, "M78 130C64 220 54 330 52 460L66 460C66 340 78 230 96 140z", "#6d7288", 8, 0.5), soft(k2, "ss" + n, "M134 230L100 470H120L150 230z", "#000", 8, 0.7)), P("M34 446L103 456 102 474C80 478 52 474 34 466z", "#f6f4f0"), P("M35 440L104 450 103 462C80 466 52 462 34 454z", k2.lg("cu" + n, 34, 0, 104, 0, cloth)), [0, 1, 2].map((i) => P(O(94 - i, 412 + i * 14, 3.4), k2.rg("cb" + n + i, 94, 411 + i * 14, 4, [[0, "#7c8093"], [1, "#0a0b10"]])))];
     return [
       arm("a"),
       flip(480, arm("b")),
-      P(body, k2.lg("bd", 104, 0, 376, 0, [[0, "#0e0f15"], [0.18, "#2c2f3c"], [0.42, "#1c1e28"], [0.58, "#1c1e28"], [0.82, "#30333f"], [1, "#0e0f15"]])),
-      inside(k2, "bc", body, soft(k2, "b1", "M150 230C146 340 136 460 130 580H160C164 460 170 340 176 250z", "#5f647a", 12, 0.35), soft(k2, "b2", "M330 230C334 340 344 460 350 580H320C316 460 310 340 304 250z", "#5f647a", 12, 0.35), soft(k2, "b3", "M100 200C130 230 130 300 120 400H90z", "#000", 12, 0.6), soft(k2, "b4", "M380 200C350 230 350 300 360 400H390z", "#000", 12, 0.6)),
+      P(body2, k2.lg("bd", 104, 0, 376, 0, [[0, "#0e0f15"], [0.18, "#2c2f3c"], [0.42, "#1c1e28"], [0.58, "#1c1e28"], [0.82, "#30333f"], [1, "#0e0f15"]])),
+      inside(k2, "bc", body2, soft(k2, "b1", "M150 230C146 340 136 460 130 580H160C164 460 170 340 176 250z", "#5f647a", 12, 0.35), soft(k2, "b2", "M330 230C334 340 344 460 350 580H320C316 460 310 340 304 250z", "#5f647a", 12, 0.35), soft(k2, "b3", "M100 200C130 230 130 300 120 400H90z", "#000", 12, 0.6), soft(k2, "b4", "M380 200C350 230 350 300 360 400H390z", "#000", 12, 0.6)),
       P("M196 52C206 66 272 66 284 52L280 130 240 340 200 130z", k2.lg("st", 200, 0, 280, 0, [[0, "#cfd2da"], [0.3, "#ffffff"], [0.7, "#fbfbfc"], [1, "#d4d6de"]])),
       [214, 222, 230, 250, 258, 266].map((x) => K3(`M${x} 112L${f12(240 + (x - 240) * 0.35)} 290`, "#c4c8d2", 1, 'opacity=".8"')),
       [150, 190, 230].map((y, i) => P(O(240, y, 3.6), k2.rg("sd" + i, 239, y - 1, 4, [[0, "#5b5f70"], [1, "#07080c"]]))),
@@ -2751,8 +2751,8 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
   }, "wedding");
   S6("bands", "محابس زواج واقعية", "Wedding bands, realistic", "ring wedding engagement jewelry", "luxury,editorial,clean", 520, 400, (k2) => {
     const band = (cx, cy, rx, ry, w2, m, n, a) => {
-      const out = O(cx, cy, rx, ry), inn = O(cx, cy + w2 * 0.12, rx - w2 * 0.42, ry - w2 * 0.5);
-      return G(`transform="rotate(${a} ${cx} ${cy})"`, `<path d="${out}${inn}" fill="${k2.lg("in" + n, cx - rx, cy, cx + rx, cy, [[0, m[2]], [0.3, m[0]], [0.5, m[1]], [0.75, m[0]], [1, m[2]]])}" fill-rule="evenodd"/>`, P(`M${cx - rx} ${cy}C${cx - rx} ${cy + ry * 1.33} ${cx + rx} ${cy + ry * 1.33} ${cx + rx} ${cy}V${cy + w2}C${cx + rx} ${cy + w2 + ry * 1.33} ${cx - rx} ${cy + w2 + ry * 1.33} ${cx - rx} ${cy + w2}z`, k2.lg("ot" + n, cx - rx, 0, cx + rx, 0, [[0, m[2]], [0.1, m[1]], [0.22, m[0]], [0.4, m[1]], [0.52, "#ffffff"], [0.62, m[1]], [0.84, m[0]], [0.94, m[1]], [1, m[2]]])), K3(`M${cx - rx + 1} ${cy + 1}C${cx - rx + 1} ${cy + ry * 1.33} ${cx + rx - 1} ${cy + ry * 1.33} ${cx + rx - 1} ${cy + 1}`, "#fff", 2, 'opacity=".75"'), K3(`M${cx - rx + 2} ${cy + w2 * 0.78}C${cx - rx + 2} ${cy + w2 * 0.78 + ry * 1.33} ${cx + rx - 2} ${cy + w2 * 0.78 + ry * 1.33} ${cx + rx - 2} ${cy + w2 * 0.78}`, m[2], 2, 'opacity=".6"'));
+      const out2 = O(cx, cy, rx, ry), inn = O(cx, cy + w2 * 0.12, rx - w2 * 0.42, ry - w2 * 0.5);
+      return G(`transform="rotate(${a} ${cx} ${cy})"`, `<path d="${out2}${inn}" fill="${k2.lg("in" + n, cx - rx, cy, cx + rx, cy, [[0, m[2]], [0.3, m[0]], [0.5, m[1]], [0.75, m[0]], [1, m[2]]])}" fill-rule="evenodd"/>`, P(`M${cx - rx} ${cy}C${cx - rx} ${cy + ry * 1.33} ${cx + rx} ${cy + ry * 1.33} ${cx + rx} ${cy}V${cy + w2}C${cx + rx} ${cy + w2 + ry * 1.33} ${cx - rx} ${cy + w2 + ry * 1.33} ${cx - rx} ${cy + w2}z`, k2.lg("ot" + n, cx - rx, 0, cx + rx, 0, [[0, m[2]], [0.1, m[1]], [0.22, m[0]], [0.4, m[1]], [0.52, "#ffffff"], [0.62, m[1]], [0.84, m[0]], [0.94, m[1]], [1, m[2]]])), K3(`M${cx - rx + 1} ${cy + 1}C${cx - rx + 1} ${cy + ry * 1.33} ${cx + rx - 1} ${cy + ry * 1.33} ${cx + rx - 1} ${cy + 1}`, "#fff", 2, 'opacity=".75"'), K3(`M${cx - rx + 2} ${cy + w2 * 0.78}C${cx - rx + 2} ${cy + w2 * 0.78 + ry * 1.33} ${cx + rx - 2} ${cy + w2 * 0.78 + ry * 1.33} ${cx + rx - 2} ${cy + w2 * 0.78}`, m[2], 2, 'opacity=".6"'));
     };
     return [band(330, 170, 150, 92, 58, ["#c79a4f", "#f7e0a6", "#6d4a1b"], "g", -14), band(190, 188, 156, 94, 66, ["#9aa0ad", "#eef1f5", "#4a4e5a"], "s", 10), G('transform="rotate(10 190 188)"', K3("M46 232C62 330 318 330 334 232", "#5b606d", 2.2, 'opacity=".55"'), K3("M44 222C60 318 320 318 336 222", "#fff", 1.6, 'opacity=".6"'))];
   }, "wedding");
@@ -3053,7 +3053,7 @@ b-emergency|board|طب الطوارئ|Emergency Medicine|طبيبة طوارئ|�
     ];
   }
   function car(k2, o) {
-    const { body, c: c2, x1, x2, r, y } = o, arch3 = (x) => `M${x - r - 9} ${y + 22}A${r + 9} ${r + 9} 0 1 1 ${x + r + 9} ${y + 22}z`, W3 = o.w || 880, top = o.top, low = o.low, H = low - top, at = (v) => f12(top + H * v), B = body;
+    const { body: body2, c: c2, x1, x2, r, y } = o, arch3 = (x) => `M${x - r - 9} ${y + 22}A${r + 9} ${r + 9} 0 1 1 ${x + r + 9} ${y + 22}z`, W3 = o.w || 880, top = o.top, low = o.low, H = low - top, at = (v) => f12(top + H * v), B = body2;
     return [
       P(o.under || `M${x1} ${y - 20}H${x2}V${low + 6}H${x1}z`, "#0d0e11"),
       P(B, k2.lg("b", 0, top, 0, low, [[0, c2[0]], [0.16, c2[1]], [0.4, c2[0]], [0.47, c2[1]], [0.62, c2[2]], [0.8, c2[1]], [1, c2[3]]])),
@@ -3594,14 +3594,14 @@ hospitality|فنادق|Hospitality|فندق, فنادق, فندقه, اداره 
   for (const [p2, s] of PHR) for (const id of s) add(PSTEM, p2.split(" ").map(stem).join(" "), id);
   var KEYS = [...WORDS.keys()];
   function wordConcepts(w2) {
-    const out = /* @__PURE__ */ new Map(), put3 = (ids, v) => ids?.forEach((i) => out.set(i, Math.max(out.get(i) || 0, v)));
+    const out2 = /* @__PURE__ */ new Map(), put3 = (ids, v) => ids?.forEach((i) => out2.set(i, Math.max(out2.get(i) || 0, v)));
     put3(WORDS.get(w2), 1);
     put3(STEMS.get(stem(w2)), 0.94);
-    if (out.size) return { m: out, how: "word" };
+    if (out2.size) return { m: out2, how: "word" };
     if (w2.length >= 3) {
       for (const k2 of KEYS) if (k2.length > w2.length && k2.startsWith(w2)) put3(WORDS.get(k2), 0.8);
     }
-    if (out.size) return { m: out, how: "prefix" };
+    if (out2.size) return { m: out2, how: "prefix" };
     if (w2.length >= 4) {
       const max = w2.length >= 7 ? 2 : 1;
       let best = 9;
@@ -3617,7 +3617,7 @@ hospitality|فنادق|Hospitality|فندق, فنادق, فندقه, اداره 
       const slip = c2.some(([d, k2]) => d === best && k2.length !== w2.length);
       for (const [d, k2] of c2) if (d === best && !(slip && k2.length === w2.length && d === 1 && [...k2].sort().join() !== [...w2].sort().join())) put3(WORDS.get(k2), d === 1 ? 0.72 : 0.55);
     }
-    return { m: out, how: out.size ? "typo" : "none" };
+    return { m: out2, how: out2.size ? "typo" : "none" };
   }
   function parse(q) {
     const all2 = fold(q).split(" ").filter(Boolean), units = [];
@@ -3720,14 +3720,14 @@ hospitality|فنادق|Hospitality|فندق, فنادق, فندقه, اداره 
     };
   }
   function suggest(q) {
-    const w2 = fold(q).split(" ").filter((x) => x.length > 2), out = [];
+    const w2 = fold(q).split(" ").filter((x) => x.length > 2), out2 = [];
     for (const x of w2) for (const k2 of KEYS) {
       if (x.length < 4 || k2.length < 4) continue;
       const d = dist(x, k2, x.length >= 6 ? 2 : 1);
-      if (d <= (x.length >= 6 ? 2 : 1)) out.push([d - Math.min(k2.length, 9) * 0.05, k2]);
+      if (d <= (x.length >= 6 ? 2 : 1)) out2.push([d - Math.min(k2.length, 9) * 0.05, k2]);
     }
     const ids = /* @__PURE__ */ new Set();
-    out.sort((a, b2) => a[0] - b2[0]).forEach(([, k2]) => WORDS.get(k2).forEach((i) => ids.size < 4 && ids.add(i)));
+    out2.sort((a, b2) => a[0] - b2[0]).forEach(([, k2]) => WORDS.get(k2).forEach((i) => ids.size < 4 && ids.add(i)));
     return [...ids];
   }
 
@@ -4438,15 +4438,16 @@ hospitality|فنادق|Hospitality|فندق, فنادق, فندقه, اداره 
   ];
 
   // src/library/verses.js
+  var GENERIC = "شعر مقوله اقتباس قصيده بيت حكمه poem poetry quote verse";
   var TOPICS = [["hope", "الأمل", "Hope"], ["determination", "العزيمة", "Determination"], ["ambition", "الطموح", "Ambition"], ["success", "النجاح", "Success"], ["patience", "الصبر", "Patience"], ["love", "الحب", "Love"], ["friendship", "الصداقة", "Friendship"], ["memories", "الذكريات", "Memories"], ["travel", "السفر", "Travel"], ["confidence", "الثقة", "Confidence"], ["self", "النفس", "The self"], ["study", "العلم", "Learning"], ["joy", "الفرح", "Joy"], ["dreams", "الأحلام", "Dreams"], ["calm", "السكينة", "Calm"], ["independence", "الاستقلال", "Independence"], ["iraq", "العراق", "Iraq"], ["home", "البيت والأهل", "Home and family"], ["newyear", "سنة جديدة", "New year"]];
   var WORDS2 = { hope: "امل فرج تفاؤل", determination: "عزيمه اراده اصرار", ambition: "طموح معالي", success: "نجاح تفوق", patience: "صبر", love: "حب غرام شوق", friendship: "صداقه صديق اصدقاء", memories: "ذكريات ذكرى", travel: "سفر رحله", confidence: "ثقه", self: "نفس ذات", study: "علم دراسه كتاب", joy: "فرح سعاده", dreams: "احلام حلم", calm: "راحه سكينه هدوء", independence: "استقلال اعتماد", iraq: "عراق بغداد دجله", home: "بيت اهل عائله", newyear: "سنه جديده" };
   var LOOK = [["plain", "Amiri", "Cormorant Garamond", "#5a2338", ""], ["torn", "Aref Ruqaa", "Playfair Display", "#4a2c1a", "#f6ecd4"], ["label", "Amiri", "Playfair Display", "#33241a", "#efe2c6"], ["plain", "Katibeh", "Dancing Script", "#3f5a56", ""], ["kraft", "Mirza", "Special Elite", "#4a2c1a", "#d9b28c"]];
   var by = (p2, old, l) => l === "ar" ? (old ? "يُنسب إلى " : "") + POETS[p2][0] : POETS[p2][1];
-  var VERSES = verses_data_default.flatMap(([id, p2, old, work, text, tr, th], n) => {
-    const k2 = LOOK[n % LOOK.length], topics = [...new Set(th.trim().split(/[ ,]+/).map((x) => x === "family" ? "home" : x))], base2 = { poet: p2, old, work, topics, verse: 1, treat: k2[0], ink: k2[3], paper: k2[4], areas: [], kw: [...POETS[p2], work, ...topics, ...topics.map((x) => WORDS2[x] || ""), "شعر مقوله اقتباس قصيده بيت حكمه poem poetry quote verse"].join(" ") };
-    return tr ? [{ ...base2, id, lang: "en", text: `${text}
+  var VERSES = verses_data_default.flatMap(([id, p2, old, work, text2, tr, th], n) => {
+    const k2 = LOOK[n % LOOK.length], topics = [...new Set(th.trim().split(/[ ,]+/).map((x) => x === "family" ? "home" : x))], base2 = { poet: p2, old, work, topics, verse: 1, treat: k2[0], ink: k2[3], paper: k2[4], areas: [], kw: [...POETS[p2], work, ...topics, ...topics.map((x) => WORDS2[x] || ""), GENERIC].join(" ") };
+    return tr ? [{ ...base2, id, lang: "en", text: `${text2}
 — ${by(p2, 0, "en")}`, font: k2[2] }, { ...base2, id: id + "-ar", lang: "ar", text: `${tr}
-— ${by(p2, 0, "ar")} (ترجمتنا)`, font: k2[1], of: id }] : [{ ...base2, id, lang: "ar", text: `${text}
+— ${by(p2, 0, "ar")} (ترجمتنا)`, font: k2[1], of: id }] : [{ ...base2, id, lang: "ar", text: `${text2}
 — ${by(p2, old, "ar")}`, font: k2[1] }];
   });
 
@@ -4678,7 +4679,7 @@ r-suitcase r-tulips r-pearls r-satin-bow r-heart-balloon r-perfume bow-satin bow
     ["Caveat", "Caveat", "en"],
     ["Bebas Neue", "Bebas", "en"]
   ];
-  var phrases_default = P2.map(([id, text, treat, font, ink, paper, areas]) => ({ id: "ph-" + id, kind: "phrase", cat: "phrase", ar: text, en: text, text, treat, font, ink: ink || "#1d2238", paper: paper || "#fffdf8", kw: areas + " عبارة كلام quote phrase " + treat, st: "", lang: /[\u0600-\u06ff]/.test(text) ? "ar" : "en", areas: areas ? areas.split(" ") : [] }));
+  var phrases_default = P2.map(([id, text2, treat, font, ink, paper, areas]) => ({ id: "ph-" + id, kind: "phrase", cat: "phrase", ar: text2, en: text2, text: text2, treat, font, ink: ink || "#1d2238", paper: paper || "#fffdf8", kw: areas + " عبارة كلام quote phrase " + treat, st: "", lang: /[\u0600-\u06ff]/.test(text2) ? "ar" : "en", areas: areas ? areas.split(" ") : [] }));
 
   // src/library/raster.js
   var raster_default = [{ "id": "r-key", "ar": "مفتاح نحاسي", "en": "Brass key", "cat": "home", "kw": "مفتاح بيت شقة own key", "st": "vintage,luxe,kraft,magazine", "kind": "sticker", "look": "real", "src": "raster", "w": 726, "h": 820, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-rings", "ar": "خواتم زواج", "en": "Wedding rings", "cat": "family", "kw": "محبس زواج خطوبة عرس ذهب wedding", "st": "luxe,coquette,editorial", "kind": "sticker", "look": "real", "src": "raster", "w": 820, "h": 698, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-istikan", "ar": "استكان چاي مهيّل", "en": "Iraqi tea glass", "cat": "iraq", "kw": "چاي شاي استكان عراقي tea", "st": "vintage,kraft,magazine,luxe", "kind": "sticker", "look": "real", "src": "raster", "w": 820, "h": 763, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-coffee", "ar": "كوب لاتيه", "en": "Latte cup", "cat": "work", "kw": "قهوة كهوة لاتيه صباح coffee", "st": "editorial,minimal,coquette,magazine", "kind": "sticker", "look": "real", "src": "raster", "w": 820, "h": 684, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-books", "ar": "كتب", "en": "Cloth-bound books", "cat": "study", "kw": "كتب كتاب دراسة قراءة books read", "st": "vintage,student,magazine,editorial", "kind": "sticker", "look": "real", "src": "raster", "w": 820, "h": 634, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-y27-foil", "ar": "بالونات 2027 ذهبية", "en": "2027 foil balloons", "cat": "date", "kw": "2027 سنة جديدة بالون حفلة راس السنة new year", "st": "luxe,magazine,bold,coquette", "kind": "sticker", "look": "real", "src": "raster", "w": 820, "h": 496, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-y27-blocks", "ar": "مكعبات 2027 خشب", "en": "2027 wooden blocks", "cat": "date", "kw": "2027 مكعبات خشب سنة جديدة new year", "st": "kraft,vintage,student,corkboard", "kind": "sticker", "look": "real", "src": "raster", "w": 820, "h": 320, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-heart-balloon", "ar": "بالون قلب", "en": "Heart balloon", "cat": "family", "kw": "قلب بالون حب عيد heart love", "st": "coquette,magazine,bold", "kind": "sticker", "look": "real", "src": "raster", "w": 480, "h": 820, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-star", "ar": "نجمة ذهبية", "en": "Gold star balloon", "cat": "decor", "kw": "نجمة ذهب نجاح star", "st": "luxe,student,bold,magazine", "kind": "sticker", "look": "real", "src": "raster", "w": 820, "h": 814, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-pearls", "ar": "قلادة لؤلؤ", "en": "Pearl necklace", "cat": "decor", "kw": "لولو عقد قلادة pearls", "st": "coquette,luxe", "kind": "sticker", "look": "real", "src": "raster", "w": 820, "h": 564, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-gift", "ar": "هدية بشريطة", "en": "Gift with ribbon", "cat": "family", "kw": "هدية عيد ميلاد مفاجأة gift", "st": "coquette,magazine,luxe", "kind": "sticker", "look": "real", "src": "raster", "w": 778, "h": 820, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-suitcase", "ar": "حقيبة سفر وردية", "en": "Travel suitcase", "cat": "travel", "kw": "جنطة سفر حقيبة رحلة suitcase", "st": "coquette,magazine,editorial,pastel", "kind": "sticker", "look": "real", "src": "raster", "w": 422, "h": 820, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-coins", "ar": "عملات ذهب", "en": "Gold coins", "cat": "money", "kw": "فلوس ذهب ليرات راتب ادخار gold money", "st": "luxe,magazine,bold", "kind": "sticker", "look": "real", "src": "raster", "w": 820, "h": 520, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-piggy", "ar": "حصالة خزف", "en": "Ceramic piggy bank", "cat": "money", "kw": "حصالة ادخار توفير فلوس savings", "st": "coquette,pastel,magazine,student", "kind": "sticker", "look": "real", "src": "raster", "w": 762, "h": 820, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-candle", "ar": "شمعة معطرة", "en": "Scented candle", "cat": "home", "kw": "شمعة راحة ديكور هدوء candle", "st": "minimal,coquette,editorial", "kind": "sticker", "look": "real", "src": "raster", "w": 628, "h": 819, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-succulent", "ar": "نبتة عصارية", "en": "Succulent plant", "cat": "nature", "kw": "نبتة زرع صبار سندانة plant", "st": "minimal,kraft,editorial,pastel", "kind": "sticker", "look": "real", "src": "raster", "w": 820, "h": 766, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-tulips", "ar": "باقة تيوليب", "en": "Tulip bouquet", "cat": "nature", "kw": "ورد باقة تيوليب flowers", "st": "coquette,pastel,editorial,magazine", "kind": "sticker", "look": "real", "src": "raster", "w": 642, "h": 820, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-rose", "ar": "وردة جوري", "en": "Red rose", "cat": "nature", "kw": "ورد جوري وردة حب rose", "st": "vintage,luxe,coquette", "kind": "sticker", "look": "real", "src": "raster", "w": 342, "h": 820, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-gradcap", "ar": "قبعة تخرج", "en": "Graduation cap", "cat": "study", "kw": "تخرج جامعة نجاح خريج graduation", "st": "student,magazine,luxe,editorial", "kind": "sticker", "look": "real", "src": "raster", "w": 820, "h": 538, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-diploma", "ar": "شهادة بختم", "en": "Sealed diploma", "cat": "study", "kw": "شهادة تخرج وثيقة نجاح diploma", "st": "student,vintage,luxe,magazine", "kind": "sticker", "look": "real", "src": "raster", "w": 820, "h": 481, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-camera", "ar": "كاميرا فلم", "en": "Film camera", "cat": "hobby", "kw": "كاميرا تصوير صور camera photo", "st": "vintage,editorial,magazine", "kind": "sticker", "look": "real", "src": "raster", "w": 820, "h": 632, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-dumbbell", "ar": "دمبل", "en": "Dumbbell", "cat": "health", "kw": "جم نادي رياضة حديد gym", "st": "bold,minimal,magazine", "kind": "sticker", "look": "real", "src": "raster", "w": 820, "h": 324, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-headphones", "ar": "سماعات راس", "en": "Headphones", "cat": "hobby", "kw": "سماعات موسيقى بودكاست music", "st": "minimal,editorial,pastel", "kind": "sticker", "look": "real", "src": "raster", "w": 804, "h": 820, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-car", "ar": "سيارة حمراء", "en": "Red car", "cat": "car", "kw": "سيارة سياقة اجازة car drive", "st": "magazine,bold,student", "kind": "sticker", "look": "real", "src": "raster", "w": 820, "h": 405, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-house", "ar": "بيت مصغّر", "en": "Miniature house", "cat": "home", "kw": "بيت دار سكن حديقة house", "st": "pastel,kraft,magazine,coquette", "kind": "sticker", "look": "real", "src": "raster", "w": 820, "h": 746, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-plane", "ar": "طائرة", "en": "Airplane", "cat": "travel", "kw": "طيارة سفر رحلة هجرة plane", "st": "magazine,pastel,editorial", "kind": "sticker", "look": "real", "src": "raster", "w": 820, "h": 434, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-lantern", "ar": "فانوس نحاس", "en": "Brass lantern", "cat": "faith", "kw": "فانوس رمضان ضوء lantern", "st": "luxe,vintage", "kind": "sticker", "look": "real", "src": "raster", "w": 458, "h": 820, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-misbaha", "ar": "سبحة كهرب", "en": "Amber prayer beads", "cat": "faith", "kw": "سبحة مسبحة كهرب ذكر beads", "st": "luxe,vintage,kraft", "kind": "sticker", "look": "real", "src": "raster", "w": 750, "h": 820, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-dallah", "ar": "دلة قهوة", "en": "Brass dallah", "cat": "iraq", "kw": "دلة قهوة عربية ضيافة مضيف dallah", "st": "luxe,vintage,kraft", "kind": "sticker", "look": "real", "src": "raster", "w": 769, "h": 819, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-pushpins", "ar": "دبابيس ملونة", "en": "Push pins", "cat": "decor", "kw": "دبوس تثبيت لوحة pin", "st": "student,corkboard,bold", "kind": "sticker", "look": "real", "src": "raster", "w": 786, "h": 820, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-clips", "ar": "مشابك معدن", "en": "Metal paper clips", "cat": "decor", "kw": "كلبس مشبك clip", "st": "editorial,minimal,student", "kind": "sticker", "look": "real", "src": "raster", "w": 820, "h": 686, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-pencils", "ar": "أقلام رصاص", "en": "Pencils", "cat": "study", "kw": "قلم رصاص مدرسة كتابة pencil", "st": "student,corkboard,vintage", "kind": "sticker", "look": "real", "src": "raster", "w": 546, "h": 819, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-bulb", "ar": "لمبة فكرة", "en": "Light bulb", "cat": "work", "kw": "فكرة ابداع مشروع لمبة idea", "st": "editorial,minimal,bold", "kind": "sticker", "look": "real", "src": "raster", "w": 494, "h": 820, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-dates", "ar": "صحن تمر", "en": "Bowl of dates", "cat": "iraq", "kw": "تمر رطب عراق فطور dates", "st": "vintage,kraft", "kind": "sticker", "look": "real", "src": "raster", "w": 820, "h": 520, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-apple", "ar": "تفاحة", "en": "Apple", "cat": "health", "kw": "تفاحة فاكهة صحة اكل صحي apple", "st": "student,minimal,pastel", "kind": "sticker", "look": "real", "src": "raster", "w": 792, "h": 820, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-football", "ar": "كرة قدم", "en": "Football", "cat": "hobby", "kw": "طوبة كرة قدم رياضة football", "st": "bold,student,magazine", "kind": "sticker", "look": "real", "src": "raster", "w": 820, "h": 818, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-alarm", "ar": "ساعة منبه", "en": "Alarm clock", "cat": "study", "kw": "ساعة منبه وقت كعدة صباح clock time", "st": "vintage,student,magazine,pastel", "kind": "sticker", "look": "real", "src": "raster", "w": 594, "h": 820, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-perfume", "ar": "عطر", "en": "Perfume bottle", "cat": "hobby", "kw": "عطر ريحة اناقة perfume", "st": "coquette,luxe,editorial", "kind": "sticker", "look": "real", "src": "raster", "w": 482, "h": 820, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-sunglasses", "ar": "نظارة شمسية", "en": "Sunglasses", "cat": "travel", "kw": "نظارة شمس صيف بحر sunglasses", "st": "editorial,magazine,vintage", "kind": "sticker", "look": "real", "src": "raster", "w": 820, "h": 364, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-satin-bow", "ar": "فيونكة ساتان", "en": "Satin bow", "cat": "decor", "kw": "شريطة فيونكة وردي bow", "st": "coquette,pastel", "kind": "sticker", "look": "real", "src": "raster", "w": 820, "h": 745, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }, { "id": "r-moon-cloud", "ar": "قمر وغيمة", "en": "Moon and cloud", "cat": "nature", "kw": "قمر غيمة ليل نوم حلم moon", "st": "pastel,coquette,luxe", "kind": "sticker", "look": "real", "src": "raster", "w": 798, "h": 820, "origin": "SPACE EYE 3D render (scripts/realistic/render.py)", "license": "SPACE EYE original" }];
@@ -4813,8 +4814,8 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       return !FILL.has(x);
     }), kept2 = w2.length ? w2 : raw.filter((x) => EVERYDAY.has(x)), s = kept2.join("");
     if (!s) return none;
-    const bare = raw.filter((x) => !FAN.has(x)).join("");
-    if (SURE.has(bare)) return { hits: SURE.get(bare), sure: true, how: "exact" };
+    const bare2 = raw.filter((x) => !FAN.has(x)).join("");
+    if (SURE.has(bare2)) return { hits: SURE.get(bare2), sure: true, how: "exact" };
     if (SURE.has(s)) return { hits: SURE.get(s), sure: true, how: "exact" };
     if (LOOSE.has(s)) {
       const hits = LOOSE.get(s), known = fold(q).split(" ").some((x) => wordConcepts(x).how === "word" && !FAN.has(word2(x)));
@@ -4938,6 +4939,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   var MEMBERS = Object.fromEntries(CATS.map(([id]) => [id, (id === "artists" ? ARTIST_ASSETS : ASSETS).filter((a) => inCat(a, id))]));
   var members = (cat) => MEMBERS[cat] || [];
   var MOODS = [["calm", "هدوء", "Calm", "calm sleep spa nature yoga tea reading journal faith plant garden letters"], ["joy", "فرح واحتفال", "Joyful", "party birthday balloon disco concert newyear friends picnic drink"], ["romance", "رومانسي", "Romantic", "wedding engagement love ring honeymoon bouquet wdress weddingcake"], ["ambition", "طموح", "Ambitious", "office study graduation trophy project university engineering medicine business management money savings"], ["adventure", "مغامرة", "Adventurous", "travel motorbike camping suv beach snow space football drive aerospace"], ["cozy", "دافئ وعائلي", "Cosy", "home family cafe kitchen living bedroom pet memories"], ["glam", "فخامة وأناقة", "Glamorous", "lux jewelry gold perfume fashion makeup dress luxcar shoes handbag"], ["creative", "إبداع", "Creative", "art design photography writing music theatre cinema content podcast"]].map(([id, ar2, en, c2]) => [id, ar2, en, new Set(c2.split(" "))]);
+  var TOPICS_OF = { hope: ["trophy"], determination: ["trophy"], ambition: ["trophy"], success: ["trophy"], patience: ["calm"], love: ["love"], friendship: ["friends", "memories"], memories: ["memories"], travel: ["travel"], confidence: ["trophy"], self: ["calm"], study: ["study"], joy: ["party"], dreams: ["trophy"], calm: ["calm"], independence: ["trophy", "home"], iraq: ["home"], home: ["home", "family"], newyear: ["newyear"], business: ["business", "project"], work: ["office"], beauty: ["makeup"], health: ["nature"] };
   var inMood = (a, id) => {
     const m = MOODS.find((x) => x[0] === id)?.[3];
     if (!m) return true;
@@ -4980,8 +4982,8 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   var searchPhrases = (q, lang = "all", from = PHRASES) => {
     const l = from.filter((p2) => lang === "all" || p2.lang === lang), w2 = fold(q || "").replace(/(^| )ال(?=\S{2})/g, "$1");
     if (!w2) return l;
-    const text = (p2) => fold([p2.text, p2.him, p2.verse || p2.major ? p2.kw : ""].filter(Boolean).join(" ")), ws = w2.split(" "), plain = l.filter((p2) => {
-      const t3 = " " + text(p2);
+    const text2 = (p2) => fold([p2.text, p2.him, p2.verse || p2.major ? p2.kw : ""].filter(Boolean).join(" ")), ws = w2.split(" "), plain = l.filter((p2) => {
+      const t3 = " " + text2(p2);
       return t3.includes(w2) || ws.every((x) => t3.includes(" " + x) || t3.includes(" ال" + x));
     });
     if (from !== PHRASES) return plain;
@@ -4993,12 +4995,12 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     const w2 = fold(q || "").replace(/^(اريد|احب|حلمي|ادرس|كليه|قسم) (?=\S)/, "");
     if (w2.length < 2) return { list: [], sure: false, group: "" };
     const group = { هندسه: "eng", engineering: "eng", "مجموعه طبيه": "med", "علوم صحيه": "health", علوم: "sci", اداره: "biz", لغات: "lang", فنون: "art", "فنون جميله": "art", تربيه: "edu", اختصاص: "board", "اختصاص طبي": "board", بورد: "board", تخصص: "*", تخصصات: "*", كليات: "*", جامعه: "*", university: "*", degree: "*", major: "*" }[w2] || "";
-    const bare = (s) => s.replace(/(^| )ال/g, "$1"), b2 = bare(w2), hit = [];
-    for (const { m, names } of MN) {
+    const bare2 = (s) => s.replace(/(^| )ال/g, "$1"), b2 = bare2(w2), hit = [];
+    for (const { m, names: names2 } of MN) {
       let v = 0;
-      for (const n of names) {
-        const k2 = bare(n);
-        if (n === w2 || k2 === b2) v = Math.max(v, n === names[0] || n === names[1] ? 1 : 0.98);
+      for (const n of names2) {
+        const k2 = bare2(n);
+        if (n === w2 || k2 === b2) v = Math.max(v, n === names2[0] || n === names2[1] ? 1 : 0.98);
         else if (k2.length >= 5 && k2.includes(" ") && ` ${b2} `.includes(` ${k2} `)) v = Math.max(v, 0.9);
         else if (b2.length >= 4 && k2.startsWith(b2)) v = Math.max(v, 0.6);
       }
@@ -6541,7 +6543,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   var stickerItem = (id, o = {}) => {
     const a = asset(id), dec2 = ["decor", "tape", "paper", "doodle"].includes(a.cat);
     if (a.src === "card") {
-      const { out, fin, frame, tape, outc, ...q } = o;
+      const { out: out2, fin, frame, tape, outc, ...q } = o;
       const art = V.g === "m" && CARD_ART[a.make.art];
       return mkItem({ type: "card", ...a.make, ...art ? { art } : {}, a: own(a.make.a), b: own(a.make.b), c: own(a.make.c), sh: 0.45, ...q });
     }
@@ -6618,17 +6620,17 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   }
   var compose = (o) => honest(arrange(o), { preset: "custom", ...o.board }, pools(o.areas || [], o.style || "editorial", rng((o.seed || 1) * 7919 + 11), o.lang || "ar"));
   function arrange({ areas = [], style = "editorial", board, word: word3 = "", lang = "ar", seed = 1, photos: photos2 = [] }) {
-    const r = rng(seed * 7919 + 11), P3 = pools(areas, style, r, lang), { S: S14 } = P3, W3 = board.w, H = board.h, u = Math.sqrt(W3 * H) / 24.97, items = [], ar2 = W3 / H, j = (v) => (r() - 0.5) * 2 * v, out = S14.out * u;
+    const r = rng(seed * 7919 + 11), P3 = pools(areas, style, r, lang), { S: S14 } = P3, W3 = board.w, H = board.h, u = Math.sqrt(W3 * H) / 24.97, items = [], ar2 = W3 / H, j = (v) => (r() - 0.5) * 2 * v, out2 = S14.out * u;
     const pics = [...P3.pics], cset = [...P3.cards], card2 = (id, o = {}) => stickerItem(id, { ink: S14.card[0], paper: S14.card[1], acc: S14.card[2], ...o });
     const pic = (n, extra = {}) => {
-      const f3 = S14.frames[n % S14.frames.length], t3 = S14.tapes[n % S14.tapes.length], o = { frame: f3, tape: t3, out: f3 === "none" && S14.outpic ? S14.outpic * u : f3 === "round" || f3 === "arch" || f3 === "circle" || f3 === "heart" ? S14.mode === "gallery" ? 0 : out : 0, fin: S14.fin === "vintage" ? "vintage" : "auto", ...extra };
+      const f3 = S14.frames[n % S14.frames.length], t3 = S14.tapes[n % S14.tapes.length], o = { frame: f3, tape: t3, out: f3 === "none" && S14.outpic ? S14.outpic * u : f3 === "round" || f3 === "arch" || f3 === "circle" || f3 === "heart" ? S14.mode === "gallery" ? 0 : out2 : 0, fin: S14.fin === "vintage" ? "vintage" : "auto", ...extra };
       if (photos2[n]) return mkItem({ type: "image", img: photos2[n].id, ar: photos2[n].w / photos2[n].h, ...o });
       const id = pics.shift();
       if (id) return stickerItem(id, asset(id).look === "photo" && asset(id).grp !== "astra" ? { ...o, frame: "none", tape: "none", out: 0, fin: "auto" } : o);
       const k3 = n % 2 === 0 || n < 2 ? cset.shift() : null;
       return k3 ? card2(k3) : stk(next() || "eucalyptus");
     };
-    const stk = (id, o = {}) => asset(id).src === "card" ? card2(id) : stickerItem(id, { out: asset(id).cat === "scene" ? 0 : out, outc: S14.outc || "#ffffff", fin: S14.fin === "print" && asset(id).look !== "real" ? "print" : "auto", ...o });
+    const stk = (id, o = {}) => asset(id).src === "card" ? card2(id) : stickerItem(id, { out: asset(id).cat === "scene" ? 0 : out2, outc: S14.outc || "#ffffff", fin: S14.fin === "print" && asset(id).look !== "real" ? "print" : "auto", ...o });
     let tn = 0;
     const say2 = (p2, o = {}) => {
       const t3 = S14.treats[tn % S14.treats.length], [ink, paper] = S14.recolor ? S14.recolor[tn % S14.recolor.length] : [p2.ink, p2.paper];
@@ -6641,7 +6643,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       items.push(mkItem({ type: "shape", shape: S14.shape && n % 2 ? S14.shape : S14.mode === "gallery" ? S14.shape : S14.shape === "rect" ? "rect" : "torn", color: c2, pat: pat2, x, y, w: w2, h: h2, rot, sh: 0.35, seed: seed * 10 + n, role: "decor" }));
     };
     const T9 = lang === "ar" ? word3 || { editorial: "سنتي 2027", coquette: "أحلامي الحلوة", clean: "سنة أهدأ", luxury: "سنة تليق بي", film: "حكاية سنتي", scrapbook: "خطة 2027", pastel: "أحلم وأوصل", academia: "فصل جديد", collage: "هاي سنتي" }[S14.id] : word3 || { editorial: "My 2027", coquette: "my sweet year", clean: "a calmer year", luxury: "a golden year", film: "the story of my year", scrapbook: "the 2027 plan", pastel: "dream it, do it", academia: "a new chapter", collage: "THIS IS MY YEAR" }[S14.id];
-    const EN2 = { editorial: "Playfair Display", coquette: "Dancing Script", clean: "Cormorant Garamond", luxury: "Playfair Display", film: "Abril Fatface", scrapbook: "Special Elite", pastel: "Pacifico", academia: "Playfair Display", collage: "Bebas Neue" }, title = (o = {}) => mkItem({ type: "text", text: T9, treat: S14.title[0], font: lang === "ar" ? S14.title[1] : EN2[S14.id], ink: S14.title[2] || "#1d2238", paper: S14.title[3] || "#fffdf8", size: 2.6 * u, seed: seed + 4, sh: 0.55, ...S14.fx || {}, ...o });
+    const EN3 = { editorial: "Playfair Display", coquette: "Dancing Script", clean: "Cormorant Garamond", luxury: "Playfair Display", film: "Abril Fatface", scrapbook: "Special Elite", pastel: "Pacifico", academia: "Playfair Display", collage: "Bebas Neue" }, title = (o = {}) => mkItem({ type: "text", text: T9, treat: S14.title[0], font: lang === "ar" ? S14.title[1] : EN3[S14.id], ink: S14.title[2] || "#1d2238", paper: S14.title[3] || "#fffdf8", size: 2.6 * u, seed: seed + 4, sh: 0.55, ...S14.fx || {}, ...o });
     const gset = [...P3.goals];
     let gn = 0;
     const next = () => ++gn % 5 === 0 && cset.length ? cset.shift() : gset.shift() || cset.shift(), nextPh = () => P3.phrases.shift(), dc = () => P3.decor.shift();
@@ -6745,7 +6747,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       let n = 0;
       for (let y2 = 0; y2 < Rr; y2++) for (let x = 0; x < C2; x++, n++) {
         const cx = box[0] + box[2] * (x + 0.5) / C2, cy = box[1] + box[3] * (y2 + 0.5) / Rr;
-        if (n === 1 || n === 5) items.push(place(pic(n === 1 ? 0 : 1, { frame: "circle", out }), cx, cy, box[2] / C2 * 1.02, box[3] / Rr * 1, j(4)));
+        if (n === 1 || n === 5) items.push(place(pic(n === 1 ? 0 : 1, { frame: "circle", out: out2 }), cx, cy, box[2] / C2 * 1.02, box[3] / Rr * 1, j(4)));
         else {
           const a = next();
           if (a) items.push(place(stk(a), cx + j(0.3 * u), cy, box[2] / C2 * 0.98, box[3] / Rr * 0.92, j(8)));
@@ -6822,7 +6824,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       const d = dc();
       if (!d) return;
       const a = asset(d), big2 = a.cat === "paper" || a.cat === "date";
-      const i = place(stk(d, { out: a.cat === "doodle" || a.cat === "tape" ? 0 : out * 0.7 }), W3 * x, H * y, (big2 ? 4.6 : 3.4) * u, (big2 ? 4 : 3.4) * u, j(12));
+      const i = place(stk(d, { out: a.cat === "doodle" || a.cat === "tape" ? 0 : out2 * 0.7 }), W3 * x, H * y, (big2 ? 4.6 : 3.4) * u, (big2 ? 4 : 3.4) * u, j(12));
       const [aw, ah] = aabb(i.w, i.h, i.rot);
       i.x = Math.min(W3 - aw * 0.45, Math.max(aw * 0.45, i.x));
       i.y = Math.min(H - ah * 0.45, Math.max(ah * 0.45, i.y));
@@ -6859,7 +6861,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       for (let y = 0; y < M3; y++) for (let x = 0; x < N7; x++) if (Math.abs((x + 0.5) * c2 - i.x) < aw / 2 && Math.abs((y + 0.5) * c2 - i.y) < ah / 2) occ[y * N7 + x] += v;
     };
     doc.items.forEach((i) => !i.hidden && mark(i, i.type === "shape" ? 0.25 : i.type === "text" ? 1.6 : 1));
-    const u = Math.sqrt(W3 * H) / 24.97, S14 = P3.S, cand = turn([turn([P3.goals, P3.cards]).filter((g2) => !used.has(g2)).map((g2) => ["s", g2]), P3.phrases.filter((p2) => !used.has(p2.text)).map((p2) => ["p", p2]), P3.goals.filter((g2) => !used.has(g2)).slice(6).map((g2) => ["s", g2]), P3.decor.filter((d) => !used.has(d)).map((d) => ["s", d])]), out = [];
+    const u = Math.sqrt(W3 * H) / 24.97, S14 = P3.S, cand = turn([turn([P3.goals, P3.cards]).filter((g2) => !used.has(g2)).map((g2) => ["s", g2]), P3.phrases.filter((p2) => !used.has(p2.text)).map((p2) => ["p", p2]), P3.goals.filter((g2) => !used.has(g2)).slice(6).map((g2) => ["s", g2]), P3.decor.filter((d) => !used.has(d)).map((d) => ["s", d])]), out2 = [];
     for (const [t3, v] of cand.slice(0, n)) {
       let best = null;
       const bw = Math.max(3, Math.round(5 * u / c2));
@@ -6871,9 +6873,9 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       }
       const cx = (best[1] + bw / 2) * c2, cy = (best[2] + bw / 2) * c2, sz = bw * c2 * 0.92, i = t3 === "s" ? place(stickerItem(v, { out: S14.out * u, outc: S14.outc || "#ffffff" }), cx, cy, sz, sz, (r() - 0.5) * S14.tilt) : place(phraseItem(v, { treat: S14.treats[0], ...S14.recolor ? { ink: S14.recolor[0][0], paper: S14.recolor[0][1] } : {} }), cx, cy, sz, sz * 0.5, (r() - 0.5) * S14.tilt);
       mark(i, 2);
-      out.push(i);
+      out2.push(i);
     }
-    return out;
+    return out2;
   }
 
   // src/core/apart.js
@@ -6904,7 +6906,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     return null;
   }
   async function apart({ op, blob, max, jpeg, W: W3, H, alpha, ed, box, w: w2, h: h2 }) {
-    const ctx2 = (c3) => c3.getContext("2d", { willReadFrequently: true }), out = async (c3, type) => {
+    const ctx2 = (c3) => c3.getContext("2d", { willReadFrequently: true }), out2 = async (c3, type) => {
       const b2 = await new Promise((ok, no) => c3.toBlob((r2) => r2 ? ok(r2) : no(new Error("encode")), type, 0.92));
       return { buf: await b2.arrayBuffer(), type: b2.type, w: c3.width, h: c3.height };
     };
@@ -6943,7 +6945,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
           break;
         }
       }
-      const r2 = { ...await out(c3, clear ? "image/png" : "image/jpeg"), alpha: clear };
+      const r2 = { ...await out2(c3, clear ? "image/png" : "image/jpeg"), alpha: clear };
       c3.width = c3.height = 1;
       return r2;
     }
@@ -6972,7 +6974,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       x.globalCompositeOperation = "source-atop";
       lay(ed);
     }
-    const r = await out(c2, "image/png");
+    const r = await out2(c2, "image/png");
     c2.width = c2.height = 1;
     return r;
   }
@@ -7344,7 +7346,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       }
       boxes.push(b2);
     }
-    const soft4 = blurMask(m, w2, h2, 1), out = [];
+    const soft4 = blurMask(m, w2, h2, 1), out2 = [];
     for (let id = 1; id < boxes.length; id++) {
       if (boxes[id].a < min * W3 * H) continue;
       const o = mk(w2, h2), y = o.getContext("2d", { willReadFrequently: true }), d = y.createImageData(w2, h2);
@@ -7364,12 +7366,12 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         q.getContext("2d").drawImage(o, 2 - b2.x, 2 - b2.y);
         q._y = b2.y + b2.h / 2;
         q._x = b2.x;
-        out.push(q);
+        out2.push(q);
       }
       free(o);
-      if (out.length >= 60) break;
+      if (out2.length >= 60) break;
     }
-    return out.sort((a, b2) => a._y - b2._y || a._x - b2._x);
+    return out2.sort((a, b2) => a._y - b2._y || a._x - b2._x);
   }
 
   // src/ai/refine.js
@@ -7596,11 +7598,11 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       if (touched) for (let i = 0; i < q.length; i++) touched[i] = Math.abs(q[i] - p2[i]) > 0.02 || marks[i] ? 1 : 0;
       p2 = q;
     }
-    const n = w2 * h2, out = (f3) => {
+    const n = w2 * h2, out2 = (f3) => {
       const o = new Uint8Array(n);
       for (let i = 0; i < n; i++) o[i] = f3(i) ? 255 : 0;
       return o;
-    }, plain = () => out((i) => p2[i] > 0.5), R2 = Math.max(3, Math.round(Math.max(w2, h2) * band));
+    }, plain = () => out2((i) => p2[i] > 0.5), R2 = Math.max(3, Math.round(Math.max(w2, h2) * band));
     let lab = new Uint8Array(n);
     for (let i = 0; i < n; i++) lab[i] = p2[i] > 0.5 ? 1 : 0;
     const near3 = (L4, r) => {
@@ -7689,7 +7691,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       was += p2[i] > 0.5;
       now += lab[i];
     }
-    return !marks && was && (now < was * 0.6 || now > was * 1.5) ? plain() : out((i) => lab[i]);
+    return !marks && was && (now < was * 0.6 || now > was * 1.5) ? plain() : out2((i) => lab[i]);
   }
 
   // src/ai/parts.js
@@ -8579,6 +8581,76 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     ];
   }
 
+  // src/library/say.js
+  var WORD_CATS = [["say", "عبارات ملهمة", "Inspiring phrases"], ["verse", "شعر ومقولات", "Poetry and quotes"]];
+  var isWords = (cat) => cat === "say" || cat === "verse";
+  var listOf = (kind) => kind === "verse" ? VERSE : PHRASES;
+  var topicsOf = (kind) => kind === "verse" ? TOPICS : THEMES;
+  var set = (s) => new Set(s.split(" "));
+  var POEM = set("شعر اشعار شعرا شاعر شعراي قصيده قصايد قصيد ابيات مقوله مقولات مقولة قول اقوال اقتباس اقتباسات حكمه حكم امثال poem poems poetry poet poets verse verses quote quotes quotation quotations saying sayings wisdom");
+  var LINE = set("عباره عبارات جمله جمل كلام كلمات كلمه تحفيز تحفيزي تحفيزيه تحفيزات محفز محفزه ملهم ملهمه ملهمات الهام phrase phrases sentence sentences words motivation motivational motivating inspiration inspirational inspiring caption captions");
+  var LONG = [...POEM, ...LINE].filter((w2) => w2.length >= 5);
+  var SKIP = set("عن في من على الي مع او و حلو حلوه جميل جميله قصير قصيره مشهور مشهوره افضل اجمل احلي بدي اريد about for of the on by a an nice short best famous some with");
+  var AR = set("عربي عربيه بالعربي arabic");
+  var EN2 = set("انكليزي انكليزيه انجليزي انجليزيه بالانكليزي بالانجليزي english");
+  var HAIR = set("راس الراس طويل طويله مجعد كيرلي ناعم صبغ صبغه صبغات تسريحه تسريحات قص قصه عنايه زيت مشط سشوار سيشوار فرشاه كيراتين بروتين مكياج بشره صالون كوافير لون اشقر اسود بني مكوي");
+  var bare = (w2) => w2.replace(/^(وال|بال|لل|ال)(?=\S{3})/, "");
+  var sing = (w2) => POEM.has(w2) ? "verse" : LINE.has(w2) ? "say" : "";
+  function askFor(q) {
+    const ws = fold(q || "").split(" ").filter(Boolean), no = { kind: "", rest: ws.join(" "), lang: "", hair: false, song: false, head: false };
+    if (!ws.length) return no;
+    if (ws.some((w2) => /^(ال)?عصبي/.test(w2))) return no;
+    const b2 = ws.map(bare), poem = b2.includes("شعر");
+    if (poem && b2.some((w2, n) => HAIR.has(w2) || HAIR.has(ws[n]))) return { ...no, head: true };
+    let kind = "", lang = "";
+    const rest = [];
+    b2.forEach((w2, n) => {
+      const k2 = sing(w2) || sing(ws[n]) || (ws.length === 1 && w2.length >= 4 && LONG.find((l) => l.startsWith(w2)) ? sing(LONG.find((l) => l.startsWith(w2))) : "");
+      if (k2) kind ||= k2;
+      else if (w2 === "بيت" && (poem || b2.includes("قصيده"))) kind = "verse";
+      else if (AR.has(w2)) lang = "ar";
+      else if (EN2.has(w2)) lang = "en";
+      else if (!SKIP.has(w2) && !SKIP.has(ws[n])) rest.push(ws[n]);
+    });
+    if (!kind) return no;
+    return { ...no, kind, rest: rest.join(" "), lang, hair: poem && !rest.length && ws.length === 1, song: rest.some((w2) => /^(ال)?(اغاني|اغنيه|اغان|song|songs|lyrics)$/.test(w2)) };
+  }
+  var text = new Map(VERSE.map((p2) => [p2.id, fold([p2.text, p2.kw.replace(GENERIC, ""), ...p2.topics.map((x) => TOPICS.find((q) => q[0] === x)?.[1] || "")].join(" "))]));
+  var body = (p2) => fold([p2.text, p2.him].filter(Boolean).join(" "));
+  function lookup(kind, q) {
+    if (kind !== "verse") return searchPhrases(q);
+    const ws = fold(q || "").split(" ").filter(Boolean).map(bare);
+    return ws.length ? VERSE.filter((p2) => {
+      const t3 = " " + text.get(p2.id);
+      return ws.every((x) => t3.includes(" " + x) || t3.includes(" ال" + x) || t3.includes(" وال" + x));
+    }) : VERSE;
+  }
+  var inMood2 = (p2, mood) => {
+    const m = MOODS.find((x) => x[0] === mood)?.[3];
+    return !m || (p2.verse ? p2.topics.flatMap((x) => TOPICS_OF[x] || []) : (p2.areas || []).flatMap((x) => TOPICS_OF[x] || [x])).some((c2) => m.has(c2));
+  };
+  var degreeLines = (q) => {
+    const m = q ? matchMajor(q) : null;
+    return m?.sure ? MAJOR_LINES.filter((p2) => m.list.slice(0, 2).some((x) => x.id === p2.major)) : [];
+  };
+  var names = new Map(Object.entries(POETS).map(([id, [ar2, en]]) => [id, fold(ar2 + " " + en).split(" ").map(bare).filter((w2) => w2.length > 3)]));
+  var writes = (q) => {
+    const ws = q.split(" ").map(bare).filter((w2) => w2.length > 3);
+    return ws.length > 0 && [...names].some(([, n]) => ws.every((w2) => n.includes(w2)));
+  };
+  function listWords(kind, q = "", { ids = null, mood = "", lang = "", topic = "" } = {}) {
+    const s = fold(q), base2 = ids ? ids.map(asset).filter((p2) => p2?.kind === "phrase" && !!p2.verse === (kind === "verse")) : null, hit = !base2 || s ? [...kind === "say" ? degreeLines(s) : [], ...lookup(kind, s)] : null, has = base2 && hit ? new Set(hit) : null;
+    return (base2 ? s ? base2.filter((p2) => has.has(p2) || body(p2).includes(s)) : base2 : hit).filter((p2) => (!lang || p2.lang === lang) && (!mood || inMood2(p2, mood)) && (!topic || (p2.verse ? p2.topics.includes(topic) : p2.theme === topic)));
+  }
+  function findWords(q, o = {}) {
+    const ask2 = askFor(q), w2 = ask2.rest, x = { ...o, lang: o.lang || ask2.lang };
+    if (ask2.head) return { say: [], verse: [], ask: ask2, lead: false };
+    let say2 = listWords("say", w2, x), verse = listWords("verse", w2, x);
+    const writer = !!w2 && writes(w2) && (!!ask2.kind || wordConcepts(w2).how !== "word"), exact = !ask2.kind && w2.split(" ").length > 2 && !matchMajor(w2)?.sure && [...say2, ...verse].some((p2) => (" " + body(p2)).includes(" " + w2));
+    if (exact || writer) say2 = say2.filter((p2) => body(p2).includes(w2));
+    return { say: say2, verse, ask: ask2, lead: !!ask2.kind || exact || writer };
+  }
+
   // src/library/idents.js
   var I2 = [
     ["magazine", "قص مجلات", "Magazine collage", [["Lalezar", "Anton", "magazine", "#1d2238", "#fffdf8"]]],
@@ -8591,11 +8663,11 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     ["pastel", "باستيل", "Pastel", [["Marhey", "Pacifico", "strip", "#5a4470", "#e2d8f3"], ["Marhey", "Pacifico", "strip", "#7a3350", "#fbd3de"], ["Marhey", "Pacifico", "strip", "#2f5a4a", "#cfeadd"], ["Marhey", "Pacifico", "strip", "#6b4a1e", "#ffe9b0"]]]
   ];
   var IDENTS = I2.map(([id, ar2, en, looks]) => ({ id, ar: ar2, en, looks }));
-  var identOf = (id, text, n = 0) => {
+  var identOf = (id, text2, n = 0) => {
     const s = IDENTS.find((q) => q.id === id);
     if (!s) return {};
     const [ar2, en, treat, ink, paper, x] = s.looks[n % s.looks.length];
-    return { ls: 0, sw: 0, fx: "none", cv: 0, paper: paper || "#fffdf8", ink, treat, font: /[\u0600-\u06ff]/.test(text) ? ar2 : en, ...x };
+    return { ls: 0, sw: 0, fx: "none", cv: 0, paper: paper || "#fffdf8", ink, treat, font: /[\u0600-\u06ff]/.test(text2) ? ar2 : en, ...x };
   };
 
   // src/ui/words.js
@@ -8606,17 +8678,25 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     c2.getContext("2d").drawImage(q, 0, 0);
   };
   var dressed = (app2, p2, n = 0) => phraseItem(p2, app2.ui.ident ? identOf(app2.ui.ident, p2.text, n) : {});
-  function wordTile(app2, p2, n = 0) {
+  var wordCover = (app2, c2, kind) => lazy(c2, async () => {
+    await app2.fonts();
+    const p2 = kind === "verse" ? asset("ph-v-mutanabbi-1") : asset("ph-khatwa");
+    paint(c2, phraseItem(kind === "verse" ? { ...p2, text: p2.text.split("\n")[0].split(" ").map((w2, k2) => (k2 === 4 ? "\n" : k2 ? " " : "") + w2).join("") } : p2, kind === "verse" ? { treat: "torn", font: "Aref Ruqaa", ink: "#4a2c1a", paper: "#f6ecd4" } : {}), 300, 130);
+  });
+  function wordTile(app2, p2, n = 0, after) {
     const c2 = h("canvas", {}), i = dressed(app2, p2, n), pale = i.treat === "plain" && !i.sw && /^#f/i.test(i.ink);
-    const b2 = h("button", { type: "button", class: "stk w" + (pale ? " dk" : ""), "data-phrase": p2.id, "aria-label": i.text, onclick: () => app2.add(dressed(app2, p2, n)) }, c2);
+    const b2 = h("button", { type: "button", class: "stk w" + (pale ? " dk" : ""), "data-phrase": p2.id, "aria-label": i.text, onclick: () => {
+      app2.used(p2.id);
+      app2.add(dressed(app2, p2, n));
+    } }, c2);
     lazy(b2, async () => {
       await app2.fonts();
       paint(c2, i, 260, p2.verse ? 170 : 120);
     });
-    return h("div", { class: "cell", role: "listitem" }, b2);
+    return h("div", { class: "cell", role: "listitem" }, b2, star2(app2, p2.id, i.text.split("\n")[0], after));
   }
   var DARK = /* @__PURE__ */ new Set(["neon", "poster"]);
-  var lettering = (app2, own2) => h("div", { class: "grid words" }, LETTERING.map(([id, a, e, o]) => {
+  var lettering = (app2, own2) => h("div", { class: "strip" }, LETTERING.map(([id, a, e, o]) => {
     const c2 = h("canvas", {}), o2 = theme(o, t("ا", "a")), i = phraseItem({ id: "th" + id, text: t("سنتي الحلوة", "my year"), font: "El Messiri", ink: "#2b1b2e", paper: "#fffdf8", treat: "plain" }, o2);
     const b2 = h("button", { type: "button", class: "stk w" + (DARK.has(id) ? " dk" : ""), "data-theme": id, "aria-label": t(a, e), onclick: () => own2(o2) }, c2, h("span", { class: "cap" }, t(a, e)));
     lazy(b2, async () => {
@@ -8627,30 +8707,27 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   }));
   var row = (label, act, cur, list, on) => h("div", { class: "chips", role: "group", "aria-label": label, "data-act": act }, list.map(([id, a, e]) => h("button", { type: "button", class: "chip", "data-val": id, "aria-pressed": String((cur || "") === id), onclick: () => on(id) }, t(a, e))));
   function words2(app2) {
-    const s = app2.ui, kind = s.wkind ||= "phrase", verse = kind === "verse", grid = h("div", { class: "grid words" + (verse ? " verses" : ""), role: "list" }), count = h("p", { class: "count", role: "status" });
+    const s = app2.ui, kind = s.wkind ||= "phrase", verse = kind === "verse", grid2 = h("div", { class: "grid words" + (verse ? " verses" : ""), role: "list" }), count = h("p", { class: "count", role: "status" });
     const own2 = (o = {}) => {
       app2.add(phraseItem({ id: "own", text: t("اكتبي هنا", "Type here"), font: "El Messiri", ink: "#2b1b2e", paper: "#fffdf8", treat: "plain" }, { ...s.ident ? identOf(s.ident, t("ا", "a")) : {}, ...o }));
       app2.ui.sec = "write";
       app2.open("props", "text");
     };
-    const find = () => {
-      const q2 = s.wq || "", mj = !verse && q2 ? matchMajor(q2) : null, deg = mj?.sure ? MAJOR_LINES.filter((p2) => mj.list.slice(0, 2).some((m) => m.id === p2.major)) : [];
-      return [...deg, ...searchPhrases(q2, "all", verse ? VERSE : void 0)].filter((p2) => (s.words === "all" || p2.lang === s.words) && (!s.wth || (verse ? p2.topics.includes(s.wth) : p2.theme === s.wth)));
-    };
+    const find = () => listWords(verse ? "verse" : "say", s.wq || "", { lang: s.words === "all" ? "" : s.words, topic: s.wth });
     const fill2 = () => {
       const l = find(), more = (n) => {
-        l.slice(n, n + 40).forEach((p2, k2) => grid.append(wordTile(app2, p2, n + k2)));
+        l.slice(n, n + 40).forEach((p2, k2) => grid2.append(wordTile(app2, p2, n + k2)));
         if (l.length > n + 40) {
-          const m = h("span", { class: "cell" });
-          grid.append(m);
-          lazy(m, () => {
+          const go = () => {
             m.remove();
             more(n + 40);
-          });
+          }, m = n || verse ? h("span", { class: "cell" }) : h("button", { type: "button", class: "moreb", "data-act": "more-words", onclick: go }, t(`كل العبارات (${l.length})`, `All phrases (${l.length})`));
+          grid2.append(m);
+          if (n || verse) lazy(m, go);
         }
       };
       count.textContent = l.length ? verse ? t(`${l.length} بيت ومقولة`, `${l.length} verses and quotes`) : t(`${l.length} عبارة`, `${l.length} phrases`) : "";
-      grid.replaceChildren(...l.length ? [] : [h("p", { class: "hint" }, verse ? t("ماكو بيت بهذا المعنى. جرّبي اسم شاعر أو كلمة مثل: الأمل، الصبر، السفر.", "No verse like that. Try a poet’s name or a word such as hope, patience, travel.") : t("ماكو عبارة بهذا المعنى. اكتبيها إنتِ من زر «اكتبي نصك».", "No phrase like that. Write your own with the button above."))]);
+      grid2.replaceChildren(...l.length ? [] : [h("p", { class: "hint" }, verse ? t("ماكو بيت بهذا المعنى. جرّبي اسم شاعر أو كلمة مثل: الأمل، الصبر، السفر.", "No verse like that. Try a poet’s name or a word such as hope, patience, travel.") : t("ماكو عبارة بهذا المعنى. اكتبيها إنتِ من زر «اكتبي نصك».", "No phrase like that. Write your own with the button above."))]);
       if (l.length) more(0);
     };
     const ph = verse ? t("شاعر أو كلمة: المتنبي، الأمل…", "A poet or a word: hope…") : t("دوّري بالعبارات: زواج، سفر، نجاح…", "Search phrases: wedding, travel…"), q = h("input", { type: "search", "data-act": "word-q", placeholder: ph, "aria-label": t("دوّري بالعبارات", "Search phrases"), oninput: () => {
@@ -8673,7 +8750,6 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
           app2.panel();
         }),
         s.ident && texts ? btn("magic", t(`طبّقي الشكل على كل نصوص اللوحة (${texts})`, `Use this look on all board texts (${texts})`), () => app2.dressAll(s.ident), { class: "big wide", act: "ident-all" }) : "",
-        s.wq || verse || s.ident ? "" : [h("h3", {}, t("ستايل جاهز للكتابة", "Ready lettering")), lettering(app2, own2)],
         h("h3", {}, verse ? t("أبيات ومقولات موثّقة", "Documented verses and quotes") : t("عبارات تكدرين تعدلينها", "Phrases you can edit")),
         row(t("الموضوع", "Topic"), "themes", s.wth, [["", "الكل", "All"], ...verse ? TOPICS : THEMES], (v) => {
           s.wth = v;
@@ -8685,7 +8761,8 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
           app2.panel();
         }),
         count,
-        grid,
+        grid2,
+        s.wq || verse || s.ident ? "" : [h("h3", {}, t("ستايل جاهز للكتابة", "Ready lettering")), lettering(app2, own2)],
         verse ? "" : songForm(app2)
       ]
     };
@@ -8700,10 +8777,10 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     const make2 = () => {
       const [T9, A14, W3, U2] = [a, b2, w2, u].map((x) => x.value.trim());
       if (err.textContent = problem(T9, A14, W3, U2)) return;
-      const text = [W3, T9, A14].filter(Boolean).join("\n");
-      app2.add(phraseItem({ id: "song", text, font: "El Messiri", ink: "#fffaf7", paper: "#2b1b2e", treat: "ticket" }, { ...app2.ui.ident ? identOf(app2.ui.ident, text) : {}, ...W3 ? { rt: sel.value, rb: by2.value.trim() } : {}, ...U2 ? { u: U2 } : {} }));
+      const text2 = [W3, T9, A14].filter(Boolean).join("\n");
+      app2.add(phraseItem({ id: "song", text: text2, font: "El Messiri", ink: "#fffaf7", paper: "#2b1b2e", treat: "ticket" }, { ...app2.ui.ident ? identOf(app2.ui.ident, text2) : {}, ...W3 ? { rt: sel.value, rb: by2.value.trim() } : {}, ...U2 ? { u: U2 } : {} }));
     };
-    return h("details", { class: "song", "data-act": "song" }, h("summary", {}, t("ستكر أغنية: الاسم والفنان", "Song sticker: title and artist")), h("p", { class: "hint" }, t("كلمات الأغاني محمية، فما نوفرها ولا ننقلها. اسم الأغنية والفنان، أو كلامك إنتِ، مسموح.", "Lyrics are protected, so we do not supply them. A title, an artist, or your own words are fine.")), h("div", { class: "stackf" }, a, b2, w2, sel, by2, u), err, h("button", { type: "button", class: "btn pri", "data-act": "song-add", onclick: make2 }, t("سوّي الستكر", "Make the sticker")));
+    return h("details", { class: "song", "data-act": "song", open: !!app2.ui.song }, h("summary", {}, t("ستكر أغنية: الاسم والفنان", "Song sticker: title and artist")), h("p", { class: "hint" }, t("كلمات الأغاني محمية، فما نوفرها ولا ننقلها. اسم الأغنية والفنان، أو كلامك إنتِ، مسموح.", "Lyrics are protected, so we do not supply them. A title, an artist, or your own words are fine.")), h("div", { class: "stackf" }, a, b2, w2, sel, by2, u), err, h("button", { type: "button", class: "btn pri", "data-act": "song-add", onclick: make2 }, t("سوّي الستكر", "Make the sticker")));
   }
 
   // src/render/textfit.js
@@ -8765,7 +8842,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   }
 
   // src/ui/panels.js
-  var CLEAN = { q: "", cat: "", look: "", color: "", style: "", mood: "", major: "" };
+  var CLEAN = { q: "", cat: "", look: "", color: "", style: "", mood: "", major: "", only: "", topic: "", lang: "" };
   var io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting && e.target._draw) {
       const f3 = e.target._draw;
@@ -8804,8 +8881,17 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     app2.ui.many = e.target.checked;
     app2.ui.put = 0;
   } }), h("span", {}, t("أضيف أكثر من قطعة", "Add several pieces")), h("small", { "data-act": "many-n" }, app2.ui.put ? t(`انضافت ${app2.ui.put}`, `${app2.ui.put} added`) : "")) : "";
+  var star2 = (app2, id, name, after) => {
+    const fav = app2.prefs.fav.includes(id), f3 = h("button", { type: "button", class: "fav" + (fav ? " on" : ""), "aria-pressed": String(fav), "aria-label": t("مفضلة: ", "Favourite: ") + name, onclick: () => {
+      const on = app2.toggleFav(id);
+      f3.classList.toggle("on", on);
+      f3.setAttribute("aria-pressed", String(on));
+      after?.(on);
+    } }, icon("star", 17));
+    return f3;
+  };
   function tile2(app2, a, after) {
-    const fav = app2.prefs.fav.includes(a.id), im = h("img", { alt: "", draggable: "true", loading: "lazy", decoding: "async" });
+    const im = h("img", { alt: "", draggable: "true", loading: "lazy", decoding: "async" });
     im.addEventListener("dragstart", (e) => {
       e.dataTransfer.setData("text/x-sticker", a.id);
       e.dataTransfer.effectAllowed = "copy";
@@ -8818,13 +8904,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       if (a.src === "card") await app2.fonts();
       im.src = await thumb(a);
     });
-    const f3 = h("button", { type: "button", class: "fav" + (fav ? " on" : ""), "aria-pressed": String(fav), "aria-label": t("مفضلة: ", "Favourite: ") + name, onclick: () => {
-      const on = app2.toggleFav(a.id);
-      f3.classList.toggle("on", on);
-      f3.setAttribute("aria-pressed", String(on));
-      after?.(on);
-    } }, icon("star", 17));
-    return h("div", { class: "cell", role: "listitem" }, b2, f3);
+    return h("div", { class: "cell", role: "listitem" }, b2, star2(app2, a.id, name, after));
   }
   function mineTile(app2, q, again) {
     const c2 = h("canvas", {}), name = t(q.ar, q.en) || q.ar || t("بلا اسم", "No name"), b2 = h("button", { type: "button", class: "stk", "data-mine": q.id, "aria-label": name, onclick: () => app2.add(sanitizeItem({ id: uid2(), type: "image", img: q.id, ar: q.w / q.h, name: q.ar, out: q.pic ? 0 : 0.1, x: 0, y: 0, w: 5, h: 5 })) }, c2, h("span", { class: "cap" }, name));
@@ -8842,7 +8922,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     } }, icon("edit", 16)));
   }
   function library(app2) {
-    const s = app2.ui.st, body = h("div", { class: "lib" }), scopes = [["all", t("الكل", "All"), "scope-all"], ["fav", t("مفضلتي", "Favourites"), "scope-fav"], ["mine", t("ستكراتي", "My stickers"), "scope-mine"], ["recent", t("الأخيرة", "Recent"), "scope-recent"]], cat = CATS.find((c2) => c2[0] === s.cat), reset = (o) => {
+    const s = app2.ui.st, body2 = h("div", { class: "lib" }), scopes = [["all", t("الكل", "All"), "scope-all"], ["fav", t("مفضلتي", "Favourites"), "scope-fav"], ["mine", t("ستكراتي", "My stickers"), "scope-mine"], ["recent", t("الأخيرة", "Recent"), "scope-recent"]], cat = [...WORD_CATS, ...CATS].find((c2) => c2[0] === s.cat), wcat = isWords(s.cat), reset = (o) => {
       Object.assign(s, o);
       s.open = "";
       app2.panel(true);
@@ -8850,6 +8930,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     const go = (q2) => {
       s.q = q2;
       s.major = "";
+      s.only = "";
       s.open = "";
       app2.panel(true);
     }, any = () => Object.keys(CLEAN).some((k2) => s[k2]), openMajor = (id) => reset({ ...CLEAN, scope: "all", cat: "uni", major: id });
@@ -8857,7 +8938,11 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       const d = app2.doc, P3 = pools(d.areas, d.style, rng(7), "ar"), sug = [];
       for (let k2 = 0; k2 < 8; k2++) for (const l of [P3.pics, P3.goals, P3.cards]) if (l[k2] && !sug.includes(l[k2])) sug.push(l[k2]);
       const S14 = styleOf(d.style);
-      body.replaceChildren(h("button", { type: "button", class: "upbig slim", "data-act": "lib-upload", onclick: () => pickFile(IMG, false, ([f3]) => f3 && app2.addSticker(f3), "file") }, icon("upload", 22), h("b", {}, t("حوّلي صورتك إلى ستكر", "Turn your photo into a sticker"))), h("h3", {}, t("الأقسام", "Sections")), h("div", { class: "cats" }, CATS.map(([id, a, e, cv0]) => {
+      body2.replaceChildren(h("h3", {}, t("الأقسام", "Sections")), h("div", { class: "cats wcats" }, WORD_CATS.map(([id, a, e]) => {
+        const c2 = h("canvas", { "aria-hidden": "true" });
+        wordCover(app2, c2, id);
+        return h("button", { type: "button", class: "catb", "data-cat": id, onclick: () => reset({ ...CLEAN, cat: id }) }, c2, h("b", {}, t(a, e)), h("small", {}, String(listOf(id).length)));
+      })), h("button", { type: "button", class: "upbig slim", "data-act": "lib-upload", onclick: () => pickFile(IMG, false, ([f3]) => f3 && app2.addSticker(f3), "file") }, icon("upload", 22), h("b", {}, t("حوّلي صورتك إلى ستكر", "Turn your photo into a sticker"))), h("div", { class: "cats" }, CATS.map(([id, a, e, cv0]) => {
         const cv = shelfCover(id, cv0);
         const im = h("img", { alt: "", decoding: "async" }), b2 = h("button", { type: "button", class: "catb", "data-cat": id, onclick: () => reset({ cat: id }) }, im, h("b", {}, t(a, e)), h("small", {}, id === "artists" ? t(`${artists_data_default.length} اسم`, `${artists_data_default.length} names`) : String(members(id).length)));
         lazy(b2, async () => {
@@ -8870,16 +8955,16 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       })), sug.length ? h("h3", {}, t(`يناسب هدفك و«${S14.ar}»`, `For your goals in ${S14.en}`)) : "", h("div", { class: "grid", role: "list" }, sug.slice(0, 18).map((id) => tile2(app2, asset(id)))), h("h3", {}, t("ينطلب هواية", "Often searched")), h("div", { class: "wrap" }, (t("a", "b") === "a" ? V.g === "m" ? POPULAR_M : POPULAR : POPULAR_EN).map((q2) => h("button", { type: "button", class: "chip", onclick: () => go(q2) }, q2))));
     };
     const nameBtn = (a) => h("button", { type: "button", class: "artb", "data-artist": a.id, onclick: () => go(t(a.ar, a.en)) }, h("b", { dir: "auto" }, t(a.ar, a.en)), h("small", { dir: "auto" }, t(a.en, a.ar)));
-    const roll = () => body.replaceChildren(...GROUPS.flatMap(([g2, ar2, en]) => [h("h3", {}, t(ar2, en)), h("div", { class: "arts" }, artists_data_default.filter((a) => a.grp === g2).map(nameBtn))]), h("p", { class: "hint" }, t("ماكو اسم فنانتك؟ اكتبي أي اسم من «نص»، أو ارفعي صورتك من «صوري».", "Not on the list? Write any name from Text, or add your own picture from Photos.")));
+    const roll = () => body2.replaceChildren(...GROUPS.flatMap(([g2, ar2, en]) => [h("h3", {}, t(ar2, en)), h("div", { class: "arts" }, artists_data_default.filter((a) => a.grp === g2).map(nameBtn))]), h("p", { class: "hint" }, t("ماكو اسم فنانتك؟ اكتبي أي اسم من «نصوص»، أو ارفعي صورتك من «صوري».", "Not on the list? Write any name from Text, or add your own picture from Photos.")));
     const page2 = (r) => {
-      const one2 = r.artists.length === 1 ? r.artists[0] : null, nm2 = one2 ? t(one2.ar, one2.en) : "", pics = r.list.filter((a) => a.look === "photo"), paper = r.list.filter((a) => a.look !== "photo"), grid = (l, f3) => h("div", { class: "grid", role: "list" }, l.map(f3)), out = [];
+      const one2 = r.artists.length === 1 ? r.artists[0] : null, nm2 = one2 ? t(one2.ar, one2.en) : "", pics = r.list.filter((a) => a.look === "photo"), paper = r.list.filter((a) => a.look !== "photo"), grid2 = (l, f3) => h("div", { class: "grid", role: "list" }, l.map(f3)), out2 = [];
       for (const a of r.artists) {
         const own2 = r.photos.filter((m) => m.artist === a.id), pp = pics.filter((x) => x.artist === a.id), cd = paper.filter((x) => x.artist === a.id), n = t(a.ar, a.en);
-        out.push(h("section", { class: "artp", "data-page": a.id }, h("h3", { class: "artn", dir: "auto" }, n, h("small", { dir: "auto" }, t(a.en, a.ar))), pp.length ? grid(pp, (x) => tile2(app2, x)) : "", own2.length ? [h("h4", {}, t("صورك إنتِ", "Your pictures")), grid(own2, (x) => mineTile(app2, x, fill2))] : "", s.scope === "all" ? h("div", { class: "artup" }, pp.length ? "" : h("p", {}, t(`ما عدنا صورة مرخصة لـ${n} بعد.`, `We have no licensed picture of ${n} yet.`)), h("button", { type: "button", class: "btn", "data-act": "artist-photo", onclick: () => pickFile(IMG, true, (f3) => app2.addArtist(f3, a.id), "file") }, icon("image"), t("حطي صورة من جهازك", "Add a picture from your device")), h("p", { class: "hint" }, t("تبقى على جهازك وتنحفظ باسم الفنان. للوحتك الشخصية، مو للبيع.", "It stays on your device under this name. For your own board, not for sale."))) : "", cd.length ? [h("h4", {}, t("قطع بالاسم", "Pieces with the name")), grid(cd, (x) => tile2(app2, x))] : ""));
+        out2.push(h("section", { class: "artp", "data-page": a.id }, h("h3", { class: "artn", dir: "auto" }, n, h("small", { dir: "auto" }, t(a.en, a.ar))), pp.length ? grid2(pp, (x) => tile2(app2, x)) : "", own2.length ? [h("h4", {}, t("صورك إنتِ", "Your pictures")), grid2(own2, (x) => mineTile(app2, x, fill2))] : "", s.scope === "all" ? h("div", { class: "artup" }, pp.length ? "" : h("p", {}, t(`ما عدنا صورة مرخصة لـ${n} بعد.`, `We have no licensed picture of ${n} yet.`)), h("button", { type: "button", class: "btn", "data-act": "artist-photo", onclick: () => pickFile(IMG, true, (f3) => app2.addArtist(f3, a.id), "file") }, icon("image"), t("حطي صورة من جهازك", "Add a picture from your device")), h("p", { class: "hint" }, t("تبقى على جهازك وتنحفظ باسم الفنان. للوحتك الشخصية، مو للبيع.", "It stays on your device under this name. For your own board, not for sale."))) : "", cd.length ? [h("h4", {}, t("قطع بالاسم", "Pieces with the name")), grid2(cd, (x) => tile2(app2, x))] : ""));
       }
-      if (r.general.length) out.push(h("section", { class: "artg" }, h("h3", {}, t("أجواء حفلات عامة", "General concert scenes")), h("p", { class: "hint" }, one2 ? t(`هاي صور مولّدة، وماكو بيها ${nm2}.`, `These pictures are generated. ${nm2} is not in them.`) : t("هاي صور مولّدة، وماكو بيها أي فنان حقيقي.", "These pictures are generated. No real artist is in them.")), grid(r.general, (x) => tile2(app2, x))));
-      if (s.scope === "all") out.push(h("p", { class: "hint" }, t("الاسم للبحث والكتابة على لوحتك. ما يعني إن الفنان يتعاون ويانا أو يدعم التطبيق.", "Names are for searching and writing on your board. They do not mean the artist works with us or endorses this app.")));
-      return out;
+      if (r.general.length) out2.push(h("section", { class: "artg" }, h("h3", {}, t("أجواء حفلات عامة", "General concert scenes")), h("p", { class: "hint" }, one2 ? t(`هاي صور مولّدة، وماكو بيها ${nm2}.`, `These pictures are generated. ${nm2} is not in them.`) : t("هاي صور مولّدة، وماكو بيها أي فنان حقيقي.", "These pictures are generated. No real artist is in them.")), grid2(r.general, (x) => tile2(app2, x))));
+      if (s.scope === "all") out2.push(h("p", { class: "hint" }, t("الاسم للبحث والكتابة على لوحتك. ما يعني إن الفنان يتعاون ويانا أو يدعم التطبيق.", "Names are for searching and writing on your board. They do not mean the artist works with us or endorses this app.")));
+      return out2;
     };
     const uni = () => {
       const all2 = members("uni"), g2 = h("div", { class: "grid", role: "list" }), more = (n) => {
@@ -8900,15 +8985,49 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       const m = matchMajor(s.q);
       return m.list.length || m.group ? h("div", { class: "wrap ask", "data-act": "major-ask" }, h("span", {}, t("حلمي الجامعي:", "Degrees:")), m.list.slice(0, 8).map((x, k2) => h("button", { type: "button", class: "chip" + (m.sure && !k2 ? " hot" : ""), "data-major": x.id, onclick: () => openMajor(x.id) }, t(x.ar, x.en))), m.group || m.list.length > 8 ? h("button", { type: "button", class: "chip", "data-act": "major-all", onclick: () => reset({ ...CLEAN, cat: "uni" }) }, t("كل التخصصات", "All degrees")) : "") : "";
     };
+    const wgrid = (kind, l, all2) => {
+      const g2 = h("div", { class: "grid words" + (kind === "verse" ? " verses" : ""), role: "list", "data-words": kind }), more = (n) => {
+        l.slice(n, n + 40).forEach((p2, k2) => g2.append(wordTile(app2, p2, n + k2, () => s.scope === "fav" && fill2())));
+        if (l.length > n + 40) {
+          const m = h("span", { class: "cell" });
+          g2.append(m);
+          lazy(m, () => {
+            m.remove();
+            more(n + 40);
+          });
+        }
+      };
+      if (all2) more(0);
+      else l.slice(0, 6).forEach((p2, k2) => g2.append(wordTile(app2, p2, k2)));
+      return g2;
+    };
+    const wname = (k2) => {
+      const c2 = WORD_CATS.find((x) => x[0] === k2);
+      return t(c2[1], c2[2]);
+    }, ids = () => s.scope === "fav" ? app2.prefs.fav : s.scope === "recent" ? app2.prefs.recent : null;
+    const source = () => h("p", { class: "hint" }, t("الأبيات منشورة قبل 1929، واسم صاحبها ينطبع وياها.", "First published before 1929; the author’s name is printed with each."));
+    const shelf2 = () => {
+      const kind = s.cat, W3 = findWords(s.q, { ids: ids(), mood: s.mood, lang: s.lang, topic: s.topic }), l = W3[kind], other = kind === "verse" ? "say" : "verse";
+      foot.textContent = l.length ? kind === "verse" ? t(`${l.length} بيت ومقولة`, `${l.length} verses and quotes`) : t(`${l.length} عبارة`, `${l.length} phrases`) : "";
+      const at = body2.querySelector("[data-act=topics]")?.scrollLeft || 0;
+      body2.replaceChildren(row(t("الموضوع", "Topic"), "topics", s.topic, [["", "الكل", "All"], ...topicsOf(kind)], (v) => {
+        s.topic = v;
+        fill2();
+        rise();
+        sync();
+      }), ...l.length ? [wgrid(kind, l, true), kind === "verse" ? source() : ""] : [h("div", { class: "none" }, h("p", {}, h("b", {}, t("ماكو كلام بهذا المعنى هنا.", "No words like that here."))), W3[other].length ? h("button", { type: "button", class: "btn pri", "data-act": "other-words", onclick: () => reset({ cat: other, topic: "" }) }, `${wname(other)} (${W3[other].length})`) : "", h("button", { type: "button", class: "btn", "data-act": "search-all", onclick: () => reset({ ...CLEAN, q: s.q, scope: "all" }) }, t("دوّري بكل المكتبة", "Search the whole library")))]);
+      if (at) body2.querySelector("[data-act=topics]").scrollLeft = at;
+    };
     const fill2 = () => {
-      const bare = s.scope === "all" && !s.q.trim() && !s.look && !s.color && !s.style && !s.mood;
-      if (bare && s.major) {
+      if (wcat && s.scope !== "mine") return shelf2();
+      const bare2 = s.scope === "all" && !s.q.trim() && !s.look && !s.color && !s.style && !s.mood;
+      if (bare2 && s.major) {
         foot.textContent = "";
-        return body.replaceChildren(...page(s.major, { tile: (a) => tile2(app2, a), word: (p2) => wordTile(app2, p2), back: () => reset({ ...CLEAN, cat: "uni" }), add: app2.addSet }));
+        return body2.replaceChildren(...page(s.major, { tile: (a) => tile2(app2, a), word: (p2) => wordTile(app2, p2), back: () => reset({ ...CLEAN, cat: "uni" }), add: app2.addSet }));
       }
-      if (bare && s.cat === "uni") {
+      if (bare2 && s.cat === "uni") {
         foot.textContent = "";
-        return body.replaceChildren(...uni());
+        return body2.replaceChildren(...uni());
       }
       if (s.scope === "all" && s.cat === "artists" && !s.q.trim() && !s.look) {
         foot.textContent = "";
@@ -8918,12 +9037,37 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         foot.textContent = "";
         return index();
       }
-      const r = search(s.q, { ...s, fav: app2.prefs.fav, recent: app2.prefs.recent, mine: app2.prefs.mine }), n = r.list.length, grid = h("div", { class: "grid", role: "list" }), out = [], dg = s.scope === "all" && s.q.trim() && (!s.cat || s.cat === "uni") ? degrees() : "";
-      if (dg) out.push(dg);
-      foot.textContent = n ? r.partial ? t(`ماكو شي يجمع الكلمات كلها. هاي أقرب ${n} نتيجة.`, `Nothing matches every word. Here are the closest ${n}.`) : t(`${n} نتيجة`, `${n} results`) : "";
+      const qq = s.q.trim(), W3 = s.scope !== "mine" && !s.cat && !s.look && !s.color && !s.style ? findWords(qq, { ids: ids(), mood: s.mood }) : null, ask2 = W3?.ask || {}, T9 = W3 ? W3.say.length + W3.verse.length : 0;
+      const r = ask2.kind && !ask2.rest && !ask2.hair ? { list: [], tips: [], outside: 0, photos: [], general: [], artists: [] } : search(ask2.hair ? "hair" : ask2.kind ? ask2.rest : s.q, { ...s, fav: app2.prefs.fav, recent: app2.prefs.recent, mine: app2.prefs.mine }), n = s.only === "say" || s.only === "verse" ? 0 : r.list.length, pname = ask2.hair ? t("شعر الراس", "Hair") : t("صور", "Pictures"), set2 = (v) => {
+        s.only = v;
+        fill2();
+        rise();
+        const c2 = body2.querySelector("[data-act=kinds]"), on = c2?.querySelector("[aria-pressed=true]");
+        if (on) c2.scrollLeft += on.getBoundingClientRect().left - c2.getBoundingClientRect().left - (c2.clientWidth - on.offsetWidth) / 2;
+      };
+      grid = h("div", { class: "grid", role: "list" }), out = [], dg = s.scope === "all" && s.q.trim() && (!s.cat || s.cat === "uni") ? degrees() : "";
+      if (dg && !(ask2.kind && !ask2.rest)) out.push(dg);
+      const kinds2 = ask2.kind === "say" ? ["say", "verse"] : ["verse", "say"], both = T9 && (W3.lead || !r.list.length || s.scope !== "all"), some = T9 && (s.only ? s.only !== "pic" : both);
+      let first2 = true;
+      if (T9 && !r.sure && (r.list.length || W3.say.length && W3.verse.length)) out.push(h("div", { class: "chips", role: "group", "data-act": "kinds", "aria-label": t("نوع النتائج", "Kind of results") }, (both ? [["", t("الكل", "All"), T9 + r.list.length], ...kinds2.map((k2) => [k2, wname(k2), W3[k2].length]), ["pic", pname, r.list.length]] : [["", pname, r.list.length], ...kinds2.map((k2) => [k2, wname(k2), W3[k2].length])]).filter((x) => x[2]).map(([v, name, c2]) => h("button", { type: "button", class: "chip", "data-val": v, "aria-pressed": String((s.only || "") === v), onclick: () => set2(v) }, `${name} (${c2})`))));
+      if (some) for (const k2 of s.only ? [s.only] : kinds2) {
+        const l = W3[k2], all2 = !!s.only || s.scope !== "all" || l.length <= 8;
+        if (!l.length) continue;
+        out.push(first2 ? "" : h("h3", {}, wname(k2)), wgrid(k2, l, all2), all2 ? "" : h("button", { type: "button", class: "moreb", "data-act": "all-" + k2, onclick: () => set2(k2) }, t(`كل النتائج (${l.length})`, `All results (${l.length})`)), k2 === "verse" ? source() : "");
+        first2 = false;
+      }
+      if (ask2.song) out.push(h("div", { class: "artup dev", "data-act": "song-note" }, h("p", {}, t("كلمات الأغاني محمية فما نوفرها. سوّي ستكر باسم الأغنية والفنان.", "Lyrics are protected, so we do not supply them. Make a sticker with the title and the artist.")), h("button", { type: "button", class: "btn", "data-act": "to-song", onclick: () => {
+        app2.ui.song = true;
+        app2.ui.wkind = "phrase";
+        app2.open("words");
+        app2.ui.song = false;
+        setTimeout(() => els2()?.querySelector(".song")?.scrollIntoView({ block: "start" }), 60);
+      } }, t("ستكر أغنية", "Song sticker"))));
+      if (some && !s.only && n) out.push(h("h3", {}, pname));
+      foot.textContent = some ? t(`${s.only ? W3[s.only].length : T9 + n} نتيجة`, `${s.only ? W3[s.only].length : T9 + n} results`) : n ? r.partial ? t(`ماكو شي يجمع الكلمات كلها. هاي أقرب ${n} نتيجة.`, `Nothing matches every word. Here are the closest ${n}.`) : t(`${n} نتيجة`, `${n} results`) : "";
       if (r.sure && (n || r.photos.length)) {
         foot.textContent = "";
-        return body.replaceChildren(...page2(r));
+        return body2.replaceChildren(...page2(r));
       }
       if (r.artists?.length && s.scope === "all") out.push(h("div", { class: "wrap ask", "data-act": "artist-ask" }, h("span", {}, t("تقصدين فنان؟", "An artist?")), r.artists.map((a) => h("button", { type: "button", class: "chip", "data-artist": a.id, onclick: () => go(t("الفنان " + a.ar, "artist " + a.en)) }, t(a.ar, a.en)))));
       else if (s.scope === "all" && !s.cat && r.list.some((a) => FIGURES.has(a.id)) && s.q.trim()) out.push(h("button", { type: "button", class: "moreb arl", "data-act": "to-artists", onclick: () => reset({ cat: "artists", q: "" }) }, t("شوفي الفنانين بالاسم", "See artists by name")));
@@ -8943,36 +9087,43 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         out.push(grid);
         if (r.maker && s.scope === "all") out.unshift(h("div", { class: "artup dev", "data-act": "maker-note" }, h("p", {}, t(`هاي سيارات مرسومة أو مولّدة، مو من ${r.maker.ar}، والاسم للبحث بس. تريدين موديل حقيقي؟ ارفعي صورة عندك حق تطبعينها.`, `These cars are drawn or generated, not made or endorsed by ${r.maker.en}; the name is only a search word. Want an exact model? Add a picture you have the right to print.`)), h("button", { type: "button", class: "btn", "data-act": "maker-photo", onclick: () => pickFile(IMG, false, ([f3]) => f3 && app2.addSticker(f3), "file") }, icon("image"), t("ارفعي صورتك", "Add your picture"))));
         if (r.device && s.scope === "all") out.push(h("div", { class: "artup dev" }, h("p", {}, t("رسوماتنا للأجهزة عامة وبلا اسم شركة. تريدين موديل معيّن؟ حطي صورته من جهازك واضغطي «ستكر».", "Our devices are general drawings with no maker’s name. Want an exact model? Add its picture from your device and press Sticker.")), h("button", { type: "button", class: "btn", "data-act": "device-photo", onclick: () => pickFile(IMG, true, (f3) => app2.addFiles(f3), "file") }, icon("image"), t("حطي صورة من جهازك", "Add a picture from your device"))));
-      } else {
-        const none = { fav: t("ماكو شي بالمفضلة. اضغطي القلب على أي ستكر.", "No favourites yet. Tap the heart on any sticker."), recent: t("الستكرات اللي تستعملينها تطلع هنا.", "Stickers you use show up here."), mine: t("ماكو ستكرات منك لهسه.", "You have no stickers of your own yet.") }[s.scope], q2 = s.q.trim(), cs = q2 ? catsFor(q2) : [];
-        out.push(h("div", { class: "none" }, h("p", {}, h("b", {}, q2 ? t(`ماكو نتيجة لـ«${q2}»`, `No results for "${q2}"`) + (s.scope !== "all" ? t(" هنا", " here") : "") : none || t("ماكو نتيجة بهذي الفلاتر.", "Nothing matches these filters."))), r.outside ? h("button", { type: "button", class: "btn pri", "data-act": "search-all", onclick: () => reset({ ...CLEAN, q: s.q, scope: "all" }) }, t(`شوفي ${r.outside} نتيجة بكل المكتبة`, `See ${r.outside} in the whole library`)) : "", r.tips.length ? [h("p", { class: "hint" }, t("تقصدين:", "Did you mean:")), h("div", { class: "wrap" }, r.tips.map((x) => h("button", { type: "button", class: "chip", "data-act": "tip", onclick: () => go(t(x.ar, x.en)) }, t(x.ar, x.en))))] : "", cs.length ? h("div", { class: "wrap" }, cs.map((c2) => h("button", { type: "button", class: "chip", onclick: () => reset({ cat: c2[0], q: "" }) }, t(c2[1], c2[2])))) : "", h("button", { type: "button", class: "btn", "data-act": "none-upload", onclick: () => pickFile(IMG, true, (f3) => app2.addFiles(f3), "file") }, icon("image"), t("ارفعي صورتك بدالها", "Use your own picture"))));
+      } else if (!some) {
+        const none = { fav: t("ماكو شي بالمفضلة. اضغطي القلب على أي ستكر أو عبارة.", "No favourites yet. Tap the heart on any sticker or phrase."), recent: t("الستكرات اللي تستعملينها تطلع هنا.", "Stickers you use show up here."), mine: t("ماكو ستكرات منك لهسه.", "You have no stickers of your own yet.") }[s.scope], q2 = s.q.trim(), cs = q2 ? catsFor(q2) : [];
+        out.push(h("div", { class: "none" }, h("p", {}, h("b", {}, q2 ? t(`ماكو نتيجة لـ«${q2}»`, `No results for "${q2}"`) + (s.scope !== "all" ? t(" هنا", " here") : "") : none || t("ماكو نتيجة بهذي الفلاتر.", "Nothing matches these filters."))), (r.outside += s.scope !== "all" && q2 && W3 ? ((x) => x.say.length + x.verse.length)(findWords(q2)) : 0) ? h("button", { type: "button", class: "btn pri", "data-act": "search-all", onclick: () => reset({ ...CLEAN, q: s.q, scope: "all" }) }, t(`شوفي ${r.outside} نتيجة بكل المكتبة`, `See ${r.outside} in the whole library`)) : "", r.tips.length ? [h("p", { class: "hint" }, t("تقصدين:", "Did you mean:")), h("div", { class: "wrap" }, r.tips.map((x) => h("button", { type: "button", class: "chip", "data-act": "tip", onclick: () => go(t(x.ar, x.en)) }, t(x.ar, x.en))))] : "", cs.length ? h("div", { class: "wrap" }, cs.map((c2) => h("button", { type: "button", class: "chip", onclick: () => reset({ cat: c2[0], q: "" }) }, t(c2[1], c2[2])))) : "", h("button", { type: "button", class: "btn", "data-act": "none-upload", onclick: () => pickFile(IMG, true, (f3) => app2.addFiles(f3), "file") }, icon("image"), t("ارفعي صورتك بدالها", "Use your own picture"))));
       }
       if (s.scope === "mine") out.push(h("div", { class: "two" }, btn("cut", t("فصل شيت ستكرات", "Split a sticker sheet"), () => pickFile("image/jpeg,image/png,image/webp", false, (f3) => app2.sheet(f3[0]), "sheet-file"), { class: "big", act: "sheet" }), btn("folder", t("فتح حزمة صور ZIP", "Open a picture pack (ZIP)"), () => pickFile(".zip,application/zip", true, (f3) => app2.importPacks(f3), "pack-file"), { class: "big", act: "pack" })));
-      body.replaceChildren(...out);
+      body2.replaceChildren(...out);
     };
     let tm;
-    const q = h("input", { type: "search", id: "q", placeholder: { all: t("حفلة، سيارة، فستان، باريس…", "Concert, car, dress, Paris…"), fav: t("دوّري بمفضلتك", "Search favourites"), mine: t("دوّري بستكراتك", "Search my stickers"), recent: t("دوّري بالأخيرة", "Search recent") }[s.scope], "aria-label": t("دوّري بالمكتبة", "Search the library"), enterkeyhint: "search", autocomplete: "off", oninput: () => {
+    const q = h("input", { type: "search", id: "q", placeholder: { all: wcat ? s.cat === "verse" ? t("شاعر أو كلمة: المتنبي، الأمل…", "A poet or a word: hope…") : t("دوّري بالعبارات: زواج، سفر، نجاح…", "Search phrases: wedding, travel…") : t("سيارة، باريس، المتنبي، اقتباس…", "Car, Paris, Shakespeare, quote…"), fav: t("دوّري بمفضلتك", "Search favourites"), mine: t("دوّري بستكراتك", "Search my stickers"), recent: t("دوّري بالأخيرة", "Search recent") }[s.scope], "aria-label": t("دوّري بالمكتبة", "Search the library"), enterkeyhint: "search", autocomplete: "off", oninput: () => {
       clearTimeout(tm);
       tm = setTimeout(() => {
         s.q = q.value;
+        s.only = "";
         fill2();
-        els2().scrollTop = 0;
+        rise();
       }, 120);
-    }, onkeydown: (e) => e.key === "Enter" && q.blur() }), els2 = () => app2.els.panel.querySelector(".pbody");
+    }, onkeydown: (e) => e.key === "Enter" && q.blur() }), els2 = () => app2.els.panel.querySelector(".pbody"), rise = () => {
+      const b2 = els2();
+      if (b2) b2.scrollTop = 0;
+    };
     q.value = s.q;
     const foot = h("p", { class: "count", role: "status" }), drop2 = (k2, label, on, val) => h("button", { type: "button", class: "drop" + (on ? " on" : ""), "aria-expanded": String(s.open === k2), "data-act": "f-" + k2, onclick: () => {
       s.open = s.open === k2 ? "" : k2;
       app2.panel();
     } }, h("span", {}, on ? val : label), icon("down", 13));
-    const opt = (id, cur, name, set, x) => h("button", { type: "button", class: "opt", "aria-pressed": String(id === cur), onclick: () => {
+    const opt = (id, cur, name, set2, x) => h("button", { type: "button", class: "opt", "aria-pressed": String(id === cur), onclick: () => {
       const keep2 = s.open === "filter";
-      Object.assign(s, set);
+      Object.assign(s, set2);
       if (keep2) app2.panel();
       else reset({});
     } }, x || null, name), menu2 = { mood: () => [opt("", s.mood, t("كل الأمزجة", "Any mood"), { mood: "" }), ...MOODS.map(([id, a, e]) => opt(id, s.mood, t(a, e), { mood: id }))], artist: () => artists_data_default.map((a) => h("button", { type: "button", class: "opt", "data-artist": a.id, onclick: () => {
       Object.assign(s, CLEAN);
       go(t("الفنان " + a.ar, "artist " + a.en));
-    } }, t(a.ar, a.en))), cat: () => [opt("", s.cat, t("كل الأقسام", "All sections"), { cat: "" }), ...CATS.map(([id, a, e]) => opt(id, s.cat, t(a, e), { cat: id }))], style: () => [opt("", s.style, t("كل الستايلات", "Any style"), { style: "" }), ...STYLES.map((x) => opt(x.id, s.style, t(x.ar, x.en), { style: x.id }))], color: () => [opt("", s.color, t("كل الألوان", "Any colour"), { color: "" }), ...COL.map(([id, c2, a, e]) => opt(id, s.color, t(a, e), { color: id }, h("i", { class: "dot", style: { background: c2 } })))], look: () => [opt("", s.look, t("كل الأنواع", "Any kind"), { look: "" }), ...LOOKS2.map(([id, a, e]) => opt(id, s.look, t(a, e), { look: id }))] };
+    } }, t(a.ar, a.en))), face: () => [["", "الأصلي", "Original"], ...IDENTS.map((x) => [x.id, x.ar, x.en])].map(([id, a, e]) => h("button", { type: "button", class: "opt", "data-val": id, "aria-pressed": String((app2.ui.ident || "") === id), onclick: () => {
+      app2.ui.ident = id;
+      app2.panel();
+    } }, t(a, e))), lang: () => [["", t("الكل", "All")], ["ar", "عربي"], ["en", "English"]].map(([id, a]) => opt(id, s.lang || "", a, { lang: id })), cat: () => [opt("", s.cat, t("كل الأقسام", "All sections"), { cat: "" }), ...[...WORD_CATS, ...CATS].map(([id, a, e]) => opt(id, s.cat, t(a, e), { ...isWords(id) || wcat ? { look: "", color: "", style: "", topic: "" } : {}, cat: id }))], style: () => [opt("", s.style, t("كل الستايلات", "Any style"), { style: "" }), ...STYLES.map((x) => opt(x.id, s.style, t(x.ar, x.en), { style: x.id }))], color: () => [opt("", s.color, t("كل الألوان", "Any colour"), { color: "" }), ...COL.map(([id, c2, a, e]) => opt(id, s.color, t(a, e), { color: id }, h("i", { class: "dot", style: { background: c2 } })))], look: () => [opt("", s.look, t("كل الأنواع", "Any kind"), { look: "" }), ...LOOKS2.map(([id, a, e]) => opt(id, s.look, t(a, e), { look: id }))] };
     const nm = (l, id) => {
       const x = l.find((y) => (y.id || y[0]) === id);
       return x ? t(x.ar || (x.length > 3 ? x[2] : x[1]), x.en || (x.length > 3 ? x[3] : x[2])) : "";
@@ -8984,13 +9135,13 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       sync();
     });
     sync();
-    const groups = [["look", t("النوع", "Kind")], ["mood", t("المزاج", "Mood")], ["color", t("اللون", "Colour")], ["style", t("الستايل", "Style")], ...s.scope === "all" ? [["artist", t("الفنان", "Artist")]] : []], used = ["look", "mood", "color", "style"].filter((k2) => s[k2]).length;
+    const groups = wcat ? [["face", t("شكل الكتابة", "Look of the words")], ["lang", t("اللغة", "Language")], ["mood", t("المزاج", "Mood")]] : [["look", t("النوع", "Kind")], ["mood", t("المزاج", "Mood")], ["color", t("اللون", "Colour")], ["style", t("الستايل", "Style")], ...s.scope === "all" ? [["artist", t("الفنان", "Artist")]] : []], used = wcat ? [app2.ui.ident, s.lang, s.mood].filter(Boolean).length : ["look", "mood", "color", "style"].filter((k2) => s[k2]).length, fname = wcat ? t("الشكل واللغة", "Look and language") : t("تصفية", "Filter");
     const filters = () => groups.map(([k2, name]) => h("fieldset", { class: "fgrp", "data-act": "f-" + k2 }, h("legend", {}, name), h("div", { class: "fopts" }, menu2[k2]())));
     const shutF = h("button", { type: "button", class: "btn pri wide", "data-act": "f-done", onclick: () => {
       s.open = "";
       app2.panel();
     } }, t("شوفي النتائج", "Show results"));
-    return { top: h("div", { class: "find" }, icon("search"), q, clr), head: [seg(t("وين أدوّر", "Where to search"), scopes, s.scope === "all" && any() ? "" : s.scope, (v) => reset({ ...CLEAN, scope: v })), s.scope === "mine" ? "" : h("div", { class: "drops", role: "group", "aria-label": t("الفلاتر", "Filters") }, drop2("cat", t("القسم", "Section"), s.cat, cat && t(cat[1], cat[2])), drop2("filter", t("تصفية", "Filter"), used, t(`تصفية (${used})`, `Filter (${used})`))), s.open ? h("div", { class: "menu " + s.open, role: "group" }, s.open === "filter" ? [...filters(), shutF] : menu2[s.open]()) : ""], body: [h("div", { class: "frow" }, foot, many(app2)), body] };
+    return { top: h("div", { class: "find" }, icon("search"), q, clr), head: [seg(t("وين أدوّر", "Where to search"), scopes, s.scope === "all" && any() ? "" : s.scope, (v) => reset({ ...CLEAN, scope: v })), s.scope === "mine" ? "" : h("div", { class: "drops", role: "group", "aria-label": t("الفلاتر", "Filters") }, drop2("cat", t("القسم", "Section"), s.cat, cat && t(cat[1], cat[2])), drop2("filter", fname, used, `${fname} (${used})`)), s.open ? h("div", { class: "menu " + s.open, role: "group" }, s.open === "filter" ? [...filters(), shutF] : menu2[s.open]()) : ""], body: [h("div", { class: "frow" }, foot, many(app2)), body2] };
   }
   function photos(app2) {
     const s = app2.ui, all2 = app2.doc.items.filter((i) => i.type === "image"), ids = /* @__PURE__ */ new Map();
@@ -8998,9 +9149,9 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       const k2 = i.orig || i.img;
       if (!ids.has(k2)) ids.set(k2, i.name || i.cap || "");
     }
-    const grid = h("div", { class: "grid", role: "list" }), fill2 = () => {
+    const grid2 = h("div", { class: "grid", role: "list" }), fill2 = () => {
       const q2 = (s.phq || "").trim(), l = [...ids].filter(([, n]) => !q2 || search(q2, { scope: "mine", mine: [{ id: "x", ar: n }] }).list.length);
-      grid.replaceChildren(...l.map(([id, n]) => {
+      grid2.replaceChildren(...l.map(([id, n]) => {
         const c2 = h("canvas", {}), name = n || t("صورة بلا اسم", "Untitled photo"), b2 = h("button", { type: "button", class: "stk ph", "aria-label": t("أضيفي مرة ثانية: ", "Add again: ") + name, onclick: async () => {
           const r = await get("blobs", id);
           if (r) app2.add(sanitizeItem({ id: uid2(), type: "image", img: id, ar: r.w / r.h, name: n, frame: "none", x: 0, y: 0, w: 6, h: 6 }));
@@ -9024,16 +9175,16 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     } });
     q.value = s.phq || "";
     fill2();
-    return { head: [h("button", { type: "button", class: "upbig", "data-act": "make-sticker-up", onclick: () => pickFile(IMG, false, ([f3]) => f3 && app2.addSticker(f3), "file") }, icon("upload", 30), h("b", {}, t("ارفعي صورة وحوّليها ستكر", "Upload a photo and make it a sticker")), h("small", {}, t("نشيل الخلفية ونحط حافة بيضاء، على جهازك", "Background off, white edge on, all on your device"))), h("div", { class: "two" }, btn("image", t("صور كاملة", "Whole photos"), () => pickFile(IMG, true, (f3) => app2.addFiles(f3), "file"), { class: "big", act: "gallery" }), btn("camera", t("الكاميرا", "Camera"), () => pickFile(IMG, false, (f3) => app2.addFiles(f3), "file", true), { class: "big", act: "camera" })), ids.size ? h("div", { class: "find" }, icon("search"), q) : ""], body: [ids.size ? h("h3", {}, t("صور هذا المشروع", "Photos in this project")) : "", grid, h("p", { class: "hint" }, t("صورك تبقى على جهازك وما تنرفع لأي مكان. نشيل منها الموقع وبيانات الكاميرا. تكدرين تلصقين أو تسحبين صورة على اللوحة.", "Your photos stay on this device and are never uploaded. Location and camera data are removed. You can also paste or drop a picture on the board."))] };
+    return { head: [h("button", { type: "button", class: "upbig", "data-act": "make-sticker-up", onclick: () => pickFile(IMG, false, ([f3]) => f3 && app2.addSticker(f3), "file") }, icon("upload", 30), h("b", {}, t("ارفعي صورة وحوّليها ستكر", "Upload a photo and make it a sticker")), h("small", {}, t("نشيل الخلفية ونحط حافة بيضاء، على جهازك", "Background off, white edge on, all on your device"))), h("div", { class: "two" }, btn("image", t("صور كاملة", "Whole photos"), () => pickFile(IMG, true, (f3) => app2.addFiles(f3), "file"), { class: "big", act: "gallery" }), btn("camera", t("الكاميرا", "Camera"), () => pickFile(IMG, false, (f3) => app2.addFiles(f3), "file", true), { class: "big", act: "camera" })), ids.size ? h("div", { class: "find" }, icon("search"), q) : ""], body: [ids.size ? h("h3", {}, t("صور هذا المشروع", "Photos in this project")) : "", grid2, h("p", { class: "hint" }, t("صورك تبقى على جهازك وما تنرفع لأي مكان. نشيل منها الموقع وبيانات الكاميرا. تكدرين تلصقين أو تسحبين صورة على اللوحة.", "Your photos stay on this device and are never uploaded. Location and camera data are removed. You can also paste or drop a picture on the board."))] };
   }
-  var theme = (o, text) => {
+  var theme = (o, text2) => {
     const { en, ...r } = o;
-    return { ls: 0, sw: 0, fx: "none", cv: 0, paper: "#fffdf8", ...r, font: dirOf(text) === "rtl" ? o.font : en };
+    return { ls: 0, sw: 0, fx: "none", cv: 0, paper: "#fffdf8", ...r, font: dirOf(text2) === "rtl" ? o.font : en };
   };
   var DC = { paper: "#fffaf0", cork: "#c8935a", kraft: "#c79f6e", linen: "#e6e8e6", grid: "#f2f7fd", ruled: "#fffef8", dots: "#fffaf5", gingham: "#f9c9d6", news: "#ece7dc", clouds: "#cfc4ee", velvet: "#241a3a", wood: "#a8703f", chalk: "#2b3b36", plain: "#e9e4e6" };
   function papers(app2) {
-    const d = app2.doc, sec = app2.ui.bg || "style", pal = ["#b8293d", "#e9a9b8", "#e6b93f", "#bfe0d4", "#bcd9ee", "#c3b1ec", "#fffdf8", "#c99c69"], out = [];
-    if (sec === "style") out.push(h("p", { class: "hint" }, t("الستايل يرتّب اقتراحات المكتبة. شغلك على اللوحة ما يتغير إلا إذا طلبتِ.", "A style reorders what the library suggests. Nothing on your board changes unless you ask.")), h("div", { class: "ids" }, STYLES.map((s) => h("button", { type: "button", class: "styl", "data-ident": s.id, "aria-pressed": String(s.id === styleOf(d.style).id), onclick: () => {
+    const d = app2.doc, sec = app2.ui.bg || "style", pal = ["#b8293d", "#e9a9b8", "#e6b93f", "#bfe0d4", "#bcd9ee", "#c3b1ec", "#fffdf8", "#c99c69"], out2 = [];
+    if (sec === "style") out2.push(h("p", { class: "hint" }, t("الستايل يرتّب اقتراحات المكتبة. شغلك على اللوحة ما يتغير إلا إذا طلبتِ.", "A style reorders what the library suggests. Nothing on your board changes unless you ask.")), h("div", { class: "ids" }, STYLES.map((s) => h("button", { type: "button", class: "styl", "data-ident": s.id, "aria-pressed": String(s.id === styleOf(d.style).id), onclick: () => {
       d.style = s.id;
       app2.commit();
       app2.panel();
@@ -9053,7 +9204,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
           app2.panel();
         } }, c2, h("span", {}, t(...BG_META[k2]))));
       }
-      out.push(bgs, colors(t("لون الخلفية", "Background colour"), d.bg.color, (c2, live2) => {
+      out2.push(bgs, colors(t("لون الخلفية", "Background colour"), d.bg.color, (c2, live2) => {
         d.bg = { ...d.bg, color: c2 };
         live2 ? app2.stage.paintBg() : (app2.commit(), app2.panel());
       }));
@@ -9064,16 +9215,16 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         const hh = ["circle", "scallop", "heart"].includes(shape2) ? 7 : shape2 === "tag" ? 4 : 5.5, i = sanitizeItem({ id: uid2(), type: "shape", shape: shape2, color: pal[c2], pat: pat2, w: 7, h: hh, seed: n + 3, role: "decor" });
         g2.append(h("div", { class: "cell" }, h("button", { type: "button", class: "stk", "aria-label": t("ورقة ملونة", "Coloured paper"), onclick: () => app2.add({ ...i, id: uid2(), seed: Math.random() * 999 | 0 }, "low") }, h("img", { alt: "", src: url(shapeSvg(i)) }))));
       });
-      out.push(g2);
+      out2.push(g2);
     }
     if (sec === "size") {
       const num3 = (v, l, on) => h("input", { type: "number", min: "3", max: "200", step: "0.5", value: String(v), inputmode: "decimal", "aria-label": l, onchange: (e) => on(Math.min(200, Math.max(3, +e.target.value || v))) });
-      out.push(h("div", { class: "wrap" }, PRESETS.map((p2) => h("button", { type: "button", class: "chip", "aria-pressed": String(d.board.preset === p2[0]), onclick: () => app2.resize(p2[3], p2[4], p2[0]) }, t(p2[1], p2[2])))), h("div", { class: "row" }, num3(d.board.w, t("العرض سم", "Width cm"), (v) => app2.resize(v, d.board.h, "custom")), h("span", {}, "×"), num3(d.board.h, t("الارتفاع سم", "Height cm"), (v) => app2.resize(d.board.w, v, "custom")), h("span", {}, t("سم", "cm")), btn("rotate", t("قلب الاتجاه", "Turn"), () => app2.resize(d.board.h, d.board.w, d.board.preset), { act: "orient" })));
+      out2.push(h("div", { class: "wrap" }, PRESETS.map((p2) => h("button", { type: "button", class: "chip", "aria-pressed": String(d.board.preset === p2[0]), onclick: () => app2.resize(p2[3], p2[4], p2[0]) }, t(p2[1], p2[2])))), h("div", { class: "row" }, num3(d.board.w, t("العرض سم", "Width cm"), (v) => app2.resize(v, d.board.h, "custom")), h("span", {}, "×"), num3(d.board.h, t("الارتفاع سم", "Height cm"), (v) => app2.resize(d.board.w, v, "custom")), h("span", {}, t("سم", "cm")), btn("rotate", t("قلب الاتجاه", "Turn"), () => app2.resize(d.board.h, d.board.w, d.board.preset), { act: "orient" })));
     }
     return { head: [seg(t("الخلفية", "Background"), [["style", t("الستايل", "Style"), "sec-style"], ["bg", t("الخلفية", "Background"), "sec-bg"], ["paper", t("ورق ملون", "Papers"), "sec-paper"], ["size", t("القياس", "Size"), "sec-size"]], sec, (v) => {
       app2.ui.bg = v;
       app2.panel(true);
-    })], body: out };
+    })], body: out2 };
   }
   function goals(app2) {
     const g2 = app2.doc.goals;
@@ -9183,8 +9334,8 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   function props(app2) {
     const s = app2.stage.selected();
     if (!s.length) return { head: [], body: [h("p", { class: "hint" }, t("اختاري عنصر من اللوحة حتى تعدّلينه.", "Select something on the board to edit it."))] };
-    const i = s[0], one2 = s.length === 1, out = [];
-    const set = (k2, v, live2) => {
+    const i = s[0], one2 = s.length === 1, out2 = [];
+    const set2 = (k2, v, live2) => {
       for (const q of s) if (k2 in q || ["out", "outr", "sh", "op", "fin"].includes(k2)) {
         q[k2] = v;
         if (q.type === "text" && ["font", "ls", "sw", "fx", "cv", "treat", "lh", "digits"].includes(k2)) app2.refit(q);
@@ -9199,7 +9350,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       app2.stage.drawSel();
       if (!live2) app2.commit();
     }, wrap2 = (label, list, cur, on) => h("div", { class: "fld" }, h("span", { class: "fl" }, label), h("div", { class: "wrap", role: "group", "aria-label": label }, list.map(([id, name]) => h("button", { type: "button", class: "chip", "aria-pressed": String(id === cur), "data-v": id, onclick: () => on(id) }, name)))), pick = (label, key2, list) => wrap2(label, list.map((v) => [v, t(...N6[key2][v])]), i[key2], (v) => {
-      set(key2, v);
+      set2(key2, v);
       app2.panel();
     });
     const txt = one2 && i.type === "text", card2 = one2 && i.type === "card", framed = i.type === "image" || i.type === "sticker" && (asset(i.asset)?.cat === "scene" || asset(i.asset)?.kind2 === "pic"), secs = [...txt ? [["write", t("اكتبي", "Write")], ["theme", t("ستايل", "Style")], ["font", t("الخط", "Font")], ["color", t("لون", "Colour")], ["fx", t("تأثير", "Effects")]] : card2 ? [["write", t("اكتبي", "Write")], ["color", t("لون", "Colour")]] : framed ? [["frame", t("الإطار", "Frame")]] : one2 && i.type === "shape" ? [["form", t("الشكل", "Shape")]] : [], ["look", t("مظهر", "Look")], ["pos", t("الترتيب", "Arrange")]], sec = secs.some((q) => q[0] === app2.ui.sec) ? app2.ui.sec : secs[0][0];
@@ -9237,17 +9388,17 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       } }, t("إرجاع الحجم", "Restore size")));
     };
     if (txt) tell();
-    if (sec === "write" && txt) out.push(area(i.text, (v) => i.text = v || " ", t("النص", "Text"), "tx", 3), note, wrap2(t("المحاذاة", "Alignment"), [["start", t("بداية", "Start")], ["center", t("وسط", "Centre")], ["end", t("نهاية", "End")]], i.align, (v) => {
-      set("align", v);
+    if (sec === "write" && txt) out2.push(area(i.text, (v) => i.text = v || " ", t("النص", "Text"), "tx", 3), note, wrap2(t("المحاذاة", "Alignment"), [["start", t("بداية", "Start")], ["center", t("وسط", "Centre")], ["end", t("نهاية", "End")]], i.align, (v) => {
+      set2("align", v);
       app2.panel();
     }), wsl = slider(t("عرض السطر", "Line width"), i.wrap ? Math.round(i.wrap * 10) / 10 : 0, 0, Math.round(app2.doc.board.w), 0.5, (v) => {
-      set("wrap", v, true);
+      set2("wrap", v, true);
       tell();
-    }, () => app2.commit(), (v) => v ? v + " cm" : t("سطر واحد", "One line")), slider(t("تباعد السطور", "Line spacing"), i.lh, 0.8, 2.5, 0.05, (v) => set("lh", v, true), () => app2.commit(), (v) => (+v).toFixed(2)), wrap2(t("الأرقام", "Digits"), [["keep", t("مثل ما هي", "As typed")], ["latin", "123"], ["arabic", "١٢٣"]], i.digits, (v) => {
-      set("digits", v);
+    }, () => app2.commit(), (v) => v ? v + " cm" : t("سطر واحد", "One line")), slider(t("تباعد السطور", "Line spacing"), i.lh, 0.8, 2.5, 0.05, (v) => set2("lh", v, true), () => app2.commit(), (v) => (+v).toFixed(2)), wrap2(t("الأرقام", "Digits"), [["keep", t("مثل ما هي", "As typed")], ["latin", "123"], ["arabic", "١٢٣"]], i.digits, (v) => {
+      set2("digits", v);
       app2.panel();
     }));
-    if (sec === "write" && card2) for (const [k2, a, e] of CARD_FIELDS[i.tpl]) out.push(k2 === "n" ? slider(t(a, e), Math.round(i.n), 0, 100, 5, (v) => set("n", v, true), () => app2.commit(), (v) => v + "%") : h("label", { class: "fld" }, h("span", { class: "fl" }, t(a, e)), area(i[k2], (v) => i[k2] = v, t(a, e), "cf-" + k2, k2 === "c" ? 2 : 1)));
+    if (sec === "write" && card2) for (const [k2, a, e] of CARD_FIELDS[i.tpl]) out2.push(k2 === "n" ? slider(t(a, e), Math.round(i.n), 0, 100, 5, (v) => set2("n", v, true), () => app2.commit(), (v) => v + "%") : h("label", { class: "fld" }, h("span", { class: "fl" }, t(a, e)), area(i[k2], (v) => i[k2] = v, t(a, e), "cf-" + k2, k2 === "c" ? 2 : 1)));
     if (sec === "theme") {
       const g2 = h("div", { class: "grid words" }, LETTERING.map(([id, a, e, o]) => {
         const c2 = h("canvas", {}), st4 = theme(o, i.text), b2 = h("button", { type: "button", class: "stk w" + (id === "neon" || id === "poster" ? " dk" : ""), "data-theme": id, "aria-label": t(a, e), onclick: () => {
@@ -9264,52 +9415,52 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         });
         return h("div", { class: "cell" }, b2);
       }));
-      out.push(g2, wrap2(t("الورقة تحت النص", "Paper behind the text"), TREATS.map(([id, x, e]) => [id, t(x, e)]), i.treat, (v) => {
-        set("treat", v);
+      out2.push(g2, wrap2(t("الورقة تحت النص", "Paper behind the text"), TREATS.map(([id, x, e]) => [id, t(x, e)]), i.treat, (v) => {
+        set2("treat", v);
         app2.panel();
       }));
-      if (i.treat === "magazine") out.push(btn("magic", t("بدّلي القصاصات", "Shuffle the cuttings"), () => {
-        set("seed", (i.seed + 1) % 9999);
+      if (i.treat === "magazine") out2.push(btn("magic", t("بدّلي القصاصات", "Shuffle the cuttings"), () => {
+        set2("seed", (i.seed + 1) % 9999);
       }, { act: "reseed" }));
     }
     if (sec === "font") {
       const sm = i.text.split("\n")[0].slice(0, 16) || "أبجد";
-      for (const [l, n] of [["ar", t("عربي", "Arabic")], ["en", "English"]]) out.push(h("h3", {}, n), h("div", { class: "fontg" }, FONTS.filter((f3) => f3[2] === l).map(([f3, nm]) => h("button", { type: "button", class: "fontb", "data-font": f3, "aria-pressed": String(i.font === f3), onclick: () => {
-        set("font", f3);
+      for (const [l, n] of [["ar", t("عربي", "Arabic")], ["en", "English"]]) out2.push(h("h3", {}, n), h("div", { class: "fontg" }, FONTS.filter((f3) => f3[2] === l).map(([f3, nm]) => h("button", { type: "button", class: "fontb", "data-font": f3, "aria-pressed": String(i.font === f3), onclick: () => {
+        set2("font", f3);
         app2.panel();
       } }, h("span", { style: { fontFamily: `"${f3}"` }, dir: "auto" }, l === "ar" ? dirOf(sm) === "rtl" ? sm : "أحلامي 2027" : dirOf(sm) === "ltr" ? sm : "My 2027"), h("small", {}, t(nm, f3))))));
     }
     if (sec === "color" && txt && i.treat !== "magazine") {
-      out.push(colors(t("لون الكتابة", "Text colour"), i.ink, (c2, l) => {
-        set("ink", c2, l);
+      out2.push(colors(t("لون الكتابة", "Text colour"), i.ink, (c2, l) => {
+        set2("ink", c2, l);
         l || app2.panel();
       }));
-      if (!["plain", "stamp"].includes(i.treat)) out.push(colors(t("لون الورقة", "Paper colour"), i.paper, (c2, l) => {
-        set("paper", c2, l);
+      if (!["plain", "stamp"].includes(i.treat)) out2.push(colors(t("لون الورقة", "Paper colour"), i.paper, (c2, l) => {
+        set2("paper", c2, l);
         l || app2.panel();
       }));
-      if (i.sw) out.push(colors(t("لون الحد", "Outline colour"), i.sc, (c2, l) => {
-        set("sc", c2, l);
+      if (i.sw) out2.push(colors(t("لون الحد", "Outline colour"), i.sc, (c2, l) => {
+        set2("sc", c2, l);
         l || app2.panel();
       }));
-      if (i.fx !== "none") out.push(colors(t("لون التأثير", "Effect colour"), i.fc, (c2, l) => {
-        set("fc", c2, l);
+      if (i.fx !== "none") out2.push(colors(t("لون التأثير", "Effect colour"), i.fc, (c2, l) => {
+        set2("fc", c2, l);
         l || app2.panel();
       }));
-    } else if (sec === "color" && txt) out.push(h("p", { class: "hint" }, t("القصاصات ألوانها جاية من الورق. بدّليها من «ستايل».", "Cuttings take their colours from the paper. Change them under Style.")));
-    if (sec === "color" && card2) out.push(...[["paper", t("الورقة", "Paper")], ["ink", t("الكتابة", "Text")], ["acc", t("لون مميز", "Accent")]].map(([k2, l]) => colors(l, i[k2], (c2, live2) => {
-      set(k2, c2, live2);
+    } else if (sec === "color" && txt) out2.push(h("p", { class: "hint" }, t("القصاصات ألوانها جاية من الورق. بدّليها من «ستايل».", "Cuttings take their colours from the paper. Change them under Style.")));
+    if (sec === "color" && card2) out2.push(...[["paper", t("الورقة", "Paper")], ["ink", t("الكتابة", "Text")], ["acc", t("لون مميز", "Accent")]].map(([k2, l]) => colors(l, i[k2], (c2, live2) => {
+      set2(k2, c2, live2);
       live2 || app2.panel();
     })));
     if (sec === "fx") {
-      out.push(slider(t("حد حول الحرف", "Outline"), Math.round(i.sw * 100), 0, 30, 1, (v) => set("sw", v / 100, true), () => {
+      out2.push(slider(t("حد حول الحرف", "Outline"), Math.round(i.sw * 100), 0, 30, 1, (v) => set2("sw", v / 100, true), () => {
         app2.commit();
         app2.panel();
       }), wrap2(t("ظل", "Shadow"), TEXT_FX.map((v) => [v, t(...N6.fx[v])]), i.fx, (v) => {
-        set("fx", v);
+        set2("fx", v);
         app2.panel();
-      }), slider(t("تباعد", "Spacing"), Math.round(i.ls * 100), 0, 60, 2, (v) => set("ls", v / 100, true), () => app2.commit()), slider(t("تقويس", "Curve"), i.cv, -100, 100, 5, (v) => set("cv", v, true), () => app2.commit()));
-      out.push(h("p", { class: "hint" }, i.treat !== "plain" ? t("التقويس يشتغل ويه «كتابة فقط» بدون ورقة.", "Curving works with plain lettering, without paper.") : t("العربي يتباعد بين الكلمات حتى تبقى الحروف متصلة.", "Arabic opens between words so letters stay joined.")));
+      }), slider(t("تباعد", "Spacing"), Math.round(i.ls * 100), 0, 60, 2, (v) => set2("ls", v / 100, true), () => app2.commit()), slider(t("تقويس", "Curve"), i.cv, -100, 100, 5, (v) => set2("cv", v, true), () => app2.commit()));
+      out2.push(h("p", { class: "hint" }, i.treat !== "plain" ? t("التقويس يشتغل ويه «كتابة فقط» بدون ورقة.", "Curving works with plain lettering, without paper.") : t("العربي يتباعد بين الكلمات حتى تبقى الحروف متصلة.", "Arabic opens between words so letters stay joined.")));
     }
     if (sec === "look" || sec === "frame") {
       const px = one2 && pxOf(i);
@@ -9320,40 +9471,40 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
           app2.commit();
           app2.panel();
         };
-        out.push(h("div", { class: "qual" + (d < OKAY ? " bad" : ""), "data-act": "quality" }, h("b", {}, t(`دقة الصورة بهذا الحجم: ${d} DPI`, `Sharpness at this size: ${d} DPI`)), h("span", {}, t(`حادة لحد ${a.toFixed(1)} سم، ومقبولة لحد ${b2.toFixed(1)} سم. الأصل ${asset(i.asset).w}×${asset(i.asset).h} نقطة.`, `Sharp up to ${a.toFixed(1)} cm, acceptable up to ${b2.toFixed(1)} cm. The original is ${asset(i.asset).w}×${asset(i.asset).h} px.`)), h("div", { class: "wrap" }, h("button", { type: "button", class: "chip", "data-act": "q-300", onclick: () => to(a) }, t(`الحجم الأصلي ${a.toFixed(1)} سم`, `Original size ${a.toFixed(1)} cm`)), h("button", { type: "button", class: "chip", "data-act": "q-150", onclick: () => to(b2) }, t(`أكبر حجم مقبول ${b2.toFixed(1)} سم`, `Largest good size ${b2.toFixed(1)} cm`)))));
+        out2.push(h("div", { class: "qual" + (d < OKAY ? " bad" : ""), "data-act": "quality" }, h("b", {}, t(`دقة الصورة بهذا الحجم: ${d} DPI`, `Sharpness at this size: ${d} DPI`)), h("span", {}, t(`حادة لحد ${a.toFixed(1)} سم، ومقبولة لحد ${b2.toFixed(1)} سم. الأصل ${asset(i.asset).w}×${asset(i.asset).h} نقطة.`, `Sharp up to ${a.toFixed(1)} cm, acceptable up to ${b2.toFixed(1)} cm. The original is ${asset(i.asset).w}×${asset(i.asset).h} px.`)), h("div", { class: "wrap" }, h("button", { type: "button", class: "chip", "data-act": "q-300", onclick: () => to(a) }, t(`الحجم الأصلي ${a.toFixed(1)} سم`, `Original size ${a.toFixed(1)} cm`)), h("button", { type: "button", class: "chip", "data-act": "q-150", onclick: () => to(b2) }, t(`أكبر حجم مقبول ${b2.toFixed(1)} سم`, `Largest good size ${b2.toFixed(1)} cm`)))));
       }
     }
     if (sec === "frame") {
-      if (one2 && i.type === "image") out.push(h("div", { class: "two" }, available() && !i.orig ? btn("sticker", t("حوّليها ستكر", "Make it a sticker"), () => app2.cut(i, { run: true }), { class: "big pri", act: "make-sticker" }) : "", btn("cut", t("قص وتفريغ", "Cut out"), () => app2.cut(i), { class: "big", act: "cutout" })));
-      out.push(pick(t("الإطار", "Frame"), "frame", FRAMES), pick(t("شريط لاصق", "Washi tape"), "tape", TAPES));
+      if (one2 && i.type === "image") out2.push(h("div", { class: "two" }, available() && !i.orig ? btn("sticker", t("حوّليها ستكر", "Make it a sticker"), () => app2.cut(i, { run: true }), { class: "big pri", act: "make-sticker" }) : "", btn("cut", t("قص وتفريغ", "Cut out"), () => app2.cut(i), { class: "big", act: "cutout" })));
+      out2.push(pick(t("الإطار", "Frame"), "frame", FRAMES), pick(t("شريط لاصق", "Washi tape"), "tape", TAPES));
       if (i.frame === "polaroid") {
         const c2 = h("input", { type: "text", maxlength: "60", dir: "auto", placeholder: t("كتابة تحت الصورة", "Caption"), "aria-label": t("كتابة تحت الصورة", "Caption"), onchange: () => {
-          set("cap", c2.value);
+          set2("cap", c2.value);
         } });
         c2.value = i.cap;
-        out.push(c2);
+        out2.push(c2);
       }
     }
-    if (sec === "form") out.push(pick(t("الشكل", "Shape"), "shape", SHAPES), pick(t("النقشة", "Pattern"), "pat", PATTERNS), colors(t("اللون", "Colour"), i.color, (c2, l) => {
-      set("color", c2, l);
+    if (sec === "form") out2.push(pick(t("الشكل", "Shape"), "shape", SHAPES), pick(t("النقشة", "Pattern"), "pat", PATTERNS), colors(t("اللون", "Colour"), i.color, (c2, l) => {
+      set2("color", c2, l);
       l || app2.panel();
-    }), slider(t("الطول", "Height"), i.h, 1, Math.round(app2.doc.board.h), 0.5, (v) => set("h", v, true), () => app2.commit(), (v) => (+v).toFixed(1) + " cm"));
+    }), slider(t("الطول", "Height"), i.h, 1, Math.round(app2.doc.board.h), 0.5, (v) => set2("h", v, true), () => app2.commit(), (v) => (+v).toFixed(1) + " cm"));
     if (sec === "look") {
-      out.push(h("div", { class: "fld" }, h("span", { class: "fl" }, t("حافة حول الشكل", "Edge around the shape")), h("div", { class: "chips", role: "group", "aria-label": t("سُمك الحافة", "Edge width") }, [0, 1.5, 2, 3].map((v) => h("button", { type: "button", class: "chip", "data-act": "edge-" + v, "aria-pressed": String(Math.abs(i.out * 10 - v) < 0.05), onclick: () => {
-        set("out", v / 10);
+      out2.push(h("div", { class: "fld" }, h("span", { class: "fl" }, t("حافة حول الشكل", "Edge around the shape")), h("div", { class: "chips", role: "group", "aria-label": t("سُمك الحافة", "Edge width") }, [0, 1.5, 2, 3].map((v) => h("button", { type: "button", class: "chip", "data-act": "edge-" + v, "aria-pressed": String(Math.abs(i.out * 10 - v) < 0.05), onclick: () => {
+        set2("out", v / 10);
         app2.panel();
-      } }, v ? t(`${v} ملم`, `${v} mm`) : t("بدون", "None"))))), slider(t("مقاس ثاني", "Another width"), Math.round(i.out * 100) / 10, 0, 6, 0.5, (v) => set("out", v / 10, true), () => {
+      } }, v ? t(`${v} ملم`, `${v} mm`) : t("بدون", "None"))))), slider(t("مقاس ثاني", "Another width"), Math.round(i.out * 100) / 10, 0, 6, 0.5, (v) => set2("out", v / 10, true), () => {
         app2.commit();
         app2.panel();
       }, (v) => v + " mm"), ...i.out > 0 ? [colors(t("لون الحافة", "Edge colour"), i.outc || "#ffffff", (c2, l) => {
-        set("outc", c2, l);
+        set2("outc", c2, l);
         l || app2.panel();
-      }), slider(t("تنعيم الحافة", "Round the edge"), Math.round((i.outr || 0) * 100) / 10, 0, 4, 0.5, (v) => set("outr", v / 10, true), () => app2.commit(), (v) => v + " mm")] : [], slider(t("ظل القطعة", "Piece shadow"), Math.round(i.sh * 100), 0, 100, 5, (v) => set("sh", v / 100, true), () => app2.commit(), (v) => v + "%"), slider(t("الشفافية", "Opacity"), Math.round(i.op * 100), 10, 100, 5, (v) => set("op", v / 100, true), () => app2.commit(), (v) => v + "%"));
-      if (i.type !== "shape") out.push(pick(t("الملمس", "Finish"), "fin", FINISHES));
+      }), slider(t("تنعيم الحافة", "Round the edge"), Math.round((i.outr || 0) * 100) / 10, 0, 4, 0.5, (v) => set2("outr", v / 10, true), () => app2.commit(), (v) => v + " mm")] : [], slider(t("ظل القطعة", "Piece shadow"), Math.round(i.sh * 100), 0, 100, 5, (v) => set2("sh", v / 100, true), () => app2.commit(), (v) => v + "%"), slider(t("الشفافية", "Opacity"), Math.round(i.op * 100), 10, 100, 5, (v) => set2("op", v / 100, true), () => app2.commit(), (v) => v + "%"));
+      if (i.type !== "shape") out2.push(pick(t("الملمس", "Finish"), "fin", FINISHES));
     }
     if (sec === "pos") {
       const A14 = (ic, l, f3, a, d) => btn(ic, l, f3, { act: a, disabled: d }), al = (k2, l) => A14("align-" + k2, l, () => app2.align(k2), "al-" + k2);
-      out.push(h("div", { class: "ltools" }, A14("top", t("للأعلى", "To top"), () => app2.order(2), "p-top"), A14("up", t("خطوة فوق", "Up one"), () => app2.order(1), "p-up"), A14("down", t("خطوة تحت", "Down one"), () => app2.order(-1), "p-down"), A14("bottom", t("للأسفل", "To bottom"), () => app2.order(-2), "p-bottom"), A14("flip", t("عكس", "Flip"), () => app2.each((q) => q.type !== "text" && q.type !== "card" && (q.flip = !q.flip)), "p-flip", s.every((q) => ["text", "card"].includes(q.type))), A14("group", t("تجميع", "Group"), app2.group, "p-group", s.length < 2), A14("edit", t("تسمية", "Rename"), () => app2.rename(i), "p-name", !one2), A14("layers", t("الطبقات", "Layers"), () => app2.open("layers"), "p-layers")), one2 ? near2(app2, i) : "", h("h3", {}, one2 ? t("محاذاة على اللوحة", "Align to the board") : t("محاذاة القطع", "Align the pieces")), h("div", { class: "ltools six" }, al("l", t("يسار", "Left")), al("c", t("وسط", "Centre")), al("r", t("يمين", "Right")), al("t", t("فوق", "Top")), al("m", t("نص", "Middle")), al("b", t("تحت", "Bottom"))));
+      out2.push(h("div", { class: "ltools" }, A14("top", t("للأعلى", "To top"), () => app2.order(2), "p-top"), A14("up", t("خطوة فوق", "Up one"), () => app2.order(1), "p-up"), A14("down", t("خطوة تحت", "Down one"), () => app2.order(-1), "p-down"), A14("bottom", t("للأسفل", "To bottom"), () => app2.order(-2), "p-bottom"), A14("flip", t("عكس", "Flip"), () => app2.each((q) => q.type !== "text" && q.type !== "card" && (q.flip = !q.flip)), "p-flip", s.every((q) => ["text", "card"].includes(q.type))), A14("group", t("تجميع", "Group"), app2.group, "p-group", s.length < 2), A14("edit", t("تسمية", "Rename"), () => app2.rename(i), "p-name", !one2), A14("layers", t("الطبقات", "Layers"), () => app2.open("layers"), "p-layers")), one2 ? near2(app2, i) : "", h("h3", {}, one2 ? t("محاذاة على اللوحة", "Align to the board") : t("محاذاة القطع", "Align the pieces")), h("div", { class: "ltools six" }, al("l", t("يسار", "Left")), al("c", t("وسط", "Centre")), al("r", t("يمين", "Right")), al("t", t("فوق", "Top")), al("m", t("نص", "Middle")), al("b", t("تحت", "Bottom"))));
       if (one2) {
         const nm = (l, v, on, min, max, step) => h("label", { class: "nm2" }, h("span", {}, l), h("input", { type: "number", value: String(Math.round(v * 10) / 10), min: String(min), max: String(max), step: String(step), inputmode: "decimal", onchange: (e) => {
           const x = +e.target.value;
@@ -9363,7 +9514,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
           }
           app2.panel();
         } }));
-        out.push(h("div", { class: "row nums" }, nm(t("العرض سم", "Width cm"), i.w, (v) => {
+        out2.push(h("div", { class: "row nums" }, nm(t("العرض سم", "Width cm"), i.w, (v) => {
           const k2 = v / i.w;
           i.w = v;
           if (i.type === "shape") i.h *= k2;
@@ -9378,7 +9529,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     return { head: [seg(t("أدوات التعديل", "Edit tools"), secs.map(([a, b2]) => [a, b2, "sec-" + a]), sec, (v) => {
       app2.ui.sec = v;
       app2.panel(true);
-    })], body: out };
+    })], body: out2 };
   }
 
   // src/core/zip.js
@@ -9431,13 +9582,13 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     e.setUint16(10, files2.length, true);
     e.setUint32(12, size, true);
     e.setUint32(16, off, true);
-    const all2 = [...parts2, ...cd, new Uint8Array(e.buffer)], out = new Uint8Array(all2.reduce((a, b2) => a + b2.length, 0));
+    const all2 = [...parts2, ...cd, new Uint8Array(e.buffer)], out2 = new Uint8Array(all2.reduce((a, b2) => a + b2.length, 0));
     let p2 = 0;
     for (const a of all2) {
-      out.set(a, p2);
+      out2.set(a, p2);
       p2 += a.length;
     }
-    return out;
+    return out2;
   }
   function unzip(u8) {
     const v = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
@@ -9446,7 +9597,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     if (e < 0) throw new Error("not-zip");
     const n = v.getUint16(e + 10, true);
     let p2 = v.getUint32(e + 16, true);
-    const out = /* @__PURE__ */ new Map();
+    const out2 = /* @__PURE__ */ new Map();
     if (n > 1e3) throw new Error("too-many-files");
     for (let i = 0; i < n; i++) {
       if (v.getUint32(p2, true) !== 33639248) throw new Error("bad-zip");
@@ -9456,10 +9607,10 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       if (s + size > u8.length) throw new Error("truncated");
       const d = u8.slice(s, s + size);
       if (crc32(d) !== crc) throw new Error("crc");
-      out.set(name, d);
+      out2.set(name, d);
       p2 += 46 + nl + xl + cl;
     }
-    return out;
+    return out2;
   }
   async function unzipAny(u8, keep2 = () => true) {
     const v = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
@@ -9468,7 +9619,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     if (e < 0) throw new Error("not-zip");
     const n = v.getUint16(e + 10, true);
     let p2 = v.getUint32(e + 16, true);
-    const out = /* @__PURE__ */ new Map();
+    const out2 = /* @__PURE__ */ new Map();
     if (n > 1e3) throw new Error("too-many-files");
     for (let i = 0; i < n; i++) {
       if (v.getUint32(p2, true) !== 33639248) throw new Error("bad-zip");
@@ -9480,9 +9631,9 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       let d = u8.slice(s, s + cs);
       if (method === 8) d = new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
       else if (method !== 0) continue;
-      out.set(name, d);
+      out2.set(name, d);
     }
-    return out;
+    return out2;
   }
 
   // packs/plan.mjs
@@ -10484,18 +10635,18 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
       return best;
     }
     place(n) {
-      const out = [];
+      const out2 = [];
       for (const f3 of this.free) {
         if (n.x >= f3.x + f3.w - EPS || n.x + n.w <= f3.x + EPS || n.y >= f3.y + f3.h - EPS || n.y + n.h <= f3.y + EPS) {
-          out.push(f3);
+          out2.push(f3);
           continue;
         }
-        if (n.x > f3.x + EPS) out.push({ x: f3.x, y: f3.y, w: n.x - f3.x, h: f3.h });
-        if (n.x + n.w < f3.x + f3.w - EPS) out.push({ x: n.x + n.w, y: f3.y, w: f3.x + f3.w - n.x - n.w, h: f3.h });
-        if (n.y > f3.y + EPS) out.push({ x: f3.x, y: f3.y, w: f3.w, h: n.y - f3.y });
-        if (n.y + n.h < f3.y + f3.h - EPS) out.push({ x: f3.x, y: n.y + n.h, w: f3.w, h: f3.y + f3.h - n.y - n.h });
+        if (n.x > f3.x + EPS) out2.push({ x: f3.x, y: f3.y, w: n.x - f3.x, h: f3.h });
+        if (n.x + n.w < f3.x + f3.w - EPS) out2.push({ x: n.x + n.w, y: f3.y, w: f3.x + f3.w - n.x - n.w, h: f3.h });
+        if (n.y > f3.y + EPS) out2.push({ x: f3.x, y: f3.y, w: f3.w, h: n.y - f3.y });
+        if (n.y + n.h < f3.y + f3.h - EPS) out2.push({ x: f3.x, y: n.y + n.h, w: f3.w, h: f3.y + f3.h - n.y - n.h });
       }
-      this.free = out.filter((a, i) => !out.some((b2, j) => i !== j && a.x >= b2.x - EPS && a.y >= b2.y - EPS && a.x + a.w <= b2.x + b2.w + EPS && a.y + a.h <= b2.y + b2.h + EPS && (j < i || a.w * a.h < b2.w * b2.h - EPS)));
+      this.free = out2.filter((a, i) => !out2.some((b2, j) => i !== j && a.x >= b2.x - EPS && a.y >= b2.y - EPS && a.x + a.w <= b2.x + b2.w + EPS && a.y + a.h <= b2.y + b2.h + EPS && (j < i || a.w * a.h < b2.w * b2.h - EPS)));
       this.used.push(n);
     }
   };
@@ -10588,7 +10739,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
   function trace(alpha, w2, h2, thr = 100) {
     const W3 = w2 + 2, H = h2 + 2, on = new Uint8Array(W3 * H);
     for (let y = 0; y < h2; y++) for (let x = 0; x < w2; x++) on[(y + 1) * W3 + x + 1] = alpha[y * w2 + x] >= thr ? 1 : 0;
-    const seen = new Uint8Array(W3 * H), D3 = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]], out = [];
+    const seen = new Uint8Array(W3 * H), D3 = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]], out2 = [];
     for (let y = 1; y < H - 1; y++) for (let x = 1; x < W3 - 1; x++) {
       if (!on[y * W3 + x] || on[y * W3 + x - 1] || seen[y * W3 + x]) continue;
       const poly = [];
@@ -10608,12 +10759,12 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         }
         if (k2 === 8) break;
       } while ((cx !== x || cy !== y) && ++guard < 2e5);
-      out.push(poly);
+      out2.push(poly);
     }
     const area = (p2) => Math.abs(p2.reduce((s, [a, b2], i) => {
       const [c2, d] = p2[(i + 1) % p2.length];
       return s + a * d - c2 * b2;
-    }, 0) / 2), list = out.map((p2) => ({ p: p2, a: area(p2) })).filter((q) => q.a > 12).sort((a, b2) => b2.a - a.a), keep2 = [];
+    }, 0) / 2), list = out2.map((p2) => ({ p: p2, a: area(p2) })).filter((q) => q.a > 12).sort((a, b2) => b2.a - a.a), keep2 = [];
     const inside4 = ([px, py], poly) => {
       let c2 = false;
       for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) if (poly[i][1] > py !== poly[j][1] > py && px < (poly[j][0] - poly[i][0]) * (py - poly[i][1]) / (poly[j][1] - poly[i][1]) + poly[i][0]) c2 = !c2;
@@ -10748,13 +10899,13 @@ startxref
 ${x}
 %%EOF
 `);
-      const out = new Uint8Array(pos);
+      const out2 = new Uint8Array(pos);
       let p2 = 0;
       for (const b2 of parts2) {
-        out.set(b2, p2);
+        out2.set(b2, p2);
         p2 += b2.length;
       }
-      return out;
+      return out2;
     }
   };
 
@@ -10804,7 +10955,7 @@ ${x}
   }
   function fuse(c2, ppmm, color) {
     const q = Math.min(4, ppmm), w2 = Math.max(4, Math.round(c2.width / ppmm * q)), h2 = Math.max(4, Math.round(c2.height / ppmm * q));
-    let out = null;
+    let out2 = null;
     for (const mm of [1, 2.5, 4.5, 7, 11, 17, 26]) {
       const r = mm * q, p2 = Math.ceil(r) + 4, m = mk(w2 + 2 * p2, h2 + 2 * p2), y = m.getContext("2d", { willReadFrequently: true });
       y.drawImage(c2, p2, p2, w2, h2);
@@ -10824,19 +10975,19 @@ ${x}
       free(e);
       const px = y.getImageData(0, 0, m.width, m.height).data, a = new Uint8Array(m.width * m.height);
       for (let i = 0; i < a.length; i++) a[i] = px[i * 4 + 3];
-      if (out) free(out.m);
-      out = { m, p: p2 };
+      if (out2) free(out2.m);
+      out2 = { m, p: p2 };
       if (trace(a, m.width, m.height).length === 1) break;
     }
     const f3 = mk(c2.width, c2.height), x = f3.getContext("2d");
     x.imageSmoothingQuality = "high";
-    x.drawImage(out.m, out.p, out.p, w2, h2, 0, 0, c2.width, c2.height);
+    x.drawImage(out2.m, out2.p, out2.p, w2, h2, 0, 0, c2.width, c2.height);
     x.globalCompositeOperation = "source-in";
     x.fillStyle = color;
     x.fillRect(0, 0, f3.width, f3.height);
     x.globalCompositeOperation = "source-over";
     x.drawImage(c2, 0, 0);
-    free(out.m);
+    free(out2.m);
     free(c2);
     return f3;
   }
@@ -10854,8 +11005,8 @@ ${x}
       i.size *= s;
       if (i.wrap) i.wrap *= s;
     }
-    const bare = i.type === "text" && (i.treat === "plain" || !i.treat);
-    i.out = o.outline >= 0 ? o.outline / 10 : bare ? Math.max(0.2, i.out * s) : i.out * s;
+    const bare2 = i.type === "text" && (i.treat === "plain" || !i.treat);
+    i.out = o.outline >= 0 ? o.outline / 10 : bare2 ? Math.max(0.2, i.out * s) : i.out * s;
     if (o.full && i.type === "image") {
       i.crop = null;
       if (i.frame !== "polaroid") i.frame = "none";
@@ -11049,13 +11200,13 @@ ${x}
     plain[1] = head.length & 255;
     plain.set(head, 2);
     plain.set(bytes, 2 + head.length);
-    const k2 = await crypto.subtle.importKey("raw", key2, "AES-GCM", false, ["encrypt"]), c2 = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k2, plain)), out = new Uint8Array(12 + c2.length);
-    out.set(iv);
-    out.set(c2, 12);
-    return { body: out, key: b64(key2) };
+    const k2 = await crypto.subtle.importKey("raw", key2, "AES-GCM", false, ["encrypt"]), c2 = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k2, plain)), out2 = new Uint8Array(12 + c2.length);
+    out2.set(iv);
+    out2.set(c2, 12);
+    return { body: out2, key: b64(key2) };
   }
   async function send(api, page2, info, bytes, signal) {
-    const { body, key: key2 } = await lock(info, bytes), post = () => fetch(api + "/f", { method: "POST", body, headers: { "content-type": "application/octet-stream" }, signal, referrerPolicy: "no-referrer" });
+    const { body: body2, key: key2 } = await lock(info, bytes), post = () => fetch(api + "/f", { method: "POST", body: body2, headers: { "content-type": "application/octet-stream" }, signal, referrerPolicy: "no-referrer" });
     let r = await post();
     if ([502, 503, 504].includes(r.status)) {
       await new Promise((ok) => setTimeout(ok, 4e3));
@@ -11124,9 +11275,9 @@ ${x}
     const u = String(ORDER2.library.telegram || "").trim().replace(/^@/, "");
     return /^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(u) ? u : "";
   };
-  var link = (app2, text) => {
+  var link = (app2, text2) => {
     const to = app2 === "wa" ? whatsapp() : telegram();
-    return !to ? "" : `${app2 === "wa" ? "https://wa.me/" : "https://t.me/"}${to}?text=${encodeURIComponent(text)}`;
+    return !to ? "" : `${app2 === "wa" ? "https://wa.me/" : "https://t.me/"}${to}?text=${encodeURIComponent(text2)}`;
   };
   function pdfPages(u8) {
     const m = /\/Type\/Pages\/Count (\d+)/.exec(new TextDecoder("latin1").decode(u8.subarray(0, 4e3)));
@@ -11162,7 +11313,7 @@ ${x}
   function orderView(app2, pv) {
     const f3 = app2.orderDraft ||= load2();
     let step = 1, id = orderId(), sent = false, made = null, making = null, fail = false, linked = null, linking = 0, app22 = whatsapp() ? "wa" : telegram() ? "tg" : "", tried = false;
-    const body = h("div", { class: "ov" }), foot = h("div", { class: "ofoot" }), nav = h("ol", { class: "osteps" }), pagesOf = () => pv.ready ? pv.job.pages.length : 0;
+    const body2 = h("div", { class: "ov" }), foot = h("div", { class: "ofoot" }), nav = h("ol", { class: "osteps" }), pagesOf = () => pv.ready ? pv.job.pages.length : 0;
     if (pv.o.stock !== "sticker") pv.o.stock = "sticker";
     const govName = (g2) => t(g2, GOVS.find(([x]) => x === g2)?.[1] || g2), and = (l) => l.map(govName).join(t(" و", ", ")), exc = () => exceptions().map(([d2, l]) => t(`${and(l)} ${money(d2)}`, `${and(l)} ${money(d2)}`)).join(t("، ", "; ")), fee = (n) => price(n, f3.gov);
     const drop2 = () => {
@@ -11233,14 +11384,14 @@ ${x}
     };
     const FIELDS = [["name", t("الاسم الكامل", "Full name"), t("الاسم والأب، مثل ما ينكتب على الطلب", "First and father’s name, as written on the parcel"), { autocomplete: "name", maxlength: String(LIMITS.name), dir: "auto" }], ["phone", t("رقم الهاتف الأساسي", "Main phone number"), t("مثال: 07701234567 أو ⁦+9647701234567⁩", "Example: 07701234567 or +9647701234567"), { type: "tel", inputmode: "tel", autocomplete: "tel", dir: "ltr", maxlength: "24" }], ["phone2", t("رقم ثاني (اختياري)", "Second number (optional)"), t("إذا ما جاوب الأول", "In case the first does not answer"), { type: "tel", inputmode: "tel", autocomplete: "off", dir: "ltr", maxlength: "24" }], ["gov", t("المحافظة", "Governorate"), "", { autocomplete: "address-level1" }], ["area", t("المنطقة", "Area"), t("الحي أو القضاء أو الناحية", "Neighbourhood, district or town"), { autocomplete: "address-level2", maxlength: String(LIMITS.area), dir: "auto" }], ["landmark", t("أقرب نقطة دالة", "Nearest landmark"), t("جامع أو مدرسة أو محل معروف قريب", "A known mosque, school or shop nearby"), { autocomplete: "off", maxlength: String(LIMITS.landmark), dir: "auto" }]];
     const govTip = () => {
-      const e = body.querySelector("#ot-gov");
+      const e = body2.querySelector("#ot-gov");
       if (e) e.textContent = govText();
     }, govText = () => {
       const p2 = fee(pagesOf());
       return p2.delivery == null ? "" : f3.gov ? t(`التوصيل إلى ${govName(f3.gov)}: ${about(p2.delivery, p2)}`, `Delivery to ${govName(f3.gov)}: ${about(p2.delivery, p2)}`) : exc() ? t(`سعر التوصيل: ${exc()}، والباقي ${money(p2.delivery)}`, `Delivery: ${exc()}; the rest ${money(p2.delivery)}`) : "";
     };
     const mark = (k2, e) => {
-      const i = body.querySelector("#o-" + k2), m = body.querySelector("#oe-" + k2);
+      const i = body2.querySelector("#o-" + k2), m = body2.querySelector("#oe-" + k2);
       if (!i) return;
       const w2 = e[k2] ? SAY[k2][e[k2]] : "";
       i.setAttribute("aria-invalid", String(!!w2));
@@ -11275,16 +11426,16 @@ ${x}
       tried = false;
       draw();
     } }, t("مسح معلوماتي", "Clear my details")))];
-    const files2 = () => linkOn() && canLock() ? ORDER2.files : null, text = () => message(id, f3, made.pages, linked), row2 = (a, b2, o = {}) => h("div", {}, h("dt", {}, a), h("dd", { dir: o.ltr ? "ltr" : o.num ? null : "auto" }, b2));
+    const files2 = () => linkOn() && canLock() ? ORDER2.files : null, text2 = () => message(id, f3, made.pages, linked), row2 = (a, b2, o = {}) => h("div", {}, h("dt", {}, a), h("dd", { dir: o.ltr ? "ltr" : o.num ? null : "auto" }, b2));
     async function copy() {
-      const m = text();
+      const m = text2();
       try {
         await navigator.clipboard.writeText(m);
         toast(t("انّسخ الطلب. الصقيه بالمحادثة.", "Order copied. Paste it in the chat."));
       } catch {
         const a = h("textarea", { readonly: true, class: "ocopy", "aria-label": t("نص الطلب", "Order text") });
         a.value = m;
-        body.querySelector(".ohand").append(a);
+        body2.querySelector(".ohand").append(a);
         a.focus();
         a.select();
         let ok = false;
@@ -11300,7 +11451,7 @@ ${x}
     }
     async function share() {
       try {
-        await navigator.share({ files: [made.file], title: id, text: text() });
+        await navigator.share({ files: [made.file], title: id, text: text2() });
         sent = true;
         toast(t("انفتحت المشاركة. تأكدي من التطبيق إن الملف والرسالة انرسلوا.", "Shared from here. Check in the app that the file and message were sent."));
       } catch (e) {
@@ -11369,7 +11520,7 @@ ${x}
         app22 = k2;
         draw();
       } }), h("span", {}, h("b", {}, name), on ? h("small", {}, t(`${ORDER2.library.ar} `, `${ORDER2.library.en} `), h("bdi", { dir: "ltr" }, k2 === "wa" ? phone(on)?.local || "+" + on : "@" + on)) : h("small", {}, t("غير متاح: رقم المكتبة ما مضاف بعد", "Not available: the library has not been added yet"))));
-      const url2 = app22 && link(app22, text()), lost = pv.job?.oversizeCount || 0;
+      const url2 = app22 && link(app22, text2()), lost = pv.job?.oversizeCount || 0;
       return [h(
         "div",
         { class: "o3" },
@@ -11395,7 +11546,7 @@ ${x}
     }
     function draw() {
       nav.replaceChildren(...[t("القطع والسعر", "Pieces and price"), t("معلوماتك", "Your details"), t("المراجعة", "Review")].map((x, k2) => h("li", { class: k2 + 1 < step ? "done" : "", "aria-current": k2 + 1 === step ? "step" : null }, h("span", {}, String(k2 + 1)), h("b", {}, x))));
-      body.replaceChildren(...step === 1 ? step1() : step === 2 ? step2() : step3());
+      body2.replaceChildren(...step === 1 ? step1() : step === 2 ? step2() : step3());
       if (step === 1) paint1();
       else paintFoot();
     }
@@ -11403,7 +11554,7 @@ ${x}
       step = n;
       draw();
       d.box.querySelector(".body").scrollTop = 0;
-      (n === 2 ? body.querySelector("#o-name") : d.box).focus({ preventScroll: true });
+      (n === 2 ? body2.querySelector("#o-name") : d.box).focus({ preventScroll: true });
     }
     function next() {
       if (step === 1) {
@@ -11415,7 +11566,7 @@ ${x}
       for (const [k2] of FIELDS) mark(k2, e);
       const bad = FIELDS.find(([k2]) => e[k2]);
       if (bad) {
-        const i = body.querySelector("#o-" + bad[0]);
+        const i = body2.querySelector("#o-" + bad[0]);
         i.focus();
         i.scrollIntoView({ block: "center" });
         return;
@@ -11423,7 +11574,7 @@ ${x}
       prepare();
       go(3);
     }
-    const d = dialog(t("طلب طباعة الستكرات", "Order sticker printing"), [nav, body], { full: true, cls: "orddlg", foot: [foot], onclose: () => {
+    const d = dialog(t("طلب طباعة الستكرات", "Order sticker printing"), [nav, body2], { full: true, cls: "orddlg", foot: [foot], onclose: () => {
       off();
       app2.ov = null;
     } });
@@ -11435,7 +11586,7 @@ ${x}
       return made;
     }, get linked() {
       return linked;
-    }, text: () => text() };
+    }, text: () => text2() };
     draw();
     return d;
   }
@@ -11523,7 +11674,7 @@ ${x}
       return job.order.map((id) => {
         const p2 = job.pieces.get(id);
         if (!p2) return "";
-        const n = copies[id] ?? 1, set = (v) => {
+        const n = copies[id] ?? 1, set2 = (v) => {
           copies[id] = Math.max(0, Math.min(99, v));
           relayout();
           rows2();
@@ -11554,7 +11705,7 @@ ${x}
           else delete q.apart;
           app2.commit();
           again();
-        } }), h("span", {}, t("كل كلمة قطعة وحدها", "Each word is its own piece"))) : ""), h("div", { class: "stp" }, btn("plus", t("نسخة زيادة", "One more"), () => set(n + 1), { show: false }), h("output", {}, String(n)), btn("minus", t("نسخة أقل", "One less"), () => set(n - 1), { show: false, disabled: n === 0 })));
+        } }), h("span", {}, t("كل كلمة قطعة وحدها", "Each word is its own piece"))) : ""), h("div", { class: "stp" }, btn("plus", t("نسخة زيادة", "One more"), () => set2(n + 1), { show: false }), h("output", {}, String(n)), btn("minus", t("نسخة أقل", "One less"), () => set2(n - 1), { show: false, disabled: n === 0 })));
       });
     }
     let tm;
@@ -11956,11 +12107,11 @@ ${x}
   function exportView(app2) {
     const doc = app2.doc, P3 = presetOf(doc), phys = isPhysical(doc), soft4 = doc.items.filter((i) => !i.hidden).map(dpiOf).filter((d) => d && d < OKAY * 0.97), owed = creditsOf(doc), o = { type: phys ? "pdf" : "png", size: P3?.[5] ? "native" : "300", transparent: false };
     let file = null, busy = false;
-    const body = h("div", { class: "xp" }), go = h("button", { type: "button", class: "btn pri", "data-act": "do-export", onclick: () => make2(false) }), sh2 = h("button", { type: "button", class: "btn", "data-act": "do-share", hidden: true, onclick: () => make2(true) }, icon("share"), t("شاركي", "Share")), bar = h("progress", { max: "1", value: "0", hidden: true }), msg = h("p", { class: "hint", role: "status" });
+    const body2 = h("div", { class: "xp" }), go = h("button", { type: "button", class: "btn pri", "data-act": "do-export", onclick: () => make2(false) }), sh2 = h("button", { type: "button", class: "btn", "data-act": "do-share", hidden: true, onclick: () => make2(true) }, icon("share"), t("شاركي", "Share")), bar = h("progress", { max: "1", value: "0", hidden: true }), msg = h("p", { class: "hint", role: "status" });
     const dims = () => o.size === "native" && P3?.[5] ? P3[5] : o.size === "wall" ? [1290, Math.round(1290 * doc.board.h / doc.board.w)] : [Math.round(doc.board.w * (+o.size || 300) / 2.54), Math.round(doc.board.h * (+o.size || 300) / 2.54)];
     const draw = () => {
       const [w2, q] = dims();
-      body.replaceChildren(h("div", { class: "fld" }, h("span", { class: "fl" }, t("النوع", "Type")), chips(t("النوع", "Type"), [["pdf", t("PDF للطباعة", "PDF to print")], ["jpg", t("صورة JPG", "JPG picture")], ["png", t("صورة PNG", "PNG picture")]], o.type, (v) => {
+      body2.replaceChildren(h("div", { class: "fld" }, h("span", { class: "fl" }, t("النوع", "Type")), chips(t("النوع", "Type"), [["pdf", t("PDF للطباعة", "PDF to print")], ["jpg", t("صورة JPG", "JPG picture")], ["png", t("صورة PNG", "PNG picture")]], o.type, (v) => {
         o.type = v;
         file = null;
         draw();
@@ -12038,14 +12189,14 @@ ${x}
       bar.hidden = true;
     }
     draw();
-    return dialog(t("تصدير لوحتي", "Export my board"), body, { foot: [go, sh2] });
+    return dialog(t("تصدير لوحتي", "Export my board"), body2, { foot: [go, sh2] });
   }
 
   // src/ui/app.js
   if (self.VBS_RASTER) setRasterURL((id) => self.VBS_RASTER[id] || `raster/${id}.webp`);
   else setThumbURL((id) => `raster/t/${id}.webp`);
-  var VERSION2 = false ? "dev" : "0.6.0";
-  var BUILD = false ? "dev" : "d09badc";
+  var VERSION2 = false ? "dev" : "0.6.1";
+  var BUILD = false ? "dev" : "84533b7";
   var styleThumb = (id) => {
     const k2 = V.g === "m" ? id + "-m" : id;
     return self.VBS_THUMBS ? self.VBS_THUMBS[k2] || self.VBS_THUMBS[id] : `styles/${k2}.webp`;
@@ -12070,7 +12221,7 @@ ${x}
     }),
     /** a ready group of one degree: its title, two lines and four drawings, in free places, undone in one step */
     addSet(m, art, lines) {
-      const u = Math.sqrt(app.doc.board.w * app.doc.board.h) / 24.97, [cx, cy] = app.doc.items.length && innerWidth >= 900 ? app.stage.center() : [app.doc.board.w / 2, app.doc.board.h / 2], S14 = styleOf(app.doc.style), have = new Set(app.doc.items.map((i) => i.asset)), pics = [...art.filter((a) => !have.has(a.id)), ...art.filter((a) => have.has(a.id))].slice(0, 4), out = [], put3 = (i, w2, hh, dx, dy, rot = 0) => {
+      const u = Math.sqrt(app.doc.board.w * app.doc.board.h) / 24.97, [cx, cy] = app.doc.items.length && innerWidth >= 900 ? app.stage.center() : [app.doc.board.w / 2, app.doc.board.h / 2], S14 = styleOf(app.doc.style), have = new Set(app.doc.items.map((i) => i.asset)), pics = [...art.filter((a) => !have.has(a.id)), ...art.filter((a) => have.has(a.id))].slice(0, 4), out2 = [], put3 = (i, w2, hh, dx, dy, rot = 0) => {
         place(i, cx + dx * u, cy + dy * u, w2 * u, hh * u, rot);
         if (i.type === "text") {
           i.base = i.fs = i.size;
@@ -12082,7 +12233,7 @@ ${x}
           i.y = q.y;
         }
         app.doc.items.push(i);
-        out.push(i.id);
+        out2.push(i.id);
       };
       put3(phraseItem(lines[0]), 11, 3.4, 0, -7.4);
       pics.forEach((a, k2) => put3(stickerItem(a.id, { out: (S14.out || 0) * u, outc: S14.outc || "#ffffff" }), 5.6, 5.6, [-3.4, 3.4, -3.4, 3.4][k2], [-2.4, -2.4, 3.6, 3.6][k2], [-4, 4, 3, -3][k2]));
@@ -12090,7 +12241,7 @@ ${x}
       put3(phraseItem(lines[4]), 7.4, 2.2, 0, 10.6);
       pics.forEach((a) => app.used(a.id));
       app.commit();
-      app.stage.select(out);
+      app.stage.select(out2);
       if (innerWidth < 900) {
         app.ui.open = false;
         app.panel();
@@ -12441,7 +12592,7 @@ ${x}
       els.panel.dataset.tab = app.ui.tab;
       els.ed.classList.toggle("tall", app.ui.open && app.ui.tall);
       if (!app.ui.open) return els.panel.replaceChildren();
-      const T9 = TABS().find((x) => x[0] === app.ui.tab), P3 = PANELS[app.ui.tab](app), body = h("div", { class: "pbody" }, P3.body);
+      const T9 = TABS().find((x) => x[0] === app.ui.tab), P3 = PANELS[app.ui.tab](app), body2 = h("div", { class: "pbody" }, P3.body);
       els.panel.replaceChildren(grab(), h("header", { class: P3.top ? "wtop" : "" }, P3.top || h("h2", {}, T9 ? T9[1] : app.ui.tab === "goals" ? t("أهدافي", "My goals") : t("تعديل القطعة", "Edit piece")), btn("grow", app.ui.tall ? t("تصغير اللوحة", "Smaller panel") : t("توسيع اللوحة", "Taller panel"), () => {
         app.ui.tall = !app.ui.tall;
         app.ui.snap = app.ui.tall ? "full" : "half";
@@ -12453,8 +12604,8 @@ ${x}
         app.ui.open = false;
         app.panel();
         chrome();
-      }, { show: false, act: "panel-close" })), h("div", { class: "phead" }, P3.head), body);
-      if (same) body.scrollTop = keep2;
+      }, { show: false, act: "panel-close" })), h("div", { class: "phead" }, P3.head), body2);
+      if (same) body2.scrollTop = keep2;
     },
     inspire() {
       if (!app.doc.areas.length) app.doc.areas = V.g === "m" ? ["car", "travel", "project", "gym"] : ["friends", "travel", "home", "beauty"];
@@ -12540,11 +12691,11 @@ ${x}
       toast(t("نفصل القطع…", "Separating the pieces…"));
       await new Promise((r) => setTimeout(r, 40));
       let tol = 26, list = [];
-      const grid = h("div", { class: "grid big" }), msg = h("p", { class: "hint", role: "status" }), off = /* @__PURE__ */ new Set(), draw = () => {
+      const grid2 = h("div", { class: "grid big" }), msg = h("p", { class: "hint", role: "status" }), off = /* @__PURE__ */ new Set(), draw = () => {
         off.clear();
         list = splitSheet(p2.canvas, { tol });
         msg.textContent = list.length ? t(`لكينا ${list.length} قطعة. المسي أي قطعة ما تريدينها.`, `Found ${list.length} pieces. Tap any you do not want.`) : t("ما كدرنا نفصل قطع. لازم الخلفية تكون لون واحد أو شفافة، والقطع متباعدة.", "No pieces found. The background must be one plain colour or transparent, with space between pieces.");
-        grid.replaceChildren(...list.map((c2, n) => {
+        grid2.replaceChildren(...list.map((c2, n) => {
           const b2 = h("button", { type: "button", class: "stk", "aria-pressed": "true", "aria-label": t(`قطعة ${n + 1}`, `Piece ${n + 1}`), onclick: () => {
             off.has(n) ? off.delete(n) : off.add(n);
             b2.setAttribute("aria-pressed", String(!off.has(n)));
@@ -12557,7 +12708,7 @@ ${x}
         tol = +e.target.value;
         draw();
       } }));
-      const d = dialog(t("فصل شيت الستكرات", "Split sticker sheet"), [msg, s, grid], { wide: true, foot: [h("button", { type: "button", class: "btn pri", "data-act": "sheet-ok", onclick: async (e) => {
+      const d = dialog(t("فصل شيت الستكرات", "Split sticker sheet"), [msg, s, grid2], { wide: true, foot: [h("button", { type: "button", class: "btn pri", "data-act": "sheet-ok", onclick: async (e) => {
         e.target.disabled = true;
         const keep2 = list.filter((_, n) => !off.has(n));
         let k2 = 0;
@@ -12732,7 +12883,7 @@ ${x}
     dialog(t("مصادر الصور والحقوق", "Picture sources and rights"), [h("div", { class: "own", "data-act": "own" }, spaceEye(), h("b", {}, t("⁦© 2026 SPACE EYE⁩. جميع الحقوق محفوظة.", "© 2026 SPACE EYE. All rights reserved.")), h("span", {}, t("إنتاج: المهندس أنس محمود", "By Anas Mahmood"))), P3(`${ASSETS.filter((a) => a.look === "photo").length} صورة بالمكتبة مولّدة بالذكاء الاصطناعي (ChatGPT). مو تصوير لأشخاص أو أماكن حقيقية.`, `${ASSETS.filter((a) => a.look === "photo").length} library pictures are AI-generated (ChatGPT). They are not photographs of real people or places.`), P3("الرسوم والبطاقات من إنتاج SPACE EYE، وما تمثل ماركة أو نادي.", "Drawings and cards are made by SPACE EYE and stand for no brand or club."), P3("الأعلام من مجموعة flag-icons المفتوحة (رخصة MIT). حدود الخرائط من بيانات Natural Earth العامة، وهي حدود الأمر الواقع بدون رأي سياسي.", "Flags are from the open flag-icons set (MIT). Map outlines come from Natural Earth public data, which shows de facto borders and takes no political side."), P3("أسماء الفنانين موجودة للبحث والكتابة على لوحتك الشخصية. ماكو تعاون أو تأييد من أي فنان.", "Artists’ names are here to search and to write on your own board. No artist works with us or endorses this app."), CREDITED.length ? h("ul", { class: "crl" }, CREDITED.map((a) => h("li", { dir: "auto" }, creditLine(a), " ", h("a", { href: a.credit.source, target: "_blank", rel: "noopener noreferrer" }, t("المصدر", "Source"))))) : P3("ماكو بالتطبيق أي صورة لفنان حقيقي هسه.", "The app holds no picture of a real artist at the moment.")], {});
   }
   function packMeta(z) {
-    const out = /* @__PURE__ */ new Map(), at = (b2) => [...z.keys()].find((n) => n.split("/").pop().toLowerCase() === b2), txt = (n) => new TextDecoder().decode(z.get(n)).replace(/^\ufeff/, "");
+    const out2 = /* @__PURE__ */ new Map(), at = (b2) => [...z.keys()].find((n) => n.split("/").pop().toLowerCase() === b2), txt = (n) => new TextDecoder().decode(z.get(n)).replace(/^\ufeff/, "");
     let L4 = [], tags = {};
     try {
       if (at("assets.json")) L4 = JSON.parse(txt(at("assets.json")));
@@ -12747,9 +12898,9 @@ ${x}
     for (const r of Array.isArray(L4) ? L4.slice(0, 2e3) : []) {
       if (!r?.id || typeof r.id !== "string") continue;
       const f3 = String(r.filename || r.id).split("/").pop().replace(/\.\w+$/, ""), k2 = tags[r.id] || {};
-      out.set(f3, { ar: String(r.name_ar || r.id).slice(0, 60), en: String(r.name_en || "").slice(0, 60), kw: String(r.keywords || "").slice(0, 200), c: String(k2.c || ""), kind: k2.kind || "cut", artist: String(r.artist || "") });
+      out2.set(f3, { ar: String(r.name_ar || r.id).slice(0, 60), en: String(r.name_en || "").slice(0, 60), kw: String(r.keywords || "").slice(0, 200), c: String(k2.c || ""), kind: k2.kind || "cut", artist: String(r.artist || "") });
     }
-    return out;
+    return out2;
   }
   function csv(s) {
     const T9 = [[]];
@@ -12838,9 +12989,9 @@ ${x}
   function pop(title, rows2) {
     const shut = () => {
       m.remove();
-      removeEventListener("pointerdown", out, true);
+      removeEventListener("pointerdown", out2, true);
       els.pop = null;
-    }, out = (e) => !m.contains(e.target) && !e.target.closest?.("[data-pop]") && shut();
+    }, out2 = (e) => !m.contains(e.target) && !e.target.closest?.("[data-pop]") && shut();
     els.pop?.();
     const m = h("div", { class: "popm", role: "menu", "aria-label": title, onkeydown: (e) => e.key === "Escape" && shut() }, rows2.filter(Boolean).map(([ic, label, f3, act, keep2]) => h("button", { type: "button", role: "menuitem", class: "popb", "data-act": act, onclick: () => {
       if (!keep2) shut();
@@ -12848,7 +12999,7 @@ ${x}
     } }, icon(ic, 20), h("span", {}, label))));
     els.pop = shut;
     els.ed.append(m);
-    addEventListener("pointerdown", out, true);
+    addEventListener("pointerdown", out2, true);
   }
   var zen = (on) => {
     app.ui.zen = on;
@@ -12905,7 +13056,7 @@ ${x}
       setTimeout(() => els.panel.querySelector(".qual")?.scrollIntoView({ block: "center" }), 60);
     } }, t(`تطلع ناعمة، ${d} DPI`, `Soft print, ${d} DPI`)) : "");
   }
-  var TABS = () => [["stickers", t("المكتبة", "Library"), "sticker"], ["photos", t("ارفعي صورة", "Upload"), "upload"], ["words", t("نص", "Text"), "text"], ["papers", t("الستايل", "Style"), "paper"], ["layers", t("طبقات", "Layers"), "layers"]];
+  var TABS = () => [["stickers", t("المكتبة", "Library"), "sticker"], ["words", t("نصوص", "Words"), "text"], ["photos", t("ارفعي صورة", "Upload"), "upload"], ["papers", t("الستايل", "Style"), "paper"], ["layers", t("طبقات", "Layers"), "layers"]];
   var status = (s) => {
     if (!els.stat) return;
     els.stat.dataset.s = s;
