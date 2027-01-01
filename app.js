@@ -8648,7 +8648,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
     let say2 = listWords("say", w2, x), verse = listWords("verse", w2, x);
     const writer = !!w2 && writes(w2) && (!!ask2.kind || wordConcepts(w2).how !== "word"), exact = !ask2.kind && w2.split(" ").length > 2 && !matchMajor(w2)?.sure && [...say2, ...verse].some((p2) => (" " + body(p2)).includes(" " + w2));
     if (exact || writer) say2 = say2.filter((p2) => body(p2).includes(w2));
-    return { say: say2, verse, ask: ask2, lead: !!ask2.kind || exact || writer };
+    return { say: say2, verse, ask: ask2, lead: !!ask2.kind || exact || writer, named: exact || writer && !ask2.kind };
   }
 
   // src/library/idents.js
@@ -9038,7 +9038,7 @@ jennie|en|جيني|Jennie|جيني كيم, جيني بلاك بينك, جني ب
         return index();
       }
       const qq = s.q.trim(), W3 = s.scope !== "mine" && !s.cat && !s.look && !s.color && !s.style ? findWords(qq, { ids: ids(), mood: s.mood }) : null, ask2 = W3?.ask || {}, T9 = W3 ? W3.say.length + W3.verse.length : 0;
-      const r = ask2.kind && !ask2.rest && !ask2.hair ? { list: [], tips: [], outside: 0, photos: [], general: [], artists: [] } : search(ask2.hair ? "hair" : ask2.kind ? ask2.rest : s.q, { ...s, fav: app2.prefs.fav, recent: app2.prefs.recent, mine: app2.prefs.mine }), n = s.only === "say" || s.only === "verse" ? 0 : r.list.length, pname = ask2.hair ? t("شعر الراس", "Hair") : t("صور", "Pictures"), set2 = (v) => {
+      const r = W3?.named || ask2.kind && !ask2.rest && !ask2.hair ? { list: [], tips: [], outside: 0, photos: [], general: [], artists: [] } : search(ask2.hair ? "hair" : ask2.kind ? ask2.rest : s.q, { ...s, fav: app2.prefs.fav, recent: app2.prefs.recent, mine: app2.prefs.mine }), n = s.only === "say" || s.only === "verse" ? 0 : r.list.length, pname = ask2.hair ? t("شعر الراس", "Hair") : t("صور", "Pictures"), set2 = (v) => {
         s.only = v;
         fill2();
         rise();
@@ -12195,8 +12195,8 @@ ${x}
   // src/ui/app.js
   if (self.VBS_RASTER) setRasterURL((id) => self.VBS_RASTER[id] || `raster/${id}.webp`);
   else setThumbURL((id) => `raster/t/${id}.webp`);
-  var VERSION2 = false ? "dev" : "0.6.1";
-  var BUILD = false ? "dev" : "84533b7";
+  var VERSION2 = false ? "dev" : "0.6.2";
+  var BUILD = false ? "dev" : "04c21e1";
   var styleThumb = (id) => {
     const k2 = V.g === "m" ? id + "-m" : id;
     return self.VBS_THUMBS ? self.VBS_THUMBS[k2] || self.VBS_THUMBS[id] : `styles/${k2}.webp`;
